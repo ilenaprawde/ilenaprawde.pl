@@ -54,13 +54,15 @@ const OPAK_NAZ=['Finish 39 szt.','Finish 55 szt.','Finish Plus 35 szt.'];
 const CJ_PROMO=[['bez promocji','0'],['kup N, płacisz za M','1'],['−% na drugą','2'],['X zł za N szt.','3'],['cena z kartą / aplikacją','4']];
 const CJ_PROD=(L,A,nm,c,q)=>{const gd=e=>L==='c'?(e?'lp=3&'+e+'|lp=4&'+e:'lp=3|lp=4'):L==='d'?(e?'lp=4&'+e:'lp=4'):(e||undefined),w=gd();
  const f=(o,e)=>{const g=gd(e);if(g)o.gdy=g;return o};
- return [f({id:'n'+L,l:'Produkt '+A+': nazwa',v:nm,txt:true}),f({id:'c'+L,l:'Produkt '+A+': cena opakowania',v:c,u:'zł',opc:L==='c'||L==='d'}),f({id:'q'+L,l:'Produkt '+A+': ilość w opakowaniu',v:q,u:'',opc:L==='c'||L==='d'}),
+ return [f({id:'n'+L,l:'Produkt '+A+': nazwa',v:nm,txt:true}),f({id:'c'+L,l:'Produkt '+A+': cena opakowania',v:c,u:'zł',opc:L==='c'||L==='d'}),f({id:'q'+L,l:'Produkt '+A+': ilość w opakowaniu',v:q,u:'',opc:L==='c'||L==='d'}),f({id:'j'+L,l:'Produkt '+A+': jednostka z opakowania',v:'7',opt:CJ_UNIT}),
   f({id:'t'+L,l:'Produkt '+A+': promocja',v:'0',opt:CJ_PROMO}),
   f({id:'a'+L,l:'Produkt '+A+': kupujesz (szt.)',v:'3',u:'szt.'},'t'+L+'=1'),f({id:'b'+L,l:'Produkt '+A+': płacisz za (szt.)',v:'2',u:'szt.'},'t'+L+'=1'),
   f({id:'p'+L,l:'Produkt '+A+': drugą sztukę taniej o',v:'50',u:'%'},'t'+L+'=2'),
   f({id:'z'+L,l:'Produkt '+A+': zestaw – liczba sztuk',v:'3',u:'szt.'},'t'+L+'=3'),f({id:'s'+L,l:'Produkt '+A+': zestaw – cena za całość',v:'',u:'zł'},'t'+L+'=3'),
   f({id:'k'+L,l:'Produkt '+A+': cena z kartą / aplikacją (jedna sztuka)',v:'',u:'zł',h:'Promocja działa tylko z kartą lub aplikacją sklepu – pokażemy to w wyniku.'},'t'+L+'=4')]};
-const CJ_JED={1:['g','kilogram',1000],2:['kg','kilogram',1],3:['ml','litr',1000],4:['l','litr',1],5:['szt.','sztukę',1],6:['prań','pranie',1],7:['tabletek','tabletkę',1],8:['porcji','porcję',1]};
+// jednostka z opakowania → [skrót, „za …”, mnożnik do ceny za kg/l, rodzina]; g i kg liczymy razem (za kg), ml i l razem (za litr), reszta osobno
+const CJ_JED={1:['g','kilogram',1000,'m'],2:['kg','kilogram',1,'m'],3:['ml','litr',1000,'v'],4:['l','litr',1,'v'],5:['szt.','sztukę',1,'5'],6:['prań','pranie',1,'6'],7:['tabletek','tabletkę',1,'7'],8:['porcji','porcję',1,'8']};
+const CJ_UNIT=[['g','1'],['kg','2'],['ml','3'],['l','4'],['szt.','5'],['prania','6'],['tabletki','7'],['porcje','8']];
 const KALK=[
 {id:'czuwanie',krot:'Tryb czuwania',st:"Ile prądu zjada tryb czuwania – koszt w zł",faq:[["Jaki jest limit mocy w trybie czuwania?","Unijne przepisy o ekoprojekcie ograniczają tryb czuwania do 0,5 W. Starszy sprzęt może pobierać więcej, a roczny koszt liczymy wzorem: moc [W] × 8 760 h ÷ 1000 × cena kWh."]],cat:0,t:'Tryb czuwania: ile kosztuje „czerwona dioda”',k:'czuwanie standby telewizor tv dekoder konsola dioda',
  i:'Ile rocznie kosztuje urządzenie, które tylko czuwa? Zwykłe czuwanie nowego sprzętu to najwyżej 0,5 W (limit UE).',
@@ -285,13 +287,13 @@ const KALK=[
  w:'auto: km × (2 przy podróży tam i z powrotem) ÷ 100 × spalanie × cena paliwa + opłaty; pociąg (wolniejszy IC albo szybki EIC): (dorośli × bilet dorosłego + dzieci × bilet dziecka) × kursy; autobus: (dorośli × bilet + dzieci × bilet dziecka + opłata za rezerwację) × kursy',s:'Ceny domyślne na 23.12 i 27.12, Warszawa–Kraków, 2 dorosłych i 2 dzieci (uczniowie z ulgą 37%, 2 klasa). Pociąg: PKP Intercity, ręczny odczyt z ebilet.intercity.pl z 28.11.2026 ok. 18:20 (ceny orientacyjne, dynamiczne): wolniejszy IC 81,50 zł za rodzinę w jedną stronę (tam IC 08:16, 4 h 51 min; z powrotem IC 15:52, 3 h 57 min; cena na osobę 25,00 zł dorosły i 15,75 zł dziecko jest przeliczona z tej łącznej kwoty przy ulgach 37%), szybki EIC 315,74 zł w jedną stronę (2 × 96,85 + 2 × 61,02; ok. 2 h 15 min). Autobus: FlixBus 44,99 zł (23.12) i 49,99 zł (27.12) za osobę, średnia 47,49 zł, bez zniżki dla dzieci (niepotwierdzona), opłata za rezerwację 3,99 zł, flixbus.pl (25.11.2026). Auto: 295 km trasą S7 (Google Maps), Pb95 średnio 5,80 zł/l (autocentrum.pl), 6,5 l/100 km. To nie jest porada.'},
 {id:'cena-jednostkowa',nowe:true,sd:"Cena za tabletkę: Domol All-In-One 40 szt. 0,59 zł, Extra Power 30 szt. 0,67 zł (przykład). Czy promocja 2+1 się opłaca? Sprawdź za kg, l lub sztukę.",krot:'Cena jednostkowa i promocje',tk:'Cena za kg i czy promocja się opłaca',st:"Czy promocja 2+1 się opłaca? Cena za kg",faq:[["Jak policzyć cenę za kilogram, litr albo sztukę?","Cena opakowania ÷ ilość w opakowaniu, a dla gramów i mililitrów razy 1000 (cena za kg lub l). Tak samo liczy się cena za pranie, tabletkę czy porcję. Porównuj cenę jednostkową, nie cenę opakowania."],["Czy promocja 2+1 zawsze się opłaca?","Nie. 2+1 to kupno trzech sztuk w cenie dwóch, czyli 33% taniej za sztukę – ale tylko wtedy, gdy zużyjesz trzy sztuki. Przy produkcie, którego nie zużyjesz, oszczędność jest pozorna."],["Jak liczymy „drugą sztukę −50%”?","Płacisz cenę pierwszej sztuki plus połowę ceny drugiej, czyli łącznie 1,5 ceny za dwie sztuki – to 25% taniej za sztukę."]],cat:3,sl:"^(Cena |Z promocją )",
  i:'Wpisz z półki cenę i ilość w opakowaniu dwóch do czterech produktów, a promocję (2+1, 3 za 2, druga sztuka −50%, zestaw albo cena z kartą) dodaj, jeśli jest. Zobaczysz, co jest naprawdę tańsze za kilogram, litr, sztukę lub pranie – i ile musisz wydać, żeby dostać promocję.',
- in:[{id:'jd',l:'Porównuję cenę za',v:'7',opt:[['kg (ilość w g)','1'],['kg','2'],['l (ilość w ml)','3'],['l','4'],['sztukę','5'],['pranie','6'],['tabletkę','7'],['porcję','8']]},{id:'lp',l:'Ile produktów porównujesz',v:'2',opt:[['2','2'],['3','3'],['4','4']]},
+ in:[{id:'lp',l:'Ile produktów porównujesz',v:'2',opt:[['2','2'],['3','3'],['4','4']]},
   ...CJ_PROD('a','A','Domol Extra Power 30 szt.','19,99','30'),...CJ_PROD('b','B','Domol All-In-One 40 szt.','23,49','40'),...CJ_PROD('c','C','Produkt C','',''),...CJ_PROD('d','D','Produkt D','','')],
  pre:[['Bez promocji (przykład)',{ta:'0',tb:'0'}],['2+1 na produkcie A',{ta:'1',aa:'3',ba:'2',tb:'0'}],['3 za 2 na produkcie B',{tb:'1',ab:'3',bb:'2',ta:'0'}],['−50% na drugą sztukę A',{ta:'2',pa:'50',tb:'0'}],['1+1 na produkcie B',{tb:'1',ab:'2',bb:'1',ta:'0'}]],tab3:true,
- f:v=>{const J=CJ_JED[v.jd]||CJ_JED[7],F=J[2],r2=x=>Math.round(x*100)/100,L=['a','b','c','d'],bad=(m)=>({l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:m});
+ f:v=>{const r2=x=>Math.round(x*100)/100,L=['a','b','c','d'],bad=(m,z)=>({l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:m,z});
   const it=[];
   for(let i=0;i<Math.min(4,v.lp>=2?v.lp:2);i++){const s=L[i],c=v['c'+s],q=v['q'+s];if(!(c>0&&q>0)){if(i<2)return bad('Wpisz cenę i ilość w opakowaniu dla produktów A i B.');continue}
-   const nm=(v['n'+s]||('Produkt '+s.toUpperCase())).trim()||('Produkt '+s.toUpperCase()),t=v['t'+s],o={s,nm,c,q,base:c/q*F,promo:null};
+   const nm=(v['n'+s]||('Produkt '+s.toUpperCase())).trim()||('Produkt '+s.toUpperCase()),t=v['t'+s],J=CJ_JED[v['j'+s]]||CJ_JED[7],F=J[2],o={s,nm,c,q,J,base:c/q*F,promo:null};
    if(t>=1){let N,Z,opis,karta=false;
     if(t===1){N=v['a'+s];const M=v['b'+s];if(!(N>=2&&M>=1&&M<N))return bad('W promocji „kup N, płacisz za M” liczba płaconych sztuk (M) musi być mniejsza od kupowanych (N), np. 3 i 2.');Z=M*c;opis=N+' szt. w cenie '+M}
     else if(t===2){const p=v['p'+s];if(!(p>0&&p<=100))return bad('Zniżka na drugą sztukę musi być między 0 a 100%.');N=2;Z=c*(2-p/100);opis='druga sztuka −'+String(p).replace('.',',')+'%'}
@@ -300,7 +302,10 @@ const KALK=[
     o.promo={N,Z:r2(Z),opis,karta,reg:r2(N*c),oszcz:r2(N*c-Z),unit:Z/(N*q)*F,lepsza:Z/N<c-1e-9}}
    it.push(o)}
   if(it.length<2)return bad('Wpisz cenę i ilość w opakowaniu dla co najmniej dwóch produktów.');
-  const best=o=>(o.promo&&o.promo.lepsza&&o.promo.unit<o.base)?{val:o.promo.unit,promo:true}:{val:o.base,promo:false};
+  const rodz=[...new Set(it.map(o=>o.J[3]))];
+  if(rodz.length>1){const msg='Nie da się porównać: '+it.map(o=>o.nm+' ('+o.J[0]+')').join(', ')+'. Wybierz tę samą jednostkę – g i kg liczymy razem (za kilogram), ml i l razem (za litr); sztuk, prań, tabletek i porcji nie da się przeliczyć na wagę ani objętość.';
+   return bad(msg,{a:'Nie da się porównać tych produktów:',k:null,b:'mają niezgodne jednostki (np. g i szt.).',kol:'red',p:''})}
+  const J=it[0].J,best=o=>(o.promo&&o.promo.lepsza&&o.promo.unit<o.base)?{val:o.promo.unit,promo:true}:{val:o.base,promo:false};
   it.forEach(o=>o.best=best(o));
   const sorted=[...it].sort((x,y)=>x.best.val-y.best.val),win=sorted[0],run=sorted[1],diff=r2(run.best.val-win.best.val),pr=run.best.val>0?Math.round(diff/run.best.val*100):0;
   const l=[];
@@ -310,7 +315,7 @@ const KALK=[
   l.push(['Różnica na '+J[1]+': '+win.nm+' zamiast '+run.nm,zl(diff)+' ('+pr+'%)']);
   const droz=it.some(o=>o!==win&&o.c<win.c-1e-9),wp=win.best.promo?win.promo:null;
   let pod='Porównuj cenę za '+J[1]+', nie cenę opakowania.';
-  if(wp&&wp.N>1)pod='Promocja wymaga kupienia '+wp.N+' szt. ('+zl(wp.Z)+') – opłaca się tylko, jeśli i tak zużyjesz '+String(r2(wp.N*win.q)).replace('.',',')+' '+J[0]+'. Bez promocji: '+zl(win.base)+' za '+J[1]+'.';
+  if(wp&&wp.N>1)pod='Promocja wymaga kupienia '+wp.N+' szt. ('+zl(wp.Z)+') – opłaca się tylko, jeśli i tak zużyjesz '+String(r2(wp.N*win.q)).replace('.',',')+' '+win.J[0]+'. Bez promocji: '+zl(win.base)+' za '+J[1]+'.';
   if(wp&&wp.karta)pod=(pod.indexOf('Promocja wymaga')===0?pod+' ':'')+'Cena wymaga karty lub aplikacji sklepu.';
   const z={a:'Taniej wychodzi '+win.nm+(win.best.promo?' z promocją':'')+' –',k:diff,b:'mniej za '+J[1]+(droz?', choć opakowanie kosztuje więcej':''),kol:'green',p:''};
   if(!(diff>0)){z.a='Ceny za '+J[1]+' wychodzą takie same:';z.k=zl(win.best.val);z.b='';z.kol=''}
@@ -374,7 +379,7 @@ const KALK=[
  w:'abonament × miesiące + aktywacja; różnica = koszt A − koszt B; procent = różnica ÷ droższa oferta × 100',s:'Ceny z listopada 2026, przykładowe: Play Oferta S (umowa 24 mies.) i Virgin Mobile S (bez umowy terminowej), ceny po rabatach za e-fakturę i zgody, bez telefonu. Virgin Mobile to marka Play (ta sama sieć). Po okresie umowy ceny mogą wzrosnąć. Ceny w polach domyślnych (stan na 24.11.2026): Play Oferta S 45 zł/mies. (aktywacja 50 zł), Virgin Mobile S 20 zł/mies. (aktywacja 30 zł). To nie jest porada.'}
 ];
 // N161: słowo do baneru „Ile naprawdę kosztuje …?” (pole bw kalkulatora; max 16 znaków z „?”, liczba pojedyncza). Osobna mapa, żeby nie ruszać wierszy KALK (lastmod w sitemap).
-const BANER_BW={'czuwanie':'tryb czuwania?','czajnik':'czajnik?','urzadzenie':'prąd w domu?','pralka':'pranie?','suszarka':'suszarka?','g12':'prąd?','led':'żarówka?','lodowka':'lodówka?','telefon':'ładowanie?','ogrzewanie':'ogrzewanie?','lampki':'oświetlenie?','airfryer':'airfryer?','choinka':'choinka?','obnizka':'promocja?','stopien':'1°C w domu?','gwarancja':'gwarancja?','dostawa':'dostawa?','streaming':'Netflix?','bnpl':'zakup na raty?','dojazd':'dojazd do pracy?','sto-km':'100 km jazdy?','opony':'komplet opon?','lpg':'tankowanie?','auto-czy-bilet':'podróż autem?','podroz':'podróż?','cena-jednostkowa':'cena za kg?','allegro-smart':'Allegro Smart?','pizza':'pizza?','opakowanie':'duże opakowanie?','lek-dawka':'tabletka?','zamiennik':'lek z apteki?','abonament':'abonament?'};
+const BANER_BW={'czuwanie':'tryb czuwania?','czajnik':'czajnik?','urzadzenie':'prąd w domu?','pralka':'pranie?','suszarka':'suszarka?','g12':'prąd?','led':'żarówka?','lodowka':'lodówka?','telefon':'ładowanie?','ogrzewanie':'ogrzewanie?','lampki':'oświetlenie?','airfryer':'airfryer?','choinka':'choinka?','obnizka':'promocja?','stopien':'1°C w domu?','gwarancja':'gwarancja?','dostawa':'dostawa?','streaming':'Netflix?','bnpl':'zakup na raty?','dojazd':'dojazd do pracy?','sto-km':'100 km jazdy?','opony':'komplet opon?','lpg':'tankowanie?','auto-czy-bilet':'podróż autem?','podroz':'podróż?','cena-jednostkowa':'promocja 2+1?','allegro-smart':'Allegro Smart?','pizza':'pizza?','opakowanie':'duże opakowanie?','lek-dawka':'tabletka?','zamiennik':'lek z apteki?','abonament':'abonament?'};
 KALK.forEach(c=>{if(BANER_BW[c.id])c.bw=BANER_BW[c.id]});
 // N164: zdanie wyniku do nowego wyglądu („W domu wydasz 978 zł mniej rocznie”) – pole zd kalkulatora. Funkcja dostaje wynik c.f (r) i pola (v);
 // zwraca {a: przed kwotą, k: kwota (liczba zł – zaokrąglana na stronie – albo gotowy tekst), b: po kwocie, kol: green|red|'' , p: druga linijka}; null = zdanie z SK.
