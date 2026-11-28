@@ -105,7 +105,7 @@
   // N171: linijka „Przykład: … (źródło, data). Wpisz swoje.” – po zmianie pól przez użytkownika „Twoje liczby.”
   const pz = $('przyk');
   if (pz && c.prz) {
-   const zm = c.in.some(x => { const e = $('f_' + x.id); if (!e) return false; return x.chk ? (e.checked ? '1' : '0') !== x.v : x.opt ? e.value !== String(x.v) : !(num(e.value) === num(x.v)); });
+   const zm = c.in.some(x => { const e = $('f_' + x.id); if (!e) return false; return x.chk ? (e.checked ? '1' : '0') !== x.v : x.opt ? e.value !== String(x.v) : x.txt ? e.value.trim() !== x.v : !(e.value.trim() === String(x.v).trim() || num(e.value) === num(x.v)); });
    pz.textContent = zm ? 'Twoje liczby.' : I.przykladTekst(c) + ' Wpisz swoje.';
    pz.classList.toggle('twoje', zm);
   }

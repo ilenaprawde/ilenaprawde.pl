@@ -26,7 +26,7 @@ const wynik=o=>{const t=o.typ||'koszt',per=o.okres?'/ '+o.okres:'',pr=o.procent!
  return{am:(o.znak||'')+fk(o.kwota),per,pr:'',kol:'red'}};
 const okresSk=sk=>/SEZON/.test(sk)?'sezon':'rok';
 const typSk=sk=>/OSZCZĘD/.test(sk)?'roznica':'koszt';
-const defaults=c=>{const v={};c.in.forEach(x=>v[x.id]=num(x.v));return v};
+const defaults=c=>window.ILE.wartosciDomyslne(c);
 
 /* ---------- karty: jeden kalkulator = jedna karta (wynik z najnowszego filmu albo przykład) ---------- */
 function karty(){
@@ -104,7 +104,7 @@ function kalk(c){
     b.onclick=()=>{inp.value=String(val);ch.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));if(c.zmiana)c.zmiana(x.id,ustaw);run()};ch.appendChild(b)});
    d.appendChild(inp);d.appendChild(ch);d.classList.add('fopt');box.appendChild(d);return}
   const w=el('div','fw');const inp=document.createElement('input');inp.id=id;
-  if(x.chk){inp.type='checkbox';inp.checked=(hasP(x.id)?P.get(x.id):x.v)==='1';inp.addEventListener('change',()=>{if(c.zmiana)c.zmiana(x.id,ustaw);run()});d.classList.add('fchk')}else{inp.setAttribute('inputmode','decimal');inp.autocomplete='off';inp.value=hasP(x.id)?P.get(x.id):x.v;inp.addEventListener('input',run)}w.appendChild(inp);if(x.u)w.appendChild(el('span',null,x.u));d.appendChild(w);if(x.h)d.appendChild(el('p','small fh',x.h));box.appendChild(d)});
+  if(x.chk){inp.type='checkbox';inp.checked=(hasP(x.id)?P.get(x.id):x.v)==='1';inp.addEventListener('change',()=>{if(c.zmiana)c.zmiana(x.id,ustaw);run()});d.classList.add('fchk')}else{inp.setAttribute('inputmode',x.txt?'text':'decimal');if(x.txt)inp.maxLength=40;inp.autocomplete='off';inp.value=hasP(x.id)?P.get(x.id):x.v;inp.addEventListener('input',run)}w.appendChild(inp);if(x.u)w.appendChild(el('span',null,x.u));d.appendChild(w);if(x.h)d.appendChild(el('p','small fh',x.h));box.appendChild(d)});
  if(c.pre&&!c.lista){const ch=el('div','kchips');ch.setAttribute('aria-label','Przykładowe wartości');
   c.pre.forEach(([lab,set])=>{const b=el('button','chip',lab);b.type='button';b.onclick=()=>{Object.entries(set).forEach(([k,v])=>{const e=$('f_'+k);e.value=v;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(v))))});run()};ch.appendChild(b)});
   box.insertBefore(ch,box.children[0])}
@@ -137,8 +137,8 @@ function kalk(c){
   box.insertBefore(wr,box.firstChild);rys();
  }
  function ustaw(id,val){const e=$('f_'+id);if(e)e.value=val}
- function wartosci(){const v={};let bad=false;c.in.forEach(x=>{const e=$('f_'+x.id);v[x.id]=x.chk?(e.checked?1:0):num(e.value)});
-  c.in.forEach(x=>{const wid=widoczne(x,v),d=$('f_'+x.id).closest('.f');if(d)d.hidden=!wid;if(!wid)v[x.id]=num(x.v);else if(!(v[x.id]>=0)){if(x.opc&&!$('f_'+x.id).value.trim())v[x.id]=0;else bad=true}});   // opc: puste pole = 0 (źródło „brak”)
+ function wartosci(){const v={};let bad=false;c.in.forEach(x=>{const e=$('f_'+x.id);v[x.id]=x.chk?(e.checked?1:0):x.txt?e.value.trim():num(e.value)});
+  c.in.forEach(x=>{const wid=widoczne(x,v),d=$('f_'+x.id).closest('.f');if(d)d.hidden=!wid;if(!wid)v[x.id]=x.txt?x.v:num(x.v);else if(x.txt){}else if(!(v[x.id]>=0)){if(x.opc&&!$('f_'+x.id).value.trim())v[x.id]=0;else bad=true}});   // opc: puste pole = 0 (źródło „brak”)
   if(c.lista){v.items=items.map(z=>({nm:z.nm.trim(),w:num(z.w),n:num(z.n),h:num(z.h),o:z.o==='1'}));v.items.forEach(z=>{if(!(z.w>=0&&z.n>=0&&z.h>=0&&z.h<=24))bad=true});if(!(v.d>=1))bad=true}
   return{v,bad}}  // ukryte pola: nie liczą się (wartość domyślna)
  function run(){const {v,bad}=wartosci();$('cerr').hidden=!bad;if(bad)return;
@@ -158,7 +158,7 @@ function kalk(c){
  if($('cw'))$('cw').textContent=c.w;if($('cs')&&!$('cs').dataset.pre)$('cs').textContent=c.s||'';   // data-pre: źródła z linkami są już w HTML (prerender)
  // N159: „Przywróć domyślne” (c.reset) – widoczny tylko gdy któreś pole różni się od wartości domyślnej; czyści też liczby z adresu
  if(c.reset){const rb=el('button','rst','Przywróć domyślne');rb.type='button';rb.id='rst';rb.hidden=true;box.after(rb);
-  const zm=()=>c.in.some(x=>{const e=$('f_'+x.id);return x.chk?(e.checked?'1':'0')!==x.v:x.opt?e.value!==String(x.v):!(num(e.value)===num(x.v))});
+  const zm=()=>c.in.some(x=>{const e=$('f_'+x.id);return x.chk?(e.checked?'1':'0')!==x.v:x.opt?e.value!==String(x.v):x.txt?e.value.trim()!==x.v:!(e.value.trim()===String(x.v).trim()||num(e.value)===num(x.v))});
   window.__rstChk=()=>{rb.hidden=!zm()};
   rb.onclick=()=>{c.in.forEach(x=>{const e=$('f_'+x.id);if(x.chk)e.checked=x.v==='1';else{e.value=x.v;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(x.v))))}});
    try{const Q=new URLSearchParams(location.search);c.in.forEach(x=>Q.delete(x.id));history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q.toString():'')+location.hash)}catch(e){}

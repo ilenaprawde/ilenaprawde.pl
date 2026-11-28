@@ -437,3 +437,8 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .tabela .small{margin:10px 0 0}
 .zrodla{margin:0;padding-left:18px}.zrodla li{margin:0 0 6px}
 .zrodla a{color:inherit;text-decoration:underline}
+
+/* N193: znacznik „Nowe” przy kalkulatorze; tabela z trzecią kolumną */
+.nowe{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FFE04A;color:#0F1115;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.tabela td.n3{text-align:left;font-weight:600;white-space:normal}
+.tabela td:nth-child(2){white-space:normal}

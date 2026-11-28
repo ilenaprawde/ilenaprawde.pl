@@ -55,11 +55,11 @@ module.exports = function prerender(c, { I, opub, baza = '' }) {
   // tabela wariantów: `pre` kalkulatora (gdy nie jest listą) albo lista dobrana powyżej
   const warianty = (c.pre && !c.lista) ? c.pre.map(([l, s]) => [l.replace(/^Wstaw przykład:\s*/, ''), s]) : (WARIANTY[c.id] || []);
   const wiersze = [];
-  warianty.forEach(([l, s]) => { try { const rr = licz(c, s).r; if (rr && (rr.svt || Number.isFinite(rr.sv))) wiersze.push([l, rr.svt || zl(rr.sv)]); } catch (e) { /* wariant poza zakresem – pomijamy */ } });
-  const kol = String(r.sk || 'Wynik').toLowerCase().replace(/^./, x => x.toUpperCase());
+  warianty.forEach(([l, s]) => { try { const rr = licz(c, s).r; if (rr && (rr.svt || Number.isFinite(rr.sv))) wiersze.push([l, rr.svt || zl(rr.sv), c.tab3 ? rr.najt : null]); } catch (e) { /* wariant poza zakresem – pomijamy */ } });
+  const kol = c.tab3 ? 'Najniższa cena' : String(r.sk || 'Wynik').toLowerCase().replace(/^./, x => x.toUpperCase());
   const tabela = wiersze.length >= 2 ? `<section class="card tabela" aria-labelledby="ht"><h2 id="ht">Przykładowe warianty</h2>
-<table><thead><tr><th scope="col">Wariant</th><th scope="col">${html(kol)}</th></tr></thead><tbody>
-${wiersze.map(([l, w]) => `<tr><th scope="row">${html(l)}</th><td>${html(w)}</td></tr>`).join('\n')}
+<table><thead><tr><th scope="col">Wariant</th><th scope="col">${html(kol)}</th>${c.tab3 ? '<th scope="col">Najtańsze</th>' : ''}</tr></thead><tbody>
+${wiersze.map(([l, w, n3]) => `<tr><th scope="row">${html(l)}</th><td>${html(w)}</td>${c.tab3 ? `<td class="n3">${html(n3 || '')}</td>` : ''}</tr>`).join('\n')}
 </tbody></table><p class="small">Pozostałe wartości jak w przykładzie powyżej; w kalkulatorze wpiszesz swoje.</p></section>` : '';
 
   // źródła: zdania z c.s, domeny jako linki

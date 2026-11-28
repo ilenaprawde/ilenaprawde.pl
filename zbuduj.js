@@ -50,7 +50,7 @@ function wynikDla(c) {
     }
   }
   if (c.lista) return null;
-  try { const v = {}; c.in.forEach(x => v[x.id] = num(x.v)); const r = c.f(v);
+  try { const r = window.ILE.licz(c).r;
     if (!(typeof r.sv === 'number' && isFinite(r.sv))) return null;
     const ozn = /OSZCZĘD|RÓŻNICA|TAŃSZ/.test(r.sk) ? MIN : '';
     const am = r.svt || ozn + fk(Math.round(r.sv * 100) / 100);
@@ -72,7 +72,7 @@ function seoKalk(c) {
   const title = c.st ? c.st + ' | Ile Naprawdę' : nazwa + suf;
   if (title.length > 60) throw new Error('title > 60 znaków: ' + title);
   // opis: maks. 155 znaków, z liczbą z dane.js
-  let desc = (w ? `${c.krot}: ${w.krotki}${w.podpis ? ' – ' + w.podpis : ''}${w.nr ? ` (film #${w.nr})` : ' (przykład)'}. ` : '') + c.i;
+  let desc = c.sd || ((w ? `${c.krot}: ${w.krotki}${w.podpis ? ' – ' + w.podpis : ''}${w.nr ? ` (film #${w.nr})` : ' (przykład)'}. ` : '') + c.i);
   if (desc.length > 155) { desc = desc.slice(0, 155); const k = Math.max(desc.lastIndexOf('. '), desc.lastIndexOf(' ')); desc = desc.slice(0, k).replace(/[,:;–\s]+$/, ''); if (!/[.!?]$/.test(desc)) desc = desc.slice(0, 154) + '…'; }
   // „Jak liczymy”: wzór, założenia (wartości domyślne), źródło, data cen – tylko z pól dane.js
   const jak = [];
@@ -569,7 +569,7 @@ ${analityka}
       const k = KALK.filter(c => c.cat === i), s = STR.filter(x => x.cat === i);
       if (!k.length && !s.length) return '';
       return `<section class="card dzk ${DZ[i]}" aria-labelledby="dz${i}"><div class="dzh">${ikona(i)}<h2 id="dz${i}">${esc(n)}</h2><span class="ile">${k.length + s.length}</span></div>
-<ul>${k.map(c => `<li data-s="${esc([c.krot, c.t, c.k, n, ...ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).map(o => o.nr + ' ' + (o.nazwa || ''))].join(' '))}"><a href="${BAZA}/kalkulatory/${c.id}/">${esc(c.krot)}</a></li>`).join('')}${s.map(x => `<li data-s="${esc(x.nazwa + ' ' + (x.szukaj || '') + ' ' + n)}"><a href="${BAZA}${x.href}">${esc(x.nazwa)}</a> <small>${esc(x.tag)}</small></li>`).join('')}</ul></section>`;
+<ul>${k.map(c => `<li data-s="${esc([c.krot, c.t, c.k, n, ...ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).map(o => o.nr + ' ' + (o.nazwa || ''))].join(' '))}"><a href="${BAZA}/kalkulatory/${c.id}/">${esc(c.krot)}</a>${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</li>`).join('')}${s.map(x => `<li data-s="${esc(x.nazwa + ' ' + (x.szukaj || '') + ' ' + n)}"><a href="${BAZA}${x.href}">${esc(x.nazwa)}</a> <small>${esc(x.tag)}</small></li>`).join('')}</ul></section>`;
     }).join('\n');
     zapisz(cel('index.html'), glowa(stary) + `
 <body data-strona="home2" data-baza="${BAZA}">
