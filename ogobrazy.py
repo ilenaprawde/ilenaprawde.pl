@@ -17,7 +17,7 @@ PRZEGLADARKI = [r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
                 r'C:\Program Files\Google\Chrome\Application\chrome.exe']
 
 def dane():
-    js = "global.window={};require('./dane.js');const I=window.ILE;console.log(JSON.stringify({K:I.KALK.map(c=>({id:c.id,krot:c.krot,st:c.st||''})),O:I.ODCINKI.filter(o=>!o.plan&&o.yt&&o.pa).map(o=>({nr:o.nr,id:o.id,pa:o.pa}))}))"
+    js = "global.window={};require('./dane.js');const I=window.ILE;console.log(JSON.stringify({K:I.KALK.map(c=>({id:c.id,krot:c.krot,og:c.og||'',st:c.st||''})),O:I.ODCINKI.filter(o=>!o.plan&&o.yt&&o.pa).map(o=>({nr:o.nr,id:o.id,pa:o.pa}))}))"
     return json.loads(subprocess.run(['node', '-e', js], cwd=KOR, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
 
 def slowo(krot):
@@ -50,7 +50,7 @@ body::before{{content:"";position:absolute;inset:0;background-image:radial-gradi
 .url{{font-family:"Segoe UI",sans-serif;font-weight:700;font-size:26px;color:#8D93A3}}
 </style></head><body>
 {lewo}
-<div class="tx" id="tx"><div class="h" id="h">Ile naprawdę kosztuje<br><span class="box" id="b">{html.escape(slowo(c['krot']))}?</span></div><div class="st" id="st">{html.escape(c['st'])}</div></div>
+<div class="tx" id="tx"><div class="h" id="h">Ile naprawdę kosztuje<br><span class="box" id="b">{html.escape(c.get('og') or slowo(c['krot']))}?</span></div><div class="st" id="st">{html.escape(c['st'])}</div></div>
 <div class="dol"><div class="znak"><img src="{ik}" alt=""><b>ILE NAPRAWDĘ</b></div><div class="url">ilenaprawde.pl</div></div>
 <script>
 (function(){{var tx=document.getElementById('tx'),h=document.getElementById('h'),b=document.getElementById('b'),st=document.getElementById('st');

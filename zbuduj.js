@@ -58,6 +58,16 @@ function wynikDla(c) {
     return { krotki: `${sk.toLowerCase()} ${am}`, pelny: `${sk}: ${am}`, podpis: null, nr: null };
   } catch (e) { return null; }
 }
+// N194: wynik konkretnego odcinka jednym zdaniem (kafelki „Najnowsze filmy” na stronie głównej, w HTML bez JS)
+const wynikOdc = o => {
+  const t = o.typ || 'koszt', per = o.okres ? ' / ' + o.okres : '';
+  let am = null;
+  if (t === 'razy' && o.razy != null) am = 'Drożej ×' + String(o.razy).replace('.', ',');
+  else if (t === 'procent' && o.procent != null) am = MIN + proc(o.procent);
+  else if (typeof o.kwota === 'number') am = (t === 'roznica' ? 'Różnica: ' + MIN + fk(o.kwota) : (o.znak || '') + fk(o.kwota)) + per;
+  if (!am) return '';
+  return am + (o.podpis ? ' – ' + o.podpis : '') + '.';
+};
 const zdania = s => String(s || '').trim().split(/(?<=[.!?])(?<!\b(?:np|ok|tzw|tj|zob|nr|ul|godz|m\.in)\.)\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])/).filter(Boolean);   // bez dzielenia po skrótach (np., ok., tzw.)
 const kropka = s => /[.!?]$/.test(s) ? s : s + '.';
 const DATA_RE = /\b\d{1,2}\.\d{1,2}\.\d{4}\b|\b(stycz|lut|marc|kwie|maj|czerw|lip|sierp|wrze[sś]|październik|paźdz|listopad|grud)[a-ząćęłńóśźż]*\s+\d{4}\b/i;
@@ -566,18 +576,46 @@ ${analityka}
   {
     const stary = fs.readFileSync('index.html', 'utf8'), STR = window.ILE.STRONY || [];
     const dzialy = CATS.map((n, i) => {
-      const k = KALK.filter(c => c.cat === i), s = STR.filter(x => x.cat === i);
+      const k = KALK.filter(c => c.cat === i && !c.bezListy), s = STR.filter(x => x.cat === i);
       if (!k.length && !s.length) return '';
       return `<section class="card dzk ${DZ[i]}" aria-labelledby="dz${i}"><div class="dzh">${ikona(i)}<h2 id="dz${i}">${esc(n)}</h2><span class="ile">${k.length + s.length}</span></div>
-<ul>${k.map(c => `<li data-s="${esc([c.krot, c.t, c.k, n, ...ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).map(o => o.nr + ' ' + (o.nazwa || ''))].join(' '))}"><a href="${BAZA}/kalkulatory/${c.id}/">${esc(c.krot)}</a>${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</li>`).join('')}${s.map(x => `<li data-s="${esc(x.nazwa + ' ' + (x.szukaj || '') + ' ' + n)}"><a href="${BAZA}${x.href}">${esc(x.nazwa)}</a> <small>${esc(x.tag)}</small></li>`).join('')}</ul></section>`;
+<ul>${k.map(c => `<li data-s="${esc([c.krot, c.t, c.k, n, ...ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).map(o => o.nr + ' ' + (o.nazwa || ''))].join(' '))}"><a href="${BAZA}/kalkulatory/${c.id}/">${esc(c.nazwaListy || c.krot)}</a>${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</li>`).join('')}${s.map(x => `<li data-s="${esc(x.nazwa + ' ' + (x.szukaj || '') + ' ' + n)}"><a href="${BAZA}${x.href}">${esc(x.nazwa)}</a> <small>${esc(x.tag)}</small></li>`).join('')}</ul></section>`;
     }).join('\n');
+    // N194: 3 ostatnie opublikowane odcinki w HTML (widoczne bez JS) – opublikowany = film + godzina publikacji minęła (stan na budowanie; odświeża codzienna przebudowa)
+    const ostatnie = ODCINKI.filter(o => !o.plan && !o.href && o.yt && o.pa && Date.parse(o.pa) <= Date.now()).sort((a, b) => b.nr - a.nr).slice(0, 3).filter(o => KALK.find(k => k.id === o.id));
+    const kafelkiFilmow = ostatnie.map(o => {
+      const c = KALK.find(k => k.id === o.id);
+      let zd = '';   // jedno zdanie z wynikiem: to samo „zdanie wyniku” co na stronie kalkulatora (liczone wspólną funkcją, wartości z przykładu filmu)
+      try { const { r, v } = window.ILE.licz(c), q = window.ILE.zdanie(c, r, v), kw = typeof q.k === 'number' ? window.ILE.zlc(q.k) : (q.k == null ? '' : String(q.k)); zd = [q.a, kw, q.b].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim(); if (zd && !/[.!?]$/.test(zd)) zd += '.'; } catch (e) { zd = ''; }
+      if (!zd) zd = wynikOdc(o);
+      const mini = fs.existsSync(`img/filmy/mini/${o.nr}.webp`) ? `<picture><source type="image/webp" srcset="/img/filmy/mini/${o.nr}.webp?v=n180"><img src="/img/filmy/mini/${o.nr}.png?v=n180" alt="" width="116" height="116" loading="lazy"></picture>` : '';
+      return `<a class="film3" data-nr="${o.nr}" href="${BAZA}/kalkulatory/${c.id}/">${mini}<span><small>Odc. #${o.nr}</small><b>${esc(o.tytul || o.nazwa || c.krot)}</b>${zd ? `<em class="wyn">${esc(zd)}</em>` : ''}</span></a>`;
+    }).join('');
+    // N194: blok sezonowy „Na [miesiąc]” z dane/sezon.json (miesiąc → lista kalkulatorów), bez kodu
+    const SEZ = (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })();
+    const sezonHtml = (() => {
+      if (!SEZ) return '';
+      const [rr, mm] = dataPL(Date.now()).split('-');
+      const s = (SEZ.sezony || {})[`${rr}-${mm}`] || (SEZ.sezony || {})[mm] || SEZ.domyslny;
+      if (!s || !Array.isArray(s.kalkulatory)) return '';
+      const ids = s.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok; }).slice(0, 6);
+      if (ids.length < 2) return '';
+      const kafle = ids.map(id => {
+        const c = KALK.find(k => k.id === id);
+        let w = c.sztxt || '';   // krótki podpis kafelka: sztxt z dane.js albo zdanie wyniku kalkulatora (wspólna funkcja)
+        if (!w) try { const { r, v } = window.ILE.licz(c), q = window.ILE.zdanie(c, r, v), kw = typeof q.k === 'number' ? window.ILE.zlc(q.k) : (q.k == null ? '' : String(q.k)); w = [q.a, kw, q.b].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim(); } catch (e) { w = ''; }
+        return `<a class="sz-k ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${c.id}/"><b>${esc(c.nazwaListy || c.krot)}${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</b>${w ? `<small>${esc(w)}</small>` : ''}</a>`;
+      }).join('');
+      return `<section class="card sezon" aria-labelledby="hsz"><h2 id="hsz">${esc(s.tytul || 'Polecane teraz')}</h2><div class="sz-grid">${kafle}</div></section>`;
+    })();
     zapisz(cel('index.html'), glowa(stary) + `
 <body data-strona="home2" data-baza="${BAZA}">
 ${INTRO}
 ${banerPremium({ baza: BAZA })}
 <main class="col nad szeroka">
 <div class="card szukaj"><label class="sr" for="q">Szukaj rachunku</label><input id="q" type="search" placeholder="Szukaj: np. czajnik, LED, pizza" autocomplete="off"><p class="none" id="none" hidden>Nie mam jeszcze takiego rachunku. Nowe dodaję na bieżąco.</p></div>
-<section class="card" id="nowe" aria-labelledby="hn"><h2 id="hn">Najnowsze filmy</h2><div class="filmy3" id="wall"></div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
+${sezonHtml}
+<section class="card" id="nowe" aria-labelledby="hn"><h2 id="hn">Najnowsze filmy</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
 <div class="dzialy">
 ${dzialy}
 </div>
@@ -588,7 +626,9 @@ ${stopkaN}
 <script src="/dane.js?v=${VER.dane}"></script>
 <script>(function(){var I=window.ILE,B='${BAZA}',w=document.getElementById('wall');if(!I||!w)return;
 var opub=function(o){return!!(o.yt&&o.pa&&Date.now()>=Date.parse(o.pa))};
-I.ODCINKI.filter(function(o){return!o.plan&&!o.href&&opub(o)}).sort(function(a,b){return b.nr-a.nr}).slice(0,3).forEach(function(o){var c=I.KALK.find(function(k){return k.id===o.id});if(!c)return;
+var top3=I.ODCINKI.filter(function(o){return!o.plan&&!o.href&&opub(o)}).sort(function(a,b){return b.nr-a.nr}).slice(0,3);
+if(top3.length&&w.querySelector('a[data-nr="'+top3[0].nr+'"]'))return;w.innerHTML='';
+top3.forEach(function(o){var c=I.KALK.find(function(k){return k.id===o.id});if(!c)return;
 var a=document.createElement('a');a.className='film3';a.href=B+'/kalkulatory/'+c.id+'/';var pc=document.createElement('picture');var so=document.createElement('source');so.type='image/webp';so.srcset='/img/filmy/mini/'+o.nr+'.webp?v=n180';pc.appendChild(so);var im=document.createElement('img');im.src='/img/filmy/mini/'+o.nr+'.png?v=n180';im.alt='';im.width=116;im.height=116;im.loading='lazy';im.onerror=function(){pc.remove()};pc.appendChild(im);a.appendChild(pc);
 var t=document.createElement('span');var s=document.createElement('small');s.textContent='#'+o.nr;var b=document.createElement('b');b.textContent=o.tytul||o.nazwa||c.krot;t.appendChild(s);t.appendChild(b);a.appendChild(t);w.appendChild(a)})})();
 (function(){var q=document.getElementById('q');if(!q)return;var norm=function(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l')};

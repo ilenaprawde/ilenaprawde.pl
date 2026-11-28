@@ -1,0 +1,50 @@
+{
+ "_info": "N194: blok „Na [miesiąc]” pod wyszukiwarką na stronie głównej. Zmieniasz bez kodu: sezony.<MM> (albo <RRRR-MM> – ma pierwszeństwo) = tytuł + lista id kalkulatorów (z dane.js), kolejność = kolejność kafelków (2–6). Brak wpisu na bieżący miesiąc → „domyslny”. Strona przebudowuje się codziennie ok. 6:20 PL (workflow przebudowa), więc nowy miesiąc zmienia blok sam; po zmianie pliku: node zbuduj.js i push. Od 28.11.2026 w listopadzie pokazujemy już blok „Na grudzień” (wpis „11”).",
+ "sezony": {
+  "12": {
+   "tytul": "Na grudzień",
+   "kalkulatory": [
+    "lampki",
+    "choinka",
+    "obnizka",
+    "cena-jednostkowa"
+   ]
+  },
+  "01": {
+   "tytul": "Na styczeń",
+   "kalkulatory": [
+    "lodowka",
+    "dojazd",
+    "sto-km",
+    "abonament"
+   ]
+  },
+  "02": {
+   "tytul": "Na luty",
+   "kalkulatory": [
+    "ogrzewanie",
+    "stopien",
+    "pralka",
+    "suszarka"
+   ]
+  },
+  "11": {
+   "tytul": "Na grudzień",
+   "kalkulatory": [
+    "lampki",
+    "choinka",
+    "obnizka",
+    "cena-jednostkowa"
+   ]
+  }
+ },
+ "domyslny": {
+  "tytul": "Polecane teraz",
+  "kalkulatory": [
+   "czajnik",
+   "pralka",
+   "led",
+   "cena-jednostkowa"
+  ]
+ }
+}

@@ -442,3 +442,12 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .nowe{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FFE04A;color:#0F1115;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .tabela td.n3{text-align:left;font-weight:600;white-space:normal}
 .tabela td:nth-child(2){white-space:normal}
+
+/* N194: wynik w kafelku filmu, blok sezonowy „Na [miesiąc]” */
+.film3 .wyn{display:block;font-style:normal;font-size:13px;line-height:1.35;color:var(--mut);margin-top:4px}
+.sezon h2{text-align:left;font-size:19px;margin:0 0 12px}
+.sz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:720px){.sz-grid{grid-template-columns:repeat(4,1fr)}}
+.sz-k{display:flex;flex-direction:column;gap:4px;justify-content:space-between;min-height:84px;padding:12px 12px 10px;border-radius:14px;background:#FBF9F3;border:1px solid var(--linia);border-top:4px solid var(--akc);text-decoration:none;color:var(--tekst)}
+.sz-k b{font-size:15px;line-height:1.25}.sz-k small{font-size:12.5px;color:var(--mut)}
+.sz-k:hover{background:#fff;box-shadow:var(--cien)}.sz-k:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
