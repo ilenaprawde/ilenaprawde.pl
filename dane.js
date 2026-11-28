@@ -157,8 +157,9 @@ const KALK=[
   if(!(v.pr>0&&v.pn>0))return{l:[],sk:'PRAWDZIWY RABAT',sv:0,svt:'–',pod:UO};
   if(v.pn>v.pr)return{l:[],sk:'SPRAWDŹ CENY',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Sprawdź ceny – najniższa z 30 dni nie może być wyższa niż cena przed promocją.'};
   const l=[['Reklamowany rabat'+za,rab(d1,v.pr)],['Prawdziwy rabat'+za,rab(d2,v.pn)]];
-  if(d2<=0)return{l,sk:'PRAWDZIWY RABAT'+za,sv:0,svt:d2<0?rab(d2,v.pn):'0%',kol:'red',podKol:'red',pod:d2<0?'To nie jest obniżka: w ostatnich 30 dniach było taniej o '+zk(-d2*n)+'.':'To nie jest obniżka: w ostatnich 30 dniach cena była taka sama.'};
-  return{l,sk:'PRAWDZIWY RABAT'+za,sv:d2*n,svt:rab(d2,v.pn),kol:'green',pod:UO}},
+  const rek=d1>0?'Reklamowane −'+Math.round(d1/v.pr*100)+'%':null,zb=n>1?za.trim():'';   // zdanie zrozumiałe bez kontekstu (N194b): reklamowany rabat vs rabat wobec najniższej ceny z 30 dni
+  if(d2<=0)return{z:{a:(rek?rek+', a':'To nie jest obniżka –')+(d2<0?' w ostatnich 30 dniach było taniej o':' w ostatnich 30 dniach cena była taka sama:'),k:d2<0?zk(-d2*n):'0%',b:zb,kol:'red',p:''},l,sk:'PRAWDZIWY RABAT'+za,sv:0,svt:d2<0?rab(d2,v.pn):'0%',kol:'red',podKol:'red',pod:d2<0?'To nie jest obniżka: w ostatnich 30 dniach było taniej o '+zk(-d2*n)+'.':'To nie jest obniżka: w ostatnich 30 dniach cena była taka sama.'};
+  return{z:rek?{a:rek+', a wobec najniższej ceny z 30 dni to'+(d2/v.pn<0.7*d1/v.pr?' tylko':''),k:'−'+f1(d2/v.pn*100)+'% ('+zk(d2*n)+')',b:zb,kol:'green',p:''}:null,l,sk:'PRAWDZIWY RABAT'+za,sv:d2*n,svt:rab(d2,v.pn),kol:'green',pod:UO}},
  w:'reklamowany rabat = (cena przed − cena promocyjna) ÷ cena przed × 100; prawdziwy rabat = (najniższa z 30 dni − cena promocyjna) ÷ najniższa z 30 dni × 100; kwoty rabatu × liczba sztuk',
  s:'Przykłady z Black Friday 2025 ze sklepów internetowych: obudowa komputera 369 → 189 zł (najniższa z 30 dni 199 zł), telewizor 4799 → 3999 zł (najniższa z 30 dni 4499 zł). Od 1.01.2023 przy obniżce sklep musi podać najniższą cenę z 30 dni przed obniżką (dyrektywa Omnibus, UOKiK). To nie jest porada.'},
 {id:'stopien',krot:'1°C mniej w domu',st:"O ile mniej za ogrzewanie przy 1°C niżej",faq:[["Skąd reguła 6% na każdy stopień?","To reguła orientacyjna: KAPE, Viessmann i BSM podają 6%, kb.pl i globenergia 5–8%, Danfoss 5%. Wynik zależy od domu, więc wpisz własny procent."]],cat:1,nr:15,t:'1°C mniej w domu: ile oszczędzasz w sezonie',k:'temperatura obniżka stopień 1°C ogrzewanie kaloryfer termostat oszczędność sezon grzewczy dom ciepło',
@@ -400,7 +401,7 @@ const ZDANIA={
  lampki:r=>ZD('Lampki kosztują',r.sv,'za sezon'),
  airfryer:r=>/DROŻSZY/.test(r.sk)?ZD('Airfryer kosztuje',r.sv,'więcej rocznie','red'):ZD('Z airfryerem zaoszczędzisz',r.sv,'rocznie','green','w porównaniu z piekarnikiem'),
  choinka:r=>/^SZTUCZNA/.test(r.sk)?ZD('Sztuczna choinka wyjdzie',r.sv,'taniej '+okresSk(r),'green'):ZD('Żywa choinka wyjdzie',r.sv,'taniej '+okresSk(r),'green'),
- obnizka:r=>/^PRAWDZIWY RABAT/.test(r.sk)?ZD('Prawdziwy rabat to',r.svt,'','green','a nie ten z przekreślonej ceny'):null,
+ obnizka:r=>r.z||(/^PRAWDZIWY RABAT/.test(r.sk)?ZD('Prawdziwy rabat to',r.svt,'','green','a nie ten z przekreślonej ceny'):null),
  stopien:r=>/OSZCZ/.test(r.sk)?ZD('Zaoszczędzisz',r.sv,'za sezon grzewczy','green'):/WZROST/.test(r.sk)?ZD('Zapłacisz',r.sv,'więcej za sezon grzewczy','red'):null,
  gwarancja:r=>/^SKŁADKA/.test(r.sk)?ZD('Przedłużona gwarancja kosztuje',r.sv,r.sk.replace(/^SKŁADKA ?/,'').toLowerCase()):null,
  dostawa:r=>r.sk==='PRZEPŁACASZ'?ZD('Dorzucając do darmowej dostawy, przepłacasz',r.sv,'','red'):r.sk==='OSZCZĘDZASZ'?ZD('Dorzucając do darmowej dostawy, oszczędzasz',r.sv,'','green'):r.sk==='DOSTAWA'?ZD('Masz już',null,'darmową dostawę','green'):null,
