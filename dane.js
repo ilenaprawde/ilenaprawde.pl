@@ -405,5 +405,18 @@ const PRZYKLADY={
  'abonament':{t:'Przykład z odc. #8: Play Oferta S i Virgin Mobile S – ceny po rabatach za e-fakturę i zgody ({data}).',d:'24.11.2026'}
 };
 KALK.forEach(c=>{if(PRZYKLADY[c.id])c.prz=PRZYKLADY[c.id]});
-window.ILE={PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs};
+// N185: wspólne funkcje – używane przez app.js/nowy.js w przeglądarce ORAZ przez prerender (zbuduj.js → prerender.js), więc wynik w HTML = wynik po JS
+const LISTA_DOMYSLNA=[{nm:'Lampki',w:'27,7',n:'1',h:'24',o:'0'}];
+const widoczne=(x,v)=>{if(!x.gdy)return true;return x.gdy.split('&').every(g=>{const [k,w]=g.split('=');return w===undefined?!!v[k]:String(v[k])===w})};   // 'a=1&b=2' = oba warunki
+const wartosciDomyslne=(c,zm)=>{const v={};c.in.forEach(x=>{v[x.id]=x.chk?(x.v==='1'?1:0):num(zm&&zm[x.id]!=null?zm[x.id]:x.v)});
+ c.in.forEach(x=>{if(!widoczne(x,v))v[x.id]=num(x.v)});
+ if(c.lista)v.items=LISTA_DOMYSLNA.map(z=>({nm:z.nm,w:num(z.w),n:num(z.n),h:num(z.h),o:z.o==='1'}));
+ return v};
+const licz=(c,zm)=>{const v=wartosciDomyslne(c,zm);return{v,r:c.f(v)}};
+const zlc=v => (Math.abs(v) < 9.995 && v !== 0 ? Math.abs(v).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(Math.abs(v)).toLocaleString('pl-PL', { useGrouping: true })).replace(/ /g, ' ') + ' zł';
+const zdanie=(c,r,v)=>{let z=null;try{z=c.zd?c.zd(r,v):null}catch(e){z=null}if(!z)z={a:'',k:r.svt||(r.sv!=null?r.sv:''),b:String(r.sk||'').toLowerCase(),kol:r.kol||'',p:''};return z};
+const RE_DATA_CEN=/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
+const przykladTekst=c=>{const dc=(RE_DATA_CEN.exec(c.s||'')||[])[1]||c.prz.d;const g12=KALK.find(k=>k.id==='g12'),dp=((g12&&RE_DATA_CEN.exec(g12.s||''))||[])[1]||'25.11.2026';
+ return c.prz.t.replace('{data}',dc).replace('{prad}',(PRAD&&PRAD.v)||'').replace('{data_pradu}',dp)};
+window.ILE={PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst};
 })();

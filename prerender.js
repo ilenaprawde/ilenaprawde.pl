@@ -1,0 +1,80 @@
+// Ile Naprawdę – prerender stron kalkulatorów (N185): wynik, zdanie wyniku, paragon, przykład, tabela wariantów, źródła i „Powiązane” już w HTML
+// (bez JavaScriptu). Liczy TĄ SAMĄ funkcją co przeglądarka: c.f z dane.js (ILE.licz → wartości domyślne jak w app.js). Używa zbuduj.js.
+'use strict';
+const WARIANTY = {   // 2–4 warianty dobrane do kalkulatora (nadpisują pola; reszta = wartości domyślne z przykładem); jeśli kalkulator ma `pre` – bierzemy je
+  pralka: [['2 prania w tygodniu', { tyg: '2' }], ['4 prania w tygodniu (przykład)', {}], ['7 prań w tygodniu', { tyg: '7' }]],
+  suszarka: [['2 prania w tygodniu', { tyg: '2' }], ['4 prania w tygodniu (przykład)', {}], ['7 prań w tygodniu', { tyg: '7' }]],
+  g12: [['20% prądu w tańszych godzinach', { pr: '20' }], ['40% (przykład)', {}], ['60% prądu w tańszych godzinach', { pr: '60' }]],
+  led: [['1 godzina dziennie', { h: '1' }], ['3 godziny dziennie (przykład)', {}], ['6 godzin dziennie', { h: '6' }]],
+  lodowka: [['nowa lodówka za 2 000 zł', { c: '2000' }], ['za 3 099 zł (przykład)', {}], ['za 4 500 zł', { c: '4500' }]],
+  telefon: [['ładowanie co 2 dni', { d: '0,5' }], ['1 ładowanie dziennie (przykład)', {}], ['2 ładowania dziennie', { d: '2' }]],
+  ogrzewanie: [['dom 10 000 kWh ciepła rocznie', { q: '10000' }], ['15 000 kWh (przykład)', {}], ['20 000 kWh ciepła rocznie', { q: '20000' }]],
+  lampki: [['6 godzin dziennie', { x: '6' }], ['12 godzin dziennie', { x: '12' }], ['całą dobę (24 h)', { x: '24' }]],
+  airfryer: [['2 razy w tygodniu', { n: '2' }], ['4 razy w tygodniu (przykład)', {}], ['7 razy w tygodniu', { n: '7' }]],
+  stopien: [['21°C zamiast 22°C', { tp: '21' }], ['20°C (przykład)', {}], ['19°C', { tp: '19' }]],
+  gwarancja: [['sprzęt za 1 000 zł', { c: '1000' }], ['za 2 000 zł (przykład)', {}], ['za 4 000 zł', { c: '4000' }]],
+  dostawa: [['koszyk 30 zł', { k: '30' }], ['koszyk 60 zł (przykład)', {}], ['koszyk 90 zł', { k: '90' }]],
+  streaming: [['tylko Netflix', { hb: '0', di: '0', pr: '0' }], ['Netflix + HBO Max', { di: '0', pr: '0' }], ['4 serwisy (przykład)', {}]],
+  dojazd: [['2 przejazdy dziennie', { k: '2' }], ['4 przejazdy dziennie (przykład)', {}], ['6 przejazdów dziennie', { k: '6' }]],
+  'sto-km': [['10 000 km rocznie', { km: '10000' }], ['15 000 km (przykład)', {}], ['30 000 km rocznie', { km: '30000' }]],
+  lpg: [['10 000 km rocznie', { km: '10000' }], ['15 000 km (przykład)', {}], ['30 000 km rocznie', { km: '30000' }]],
+  'auto-czy-bilet': [['300 km w miesiącu', { km: '300' }], ['500 km (przykład)', {}], ['1 000 km w miesiącu', { km: '1000' }]],
+  podroz: [['1 dorosły', { dd: '1', dz: '0' }], ['2 dorosłych + 2 dzieci (przykład)', {}], ['4 dorosłych', { dd: '4', dz: '0' }]],
+  'allegro-smart': [['6 paczek w roku', { n: '6' }], ['12 paczek (przykład)', {}], ['24 paczki w roku', { n: '24' }]],
+  pizza: [['1 raz w miesiącu', { n: '1' }], ['2 razy w miesiącu', { n: '2' }], ['4 razy w miesiącu', { n: '4' }]],
+  opakowanie: [['180 sztuk w roku', { z: '180' }], ['365 sztuk (przykład)', {}], ['730 sztuk w roku', { z: '730' }]],
+  'lek-dawka': [['6 tabletek', { k: '6' }], ['12 tabletek (przykład)', {}], ['24 tabletki', { k: '24' }]]
+};
+
+const html = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const DOMENA = /\b((?:[a-z0-9][a-z0-9-]*\.)+(?:com\.pl|info\.pl|pl|com|eu|org))\b(?:\/[\w./-]*)?/gi;
+
+function linkuj(t) {   // domeny źródeł (np. selectra.pl, mediamarkt.pl) → linki; reszta tekstu bez zmian
+  let out = '', i = 0, m;
+  DOMENA.lastIndex = 0;
+  while ((m = DOMENA.exec(t))) {
+    out += html(t.slice(i, m.index));
+    const dom = m[1].toLowerCase();
+    out += `<a href="https://${html(dom)}/" target="_blank" rel="noopener nofollow">${html(m[0])}</a>`;
+    i = m.index + m[0].length;
+  }
+  return out + html(t.slice(i));
+}
+
+module.exports = function prerender(c, { I, opub, baza = '' }) {
+  const { licz, zdanie, zlc, zl, przykladTekst, KALK, ODCINKI, CATS } = I;
+  const { v, r } = licz(c);
+  const z = zdanie(c, r, v);
+  const kwTxt = typeof z.k === 'number' ? zlc(z.k) : (z.k != null ? String(z.k) : '');
+  const zd = `<p class="zd${z.k == null ? ' bez' : ''}" id="zd"><span id="za">${html(z.a)}</span> <b class="kw${z.kol ? ' k-' + z.kol : ''}" id="kw"${z.k == null ? ' hidden' : ''}>${html(kwTxt)}</b> <span id="zb">${html(z.b)}</span></p><p class="pod" id="zp"${z.p ? '' : ' hidden'}>${html(z.p || '')}</p>`;
+  const sv = r.svt || zl(r.sv);
+  const cl = r.l.map(([a, b, m]) => `<div class="line"><span class="l">${html(a)}</span><span class="fill"></span><span class="r">${html(b)}${m ? `<small class="sub">${html(m)}</small>` : ''}</span></div>`).join('');
+  const psuma = `<span class="l">${html(r.sk || '')}</span><span class="fill"></span><span class="r">${html(sv)}</span>`;
+  const przyk = c.prz ? przykladTekst(c) + ' Wpisz swoje.' : '';
+
+  // tabela wariantów: `pre` kalkulatora (gdy nie jest listą) albo lista dobrana powyżej
+  const warianty = (c.pre && !c.lista) ? c.pre.map(([l, s]) => [l.replace(/^Wstaw przykład:\s*/, ''), s]) : (WARIANTY[c.id] || []);
+  const wiersze = [];
+  warianty.forEach(([l, s]) => { try { const rr = licz(c, s).r; if (rr && (rr.svt || Number.isFinite(rr.sv))) wiersze.push([l, rr.svt || zl(rr.sv)]); } catch (e) { /* wariant poza zakresem – pomijamy */ } });
+  const kol = String(r.sk || 'Wynik').toLowerCase().replace(/^./, x => x.toUpperCase());
+  const tabela = wiersze.length >= 2 ? `<section class="card tabela" aria-labelledby="ht"><h2 id="ht">Przykładowe warianty</h2>
+<table><thead><tr><th scope="col">Wariant</th><th scope="col">${html(kol)}</th></tr></thead><tbody>
+${wiersze.map(([l, w]) => `<tr><th scope="row">${html(l)}</th><td>${html(w)}</td></tr>`).join('\n')}
+</tbody></table><p class="small">Pozostałe wartości jak w przykładzie powyżej; w kalkulatorze wpiszesz swoje.</p></section>` : '';
+
+  // źródła: zdania z c.s, domeny jako linki
+  const zdania = String(c.s || '').split(/(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ0-9])/).map(x => x.trim()).filter(Boolean);
+  const domenyC = new Set((String(c.s || '').match(DOMENA) || []).map(x => x.toLowerCase().replace(/\/.*$/, '')));
+  const domenyP = [...new Set((String(przyk).match(DOMENA) || []).map(x => x.toLowerCase().replace(/\/.*$/, '')))].filter(x => !domenyC.has(x));
+  const dodatkowe = domenyP.length ? `<li>Źródła przykładu: ${domenyP.map(d => `<a href="https://${html(d)}/" target="_blank" rel="noopener nofollow">${html(d)}</a>`).join(', ')}.</li>` : '';
+  const zrodla = (zdania.length || dodatkowe) ? `<ul class="zrodla">${zdania.map(x => `<li>${linkuj(x)}</li>`).join('')}${dodatkowe}</ul>` : '';
+
+  // powiązane: 4 kalkulatory, najpierw z tego samego działu; numer odcinka tylko dla już opublikowanych
+  const inne = KALK.filter(x => x.id !== c.id).sort((a, b) => (b.cat === c.cat) - (a.cat === c.cat)).slice(0, 4);
+  const mini = inne.map(x => {
+    const ee = ODCINKI.filter(o => o.id === x.id && opub(o)).map(o => o.nr).sort((p, q) => q - p)[0];
+    return `<a href="${baza}/kalkulatory/${x.id}/"><small>${ee ? '#' + ee + ' · ' : ''}${html(CATS[x.cat])}</small><p>${html(x.krot)}</p></a>`;
+  }).join('');
+
+  return { zd, sk: html(r.sk || 'SUMA'), sv: html(sv), cl, psuma, przyk: html(przyk), tabela, zrodla, mini, wynik: { sk: r.sk, sv, kw: kwTxt } };
+};

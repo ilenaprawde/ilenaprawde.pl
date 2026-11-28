@@ -12,11 +12,12 @@ const ORIGIN = 'https://ilenaprawde.pl';
 const crypto = require('crypto');
 const V = f => crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);   // znacznik wersji w adresach plików (omija stare pamięci podręczne)
 const VER = { css: V('strona.css'), dane: V('dane.js'), app: V('app.js'), ab: V('abonamenty.js') };
-const BEACON = `<!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->`;
+const BEACON = `<!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}try{var q=location.search,ls=window.localStorage,cicho=/[?&]nieliczmnie=cicho(&|$)/.test(q),stop=/[?&]nieliczmnie(=|&|$)/.test(q),wroc=/[?&]liczmnie(=|&|$)/.test(q);function msg(t){if(cicho)return;var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;background:#0F1115;color:#F4EFE3;font:600 14px system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 4px 18px #0006;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}if(wroc){try{ls.removeItem('nie_licz')}catch(e){}msg('Ta przeglądarka jest znów liczona w statystykach.')}else if(stop){try{ls.setItem('nie_licz','1')}catch(e){}msg('Ta przeglądarka nie jest liczona w statystykach.');return}else if(ls.getItem('nie_licz')==='1')return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- SEO podstron kalkulatorów (N101): tytuł, opis, „Jak liczymy”, „Pytania”, JSON-LD, okładka OG, lastmod ----------
 const { execFileSync } = require('child_process');
+const prerender = require('./prerender.js');   // N185
 try { const o = execFileSync('python', ['ogobrazy.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/^og /m.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: ogobrazy.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
 // N178: miniaturki odcinków (sam paragon, bez beżowego blatu) – tylko brakujące/starsze od okładki; bez Pythona/Pillow pomija
 try { const o = execFileSync('python', ['miniatury.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/miniatur: [1-9]/.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: miniatury.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
@@ -506,7 +507,7 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
 
   // ---- A. kalkulatory ----
   KALK.forEach(c => {
-    const stary = fs.readFileSync(`kalkulatory/${c.id}/index.html`, 'utf8'), seo = seoKalk(c);
+    const stary = fs.readFileSync(`kalkulatory/${c.id}/index.html`, 'utf8'), seo = seoKalk(c), PR = prerender(c, { I: window.ILE, opub: o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now()), baza: BAZA });   // N185
     const lk = c.lk ? `<a class="cta" href="${BAZA}${c.lk[0]}">${esc(c.lk[1])}</a>` : '';
     zapisz(cel(`kalkulatory/${c.id}/index.html`), glowa(stary) + `
 <body data-strona="kalk" data-id="${c.id}" data-baza="${BAZA}" class="${DZ[c.cat]}">
@@ -518,10 +519,10 @@ ${banerPremium({ kalk: c, baza: BAZA })}
  <h1 id="h1">${esc(c.h1 || c.st || c.t)}</h1>
  <p class="pyt">${esc(c.i)}</p>
  <p class="ktag" id="ktag"></p>
- <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za"></span> <b class="kw" id="kw">–</b> <span id="zb"></span></p><p class="pod" id="zp" hidden></p>
-  <div class="sum sr"><span class="k" id="sk">SUMA</span><span class="v" id="sv">–</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
+ <div class="wynik" id="wynik" aria-live="polite">${PR.zd}
+  <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk"></p>
+ <p class="przyk" id="przyk">${PR.przyk}</p>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -530,14 +531,15 @@ ${banerPremium({ kalk: c, baza: BAZA })}
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
  <div class="wyl-in">
-  <div class="paragon"><div class="ph">ILE NAPRAWDĘ<small>paragon z liczenia</small></div><div id="cl"></div><div class="line psuma" id="psuma"></div></div>
+  <div class="paragon"><div class="ph">ILE NAPRAWDĘ<small>paragon z liczenia</small></div><div id="cl">${PR.cl}</div><div class="line psuma" id="psuma">${PR.psuma}</div></div>
   <div id="bars" hidden></div>
   <h3>Wzór</h3><p class="mono-s" id="cw"></p>
-  <h3>Źródła</h3><p class="mono-s" id="cs"></p>
+  <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1">${PR.zrodla}</div>
   ${seo.jak.length ? `<h3>Jak liczymy</h3><p class="mono-s">${seo.jak.map(esc).join(' ')}</p>` : ''}
   <p class="spr" id="csd" hidden></p>
  </div>
 </details>
+${PR.tabela}
 ${lk}
 <div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button><div class="msg" id="msg" role="status"></div></div>
 <section class="filmy" id="filmy" aria-label="Film"></section>
@@ -545,7 +547,7 @@ ${seo.faq.length ? `<section class="card faq" aria-labelledby="hf">
  <h2 id="hf">Pytania</h2>
 ${seo.faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </section>` : ''}
-<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Powiązane</h2><div class="mini" id="mini"></div></section>
+<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Powiązane</h2><div class="mini" id="mini">${PR.mini}</div></section>
 ${FORMULARZ}
 ${stopkaN}
 </main>
@@ -692,12 +694,22 @@ ${analityka}
 const dzis = dataPL(Date.now());
 const kurls = KALK.map(c => { const u = `${ORIGIN}/kalkulatory/${c.id}/`; return [u, lastmodKalk(c, u) || staraMapa[u] || dzis]; });
 const naj = kurls.map(x => x[1]).sort().pop();
-const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/promocje_pizza.json'],['/prywatnosc/', 'prywatnosc.html'], ['/regulamin/', 'regulamin.html']]
+const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/promocje_pizza.json']]
   .map(([p, f]) => { const u = ORIGIN + p; return [u, (PLYTKI ? null : plikData(f)) || staraMapa[u] || dzis]; });
 const urls = [[ORIGIN + '/', naj], ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : [])];
+// N185: wpisy wideo (video sitemap) – tylko OPUBLIKOWANE odcinki (film + data publikacji minęła), przy stronie kalkulatora odcinka
+const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+let LICZBA_WIDEO = 0;
+const wideoDla = c => ODCINKI.filter(o => o.id === c.id && !o.plan && o.yt && o.pa && Date.parse(o.pa) <= Date.now()).sort((a, b) => a.nr - b.nr).map(o => {
+  const mini = fs.existsSync(`img/filmy/${o.nr}.jpg`) ? `${ORIGIN}/img/filmy/${o.nr}.jpg` : null;
+  if (!mini) return '';
+  LICZBA_WIDEO++;
+  return `\n<video:video><video:thumbnail_loc>${mini}</video:thumbnail_loc><video:title>${xml((o.tytul || o.nazwa || c.krot).slice(0, 100))}</video:title><video:description>${xml((`${o.nazwa || o.tytul || c.krot}. ${c.st || ''}.`).slice(0, 2000))}</video:description><video:player_loc>https://www.youtube.com/embed/${o.yt}</video:player_loc><video:publication_date>${new Date(Date.parse(o.pa)).toISOString().slice(0, 19)}+00:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>`;
+}).join('');
+const wideoPo = {}; KALK.forEach(c => { wideoPo[`${ORIGIN}/kalkulatory/${c.id}/`] = wideoDla(c); });
 zapisz('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, d]) => `<url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+${urls.map(([u, d]) => `<url><loc>${u}</loc><lastmod>${d}</lastmod>${wideoPo[u] || ''}</url>`).join('\n')}
 </urlset>
 `);
 zapisz('robots.txt', `User-agent: *
@@ -706,4 +718,5 @@ Allow: /
 Sitemap: ${ORIGIN}/sitemap.xml
 `);
 
+console.log('Sitemap: ' + urls.length + ' adresów, ' + LICZBA_WIDEO + ' wpisów wideo');
 console.log('Wygenerowano ' + wyniki.length + ' plików:\n' + wyniki.join('\n'));

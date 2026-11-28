@@ -25,7 +25,7 @@
 <meta name="twitter:image:alt" content="Ile naprawdę kosztuje 1°C mniej w domu? – kalkulator, ilenaprawde.pl">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ile Naprawdę","item":"https://ilenaprawde.pl/"},{"@type":"ListItem","position":2,"name":"1°C mniej w domu","item":"https://ilenaprawde.pl/kalkulatory/stopien/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Skąd reguła 6% na każdy stopień?","acceptedAnswer":{"@type":"Answer","text":"To reguła orientacyjna: KAPE, Viessmann i BSM podają 6%, kb.pl i globenergia 5–8%, Danfoss 5%. Wynik zależy od domu, więc wpisz własny procent."}},{"@type":"Question","name":"Ile wyszło w filmie #15?","acceptedAnswer":{"@type":"Answer","text":"Różnica: −294 zł / sezon (−6%) – mniej w sezonie za 1°C. Tyle wychodzi przy przykładowych danych z filmu. Wpisz swoje liczby w kalkulatorze, żeby policzyć własny wynik."}},{"@type":"Question","name":"Jak to policzyć samemu?","acceptedAnswer":{"@type":"Answer","text":"Wzór: zmiana kosztu = roczny koszt ogrzewania × min(1; (temperatura teraz − temperatura po zmianie) × oszczędność na 1°C ÷ 100); za 1°C = koszt × oszczędność na 1°C ÷ 100."}},{"@type":"Question","name":"Skąd są liczby?","acceptedAnswer":{"@type":"Answer","text":"Przykład: dom na gaz, 15 000 kWh ciepła rocznie, gaz 0,31 zł/kWh z dystrybucją, sprawność kotła 95%: 15 000 × 0,31 ÷ 0,95 = 4894,74 zł (te same założenia co w #7). 1°C ≈ 6% to reguła orientacyjna: KAPE, Viessmann i BSM podają 6%, kb.pl i globenergia 5–8%, Danfoss 5%; fizycznie w sezonie jest średnio ok. 18°C różnicy między wnętrzem a zewnętrzem, więc 1°C to ok. 1/18, czyli ok. 5,6% ciepła. Bardziej oszczędzasz w dobrze ocieplonym domu niż w starym. Nie dotyczy mieszkań bez podzielników – tam rachunek zależy od rozliczenia spółdzielni. Poniżej 16°C łatwo o wilgoć i pleśń (poradniki gmin, Viessmann)."}}]},{"@type":"VideoObject","name":"Ile daje 1°C mniej w domu? (294 zł)","description":"1°C mniej w domu: oszczędność: mniej w sezonie za 1°C. Ile rocznie oszczędzasz, obniżając temperaturę w domu? Wpisz roczny koszt ogrzewania i temperaturę przed zmianą i po niej.","thumbnailUrl":"https://ilenaprawde.pl/img/filmy/15.jpg","uploadDate":"2026-11-25T19:00:00+01:00","contentUrl":"https://www.youtube.com/watch?v=e1-Py2yQLH0","embedUrl":"https://www.youtube.com/embed/e1-Py2yQLH0"}]}</script>
 <meta name="theme-color" content="#0F1115">
-<link rel="stylesheet" href="/proba.css?v=72eedcbf">
+<link rel="stylesheet" href="/proba.css?v=87d77421">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="stopien" data-baza="" class="dz-dom">
@@ -62,10 +62,10 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <h1 id="h1">O ile mniej za ogrzewanie przy 1°C niżej</h1>
  <p class="pyt">Ile rocznie oszczędzasz, obniżając temperaturę w domu? Wpisz roczny koszt ogrzewania i temperaturę przed zmianą i po niej.</p>
  <p class="ktag" id="ktag"></p>
- <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za"></span> <b class="kw" id="kw">–</b> <span id="zb"></span></p><p class="pod" id="zp" hidden></p>
-  <div class="sum sr"><span class="k" id="sk">SUMA</span><span class="v" id="sv">–</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
+ <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">Zaoszczędzisz</span> <b class="kw k-green" id="kw">587 zł</b> <span id="zb">za sezon grzewczy</span></p><p class="pod" id="zp" hidden></p>
+  <div class="sum sr"><span class="k" id="sk">OSZCZĘDNOŚĆ/SEZON</span><span class="v" id="sv">−587,40 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk"></p>
+ <p class="przyk" id="przyk">Przykład z odc. #15: dom na gaz, 15 000 kWh ciepła (jak w #7) – 4895 zł rocznie; 1°C ≈ 6% (KAPE, Viessmann). Wpisz swoje.</p>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -74,14 +74,20 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
  <div class="wyl-in">
-  <div class="paragon"><div class="ph">ILE NAPRAWDĘ<small>paragon z liczenia</small></div><div id="cl"></div><div class="line psuma" id="psuma"></div></div>
+  <div class="paragon"><div class="ph">ILE NAPRAWDĘ<small>paragon z liczenia</small></div><div id="cl"><div class="line"><span class="l">Różnica temperatur</span><span class="fill"></span><span class="r">2°C</span></div><div class="line"><span class="l">Zmiana kosztu za 1°C</span><span class="fill"></span><span class="r">293,70 zł</span></div></div><div class="line psuma" id="psuma"><span class="l">OSZCZĘDNOŚĆ/SEZON</span><span class="fill"></span><span class="r">−587,40 zł</span></div></div>
   <div id="bars" hidden></div>
   <h3>Wzór</h3><p class="mono-s" id="cw"></p>
-  <h3>Źródła</h3><p class="mono-s" id="cs"></p>
+  <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1"><ul class="zrodla"><li>Przykład: dom na gaz, 15 000 kWh ciepła rocznie, gaz 0,31 zł/kWh z dystrybucją, sprawność kotła 95%: 15 000 × 0,31 ÷ 0,95 = 4894,74 zł (te same założenia co w #7).</li><li>1°C ≈ 6% to reguła orientacyjna: KAPE, Viessmann i BSM podają 6%, <a href="https://kb.pl/" target="_blank" rel="noopener nofollow">kb.pl</a> i globenergia 5–8%, Danfoss 5%; fizycznie w sezonie jest średnio ok.</li><li>18°C różnicy między wnętrzem a zewnętrzem, więc 1°C to ok.</li><li>1/18, czyli ok.</li><li>5,6% ciepła.</li><li>Bardziej oszczędzasz w dobrze ocieplonym domu niż w starym.</li><li>Nie dotyczy mieszkań bez podzielników – tam rachunek zależy od rozliczenia spółdzielni.</li><li>Poniżej 16°C łatwo o wilgoć i pleśń (poradniki gmin, Viessmann).</li><li>To nie jest porada.</li></ul></div>
   <h3>Jak liczymy</h3><p class="mono-s">Liczymy wzorem: zmiana kosztu = roczny koszt ogrzewania × min(1; (temperatura teraz − temperatura po zmianie) × oszczędność na 1°C ÷ 100); za 1°C = koszt × oszczędność na 1°C ÷ 100. Wartości domyślne (przykład do podmiany): roczny koszt ogrzewania 4895 zł, temperatura teraz 22 °C, temperatura po zmianie 20 °C, oszczędność na 1°c 6 %. Przykład: dom na gaz, 15 000 kWh ciepła rocznie, gaz 0,31 zł/kWh z dystrybucją, sprawność kotła 95%: 15 000 × 0,31 ÷ 0,95 = 4894,74 zł (te same założenia co w #7). 1°C ≈ 6% to reguła orientacyjna: KAPE, Viessmann i BSM podają 6%, kb.pl i globenergia 5–8%, Danfoss 5%; fizycznie w sezonie jest średnio ok. 18°C różnicy między wnętrzem a zewnętrzem, więc 1°C to ok. 1/18, czyli ok. 5,6% ciepła. Bardziej oszczędzasz w dobrze ocieplonym domu niż w starym.</p>
   <p class="spr" id="csd" hidden></p>
  </div>
 </details>
+<section class="card tabela" aria-labelledby="ht"><h2 id="ht">Przykładowe warianty</h2>
+<table><thead><tr><th scope="col">Wariant</th><th scope="col">Oszczędność/sezon</th></tr></thead><tbody>
+<tr><th scope="row">21°C zamiast 22°C</th><td>−293,70 zł</td></tr>
+<tr><th scope="row">20°C (przykład)</th><td>−587,40 zł</td></tr>
+<tr><th scope="row">19°C</th><td>−881,10 zł</td></tr>
+</tbody></table><p class="small">Pozostałe wartości jak w przykładzie powyżej; w kalkulatorze wpiszesz swoje.</p></section>
 
 <div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button><div class="msg" id="msg" role="status"></div></div>
 <section class="filmy" id="filmy" aria-label="Film"></section>
@@ -92,7 +98,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <details><summary>Jak to policzyć samemu?</summary><p>Wzór: zmiana kosztu = roczny koszt ogrzewania × min(1; (temperatura teraz − temperatura po zmianie) × oszczędność na 1°C ÷ 100); za 1°C = koszt × oszczędność na 1°C ÷ 100.</p></details>
  <details><summary>Skąd są liczby?</summary><p>Przykład: dom na gaz, 15 000 kWh ciepła rocznie, gaz 0,31 zł/kWh z dystrybucją, sprawność kotła 95%: 15 000 × 0,31 ÷ 0,95 = 4894,74 zł (te same założenia co w #7). 1°C ≈ 6% to reguła orientacyjna: KAPE, Viessmann i BSM podają 6%, kb.pl i globenergia 5–8%, Danfoss 5%; fizycznie w sezonie jest średnio ok. 18°C różnicy między wnętrzem a zewnętrzem, więc 1°C to ok. 1/18, czyli ok. 5,6% ciepła. Bardziej oszczędzasz w dobrze ocieplonym domu niż w starym. Nie dotyczy mieszkań bez podzielników – tam rachunek zależy od rozliczenia spółdzielni. Poniżej 16°C łatwo o wilgoć i pleśń (poradniki gmin, Viessmann).</p></details>
 </section>
-<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Powiązane</h2><div class="mini" id="mini"></div></section>
+<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Powiązane</h2><div class="mini" id="mini"><a href="/kalkulatory/pralka/"><small>Dom i ogrzewanie</small><p>Pralka</p></a><a href="/kalkulatory/suszarka/"><small>Dom i ogrzewanie</small><p>Suszarka do ubrań</p></a><a href="/kalkulatory/ogrzewanie/"><small>#7 · Dom i ogrzewanie</small><p>Ogrzewanie domu</p></a><a href="/kalkulatory/choinka/"><small>#11 · Dom i ogrzewanie</small><p>Choinka żywa czy sztuczna</p></a></div></section>
 <section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam policzyć?</h2>
 <form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="200" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
 <p class="licz"><span id="lpom">0</span>/200</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">
@@ -111,9 +117,9 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=d98ebd01"></script>
-<script src="/nowy.js?v=e5ac531f"></script>
-<script src="/app.js?v=771e947b"></script>
-<!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->
+<script src="/dane.js?v=2e4768dc"></script>
+<script src="/nowy.js?v=aaad2415"></script>
+<script src="/app.js?v=874524a8"></script>
+<!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}try{var q=location.search,ls=window.localStorage,cicho=/[?&]nieliczmnie=cicho(&|$)/.test(q),stop=/[?&]nieliczmnie(=|&|$)/.test(q),wroc=/[?&]liczmnie(=|&|$)/.test(q);function msg(t){if(cicho)return;var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;background:#0F1115;color:#F4EFE3;font:600 14px system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 4px 18px #0006;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}if(wroc){try{ls.removeItem('nie_licz')}catch(e){}msg('Ta przeglądarka jest znów liczona w statystykach.')}else if(stop){try{ls.setItem('nie_licz','1')}catch(e){}msg('Ta przeglądarka nie jest liczona w statystykach.');return}else if(ls.getItem('nie_licz')==='1')return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

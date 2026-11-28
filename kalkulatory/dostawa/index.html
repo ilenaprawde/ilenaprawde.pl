@@ -25,7 +25,7 @@
 <meta name="twitter:image:alt" content="Ile naprawdę kosztuje Darmowa dostawa zamówienia? – kalkulator, ilenaprawde.pl">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ile Naprawdę","item":"https://ilenaprawde.pl/"},{"@type":"ListItem","position":2,"name":"Darmowa dostawa zamówienia","item":"https://ilenaprawde.pl/kalkulatory/dostawa/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kiedy dorzucenie do darmowej dostawy się opłaca?","acceptedAnswer":{"@type":"Answer","text":"Gdy dorzucona rzecz kosztuje mniej niż dostawa: różnica = dorzucone − koszt dostawy (dodatnia = przepłacasz). Przykład z opisu: 90 zł + 9 zł = 99 zł wobec 90 zł + 14,99 zł = 104,99 zł, czyli 5,99 zł mniej."}},{"@type":"Question","name":"Ile wyszło w filmie #17?","acceptedAnswer":{"@type":"Answer","text":"Koszt: +24 zł / zakup – tyle przepłacasz, dorzucając 39 zł. Tyle wychodzi przy przykładowych danych z filmu. Wpisz swoje liczby w kalkulatorze, żeby policzyć własny wynik."}},{"@type":"Question","name":"Jak to policzyć samemu?","acceptedAnswer":{"@type":"Answer","text":"Wzór: brakuje = próg − koszyk (nie mniej niż 0); bez dorzucania płacisz koszyk + dostawa; z dorzuceniem koszyk + dorzucone (puste pole = brakująca kwota); różnica = dorzucone − koszt dostawy: dodatnia = przepłacasz, ujemna = oszczędzasz."}},{"@type":"Question","name":"Skąd są liczby?","acceptedAnswer":{"@type":"Answer","text":"Przykład: próg 99 zł i kurier 14,99 zł jak w Media Markt (mediamarkt.pl/dostawa, sprawdzone 24.11.2026: „Darmowa dostawa dla zamówień od 99 zł”, kurier 14,99 zł lub 0 zł). 90 zł + 9 zł = 99 zł wobec 90 zł + 14,99 zł = 104,99 zł, czyli 5,99 zł mniej; 60 zł + 39 zł = 99 zł wobec 74,99 zł, czyli 24,01 zł więcej. Progi i ceny dostaw różnią się między sklepami. Np. Allegro Smart!: darmowa od 49,90 zł. Ceny w polach domyślnych (stan na 24.11.2026): darmowa dostawa od 99 zł, kurier 14,99 zł (Media Markt)."}}]},{"@type":"VideoObject","name":"Dorzucić do darmowej dostawy? (+24 zł)","description":"Darmowa dostawa zamówienia: dorzucić czy zapłacić: tyle przepłacasz, dorzucając 39 zł. Do darmowej dostawy brakuje kilku złotych? Policz, czy opłaca się dorzucić coś do koszyka, czy lepiej zapłacić za dostawę.","thumbnailUrl":"https://ilenaprawde.pl/img/filmy/17.jpg","uploadDate":"2026-11-27T19:00:00+01:00","contentUrl":"https://www.youtube.com/watch?v=WfXkGxeCeb0","embedUrl":"https://www.youtube.com/embed/WfXkGxeCeb0"}]}</script>
 <meta name="theme-color" content="#0F1115">
-<link rel="stylesheet" href="/proba.css?v=72eedcbf">
+<link rel="stylesheet" href="/proba.css?v=87d77421">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="dostawa" data-baza="" class="dz-zakupy">
@@ -62,10 +62,10 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <h1 id="h1">Darmowa dostawa zamówienia – dorzucić czy nie</h1>
  <p class="pyt">Do darmowej dostawy brakuje kilku złotych? Policz, czy opłaca się dorzucić coś do koszyka, czy lepiej zapłacić za dostawę.</p>
  <p class="ktag" id="ktag"></p>
- <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za"></span> <b class="kw" id="kw">–</b> <span id="zb"></span></p><p class="pod" id="zp" hidden></p>
-  <div class="sum sr"><span class="k" id="sk">SUMA</span><span class="v" id="sv">–</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
+ <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">Dorzucając do darmowej dostawy, przepłacasz</span> <b class="kw k-red" id="kw">24 zł</b> <span id="zb"></span></p><p class="pod" id="zp" hidden></p>
+  <div class="sum sr"><span class="k" id="sk">PRZEPŁACASZ</span><span class="v" id="sv">+24,01 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk"></p>
+ <p class="przyk" id="przyk">Przykład z odc. #17: Media Markt – darmowa dostawa od 99 zł, kurier 14,99 zł (mediamarkt.pl, 24.11.2026); koszyk 60 zł. Wpisz swoje.</p>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -74,14 +74,20 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
  <div class="wyl-in">
-  <div class="paragon"><div class="ph">ILE NAPRAWDĘ<small>paragon z liczenia</small></div><div id="cl"></div><div class="line psuma" id="psuma"></div></div>
+  <div class="paragon"><div class="ph">ILE NAPRAWDĘ<small>paragon z liczenia</small></div><div id="cl"><div class="line"><span class="l">Brakuje do progu</span><span class="fill"></span><span class="r">39,00 zł</span></div><div class="line"><span class="l">Bez dorzucania (z dostawą)</span><span class="fill"></span><span class="r">74,99 zł</span></div><div class="line"><span class="l">Z dorzuceniem (bez dostawy)</span><span class="fill"></span><span class="r">99,00 zł</span></div></div><div class="line psuma" id="psuma"><span class="l">PRZEPŁACASZ</span><span class="fill"></span><span class="r">+24,01 zł</span></div></div>
   <div id="bars" hidden></div>
   <h3>Wzór</h3><p class="mono-s" id="cw"></p>
-  <h3>Źródła</h3><p class="mono-s" id="cs"></p>
+  <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1"><ul class="zrodla"><li>Przykład: próg 99 zł i kurier 14,99 zł jak w Media Markt (<a href="https://mediamarkt.pl/" target="_blank" rel="noopener nofollow">mediamarkt.pl/dostawa</a>, sprawdzone 24.11.2026: „Darmowa dostawa dla zamówień od 99 zł”, kurier 14,99 zł lub 0 zł).</li><li>90 zł + 9 zł = 99 zł wobec 90 zł + 14,99 zł = 104,99 zł, czyli 5,99 zł mniej; 60 zł + 39 zł = 99 zł wobec 74,99 zł, czyli 24,01 zł więcej.</li><li>Progi i ceny dostaw różnią się między sklepami.</li><li>Np.</li><li>Allegro Smart!: darmowa od 49,90 zł.</li><li>Ceny w polach domyślnych (stan na 24.11.2026): darmowa dostawa od 99 zł, kurier 14,99 zł (Media Markt).</li><li>To nie jest porada.</li></ul></div>
   <h3>Jak liczymy</h3><p class="mono-s">Liczymy wzorem: brakuje = próg − koszyk (nie mniej niż 0); bez dorzucania płacisz koszyk + dostawa; z dorzuceniem koszyk + dorzucone (puste pole = brakująca kwota); różnica = dorzucone − koszt dostawy: dodatnia = przepłacasz, ujemna = oszczędzasz. Wartości domyślne (przykład do podmiany): wartość koszyka 60 zł, darmowa dostawa od 99 zł, koszt dostawy 14,99 zł, ile dorzucasz (0 = brakująca kwota) 0 zł. Przykład: próg 99 zł i kurier 14,99 zł jak w Media Markt (mediamarkt.pl/dostawa, sprawdzone 24.11.2026: „Darmowa dostawa dla zamówień od 99 zł”, kurier 14,99 zł lub 0 zł). 90 zł + 9 zł = 99 zł wobec 90 zł + 14,99 zł = 104,99 zł, czyli 5,99 zł mniej; 60 zł + 39 zł = 99 zł wobec 74,99 zł, czyli 24,01 zł więcej. Progi i ceny dostaw różnią się między sklepami. Data cen: 24.11.2026.</p>
   <p class="spr" id="csd" hidden></p>
  </div>
 </details>
+<section class="card tabela" aria-labelledby="ht"><h2 id="ht">Przykładowe warianty</h2>
+<table><thead><tr><th scope="col">Wariant</th><th scope="col">Przepłacasz</th></tr></thead><tbody>
+<tr><th scope="row">koszyk 30 zł</th><td>+54,01 zł</td></tr>
+<tr><th scope="row">koszyk 60 zł (przykład)</th><td>+24,01 zł</td></tr>
+<tr><th scope="row">koszyk 90 zł</th><td>−5,99 zł</td></tr>
+</tbody></table><p class="small">Pozostałe wartości jak w przykładzie powyżej; w kalkulatorze wpiszesz swoje.</p></section>
 
 <div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button><div class="msg" id="msg" role="status"></div></div>
 <section class="filmy" id="filmy" aria-label="Film"></section>
@@ -92,7 +98,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <details><summary>Jak to policzyć samemu?</summary><p>Wzór: brakuje = próg − koszyk (nie mniej niż 0); bez dorzucania płacisz koszyk + dostawa; z dorzuceniem koszyk + dorzucone (puste pole = brakująca kwota); różnica = dorzucone − koszt dostawy: dodatnia = przepłacasz, ujemna = oszczędzasz.</p></details>
  <details><summary>Skąd są liczby?</summary><p>Przykład: próg 99 zł i kurier 14,99 zł jak w Media Markt (mediamarkt.pl/dostawa, sprawdzone 24.11.2026: „Darmowa dostawa dla zamówień od 99 zł”, kurier 14,99 zł lub 0 zł). 90 zł + 9 zł = 99 zł wobec 90 zł + 14,99 zł = 104,99 zł, czyli 5,99 zł mniej; 60 zł + 39 zł = 99 zł wobec 74,99 zł, czyli 24,01 zł więcej. Progi i ceny dostaw różnią się między sklepami. Np. Allegro Smart!: darmowa od 49,90 zł. Ceny w polach domyślnych (stan na 24.11.2026): darmowa dostawa od 99 zł, kurier 14,99 zł (Media Markt).</p></details>
 </section>
-<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Powiązane</h2><div class="mini" id="mini"></div></section>
+<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Powiązane</h2><div class="mini" id="mini"><a href="/kalkulatory/obnizka/"><small>#13 · Zakupy</small><p>Prawdziwy rabat</p></a><a href="/kalkulatory/gwarancja/"><small>#16 · Zakupy</small><p>Przedłużona gwarancja</p></a><a href="/kalkulatory/bnpl/"><small>#14 · Zakupy</small><p>Kup teraz, zapłać później</p></a><a href="/kalkulatory/pizza/"><small>Zakupy</small><p>Pizza: Pyszne.pl, aplikacja czy dom</p></a></div></section>
 <section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam policzyć?</h2>
 <form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="200" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
 <p class="licz"><span id="lpom">0</span>/200</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">
@@ -111,9 +117,9 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=d98ebd01"></script>
-<script src="/nowy.js?v=e5ac531f"></script>
-<script src="/app.js?v=771e947b"></script>
-<!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->
+<script src="/dane.js?v=2e4768dc"></script>
+<script src="/nowy.js?v=aaad2415"></script>
+<script src="/app.js?v=874524a8"></script>
+<!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}try{var q=location.search,ls=window.localStorage,cicho=/[?&]nieliczmnie=cicho(&|$)/.test(q),stop=/[?&]nieliczmnie(=|&|$)/.test(q),wroc=/[?&]liczmnie(=|&|$)/.test(q);function msg(t){if(cicho)return;var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;background:#0F1115;color:#F4EFE3;font:600 14px system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 4px 18px #0006;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}if(wroc){try{ls.removeItem('nie_licz')}catch(e){}msg('Ta przeglądarka jest znów liczona w statystykach.')}else if(stop){try{ls.setItem('nie_licz','1')}catch(e){}msg('Ta przeglądarka nie jest liczona w statystykach.');return}else if(ls.getItem('nie_licz')==='1')return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

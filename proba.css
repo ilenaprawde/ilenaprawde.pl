@@ -426,3 +426,14 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .oc-btn a{flex:1 1 0;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--tekst);border-radius:12px;background:#fff;color:var(--tekst);font-weight:800;font-size:14px;text-decoration:none}
 .oc-btn a:hover{background:#f3f1ea}.oc-btn a:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
 .oc-btn img{display:block;flex:none;width:auto;height:18px}
+
+/* N185: prerender – tabela wariantów, źródła z linkami */
+.tabela h2{text-align:left;font-size:19px;margin:0 0 12px}
+.tabela table{width:100%;border-collapse:collapse;font-size:15px}
+.tabela th,.tabela td{padding:9px 6px;border-bottom:1px solid var(--linia);text-align:left}
+.tabela thead th{font-size:12px;letter-spacing:.05em;color:var(--mut);text-transform:uppercase}
+.tabela tbody th{font-weight:600}.tabela td{text-align:right;font-weight:800;white-space:nowrap}
+.tabela thead th:last-child{text-align:right}
+.tabela .small{margin:10px 0 0}
+.zrodla{margin:0;padding-left:18px}.zrodla li{margin:0 0 6px}
+.zrodla a{color:inherit;text-decoration:underline}

@@ -25,7 +25,7 @@
 <meta name="twitter:image:alt" content="Ile naprawdę kosztuje Żarówka LED? – kalkulator, ilenaprawde.pl">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ile Naprawdę","item":"https://ilenaprawde.pl/"},{"@type":"ListItem","position":2,"name":"Żarówka LED","item":"https://ilenaprawde.pl/kalkulatory/led/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ile wychodzi przy przykładowych danych?","acceptedAnswer":{"@type":"Answer","text":"Oszczędność/rok: −54,93 zł. Tyle wychodzi przy przykładowych danych. Wpisz swoje liczby w kalkulatorze, żeby policzyć własny wynik."}},{"@type":"Question","name":"Jak to policzyć samemu?","acceptedAnswer":{"@type":"Answer","text":"Wzór: (moc stara − moc LED) ÷ 1000 × godziny × 365 × cena kWh."}},{"@type":"Question","name":"Skąd są liczby?","acceptedAnswer":{"@type":"Answer","text":"LED w przykładzie: Osram Value Classic A60 8,5 W, 806 lm, E27, odpowiednik 60 W – 8,99 zł w MediaMarkt (wg wyszukiwarki, 27.11.2026; cena na stronie ładowana skryptem, nie odczytana automatem). Tradycyjna żarówka 60 W daje podobne ok. 806 lm (odpowiednik z opakowania). 3 h dziennie – założenie. Cena prądu: Tauron G11 z dystrybucją (selectra.pl)."}}]}]}</script>
 <meta name="theme-color" content="#0F1115">
-<link rel="stylesheet" href="/proba.css?v=72eedcbf">
+<link rel="stylesheet" href="/proba.css?v=87d77421">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="led" data-baza="" class="dz-prad">
@@ -62,10 +62,10 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <h1 id="h1">Żarówka LED a zwykła – ile oszczędzisz</h1>
  <p class="pyt">Porównanie dwóch żarówek, które świecą podobnie jasno. Wynik pokazuje oszczędność i kiedy LED się zwróci.</p>
  <p class="ktag" id="ktag"></p>
- <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za"></span> <b class="kw" id="kw">–</b> <span id="zb"></span></p><p class="pod" id="zp" hidden></p>
-  <div class="sum sr"><span class="k" id="sk">SUMA</span><span class="v" id="sv">–</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
+ <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">Z żarówką LED zaoszczędzisz</span> <b class="kw k-green" id="kw">55 zł</b> <span id="zb">rocznie</span></p><p class="pod" id="zp" hidden></p>
+  <div class="sum sr"><span class="k" id="sk">OSZCZĘDNOŚĆ/ROK</span><span class="v" id="sv">54,93 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk"></p>
+ <p class="przyk" id="przyk">Przykład: Osram Value Classic A60 8,5 W, 806 lm (odpowiednik 60 W) za 8,99 zł (MediaMarkt, 27.11.2026) zamiast tradycyjnej 60 W; 3 h dziennie – założenie. Prąd: Tauron G11 z dystrybucją, 0,9741 zł/kWh (selectra.pl, 25.11.2026). Wpisz swoje.</p>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -74,14 +74,20 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
  <div class="wyl-in">
-  <div class="paragon"><div class="ph">ILE NAPRAWDĘ<small>paragon z liczenia</small></div><div id="cl"></div><div class="line psuma" id="psuma"></div></div>
+  <div class="paragon"><div class="ph">ILE NAPRAWDĘ<small>paragon z liczenia</small></div><div id="cl"><div class="line"><span class="l">Stara żarówka rocznie</span><span class="fill"></span><span class="r">64,00 zł</span></div><div class="line"><span class="l">LED rocznie</span><span class="fill"></span><span class="r">9,07 zł</span></div><div class="line"><span class="l">Zwrot zakupu LED</span><span class="fill"></span><span class="r">2 mies.</span></div></div><div class="line psuma" id="psuma"><span class="l">OSZCZĘDNOŚĆ/ROK</span><span class="fill"></span><span class="r">54,93 zł</span></div></div>
   <div id="bars" hidden></div>
   <h3>Wzór</h3><p class="mono-s" id="cw"></p>
-  <h3>Źródła</h3><p class="mono-s" id="cs"></p>
+  <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1"><ul class="zrodla"><li>LED w przykładzie: Osram Value Classic A60 8,5 W, 806 lm, E27, odpowiednik 60 W – 8,99 zł w MediaMarkt (wg wyszukiwarki, 27.11.2026; cena na stronie ładowana skryptem, nie odczytana automatem).</li><li>Tradycyjna żarówka 60 W daje podobne ok.</li><li>806 lm (odpowiednik z opakowania).</li><li>3 h dziennie – założenie.</li><li>Cena prądu: Tauron G11 z dystrybucją (<a href="https://selectra.pl/" target="_blank" rel="noopener nofollow">selectra.pl</a>).</li><li>To nie jest porada.</li></ul></div>
   <h3>Jak liczymy</h3><p class="mono-s">Liczymy wzorem: (moc stara − moc LED) ÷ 1000 × godziny × 365 × cena kWh. Wartości domyślne (przykład do podmiany): moc starej żarówki (tradycyjna 60 w) 60 W, moc led (osram value classic a60, 806 lm) 8,5 W, godzin świecenia dziennie 3, cena prądu z dystrybucją (tauron g11) 0,9741 zł/kWh. LED w przykładzie: Osram Value Classic A60 8,5 W, 806 lm, E27, odpowiednik 60 W – 8,99 zł w MediaMarkt (wg wyszukiwarki, 27.11.2026; cena na stronie ładowana skryptem, nie odczytana automatem). Tradycyjna żarówka 60 W daje podobne ok. 806 lm (odpowiednik z opakowania). 3 h dziennie – założenie. Data cen: 27.11.2026.</p>
   <p class="spr" id="csd" hidden></p>
  </div>
 </details>
+<section class="card tabela" aria-labelledby="ht"><h2 id="ht">Przykładowe warianty</h2>
+<table><thead><tr><th scope="col">Wariant</th><th scope="col">Oszczędność/rok</th></tr></thead><tbody>
+<tr><th scope="row">1 godzina dziennie</th><td>18,31 zł</td></tr>
+<tr><th scope="row">3 godziny dziennie (przykład)</th><td>54,93 zł</td></tr>
+<tr><th scope="row">6 godzin dziennie</th><td>109,86 zł</td></tr>
+</tbody></table><p class="small">Pozostałe wartości jak w przykładzie powyżej; w kalkulatorze wpiszesz swoje.</p></section>
 
 <div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button><div class="msg" id="msg" role="status"></div></div>
 <section class="filmy" id="filmy" aria-label="Film"></section>
@@ -91,7 +97,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <details><summary>Jak to policzyć samemu?</summary><p>Wzór: (moc stara − moc LED) ÷ 1000 × godziny × 365 × cena kWh.</p></details>
  <details><summary>Skąd są liczby?</summary><p>LED w przykładzie: Osram Value Classic A60 8,5 W, 806 lm, E27, odpowiednik 60 W – 8,99 zł w MediaMarkt (wg wyszukiwarki, 27.11.2026; cena na stronie ładowana skryptem, nie odczytana automatem). Tradycyjna żarówka 60 W daje podobne ok. 806 lm (odpowiednik z opakowania). 3 h dziennie – założenie. Cena prądu: Tauron G11 z dystrybucją (selectra.pl).</p></details>
 </section>
-<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Powiązane</h2><div class="mini" id="mini"></div></section>
+<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Powiązane</h2><div class="mini" id="mini"><a href="/kalkulatory/czuwanie/"><small>#1 · Prąd</small><p>Tryb czuwania</p></a><a href="/kalkulatory/czajnik/"><small>#2 · Prąd</small><p>Czajnik</p></a><a href="/kalkulatory/urzadzenie/"><small>Prąd</small><p>Dowolne urządzenie</p></a><a href="/kalkulatory/g12/"><small>Prąd</small><p>G11 czy G12</p></a></div></section>
 <section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam policzyć?</h2>
 <form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="200" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
 <p class="licz"><span id="lpom">0</span>/200</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">
@@ -110,9 +116,9 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=d98ebd01"></script>
-<script src="/nowy.js?v=e5ac531f"></script>
-<script src="/app.js?v=771e947b"></script>
-<!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->
+<script src="/dane.js?v=2e4768dc"></script>
+<script src="/nowy.js?v=aaad2415"></script>
+<script src="/app.js?v=874524a8"></script>
+<!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}try{var q=location.search,ls=window.localStorage,cicho=/[?&]nieliczmnie=cicho(&|$)/.test(q),stop=/[?&]nieliczmnie(=|&|$)/.test(q),wroc=/[?&]liczmnie(=|&|$)/.test(q);function msg(t){if(cicho)return;var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;background:#0F1115;color:#F4EFE3;font:600 14px system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 4px 18px #0006;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}if(wroc){try{ls.removeItem('nie_licz')}catch(e){}msg('Ta przeglądarka jest znów liczona w statystykach.')}else if(stop){try{ls.setItem('nie_licz','1')}catch(e){}msg('Ta przeglądarka nie jest liczona w statystykach.');return}else if(ls.getItem('nie_licz')==='1')return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

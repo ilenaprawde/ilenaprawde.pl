@@ -11,7 +11,7 @@
  const el = (t, cl, tx) => { const e = document.createElement(t); if (cl) e.className = cl; if (tx != null) e.textContent = tx; return e; };
  const num = I.num;
  const ruch = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
- const zlc = v => (Math.abs(v) < 9.995 && v !== 0 ? Math.abs(v).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(Math.abs(v)).toLocaleString('pl-PL', { useGrouping: true })).replace(/ /g, ' ') + ' zł';
+ const zlc = I.zlc;
  const kwota = s => { const m = /(-|−|\+)?\s*([\d\s ]+(?:,\d+)?)\s*zł/.exec(String(s)); return m ? (m[1] === '-' || m[1] === '−' ? -1 : 1) * num(m[2].replace(/[\s ]/g, '')) : NaN; };
  const liczba = s => { const m = /([\d\s ]+(?:,\d+)?)/.exec(String(s)); return m ? num(m[1].replace(/[\s ]/g, '')) : NaN; };
 
@@ -50,8 +50,7 @@
 
  function rysuj(r, v) {
   // zdanie
-  let z = null; try { z = c.zd ? c.zd(r, v) : null; } catch (e) { z = null; }
-  if (!z) z = { a: '', k: r.svt || (r.sv != null ? r.sv : ''), b: String(r.sk || '').toLowerCase(), kol: r.kol || '', p: '' };
+  const z = I.zdanie(c, r, v);
   const zd = $('zd'), kw = $('kw');
   $('za').textContent = z.a; $('zb').textContent = z.b; $('zp').textContent = z.p || ''; $('zp').hidden = !z.p;
   kw.className = 'kw' + (z.kol ? ' k-' + z.kol : '');
@@ -107,9 +106,7 @@
   const pz = $('przyk');
   if (pz && c.prz) {
    const zm = c.in.some(x => { const e = $('f_' + x.id); if (!e) return false; return x.chk ? (e.checked ? '1' : '0') !== x.v : x.opt ? e.value !== String(x.v) : !(num(e.value) === num(x.v)); });
-   const dc = (/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(c.s || '') || [])[1] || c.prz.d;
-   const g12 = I.KALK.find(k => k.id === 'g12'), dp = ((g12 && /Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(g12.s || '')) || [])[1] || '25.11.2026';   // N172: data ceny prądu (ta sama co G11 w G12)
-   pz.textContent = zm ? 'Twoje liczby.' : c.prz.t.replace('{data}', dc).replace('{prad}', (I.PRAD && I.PRAD.v) || '').replace('{data_pradu}', dp) + ' Wpisz swoje.';
+   pz.textContent = zm ? 'Twoje liczby.' : I.przykladTekst(c) + ' Wpisz swoje.';
    pz.classList.toggle('twoje', zm);
   }
   // suma paragonu

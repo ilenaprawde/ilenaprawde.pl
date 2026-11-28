@@ -1,6 +1,6 @@
 // Ile Naprawdę – wspólny silnik strony: strona główna („ściana paragonów”) i podstrony kalkulatorów. Dane: dane.js (ILE).
 (()=>{
-const {KALK,ODCINKI,CATS,num,f1,zl}=window.ILE;
+const {KALK,ODCINKI,CATS,num,f1,zl,widoczne,LISTA_DOMYSLNA}=window.ILE;
 const $=id=>document.getElementById(id);
 const PINS=['#C62828','#1D4ED8','#15803D','#E0A800'];
 const ROT=[-1.6,1.3,1.0,-1.2,-0.8,1.5];
@@ -114,7 +114,7 @@ function kalk(c){
   const zS=z=>z.map(i=>[i.nm.replace(/[|;]/g,' '),i.w,i.n,i.h,i.o==='1'?'1':'0'].join('|')).join(';');
   const zP=t=>t.split(';').map(q=>{const a=q.split('|');return{nm:a[0]||'',w:a[1]||'',n:a[2]||'1',h:a[3]||'',o:a[4]==='1'?'1':'0'}}).filter(i=>i.w!=='').slice(0,20);
   try{const kk=P.get('k')||((P.get('z')||'').indexOf('|')>=0?P.get('z'):'');if(kk)items=zP(kk);else if(P.has('w'))items=[{nm:'Lampki',w:P.get('w'),n:P.get('n')||'1',h:P.get('h')||'24',o:'0'}];else{const sv=localStorage.getItem(LK);if(sv)items=zP(sv)}}catch(e){}
-  if(!items.length)items=[{nm:'Lampki',w:'27,7',n:'1',h:'24',o:'0'}];
+  if(!items.length)items=LISTA_DOMYSLNA.map(z=>Object.assign({},z));
   c.zS=zS;
   const lw=el('div','llist');const lb=el('div','ladd');
   const add=(o)=>{if(items.length>=20)return;items.push(Object.assign({nm:'Komplet '+(items.length+1),w:'6',n:'1',h:'6',o:'0'},o||{}));rys();run()};
@@ -137,7 +137,6 @@ function kalk(c){
   box.insertBefore(wr,box.firstChild);rys();
  }
  function ustaw(id,val){const e=$('f_'+id);if(e)e.value=val}
- function widoczne(x,v){if(!x.gdy)return true;return x.gdy.split('&').every(g=>{const [k,w]=g.split('=');return w===undefined?!!v[k]:String(v[k])===w})}   // 'a=1&b=2' = oba warunki
  function wartosci(){const v={};let bad=false;c.in.forEach(x=>{const e=$('f_'+x.id);v[x.id]=x.chk?(e.checked?1:0):num(e.value)});
   c.in.forEach(x=>{const wid=widoczne(x,v),d=$('f_'+x.id).closest('.f');if(d)d.hidden=!wid;if(!wid)v[x.id]=num(x.v);else if(!(v[x.id]>=0)){if(x.opc&&!$('f_'+x.id).value.trim())v[x.id]=0;else bad=true}});   // opc: puste pole = 0 (źródło „brak”)
   if(c.lista){v.items=items.map(z=>({nm:z.nm.trim(),w:num(z.w),n:num(z.n),h:num(z.h),o:z.o==='1'}));v.items.forEach(z=>{if(!(z.w>=0&&z.n>=0&&z.h>=0&&z.h<=24))bad=true});if(!(v.d>=1))bad=true}
@@ -156,7 +155,7 @@ function kalk(c){
   {let op=$('op');const ore=c.op?new RegExp(c.op):null,or=ore&&r.l.find(([x])=>ore.test(x));
    if(or){if(!op){op=el('p','op');op.id='op';($('spod')||sv.closest('.sum')).after(op)}op.textContent='';op.appendChild(el('span',null,or[0]));op.appendChild(el('b',null,or[1]))}else if(op)op.remove()}
   sv.style.color=r.kol?'var(--'+r.kol+')':/OSZCZ|TAŃSZE|NAJTANIEJ/.test(r.sk)?'var(--green)':r.sv>=500?'var(--red)':r.sv>=50?'var(--amber)':'var(--green)';if(window.__rstChk)window.__rstChk()}
- if($('cw'))$('cw').textContent=c.w;if($('cs'))$('cs').textContent=c.s||'';
+ if($('cw'))$('cw').textContent=c.w;if($('cs')&&!$('cs').dataset.pre)$('cs').textContent=c.s||'';   // data-pre: źródła z linkami są już w HTML (prerender)
  // N159: „Przywróć domyślne” (c.reset) – widoczny tylko gdy któreś pole różni się od wartości domyślnej; czyści też liczby z adresu
  if(c.reset){const rb=el('button','rst','Przywróć domyślne');rb.type='button';rb.id='rst';rb.hidden=true;box.after(rb);
   const zm=()=>c.in.some(x=>{const e=$('f_'+x.id);return x.chk?(e.checked?'1':'0')!==x.v:x.opt?e.value!==String(x.v):!(num(e.value)===num(x.v))});
@@ -174,7 +173,7 @@ function kalk(c){
   msg.textContent='Skopiowano link z Twoimi liczbami.';setTimeout(()=>{msg.textContent=''},4000)};
  // POLICZ TEŻ: dwa inne rachunki (najpierw z tego samego działu)
  const inne=KALK.filter(x=>x.id!==c.id).sort((a,b)=>(b.cat===c.cat)-(a.cat===c.cat)).slice(0,3),mini=$('mini');
- inne.forEach(x=>{const a=el('a');a.href=url(x.id);const ee=ODCINKI.filter(o=>o.id===x.id).map(o=>o.nr).sort((p,q)=>q-p)[0];
+ if(mini&&!mini.children.length)inne.forEach(x=>{const a=el('a');a.href=url(x.id);const ee=ODCINKI.filter(o=>o.id===x.id).map(o=>o.nr).sort((p,q)=>q-p)[0];
   a.appendChild(el('small',null,(ee?'#'+ee+' · ':'')+CATS[x.cat]));a.appendChild(el('p',null,x.krot));mini.appendChild(a)});
  run();
 }
