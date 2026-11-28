@@ -51,8 +51,8 @@ const OPONY_KLASY=[[268,225,252],[358,251,314],[420,338,397]];
 // N171: nazwy opakowań z przykładu (odc. #24, Rossmann.pl) – w etykietach pól i w rachunku
 const OPAK_NAZ=['Finish 39 szt.','Finish 55 szt.','Finish Plus 35 szt.'];
 // N196: kalkulator „Czy promocja 2+1 się opłaca?” – przyciski promocji i ich liczenie (N szt. za M × cena)
-const CJ_PROMO=[['2+1','1'],['3 za 2','2'],['druga −50%','3'],['1+1','4']];
-const CJ_PR={1:{nm:'2+1',N:3,M:2},2:{nm:'3 za 2',N:3,M:2},3:{nm:'druga −50%',N:2,M:1.5},4:{nm:'1+1',N:2,M:1}};
+const CJ_PROMO=[['2+1 (3 za 2)','1'],['1+1','4'],['druga sztuka −50%','3']];   // 2+1 i 3 za 2 to ta sama promocja (N196)
+const CJ_PR={1:{nm:'2+1 (3 za 2)',N:3,M:2},2:{nm:'3 za 2',N:3,M:2},3:{nm:'druga −50%',N:2,M:1.5},4:{nm:'1+1',N:2,M:1}};
 // N196: pola jednego opakowania w zwiniętym „Porównaj dwa różne opakowania” (widoczne po zaznaczeniu po)
 const CJ_PROD=(L,A,nm,c,q)=>[{id:'n'+L,l:A+': nazwa',v:nm,txt:true,gdy:'po'},{id:'c'+L,l:A+': cena',v:c,u:'zł',gdy:'po'},{id:'q'+L,l:A+': ilość w opakowaniu',v:q,u:'',gdy:'po'},{id:'j'+L,l:A+': jednostka z opakowania',v:'7',opt:CJ_UNIT,gdy:'po'}];
 const CJ_JED={1:['g','kilogram',1000,'m'],2:['kg','kilogram',1,'m'],3:['ml','litr',1000,'v'],4:['l','litr',1,'v'],5:['szt.','sztukę',1,'5'],6:['prań','pranie',1,'6'],7:['tabletek','tabletkę',1,'7'],8:['porcji','porcję',1,'8']};
@@ -307,6 +307,7 @@ const KALK=[
   else{l.push(['Bez promocji: '+u+' szt. (tyle zużyjesz)',zl(tyle)]);
    if(wiecej>0){l.push(['Wydasz więcej, niż planowałeś',zl(wiecej)]);z={a:'Potrzebujesz '+(u===1?'jednej':'dwóch')+'? Wydasz',k:zl(wiecej),b:'więcej, niż planowałeś.',kol:'red',p:''};kol='red';pod='Bez promocji kupisz '+u+' szt. za '+zl(tyle)+'.'}
    else{z={a:'Płacisz',k:zl(Z),b:'– tyle co za '+(u===1?'jedną sztukę':u+' sztuki')+' bez promocji, a resztę dostajesz gratis.',kol:'green',p:''};pod='Ta promocja nic nie kosztuje dodatkowo, nawet gdy zużyjesz '+u+' szt.'}}
+  if(P.N===3)pod+=' Przy „3 za 2” z różnych produktów gratis jest zwykle najtańszy.';
   return{l,sk:'JEDNA SZTUKA Z PROMOCJĄ',sv:j,svt:zl(j),kol,pod,z}},
  w:'promocja 2+1 i 3 za 2: płacisz 2 × cena za 3 szt.; 1+1: 1 × cena za 2 szt.; druga −50%: 1,5 × cena za 2 szt.; jedna sztuka = zapłacona kwota ÷ liczba sztuk; gdy zużyjesz mniej sztuk, niż daje promocja: wydasz więcej = kwota promocji − (zużyte sztuki × cena). Porównanie opakowań: cena ÷ ilość (g i ml × 1000 na kg i l)',
  s:'Przykład: Domol Extra Power kapsułki do zmywarki 30 szt. – 19,99 zł, rossmann.pl, odczyt 28.11.2026. Promocja 2+1 to scenariusz przykładowy – nie mamy potwierdzonej takiej promocji w sklepie; sprawdź na półce. Porównanie opakowań: Domol Extra Power 30 szt. – 19,99 zł i Domol All-In-One 40 szt. – 23,49 zł (rossmann.pl, 28.11.2026). Cena z półki może się różnić od ceny w sklepie stacjonarnym. To nie jest porada.'},
