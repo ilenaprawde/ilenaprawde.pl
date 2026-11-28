@@ -1,0 +1,45 @@
+# Ile Naprawdę – przebudowa strony (N188b). Publiczne repo = bezpłatne minuty Actions (w prywatnym `fabryka` kosztowało płatne minuty).
+# Uruchamia `node zbuduj.js` i commituje wynik tylko gdy coś się zmieniło:
+#  - codziennie 05:20 UTC (6:20 PL zimą) – lista /odcinki/, sitemap, nowo opublikowane odcinki (godzina publikacji minęła),
+#  - po każdym pushu zmieniającym dane/** (np. słowa baneru z fabryki, ceny, promocje),
+#  - ręcznie.
+# Nie używa żadnych sekretów prywatnych (tylko domyślnego GITHUB_TOKEN tego repo); nie ma tu danych strategicznych.
+name: przebudowa
+on:
+  schedule:
+    - cron: "20 5 * * *"
+  push:
+    branches: [main]
+    paths: ["dane/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: przebudowa
+  cancel-in-progress: false
+
+jobs:
+  buduj:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Budowanie
+        run: node zbuduj.js > /dev/null
+      - name: Commit (tylko gdy zmiana)
+        run: |
+          set -u; set +e
+          if [ -z "$(git status --porcelain)" ]; then echo "strona bez zmian"; exit 0; fi
+          git config user.name "Ile Naprawdę – automat"
+          git config user.email "354980306+ilenaprawde@users.noreply.github.com"
+          git add -A
+          git commit -q -m "strona: przebudowa $(date +%F) (automat)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && { echo "strona: wypchnięto"; exit 0; }; sleep 5; done
+          echo "::error::nie wypchnięto strony"; exit 1
