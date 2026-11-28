@@ -1,0 +1,13 @@
+# N186
+node_modules/
+__pycache__/
+.claude/
+*.tmp
+# sekrety – nigdy w repo
+.env
+.env.*
+*token*.txt
+*secret*.txt
+credentials*.json
+*.pem
+*.key
