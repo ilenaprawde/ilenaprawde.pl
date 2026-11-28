@@ -2,6 +2,7 @@
 // (bez JavaScriptu). Liczy TĄ SAMĄ funkcją co przeglądarka: c.f z dane.js (ILE.licz → wartości domyślne jak w app.js). Używa zbuduj.js.
 'use strict';
 const WARIANTY = {   // 2–4 warianty dobrane do kalkulatora (nadpisują pola; reszta = wartości domyślne z przykładem); jeśli kalkulator ma `pre` – bierzemy je
+  'cena-jednostkowa': [['2+1, zużyjesz 3 sztuki (przykład)', {}], ['3 za 2, zużyjesz 3', { t: '2' }], ['druga −50%, zużyjesz 2', { t: '3', u: '2' }], ['1+1, zużyjesz 2', { t: '4', u: '2' }]],
   pralka: [['2 prania w tygodniu', { tyg: '2' }], ['4 prania w tygodniu (przykład)', {}], ['7 prań w tygodniu', { tyg: '7' }]],
   suszarka: [['2 prania w tygodniu', { tyg: '2' }], ['4 prania w tygodniu (przykład)', {}], ['7 prań w tygodniu', { tyg: '7' }]],
   g12: [['20% prądu w tańszych godzinach', { pr: '20' }], ['40% (przykład)', {}], ['60% prądu w tańszych godzinach', { pr: '60' }]],

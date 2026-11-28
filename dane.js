@@ -50,17 +50,11 @@ const ODCINKI=[
 const OPONY_KLASY=[[268,225,252],[358,251,314],[420,338,397]];
 // N171: nazwy opakowań z przykładu (odc. #24, Rossmann.pl) – w etykietach pól i w rachunku
 const OPAK_NAZ=['Finish 39 szt.','Finish 55 szt.','Finish Plus 35 szt.'];
-// N193: pola jednego produktu w kalkulatorze „cena jednostkowa” (a–d): nazwa, cena, ilość, promocja (typ + parametry widoczne zależnie od typu)
-const CJ_PROMO=[['bez promocji','0'],['kup N, płacisz za M','1'],['−% na drugą','2'],['X zł za N szt.','3'],['cena z kartą / aplikacją','4']];
-const CJ_PROD=(L,A,nm,c,q)=>{const gd=e=>L==='c'?(e?'lp=3&'+e+'|lp=4&'+e:'lp=3|lp=4'):L==='d'?(e?'lp=4&'+e:'lp=4'):(e||undefined),w=gd();
- const f=(o,e)=>{const g=gd(e);if(g)o.gdy=g;return o};
- return [f({id:'n'+L,l:'Produkt '+A+': nazwa',v:nm,txt:true}),f({id:'c'+L,l:'Produkt '+A+': cena opakowania',v:c,u:'zł',opc:L==='c'||L==='d'}),f({id:'q'+L,l:'Produkt '+A+': ilość w opakowaniu',v:q,u:'',opc:L==='c'||L==='d'}),f({id:'j'+L,l:'Produkt '+A+': jednostka z opakowania',v:'7',opt:CJ_UNIT}),
-  f({id:'t'+L,l:'Produkt '+A+': promocja',v:'0',opt:CJ_PROMO}),
-  f({id:'a'+L,l:'Produkt '+A+': kupujesz (szt.)',v:'3',u:'szt.'},'t'+L+'=1'),f({id:'b'+L,l:'Produkt '+A+': płacisz za (szt.)',v:'2',u:'szt.'},'t'+L+'=1'),
-  f({id:'p'+L,l:'Produkt '+A+': drugą sztukę taniej o',v:'50',u:'%'},'t'+L+'=2'),
-  f({id:'z'+L,l:'Produkt '+A+': zestaw – liczba sztuk',v:'3',u:'szt.'},'t'+L+'=3'),f({id:'s'+L,l:'Produkt '+A+': zestaw – cena za całość',v:'',u:'zł'},'t'+L+'=3'),
-  f({id:'k'+L,l:'Produkt '+A+': cena z kartą / aplikacją (jedna sztuka)',v:'',u:'zł',h:'Promocja działa tylko z kartą lub aplikacją sklepu – pokażemy to w wyniku.'},'t'+L+'=4')]};
-// jednostka z opakowania → [skrót, „za …”, mnożnik do ceny za kg/l, rodzina]; g i kg liczymy razem (za kg), ml i l razem (za litr), reszta osobno
+// N196: kalkulator „Czy promocja 2+1 się opłaca?” – przyciski promocji i ich liczenie (N szt. za M × cena)
+const CJ_PROMO=[['2+1','1'],['3 za 2','2'],['druga −50%','3'],['1+1','4']];
+const CJ_PR={1:{nm:'2+1',N:3,M:2},2:{nm:'3 za 2',N:3,M:2},3:{nm:'druga −50%',N:2,M:1.5},4:{nm:'1+1',N:2,M:1}};
+// N196: pola jednego opakowania w zwiniętym „Porównaj dwa różne opakowania” (widoczne po zaznaczeniu po)
+const CJ_PROD=(L,A,nm,c,q)=>[{id:'n'+L,l:A+': nazwa',v:nm,txt:true,gdy:'po'},{id:'c'+L,l:A+': cena',v:c,u:'zł',gdy:'po'},{id:'q'+L,l:A+': ilość w opakowaniu',v:q,u:'',gdy:'po'},{id:'j'+L,l:A+': jednostka z opakowania',v:'7',opt:CJ_UNIT,gdy:'po'}];
 const CJ_JED={1:['g','kilogram',1000,'m'],2:['kg','kilogram',1,'m'],3:['ml','litr',1000,'v'],4:['l','litr',1,'v'],5:['szt.','sztukę',1,'5'],6:['prań','pranie',1,'6'],7:['tabletek','tabletkę',1,'7'],8:['porcji','porcję',1,'8']};
 const CJ_UNIT=[['g','1'],['kg','2'],['ml','3'],['l','4'],['szt.','5'],['prania','6'],['tabletki','7'],['porcje','8']];
 const KALK=[
@@ -286,43 +280,36 @@ const KALK=[
   o.filter(x=>x!==n).forEach(x=>{const d=r2(m-x[1]);ln.push(['Różnica: '+n[0]+' zamiast '+x[3],(d<0?'−':'')+zl(Math.abs(d))])});
   return{l:ln,sk:'NAJTAŃSZE: '+n[0].toUpperCase()+(L===2?', TAM I Z POWROTEM':', W JEDNĄ STRONĘ'),sv:m,svt:zl(m),kol:'green',pod:'Dla '+os+' os. najtaniej jest: '+n[0]+'. Wolniejszy pociąg jedzie dłużej: w przykładzie ok. 4 h 51 min tam i 3 h 57 min z powrotem. Szybki Express InterCity jedzie ok. 2 h 15 min. Auto liczymy bez parkingu i zużycia auta. Ceny biletów zmieniają się zależnie od kursu.'}},
  w:'auto: km × (2 przy podróży tam i z powrotem) ÷ 100 × spalanie × cena paliwa + opłaty; pociąg (wolniejszy IC albo szybki EIC): (dorośli × bilet dorosłego + dzieci × bilet dziecka) × kursy; autobus: (dorośli × bilet + dzieci × bilet dziecka + opłata za rezerwację) × kursy',s:'Ceny domyślne na 23.12 i 27.12, Warszawa–Kraków, 2 dorosłych i 2 dzieci (uczniowie z ulgą 37%, 2 klasa). Pociąg: PKP Intercity, ręczny odczyt z ebilet.intercity.pl z 28.11.2026 ok. 18:20 (ceny orientacyjne, dynamiczne): wolniejszy IC 81,50 zł za rodzinę w jedną stronę (tam IC 08:16, 4 h 51 min; z powrotem IC 15:52, 3 h 57 min; cena na osobę 25,00 zł dorosły i 15,75 zł dziecko jest przeliczona z tej łącznej kwoty przy ulgach 37%), szybki EIC 315,74 zł w jedną stronę (2 × 96,85 + 2 × 61,02; ok. 2 h 15 min). Autobus: FlixBus 44,99 zł (23.12) i 49,99 zł (27.12) za osobę, średnia 47,49 zł, bez zniżki dla dzieci (niepotwierdzona), opłata za rezerwację 3,99 zł, flixbus.pl (25.11.2026). Auto: 295 km trasą S7 (Google Maps), Pb95 średnio 5,80 zł/l (autocentrum.pl), 6,5 l/100 km. To nie jest porada.'},
-{id:'cena-jednostkowa',nowe:true,nazwaListy:'Czy promocja 2+1 się opłaca?',sztxt:'Cena za kg, litr i sztukę – z promocją i bez',og:'promocja 2+1',t:'Czy promocja 2+1 się opłaca? Cena za kg, litr i sztukę',k:'promocja 2+1 3 za 2 cena jednostkowa za kg litr sztukę opakowanie małe czy duże tabletki zmywarka porównanie sklep półka',sd:"Cena za tabletkę: Domol All-In-One 40 szt. 0,59 zł, Extra Power 30 szt. 0,67 zł (przykład). Czy promocja 2+1 się opłaca? Sprawdź za kg, l lub sztukę.",krot:'Czy promocja 2+1 się opłaca?',tk:'Cena za kg i czy promocja się opłaca',st:"Czy promocja 2+1 się opłaca? Cena za kg",faq:[["Jak policzyć cenę za kilogram, litr albo sztukę?","Cena opakowania ÷ ilość w opakowaniu, a dla gramów i mililitrów razy 1000 (cena za kg lub l). Tak samo liczy się cena za pranie, tabletkę czy porcję. Porównuj cenę jednostkową, nie cenę opakowania."],["Czy promocja 2+1 zawsze się opłaca?","Nie. 2+1 to kupno trzech sztuk w cenie dwóch, czyli 33% taniej za sztukę – ale tylko wtedy, gdy zużyjesz trzy sztuki. Przy produkcie, którego nie zużyjesz, oszczędność jest pozorna."],["Jak liczymy „drugą sztukę −50%”?","Płacisz cenę pierwszej sztuki plus połowę ceny drugiej, czyli łącznie 1,5 ceny za dwie sztuki – to 25% taniej za sztukę."]],cat:3,sl:"^(Cena |Z promocją )",
- i:'Wpisz z półki cenę i ilość w opakowaniu dla 2–4 produktów. Dodaj promocję, jeśli jest (2+1, 3 za 2, druga sztuka tańsza, zestaw, cena z kartą). Zobaczysz, co jest tańsze za kilogram, litr lub sztukę – i ile trzeba wydać, żeby dostać promocję.',
- in:[{id:'lp',l:'Ile produktów porównujesz',v:'2',opt:[['2','2'],['3','3'],['4','4']]},
-  ...CJ_PROD('a','A','Domol Extra Power 30 szt.','19,99','30'),...CJ_PROD('b','B','Domol All-In-One 40 szt.','23,49','40'),...CJ_PROD('c','C','Produkt C','',''),...CJ_PROD('d','D','Produkt D','','')],
- pre:[['Bez promocji (przykład)',{ta:'0',tb:'0'}],['2+1 na produkcie A',{ta:'1',aa:'3',ba:'2',tb:'0'}],['3 za 2 na produkcie B',{tb:'1',ab:'3',bb:'2',ta:'0'}],['−50% na drugą sztukę A',{ta:'2',pa:'50',tb:'0'}],['1+1 na produkcie B',{tb:'1',ab:'2',bb:'1',ta:'0'}]],tab3:true,
- f:v=>{const r2=x=>Math.round(x*100)/100,L=['a','b','c','d'],bad=(m,z)=>({l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:m,z});
-  const it=[];
-  for(let i=0;i<Math.min(4,v.lp>=2?v.lp:2);i++){const s=L[i],c=v['c'+s],q=v['q'+s];if(!(c>0&&q>0)){if(i<2)return bad('Wpisz cenę i ilość w opakowaniu dla produktów A i B.');continue}
-   const nm=(v['n'+s]||('Produkt '+s.toUpperCase())).trim()||('Produkt '+s.toUpperCase()),t=v['t'+s],J=CJ_JED[v['j'+s]]||CJ_JED[7],F=J[2],o={s,nm,c,q,J,base:c/q*F,promo:null};
-   if(t>=1){let N,Z,opis,karta=false;
-    if(t===1){N=v['a'+s];const M=v['b'+s];if(!(N>=2&&M>=1&&M<N))return bad('W promocji „kup N, płacisz za M” liczba płaconych sztuk (M) musi być mniejsza od kupowanych (N), np. 3 i 2.');Z=M*c;opis=N+' szt. w cenie '+M}
-    else if(t===2){const p=v['p'+s];if(!(p>0&&p<=100))return bad('Zniżka na drugą sztukę musi być między 0 a 100%.');N=2;Z=c*(2-p/100);opis='druga sztuka −'+String(p).replace('.',',')+'%'}
-    else if(t===3){N=v['z'+s];Z=v['s'+s];if(!(N>=1&&Z>0))return bad('W promocji „X zł za N szt.” wpisz liczbę sztuk i cenę za cały zestaw.');opis=N+' szt. za '+zl(Z)}
-    else{const k=v['k'+s];if(!(k>0))return bad('Wpisz cenę z kartą lub aplikacją.');N=1;Z=k;karta=true;opis='cena z kartą / aplikacją'}
-    o.promo={N,Z:r2(Z),opis,karta,reg:r2(N*c),oszcz:r2(N*c-Z),unit:Z/(N*q)*F,lepsza:Z/N<c-1e-9}}
-   it.push(o)}
-  if(it.length<2)return bad('Wpisz cenę i ilość w opakowaniu dla co najmniej dwóch produktów.');
-  const rodz=[...new Set(it.map(o=>o.J[3]))];
-  if(rodz.length>1){const msg='Nie da się porównać: '+it.map(o=>o.nm+' ('+o.J[0]+')').join(', ')+'. Wybierz tę samą jednostkę – g i kg liczymy razem (za kilogram), ml i l razem (za litr); sztuk, prań, tabletek i porcji nie da się przeliczyć na wagę ani objętość.';
-   return bad(msg,{a:'Nie da się porównać tych produktów:',k:null,b:'mają niezgodne jednostki (np. g i szt.).',kol:'red',p:''})}
-  const J=it[0].J,best=o=>(o.promo&&o.promo.lepsza&&o.promo.unit<o.base)?{val:o.promo.unit,promo:true}:{val:o.base,promo:false};
-  it.forEach(o=>o.best=best(o));
-  const sorted=[...it].sort((x,y)=>x.best.val-y.best.val),win=sorted[0],run=sorted[1],diff=r2(run.best.val-win.best.val),pr=run.best.val>0?Math.round(diff/run.best.val*100):0;
-  const l=[];
-  it.forEach(o=>{const w=o===win;l.push(['Cena '+o.nm,zl(o.base)+' za '+J[1],(w&&!o.best.promo)?'najtaniej':undefined]);
-   if(o.promo)l.push(['Z promocją '+o.nm,zl(o.promo.unit)+' za '+J[1]+(o.promo.karta?' (z kartą/aplikacją)':''),(w&&o.best.promo)?'najtaniej':(o.promo.lepsza?undefined:'nie taniej')])});
-  it.filter(o=>o.promo).forEach(o=>{l.push(['Promocja '+o.nm+': płacisz za '+o.promo.opis,zl(o.promo.Z)+(o.promo.N>1?' za '+o.promo.N+' szt.':'')]);l.push(['Oszczędność z promocją '+o.nm+(o.promo.N>1?' (zamiast '+o.promo.N+' × '+zl(o.c)+')':''),o.promo.oszcz>0?zl(o.promo.oszcz):'brak'])});
-  l.push(['Różnica na '+J[1]+': '+win.nm+' zamiast '+run.nm,zl(diff)+' ('+pr+'%)']);
-  const droz=it.some(o=>o!==win&&o.c<win.c-1e-9),wp=win.best.promo?win.promo:null;
-  let pod='Porównuj cenę za '+J[1]+', a nie cenę opakowania.';
-  if(wp&&wp.N>1)pod='Promocja wymaga kupienia '+wp.N+' szt. ('+zl(wp.Z)+') – opłaca się tylko, jeśli i tak zużyjesz '+String(r2(wp.N*win.q)).replace('.',',')+' '+win.J[0]+'. Bez promocji: '+zl(win.base)+' za '+J[1]+'.';
-  if(wp&&wp.karta)pod=(pod.indexOf('Promocja wymaga')===0?pod+' ':'')+'Cena wymaga karty lub aplikacji sklepu.';
-  const z={a:win.nm+(win.best.promo?' z promocją':'')+' jest tańszy o',k:diff,b:'za '+J[1]+(droz?', choć opakowanie kosztuje więcej':'')+'.',kol:'green',p:''};
-  if(!(diff>0)){z.a='Za '+J[1]+' płacisz tyle samo:';z.k=zl(win.best.val);z.b='';z.kol=''}
-  return{l,sk:'NAJTAŃSZE: '+win.nm.toUpperCase()+(win.best.promo?' Z PROMOCJĄ':''),sv:r2(win.best.val),svt:zl(win.best.val)+' za '+J[1],kol:'green',pod,z,najt:win.nm+(win.best.promo?' (z promocją)':'')}},
- w:'cena za kilogram, litr lub sztukę = cena opakowania ÷ ilość (g i ml × 1000 na kg i l); promocja „kup N, płacisz za M”: M × cena za N szt.; druga sztuka −X%: cena × (2 − X/100) za 2 szt.; zestaw: cena zestawu ÷ liczba sztuk; porównanie = najniższa cena za jednostkę z promocją lub bez',
- s:'Przykład: Domol Extra Power kapsułki do zmywarki 30 szt. – 19,99 zł (1 szt. = 0,67 zł) i Domol All-In-One tabletki do zmywarki 40 szt. – 23,49 zł (1 szt. = 0,59 zł), rossmann.pl, kategoria „Do zmywarki”, odczyt 28.11.2026; bez promocji (przyciski pokazują scenariusze 2+1, 3 za 2, druga −50% i 1+1 na tych samych cenach). Cena z półki może się różnić od ceny w sklepie stacjonarnym. To nie jest porada.'},
+{id:'cena-jednostkowa',nowe:true,nazwaListy:'Czy promocja 2+1 się opłaca?',og:'promocja 2+1',t:'Czy promocja 2+1 się opłaca?',k:'promocja 2+1 3 za 2 1+1 druga sztuka −50% gratis cena za sztukę cena jednostkowa za kg litr opakowanie małe czy duże tabletki zmywarka porównanie sklep półka',sd:"Płacisz 39,98 zł za 3 sztuki – jedna wychodzi 13,33 zł zamiast 19,99 zł. Ale tylko, jeśli zużyjesz trzy. Sprawdź, czy promocja 2+1 się opłaca.",krot:'Czy promocja 2+1 się opłaca?',tk:'Czy promocja 2+1 się opłaca',st:"Czy promocja 2+1 się opłaca?",faq:[["Czy promocja 2+1 zawsze się opłaca?","Nie. Płacisz za dwie sztuki, a dostajesz trzy – ale zyskujesz tylko wtedy, gdy zużyjesz wszystkie trzy. Jeśli potrzebujesz jednej, wydajesz więcej, niż planowałeś."],["Czym się różni 2+1 od 3 za 2?","Niczym w liczeniu: w obu płacisz za dwie sztuki i bierzesz trzy. Jedna sztuka wychodzi o jedną trzecią taniej."],["Jak liczymy „drugą sztukę −50%”?","Płacisz za pierwszą sztukę całą cenę, a za drugą połowę. Za dwie sztuki płacisz półtorej ceny."],["Jak porównać dwa różne opakowania?","Kliknij „Porównaj dwa różne opakowania” na dole. Wpisz cenę i ilość z opakowania (np. 30 tabletek albo 500 g). Zobaczysz, które jest tańsze za sztukę, kilogram albo litr."]],cat:3,sl:"^(Z promocją|Bez promocji)",
+ i:'Wpisz cenę jednej sztuki i wybierz promocję. Zaznacz, ile sztuk naprawdę zużyjesz. Zobaczysz, ile płacisz i czy to się opłaca.',
+ in:[{id:'c',l:'Cena jednej sztuki',v:'19,99',u:'zł',gdy:'po=0'},
+  {id:'t',l:'Promocja',v:'1',opt:CJ_PROMO,duze:true,gdy:'po=0'},
+  {id:'u',l:'Ile sztuk naprawdę zużyjesz',v:'3',opt:[['1','1'],['2','2'],['3','3'],['więcej','9']],duze:true,gdy:'po=0'},
+  {id:'po',l:'Porównaj dwa różne opakowania',v:'0',chk:true,sek:true},
+  ...CJ_PROD('a','Pierwsze opakowanie','Domol Extra Power 30 szt.','19,99','30'),...CJ_PROD('b','Drugie opakowanie','Domol All-In-One 40 szt.','23,49','40')],
+ f:v=>{const r2=x=>Math.round(x*100)/100,bad=(m,z)=>({l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:m,z});
+  if(v.po){   // porównanie dwóch opakowań (zwinięte na dole)
+   const it=[];
+   for(const s of ['a','b']){const c=v['c'+s],q=v['q'+s];if(!(c>0&&q>0))return bad('Wpisz cenę i ilość dla obu opakowań.');
+    const nm=String(v['n'+s]||'').trim()||(s==='a'?'Pierwsze opakowanie':'Drugie opakowanie'),J=CJ_JED[v['j'+s]]||CJ_JED[7];it.push({nm,c,q,J,u:c/q*J[2]})}
+   if(it[0].J[3]!==it[1].J[3])return bad('Tych opakowań nie da się porównać: '+it.map(o=>o.nm+' ('+o.J[0]+')').join(', ')+'. Wybierz tę samą jednostkę – g i kg liczymy razem, ml i l też.',{a:'Nie da się porównać tych opakowań:',k:null,b:'mają różne jednostki (np. g i szt.).',kol:'red',p:''});
+   const J=it[0].J,[win,run]=it[0].u<=it[1].u?[it[0],it[1]]:[it[1],it[0]],diff=r2(run.u-win.u);
+   const l=it.map(o=>[o.nm+': cena za '+J[1],zl(o.u),o===win&&diff>0?'najtaniej':undefined]);
+   l.push(['Różnica za '+J[1],zl(diff)]);
+   const z=diff>0?{a:win.nm+' jest tańszy o',k:diff,b:'za '+J[1]+'.',kol:'green',p:''}:{a:'Za '+J[1]+' płacisz tyle samo:',k:zl(win.u),b:'',kol:'',p:''};
+   return{l,sk:'TAŃSZE: '+win.nm.toUpperCase(),sv:r2(win.u),svt:zl(win.u)+' za '+J[1],kol:'green',pod:'Porównuj cenę za '+J[1]+', a nie cenę opakowania.',z}}
+  const c=v.c,P=CJ_PR[v.t]||CJ_PR[1],u=v.u>=1?v.u:3;
+  if(!(c>0))return bad('Wpisz cenę jednej sztuki.');
+  const N=P.N,Z=r2(c*P.M),j=r2(Z/N),bez=r2(N*c),tyle=r2(Math.min(u,N)*c),wiecej=r2(Z-tyle),sz=N+' sztuki';
+  const l=[['Cena jednej sztuki',zl(c)],['Promocja',P.nm+' (płacisz za '+String(P.M).replace('.',',')+' z '+N+' szt.)'],['Z promocją: '+sz,zl(Z)],['Bez promocji: '+sz,zl(bez)],['Jedna sztuka z promocją',zl(j)]];
+  let z,pod,kol='green';
+  if(u>=N){z={a:'Płacisz',k:zl(Z),b:'za '+sz+'. Jedna wychodzi '+zl(j)+' zamiast '+zl(c)+'.',kol:'green',p:''};pod='Opłaca się tylko, jeśli naprawdę zużyjesz '+sz+'.'}
+  else{l.push(['Bez promocji: '+u+' szt. (tyle zużyjesz)',zl(tyle)]);
+   if(wiecej>0){l.push(['Wydasz więcej, niż planowałeś',zl(wiecej)]);z={a:'Potrzebujesz '+(u===1?'jednej':'dwóch')+'? Wydasz',k:zl(wiecej),b:'więcej, niż planowałeś.',kol:'red',p:''};kol='red';pod='Bez promocji kupisz '+u+' szt. za '+zl(tyle)+'.'}
+   else{z={a:'Płacisz',k:zl(Z),b:'– tyle co za '+(u===1?'jedną sztukę':u+' sztuki')+' bez promocji, a resztę dostajesz gratis.',kol:'green',p:''};pod='Ta promocja nic nie kosztuje dodatkowo, nawet gdy zużyjesz '+u+' szt.'}}
+  return{l,sk:'JEDNA SZTUKA Z PROMOCJĄ',sv:j,svt:zl(j),kol,pod,z}},
+ w:'promocja 2+1 i 3 za 2: płacisz 2 × cena za 3 szt.; 1+1: 1 × cena za 2 szt.; druga −50%: 1,5 × cena za 2 szt.; jedna sztuka = zapłacona kwota ÷ liczba sztuk; gdy zużyjesz mniej sztuk, niż daje promocja: wydasz więcej = kwota promocji − (zużyte sztuki × cena). Porównanie opakowań: cena ÷ ilość (g i ml × 1000 na kg i l)',
+ s:'Przykład: Domol Extra Power kapsułki do zmywarki 30 szt. – 19,99 zł, rossmann.pl, odczyt 28.11.2026. Promocja 2+1 to scenariusz przykładowy – nie mamy potwierdzonej takiej promocji w sklepie; sprawdź na półce. Porównanie opakowań: Domol Extra Power 30 szt. – 19,99 zł i Domol All-In-One 40 szt. – 23,49 zł (rossmann.pl, 28.11.2026). Cena z półki może się różnić od ceny w sklepie stacjonarnym. To nie jest porada.'},
 {id:'allegro-smart',krot:'Allegro Smart!',tk:'Allegro Smart!: kiedy się zwraca?',st:"Allegro Smart! – kiedy się zwraca w zł",faq:[["Od jakiej kwoty jest darmowa dostawa ze Smart?","Od 49,90 zł u jednego sprzedającego (allegro.pl/smart, 25.11.2026); darmowe są też zwroty. Smart roczny kosztuje 59,90 zł, miesięczny 14,99 zł."]],cat:4,sl:"^(Dostawy bez Smart|Smart roczny: koszt|Smart miesięczny przez)",op:"^Roczny zwraca się od",nr:23,t:'Allegro Smart!: przy ilu paczkach się zwraca',k:'allegro smart darmowa dostawa paczkomat inpost kurier zwroty abonament roczny miesięczny paczki zakupy',
  i:'Czy Smart! się zwraca? Wpisz, ile paczek zamawiasz rocznie i ile kosztuje dostawa bez Smart. Darmowa dostawa w Smart jest od 49,90 zł u jednego sprzedającego – wpisuj tylko takie zamówienia. Zwroty też są darmowe.',
  in:[{id:'n',l:'Paczki w roku (zamówienia od 49,90 zł u jednego sprzedającego)',v:'12',u:''},{id:'k',l:'Koszt dostawy bez Smart',v:'10,95',u:'zł',h:'Paczkomat InPost 10,95 zł, kurier ok. 14,99 zł.'},{id:'r',l:'Smart! roczny',v:'59,90',u:'zł'},{id:'m',l:'Smart! miesięczny',v:'14,99',u:'zł/mies.'},{id:'mm',l:'Ile miesięcy w roku masz plan miesięczny',v:'12',u:''}],
@@ -449,7 +436,7 @@ const PRZYKLADY={
  'opony':{t:'Przykład z odc. #9: opony 205/55 R16 klasy średniej – mediana z oponeo.pl (15.11.2026), wymiana 160 zł (kb.pl).',d:''},
  'lpg':{t:'Przykład z odc. #6: benzyna 6,20 zł/l i LPG 3,10 zł/l (listopad 2026), 15 000 km rocznie, instalacja 3500 zł.',d:''},
  'auto-czy-bilet':{t:'Przykład: Warszawa – bilet 30-dniowy ZTM strefa 1 110 zł, parkowanie w SPPN 2 h dziennie (4,50 + 5,40 zł × 22 dni = 217,80 zł; warszawa19115.pl), Skoda Octavia 1.5 TSI 5,7 l/100 km; 500 km w miesiącu – założenie.',d:''},
- 'cena-jednostkowa':{t:'Przykład: Domol Extra Power kapsułki 30 szt. – 19,99 zł i Domol All-In-One tabletki 40 szt. – 23,49 zł (rossmann.pl, kategoria „Do zmywarki”, {data}); bez promocji – przyciski wstawiają scenariusze 2+1, 3 za 2 i −50% na drugą.',d:'28.11.2026'},
+ 'cena-jednostkowa':{t:'Przykład: Domol Extra Power kapsułki 30 szt. – 19,99 zł (rossmann.pl, {data}). Promocja 2+1 to przykładowy scenariusz – sprawdź, czy jest na półce.',d:'28.11.2026'},
  'podroz':{t:'Przykład z odc. #22: Warszawa–Kraków na święta, 2 dorosłych + 2 dzieci (uczniowie z ulgą 37%): wolniejszy IC 81,50 zł i szybki EIC 315,74 zł w każdą stronę (PKP Intercity, ebilet.intercity.pl, 28.11.2026); FlixBus ok. 47,49 zł za osobę (flixbus.pl, 25.11.2026).',d:''},
  'allegro-smart':{t:'Przykład z odc. #23: Smart! 59,90 zł/rok i 14,99 zł/mies., Paczkomat bez Smart 10,95 zł (Allegro Pomoc, {data}); 12 paczek w roku.',d:'25.11.2026'},
  'pizza':{t:'Przykład: 2 duże margherity – koszyk Pyszne.pl i aplikacja sieci (26.11.2026), składniki z Frisco.pl ({data}).',d:'26.11.2026'},
