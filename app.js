@@ -127,7 +127,7 @@ function kalk(c){
     [['w','Moc 1 kompletu (W)'],['n','Liczba kompletów'],['h','Godzin dziennie']].forEach(([k,lab])=>{const f=el('div','f');const l=el('label',null,lab);const id='li_'+ix+'_'+k;l.htmlFor=id;f.appendChild(l);
      const w=el('div','fw');const inp=document.createElement('input');inp.id=id;inp.setAttribute('inputmode','decimal');inp.autocomplete='off';inp.value=z[k];inp.addEventListener('input',()=>{z[k]=inp.value;run()});w.appendChild(inp);f.appendChild(w);g.appendChild(f)});
     r.appendChild(g);
-    const ch=el('label','lchk');const cb=document.createElement('input');cb.type='checkbox';cb.checked=z.o==='1';cb.addEventListener('change',()=>{z.o=cb.checked?'1':'0';run()});ch.appendChild(cb);ch.appendChild(el('span',null,'moc z zasilacza (OUTPUT) – doliczam 20% strat'));r.appendChild(ch);
+    const ch=el('label','lchk');const cb=document.createElement('input');cb.type='checkbox';cb.checked=z.o==='1';cb.addEventListener('change',()=>{z.o=cb.checked?'1':'0';run()});ch.appendChild(cb);ch.appendChild(el('span',null,'moc podana na zasilaczu jako wyjście (OUTPUT) – doliczam 20% strat'));r.appendChild(ch);
     r.appendChild(el('p','small lhint','Moc znajdziesz na etykiecie lub zasilaczu. Jeśli podana jest jako OUTPUT (wyjście zasilacza), zaznacz – zasilacz zużywa zwykle 15–25% więcej.'));
     lw.appendChild(r)})}
   const ab=el('button','chip addb','+ dodaj lampki');ab.type='button';ab.onclick=()=>add();lb.appendChild(ab);

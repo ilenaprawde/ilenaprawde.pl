@@ -17,7 +17,7 @@
 
  // ---- próg (skala z zaznaczonym progiem i „Ty: …”) – tylko tam, gdzie jest próg i Twoja wartość ----
  const PROG = {
-  g12: { re: /^Próg/, ty: v => v.pr, j: '%', opis: 'prądu w tańszych godzinach', lepiej: 'wyzej', tak: 'G12 się opłaca', nie: 'G12 się nie opłaca', max: () => 100 },
+  g12: { re: /^G12 opłaca się od/, ty: v => v.pr, j: '%', opis: 'prądu w tańszych godzinach', lepiej: 'wyzej', tak: 'G12 się opłaca', nie: 'G12 się nie opłaca', max: () => 100 },
   'allegro-smart': { re: /^Roczny zwraca się od paczki/, ty: v => v.n, j: ' paczek', opis: 'paczek w roku', lepiej: 'wyzej', tak: 'Smart! roczny się zwraca', nie: 'Smart! roczny się nie zwraca' },
   opony: { re: /^Koszty równe przy/, ty: v => v.km, j: ' km', opis: 'km rocznie', lepiej: 'nizej', tak: 'całoroczne tańsze', nie: 'dwa komplety tańsze' }
  };
@@ -26,8 +26,8 @@
   dostawa: () => null,
   pizza: () => null,                                                          // N171: „Ceny z przykładowego lokalu… Wpisz swoje.” = linijka „Przykład”                                                        // „Przepłacasz 24,01 zł.” = zdanie
   'allegro-smart': () => null,                                                // „Roczny Smart zwraca się przy 6. paczce” = wykres progu
-  g12: t => t.replace(/\s*Próg opłacalności:[^.]*\.\s*$/, ''),              // próg jest na wykresie; „bo …” zostaje
-  podroz: t => t.replace(/^Dla .*?najtaniej wychodzi:[^.]*\.\s*/, '')      // kto najtańszy = zdanie; zostają zastrzeżenia
+  g12: t => t.replace(/\s*Opłaca się od[^.]*\.\s*$/, ''),              // próg jest na wykresie; „bo …” zostaje
+  podroz: t => t.replace(/^Dla .*?najtaniej jest:[^.]*\.\s*/, '')      // kto najtańszy = zdanie; zostają zastrzeżenia
  };
  const BEZ_OP = { g12: 1, 'allegro-smart': 1, opony: 1 };                      // ramka progu = to samo co wykres progu
  // ---- jedna liczba: rozbicie dziennie / miesięcznie / rocznie (koszty roczne) ----
@@ -85,7 +85,7 @@
     const box = el('div', 'prog'), sk = el('div', 'skala'), pos = x => Math.max(0, Math.min(100, x / max * 100));
     const strefa = el('div', 'strefa'); if (pr.lepiej === 'wyzej') { strefa.style.left = pos(p) + '%'; strefa.style.right = '0'; } else { strefa.style.left = '0'; strefa.style.width = pos(p) + '%'; }
     sk.appendChild(strefa);
-    const mp = el('div', 'mprog'); mp.style.left = pos(p) + '%'; mp.appendChild(el('span', null, 'próg ' + w[1].replace(/^ok\. /, ''))); sk.appendChild(mp);
+    const mp = el('div', 'mprog'); mp.style.left = pos(p) + '%'; mp.appendChild(el('span', null, 'opłaca się od ' + w[1].replace(/^ok\. /, ''))); sk.appendChild(mp);
     const mt = el('div', 'mty' + (ok ? ' ok' : ' nie')); mt.style.left = pos(ty) + '%'; mt.appendChild(el('span', null, 'Ty: ' + String(ty).replace('.', ',') + pr.j)); sk.appendChild(mt);
     box.appendChild(el('p', 'ptyt', (ok ? '✓ ' + pr.tak : '✗ ' + pr.nie) + ' (' + pr.opis + ')'));
     box.appendChild(sk); W.appendChild(box);
