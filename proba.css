@@ -178,6 +178,7 @@ details>summary::-webkit-details-marker{display:none}
 .wynik p.op{margin:10px auto 0;max-width:440px;padding:8px 12px;border:2px solid var(--akc);border-radius:10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;text-align:left;background:#fff}
 .wynik p.op b{white-space:nowrap}
 @media(max-width:400px){.wynik p.op{flex-direction:column;align-items:flex-start;gap:2px}}
+.wynik p.op.kiedy{display:block;max-width:520px}.wynik p.op.kiedy span{display:block;font-size:13px;color:var(--mut)}.wynik p.op.kiedy b{display:block;margin-top:3px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;white-space:normal}
 .wyk{display:flex;flex-direction:column;gap:14px;margin:0 0 4px}
 .wyk[hidden]{display:none}
 /* próg */
@@ -209,6 +210,7 @@ details>summary::-webkit-details-marker{display:none}
 .pola2 .fsek{border-top:1.5px dashed var(--linia);padding-top:12px}
 .grupa{border:1.5px solid var(--linia);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .kchips{display:flex;flex-wrap:wrap;gap:8px}
+.presek{grid-column:1/-1;border-top:1.5px dashed var(--linia);padding-top:12px}.presek summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--mut);padding:4px 0}.presek .kchips{margin-top:10px}
 .chip{font:inherit;font-size:14px;background:#fff;color:var(--tekst);border:1.5px solid var(--linia);border-radius:999px;padding:7px 12px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--akc);border-color:var(--akc);color:#fff}
 .chip:focus-visible{outline:3px solid var(--akc);outline-offset:2px}

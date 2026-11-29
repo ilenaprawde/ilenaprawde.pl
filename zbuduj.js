@@ -530,7 +530,7 @@ ${banerPremium({ kalk: c, baza: BAZA })}
  <p class="pyt">${esc(c.i)}</p>
  <p class="ktag" id="ktag"></p>
  <div class="wynik" id="wynik" aria-live="polite">${PR.zd}
-  <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
+  <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
  <p class="przyk" id="przyk">${PR.przyk}</p>
 </section>

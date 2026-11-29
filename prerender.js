@@ -2,6 +2,7 @@
 // (bez JavaScriptu). Liczy TĄ SAMĄ funkcją co przeglądarka: c.f z dane.js (ILE.licz → wartości domyślne jak w app.js). Używa zbuduj.js.
 'use strict';
 const WARIANTY = {   // 2–4 warianty dobrane do kalkulatora (nadpisują pola; reszta = wartości domyślne z przykładem); jeśli kalkulator ma `pre` – bierzemy je
+  'promocja-start': [['anuluję po promocji (przykład)', {}], ['zostanę 6 miesięcy', { t: '6' }], ['zostanę 12 miesięcy', { t: '12' }]],
   'cena-jednostkowa': [['2+1 (3 za 2), zużyjesz 3 sztuki (przykład)', {}], ['druga −50%, zużyjesz 2', { t: '3', u: '2' }], ['1+1, zużyjesz 2', { t: '4', u: '2' }]],
   pralka: [['2 prania w tygodniu', { tyg: '2' }], ['4 prania w tygodniu (przykład)', {}], ['7 prań w tygodniu', { tyg: '7' }]],
   suszarka: [['2 prania w tygodniu', { tyg: '2' }], ['4 prania w tygodniu (przykład)', {}], ['7 prań w tygodniu', { tyg: '7' }]],
@@ -54,7 +55,7 @@ module.exports = function prerender(c, { I, opub, baza = '' }) {
   const przyk = c.prz ? przykladTekst(c) + ' Wpisz swoje.' : '';
 
   // tabela wariantów: `pre` kalkulatora (gdy nie jest listą) albo lista dobrana powyżej
-  const warianty = (c.pre && !c.lista) ? c.pre.map(([l, s]) => [l.replace(/^Wstaw przykład:\s*/, ''), s]) : (WARIANTY[c.id] || []);
+  const warianty = WARIANTY[c.id] ? WARIANTY[c.id] : (c.pre && !c.lista) ? c.pre.map(([l, s]) => [l.replace(/^Wstaw przykład:\s*/, ''), s]) : (WARIANTY[c.id] || []);
   const wiersze = [];
   warianty.forEach(([l, s]) => { try { const rr = licz(c, s).r; if (rr && (rr.svt || Number.isFinite(rr.sv))) wiersze.push([l, rr.svt || zl(rr.sv), c.tab3 ? rr.najt : null]); } catch (e) { /* wariant poza zakresem – pomijamy */ } });
   const kol = c.tab3 ? 'Najniższa cena' : String(r.sk || 'Wynik').toLowerCase().replace(/^./, x => x.toUpperCase());
@@ -71,11 +72,13 @@ ${wiersze.map(([l, w, n3]) => `<tr><th scope="row">${html(l)}</th><td>${html(w)}
   const zrodla = (zdania.length || dodatkowe) ? `<ul class="zrodla">${zdania.map(x => `<li>${linkuj(x)}</li>`).join('')}${dodatkowe}</ul>` : '';
 
   // powiązane: 4 kalkulatory, najpierw z tego samego działu; numer odcinka tylko dla już opublikowanych
-  const inne = KALK.filter(x => x.id !== c.id).sort((a, b) => (b.cat === c.cat) - (a.cat === c.cat)).slice(0, 4);
+  const sc = x => (c.rel && c.rel.includes(x.id) ? 2 : 0) + (x.cat === c.cat ? 1 : 0);
+  const inne = KALK.filter(x => x.id !== c.id).sort((a, b) => sc(b) - sc(a)).slice(0, 4);
   const mini = inne.map(x => {
     const ee = ODCINKI.filter(o => o.id === x.id && opub(o)).map(o => o.nr).sort((p, q) => q - p)[0];
     return `<a href="${baza}/kalkulatory/${x.id}/"><small>${ee ? '#' + ee + ' · ' : ''}${html(CATS[x.cat])}</small><p>${html(x.krot)}</p></a>`;
   }).join('');
 
-  return { zd, sk: html(r.sk || 'SUMA'), sv: html(sv), cl, psuma, przyk: html(przyk), tabela, zrodla, mini, wynik: { sk: r.sk, sv, kw: kwTxt } };
+  const op = r.kiedy ? `<p class="op kiedy" id="op"><span>Kiedy znów dostaniesz taką ofertę</span><b>${html(r.kiedy)}</b></p>` : '';
+  return { zd, op, sk: html(r.sk || 'SUMA'), sv: html(sv), cl, psuma, przyk: html(przyk), tabela, zrodla, mini, wynik: { sk: r.sk, sv, kw: kwTxt } };
 };

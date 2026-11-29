@@ -7,7 +7,8 @@
     "lampki",
     "choinka",
     "obnizka",
-    "cena-jednostkowa"
+    "cena-jednostkowa",
+    "promocja-start"
    ]
   },
   "01": {
@@ -34,7 +35,8 @@
     "lampki",
     "choinka",
     "obnizka",
-    "cena-jednostkowa"
+    "cena-jednostkowa",
+    "promocja-start"
    ]
   }
  },
@@ -44,7 +46,8 @@
    "czajnik",
    "pralka",
    "led",
-   "cena-jednostkowa"
+   "cena-jednostkowa",
+   "promocja-start"
   ]
  }
 }

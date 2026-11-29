@@ -51,6 +51,22 @@ const OPONY_KLASY=[[268,225,252],[358,251,314],[420,338,397]];
 // N171: nazwy opakowań z przykładu (odc. #24, Rossmann.pl) – w etykietach pól i w rachunku
 const OPAK_NAZ=['Finish 39 szt.','Finish 55 szt.','Finish Plus 35 szt.'];
 // N196: kalkulator „Czy promocja 2+1 się opłaca?” – przyciski promocji i ich liczenie (N szt. za M × cena)
+// N200: oferty „na start” (kalkulator promocja-start): [id, etykieta przycisku, cena za cały okres promocji, miesięcy, cena potem zł/mies., opis „za co”, kiedy znów, źródło, data odczytu]
+// Tylko oferty faktycznie odczytane z oficjalnych stron (fabryka/raporty/N200…); ceny trafiają też do historii cen (stan/historia_cen, id start.*). Oferta „z reklamy” bez potwierdzenia na stronie – opisana wprost.
+const OFERTY_START=[
+ ["spotify-nowi","Spotify – nowi (3 mies. za 0 zł)","0","3","26,99","","Tylko dla osób, które nie korzystały jeszcze z Premium. Oferta do 31.12.2026.","https://www.spotify.com/pl/premium/","2026-11-29"],
+ ["spotify-powrot","Spotify – powracający (2 mies. za 13 zł)","13","2","26,99","bez reklam","Dostaniesz ją, jeśli nie masz Premium od ponad 30 dni i nie korzystałeś z takiej oferty w ciągu ostatnich 24 miesięcy.","baner Spotify (zrzut Pawła)","2026-11-29"],
+ ["spotify-student","Spotify – student (1 mies. za 0 zł)","0","1","14,49","","Tylko dla studentów zatwierdzonych uczelni; niedostępna dla osób, które korzystały już z Premium.","https://www.spotify.com/pl/premium/","2026-11-29"],
+ ["apple-music","Apple Music – nowi (1 mies. za 0 zł)","0","1","26,99","","Tylko dla nowych subskrybentów. Odnawia się sama, dopóki nie anulujesz.","https://www.apple.com/pl/apple-music/","2026-11-29"],
+ ["empik-go-flex","Empik Go Flex – 4 mies. po 14,99 zł","59,96","4","24,99","","Tylko dla nowych klientów Empik Go.","https://www.empik.com/go","2026-11-29"],
+ ["bookbeat","BookBeat – 14 dni za 0 zł","0","0,47","22,99","","Z darmowego okresu próbnego skorzystasz tylko raz. Obowiązuje też, gdy przez ostatnie 6 miesięcy nie miałeś aktywnej subskrypcji.","https://www.bookbeat.com/pl","2026-11-29"],
+ ["hbo-max","HBO Max – 12 mies. po 14,99 zł","179,88","12","29,99","","Tylko dla nowych subskrybentów, tylko na hbomax.com. Oferta do 30.11.2026 (Black Friday). Kończy się po anulowaniu, zmianie pakietu lub pauzie.","https://www.hbomax.com/pl/pl","2026-11-29"],
+ ["prime","Amazon Prime – 30 dni za 0 zł","0","1","15,50","","Strona nie podaje, komu przysługuje okres próbny – sprawdź w Amazon przed zapisem.","https://www.amazon.pl/prime","2026-11-29"],
+ ["player","Player – 3 mies. w cenie 2","30","3","15","","Black Week. Strona oferty nie podaje, komu przysługuje ani do kiedy trwa – sprawdź na player.pl.","https://promocja.player.pl/black-week-3-miesiace-w-cenie-2-promocja","2026-11-29"]];
+const PROMO_PRE=OFERTY_START.map(o=>[o[1],{c:o[2],m:o[3],p:o[4]}]);
+const promoOferta=v=>OFERTY_START.find(o=>num(o[2])===v.c&&num(o[3])===v.m&&num(o[4])===v.p)||null;
+const zk=x=>(Math.abs(x-Math.round(x))<.005?String(Math.round(x)):f2(x))+' zł';   // 13 zł, 26,99 zł
+const miesPL=n=>{if(n<1)return Math.round(n*30)+' dni';if(n!==Math.round(n))return f1(n)+' miesiąca';const i=Math.round(n);return i===1?'1 miesiąc':(i%10>=2&&i%10<=4&&(i%100<12||i%100>14))?i+' miesiące':i+' miesięcy'};
 const CJ_PROMO=[['2+1 (3 za 2)','1'],['1+1','4'],['druga sztuka −50%','3']];   // 2+1 i 3 za 2 to ta sama promocja (N196)
 const CJ_PR={1:{nm:'2+1 (3 za 2)',N:3,M:2},2:{nm:'3 za 2',N:3,M:2},3:{nm:'druga −50%',N:2,M:1.5},4:{nm:'1+1',N:2,M:1}};
 // N196: pola jednego opakowania w zwiniętym „Porównaj dwa różne opakowania” (widoczne po zaznaczeniu po)
@@ -190,7 +206,7 @@ const KALK=[
   return{l,sk:'OSZCZĘDZASZ',sv:-df,svt:'−'+zl(-df),kol:'green',pod:df<0?'Oszczędzasz '+zl(-df)+' – dorzuć.':'Wychodzi na to samo.'}},
  w:'brakuje = próg − koszyk (nie mniej niż 0); bez dorzucania płacisz koszyk + dostawa; z dorzuceniem koszyk + dorzucone (puste pole = brakująca kwota); różnica = dorzucone − koszt dostawy: dodatnia = przepłacasz, ujemna = oszczędzasz',
  s:'Przykład: próg 99 zł i kurier 14,99 zł jak w Media Markt (mediamarkt.pl/dostawa, sprawdzone 24.11.2026: „Darmowa dostawa dla zamówień od 99 zł”, kurier 14,99 zł lub 0 zł). 90 zł + 9 zł = 99 zł wobec 90 zł + 14,99 zł = 104,99 zł, czyli 5,99 zł mniej; 60 zł + 39 zł = 99 zł wobec 74,99 zł, czyli 24,01 zł więcej. Progi i ceny dostaw różnią się między sklepami. Np. Allegro Smart!: darmowa od 49,90 zł. Ceny w polach domyślnych (stan na 24.11.2026): darmowa dostawa od 99 zł, kurier 14,99 zł (Media Markt). To nie jest porada.'},
-{id:'streaming',krot:'Streaming: naraz czy po kolei',tk:'Netflix, HBO, Disney+, Prime',st:"Netflix, HBO, Disney+: naraz czy po kolei",faq:[["Na czym polega oglądanie po kolei?","Jeden serwis na raz, każdy przez 12 ÷ liczba serwisów miesięcy w roku. Różnica = suma × 12 × (1 − 1 ÷ liczba serwisów), czyli naraz minus rotacja."]],cat:4,sl:"^(Wszystko naraz: rocznie|Rotacja: rocznie)",nr:18,t:'Streaming: wszystkie serwisy naraz czy rotacja',k:'streaming netflix hbo max disney prime video skyshowtime apple tv subskrypcje seriale filmy rotacja anulowanie abonament vod',
+{id:'streaming',krot:'Streaming: naraz czy po kolei',tk:'Netflix, HBO, Disney+, Prime',st:"Netflix, HBO, Disney+: naraz czy po kolei",faq:[["Na czym polega oglądanie po kolei?","Jeden serwis na raz, każdy przez 12 ÷ liczba serwisów miesięcy w roku. Różnica = suma × 12 × (1 − 1 ÷ liczba serwisów), czyli naraz minus rotacja."]],cat:4,rel:['promocja-start'],sl:"^(Wszystko naraz: rocznie|Rotacja: rocznie)",nr:18,t:'Streaming: wszystkie serwisy naraz czy rotacja',k:'streaming netflix hbo max disney prime video skyshowtime apple tv subskrypcje seriale filmy rotacja anulowanie abonament vod',
  i:'Ile kosztują wszystkie serwisy naraz, a ile oglądanie po kolei (jeden serwis w danym czasie)? Wpisz miesięczne ceny swoich planów (0 = nie mam).',
  in:[{id:'nf',l:'Netflix',v:'37',u:'zł/mies.',opc:true},{id:'hb',l:'HBO Max',v:'29,99',u:'zł/mies.',opc:true},{id:'di',l:'Disney+',v:'34,99',u:'zł/mies.',opc:true},{id:'pr',l:'Amazon Prime',v:'15,50',u:'zł/mies.',opc:true},{id:'sk',l:'SkyShowtime',v:'0',u:'zł/mies.',opc:true},{id:'ap',l:'Apple TV',v:'0',u:'zł/mies.',opc:true},{id:'in',l:'Inny serwis',v:'0',u:'zł/mies.',opc:true}],
  f:v=>{const c=[v.nf,v.hb,v.di,v.pr,v.sk,v.ap,v.in].filter(x=>x>0),n=c.length,su=c.reduce((a,b)=>a+b,0);
@@ -200,6 +216,36 @@ const KALK=[
   return{l,sk:'OSZCZĘDNOŚĆ/ROK',sv:df,svt:'−'+zl(df),kol:'green',pod:'Po kolei: jeden serwis naraz, każdy '+f1(12/n)+' mies. w roku. To '+f1((1-1/n)*100)+'% mniej niż wszystko naraz.'}},
  w:'naraz = suma cen serwisów (te z ceną większą od 0) × 12; po kolei: jeden serwis naraz, każdy przez 12 ÷ liczba serwisów miesięcy w roku, czyli suma × 12 ÷ liczba serwisów; różnica = naraz − po kolei = suma × 12 × (1 − 1 ÷ liczba serwisów)',
  s:'Ceny ze stron serwisów, sprawdzone 24.11.2026: Netflix Podstawowy 37 zł (bez reklam, help.netflix.com), HBO Max Podstawowy 29,99 zł (z reklamami, hbomax.com; do 30.11 promocja 14,99 zł dla nowych), Disney+ Standard 34,99 zł (jest też plan z reklamami za 24,99 zł, disneyplus.com), Amazon Prime 15,50 zł (amazon.pl). Suma 117,48 zł; × 12 = 1409,76 zł; rotacja 4 serwisów: 1409,76 ÷ 4 = 352,44 zł; różnica 1057,32 zł (75%). Anuluj zaraz po wykupieniu – dostęp zostaje do końca opłaconego okresu. Plany różnią się jakością i liczbą ekranów, ceny się zmieniają. Ceny w polach domyślnych (stan na 24.11.2026): Netflix Podstawowy 37 zł/mies., HBO Max Podstawowy 29,99 zł/mies., Disney+ Standard 34,99 zł/mies., Amazon Prime 15,50 zł/mies. To nie jest porada.'},
+{id:'promocja-start',nowe:true,nazwaListy:'Promocja na start: ile naprawdę zapłacisz?',og:'promocja na start',krot:'Promocja na start',t:'Promocja na start: ile naprawdę zapłacisz?',tk:'Promocja na start',st:"Promocja na start: ile naprawdę zapłacisz?",
+ k:'promocja na start pierwsze miesiące za darmo okres próbny abonament spotify youtube premium storytel empik go netflix disney max prime skyshowtime anuluj po promocji ile zapłacę drugi miesiąc cena po promocji subskrypcja',
+ sd:"Płacisz 13 zł za 2 miesiące – 6,50 zł za miesiąc. Ale zapomnisz anulować, a zapłacisz 26,99 zł. Sprawdź, ile naprawdę kosztuje promocja na start.",
+ faq:[["Co znaczy „zostanę 6 miesięcy”?","Łącznie 6 miesięcy, licząc miesiące promocji. Przy promocji na 2 miesiące płacisz promocyjną cenę za 2, a za kolejne 4 normalną."],["Dlaczego trzeba anulować przed końcem promocji?","Po promocji większość usług sama odnawia subskrypcję po normalnej cenie. Jeśli nie anulujesz, płacisz ją od następnego miesiąca."],["Czy każdy dostanie taką ofertę?","Nie. Zwykle jest dla nowych klientów albo dla tych, którzy dawno nie mieli subskrypcji. Warunki podajemy przy gotowych ofertach – sprawdź je w swojej usłudze."]],
+ cat:4,sl:"^(Z promocją|Bez promocji)",op:"^Kiedy znów",rel:['streaming'],
+ i:'Wpisz cenę promocji, ile trwa i ile płacisz potem. Wybierz, co zrobisz po promocji. Zobaczysz, ile naprawdę zapłacisz.',
+ in:[{id:'c',l:'Cena promocyjna (za cały okres promocji)',v:'13',u:'zł'},
+  {id:'m',l:'Ile miesięcy trwa promocja',v:'2',u:'mies.'},
+  {id:'p',l:'Cena potem (za miesiąc)',v:'26,99',u:'zł/mies.'},
+  {id:'t',l:'Co robisz po promocji',v:'0',opt:[['anuluję po promocji','0'],['zostanę 6 mies.','6'],['zostanę 12 mies.','12']],duze:true}],
+ pre:PROMO_PRE,preSek:'Gotowe oferty (muzyka, audiobooki, wideo)',
+ f:v=>{const r2=x=>Math.round(x*100)/100,bad=m=>({l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:m});
+  if(!(v.c>=0&&v.m>0&&v.p>0))return bad('Wpisz cenę promocji (może być 0), liczbę miesięcy promocji i cenę po promocji.');
+  const o=promoOferta(v),za=o&&o[5]?' '+o[5]:'',N=v.t>0?Math.max(v.t,v.m):v.m,zp=r2(v.c+(N-v.m)*v.p),bez=r2(N*v.p),osz=r2(v.m*v.p-v.c),wz='Z promocją: '+miesPL(N),wb='Bez promocji: '+miesPL(N);
+  const l=[['Cena promocyjna za '+miesPL(v.m),zl(v.c)],['Cena potem (za miesiąc)',zl(v.p)],[wz,zl(zp)],[wb,zl(bez)],[osz>=0?'Promocja oszczędza':'Promocja kosztuje więcej',zl(Math.abs(osz))]];
+  let z,pod,podKol='',kol=osz>0?'green':'red';
+  if(!(v.t>0)){
+   z={a:'Płacisz',k:zk(v.c),b:'za '+miesPL(v.m)+za+(v.c>0?' – '+zk(r2(v.c/v.m))+' za miesiąc.':'.'),kol,p:'Anuluj przed końcem'+(v.c>0?' promocji':'')+', bo potem '+zk(v.p)+' co miesiąc.'};
+   const rt=v.c>0?v.p/v.c:0;
+   pod='Zapomnisz o 1 miesiąc? Zapłacisz '+zk(v.p)+(v.c<=0?' – a cała promocja kosztowała 0 zł.':rt>=1.9&&rt<=2.1?' – dwa razy więcej niż cała promocja.':rt>1.2?' – około '+f1(rt)+' razy więcej niż cała promocja.':'.');podKol='red';
+  }else{
+   const okr=N===12?'rok':miesPL(N),mało=osz>0&&osz<0.3*bez,os=osz>=10?zk(Math.round(osz)):zk(osz);
+   z={a:'Przez '+okr+' zapłacisz',k:zk(zp)+'.',b:'',kol:osz>0?'green':'red',p:osz>0?'Promocja oszczędza '+(mało?'tylko ':'')+os+'.':'Ta promocja jest droższa od zwykłej ceny.'};
+   pod='Bez promocji zapłaciłbyś '+zk(bez)+'.';
+  }
+  const r={l,sk:'RAZEM Z PROMOCJĄ',sv:zp,svt:zl(zp),kol,pod,podKol,z};
+  if(o&&o[6])r.kiedy=o[6];
+  return r},
+ w:'anuluję po promocji: płacisz cenę promocyjną; kolejny miesiąc (gdy zapomnisz) = cena potem. Zostanę N mies. (łącznie, licząc promocję): cena promocyjna + (N − miesiące promocji) × cena potem; bez promocji: N × cena potem; oszczędność promocji = miesiące promocji × cena potem − cena promocyjna',
+ s:'Oferty „na start” sprawdzone 29.11.2026 na oficjalnych stronach: spotify.com/pl/premium/ (nowi: 0 zł za 3 mies., do 31.12.2026; student: 0 zł za 1 mies., potem 14,49 zł), oferta dla powracających: 13 zł za 2 mies., potem 26,99 zł – z banera Spotify z 29.11.2026, warunki z jego drobnego druku (nie widać jej na publicznej stronie Premium), apple.com/pl/apple-music/, empik.com/go (Go Flex, tylko nowi), bookbeat.com/pl (14 dni), hbomax.com/pl/pl (do 30.11.2026, tylko nowi), amazon.pl/prime (30 dni), promocja.player.pl (Black Week). Warunki ofert i ich terminy mogą się zmienić – przed zapisem sprawdź je w usłudze. Cena „potem” to cena katalogowa wybranego planu z dnia odczytu. Oferta Spotify „2 mies. za 13 zł” jest przykładem z reklamy, a nie ofertą dla każdego. To nie jest porada.'},
 {id:'bnpl',krot:'Kup teraz, zapłać później',st:"Kup teraz, zapłać później – koszt rat",faq:[["Jakie są maksymalne odsetki za opóźnienie w spłacie?","Maks. 18,5% (2 × odsetki ustawowe za opóźnienie, art. 481 §2¹ KC); ustawowe 9,25% (stopa referencyjna NBP 3,75% + 5,5 pkt proc.). Stawki z listopada 2026."]],cat:3,nr:14,t:'Kup teraz, zapłać później (BNPL): ile kosztuje spóźnienie i raty',k:'bnpl kup teraz zapłać później allegro pay paypo blik płacę później pko odroczona płatność raty odsetki spóźnienie bik rrso zakupy',
  i:'Odroczona płatność (np. Allegro Pay, PayPo, BLIK Płacę Później) spłacona w 30 dni zwykle nic nie kosztuje. Sprawdź, ile kosztuje spóźnienie, a ile raty.',
  in:[{id:'tr',l:'Co liczymy',v:'0',opt:[['Spóźnienie',0],['Raty',1]]},
@@ -401,6 +447,7 @@ const ZDANIA={
  lpg:r=>r.sv>=0?ZD('Na LPG zaoszczędzisz',r.sv,'rocznie','green','w porównaniu z benzyną'):ZD('LPG kosztuje',-r.sv,'więcej rocznie','red'),
  'auto-czy-bilet':r=>/DROŻSZE/.test(r.sk)?ZD('Autem wydasz',r.sv,'więcej rocznie','red','niż na bilety'):ZD('Autem wydasz',r.sv,'mniej rocznie','green','niż na bilety'),
  'cena-jednostkowa':r=>r.z||null,
+ 'promocja-start':r=>r.z||null,
  podroz:r=>{const m=/^NAJTAŃSZE: ([^,]+)/.exec(r.sk||'');if(!m)return null;const n=m[1].toLowerCase();return ZD(n.charAt(0).toUpperCase()+n.slice(1)+' wyjdzie najtaniej:',r.sv,'tam i z powrotem','green')},
  'allegro-smart':r=>!/RÓŻNICA/.test(r.sk)?null:ujemne(r)?ZD('Z abonamentem Smart! na rok zaoszczędzisz',Math.abs(r.sv),'','green','w porównaniu z płaceniem za każdą dostawę'):ZD('Abonament Smart! na rok kosztuje',Math.abs(r.sv),'więcej niż same dostawy','red'),
  pizza:r=>ujemne(r)?ZD('W domu wydasz',Math.abs(r.sv),'mniej rocznie','green','niż zamawiając przez Pyszne.pl / Glovo'):ZD('W domu wydasz',Math.abs(r.sv),'więcej rocznie','red','niż zamawiając przez Pyszne.pl / Glovo'),
@@ -437,6 +484,7 @@ const PRZYKLADY={
  'opony':{t:'Przykład z odc. #9: opony 205/55 R16 klasy średniej – mediana z oponeo.pl (15.11.2026), wymiana 160 zł (kb.pl).',d:''},
  'lpg':{t:'Przykład z odc. #6: benzyna 6,20 zł/l i LPG 3,10 zł/l (listopad 2026), 15 000 km rocznie, instalacja 3500 zł.',d:''},
  'auto-czy-bilet':{t:'Przykład: Warszawa – bilet 30-dniowy ZTM strefa 1 110 zł, parkowanie w SPPN 2 h dziennie (4,50 + 5,40 zł × 22 dni = 217,80 zł; warszawa19115.pl), Skoda Octavia 1.5 TSI 5,7 l/100 km; 500 km w miesiącu – założenie.',d:''},
+ 'promocja-start':{t:'Przykład: Spotify Premium Individual – 2 miesiące za 13 zł, potem 26,99 zł za miesiąc (z reklamy Spotify, {data}; oferta dla powracających).',d:'29.11.2026'},
  'cena-jednostkowa':{t:'Przykład: Domol Extra Power kapsułki 30 szt. – 19,99 zł (rossmann.pl, {data}). Promocja 2+1 to przykładowy scenariusz – sprawdź, czy jest na półce.',d:'28.11.2026'},
  'podroz':{t:'Przykład z odc. #22: Warszawa–Kraków na święta, 2 dorosłych + 2 dzieci (uczniowie z ulgą 37%): wolniejszy IC 81,50 zł i szybki EIC 315,74 zł w każdą stronę (PKP Intercity, ebilet.intercity.pl, 28.11.2026); FlixBus ok. 47,49 zł za osobę (flixbus.pl, 25.11.2026).',d:''},
  'allegro-smart':{t:'Przykład z odc. #23: Smart! 59,90 zł/rok i 14,99 zł/mies., Paczkomat bez Smart 10,95 zł (Allegro Pomoc, {data}); 12 paczek w roku.',d:'25.11.2026'},

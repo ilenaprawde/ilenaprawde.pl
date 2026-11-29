@@ -105,9 +105,10 @@ function kalk(c){
    d.appendChild(inp);d.appendChild(ch);d.classList.add('fopt');box.appendChild(d);return}
   const w=el('div','fw');const inp=document.createElement('input');inp.id=id;
   if(x.chk){inp.type='checkbox';inp.checked=(hasP(x.id)?P.get(x.id):x.v)==='1';inp.addEventListener('change',()=>{if(c.zmiana)c.zmiana(x.id,ustaw);run()});d.classList.add('fchk')}else{inp.setAttribute('inputmode',x.txt?'text':'decimal');if(x.txt)inp.maxLength=40;inp.autocomplete='off';inp.value=hasP(x.id)?P.get(x.id):x.v;inp.addEventListener('input',run)}w.appendChild(inp);if(x.u)w.appendChild(el('span',null,x.u));d.appendChild(w);if(x.h)d.appendChild(el('p','small fh',x.h));box.appendChild(d)});
- if(c.pre&&!c.lista){const ch=el('div','kchips');ch.setAttribute('aria-label','Przykładowe wartości');
+ if(c.pre&&!c.lista){const ch=el('div','kchips');ch.setAttribute('aria-label',c.preSek||'Przykładowe wartości');
   c.pre.forEach(([lab,set])=>{const b=el('button','chip',lab);b.type='button';b.onclick=()=>{Object.entries(set).forEach(([k,v])=>{const e=$('f_'+k);e.value=v;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(v))))});run()};ch.appendChild(b)});
-  box.insertBefore(ch,box.children[0])}
+  if(c.preSek){const dt=el('details','presek');dt.appendChild(el('summary',null,c.preSek));dt.appendChild(ch);box.appendChild(dt)}   // N200: długa lista ofert zwinięta na dole
+  else box.insertBefore(ch,box.children[0])}
 
  let items=[];const LK='ile_lampki_v1';
  if(c.lista){
@@ -152,8 +153,8 @@ function kalk(c){
      const tr=el('div','bt');const fi=el('div','bf');fi.style.width=(mx>0?Math.max(2,x.v/mx*100):0)+'%';tr.appendChild(fi);d.appendChild(tr);bx.appendChild(d)})}}
   $('sk').textContent=r.sk;const sv=$('sv');sv.textContent=r.svt||zl(r.sv);
   let pod=$('spod');if(r.pod){if(!pod){pod=el('p','small spod');pod.id='spod';sv.closest('.sum').after(pod)}pod.textContent=r.pod;pod.style.color=r.podKol==='red'?'var(--red)':'';pod.style.fontWeight=r.podKol==='red'?'700':''}else if(pod)pod.remove();
-  {let op=$('op');const ore=c.op?new RegExp(c.op):null,or=ore&&r.l.find(([x])=>ore.test(x));
-   if(or){if(!op){op=el('p','op');op.id='op';($('spod')||sv.closest('.sum')).after(op)}op.textContent='';op.appendChild(el('span',null,or[0]));op.appendChild(el('b',null,or[1]))}else if(op)op.remove()}
+  {let op=$('op');const ore=c.op?new RegExp(c.op):null,or=r.kiedy?['Kiedy znów dostaniesz taką ofertę',r.kiedy]:ore&&r.l.find(([x])=>ore.test(x));
+   if(or){if(!op){op=el('p','op');op.id='op';($('spod')||sv.closest('.sum')).after(op)}op.textContent='';op.classList.toggle('kiedy',!!r.kiedy);op.appendChild(el('span',null,or[0]));op.appendChild(el('b',null,or[1]))}else if(op)op.remove()}
   sv.style.color=r.kol?'var(--'+r.kol+')':/OSZCZ|TAŃSZE|NAJTANIEJ/.test(r.sk)?'var(--green)':r.sv>=500?'var(--red)':r.sv>=50?'var(--amber)':'var(--green)';if(window.__rstChk)window.__rstChk()}
  if($('cw'))$('cw').textContent=c.w;if($('cs')&&!$('cs').dataset.pre)$('cs').textContent=c.s||'';   // data-pre: źródła z linkami są już w HTML (prerender)
  // N159: „Przywróć domyślne” (c.reset) – widoczny tylko gdy któreś pole różni się od wartości domyślnej; czyści też liczby z adresu
@@ -172,7 +173,7 @@ function kalk(c){
   try{await navigator.clipboard.writeText(u)}catch(e){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
   msg.textContent='Skopiowano link z Twoimi liczbami.';setTimeout(()=>{msg.textContent=''},4000)};
  // POLICZ TEŻ: dwa inne rachunki (najpierw z tego samego działu)
- const inne=KALK.filter(x=>x.id!==c.id).sort((a,b)=>(b.cat===c.cat)-(a.cat===c.cat)).slice(0,3),mini=$('mini');
+ const sc=x=>(c.rel&&c.rel.includes(x.id)?2:0)+(x.cat===c.cat?1:0),inne=KALK.filter(x=>x.id!==c.id).sort((a,b)=>sc(b)-sc(a)).slice(0,3),mini=$('mini');
  if(mini&&!mini.children.length)inne.forEach(x=>{const a=el('a');a.href=url(x.id);const ee=ODCINKI.filter(o=>o.id===x.id).map(o=>o.nr).sort((p,q)=>q-p)[0];
   a.appendChild(el('small',null,(ee?'#'+ee+' · ':'')+CATS[x.cat]));a.appendChild(el('p',null,x.krot));mini.appendChild(a)});
  run();
