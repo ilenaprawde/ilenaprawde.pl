@@ -18,6 +18,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // ---------- SEO podstron kalkulatorów (N101): tytuł, opis, „Jak liczymy”, „Pytania”, JSON-LD, okładka OG, lastmod ----------
 const { execFileSync } = require('child_process');
 const prerender = require('./prerender.js');   // N185
+const N214 = require('./strony_n214.js');   // N214: /oszczednosci/, /okazje/, „Wynik z filmu”, ikony
 const PY = process.platform === 'win32' ? 'python' : 'python3';   // N202: chmura/Actions (Linux) nie mają polecenia `python`
 try { const o = execFileSync(PY, ['ogobrazy.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/^og /m.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: ogobrazy.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
 // N178: miniaturki odcinków (sam paragon, bez beżowego blatu) – tylko brakujące/starsze od okładki; bez Pythona/Pillow pomija
@@ -157,7 +158,7 @@ function head({ title, desc, canonical, robots, img, ld }) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">${robots ? `\n<meta name="robots" content="${robots}">` : ''}
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=n175">
-<link rel="apple-touch-icon" href="/favicon-192.png?v=n175">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png?v=n214">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ile Naprawdę">
 <meta property="og:title" content="${esc(title)}">
@@ -494,7 +495,7 @@ let OD_LASTMOD = null;   // N181: data ostatniego opublikowanego odcinka (lastmo
     const robots = (/<meta name="robots" content="([^"]+)"/.exec(h) || [])[1];
     if (!NA_ZYWO) { linie = linie.map(l => l.replace(/<title>/, '<title>PRÓBA – ')); linie.splice(2, 0, '<meta name="robots" content="noindex, nofollow">'); }
     else if (robots) linie.splice(2, 0, `<meta name="robots" content="${robots}">`);
-    return `<!doctype html>\n<html lang="pl">\n<head>\n${linie.join('\n')}\n<meta name="theme-color" content="#0F1115">\n<link rel="stylesheet" href="/proba.css?v=${VN.css}">\n${JSHEAD}\n</head>`;
+    return `<!doctype html>\n<html lang="pl">\n<head>\n${linie.join('\n')}\n<meta name="theme-color" content="#0F1115">\n<link rel="manifest" href="/manifest.webmanifest?v=n214">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Ile Naprawdę">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">\n<link rel="stylesheet" href="/proba.css?v=${VN.css}">\n${JSHEAD}\n</head>`;
   };
   const cel = p => (NA_ZYWO ? '' : 'proba/') + p;
   const stopkaN = `${STOPKA_PROBA}
@@ -517,6 +518,13 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
 .catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>`;
 
   // ---- A. kalkulatory ----
+  // N214: dane do „Wynik z filmu / Według dzisiejszych cen” i link do rankingu
+  const SPRAWDZONE = (() => { try { return JSON.parse(fs.readFileSync('dane/ceny_sprawdzone.json', 'utf8')); } catch (e) { return {}; } })();
+  const DATA_PRADU = ((/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec((KALK.find(k => k.id === 'g12') || {}).s || '')) || [])[1] || null;
+  const RANK = N214.ranking(window.ILE);
+  RANK.uwagi.forEach(u => console.log('UWAGA: ' + u));
+  { const b = N214.bezDecyzji(window.ILE); if (b.length) console.log('UWAGA: odcinki bez decyzji w rankingu oszczędności (dopisz do RANKING albo RANKING_POMIN w dane.js): #' + b.join(', #')); }
+  const opubB = o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now());
   KALK.forEach(c => {
     const stary = fs.readFileSync(`kalkulatory/${c.id}/index.html`, 'utf8'), seo = seoKalk(c), PR = prerender(c, { I: window.ILE, opub: o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now()), baza: BAZA });   // N185
     const lk = c.lk ? `<a class="cta" href="${BAZA}${c.lk[0]}">${esc(c.lk[1])}</a>` : '';
@@ -534,6 +542,8 @@ ${banerPremium({ kalk: c, baza: BAZA })}
   <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
  <p class="przyk" id="przyk">${PR.przyk}</p>
+ ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
+ <div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button>${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">+ Dodaj do mojego rankingu</a>` : ''; })()}<div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -552,7 +562,6 @@ ${banerPremium({ kalk: c, baza: BAZA })}
 </details>
 ${PR.tabela}
 ${lk}
-<div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button><div class="msg" id="msg" role="status"></div></div>
 <section class="filmy" id="filmy" aria-label="Film"></section>
 ${seo.faq.length ? `<section class="card faq" aria-labelledby="hf">
  <h2 id="hf">Pytania</h2>
@@ -614,6 +623,7 @@ ${analityka}
 ${INTRO}
 ${banerPremium({ baza: BAZA })}
 <main class="col nad szeroka">
+<nav class="wejscia" aria-label="Na start"><a class="wej" href="${BAZA}/oszczednosci/">${N214.ikona('pig-money', 'wik')}<span><b>Ile możesz zaoszczędzić?</b><small>Porady z filmów, w zł na rok</small></span></a><a class="wej" href="${BAZA}/okazje/">${N214.ikona('sparkles', 'wik')}<span><b>Dobre okazje teraz</b><small>Sprawdzone oferty: dla kogo, do kiedy</small></span></a></nav>
 <div class="card szukaj"><label class="sr" for="q">Szukaj rachunku</label><input id="q" type="search" placeholder="Szukaj: np. czajnik, LED, pizza" autocomplete="off"><p class="none" id="none" hidden>Nie mam jeszcze takiego rachunku. Nowe dodaję na bieżąco.</p></div>
 ${sezonHtml}
 <section class="card" id="nowe" aria-labelledby="hn"><h2 id="hn">Najnowsze filmy</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
@@ -713,6 +723,114 @@ ${analityka}
 </html>
 `);
   }
+
+  // ---- N214: /oszczednosci/ – ranking oszczędności (prerender: cała lista w HTML; „Moje” = oszczednosci.js) ----
+  {
+    const R = RANK.pozycje, I = window.ILE, dzisB = dataPL(Date.now());
+    const VO = V('oszczednosci.js');
+    const grupy = {}; R.forEach(p => { if (p.g) (grupy[p.g] = grupy[p.g] || []).push(p); });
+    const filmL = p => { const o = ODCINKI.find(x => x.nr === p.nr); return o && opubB(o) ? `<a class="rk-f" href="https://youtube.com/shorts/${o.yt}" target="_blank" rel="noopener">${N214.ikona('play', 'tik m')}Film #${p.nr}</a>` : ''; };
+    let nr = 0;
+    const poz = (p, wGrupie) => `<li class="rk" id="r-${p.id}" data-id="${p.id}" data-kw="${p.kw}"${p.g ? ` data-g="${p.g}"` : ''}>
+ <div class="rk-g">${N214.ikona(p.ik, 'tik rk-i')}<div class="rk-tt"><h2 class="rk-t">${wGrupie ? '' : `<span class="rk-n">${++nr}.</span> `}${esc(p.t)}</h2><p class="rk-kw"><b>${N214.kwota(p.kw)}</b> <small>na rok</small></p></div></div>
+ <p class="rk-z">${esc(p.zal)}</p>
+ <p class="rk-p">Przykład: ${esc(p.prz)}</p>
+ <p class="rk-l"><a href="${BAZA}${p.url}">${N214.ikona('calculator', 'tik m')}Kalkulator</a>${filmL(p)}</p>
+ <div class="rk-m" role="group" aria-label="Moje: ${esc(p.t)}"><button type="button" class="mo" data-t="d" aria-pressed="false">Dotyczy mnie</button><button type="button" class="mo" data-t="z" aria-pressed="false">${N214.ikona('check', 'tik m')}Już zrobione</button></div>
+</li>`;
+    const byly = new Set();
+    const lista = R.map(p => {
+      if (!p.g) return poz(p, false);
+      if (byly.has(p.g)) return '';
+      byly.add(p.g);
+      return `<li class="rk-grp"><p class="rk-gh"><span class="rk-n">${++nr}.</span> Wybierz jedno – liczy się tylko jedna z tych porad:</p><ol class="rk-l2">${grupy[p.g].map(x => poz(x, true)).join('\n')}</ol></li>`;
+    }).join('\n');
+    const dane = JSON.stringify({ d: dzisB, p: R.map(p => ({ id: p.id, t: p.t, kw: p.kw, g: p.g || null, k: p.k, nr: p.nr })) });
+    fs.mkdirSync('dane', { recursive: true });
+    const plikR = JSON.stringify({ _info: 'N214: generowane przez zbuduj.js z RANKING w dane.js (nie edytuj ręcznie). kw = zł na rok wg dzisiejszych cen w kalkulatorach.', data: dzisB, pozycje: R.map(p => ({ id: p.id, porada: p.t, zl_rok: p.kw, grupa: p.g || null, kalkulator: p.k, odcinek: p.nr, zalezy: p.zal, przyklad: p.prz })) }, null, 1) + '\n';
+    try { if (fs.readFileSync('dane/oszczednosci.json', 'utf8') !== plikR) zapisz('dane/oszczednosci.json', plikR); } catch (e) { zapisz('dane/oszczednosci.json', plikR); }
+    const tytul = 'Ile możesz zaoszczędzić w rok? Ranking porad | Ile Naprawdę';
+    const opis = `Ranking ${R.length} porad z filmów „Ile naprawdę”: ile zł na rok daje każda, na prawdziwym przykładzie. Zaznacz, co Cię dotyczy – policzymy Twoją sumę.`;
+    zapisz(cel('oszczednosci/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/oszczednosci/' })) + `
+<body class="dz-zakupy rkpage" data-baza="${BAZA}">
+${INTRO}
+${banerPremium({ k: true, stop: 'oszczędzanie?', baza: BAZA })}
+<main class="col nad">
+<section class="card rk-glowa"><h1>Ile możesz <mark>zaoszczędzić</mark> w rok?</h1>
+<p class="pyt">Porady z naszych filmów, od największej kwoty. Zaznacz, co Cię dotyczy – policzymy Twoją sumę.</p></section>
+<ol class="rk-lista">
+${lista}
+</ol>
+<div class="rk-bar" id="rk-bar" hidden><span>Możesz zaoszczędzić <b id="rk-bd">0&nbsp;zł</b> rocznie</span> <a href="#moje">Zapisz ↓</a></div>
+<section class="card moje" id="moje" hidden aria-labelledby="hmo"><h2 id="hmo">Moje oszczędności</h2>
+ <p class="mo-s">Możesz zaoszczędzić <b id="mo-d">0&nbsp;zł</b> rocznie</p>
+ <p class="mo-z">Zaoszczędzone: <b id="mo-z">0&nbsp;zł</b> rocznie</p>
+ <div class="mo-b"><button type="button" class="cta" id="mo-zap">Zapisz moje wybory</button><button type="button" class="rst2" id="mo-ud">Udostępnij mój wynik</button></div>
+ <p class="mo-i">Zapis zostaje tylko w tej przeglądarce, na tym urządzeniu – nie przenosi się na inne. <button type="button" class="mo-us" id="mo-us" hidden>Usuń zapisane</button></p>
+ <p class="msg" id="mo-msg" role="status" aria-live="polite"></p>
+</section>
+<section class="card"><p class="pyt rk-st">Kwoty liczymy wzorami z kalkulatorów, na przykładach z filmów i dzisiejszych cenach (${dataPL(Date.now()).split('-').reverse().join('.')}). Twoja kwota zależy od Twoich liczb – sprawdź w kalkulatorze. Z jednej grupy liczy się tylko jedna porada. To nie jest porada finansowa.</p></section>
+${stopkaN}
+</main>
+<script type="application/json" id="rk-dane">${dane.replace(/</g, '\\u003c')}</script>
+<script src="/oszczednosci.js?v=${VO}"></script>
+${analityka}
+</body>
+</html>
+`);
+  }
+
+  // ---- N214: /okazje/ – dobre okazje teraz (oferta po terminie znika: przy budowie i w przeglądarce); „Przypomnij mi” = plik .ics ----
+  {
+    const I = window.ILE, dzisB = dataPL(Date.now()), OK = N214.okazje(I, dzisB);
+    fs.mkdirSync('okazje/przypomnij', { recursive: true });
+    const icsTeraz = new Date(Date.parse(dzisB + 'T05:00:00Z'));   // DTSTAMP stały w ciągu dnia (bez zmian pliku przy kolejnej budowie tego samego dnia)
+    const zostaw = new Set();
+    OK.forEach(o => { const f = `okazje/przypomnij/${o.id}.ics`, t = N214.ICS.icsTekst(o, dzisB, icsTeraz); zostaw.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
+    fs.readdirSync('okazje/przypomnij').forEach(n => { const f = 'okazje/przypomnij/' + n; if (!zostaw.has(f)) fs.rmSync(f); });   // oferty po terminie – bez przypomnienia
+    const zrodlo = o => { const u = /^https?:/.test(o.zr) ? o.zr : 'https://' + o.zr; const t = o.zr.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); return `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)}</a>`; };
+    const karta = o => {
+      const op = ODCINKI.find(x => x.nr === o.nr), film = op && opubB(op) ? `<a class="rk-f" href="https://youtube.com/shorts/${op.yt}" target="_blank" rel="noopener">${N214.ikona('play', 'tik m')}Film #${o.nr}</a>` : '';
+      const przyp = N214.ICS.icsDzien(dzisB, o.dni, o.mm);
+      return `<article class="card ok" data-do="${o.do || ''}" data-id="${o.id}" data-dni="${o.dni}" data-mm="${o.mm || 0}">
+ <div class="rk-g">${N214.ikona(o.ik, 'tik rk-i')}<div class="rk-tt"><h2 class="rk-t">${esc(o.t)}</h2><p class="rk-kw"><b>${N214.kwota(o.zysk)}</b> <small>zostaje w kieszeni</small></p></div></div>
+ <p class="ok-w"><b>Dla kogo:</b> ${esc(o.dla)}</p>
+ <p class="ok-w"><b>Do kiedy:</b> ${o.do ? N214.dataPL(o.do) : 'strona nie podaje terminu'}</p>
+ ${o.war ? `<p class="ok-w"><b>Warunek:</b> ${esc(o.war)}</p>` : ''}
+ <p class="rk-p">Źródło: ${zrodlo(o)}, sprawdzone ${N214.dataPL(o.zrd)}.</p>
+ <p class="ok-b"><a class="cta ok-ics" href="/okazje/przypomnij/${o.id}.ics" download="${o.id}.ics" data-t="${esc(o.t)}">${N214.ikona('bell', 'tik m')}Przypomnij mi</a></p>
+ <p class="rk-p ok-pd" data-dzis="${dzisB}">Zaczniesz dziś? Przypomnimy ${N214.dataPL(przyp)}, 3 dni przed końcem ${o.cena > 0 ? 'okresu promocyjnego' : 'darmowego okresu'}.</p>
+ <p class="rk-l">${o.k ? `<a href="${BAZA}/kalkulatory/${o.k}/">${N214.ikona('calculator', 'tik m')}Kalkulator</a>` : ''}${film}</p>
+</article>`;
+    };
+    const tytul = 'Dobre okazje teraz – sprawdzone oferty | Ile Naprawdę';
+    const opis = 'Dobre okazje teraz: ile naprawdę zostaje w kieszeni, dla kogo i do kiedy. Sprawdzone na oficjalnych stronach, z datą. Przypomnienie w kalendarzu telefonu.';
+    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '' })));
+    zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/' })) + `
+<body class="dz-abonamenty okpage" data-baza="${BAZA}">
+${INTRO}
+${banerPremium({ k: true, stop: 'dobra okazja?', baza: BAZA })}
+<main class="col nad">
+<section class="card rk-glowa"><h1>Dobre okazje <mark>teraz</mark></h1>
+<p class="pyt">Ile naprawdę zostaje w kieszeni, dla kogo i do kiedy. Zrezygnować możesz w każdej chwili.</p></section>
+${OK.map(karta).join('\n')}
+<section class="card" id="ok-0"${OK.length ? ' hidden' : ''}><p class="pyt">Teraz nie mamy sprawdzonej okazji. Nowe dodajemy w piątki.</p></section>
+<section class="card"><p class="pyt rk-st">Nowe okazje dodajemy w piątki, razem z filmem z serii „Dobra okazja”. Oferta po terminie sama znika. Kwota „w kieszeni” to cena zwykła za okres promocji minus cena promocyjna. Bez linków partnerskich. Warunki mogą się zmienić – przed zapisem sprawdź na stronie usługi. To nie jest porada.</p></section>
+${stopkaN}
+</main>
+<script>(function(){${N214.ICS_JS}
+var D=${DANE_ICS.replace(/</g, '\\u003c')},dz=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date()),n=0;
+var pd=function(s){return s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4)};
+document.querySelectorAll('.ok').forEach(function(a){var d=a.dataset.do;if(d&&d<dz){a.hidden=true;return}n++;
+ var p=a.querySelector('.ok-pd');if(p&&p.dataset.dzis!==dz)p.textContent=p.textContent.replace(/\\d{2}\\.\\d{2}\\.\\d{4}/,pd(icsDzien(dz,+a.dataset.dni,+a.dataset.mm)));
+ var b=a.querySelector('.ok-ics');if(b)b.addEventListener('click',function(e){if(p&&p.dataset.dzis===dz)return;var o=D.filter(function(x){return x.id===a.dataset.id})[0];if(!o)return;e.preventDefault();
+  var u=URL.createObjectURL(new Blob([icsTekst(o,dz,new Date())],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download=o.id+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)})});
+var z=document.getElementById('ok-0');if(z)z.hidden=n>0})()</script>
+${analityka}
+</body>
+</html>
+`);
+  }
   // stare adresy próby → nowe
   if (!NA_ZYWO) {
     // cofnięcie przełączenia: prywatność i regulamin to pliki statyczne – wracają z kopii źródłowej
@@ -737,7 +855,7 @@ const kurls = KALK.map(c => { const u = `${ORIGIN}/kalkulatory/${c.id}/`; return
 const naj = kurls.map(x => x[1]).sort().pop();
 const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/promocje_pizza.json']]
   .map(([p, f]) => { const u = ORIGIN + p; return [u, (PLYTKI ? null : plikData(f)) || staraMapa[u] || dzis]; });
-const urls = [[ORIGIN + '/', naj], ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : [])];
+const urls = [[ORIGIN + '/', naj], ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/okazje/', dzis]];   // N214
 // N185: wpisy wideo (video sitemap) – tylko OPUBLIKOWANE odcinki (film + data publikacji minęła), przy stronie kalkulatora odcinka
 const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 let LICZBA_WIDEO = 0;

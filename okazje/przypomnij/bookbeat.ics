@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Dobre okazje//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:okazja-bookbeat-20261129@ilenaprawde.pl
+DTSTAMP:20261129T050000Z
+DTSTART:20261210T170000Z
+DTEND:20261210T171500Z
+SUMMARY:Za 3 dni koniec promocji – BookBeat: 14 dni za 0 zł
+DESCRIPTION:Zdecyduj\, czy zostajesz. Zrezygnować możesz w każdej chwili
+ .\nSzczegóły: ilenaprawde.pl/okazje/
+URL:https://ilenaprawde.pl/okazje/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:BookBeat: 14 dni za 0 zł
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

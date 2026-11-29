@@ -717,6 +717,63 @@ const PRZYKLADY={
  'abonament':{t:'Przykład z odc. #8: Play Oferta S i Virgin Mobile S – ceny po rabatach za e-fakturę i zgody ({data}).',d:'24.11.2026'}
 };
 KALK.forEach(c=>{if(PRZYKLADY[c.id])c.prz=PRZYKLADY[c.id]});
+// N214: RANKING OSZCZĘDNOŚCI (/oszczednosci/) – porady z odcinków/kalkulatorów, które może powtarzać każdy (co roku, bez dużego zakupu powyżej ok. 500 zł i bez jednorazowych przypadków).
+// Kwota ROCZNA liczona przy budowie strony TYM SAMYM wzorem co kalkulator (licz(c, zm)) na opisanym przykładzie – po cotygodniowej zmianie cen ranking sam się przelicza.
+// Pola: id, k (kalkulator), nr (odcinek z filmem), ik (ikona: nazwa Tabler z ikony_strona.json), t (porada, 2–6 słów), zm (pola przykładu; brak = wartości domyślne kalkulatora),
+//   rok(r,v) → zł rocznie (domyślnie |r.sv|), zal (JEDNO zdanie „Zależy od…”), prz (przykład jednym zdaniem; „założenie” = liczba przyjęta przez nas), g (grupa wykluczająca: liczy się jedna pozycja z grupy).
+// NOWY ODCINEK: dopisz 1 wiersz tu ALBO numer do RANKING_POMIN (z powodem) – inaczej `node zbuduj.js` wypisze UWAGA.
+const wrs=(r,re)=>{const x=r.l.find(([a])=>re.test(a));if(!x)return NaN;const m=/(-?[\d\s ]+(?:,\d+)?)\s*zł/.exec(String(x[1]).replace(/−/g,'-'));return m?Math.abs(num(m[1].replace(/[\s ]/g,''))):NaN};
+const RANKING=[
+ {id:'seriale',k:'streaming',nr:18,ik:'device-tv',t:'Seriale po kolei, nie wszystkie naraz',zal:'Zależy od tego, ile serwisów płacisz naraz.',prz:'Netflix, HBO Max, Disney+ i Prime – co miesiąc opłacony tylko jeden.'},
+ {id:'pizza-dom',k:'pizza',nr:25,ik:'pizza',t:'Pizza zrobiona w domu',g:'pizza',rok:r=>wrs(r,/^Różnica rocznie: dom/),zal:'Zależy od tego, jak często zamawiasz.',prz:'2 duże margherity raz w miesiącu: składniki zamiast zamówienia z Pyszne.pl.'},
+ {id:'pizza-aplikacja',k:'pizza',nr:25,ik:'pizza',t:'Pizza z aplikacji sieci, nie z Pyszne.pl',g:'pizza',rok:r=>wrs(r,/^Różnica rocznie: aplikacja/),zal:'Zależy od tego, jak często zamawiasz.',prz:'2 duże margherity raz w miesiącu: aplikacja pizzerii zamiast Pyszne.pl.'},
+ {id:'opony',k:'opony',nr:9,ik:'wheel',t:'Opony całoroczne zamiast dwóch kompletów',rok:(r,v)=>Math.abs(r.sv)/v.l,zal:'Zależy od przebiegu – opłaca się, gdy jeździsz mniej niż ok. 30 000 km rocznie.',prz:'Opony klasy średniej, 10 000 km rocznie, różnica za 5 lat podzielona na lata.'},
+ {id:'abonament',k:'abonament',nr:8,ik:'device-mobile',t:'Tańszy abonament na telefon',rok:(r,v)=>Math.abs(r.sv)*12/v.am,zal:'Zależy od tego, ile płacisz teraz.',prz:'Virgin Mobile S zamiast Play Oferta S (ta sama sieć Play), umowa na 24 miesiące.'},
+ {id:'stopien',k:'stopien',nr:15,ik:'temperature-minus',t:'1°C chłodniej w domu',zm:{tn:'22',tp:'21'},zal:'Zależy od tego, ile płacisz za ogrzewanie.',prz:'Dom ogrzewany gazem, 4895 zł za sezon, 21°C zamiast 22°C.'},
+ {id:'wigilia',k:'wigilia',nr:36,ik:'christmas-tree',t:'Wigilia ugotowana w domu',zal:'Zależy od liczby osób i potraw.',prz:'7 potraw dla 4 osób: składniki zamiast gotowego zestawu z dostawą.'},
+ {id:'czajnik',k:'czajnik',nr:2,ik:'coffee',t:'W czajniku tyle wody, ile pijesz',ab:[{l:'1,7'},{l:'0,5'}],zal:'Zależy od tego, ile razy dziennie gotujesz wodę.',prz:'Pół litra zamiast pełnego czajnika (1,7 l), 4 razy dziennie.'},
+ {id:'spotify-family',k:'podzial-abonamentu',nr:29,ik:'users-group',rok:r=>wrs(r,/^Mniej rocznie na osobę/),t:'Muzyka w planie rodzinnym',zal:'Zależy od tego, ile osób dzieli plan (do 6, pod jednym adresem).',prz:'Spotify Family na 6 osób zamiast własnego planu Individual.'},
+ {id:'opakowanie',k:'opakowanie',nr:24,ik:'shopping-cart',t:'Większe opakowanie tabletek do zmywarki',zal:'Zależy od tego, jak często włączasz zmywarkę.',prz:'Finish 55 szt. zamiast 39 szt., 1 kapsułka dziennie.'},
+ {id:'g12',k:'g12',nr:21,ik:'bolt',t:'Taryfa nocna G12',zal:'Zależy od tego, ile prądu zużywasz w tańszych godzinach – opłaca się od ok. 1/4.',prz:'2000 kWh rocznie, 40% w tańszych godzinach (Tauron).'},
+ {id:'airfryer',k:'airfryer',nr:12,ik:'tools-kitchen-2',t:'Airfryer zamiast piekarnika',zal:'Zależy od tego, jak często pieczesz.',prz:'Kurczak 4 razy w tygodniu (test Stiftung Warentest); airfryer trzeba mieć.'},
+ {id:'pokoj',k:'pokoj',nr:31,ik:'door',t:'Przykręcony kaloryfer w pustym pokoju',zal:'Zależy od wielkości pokoju i rachunku za ogrzewanie.',prz:'Pokój 12 m² z 20 na 16°C w domu 120 m² na gaz.'},
+ {id:'choinka',k:'choinka',nr:11,ik:'christmas-tree',t:'Sztuczna choinka zamiast żywej',rok:(r,v)=>Math.abs(r.sv)/v.l,zal:'Zależy od ceny choinek i tego, ile lat posłuży sztuczna.',prz:'Żywa ok. 130 zł co roku, sztuczna 260 zł na 10 lat.'},
+ {id:'czuwanie',k:'czuwanie',nr:1,ik:'plug',t:'Starszy sprzęt wyłączany z listwy',zm:{w:'10'},zal:'Zależy od sprzętu: nowy w czuwaniu bierze ok. 4 zł rocznie, starszy dużo więcej.',prz:'Jedno starsze urządzenie, 10 W w czuwaniu przez cały rok.'},
+ {id:'dostawa',k:'dostawa',nr:17,ik:'truck-delivery',t:'Nie dorzucaj do darmowej dostawy',rok:r=>Math.abs(r.sv)*4,zal:'Zależy od tego, jak często kupujesz przez internet.',prz:'Koszyk 60 zł, darmowa dostawa od 99 zł; 4 takie zakupy w roku – założenie.'},
+ {id:'zamiennik',k:'zamiennik',nr:3,ik:'pill',t:'Zamiennik zamiast leku znanej marki',zal:'Zależy od tego, ile leków kupujesz.',prz:'Ibuprofen 200 mg, 50 tabletek, 2 opakowania w roku.'},
+ {id:'smart',k:'allegro-smart',nr:23,ik:'package',t:'Allegro Smart! na rok',zal:'Zależy od liczby paczek – zwraca się od 6. paczki w roku.',prz:'12 paczek w roku do Paczkomatu.'},
+ {id:'paczka-automat',k:'paczki',nr:27,ik:'package',t:'Paczka z automatu, nie kurierem z domu',rok:r=>wrs(r,/^Różnica: kurier/)*4,zal:'Zależy od tego, ile paczek wysyłasz.',prz:'Paczka 5 kg; 4 paczki w roku – założenie.'},
+ {id:'drukarka',k:'drukarka',nr:35,ik:'printer',t:'Drukarka z tankiem zamiast zwykłej',rok:(r,v)=>(wrs(r,/^Zwykła atramentowa: razem/)-wrs(r,/^Z tankiem: razem/))/v.y,zal:'Zależy od tego, ile drukujesz – przy zakupie nowej drukarki.',prz:'50 stron miesięcznie, razem z ceną drukarki, rozłożone na 3 lata.'},
+ {id:'led',k:'led',nr:30,ik:'bulb',t:'Żarówka LED zamiast zwykłej',zal:'Zależy od liczby żarówek – tyle daje każda.',prz:'1 żarówka 8,5 W zamiast 60 W, 3 godziny dziennie.'},
+ {id:'zappsy',k:'zappsy',nr:33,ik:'discount',t:'Żappsy w aplikacji Żabki',zal:'Zależy od tego, ile wydajesz w Żabce.',prz:'50 zł tygodniowo w Żabce, żappsy wymienione na hot dogi.'},
+ {id:'wyjazd',k:'wyjazd',nr:38,ik:'luggage',t:'Przykręcony piec na wyjazd',zal:'Zależy od liczby dni wyjazdu i rachunku za ogrzewanie.',prz:'Jeden wyjazd na 4 dni w roku, dom na gaz z 21 na 16°C.'},
+ {id:'lampki',k:'lampki',nr:10,ik:'christmas-tree',t:'Lampki na wyłącznik czasowy',rok:r=>wrs(r,/^Różnica za sezon/),zal:'Zależy od mocy lampek i liczby godzin.',prz:'Lampki 27,7 W przez 37 dni: 6 godzin zamiast całej doby.'},
+ {id:'paracetamol',k:'lek-dawka',nr:19,ik:'pill',t:'Zwykłe tabletki zamiast musujących',rok:r=>Math.abs(r.sv)*2,zal:'Zależy od tego, jak często bierzesz lek.',prz:'Paracetamol 500 mg, 2 kuracje po 12 tabletek w roku – założenie.'}
+];
+// odcinki poza rankingiem (i dlaczego) – żeby build nie zgłaszał ich jako brakujących
+const RANKING_POMIN={4:'ten sam zamiennik leku co #3',5:'koszt, nie oszczędność',6:'LPG: zakup instalacji ok. 3500 zł',7:'zmiana ogrzewania: duża inwestycja',13:'jednorazowy zakup',14:'jednorazowy zakup na raty',16:'jednorazowa decyzja przy zakupie',20:'koszt i zakup suszarki ok. 2000 zł',22:'jednorazowa podróż',26:'jednorazowy przypadek (Booking)',28:'okazja czasowa – na /okazje/',32:'ocieplenie garażu: inwestycja, szacunek',34:'koszt karnetu, nie oszczędność',37:'jednorazowy zakup',39:'okazja czasowa – na /okazje/'};
+// N214: „Według dzisiejszych cen” na stronie kalkulatora – odcinki, których wynik z filmu kalkulator odtwarza tymi samymi polami (params odcinka + poniższe):
+// {} = |wynik| kalkulatora; zm = dodatkowe pola; ab = różnica dwóch zestawów pól; w = kwota z wiersza rachunku (regex). Pokazujemy tylko, gdy ceny się zmieniły (0,5–30%).
+const DZIS={1:{},2:{ab:[{l:'1,7'},{l:'0,5'}]},5:{},10:{w:/^Różnica za sezon/},12:{},17:{},18:{},21:{},23:{},24:{},29:{w:/^Mniej rocznie na osobę/},30:{},31:{},33:{},36:{},38:{}};
+const wynikDzis=o=>{const d=DZIS[o.nr],c=KALK.find(k=>k.id===o.id);if(!d||!c)return null;const zm=Object.assign({},o.params,d.zm);
+ try{if(d.ab)return Math.abs(licz(c,Object.assign({},zm,d.ab[0])).r.sv-licz(c,Object.assign({},zm,d.ab[1])).r.sv);const r=licz(c,zm).r;return d.w?wrs(r,d.w):Math.abs(r.sv)}catch(e){return null}};
+// N214: DOBRE OKAZJE (/okazje/) – sprawdzone oferty z kalkulatora promocja-start (OFERTY_START, s = id) i z serii „Dobra okazja” (#39…).
+// Pola: id, s (id z OFERTY_START – cena, miesiące, cena potem, źródło, data, koniec), t (nazwa), ik, dla (dla kogo – krótko), war (warunek jednym zdaniem),
+//   zysk (zł; brak = miesiące × cena potem − cena promocyjna), dni (długość darmowego/promocyjnego okresu w dniach – do przypomnienia), do (koniec oferty RRRR-MM-DD, włącznie),
+//   zr (źródło), zrd (data sprawdzenia RRRR-MM-DD), nr (odcinek), k (kalkulator). Po dacie „do” oferta sama znika. Odświeżanie: w piątki razem z serią „Dobra okazja” (fabryka/docs/OPERACJE.md).
+const OKAZJE=[
+ {id:'spotify-nowi',s:'spotify-nowi',t:'Spotify Premium: 3 miesiące za 0 zł',ik:'music',dla:'Dla osób, które nie miały jeszcze Premium.',nr:28,k:'promocja-start'},
+ {id:'tmobile-karta',t:'T-Mobile na kartę: pierwszy miesiąc za 0 zł',ik:'device-sim',zysk:35,dni:30,dla:'Dla nowych klientów T-Mobile na kartę.',war:'Starter 5 zł i doładowanie min. 10 zł w ciągu 30 dni (zostaje na koncie).',do:'2026-12-31',zr:'t-mobile.pl/na-karte',zrd:'2026-11-29',nr:39,k:'abonament'},
+ {id:'hbo-max',s:'hbo-max',t:'HBO Max: 12 miesięcy po 14,99 zł',ik:'movie',dla:'Dla nowych subskrybentów, tylko na hbomax.com.',k:'promocja-start'},
+ {id:'empik-go',s:'empik-go-flex',t:'Empik Go Flex: 4 miesiące po 14,99 zł',ik:'headphones',dla:'Dla nowych klientów Empik Go.',k:'promocja-start'},
+ {id:'apple-music',s:'apple-music',t:'Apple Music: 1 miesiąc za 0 zł',ik:'music',dla:'Dla nowych subskrybentów.',k:'promocja-start'},
+ {id:'spotify-student',s:'spotify-student',t:'Spotify dla studentów: 1 miesiąc za 0 zł',ik:'school',dla:'Dla studentów, którzy nie mieli Premium.',k:'promocja-start'},
+ {id:'bookbeat',s:'bookbeat',t:'BookBeat: 14 dni za 0 zł',ik:'headphones',dni:14,dla:'Dla nowych użytkowników (albo po 6 miesiącach przerwy).',k:'promocja-start'}
+];
+const okazja=o=>{const s=o.s?OFERTY_START.find(x=>x[0]===o.s):null;if(o.s&&!s)return null;
+ const m=s?num(s[3]):null,zysk=o.zysk!=null?o.zysk:Math.round((m*num(s[4])-num(s[2]))*100)/100;
+ const mm=!o.dni&&s&&m>=1&&Math.round(m)===m?m:0;   // pełne miesiące = przypomnienie wg kalendarza
+ return Object.assign({},o,{zysk,mm,dni:o.dni||(s?Math.round(m*30.4):30),do:o.do||(s&&s[9])||'',zr:o.zr||(s&&s[7])||'',zrd:o.zrd||(s&&s[8])||'',cena:s?num(s[2]):0,potem:s?num(s[4]):null,mies:m})};
 // N185: wspólne funkcje – używane przez app.js/nowy.js w przeglądarce ORAZ przez prerender (zbuduj.js → prerender.js), więc wynik w HTML = wynik po JS
 const LISTA_DOMYSLNA=[{nm:'Lampki',w:'27,7',n:'1',h:'24',o:'0'}];
 const widoczne=(x,v)=>{if(!x.gdy)return true;return x.gdy.split('|').some(alt=>alt.split('&').every(g=>{const [k,w]=g.split('=');return w===undefined?!!v[k]:String(v[k])===w}))};   // 'a=1&b=2' = oba warunki; 'a=1|a=2' = któryś (N193)   // 'a=1&b=2' = oba warunki
@@ -731,5 +788,5 @@ const zdanie=(c,r,v)=>{let z=null;try{z=c.zd?c.zd(r,v):null}catch(e){z=null}if(!
 const RE_DATA_CEN=/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const przykladTekst=c=>{const dc=(RE_DATA_CEN.exec(c.s||'')||[])[1]||c.prz.d;const g12=KALK.find(k=>k.id==='g12'),dp=((g12&&RE_DATA_CEN.exec(g12.s||''))||[])[1]||'25.11.2026';
  return c.prz.t.replace('{data}',dc).replace('{prad}',(PRAD&&PRAD.v)||'').replace('{data_pradu}',dp)};
-window.ILE={PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst};
+window.ILE={DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst};
 })();

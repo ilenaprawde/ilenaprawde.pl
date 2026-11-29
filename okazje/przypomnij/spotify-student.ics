@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Dobre okazje//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:okazja-spotify-student-20261129@ilenaprawde.pl
+DTSTAMP:20261129T050000Z
+DTSTART:20261226T170000Z
+DTEND:20261226T171500Z
+SUMMARY:Za 3 dni koniec promocji – Spotify dla studentów: 1 miesiąc za 
+ 0 zł
+DESCRIPTION:Zdecyduj\, czy zostajesz. Zrezygnować możesz w każdej chwili
+ .\nSzczegóły: ilenaprawde.pl/okazje/
+URL:https://ilenaprawde.pl/okazje/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Spotify dla studentów: 1 miesiąc za 0 zł
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -7,7 +7,7 @@
 <meta name="description" content="Paczka 5 kg: od 15,49 zł w automacie do 33,29 zł kurierem z domu. Wpisz wagę i wysokość kartonu – zobaczysz najtańszą opcję.">
 <link rel="canonical" href="https://ilenaprawde.pl/kalkulatory/paczki/">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=n175">
-<link rel="apple-touch-icon" href="/favicon-192.png?v=n175">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png?v=n214">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ile Naprawdę">
 <meta property="og:title" content="Paczka na święta: automat, punkt czy kurier | Ile Naprawdę">
@@ -25,7 +25,12 @@
 <meta name="twitter:image:alt" content="Ile naprawdę kosztuje Paczka: automat, punkt czy kurier? – kalkulator, ilenaprawde.pl">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ile Naprawdę","item":"https://ilenaprawde.pl/"},{"@type":"ListItem","position":2,"name":"Paczka: automat, punkt czy kurier","item":"https://ilenaprawde.pl/kalkulatory/paczki/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dlaczego wysokość kartonu zmienia cenę?","acceptedAnswer":{"@type":"Answer","text":"Skrytki w automatach mają różną wysokość: do 8, do 19 i do 41 cm (gabaryty A, B, C w InPost; S, M, L w ORLEN Paczka). Karton 20 cm to już największa skrytka, a do 19 cm w automacie zapłacisz nawet 2 zł mniej. Wysokość mierz razem z opakowaniem."}},{"@type":"Question","name":"Ile kosztuje kurier z domu?","acceptedAnswer":{"@type":"Answer","text":"W przykładzie z odcinka (5 kg, karton 20 cm): kurier InPost 25,49 zł + 7,80 zł za podjazd = 33,29 zł, DPD z odbiorem z domu 26,99 zł (do punktu) albo 31,00 zł (pod adres). Nadanie w automacie ORLEN Paczka: 15,49 zł."}},{"@type":"Question","name":"Do kiedy nadać paczkę przed Wigilią?","acceptedAnswer":{"@type":"Answer","text":"Wigilia w 2026 roku to czwartek, dzień wolny od pracy. Terminy nadania przed świętami przewoźnicy zwykle podają w grudniu – sprawdź komunikat swojego przewoźnika i nie zostawiaj paczki na ostatnie dni."}},{"@type":"Question","name":"Ile wyszło w filmie #27?","acceptedAnswer":{"@type":"Answer","text":"Różnica: −17,80 zł / paczka – więcej za kuriera z domu niż za nadanie w automacie. Tyle wychodzi przy przykładowych danych z filmu. Wpisz swoje liczby w kalkulatorze, żeby policzyć własny wynik."}},{"@type":"Question","name":"Jak to policzyć samemu?","acceptedAnswer":{"@type":"Answer","text":"Wzór: cena z cennika przewoźnika dla wagi i wysokości kartonu: ORLEN Paczka (S/M/L: 13,49/14,49/15,49 zł), InPost Paczkomat (A/B/C: 16,49/18,49/20,49 zł), InPost Kurier (A/B/C: 19,49/20,49/25,49 zł + 7,80 zł podjazd), DPD (przedziały wagowe), Poczta ekonomiczna (przedziały wagowe, gabaryt A/B); różnica = cena kuriera z domu − cena najtańszej opcji w automacie lub punkcie."}},{"@type":"Question","name":"Skąd są liczby?","acceptedAnswer":{"@type":"Answer","text":"Ceny brutto dla klienta indywidualnego, odczyt oficjalnych cenników 28.11.2026 (pliki źródłowe w odcinku #27): ORLEN Paczka – cennik od 17.08.2026 (S 13,49, M 14,49, L 15,49 zł, do 20 kg, max 38 × 60 cm); InPost Paczkomat 24/7 – od 01.03.2026 (A 16,49, B 18,49, C 20,49 zł, do 25 kg); InPost Kurier z odbiorem – od 01.03.2026 (A 19,49, B 20,49, C 25,49 zł + podjazd kuriera 7,80 zł); DPD – nadaj.dpd.com.pl, usługa Standard (tabela wagowa; punkt → punkt 3–5 kg 17,99 zł, kurier → punkt 26,99 zł, kurier → adres 31,00 zł); Poczta Polska – paczka pocztowa ekonomiczna, cennik od 01.03.2025 (gabaryt A: do 1 kg 15 zł, do 2 kg 17 zł, do 5 kg 20 zł, do 10 kg 26 zł). Bez pobrania, ubezpieczenia i ceny kartonu. Nie ma w porównaniu: DHL, Pocztex i Allegro One Box (brak oficjalnego odczytu). Ceny zmieniają się – sprawdź w usłudze przewoźnika. Ceny zbieramy ręcznie, nie są odświeżane automatem."}}]}]}</script>
 <meta name="theme-color" content="#0F1115">
-<link rel="stylesheet" href="/proba.css?v=eadc8259">
+<link rel="manifest" href="/manifest.webmanifest?v=n214">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="/proba.css?v=72e532bd">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="paczki" data-baza="" class="dz-zakupy">
@@ -66,6 +71,8 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
   <div class="sum sr"><span class="k" id="sk">NAJTANIEJ W AUTOMACIE LUB PUNKCIE</span><span class="v" id="sv">15,49 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
  <p class="przyk" id="przyk">Przykład z odc. #27: paczka 5 kg, karton 40×30×20 cm – cenniki ORLEN Paczka, DPD, Poczty Polskiej i InPost (odczyt 28.11.2026). Wpisz swoje.</p>
+ 
+ <div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button><a class="dorank" href="/oszczednosci/?dodaj=paczka-automat#r-paczka-automat">+ Dodaj do mojego rankingu</a><div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -84,7 +91,6 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
 </details>
 
 
-<div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button><div class="msg" id="msg" role="status"></div></div>
 <section class="filmy" id="filmy" aria-label="Film"></section>
 <section class="card faq" aria-labelledby="hf">
  <h2 id="hf">Pytania</h2>
@@ -114,9 +120,9 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=2deef751"></script>
+<script src="/dane.js?v=c0f091d1"></script>
 <script src="/nowy.js?v=e2047cc8"></script>
-<script src="/app.js?v=fc2f5f01"></script>
+<script src="/app.js?v=a784dbf8"></script>
 <!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}try{var q=location.search,ls=window.localStorage,cicho=/[?&]nieliczmnie=cicho(&|$)/.test(q),stop=/[?&]nieliczmnie(=|&|$)/.test(q),wroc=/[?&]liczmnie(=|&|$)/.test(q);function msg(t){if(cicho)return;var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;background:#0F1115;color:#F4EFE3;font:600 14px system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 4px 18px #0006;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}if(wroc){try{ls.removeItem('nie_licz')}catch(e){}msg('Ta przeglądarka jest znów liczona w statystykach.')}else if(stop){try{ls.setItem('nie_licz','1')}catch(e){}msg('Ta przeglądarka nie jest liczona w statystykach.');return}else if(ls.getItem('nie_licz')==='1')return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

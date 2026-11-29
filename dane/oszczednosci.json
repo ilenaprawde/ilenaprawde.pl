@@ -1,0 +1,256 @@
+{
+ "_info": "N214: generowane przez zbuduj.js z RANKING w dane.js (nie edytuj ręcznie). kw = zł na rok wg dzisiejszych cen w kalkulatorach.",
+ "data": "2026-11-29",
+ "pozycje": [
+  {
+   "id": "seriale",
+   "porada": "Seriale po kolei, nie wszystkie naraz",
+   "zl_rok": 1057.32,
+   "grupa": null,
+   "kalkulator": "streaming",
+   "odcinek": 18,
+   "zalezy": "Zależy od tego, ile serwisów płacisz naraz.",
+   "przyklad": "Netflix, HBO Max, Disney+ i Prime – co miesiąc opłacony tylko jeden."
+  },
+  {
+   "id": "pizza-dom",
+   "porada": "Pizza zrobiona w domu",
+   "zl_rok": 977.64,
+   "grupa": "pizza",
+   "kalkulator": "pizza",
+   "odcinek": 25,
+   "zalezy": "Zależy od tego, jak często zamawiasz.",
+   "przyklad": "2 duże margherity raz w miesiącu: składniki zamiast zamówienia z Pyszne.pl."
+  },
+  {
+   "id": "pizza-aplikacja",
+   "porada": "Pizza z aplikacji sieci, nie z Pyszne.pl",
+   "zl_rok": 35.88,
+   "grupa": "pizza",
+   "kalkulator": "pizza",
+   "odcinek": 25,
+   "zalezy": "Zależy od tego, jak często zamawiasz.",
+   "przyklad": "2 duże margherity raz w miesiącu: aplikacja pizzerii zamiast Pyszne.pl."
+  },
+  {
+   "id": "opony",
+   "porada": "Opony całoroczne zamiast dwóch kompletów",
+   "zl_rok": 402.63,
+   "grupa": null,
+   "kalkulator": "opony",
+   "odcinek": 9,
+   "zalezy": "Zależy od przebiegu – opłaca się, gdy jeździsz mniej niż ok. 30 000 km rocznie.",
+   "przyklad": "Opony klasy średniej, 10 000 km rocznie, różnica za 5 lat podzielona na lata."
+  },
+  {
+   "id": "abonament",
+   "porada": "Tańszy abonament na telefon",
+   "zl_rok": 310,
+   "grupa": null,
+   "kalkulator": "abonament",
+   "odcinek": 8,
+   "zalezy": "Zależy od tego, ile płacisz teraz.",
+   "przyklad": "Virgin Mobile S zamiast Play Oferta S (ta sama sieć Play), umowa na 24 miesiące."
+  },
+  {
+   "id": "wigilia",
+   "porada": "Wigilia ugotowana w domu",
+   "zl_rok": 303.91,
+   "grupa": null,
+   "kalkulator": "wigilia",
+   "odcinek": 36,
+   "zalezy": "Zależy od liczby osób i potraw.",
+   "przyklad": "7 potraw dla 4 osób: składniki zamiast gotowego zestawu z dostawą."
+  },
+  {
+   "id": "stopien",
+   "porada": "1°C chłodniej w domu",
+   "zl_rok": 293.7,
+   "grupa": null,
+   "kalkulator": "stopien",
+   "odcinek": 15,
+   "zalezy": "Zależy od tego, ile płacisz za ogrzewanie.",
+   "przyklad": "Dom ogrzewany gazem, 4895 zł za sezon, 21°C zamiast 22°C."
+  },
+  {
+   "id": "spotify-family",
+   "porada": "Muzyka w planie rodzinnym",
+   "zl_rok": 231.9,
+   "grupa": null,
+   "kalkulator": "podzial-abonamentu",
+   "odcinek": 29,
+   "zalezy": "Zależy od tego, ile osób dzieli plan (do 6, pod jednym adresem).",
+   "przyklad": "Spotify Family na 6 osób zamiast własnego planu Individual."
+  },
+  {
+   "id": "czajnik",
+   "porada": "W czajniku tyle wody, ile pijesz",
+   "zl_rok": 187.42,
+   "grupa": null,
+   "kalkulator": "czajnik",
+   "odcinek": 2,
+   "zalezy": "Zależy od tego, ile razy dziennie gotujesz wodę.",
+   "przyklad": "Pół litra zamiast pełnego czajnika (1,7 l), 4 razy dziennie."
+  },
+  {
+   "id": "opakowanie",
+   "porada": "Większe opakowanie tabletek do zmywarki",
+   "zl_rok": 170.99,
+   "grupa": null,
+   "kalkulator": "opakowanie",
+   "odcinek": 24,
+   "zalezy": "Zależy od tego, jak często włączasz zmywarkę.",
+   "przyklad": "Finish 55 szt. zamiast 39 szt., 1 kapsułka dziennie."
+  },
+  {
+   "id": "g12",
+   "porada": "Taryfa nocna G12",
+   "zl_rok": 146.96,
+   "grupa": null,
+   "kalkulator": "g12",
+   "odcinek": 21,
+   "zalezy": "Zależy od tego, ile prądu zużywasz w tańszych godzinach – opłaca się od ok. 1/4.",
+   "przyklad": "2000 kWh rocznie, 40% w tańszych godzinach (Tauron)."
+  },
+  {
+   "id": "airfryer",
+   "porada": "Airfryer zamiast piekarnika",
+   "zl_rok": 141.83,
+   "grupa": null,
+   "kalkulator": "airfryer",
+   "odcinek": 12,
+   "zalezy": "Zależy od tego, jak często pieczesz.",
+   "przyklad": "Kurczak 4 razy w tygodniu (test Stiftung Warentest); airfryer trzeba mieć."
+  },
+  {
+   "id": "pokoj",
+   "porada": "Przykręcony kaloryfer w pustym pokoju",
+   "zl_rok": 117.48,
+   "grupa": null,
+   "kalkulator": "pokoj",
+   "odcinek": 31,
+   "zalezy": "Zależy od wielkości pokoju i rachunku za ogrzewanie.",
+   "przyklad": "Pokój 12 m² z 20 na 16°C w domu 120 m² na gaz."
+  },
+  {
+   "id": "choinka",
+   "porada": "Sztuczna choinka zamiast żywej",
+   "zl_rok": 104,
+   "grupa": null,
+   "kalkulator": "choinka",
+   "odcinek": 11,
+   "zalezy": "Zależy od ceny choinek i tego, ile lat posłuży sztuczna.",
+   "przyklad": "Żywa ok. 130 zł co roku, sztuczna 260 zł na 10 lat."
+  },
+  {
+   "id": "dostawa",
+   "porada": "Nie dorzucaj do darmowej dostawy",
+   "zl_rok": 96.04,
+   "grupa": null,
+   "kalkulator": "dostawa",
+   "odcinek": 17,
+   "zalezy": "Zależy od tego, jak często kupujesz przez internet.",
+   "przyklad": "Koszyk 60 zł, darmowa dostawa od 99 zł; 4 takie zakupy w roku – założenie."
+  },
+  {
+   "id": "czuwanie",
+   "porada": "Starszy sprzęt wyłączany z listwy",
+   "zl_rok": 85.33,
+   "grupa": null,
+   "kalkulator": "czuwanie",
+   "odcinek": 1,
+   "zalezy": "Zależy od sprzętu: nowy w czuwaniu bierze ok. 4 zł rocznie, starszy dużo więcej.",
+   "przyklad": "Jedno starsze urządzenie, 10 W w czuwaniu przez cały rok."
+  },
+  {
+   "id": "zamiennik",
+   "porada": "Zamiennik zamiast leku znanej marki",
+   "zl_rok": 76.4,
+   "grupa": null,
+   "kalkulator": "zamiennik",
+   "odcinek": 3,
+   "zalezy": "Zależy od tego, ile leków kupujesz.",
+   "przyklad": "Ibuprofen 200 mg, 50 tabletek, 2 opakowania w roku."
+  },
+  {
+   "id": "smart",
+   "porada": "Allegro Smart! na rok",
+   "zl_rok": 71.5,
+   "grupa": null,
+   "kalkulator": "allegro-smart",
+   "odcinek": 23,
+   "zalezy": "Zależy od liczby paczek – zwraca się od 6. paczki w roku.",
+   "przyklad": "12 paczek w roku do Paczkomatu."
+  },
+  {
+   "id": "paczka-automat",
+   "porada": "Paczka z automatu, nie kurierem z domu",
+   "zl_rok": 71.2,
+   "grupa": null,
+   "kalkulator": "paczki",
+   "odcinek": 27,
+   "zalezy": "Zależy od tego, ile paczek wysyłasz.",
+   "przyklad": "Paczka 5 kg; 4 paczki w roku – założenie."
+  },
+  {
+   "id": "drukarka",
+   "porada": "Drukarka z tankiem zamiast zwykłej",
+   "zl_rok": 69.97,
+   "grupa": null,
+   "kalkulator": "drukarka",
+   "odcinek": 35,
+   "zalezy": "Zależy od tego, ile drukujesz – przy zakupie nowej drukarki.",
+   "przyklad": "50 stron miesięcznie, razem z ceną drukarki, rozłożone na 3 lata."
+  },
+  {
+   "id": "led",
+   "porada": "Żarówka LED zamiast zwykłej",
+   "zl_rok": 54.93,
+   "grupa": null,
+   "kalkulator": "led",
+   "odcinek": 30,
+   "zalezy": "Zależy od liczby żarówek – tyle daje każda.",
+   "przyklad": "1 żarówka 8,5 W zamiast 60 W, 3 godziny dziennie."
+  },
+  {
+   "id": "zappsy",
+   "porada": "Żappsy w aplikacji Żabki",
+   "zl_rok": 48.93,
+   "grupa": null,
+   "kalkulator": "zappsy",
+   "odcinek": 33,
+   "zalezy": "Zależy od tego, ile wydajesz w Żabce.",
+   "przyklad": "50 zł tygodniowo w Żabce, żappsy wymienione na hot dogi."
+  },
+  {
+   "id": "wyjazd",
+   "porada": "Przykręcony piec na wyjazd",
+   "zl_rok": 27.71,
+   "grupa": null,
+   "kalkulator": "wyjazd",
+   "odcinek": 38,
+   "zalezy": "Zależy od liczby dni wyjazdu i rachunku za ogrzewanie.",
+   "przyklad": "Jeden wyjazd na 4 dni w roku, dom na gaz z 21 na 16°C."
+  },
+  {
+   "id": "lampki",
+   "porada": "Lampki na wyłącznik czasowy",
+   "zl_rok": 17.97,
+   "grupa": null,
+   "kalkulator": "lampki",
+   "odcinek": 10,
+   "zalezy": "Zależy od mocy lampek i liczby godzin.",
+   "przyklad": "Lampki 27,7 W przez 37 dni: 6 godzin zamiast całej doby."
+  },
+  {
+   "id": "paracetamol",
+   "porada": "Zwykłe tabletki zamiast musujących",
+   "zl_rok": 14.72,
+   "grupa": null,
+   "kalkulator": "lek-dawka",
+   "odcinek": 19,
+   "zalezy": "Zależy od tego, jak często bierzesz lek.",
+   "przyklad": "Paracetamol 500 mg, 2 kuracje po 12 tabletek w roku – założenie."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Dobre okazje//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:okazja-empik-go-20261129@ilenaprawde.pl
+DTSTAMP:20261129T050000Z
+DTSTART:20270326T170000Z
+DTEND:20270326T171500Z
+SUMMARY:Za 3 dni koniec promocji – Empik Go Flex: 4 miesiące po 14\,99 z
+ ł
+DESCRIPTION:Zdecyduj\, czy zostajesz. Zrezygnować możesz w każdej chwili
+ .\nSzczegóły: ilenaprawde.pl/okazje/
+URL:https://ilenaprawde.pl/okazje/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empik Go Flex: 4 miesiące po 14\,99 zł
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -7,7 +7,7 @@
 <meta name="description" content="Ile Naprawdę – kalkulatory codziennych kosztów: prąd, apteka, auto, ogrzewanie. Wzór i źródło przy każdym rachunku.">
 <link rel="canonical" href="https://ilenaprawde.pl/">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=n175">
-<link rel="apple-touch-icon" href="/favicon-192.png?v=n175">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png?v=n214">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ile Naprawdę">
 <meta property="og:title" content="Ile Naprawdę – kalkulatory codziennych kosztów">
@@ -24,7 +24,12 @@
 <meta name="twitter:image" content="https://ilenaprawde.pl/og-ilenaprawde-v2.png">
 <meta name="twitter:image:alt" content="Ile naprawdę kosztuje codzienne życie? Kalkulatory z paragonem – ilenaprawde.pl">
 <meta name="theme-color" content="#0F1115">
-<link rel="stylesheet" href="/proba.css?v=eadc8259">
+<link rel="manifest" href="/manifest.webmanifest?v=n214">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="/proba.css?v=72e532bd">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="home2" data-baza="">
@@ -56,6 +61,7 @@ function start(){ban.classList.add('go');if(!ruch){if(D.stop){i=n;w.style.transf
  document.addEventListener('visibilitychange',steruj);steruj()}
 if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});else start()})()</script>
 <main class="col nad szeroka">
+<nav class="wejscia" aria-label="Na start"><a class="wej" href="/oszczednosci/"><svg class="wik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11v.01"/><path d="M5.173 8.378a3 3 0 1 1 4.656 -1.377"/><path d="M16 4v3.803a6.019 6.019 0 0 1 2.658 3.197h1.341a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-1.342c-.336 .95 -.907 1.8 -1.658 2.473v2.027a1.5 1.5 0 0 1 -3 0v-.583a6.04 6.04 0 0 1 -1 .083h-4a6.04 6.04 0 0 1 -1 -.083v.583a1.5 1.5 0 0 1 -3 0v-2l0 -.027a6 6 0 0 1 4 -10.473h2.5l4.5 -3"/></svg><span><b>Ile możesz zaoszczędzić?</b><small>Porady z filmów, w zł na rok</small></span></a><a class="wej" href="/okazje/"><svg class="wik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></svg><span><b>Dobre okazje teraz</b><small>Sprawdzone oferty: dla kogo, do kiedy</small></span></a></nav>
 <div class="card szukaj"><label class="sr" for="q">Szukaj rachunku</label><input id="q" type="search" placeholder="Szukaj: np. czajnik, LED, pizza" autocomplete="off"><p class="none" id="none" hidden>Nie mam jeszcze takiego rachunku. Nowe dodaję na bieżąco.</p></div>
 <section class="card sezon" aria-labelledby="hsz"><h2 id="hsz">Na grudzień</h2><div class="sz-grid"><a class="sz-k dz-prad" href="/kalkulatory/lampki/"><b>Lampki świąteczne</b><small>Lampki kosztują 24 zł za sezon</small></a><a class="sz-k dz-dom" href="/kalkulatory/choinka/"><b>Choinka żywa czy sztuczna</b><small>Sztuczna choinka wyjdzie 1 040 zł taniej przez 10 lat</small></a><a class="sz-k dz-zakupy" href="/kalkulatory/obnizka/"><b>Prawdziwy rabat</b><small>Obniżka tylko o 10 zł, choć sklep reklamuje −49%</small></a><a class="sz-k dz-zakupy" href="/kalkulatory/cena-jednostkowa/"><b>Czy promocja 2+1 się opłaca? <em class="nowe">Nowe</em></b><small>Płacisz 39,98 zł za 3 sztuki. Jedna wychodzi 13,33 zł zamiast 19,99 zł.</small></a><a class="sz-k dz-abonamenty" href="/kalkulatory/promocja-start/"><b>Promocja na start: ile naprawdę zapłacisz? <em class="nowe">Nowe</em></b><small>Płacisz 13 zł za 2 miesiące bez reklam – 6,50 zł za miesiąc.</small></a></div></section>
 <section class="card" id="nowe" aria-labelledby="hn"><h2 id="hn">Najnowsze filmy</h2><div class="filmy3" id="wall"><a class="film3" data-nr="18" href="/kalkulatory/streaming/"><picture><source type="image/webp" srcset="/img/filmy/mini/18.webp?v=n180"><img src="/img/filmy/mini/18.png?v=n180" alt="" width="116" height="116" loading="lazy"></picture><span><small>Odc. #18</small><b>Netflix, HBO Max, Disney+ i Prime: naraz czy po kolei? (1057 zł)</b><em class="wyn">Oglądając po kolei, zaoszczędzisz 1 057 zł rocznie.</em></span></a><a class="film3" data-nr="17" href="/kalkulatory/dostawa/"><picture><source type="image/webp" srcset="/img/filmy/mini/17.webp?v=n180"><img src="/img/filmy/mini/17.png?v=n180" alt="" width="116" height="116" loading="lazy"></picture><span><small>Odc. #17</small><b>Dorzucić do darmowej dostawy? (+24 zł)</b><em class="wyn">Dorzucając do darmowej dostawy, przepłacasz 24 zł.</em></span></a><a class="film3" data-nr="16" href="/kalkulatory/gwarancja/"><picture><source type="image/webp" srcset="/img/filmy/mini/16.webp?v=n180"><img src="/img/filmy/mini/16.png?v=n180" alt="" width="116" height="116" loading="lazy"></picture><span><small>Odc. #16</small><b>Czy przedłużona gwarancja się opłaca? (400 zł)</b><em class="wyn">Przedłużona gwarancja kosztuje 400 zł za lata 3–5.</em></span></a></div><a class="wszystkie" href="/odcinki/">Wszystkie odcinki →</a></section>
@@ -90,7 +96,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 <footer class="pstop"><picture><source type="image/webp" srcset="/img/awatar/awatar-56.webp?v=n175 1x, /img/awatar/awatar-112.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-56.png?v=n175" srcset="/img/awatar/awatar-56.png?v=n175 1x, /img/awatar/awatar-112.png?v=n175 2x" width="56" height="56" alt=""></picture><p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> · <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebook</a> · <a href="/odcinki/">Wszystkie odcinki</a></p></footer>
 <p class="stopka">Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.<br>Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="/regulamin/">Regulamin</a><br>Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny (Cloudflare Web Analytics).</p>
 </main>
-<script src="/dane.js?v=2deef751"></script>
+<script src="/dane.js?v=c0f091d1"></script>
 <script>(function(){var I=window.ILE,B='',w=document.getElementById('wall');if(!I||!w)return;
 var opub=function(o){return!!(o.yt&&o.pa&&Date.now()>=Date.parse(o.pa))};
 var top3=I.ODCINKI.filter(function(o){return!o.plan&&!o.href&&opub(o)}).sort(function(a,b){return b.nr-a.nr}).slice(0,3);

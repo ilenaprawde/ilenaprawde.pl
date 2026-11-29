@@ -1,0 +1,81 @@
+// Ile Naprawdę – N214: „miejsca, do których ludzie wracają” (etap I). Używa zbuduj.js.
+//  • ranking(I)        – RANKING OSZCZĘDNOŚCI z dane.js przeliczony TYM SAMYM wzorem co kalkulatory (ILE.licz) → /oszczednosci/
+//  • okazje(I, dzis)   – DOBRE OKAZJE z dane.js (OKAZJE + OFERTY_START), bez ofert po terminie → /okazje/
+//  • ics(o, dzis)      – plik kalendarza „Przypomnij mi” (3 dni przed końcem darmowego/promocyjnego okresu, gdy zaczniesz dziś)
+//  • filmWynik(...)    – „Wynik z filmu” i „Według dzisiejszych cen” na stronie kalkulatora (adres odcinka /N prowadzi do kalkulatora)
+//  • ikona(nazwa)      – ikony Tabler (MIT) z ikony_strona.json jako wbudowane SVG
+'use strict';
+const fs = require('fs');
+
+const IK = JSON.parse(fs.readFileSync(__dirname + '/ikony_strona.json', 'utf8')).ikony;
+const ikona = (n, kl = 'tik') => `<svg class="${kl}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${(IK[n] || IK.calculator).map(d => `<path d="${d}"/>`).join('')}</svg>`;
+
+// kwoty: bez groszy od 10 zł („1 057 zł”), z groszami poniżej („4,27 zł”); spacja niełamliwa przed „zł”
+const kwota = v => (Math.abs(v) < 9.995 ? v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString('pl-PL')).replace(/\s/g, ' ') + ' zł';
+const dataPL = iso => { const [y, m, d] = String(iso).slice(0, 10).split('-'); return `${d}.${m}.${y}`; };
+
+// ---------- RANKING ----------
+function ranking(I) {
+  const { RANKING, KALK, licz } = I;
+  const out = [], uwagi = [];
+  RANKING.forEach(p => {
+    const c = KALK.find(k => k.id === p.k);
+    if (!c) { uwagi.push(`ranking: nieznany kalkulator ${p.k} (${p.id})`); return; }
+    let rok = NaN;
+    try {
+      if (p.ab) rok = Math.abs(licz(c, Object.assign({}, p.zm, p.ab[0])).r.sv - licz(c, Object.assign({}, p.zm, p.ab[1])).r.sv);
+      else { const { r, v } = licz(c, p.zm || {}); rok = p.rok ? p.rok(r, v) : Math.abs(r.sv); }
+    } catch (e) { rok = NaN; }
+    if (!(rok > 0) || !isFinite(rok)) { uwagi.push(`ranking: ${p.id} – brak kwoty (${rok})`); return; }
+    const q = p.zm ? '?' + new URLSearchParams(Object.assign({}, p.zm, p.ab ? p.ab[1] : {})).toString() : (p.ab ? '?' + new URLSearchParams(p.ab[1]).toString() : '');
+    out.push(Object.assign({}, p, { kw: Math.round(rok * 100) / 100, url: `/kalkulatory/${c.id}/${q}` }));
+  });
+  // kolejność: od największej rocznej kwoty; grupa wykluczająca stoi razem, w miejscu swojej największej pozycji
+  const maxG = {}; out.forEach(p => { if (p.g) maxG[p.g] = Math.max(maxG[p.g] || 0, p.kw); });
+  out.sort((a, b) => (b.g ? maxG[b.g] : b.kw) - (a.g ? maxG[a.g] : a.kw) || (a.g === b.g ? b.kw - a.kw : 0));
+  return { pozycje: out, uwagi };
+}
+// odcinki bez decyzji (ani w RANKING, ani w RANKING_POMIN) – build wypisuje UWAGA
+const bezDecyzji = I => I.ODCINKI.filter(o => !o.plan && o.id && !I.RANKING.some(p => p.nr === o.nr) && !I.RANKING_POMIN[o.nr]).map(o => o.nr);
+
+// ---------- OKAZJE ----------
+function okazje(I, dzis) {
+  return I.OKAZJE.map(I.okazja).filter(o => o && (!o.do || o.do >= dzis) && o.zysk > 0).sort((a, b) => b.zysk - a.zysk);
+}
+// data przypomnienia: dziś + długość okresu − 3 dni (RRRR-MM-DD); w JS strony ta sama funkcja (ICS_JS)
+const ICS_JS = `function icsDzien(dzis,dni,mm){var t=new Date(dzis+'T12:00:00Z');if(mm>0){var d=t.getUTCDate();t.setUTCDate(1);t.setUTCMonth(t.getUTCMonth()+mm);t.setUTCDate(Math.min(d,new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate()));t.setUTCDate(t.getUTCDate()-3)}else t.setUTCDate(t.getUTCDate()+Math.max(1,dni-3));return t.toISOString().slice(0,10)}
+function icsTekst(o,dzis,teraz){var dz=icsDzien(dzis,o.dni,o.mm),y=+dz.slice(0,4),m=+dz.slice(5,7),d=+dz.slice(8,10);
+var h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',hour:'2-digit',hourCycle:'h23'}).format(new Date(Date.UTC(y,m-1,d,12)))-12;
+var p=function(n){return(n<10?'0':'')+n},st=new Date(Date.UTC(y,m-1,d,18-h,0,0)),en=new Date(st.getTime()+9e5),f=function(x){return x.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'};
+var e=function(s){return String(s).replace(/\\\\/g,'\\\\\\\\').replace(/;/g,'\\\\;').replace(/,/g,'\\\\,').replace(/\\n/g,'\\\\n')};
+var zw=function(l){var b=new TextEncoder(),w=[],cur='',n=0;for(var ch of l){var k=b.encode(ch).length;if(n+k>(w.length?74:75)){w.push(cur);cur='';n=0}cur+=ch;n+=k}w.push(cur);return w.join('\\r\\n ')};
+var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ile Naprawde//Dobre okazje//PL','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+'UID:okazja-'+o.id+'-'+dzis.replace(/-/g,'')+'@ilenaprawde.pl','DTSTAMP:'+f(teraz),'DTSTART:'+f(st),'DTEND:'+f(en),
+'SUMMARY:'+e('Za 3 dni koniec promocji – '+o.t),
+'DESCRIPTION:'+e('Zdecyduj, czy zostajesz. Zrezygnować możesz w każdej chwili.\\nSzczegóły: ilenaprawde.pl/okazje/'),
+'URL:https://ilenaprawde.pl/okazje/','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(o.t),'TRIGGER:-PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
+return L.map(zw).join('\\r\\n')+'\\r\\n'}`;
+const ICS = new Function(ICS_JS + '; return { icsDzien, icsTekst };')();
+
+// ---------- „Wynik z filmu” / „Według dzisiejszych cen” na stronie kalkulatora ----------
+// Dzisiejszy wynik = ten sam kalkulator z polami filmu (params odcinka), ceny w polach domyślnych aktualizuje cotygodniowy automat.
+// Pokazujemy go tylko, gdy ceny kalkulatora są śledzone (data sprawdzenia znana) i zmiana jest realna (0,5%–30%) – większa różnica = inne założenia niż w filmie, wtedy tylko wynik z filmu.
+function filmWynik(c, I, { opub, sprawdzone, dataPradu }) {
+  const odc = I.ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href && opub(o) && (o.typ || 'koszt') !== 'razy' && (o.typ || 'koszt') !== 'procent' && typeof o.kwota === 'number').sort((a, b) => b.nr - a.nr).slice(0, 2);
+  if (!odc.length) return '';
+  const dataCen = sprawdzone[c.id] ? dataPL(sprawdzone[c.id]) : ((/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(c.s || '') || [])[1] || (c.in.some(x => x === I.PRAD) ? dataPradu : null));
+  const wiersze = odc.map(o => {
+    const per = o.okres ? ' / ' + o.okres : '';
+    let dzis = '';
+    if (dataCen) {
+      try {
+        const v = I.wynikDzis(o), roz = Math.abs(v - o.kwota) / o.kwota;   // tylko odcinki z mapy DZIS (dane.js)
+        if (v != null && isFinite(v) && v > 0 && roz >= 0.005 && roz <= 0.3) dzis = ` <span class="zf-dz">Według dzisiejszych cen (${dataCen}): <b>${kwota(v)}${per}</b></span>`;
+      } catch (e) { /* bez dzisiejszego wyniku */ }
+    }
+    return `<p class="zfilmu"><span class="zf-f">Wynik z filmu #${o.nr} (${dataPL(o.pa)}): <b>${kwota(o.kwota)}${per}</b></span>${dzis}</p>`;
+  });
+  return wiersze.join('');
+}
+
+module.exports = { ikona, kwota, dataPL, ranking, bezDecyzji, okazje, ICS_JS, ICS, filmWynik };
