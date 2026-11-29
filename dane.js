@@ -44,7 +44,9 @@ const ODCINKI=[
 {nr:21,id:'g12',pa:'2026-12-01T19:00:00+01:00',nazwa:'Taryfa nocna G12: opłaca się?',tytul:'G11 czy G12: kiedy taryfa nocna się opłaca? (−147 zł)',typ:'roznica',kwota:147,okres:'rok',podpis:'mniej w G12 przy 40% prądu w tanich godzinach'},
 {nr:22,id:'podroz',pa:'2026-12-02T19:00:00+01:00',nazwa:'Na święta: auto, pociąg czy FlixBus?',tytul:'Dojazd na święta: auto, pociąg czy FlixBus? (od 163 zł)',typ:'koszt',kwota:163,okres:'tam i z powrotem',podpis:'wolniejszy pociąg dla 4 osób, Warszawa–Kraków'},
 {nr:23,id:'allegro-smart',pa:'2026-12-03T19:00:00+01:00',nazwa:'Allegro Smart!: kiedy się zwraca?',tytul:'Allegro Smart!: przy ilu paczkach się zwraca? (6. paczka)',typ:'roznica',kwota:72,okres:'rok',podpis:'oszczędności przy 12 paczkach rocznie'},
-{nr:24,id:'opakowanie',pa:'2026-12-04T19:00:00+01:00',nazwa:'Tabletki do zmywarki: małe czy duże?',tytul:'Tabletki do zmywarki: dopłać 5 zł, oszczędź 171 zł rocznie',typ:'roznica',kwota:171,okres:'rok',podpis:'mniej rocznie za tabletki z dużego opakowania'}
+{nr:24,id:'opakowanie',pa:'2026-12-04T19:00:00+01:00',nazwa:'Tabletki do zmywarki: małe czy duże?',tytul:'Tabletki do zmywarki: dopłać 5 zł, oszczędź 171 zł rocznie',typ:'roznica',kwota:171,okres:'rok',podpis:'mniej rocznie za tabletki z dużego opakowania'},
+{nr:26,id:'booking',pa:'2026-12-06T19:00:00+01:00',nazwa:'Booking czy bezpośrednio?',tytul:'Booking.com czy telefon bezpośrednio do obiektu?',typ:'roznica',kwota:4200,okres:'tydzień',procent:38,podpis:'mniej za ten sam dom na tydzień – rezerwacja bezpośrednio'},
+{nr:27,id:'paczki',pa:'2026-12-07T19:00:00+01:00',nazwa:'Paczka: automat, punkt czy kurier?',tytul:'Paczka na święta: Paczkomat, kurier czy Poczta?',typ:'roznica',kwota:17.8,okres:'paczka',podpis:'więcej za kuriera z domu niż za nadanie w automacie'}
 ];
 // ceny opon za sztukę [zimowe, letnie, całoroczne]: mediana oponeo.pl 15.11.2026 (N058b)
 const OPONY_KLASY=[[268,225,252],[358,251,314],[420,338,397]];
@@ -414,7 +416,63 @@ const KALK=[
  in:[{id:'aa',l:'Play Oferta S: abonament',v:'45',u:'zł/mies.'},{id:'ak',l:'Play Oferta S: aktywacja',v:'50',u:'zł'},{id:'am',l:'Play Oferta S: liczba miesięcy',v:'24',u:''},{id:'ba',l:'Virgin Mobile S: abonament',v:'20',u:'zł/mies.'},{id:'bk',l:'Virgin Mobile S: aktywacja',v:'30',u:'zł'},{id:'bm',l:'Virgin Mobile S: liczba miesięcy',v:'24',u:''}],
  pre:[['Play S vs Virgin Mobile S',{aa:'45',ak:'50',am:'24',ba:'20',bk:'30',bm:'24'}]],
  f:v=>{const A=v.aa*v.am+v.ak,B=v.ba*v.bm+v.bk,d=A-B,tan=d>=0?'Virgin Mobile S':'Play Oferta S',pr=(d>=0?A:B)>0?f1(Math.abs(d)/(d>=0?A:B)*100)+'%':'–';return{l:[['Koszt oferty Play S ('+f1(v.am)+' mies.)',zl(A)],['Koszt oferty Virgin Mobile S ('+f1(v.bm)+' mies.)',zl(B)],['Taniej: '+tan+' o',pr]],sk:v.am===v.bm?'RÓŻNICA ZA '+f1(v.am)+' MIES.':'RÓŻNICA ZA OKRES UMOWY',sv:Math.abs(d)}},
- w:'abonament × miesiące + aktywacja; różnica = koszt A − koszt B; procent = różnica ÷ droższa oferta × 100',s:'Ceny z listopada 2026, przykładowe: Play Oferta S (umowa 24 mies.) i Virgin Mobile S (bez umowy terminowej), ceny po rabatach za e-fakturę i zgody, bez telefonu. Virgin Mobile to marka Play (ta sama sieć). Po okresie umowy ceny mogą wzrosnąć. Ceny w polach domyślnych (stan na 24.11.2026): Play Oferta S 45 zł/mies. (aktywacja 50 zł), Virgin Mobile S 20 zł/mies. (aktywacja 30 zł). To nie jest porada.'}
+ w:'abonament × miesiące + aktywacja; różnica = koszt A − koszt B; procent = różnica ÷ droższa oferta × 100',s:'Ceny z listopada 2026, przykładowe: Play Oferta S (umowa 24 mies.) i Virgin Mobile S (bez umowy terminowej), ceny po rabatach za e-fakturę i zgody, bez telefonu. Virgin Mobile to marka Play (ta sama sieć). Po okresie umowy ceny mogą wzrosnąć. Ceny w polach domyślnych (stan na 24.11.2026): Play Oferta S 45 zł/mies. (aktywacja 50 zł), Virgin Mobile S 20 zł/mies. (aktywacja 30 zł). To nie jest porada.'},
+{id:'booking',nowe:true,nazwaListy:'Booking czy bezpośrednio?',og:'nocleg',krot:'Booking czy bezpośrednio',tk:'Booking czy bezpośrednio?',t:'Booking czy bezpośrednio? Ile naprawdę zapłacisz za nocleg',st:"Booking czy bezpośrednio: ile różnicy?",
+ sd:"Ten sam dom na tydzień: 11 000 zł na Bookingu, 6 800 zł bezpośrednio. Wpisz dwie ceny i zobacz, ile zapłacisz mniej – i co sprawdzić przed zaliczką.",
+ k:'booking booking.com rezerwacja bezpośrednio nocleg dom apartament ferie wakacje prowizja zaliczka oszustwa noclegi cena bezpośrednio telefon do obiektu',
+ faq:[["Czy rezerwacja bezpośrednio zawsze jest tańsza?","Nie. W przykładzie z filmu ten sam dom na tydzień kosztował ok. 11 000 zł na Bookingu i 6 800 zł bezpośrednio, czyli 38% mniej – ale to jeden przykład z kwietnia 2026. Booking często daje darmowe odwołanie i pomoc, gdy coś pójdzie źle; przy rezerwacji bezpośredniej zapytaj, co jest w cenie i na jakich warunkach można zrezygnować."],["Czy obiekt może legalnie dać niższą cenę poza Bookingiem?","Tak. Według Komisji Europejskiej (DMA) obiekty w UE mogą od lipca 2024 oferować niższą cenę poza Bookingiem."],["Jak nie dać się oszukać przy zaliczce?","Zanim wpłacisz, znajdź obiekt w mapach i opiniach i zadzwoń na numer z jego oficjalnej strony. Presja czasu („zapłać w godzinę, bo anulujemy”) to sygnał ostrzegawczy (CERT Polska, gov.pl). Podejrzaną stronę zgłoś na incydent.cert.pl."]],
+ cat:2,sl:"^(Booking|Bezpośrednio)",rel:['podroz'],
+ i:'Wpisz cenę z Bookingu i cenę od właściciela. Zobaczysz, ile zapłacisz mniej.',
+ in:[{id:'b',l:'Cena na Bookingu (dom na tydzień)',v:'11 000',u:'zł'},{id:'d',l:'Cena bezpośrednio u właściciela',v:'6 800',u:'zł'},
+  {id:'pk',l:'Pokaż prowizję Bookingu',v:'0',chk:true},{id:'pr',l:'Prowizja Bookingu',v:'15',u:'%',gdy:'pk',h:'Obiekty oddają Bookingowi zwykle 10–25% ceny (serwisy branżowe). Zapytaj w obiekcie.'}],
+ f:v=>{const r0=x=>Math.round(x*100)/100,zk=x=>r0(x).toLocaleString('pl-PL',{maximumFractionDigits:2})+' zł';
+  if(!(v.b>0&&v.d>=0))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wpisz obie ceny: na Bookingu (większą od zera) i bezpośrednio.'};
+  const df=r0(v.b-v.d),pc=Math.round(Math.abs(df)/v.b*100),kom=r0(v.b*(v.pr||0)/100);
+  const l=[['Booking.com',zl(v.b)],['Bezpośrednio u właściciela',zl(v.d)],[df>=0?'Taniej bezpośrednio o':'Drożej bezpośrednio o',zl(Math.abs(df))+(pc?' ('+(df>=0?'−':'+')+pc+'%)':'')]];
+  let p='';if(v.pk&&df>0)p='Prowizja '+f1(v.pr)+'% od '+zk(v.b)+' to ok. '+zk(kom)+'. '+(df>kom?'Różnica większa niż typowa prowizja – zapytaj, co jest w cenie.':'Różnica mieści się w typowej prowizji.');
+  let z;
+  if(df>0)z={a:'',k:zk(df),b:'mniej bezpośrednio (−'+pc+'%) – zanim wpłacisz zaliczkę, sprawdź obiekt.',kol:'green',p};
+  else if(df<0)z={a:'',k:zk(-df),b:'więcej bezpośrednio (+'+pc+'%) – na Bookingu wyjdzie taniej.',kol:'red',p:''};
+  else z={a:'Obie ceny są takie same.',k:null,b:'',kol:'',p:''};
+  return{l,sk:df>=0?'BEZPOŚREDNIO TAŃSZE O':'BEZPOŚREDNIO DROŻSZE O',sv:Math.abs(df),svt:zl(Math.abs(df)),kol:df>0?'green':df<0?'red':'',z,pod:''}},
+ w:'różnica = cena na Bookingu − cena bezpośrednio; procent = różnica ÷ cena na Bookingu × 100; prowizja (opcjonalnie) = cena na Bookingu × prowizja %',
+ s:'Przykład z odcinka #26: dom na tydzień, ceny z kwietnia 2026 (Paweł szukał w kwietniu, pobyt w maju) – ok. 11 000 zł na Bookingu i 6 800 zł bezpośrednio u właściciela; bez nazwy obiektu i miejsca, więc nie do sprawdzenia – to przykład z życia, nie dowód. Prowizja Bookingu: zwykle 10–25%, średnio ok. 15% – źródła branżowe (PriceLabs, Hostfully, Guesty), nie oficjalny cennik Booking.com. Obiekty w UE mogą od lipca 2024 dawać niższą cenę poza Bookingiem (Komisja Europejska, DMA). Oszustwa przy rezerwacjach: gov.pl (Ministerstwo Cyfryzacji), CERT Polska – incydent.cert.pl. To nie jest porada.'},
+{id:'paczki',nowe:true,nazwaListy:'Paczka na święta: automat, punkt czy kurier?',og:'paczka na święta',krot:'Paczka: automat, punkt czy kurier',tk:'Paczka na święta: automat, punkt czy kurier?',t:'Paczka na święta: automat, punkt czy kurier?',st:"Paczka na święta: automat, punkt czy kurier",
+ sd:"Paczka 5 kg: od 15,49 zł w automacie do 33,29 zł kurierem z domu. Wpisz wagę i wysokość kartonu – zobaczysz najtańszą opcję.",
+ k:'paczka na święta wysyłka paczki paczkomat inpost orlen paczka dpd poczta polska kurier nadanie cennik karton gabaryt wigilia prezenty',
+ faq:[["Dlaczego wysokość kartonu zmienia cenę?","Skrytki w automatach mają różną wysokość: do 8, do 19 i do 41 cm (gabaryty A, B, C w InPost; S, M, L w ORLEN Paczka). Karton 20 cm to już największa skrytka, a do 19 cm w automacie zapłacisz nawet 2 zł mniej. Wysokość mierz razem z opakowaniem."],["Ile kosztuje kurier z domu?","W przykładzie z odcinka (5 kg, karton 20 cm): kurier InPost 25,49 zł + 7,80 zł za podjazd = 33,29 zł, DPD z odbiorem z domu 26,99 zł (do punktu) albo 31,00 zł (pod adres). Nadanie w automacie ORLEN Paczka: 15,49 zł."],["Do kiedy nadać paczkę przed Wigilią?","Wigilia w 2026 roku to czwartek, dzień wolny od pracy. Terminy nadania przed świętami przewoźnicy zwykle podają w grudniu – sprawdź komunikat swojego przewoźnika i nie zostawiaj paczki na ostatnie dni."]],
+ cat:3,sl:"^(ORLEN|DPD|Poczta|Paczkomat|Kurier)",rel:['dostawa','allegro-smart'],
+ i:'Wpisz wagę paczki i wysokość kartonu. Zobaczysz najtańszą opcję i różnicę do kuriera z domu.',
+ in:[{id:'w',l:'Waga paczki',v:'5',u:'kg'},{id:'h',l:'Wysokość kartonu (razem z opakowaniem)',v:'20',u:'cm',h:'Do 19 cm paczka zmieści się w mniejszej skrytce – taniej. Zakładamy karton do 38 × 60 cm.'},
+  {id:'k',l:'Kurier ma odebrać paczkę z domu',v:'0',opt:[['nie','0'],['tak','1']],duze:true}],
+ f:v=>{const r0=x=>Math.round(x*100)/100,bad=m=>({l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:m});
+  if(!(v.w>0&&v.h>0))return bad('Wpisz wagę paczki i wysokość kartonu – obie większe od zera.');
+  if(v.w>25||v.h>41)return bad('Kalkulator liczy paczki do 25 kg i kartony do 41 cm wysokości. Większe wyceń u przewoźnika.');
+  const tr=(w,t)=>{const x=t.find(a=>w<=a[0]);return x?x[1]:null},
+   O=(w,h)=>{const g=h<=8?0:h<=19?1:2,pa=h<=30?[[1,15],[2,17],[5,20],[10,26]]:[[1,17.2],[2,19.2],[5,22.2],[10,28.2]],
+    L=[['ORLEN Paczka (automat)',w<=20?[13.49,14.49,15.49][g]:null,0],
+     ['DPD (punkt → punkt)',tr(w,[[.5,12.99],[1,13.99],[3,15.99],[5,17.99],[10,21.99],[20,26.99]]),0],
+     ['Poczta Polska (ekonom.)',tr(w,pa),0],
+     ['Paczkomat InPost',w<=25?[16.49,18.49,20.49][g]:null,0],
+     ['Kurier InPost (z domu)',w<=25?r0([19.49,20.49,25.49][g]+7.80):null,1],
+     ['DPD kurier (z domu → punkt)',tr(w,[[.5,21.98],[1,22.98],[3,24.98],[5,26.99],[10,30.98],[20,35.98]]),1],
+     ['DPD kurier (z domu → adres)',tr(w,[[.5,24.99],[1,25.99],[3,27.99],[5,31.00],[10,34.99],[20,39.99],[25,44.99]]),1]];
+    return L.filter(x=>x[1]!=null).map(x=>({n:x[0],p:x[1],d:x[2]}))},
+   A=O(v.w,v.h).sort((a,b)=>a.p-b.p),au=A.filter(x=>!x.d),dm=A.filter(x=>x.d);
+  if(!A.length)return bad('Dla tej paczki nie mamy cen. Sprawdź wagę i wysokość.');
+  const best=v.k?dm[0]:au[0],bestA=au[0],ink=dm.find(x=>/InPost/.test(x.n))||dm[0];
+  const l=A.map(x=>[x.n,zl(x.p),x===best?'najtaniej':undefined]);
+  let z,sk;
+  if(v.k&&dm.length){const d=au.length?r0(dm[0].p-bestA.p):0;sk='NAJTANIEJ Z ODBIOREM Z DOMU';z={a:'',k:zl(dm[0].p),b:'– najtaniej z odbiorem z domu: '+dm[0].n+'.'+(au.length?' W automacie ('+bestA.n.replace(/ \(automat\)/,'')+') zapłacisz o '+zl(d)+' mniej.':''),kol:'green',p:''};
+   if(au.length)l.push(['Taniej w automacie o',zl(d)])}
+  else if(!v.k&&au.length){sk='NAJTANIEJ W AUTOMACIE LUB PUNKCIE';const d=ink?r0(ink.p-bestA.p):0;z={a:'',k:zl(bestA.p),b:'– najtaniej: '+bestA.n+'.'+(ink?' '+ink.n.replace(/ \(z domu\)/,' z domu')+': '+zl(ink.p)+', o '+zl(d)+' więcej.':''),kol:'green',p:''};
+   if(ink)l.push(['Różnica: kurier z domu zamiast automatu',zl(d)])}
+  else{sk='NAJTANIEJ';z={a:'',k:zl(A[0].p),b:'– najtaniej: '+A[0].n+'.',kol:'green',p:''}}
+  if(v.h>19){const A19=O(v.w,19),sv=Math.max(0,...au.map(x=>{const y=A19.find(q=>q.n===x.n);return y?r0(x.p-y.p):0}));if(sv>0)z.p='Uwaga na karton: do 19 cm wysokości w automacie zapłacisz nawet '+(Number.isInteger(sv)?sv:f2(sv))+' zł mniej.'}
+  const pr=(v.k&&dm.length?dm[0]:best)||A[0];
+  return{l,sk,sv:pr.p,svt:zl(pr.p),kol:'green',z,pod:'Wigilia to czwartek. Termin nadania sprawdź u przewoźnika.'}},
+ w:'cena z cennika przewoźnika dla wagi i wysokości kartonu: ORLEN Paczka (S/M/L: 13,49/14,49/15,49 zł), InPost Paczkomat (A/B/C: 16,49/18,49/20,49 zł), InPost Kurier (A/B/C: 19,49/20,49/25,49 zł + 7,80 zł podjazd), DPD (przedziały wagowe), Poczta ekonomiczna (przedziały wagowe, gabaryt A/B); różnica = cena kuriera z domu − cena najtańszej opcji w automacie lub punkcie',
+ s:'Ceny brutto dla klienta indywidualnego, odczyt oficjalnych cenników 28.11.2026 (pliki źródłowe w odcinku #27): ORLEN Paczka – cennik od 17.08.2026 (S 13,49, M 14,49, L 15,49 zł, do 20 kg, max 38 × 60 cm); InPost Paczkomat 24/7 – od 01.03.2026 (A 16,49, B 18,49, C 20,49 zł, do 25 kg); InPost Kurier z odbiorem – od 01.03.2026 (A 19,49, B 20,49, C 25,49 zł + podjazd kuriera 7,80 zł); DPD – nadaj.dpd.com.pl, usługa Standard (tabela wagowa; punkt → punkt 3–5 kg 17,99 zł, kurier → punkt 26,99 zł, kurier → adres 31,00 zł); Poczta Polska – paczka pocztowa ekonomiczna, cennik od 01.03.2025 (gabaryt A: do 1 kg 15 zł, do 2 kg 17 zł, do 5 kg 20 zł, do 10 kg 26 zł). Bez pobrania, ubezpieczenia i ceny kartonu. Nie ma w porównaniu: DHL, Pocztex i Allegro One Box (brak oficjalnego odczytu). Ceny zmieniają się – sprawdź w usłudze przewoźnika. Ceny zbieramy ręcznie, nie są odświeżane automatem. To nie jest porada.'}
 ];
 // N161: słowo do baneru „Ile naprawdę kosztuje …?” (pole bw kalkulatora; max 16 znaków z „?”, liczba pojedyncza). Osobna mapa, żeby nie ruszać wierszy KALK (lastmod w sitemap).
 const BANER_BW={'czuwanie':'tryb czuwania?','czajnik':'czajnik?','urzadzenie':'prąd w domu?','pralka':'pranie?','suszarka':'suszarka?','g12':'prąd?','led':'żarówka?','lodowka':'lodówka?','telefon':'ładowanie?','ogrzewanie':'ogrzewanie?','lampki':'oświetlenie?','airfryer':'airfryer?','choinka':'choinka?','obnizka':'promocja?','stopien':'1°C w domu?','gwarancja':'gwarancja?','dostawa':'dostawa?','streaming':'Netflix?','bnpl':'zakup na raty?','dojazd':'dojazd do pracy?','sto-km':'100 km jazdy?','opony':'komplet opon?','lpg':'tankowanie?','auto-czy-bilet':'podróż autem?','podroz':'podróż?','cena-jednostkowa':'promocja 2+1?','allegro-smart':'Allegro Smart?','pizza':'pizza?','opakowanie':'duże opakowanie?','lek-dawka':'tabletka?','zamiennik':'lek z apteki?','abonament':'abonament?'};
@@ -451,6 +509,8 @@ const ZDANIA={
  'auto-czy-bilet':r=>/DROŻSZE/.test(r.sk)?ZD('Autem wydasz',r.sv,'więcej rocznie','red','niż na bilety'):ZD('Autem wydasz',r.sv,'mniej rocznie','green','niż na bilety'),
  'cena-jednostkowa':r=>r.z||null,
  'promocja-start':r=>r.z||null,
+ booking:r=>r.z||null,
+ paczki:r=>r.z||null,
  podroz:r=>{const m=/^NAJTAŃSZE: ([^,]+)/.exec(r.sk||'');if(!m)return null;const n=m[1].toLowerCase();return ZD(n.charAt(0).toUpperCase()+n.slice(1)+' wyjdzie najtaniej:',r.sv,'tam i z powrotem','green')},
  'allegro-smart':r=>!/RÓŻNICA/.test(r.sk)?null:ujemne(r)?ZD('Z abonamentem Smart! na rok zaoszczędzisz',Math.abs(r.sv),'','green','w porównaniu z płaceniem za każdą dostawę'):ZD('Abonament Smart! na rok kosztuje',Math.abs(r.sv),'więcej niż same dostawy','red'),
  pizza:r=>ujemne(r)?ZD('W domu wydasz',Math.abs(r.sv),'mniej rocznie','green','niż zamawiając przez Pyszne.pl / Glovo'):ZD('W domu wydasz',Math.abs(r.sv),'więcej rocznie','red','niż zamawiając przez Pyszne.pl / Glovo'),
@@ -495,6 +555,8 @@ const PRZYKLADY={
  'opakowanie':{t:'Przykład z odc. #24: kapsułki Finish Ultimate Lemon 39 i 55 szt., Finish Ultimate Plus 35 szt. (Rossmann.pl, ceny regularne, {data}); 1 kapsułka dziennie.',d:'26.11.2026'},
  'lek-dawka':{t:'Przykład z odc. #19: paracetamol 500 mg – Paracetamol Zentiva, Apap, Efferalgan musujący (apteki internetowe, {data}); kuracja 12 tabletek.',d:'24.11.2026'},
  'zamiennik':{t:'Przykład z odc. #3: ibuprofen 200 mg, 50 tabl. – lek znanej marki 49,50 zł, zamiennik 11,30 zł (lekinfo24.pl, gdziepolek.pl, listopad 2026).',d:''},
+ 'booking':{t:'Przykład z odc. #26: dom na tydzień – Booking.com ok. 11 000 zł, bezpośrednio u właściciela 6 800 zł (prawdziwy przykład, ceny z kwietnia 2026, bez nazwy obiektu i miejsca).',d:''},
+ 'paczki':{t:'Przykład z odc. #27: paczka 5 kg, karton 40×30×20 cm – cenniki ORLEN Paczka, DPD, Poczty Polskiej i InPost (odczyt 28.11.2026).',d:'28.11.2026'},
  'abonament':{t:'Przykład z odc. #8: Play Oferta S i Virgin Mobile S – ceny po rabatach za e-fakturę i zgody ({data}).',d:'24.11.2026'}
 };
 KALK.forEach(c=>{if(PRZYKLADY[c.id])c.prz=PRZYKLADY[c.id]});
