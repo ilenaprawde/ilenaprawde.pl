@@ -4,7 +4,7 @@
  "pozycje": [
   {
    "id": "seriale",
-   "porada": "Seriale po kolei, nie wszystkie naraz",
+   "porada": "Netflix, HBO Max, Disney+: jeden naraz",
    "zl_rok": 1057.32,
    "grupa": null,
    "kalkulator": "streaming",
@@ -14,7 +14,7 @@
   },
   {
    "id": "pizza-dom",
-   "porada": "Pizza zrobiona w domu",
+   "porada": "Pizza w domu zamiast z dowozu",
    "zl_rok": 977.64,
    "grupa": "pizza",
    "kalkulator": "pizza",
@@ -24,7 +24,7 @@
   },
   {
    "id": "pizza-aplikacja",
-   "porada": "Pizza z aplikacji sieci, nie z Pyszne.pl",
+   "porada": "Pizza z aplikacji pizzerii, nie z Pyszne.pl",
    "zl_rok": 35.88,
    "grupa": "pizza",
    "kalkulator": "pizza",
@@ -34,7 +34,7 @@
   },
   {
    "id": "opony",
-   "porada": "Opony całoroczne zamiast dwóch kompletów",
+   "porada": "Opony całoroczne zamiast zimowych i letnich",
    "zl_rok": 402.63,
    "grupa": null,
    "kalkulator": "opony",
@@ -44,7 +44,7 @@
   },
   {
    "id": "abonament",
-   "porada": "Tańszy abonament na telefon",
+   "porada": "Tańszy abonament w tej samej sieci",
    "zl_rok": 310,
    "grupa": null,
    "kalkulator": "abonament",
@@ -54,7 +54,7 @@
   },
   {
    "id": "wigilia",
-   "porada": "Wigilia ugotowana w domu",
+   "porada": "Wigilia gotowana w domu, nie z cateringu",
    "zl_rok": 303.91,
    "grupa": null,
    "kalkulator": "wigilia",
@@ -64,7 +64,7 @@
   },
   {
    "id": "stopien",
-   "porada": "1°C chłodniej w domu",
+   "porada": "Grzej o 1°C mniej",
    "zl_rok": 293.7,
    "grupa": null,
    "kalkulator": "stopien",
@@ -74,7 +74,7 @@
   },
   {
    "id": "spotify-family",
-   "porada": "Muzyka w planie rodzinnym",
+   "porada": "Spotify: jeden plan rodzinny na 6 osób",
    "zl_rok": 231.9,
    "grupa": null,
    "kalkulator": "podzial-abonamentu",
@@ -84,7 +84,7 @@
   },
   {
    "id": "czajnik",
-   "porada": "W czajniku tyle wody, ile pijesz",
+   "porada": "Gotuj tyle wody, ile wypijesz",
    "zl_rok": 187.42,
    "grupa": null,
    "kalkulator": "czajnik",
@@ -94,7 +94,7 @@
   },
   {
    "id": "opakowanie",
-   "porada": "Większe opakowanie tabletek do zmywarki",
+   "porada": "Tabletki do zmywarki w większym opakowaniu",
    "zl_rok": 170.99,
    "grupa": null,
    "kalkulator": "opakowanie",
@@ -104,7 +104,7 @@
   },
   {
    "id": "g12",
-   "porada": "Taryfa nocna G12",
+   "porada": "Tańszy prąd w nocy (taryfa G12)",
    "zl_rok": 146.96,
    "grupa": null,
    "kalkulator": "g12",
@@ -124,7 +124,7 @@
   },
   {
    "id": "pokoj",
-   "porada": "Przykręcony kaloryfer w pustym pokoju",
+   "porada": "Pusty pokój: kaloryfer na 16°C",
    "zl_rok": 117.48,
    "grupa": null,
    "kalkulator": "pokoj",
@@ -134,7 +134,7 @@
   },
   {
    "id": "choinka",
-   "porada": "Sztuczna choinka zamiast żywej",
+   "porada": "Sztuczna choinka zamiast żywej co roku",
    "zl_rok": 104,
    "grupa": null,
    "kalkulator": "choinka",
@@ -144,7 +144,7 @@
   },
   {
    "id": "dostawa",
-   "porada": "Nie dorzucaj do darmowej dostawy",
+   "porada": "Nie dokupuj na siłę do darmowej dostawy",
    "zl_rok": 96.04,
    "grupa": null,
    "kalkulator": "dostawa",
@@ -154,7 +154,7 @@
   },
   {
    "id": "czuwanie",
-   "porada": "Starszy sprzęt wyłączany z listwy",
+   "porada": "Stary sprzęt wyłączaj listwą, nie pilotem",
    "zl_rok": 85.33,
    "grupa": null,
    "kalkulator": "czuwanie",
@@ -164,7 +164,7 @@
   },
   {
    "id": "zamiennik",
-   "porada": "Zamiennik zamiast leku znanej marki",
+   "porada": "Tańszy zamiennik leku – ta sama substancja",
    "zl_rok": 76.4,
    "grupa": null,
    "kalkulator": "zamiennik",
@@ -174,7 +174,7 @@
   },
   {
    "id": "smart",
-   "porada": "Allegro Smart! na rok",
+   "porada": "Allegro Smart! zamiast płacenia za każdą paczkę",
    "zl_rok": 71.5,
    "grupa": null,
    "kalkulator": "allegro-smart",
@@ -184,7 +184,7 @@
   },
   {
    "id": "paczka-automat",
-   "porada": "Paczka z automatu, nie kurierem z domu",
+   "porada": "Nadawaj paczki w automacie, nie kurierem",
    "zl_rok": 71.2,
    "grupa": null,
    "kalkulator": "paczki",
@@ -194,7 +194,7 @@
   },
   {
    "id": "drukarka",
-   "porada": "Drukarka z tankiem zamiast zwykłej",
+   "porada": "Drukarka z dolewanym tuszem zamiast kartridży",
    "zl_rok": 69.97,
    "grupa": null,
    "kalkulator": "drukarka",
@@ -214,7 +214,7 @@
   },
   {
    "id": "zappsy",
-   "porada": "Żappsy w aplikacji Żabki",
+   "porada": "Żabka: zbieraj żappsy w aplikacji",
    "zl_rok": 48.93,
    "grupa": null,
    "kalkulator": "zappsy",
@@ -224,7 +224,7 @@
   },
   {
    "id": "wyjazd",
-   "porada": "Przykręcony piec na wyjazd",
+   "porada": "Przykręć ogrzewanie, gdy wyjeżdżasz",
    "zl_rok": 27.71,
    "grupa": null,
    "kalkulator": "wyjazd",
@@ -234,7 +234,7 @@
   },
   {
    "id": "lampki",
-   "porada": "Lampki na wyłącznik czasowy",
+   "porada": "Lampki choinkowe na wyłącznik czasowy",
    "zl_rok": 17.97,
    "grupa": null,
    "kalkulator": "lampki",
@@ -244,7 +244,7 @@
   },
   {
    "id": "paracetamol",
-   "porada": "Zwykłe tabletki zamiast musujących",
+   "porada": "Paracetamol w tabletkach, nie musujący",
    "zl_rok": 14.72,
    "grupa": null,
    "kalkulator": "lek-dawka",

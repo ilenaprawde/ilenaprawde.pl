@@ -558,7 +558,7 @@ ${banerPremium({ kalk: c, baza: BAZA })}
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
  <p class="przyk" id="przyk">${PR.przyk}</p>
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
- <div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button>${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">+ Dodaj do mojego rankingu</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
+ <div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button>${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -749,39 +749,40 @@ ${analityka}
  <p class="rk-z">${esc(p.zal)}</p>
  <p class="rk-p">Przykład: ${esc(p.prz)}</p>
  <p class="rk-l"><a href="${BAZA}${p.url}">${N214.ikona('calculator', 'tik m')}Kalkulator</a>${filmL(p)}</p>
- <div class="rk-m" role="group" aria-label="Moje: ${esc(p.t)}"><button type="button" class="mo" data-t="d" aria-pressed="false">Dotyczy mnie</button><button type="button" class="mo" data-t="z" aria-pressed="false">${N214.ikona('check', 'tik m')}Już zrobione</button></div>
+ <div class="rk-m"><button type="button" class="mo dod" aria-pressed="false" aria-label="Dodaj do mojej listy: ${esc(p.t)}"><span class="mo-off">☆ Dodaj</span><span class="mo-on">★ Dodane</span></button></div>
 </li>`;
     const byly = new Set();
     const lista = R.map(p => {
       if (!p.g) return poz(p, false);
       if (byly.has(p.g)) return '';
       byly.add(p.g);
-      return `<li class="rk-grp"><p class="rk-gh"><span class="rk-n">${++nr}.</span> Wybierz jedno – liczy się tylko jedna z tych porad:</p><ol class="rk-l2">${grupy[p.g].map(x => poz(x, true)).join('\n')}</ol></li>`;
+      return `<li class="rk-grp"><p class="rk-gh"><span class="rk-n">${++nr}.</span> Dwa sposoby na to samo – wybierz jeden:</p><ol class="rk-l2">${grupy[p.g].map(x => poz(x, true)).join('\n')}</ol></li>`;
     }).join('\n');
     const dane = JSON.stringify({ d: dzisB, p: R.map(p => ({ id: p.id, t: p.t, kw: p.kw, g: p.g || null, k: p.k, nr: p.nr })) });
     fs.mkdirSync('dane', { recursive: true });
     const plikR = JSON.stringify({ _info: 'N214: generowane przez zbuduj.js z RANKING w dane.js (nie edytuj ręcznie). kw = zł na rok wg dzisiejszych cen w kalkulatorach.', data: dzisB, pozycje: R.map(p => ({ id: p.id, porada: p.t, zl_rok: p.kw, grupa: p.g || null, kalkulator: p.k, odcinek: p.nr, zalezy: p.zal, przyklad: p.prz })) }, null, 1) + '\n';
     try { if (fs.readFileSync('dane/oszczednosci.json', 'utf8') !== plikR) zapisz('dane/oszczednosci.json', plikR); } catch (e) { zapisz('dane/oszczednosci.json', plikR); }
     const tytul = 'Ile możesz zaoszczędzić w rok? Ranking porad | Ile Naprawdę';
-    const opis = `Ranking ${R.length} porad z filmów „Ile naprawdę”: ile zł na rok daje każda, na prawdziwym przykładzie. Zaznacz, co Cię dotyczy – pokażemy Twoją sumę.`;
+    const opis = `Ranking ${R.length} porad z filmów „Ile naprawdę”: ile zł na rok daje każda, na prawdziwym przykładzie. Dodaj porady dla siebie – pokażemy, ile zaoszczędzisz w rok.`;
     zapisz(cel('oszczednosci/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/oszczednosci/' })) + `
 <body class="dz-zakupy rkpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Ile możesz', 'zaoszczędzić?'], baza: BAZA })}
+${banerPremium({ staly: ['Ranking', 'oszczędności'], baza: BAZA })}
 <main class="col nad">
 <section class="card rk-glowa"><h1>Ile możesz <mark>zaoszczędzić</mark> w rok?</h1>
-<p class="pyt">Porady z naszych filmów, od największej kwoty. Zaznacz, co Cię dotyczy – pokażemy Twoją sumę.</p></section>
+<p class="pyt">Dodaj porady dla siebie – pokażemy, ile zaoszczędzisz w rok.</p>
+<p class="rk-fw"><button type="button" class="filtr" id="rk-filtr" aria-pressed="false" hidden>★ Moja lista</button></p></section>
+<p class="card rk-pusto" id="rk-pusto" hidden>Twoja lista jest pusta. Dodaj porady przyciskiem „☆ Dodaj”.</p>
 <ol class="rk-lista">
 ${lista}
 </ol>
-<div class="rk-bar" id="rk-bar" hidden><span>Możesz zaoszczędzić <b id="rk-bd">0&nbsp;zł</b> rocznie</span> <a href="#moje">Zapisz ↓</a></div>
-<section class="card moje" id="moje" hidden aria-labelledby="hmo"><h2 id="hmo">Moje oszczędności</h2>
+<div class="rk-bar" id="rk-bar" hidden><span>Twoja lista: <b id="rk-bd">0&nbsp;zł</b> rocznie do zaoszczędzenia</span> <a href="#moje">Zapisz ↓</a></div>
+<section class="card moje" id="moje" hidden aria-labelledby="hmo"><h2 id="hmo">Moja lista</h2>
  <p class="mo-s">Możesz zaoszczędzić <b id="mo-d">0&nbsp;zł</b> rocznie</p>
- <p class="mo-z">Zaoszczędzone: <b id="mo-z">0&nbsp;zł</b> rocznie</p>
- <div class="mo-b"><button type="button" class="cta" id="mo-zap">Zapisz moje wybory</button><button type="button" class="rst2" id="mo-ud">Udostępnij mój wynik</button></div>
+ <div class="mo-b"><button type="button" class="cta" id="mo-zap">Zapisz moją listę</button><button type="button" class="rst2" id="mo-ud">Udostępnij</button></div>
  <p class="mo-i">Zapis zostaje tylko w tej przeglądarce, na tym urządzeniu – nie przenosi się na inne. <button type="button" class="mo-us" id="mo-us" hidden>Usuń zapisane</button></p>
  <p class="msg" id="mo-msg" role="status" aria-live="polite"></p>
 </section>
-<section class="card"><p class="pyt rk-st">Kwoty liczymy wzorami z kalkulatorów, na przykładach z filmów i dzisiejszych cenach (${dataPL(Date.now()).split('-').reverse().join('.')}). Twoja kwota zależy od Twoich liczb – sprawdź w kalkulatorze. Z jednej grupy liczy się tylko jedna porada. To nie jest porada finansowa.</p></section>
+<section class="card"><p class="pyt rk-st">Kwoty liczymy wzorami z kalkulatorów, na przykładach z filmów i dzisiejszych cenach (${dataPL(Date.now()).split('-').reverse().join('.')}). Twoja kwota zależy od Twoich liczb – sprawdź w kalkulatorze. Z dwóch sposobów na to samo liczy się jeden. To nie jest porada finansowa.</p></section>
 ${stopkaN}
 </main>
 <script type="application/json" id="rk-dane">${dane.replace(/</g, '\\u003c')}</script>
@@ -820,7 +821,7 @@ ${analityka}
     const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '' })));
     zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/' })) + `
 <body class="dz-abonamenty okpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Dobre okazje', 'teraz'], baza: BAZA })}
+${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA })}
 <main class="col nad">
 <section class="card rk-glowa"><h1>Dobre okazje <mark>teraz</mark></h1>
 <p class="pyt">Ile naprawdę zostaje w kieszeni, dla kogo i do kiedy. Zrezygnować możesz w każdej chwili.</p></section>

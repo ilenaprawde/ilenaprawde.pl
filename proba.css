@@ -556,3 +556,15 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .pmenu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:18px 0 6px;font-size:15px;font-weight:700}
 .pmenu a{color:var(--tekst);text-decoration:none;border-bottom:2px solid #FFE04A}
 .pmenu a:hover,.pmenu a:focus-visible{border-bottom-color:var(--akc)}
+/* ---------- N214c: „Moja lista” – jeden przycisk ☆ Dodaj / ★ Dodane, filtr ---------- */
+.mo.dod{flex:none;min-width:150px;padding:10px 16px}
+.mo.dod .mo-on{display:none}.mo.dod[aria-pressed=true] .mo-off{display:none}.mo.dod[aria-pressed=true] .mo-on{display:inline}
+.mo.dod[aria-pressed=true]{background:#FFE04A;border-color:#E0A800;color:#0F1115}
+.rk.on-d{border-color:#E0A800}
+.rk[hidden],.rk-grp[hidden]{display:none}
+.rk-fw{margin:12px 0 0;text-align:center}
+.filtr{font:inherit;font-size:15px;font-weight:700;border:2px solid #E0A800;background:#fff;color:var(--tekst);border-radius:999px;padding:8px 16px;cursor:pointer}
+.filtr[aria-pressed=true]{background:#FFE04A}
+.filtr[hidden]{display:none}
+.rk-pusto{text-align:center;font-size:15px;color:var(--mut)}
+.rk-pusto[hidden]{display:none}
