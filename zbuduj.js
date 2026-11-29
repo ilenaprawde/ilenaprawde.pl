@@ -19,6 +19,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const { execFileSync } = require('child_process');
 const prerender = require('./prerender.js');   // N185
 const N214 = require('./strony_n214.js');   // N214: /oszczednosci/, /okazje/, „Wynik z filmu”, ikony
+const SC = require('./strony_ceny.js');   // N215: /ceny/ (co potaniało, co podrożało) i tygodnik /tydzien/
 const PY = process.platform === 'win32' ? 'python' : 'python3';   // N202: chmura/Actions (Linux) nie mają polecenia `python`
 try { const o = execFileSync(PY, ['ogobrazy.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/^og /m.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: ogobrazy.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
 // N178: miniaturki odcinków (sam paragon, bez beżowego blatu) – tylko brakujące/starsze od okładki; bez Pythona/Pillow pomija
@@ -442,7 +443,8 @@ var t=setTimeout(koniec,2050);function pomin(){clearTimeout(t);el.classList.add(
 el.addEventListener('click',pomin);el.addEventListener('touchstart',pomin,{passive:true});addEventListener('keydown',pomin)})()</script>`;
 // N162 pkt 5: oryginalny awatar przycięty do koła (img/awatar/awatar-N.webp + .png), 1x i 2x
 const awatar = (n, alt = '') => `<picture><source type="image/webp" srcset="/img/awatar/awatar-${n}.webp?v=n175 1x, /img/awatar/awatar-${n * 2}.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-${n}.png?v=n175" srcset="/img/awatar/awatar-${n}.png?v=n175 1x, /img/awatar/awatar-${n * 2}.png?v=n175 2x" width="${n}" height="${n}" alt="${alt}"></picture>`;
-const STOPKA_PROBA = `<footer class="pstop">${awatar(56)}<p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> · <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebook</a> · <a href="/odcinki/">Wszystkie odcinki</a></p></footer>`;
+const MENU = `<nav class="pmenu" aria-label="Menu"><a href="/ceny/">Ceny dziś</a><a href="/oszczednosci/">Oszczędności</a><a href="/okazje/">Okazje</a><a href="/tydzien/">Tygodnik</a></nav>`;   // N215
+const STOPKA_PROBA = `${MENU}<footer class="pstop">${awatar(56)}<p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> · <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebook</a> · <a href="/odcinki/">Wszystkie odcinki</a></p></footer>`;
 // N164: k = wersja niska (kalkulatory i inne podstrony), stop = słowo, na którym się zatrzymuje (bw kalkulatora), baza = '/proba' na próbie
 const banerPremium = ({ kalk = null, k = !!kalk, stop = null, baza = '', staly = null } = {}) => {
   // N214b: staly = [tekst, wyróżnione] – nagłówek dopasowany do strony, bez przewijanych haseł (np. /oszczednosci/, /okazje/)
@@ -474,6 +476,7 @@ function start(){ban.classList.add('go');if(!ruch){if(D.stop){i=n;w.style.transf
  document.addEventListener('visibilitychange',steruj);steruj()}
 if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});else start()})()</script>`;
 };
+let TYG_LISTA = [];   // N215: wydania tygodnika (sitemap)
 let OD_LASTMOD = null;   // N181: data ostatniego opublikowanego odcinka (lastmod /odcinki/ w sitemap)
 // ---------- N164: nowy wygląd całej strony – na razie pod /proba/ (noindex, poza sitemap); przełączenie: plik nowy_wyglad.json {"wlaczony": true} ----------
 // Silnik kalkulatorów bez zmian (dane.js + app.js); nowy.js dokłada zdanie wyniku, wykres i pasek. Nagłówki SEO (tytuł, opis, canonical, JSON-LD, og:)
@@ -502,7 +505,7 @@ let OD_LASTMOD = null;   // N181: data ostatniego opublikowanego odcinka (lastmo
     const robots = (/<meta name="robots" content="([^"]+)"/.exec(h) || [])[1];
     if (!NA_ZYWO) { linie = linie.map(l => l.replace(/<title>/, '<title>PRÓBA – ')); linie.splice(2, 0, '<meta name="robots" content="noindex, nofollow">'); }
     else if (robots) linie.splice(2, 0, `<meta name="robots" content="${robots}">`);
-    return `<!doctype html>\n<html lang="pl">\n<head>\n${linie.join('\n')}\n<meta name="theme-color" content="#0F1115">\n<link rel="manifest" href="/manifest.webmanifest?v=n214">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Ile Naprawdę">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">\n<link rel="stylesheet" href="/proba.css?v=${VN.css}">\n${JSHEAD}\n</head>`;
+    return `<!doctype html>\n<html lang="pl">\n<head>\n${linie.join('\n')}\n<meta name="theme-color" content="#0F1115">\n<link rel="manifest" href="/manifest.webmanifest?v=n215">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Ile Naprawdę">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">\n<link rel="stylesheet" href="/proba.css?v=${VN.css}">\n${JSHEAD}\n</head>`;
   };
   const cel = p => (NA_ZYWO ? '' : 'proba/') + p;
   const stopkaN = `${STOPKA_PROBA}
@@ -532,6 +535,12 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
   RANK.uwagi.forEach(u => console.log('UWAGA: ' + u));
   { const b = N214.bezDecyzji(window.ILE); if (b.length) console.log('UWAGA: odcinki bez decyzji w rankingu oszczędności (dopisz do RANKING albo RANKING_POMIN w dane.js): #' + b.join(', #')); }
   const opubB = o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now());
+  // N215: ceny dziś (dane/ceny_dzis.json z fabryki) – lista pozycji, zmiany, kalkulatory ze zmianą ceny (link „Zobacz zmiany cen”)
+  const CENY_D = (() => { try { return JSON.parse(fs.readFileSync('dane/ceny_dzis.json', 'utf8')); } catch (e) { console.log('UWAGA: brak dane/ceny_dzis.json – /ceny/ tylko z wartości w dane.js'); return { pozycje: [] }; } })();
+  const DZIS_C = process.env.TYDZIEN_DZIS || dataPL(Date.now());   // TYDZIEN_DZIS – tylko test/podgląd (udaje inny dzień dla /ceny/ i tygodnika)
+  const CENY = SC.pozycje(window.ILE, CENY_D, SPRAWDZONE, DZIS_C);
+  CENY.uwagi.forEach(u => console.log('UWAGA: ' + u));
+  const KALK_ZM = SC.kalkZmiany(window.ILE, CENY.P, DZIS_C);
   KALK.forEach(c => {
     const stary = fs.readFileSync(`kalkulatory/${c.id}/index.html`, 'utf8'), seo = seoKalk(c), PR = prerender(c, { I: window.ILE, opub: o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now()), baza: BAZA });   // N185
     const lk = c.lk ? `<a class="cta" href="${BAZA}${c.lk[0]}">${esc(c.lk[1])}</a>` : '';
@@ -549,7 +558,7 @@ ${banerPremium({ kalk: c, baza: BAZA })}
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
  <p class="przyk" id="przyk">${PR.przyk}</p>
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
- <div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button>${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">+ Dodaj do mojego rankingu</a>` : ''; })()}<div class="msg" id="msg" role="status"></div></div>
+ <div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button>${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">+ Dodaj do mojego rankingu</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -629,7 +638,7 @@ ${analityka}
 ${INTRO}
 ${banerPremium({ baza: BAZA })}
 <main class="col nad szeroka">
-<nav class="wejscia" aria-label="Na start"><a class="wej" href="${BAZA}/oszczednosci/">${N214.ikona('pig-money', 'wik')}<span><b>Ile możesz zaoszczędzić?</b><small>Porady z filmów, w zł na rok</small></span></a><a class="wej" href="${BAZA}/okazje/">${N214.ikona('sparkles', 'wik')}<span><b>Dobre okazje teraz</b><small>Sprawdzone oferty: dla kogo, do kiedy</small></span></a></nav>
+<nav class="wejscia" aria-label="Na start"><a class="wej" href="${BAZA}/oszczednosci/">${N214.ikona('pig-money', 'wik')}<span><b>Ile możesz zaoszczędzić?</b><small>Porady z filmów, w zł na rok</small></span></a><a class="wej" href="${BAZA}/okazje/">${N214.ikona('sparkles', 'wik')}<span><b>Dobre okazje teraz</b><small>Sprawdzone oferty: dla kogo, do kiedy</small></span></a><a class="wej" href="${BAZA}/ceny/">${N214.ikona('trending-down', 'wik')}<span><b>Ceny dziś</b><small>Co potaniało, co podrożało – w zł</small></span></a></nav>
 <div class="card szukaj"><label class="sr" for="q">Szukaj rachunku</label><input id="q" type="search" placeholder="Szukaj: np. czajnik, LED, pizza" autocomplete="off"><p class="none" id="none" hidden>Nie mam jeszcze takiego rachunku. Nowe dodaję na bieżąco.</p></div>
 ${sezonHtml}
 <section class="card" id="nowe" aria-labelledby="hn"><h2 id="hn">Najnowsze filmy</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
@@ -833,6 +842,67 @@ ${analityka}
 </html>
 `);
   }
+  // ---- N215: /ceny/ – co potaniało, co podrożało (prerender: cała lista w HTML, bez JS) ----
+  {
+    const tyg = SC.tygodnikiNaDysku();
+    const tytul = 'Ceny dziś: co potaniało, co podrożało? | Ile Naprawdę';
+    const opis = 'Ceny prądu, paliw, abonamentów i serwisów, które sprawdzamy codziennie i co tydzień: co potaniało, co podrożało i ile to zł dla Ciebie. Ze źródłem i datą.';
+    zapisz(cel('ceny/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/ceny/' })) + `
+<body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Co potaniało,', 'co podrożało?'], baza: BAZA })}
+<main class="col nad">
+<section class="card rk-glowa"><h1>Co potaniało, co <mark>podrożało</mark>?</h1>
+<p class="pyt">Ceny, które sprawdzamy codziennie i co tydzień. Każda zmiana przeliczona na złotówki.</p></section>
+${SC.trescCeny(CENY.P, CENY_D.grupy, DZIS_C, BAZA, tyg)}
+<section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p></section>
+${stopkaN}
+</main>
+${analityka}
+</body>
+</html>
+`);
+  }
+
+  // ---- N215: tygodnik /tydzien/RRRR-MM-DD/ – w niedzielę (od TYDZIEN_START) zrzut danych do dane/tydzien/<data>.json, strona z zrzutu; archiwum /tydzien/ ----
+  {
+    const dzisB = dataPL(Date.now()), I = window.ILE;
+    const nd = SC.niedziela(DZIS_C);
+    fs.mkdirSync('dane/tydzien', { recursive: true });
+    if (nd >= SC.TYDZIEN_START && !fs.existsSync(`dane/tydzien/${nd}.json`)) {
+      zapisz(`dane/tydzien/${nd}.json`, JSON.stringify(SC.tydzienZrzut(I, CENY.P, RANK, nd, DZIS_C), null, 1) + '\n');
+      console.log(`tygodnik: nowy zrzut ${nd}`);
+    }
+    const lista = SC.tygodnikiNaDysku().map(d => { try { return JSON.parse(fs.readFileSync(`dane/tydzien/${d}.json`, 'utf8')); } catch (e) { console.log('UWAGA: zły plik tygodnika ' + d); return null; } }).filter(Boolean);
+    lista.forEach(Z => {
+      const tytul = `Tygodnik ${Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}.${Z.data.slice(0, 4)}: co potaniało, co podrożało | Ile Naprawdę`;
+      const opis = (Z.zmiany[0] ? Z.zmiany[0].zd + ' ' : '') + 'Tygodnik „Ile naprawdę”: 5 zmian cen, dobra okazja i porada tygodnia.';
+      const g = glowa(head({ title: tytul, desc: opis.slice(0, 155), canonical: `${ORIGIN}/tydzien/${Z.data}/`, robots: Z.probny ? 'noindex' : null }));
+      zapisz(cel(`tydzien/${Z.data}/index.html`), g + `
+<body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Tygodnik', `${+Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}`], baza: BAZA })}
+<main class="col nad">
+${SC.trescTydzien(Z, BAZA)}
+${stopkaN}
+</main>
+${analityka}
+</body>
+</html>
+`);
+    });
+    TYG_LISTA = lista;
+    zapisz(cel('tydzien/index.html'), glowa(head({ title: 'Tygodnik: co potaniało, co podrożało – archiwum | Ile Naprawdę', desc: 'Tygodnik „Ile naprawdę” co niedzielę: 5 zmian cen z tygodnia przeliczonych na złotówki, jedna dobra okazja i jedna porada. Wszystkie wydania.', canonical: ORIGIN + '/tydzien/', robots: lista.some(Z => !Z.probny) ? null : 'noindex' })) + `
+<body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Tygodnik', 'co niedzielę'], baza: BAZA })}
+<main class="col nad">
+${SC.trescArchiwum(lista, BAZA)}
+${stopkaN}
+</main>
+${analityka}
+</body>
+</html>
+`);
+  }
+
   // stare adresy próby → nowe
   if (!NA_ZYWO) {
     // cofnięcie przełączenia: prywatność i regulamin to pliki statyczne – wracają z kopii źródłowej
@@ -857,7 +927,8 @@ const kurls = KALK.map(c => { const u = `${ORIGIN}/kalkulatory/${c.id}/`; return
 const naj = kurls.map(x => x[1]).sort().pop();
 const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/promocje_pizza.json']]
   .map(([p, f]) => { const u = ORIGIN + p; return [u, (PLYTKI ? null : plikData(f)) || staraMapa[u] || dzis]; });
-const urls = [[ORIGIN + '/', naj], ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/okazje/', dzis]];   // N214
+const urls = [[ORIGIN + '/', naj], ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/okazje/', dzis], [ORIGIN + '/ceny/', dzis],   // N214, N215
+  ...(TYG_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/tydzien/', TYG_LISTA.filter(Z => !Z.probny)[0].data]] : []), ...TYG_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/tydzien/${Z.data}/`, Z.data])];
 // N185: wpisy wideo (video sitemap) – tylko OPUBLIKOWANE odcinki (film + data publikacji minęła), przy stronie kalkulatora odcinka
 const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 let LICZBA_WIDEO = 0;

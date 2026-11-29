@@ -1,0 +1,209 @@
+// Ile Naprawdę – N215: „Ceny dziś” (/ceny/) i tygodnik (/tydzien/RRRR-MM-DD/). Używa zbuduj.js.
+// Dane: dane/ceny_dzis.json (fabryka/silnik/ceny_dzis.py z historii cen: tylko POTWIERDZONE odczyty, ostatni w dniu) + wartości z dane.js
+// (gdy historia pozycji jest jeszcze pusta). Skutek zmiany w zł liczymy TYM SAMYM kalkulatorem (ILE.licz) z ceną starą i nową albo różnica × x.
+//  • pozycje(I, D, SPR, dzis)  – lista pozycji z ceną dziś, poprzednią ceną, datą zmiany, zmianą tygodnia i skutkiem w zł
+//  • top(P)                    – 3–5 największych zmian tygodnia (wg skutku w zł)
+//  • kalkZmiany(I, P, dzis)    – kalkulatory, których cena zmieniła się w ostatnich 30 dniach → link „Zobacz zmiany cen”
+//  • tydzien*(…)               – tygodnik: zrzut danych w niedzielę (dane/tydzien/RRRR-MM-DD.json), strona z zrzutu, archiwum
+'use strict';
+const fs = require('fs');
+const N214 = require('./strony_n214.js');
+const { ikona, kwota, dataPL } = N214;
+
+const TYDZIEN_START = '2026-12-06';            // pierwszy tygodnik (próbny), potem co niedzielę
+const TYDZIEN_PROBNE = ['2026-12-06'];          // wydania próbne: noindex, poza mapą strony
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const dodajDni = (iso, n) => { const t = new Date(iso + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+const dm = iso => `${+iso.slice(8, 10)}.${iso.slice(5, 7)}`;
+const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+const dlugaData = iso => `${+iso.slice(8, 10)} ${MIES[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+const procent = p => { const a = Math.abs(p); return (a < 10 ? a.toLocaleString('pl-PL', { maximumFractionDigits: 1 }) : String(Math.round(a))) + '%'; };
+const nbsp = s => s.replace(/ (zł|%)/g, ' $1');
+
+// cena z jednostką: zł/kWh – 4 miejsca (0,9741), od 1000 bez groszy, reszta 2 miejsca
+function cena(v, j) {
+  const kwh = /kWh/.test(j || '');
+  const t = kwh ? v.toLocaleString('pl-PL', { minimumFractionDigits: 4, maximumFractionDigits: 4 })
+    : v >= 1000 || Math.abs(v - Math.round(v)) < 0.005 ? Math.round(v).toLocaleString('pl-PL') : v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return (t + ' ' + (j || 'zł')).replace(/\s/g, ' ').replace(/ (?=zł)/, ' ');
+}
+const roznica = (d, j) => { const kwh = /kWh/.test(j || ''); return (kwh ? Math.abs(d).toLocaleString('pl-PL', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) : Math.abs(d).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })).replace(/\s/g, ' ') + ' zł'; };
+
+const gid = g => g.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-');
+const WSPOLNE = { '@PRAD': ['PRAD', 'g12'], '@PALIWO': ['PALIWO', 'tankowanie'] };   // wspólna stała dane.js → kalkulator, z którego bierzemy datę cen
+const RE_DATA = /Ceny w polach domyślnych \(stan na (\d{2})\.(\d{2})\.(\d{4})\)/;
+
+// wartość i data z dane.js (gdy w historii nie ma jeszcze odczytu)
+function zDane(I, p, SPR) {
+  if (!p.kalk) return null;
+  let x = null, idDaty = p.kalk;
+  if (WSPOLNE[p.kalk]) { x = I[WSPOLNE[p.kalk][0]]; idDaty = WSPOLNE[p.kalk][1]; }
+  else { const c = I.KALK.find(k => k.id === p.kalk); x = c && c.in.find(f => f.id === p.pole); }
+  if (!x) return null;
+  const v = I.num(x.v), c = I.KALK.find(k => k.id === idDaty), m = c && RE_DATA.exec(c.s || '');
+  const data = SPR[idDaty] || (m ? `${m[3]}-${m[2]}-${m[1]}` : null);
+  return isFinite(v) ? { v, data } : null;
+}
+
+// skutek zmiany ceny w zł (ten sam kalkulator z ceną starą i nową; albo różnica × x)
+function skutek(I, p, stara, nowa) {
+  const s = p.skutek;
+  if (!s || stara == null || nowa == null) return null;
+  if (s.x) return (nowa - stara) * s.x;
+  const c = I.KALK.find(k => k.id === s.k);
+  if (!c) return null;
+  try {
+    const zm = Object.assign({}, s.zm || {});
+    zm[s.pole] = String(stara); const a = I.licz(c, zm).r.sv;
+    zm[s.pole] = String(nowa); const b = I.licz(c, zm).r.sv;
+    return isFinite(a) && isFinite(b) ? b - a : null;
+  } catch (e) { return null; }
+}
+
+const CZAS = { m: ['potaniał', 'podrożał'], z: ['potaniała', 'podrożała'], n: ['potaniało', 'podrożało'], mn: ['potaniały', 'podrożały'] };
+// „Prąd potaniał o 11% – czajnik kosztuje Cię rocznie 24 zł mniej.”
+function zdanie(p, z) {
+  const cz = (CZAS[p.r] || CZAS.m)[z.d > 0 ? 1 : 0];
+  const sk = z.zl != null && Math.abs(z.zl) >= 0.005 ? ` – ${p.skutek.t} ${kwota(Math.abs(z.zl))} ${z.zl < 0 ? 'mniej' : 'więcej'}` : '';
+  return nbsp(`${p.krotko} ${cz} o ${procent(z.pr)}${sk}.`);
+}
+
+function pozycje(I, D, SPR, dzis) {
+  const uwagi = [];
+  const P = (D && D.pozycje || []).map(p => {
+    const odc = (p.odczyty || []).map(([d, c]) => ({ d, c }));
+    let teraz = null, data = null, zDanych = false;
+    if (odc.length) { teraz = odc[odc.length - 1].c; data = odc[odc.length - 1].d; }
+    else { const w = zDane(I, p, SPR); if (w) { teraz = w.v; data = w.data; zDanych = true; } }
+    if (teraz == null) { uwagi.push(`ceny: ${p.id} – brak ceny (ani w historii, ani w dane.js)`); return null; }
+    // ostatnia zmiana: od kiedy obecna cena i jaka była poprzednia
+    let prev = null, od = odc.length ? odc[0].d : data;
+    for (let k = odc.length - 2; k >= 0; k--) if (Math.abs(odc[k].c - teraz) > 1e-9) { prev = odc[k].c; od = odc[k + 1].d; break; }
+    // zmiana tygodnia: cena dziś vs ostatni odczyt sprzed 7 dni (albo pierwszy odczyt w historii)
+    let tyg = null;
+    if (odc.length >= 2) {
+      const gr = dodajDni(dzis, -7), baza = [...odc].reverse().find(o => o.d <= gr) || odc[0];
+      if (Math.abs(baza.c - teraz) > 1e-9 && od > baza.d) tyg = { stara: baza.c, od: baza.d };
+    }
+    const mk = (stara) => { const d = teraz - stara; return { d, pr: d / stara * 100, zl: skutek(I, p, stara, teraz) }; };
+    let link = null;
+    if (p.link) {
+      if (p.link.startsWith('/')) link = p.link;
+      else if (I.KALK.some(k => k.id === p.link)) link = `/kalkulatory/${p.link}/`;
+      else uwagi.push(`ceny: ${p.id} – nieznany kalkulator ${p.link}`);
+    }
+    if (p.skutek && p.skutek.k && !I.KALK.some(k => k.id === p.skutek.k)) uwagi.push(`ceny: ${p.id} – nieznany kalkulator skutku ${p.skutek.k}`);
+    return Object.assign({}, p, { teraz, data, zDanych, odc, prev, od, link,
+      zmiana: prev != null ? mk(prev) : null, tydzien: tyg ? Object.assign(mk(tyg.stara), tyg) : null });
+  }).filter(Boolean);
+  return { P, uwagi };
+}
+
+// 3–5 największych zmian tygodnia (tylko ze skutkiem w zł), od największego skutku
+const top = (P, n = 5) => P.filter(p => p.tydzien && p.tydzien.zl != null && Math.abs(p.tydzien.zl) >= 0.005)
+  .sort((a, b) => Math.abs(b.tydzien.zl) - Math.abs(a.tydzien.zl)).slice(0, n)
+  .map(p => ({ id: p.id, ik: p.ik, zd: zdanie(p, p.tydzien), link: p.link, zl: Math.round(p.tydzien.zl * 100) / 100, gora: p.tydzien.d > 0 }));
+
+// kalkulatory, których cena zmieniła się w ostatnich 30 dniach: id kalkulatora → id pozycji na /ceny/
+function kalkZmiany(I, P, dzis) {
+  const out = {}, gr = dodajDni(dzis, -30);
+  P.filter(p => p.zmiana && p.od >= gr).forEach(p => {
+    const ids = new Set();
+    const w = WSPOLNE[p.wspolne] || WSPOLNE[p.kalk];   // wspólna stała (prąd, paliwo) – wszystkie kalkulatory, które jej używają
+    if (w) { const st = I[w[0]]; I.KALK.filter(c => c.in.includes(st)).forEach(c => ids.add(c.id)); }
+    if (p.kalk && !WSPOLNE[p.kalk]) ids.add(p.kalk);
+    if (p.skutek && p.skutek.k) ids.add(p.skutek.k);
+    if (p.link && !p.link.startsWith('/')) ids.add(p.link);
+    ids.forEach(id => { if (!out[id]) out[id] = p.id; });
+  });
+  return out;
+}
+
+// mały wykres (sparkline) – tylko przy ≥ 3 odczytach
+function wykres(odc) {
+  if (odc.length < 3) return '';
+  const v = odc.map(o => o.c), mn = Math.min(...v), mx = Math.max(...v), W = 84, H = 26, n = v.length - 1;
+  const pt = v.map((c, i) => `${(i / n * (W - 4) + 2).toFixed(1)},${(mx === mn ? H / 2 : H - 3 - (c - mn) / (mx - mn) * (H - 6)).toFixed(1)}`);
+  return `<svg class="cz-w" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pt.join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pt[n].split(',')[0]}" cy="${pt[n].split(',')[1]}" r="2.6" fill="currentColor"/></svg>`;
+}
+
+function wiersz(p, baza) {
+  const z = p.zmiana, kl = z ? (z.d < 0 ? 'dn' : 'up') : '';
+  const zm = z ? `<p class="cz-z ${kl}"><b>${z.d < 0 ? '▼' : '▲'} ${roznica(z.d, p.j)} (${z.d < 0 ? '−' : '+'}${procent(z.pr)})</b> od ${dm(p.od)}</p>`
+    : p.odc.length ? `<p class="cz-z">bez zmian od ${dm(p.odc[0].d)}</p>` : '';
+  const zr = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${esc(p.zrodlo || p.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : esc(p.zrodlo || '');
+  const bl = p.bledy >= 2 ? `<p class="cz-b">Nie udało się sprawdzić ceny ostatnio (${p.bledy} razy z rzędu) – pokazujemy ostatnią potwierdzoną.</p>` : '';
+  return `<li class="cz" id="c-${p.id}">
+ <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.nazwa)}</h3><p class="cz-c"><b>${cena(p.teraz, p.j)}</b>${wykres(p.odc)}</p></div></div>
+ ${zm}${bl}
+ <p class="cz-s">Źródło: ${zr}${p.data ? `, sprawdzone ${dataPL(p.data)}` : ''}${p.zDanych ? ' (cena w kalkulatorze)' : ''}${p.link ? ` · <a href="${baza}${p.link}">${p.link.startsWith('/kalkulatory/') ? 'Kalkulator' : 'Porównaj'}</a>` : ''}</p>
+</li>`;
+}
+
+const zdTop = (t, baza) => `<li class="cz-top ${t.gora ? 'up' : 'dn'}">${ikona(t.gora ? 'trending-up' : 'trending-down', 'tik cz-ti')}<p>${esc(t.zd).replace(/(\d[\d \u00a0]*(?:,\d+)?[ \u00a0]zł) (mniej|więcej)/, '<b>$1 $2</b>')}${t.link ? ` <a href="${baza}${t.link}">Policz →</a>` : ''}</p></li>`;
+
+function trescCeny(P, grupy, dzis, baza, tygodniki) {
+  const T = top(P);
+  const sekcje = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g))).map(g => {
+    const w = P.filter(p => p.grupa === g);
+    if (!w.length) return '';
+    const zm = w.filter(p => p.zmiana).sort((a, b) => (b.od || '').localeCompare(a.od || '')), bez = w.filter(p => !p.zmiana);
+    return `<section class="card cz-gr" aria-labelledby="g-${gid(g)}"><h2 id="g-${gid(g)}">${esc(g)}</h2>
+${zm.length ? `<ul class="cz-l">\n${zm.map(p => wiersz(p, baza)).join('\n')}\n</ul>` : ''}
+${bez.length ? `<details class="cz-bez"${zm.length ? '' : ' open'}><summary>Bez zmian: ${bez.length} ${bez.length === 1 ? 'cena' : bez.length % 10 >= 2 && bez.length % 10 <= 4 && (bez.length % 100 < 10 || bez.length % 100 >= 20) ? 'ceny' : 'cen'}</summary><ul class="cz-l">\n${bez.map(p => wiersz(p, baza)).join('\n')}\n</ul></details>` : ''}
+</section>`;
+  }).join('\n');
+  const ost = tygodniki.length ? tygodniki[0] : null;
+  return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">W tym tygodniu</h2>
+${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
+<p class="cz-tyd"><a href="${baza}/tydzien/${ost ? ost + '/' : ''}">${ikona('calendar', 'tik m')}${ost ? 'Tygodnik: co niedzielę 5 zmian' : `Tygodnik w każdą niedzielę – pierwszy ${dm(TYDZIEN_START)}`} →</a></p>
+</section>
+${sekcje}`;
+}
+
+// ---------- tygodnik ----------
+const niedziela = dzis => { const d = new Date(dzis + 'T12:00:00Z').getUTCDay(); return dodajDni(dzis, -d); };   // ostatnia niedziela ≤ dziś
+const tygodnikiNaDysku = () => { try { return fs.readdirSync('dane/tydzien').filter(n => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).map(n => n.slice(0, 10)).sort().reverse(); } catch (e) { return []; } };
+
+// zrzut tygodnika: 5 zmian tygodnia + 1 dobra okazja + 1 porada z rankingu (porada co tydzień inna – kolejna z rankingu)
+function tydzienZrzut(I, P, RANK, d, dzisBud) {
+  const ok = N214.okazje(I, dzisBud)[0] || null, R = RANK.pozycje;
+  const nrTyg = Math.max(0, Math.round((Date.parse(d) - Date.parse(TYDZIEN_START)) / (7 * 864e5)));
+  const por = R.length ? R[nrTyg % R.length] : null;
+  return {
+    _info: 'N215: tygodnik – zrzut danych z dnia wydania (generuje zbuduj.js w niedzielę; nie zmienia się później). Nie edytuj ręcznie.',
+    data: d, zbudowano: dzisBud, probny: TYDZIEN_PROBNE.includes(d),
+    zmiany: top(P), bez_zmian: P.filter(p => !p.tydzien).length, wszystkie: P.length,
+    okazja: ok ? { id: ok.id, t: ok.t, ik: ok.ik, zysk: ok.zysk, dla: ok.dla, do: ok.do || '' } : null,
+    porada: por ? { id: por.id, t: por.t, ik: por.ik, kw: por.kw, zal: por.zal, url: por.url } : null
+  };
+}
+
+function trescTydzien(Z, baza) {
+  const ok = Z.okazja, por = Z.porada;
+  return `<section class="card rk-glowa"><p class="cz-data">${Z.probny ? '<span class="cz-pr">Wydanie próbne</span> ' : ''}Niedziela, ${dlugaData(Z.data)}</p><h1>Tygodnik: co <mark>potaniało</mark>, co podrożało</h1>
+<p class="pyt">5 zmian cen z tego tygodnia, jedna dobra okazja i jedna porada. Każda zmiana przeliczona na złotówki.</p></section>
+<section class="card cz-tyg" aria-labelledby="h5"><h2 id="h5">${Z.zmiany.length ? (Z.zmiany.length === 1 ? 'Zmiana tygodnia' : `${Z.zmiany.length} zmian${Z.zmiany.length <= 4 ? 'y' : ''} tygodnia`) : 'Zmiany tygodnia'}</h2>
+${Z.zmiany.length ? `<ol class="cz-tl">\n${Z.zmiany.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
+${Z.bez_zmian ? `<p class="cz-s">Bez zmian: ${Z.bez_zmian} z ${Z.wszystkie} śledzonych cen.</p>` : ''}
+</section>
+${ok ? `<section class="card cz-x" aria-labelledby="hok"><h2 id="hok">Dobra okazja</h2>
+<div class="rk-g">${ikona(ok.ik, 'tik rk-i')}<div class="rk-tt"><h3 class="rk-t">${esc(ok.t)}</h3><p class="rk-kw"><b>${kwota(ok.zysk)}</b> <small>zostaje w kieszeni</small></p></div></div>
+<p class="ok-w"><b>Dla kogo:</b> ${esc(ok.dla)}</p>${ok.do ? `<p class="ok-w"><b>Do kiedy:</b> ${dataPL(ok.do)}</p>` : ''}
+<p class="rk-l"><a href="${baza}/okazje/">${ikona('sparkles', 'tik m')}Wszystkie okazje</a></p></section>` : ''}
+${por ? `<section class="card cz-x" aria-labelledby="hpo"><h2 id="hpo">Porada tygodnia</h2>
+<div class="rk-g">${ikona(por.ik, 'tik rk-i')}<div class="rk-tt"><h3 class="rk-t">${esc(por.t)}</h3><p class="rk-kw"><b>${kwota(por.kw)}</b> <small>na rok</small></p></div></div>
+<p class="rk-z">${esc(por.zal)}</p>
+<p class="rk-l"><a href="${baza}${por.url}">${ikona('calculator', 'tik m')}Kalkulator</a><a href="${baza}/oszczednosci/">${ikona('pig-money', 'tik m')}Ranking oszczędności</a></p></section>` : ''}
+<section class="card"><p class="rk-l cz-nav"><a href="${baza}/ceny/">${ikona('receipt', 'tik m')}Wszystkie ceny dziś</a><a href="${baza}/tydzien/">${ikona('calendar', 'tik m')}Poprzednie tygodniki</a></p>
+<p class="pyt rk-st">Stan cen z ${dataPL(Z.zbudowano)}. Zmiany liczymy tylko z potwierdzonych odczytów ze stron sklepów i serwisów. To nie jest porada.</p></section>`;
+}
+
+function trescArchiwum(lista, baza) {
+  return `<section class="card rk-glowa"><h1>Tygodnik: <mark>ceny</mark> co niedzielę</h1>
+<p class="pyt">W każdą niedzielę: 5 zmian cen z tygodnia, jedna dobra okazja i jedna porada.</p></section>
+${lista.length ? `<ol class="cz-arch">\n${lista.map(Z => `<li class="card"><a href="${baza}/tydzien/${Z.data}/"><b>${dlugaData(Z.data)}</b>${Z.probny ? ' <span class="cz-pr">próbny</span>' : ''}<small>${esc(Z.zmiany[0] ? Z.zmiany[0].zd : 'Ceny bez zmian.')}</small></a></li>`).join('\n')}\n</ol>`
+    : `<section class="card"><p class="pyt">Pierwszy tygodnik: niedziela, ${dlugaData(TYDZIEN_START)}. Do tego czasu zobacz <a href="${baza}/ceny/">ceny dziś</a>.</p></section>`}`;
+}
+
+module.exports = { TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };

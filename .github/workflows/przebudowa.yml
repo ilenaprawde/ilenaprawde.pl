@@ -1,7 +1,8 @@
 # Ile Naprawdę – przebudowa strony (N188b). Publiczne repo = bezpłatne minuty Actions (w prywatnym `fabryka` kosztowało płatne minuty).
 # Uruchamia `node zbuduj.js` i commituje wynik tylko gdy coś się zmieniło:
 #  - codziennie 05:20 UTC (6:20 PL zimą) – lista /odcinki/, sitemap, nowo opublikowane odcinki (godzina publikacji minęła),
-#  - po każdym pushu zmieniającym dane/** (np. słowa baneru z fabryki, ceny, promocje),
+#  - po każdym pushu zmieniającym dane/** albo dane.js (np. słowa baneru z fabryki, ceny, promocje, paliwa codziennie – N215),
+#  - w niedzielę (od 6.12.2026) pierwsza budowa dnia tworzy tygodnik /tydzien/RRRR-MM-DD/ (zrzut dane/tydzien/RRRR-MM-DD.json, N215),
 #  - ręcznie.
 # N202: generator uruchamia też miniatury (Pillow, okładki z repo img/filmy/N.jpg) i podglądy linków og:image (Playwright/Chromium) – tylko brakujące pliki (CI=true).
 # Nie używa żadnych sekretów prywatnych (tylko domyślnego GITHUB_TOKEN tego repo); nie ma tu danych strategicznych.
@@ -11,7 +12,7 @@ on:
     - cron: "20 5 * * *"
   push:
     branches: [main]
-    paths: ["dane/**"]
+    paths: ["dane/**", "dane.js"]   # N215: dane.js zmienia też codzienny automat paliw (fabryka: ceny_dzis)
   workflow_dispatch:
 
 permissions:

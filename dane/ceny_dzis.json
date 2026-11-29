@@ -1,0 +1,865 @@
+{
+ "_info": "N215: generowany przez fabryka/silnik/ceny_dzis.py z historii cen (nie edytuj ręcznie). odczyty = [data, cena] – tylko potwierdzone odczyty (ostatni w dniu); bledy = nieudane odczyty z rzędu.",
+ "grupy": [
+  "Prąd",
+  "Paliwa",
+  "Abonamenty na telefon",
+  "Serwisy i subskrypcje",
+  "Zakupy",
+  "Apteka"
+ ],
+ "pozycje": [
+  {
+   "id": "prad",
+   "nazwa": "Prąd – Tauron G11, z dystrybucją",
+   "krotko": "Prąd",
+   "r": "m",
+   "ik": "bolt",
+   "grupa": "Prąd",
+   "j": "zł/kWh",
+   "zrodlo": "selectra.pl",
+   "kalk": "@PRAD",
+   "pole": "p",
+   "link": "czajnik",
+   "skutek": {
+    "k": "czajnik",
+    "pole": "p",
+    "t": "czajnik kosztuje Cię rocznie"
+   },
+   "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "g12-tania",
+   "nazwa": "Prąd G12 – tańsze godziny (Tauron)",
+   "krotko": "Prąd w tańszych godzinach G12",
+   "r": "m",
+   "ik": "bolt",
+   "grupa": "Prąd",
+   "j": "zł/kWh",
+   "zrodlo": "selectra.pl",
+   "kalk": "g12",
+   "pole": "gt",
+   "link": "g12",
+   "skutek": {
+    "x": 800,
+    "t": "800 kWh w tańszych godzinach kosztuje rocznie"
+   },
+   "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "g12-droga",
+   "nazwa": "Prąd G12 – droższe godziny (Tauron)",
+   "krotko": "Prąd w droższych godzinach G12",
+   "r": "m",
+   "ik": "bolt",
+   "grupa": "Prąd",
+   "j": "zł/kWh",
+   "zrodlo": "selectra.pl",
+   "kalk": "g12",
+   "pole": "gd",
+   "link": "g12",
+   "skutek": {
+    "x": 1200,
+    "t": "1200 kWh w droższych godzinach kosztuje rocznie"
+   },
+   "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "pb95",
+   "nazwa": "Benzyna 95 – średnia w Polsce",
+   "krotko": "Benzyna 95",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "kalk": "tankowanie",
+   "pole": "pb",
+   "wspolne": "@PALIWO",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "on",
+   "nazwa": "Diesel (ON) – średnia w Polsce",
+   "krotko": "Diesel",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "kalk": "tankowanie",
+   "pole": "on",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "lpg",
+   "nazwa": "LPG (autogaz) – średnia w Polsce",
+   "krotko": "LPG",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "kalk": "tankowanie",
+   "pole": "lpg",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "play-s",
+   "nazwa": "Play Oferta S (abonament)",
+   "krotko": "Abonament Play Oferta S",
+   "r": "m",
+   "ik": "device-mobile",
+   "grupa": "Abonamenty na telefon",
+   "j": "zł/mies.",
+   "zrodlo": "play.pl",
+   "link": "/abonamenty/",
+   "skutek": {
+    "x": 24,
+    "t": "umowa na 2 lata kosztuje"
+   },
+   "url": "https://www.play.pl/oferta/play-abonament/nowy-numer",
+   "odczyty": [
+    [
+     "2026-11-28",
+     45.0
+    ],
+    [
+     "2026-11-29",
+     45.0
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "virgin-s",
+   "nazwa": "Virgin Mobile S (abonament)",
+   "krotko": "Abonament Virgin Mobile S",
+   "r": "m",
+   "ik": "device-mobile",
+   "grupa": "Abonamenty na telefon",
+   "j": "zł/mies.",
+   "zrodlo": "virginmobile.pl",
+   "link": "/abonamenty/",
+   "skutek": {
+    "x": 24,
+    "t": "umowa na 2 lata kosztuje"
+   },
+   "url": "https://virginmobile.pl/abonament",
+   "odczyty": [
+    [
+     "2026-11-28",
+     20.0
+    ],
+    [
+     "2026-11-29",
+     20.0
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "nju-mono",
+   "nazwa": "nju mobile – abonament mono",
+   "krotko": "Abonament nju mobile",
+   "r": "m",
+   "ik": "device-mobile",
+   "grupa": "Abonamenty na telefon",
+   "j": "zł/mies.",
+   "zrodlo": "njumobile.pl",
+   "link": "/abonamenty/",
+   "skutek": {
+    "x": 24,
+    "t": "2 lata abonamentu kosztują"
+   },
+   "url": "https://www.njumobile.pl/oferta/abonament-mono",
+   "odczyty": [
+    [
+     "2026-11-28",
+     31.0
+    ],
+    [
+     "2026-11-29",
+     31.0
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "plus-s",
+   "nazwa": "Plus Oferta S 6 GB (abonament)",
+   "krotko": "Abonament Plus Oferta S",
+   "r": "m",
+   "ik": "device-mobile",
+   "grupa": "Abonamenty na telefon",
+   "j": "zł/mies.",
+   "zrodlo": "plus.pl",
+   "link": "/abonamenty/",
+   "skutek": {
+    "x": 24,
+    "t": "umowa na 2 lata kosztuje"
+   },
+   "url": "https://www.plus.pl/abonament?process=acq",
+   "odczyty": [
+    [
+     "2026-11-28",
+     40.0
+    ],
+    [
+     "2026-11-29",
+     40.0
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "tmobile",
+   "nazwa": "T-Mobile Oferta Nielimitowana (abonament)",
+   "krotko": "Abonament T-Mobile",
+   "r": "m",
+   "ik": "device-mobile",
+   "grupa": "Abonamenty na telefon",
+   "j": "zł/mies.",
+   "zrodlo": "t-mobile.pl",
+   "link": "/abonamenty/",
+   "skutek": {
+    "x": 24,
+    "t": "umowa na 2 lata kosztuje"
+   },
+   "url": "https://www.t-mobile.pl/abonament-komorkowy",
+   "odczyty": [
+    [
+     "2026-11-29",
+     75.0
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "redbull",
+   "nazwa": "Red Bull MOBILE (subskrypcja)",
+   "krotko": "Red Bull MOBILE",
+   "r": "m",
+   "ik": "device-mobile",
+   "grupa": "Abonamenty na telefon",
+   "j": "zł/mies.",
+   "zrodlo": "redbullmobile.pl",
+   "link": "/abonamenty/",
+   "skutek": {
+    "x": 24,
+    "t": "2 lata kosztują"
+   },
+   "url": "https://www.redbullmobile.pl/",
+   "odczyty": [
+    [
+     "2026-11-28",
+     30.0
+    ],
+    [
+     "2026-11-29",
+     30.0
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "netflix",
+   "nazwa": "Netflix – plan Podstawowy",
+   "krotko": "Netflix",
+   "r": "m",
+   "ik": "movie",
+   "grupa": "Serwisy i subskrypcje",
+   "j": "zł/mies.",
+   "zrodlo": "netflix.com",
+   "kalk": "streaming",
+   "pole": "nf",
+   "link": "streaming",
+   "skutek": {
+    "x": 12,
+    "t": "rok Netflixa kosztuje"
+   },
+   "url": "https://help.netflix.com/pl/node/24926/pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "hbo",
+   "nazwa": "HBO Max – plan Podstawowy",
+   "krotko": "HBO Max",
+   "r": "m",
+   "ik": "movie",
+   "grupa": "Serwisy i subskrypcje",
+   "j": "zł/mies.",
+   "zrodlo": "hbomax.com",
+   "kalk": "streaming",
+   "pole": "hb",
+   "link": "streaming",
+   "skutek": {
+    "x": 12,
+    "t": "rok HBO Max kosztuje"
+   },
+   "url": "https://www.hbomax.com/pl/pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "disney",
+   "nazwa": "Disney+ – plan Standard",
+   "krotko": "Disney+",
+   "r": "m",
+   "ik": "movie",
+   "grupa": "Serwisy i subskrypcje",
+   "j": "zł/mies.",
+   "zrodlo": "disneyplus.com",
+   "kalk": "streaming",
+   "pole": "di",
+   "link": "streaming",
+   "skutek": {
+    "x": 12,
+    "t": "rok Disney+ kosztuje"
+   },
+   "url": "https://www.disneyplus.com/pl-pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "prime",
+   "nazwa": "Amazon Prime – plan miesięczny",
+   "krotko": "Amazon Prime",
+   "r": "m",
+   "ik": "movie",
+   "grupa": "Serwisy i subskrypcje",
+   "j": "zł/mies.",
+   "zrodlo": "amazon.pl",
+   "kalk": "streaming",
+   "pole": "pr",
+   "link": "streaming",
+   "skutek": {
+    "x": 12,
+    "t": "rok Amazon Prime kosztuje"
+   },
+   "url": "https://www.amazon.pl/prime",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "spotify",
+   "nazwa": "Spotify Premium Individual",
+   "krotko": "Spotify Premium",
+   "r": "m",
+   "ik": "music",
+   "grupa": "Serwisy i subskrypcje",
+   "j": "zł/mies.",
+   "zrodlo": "spotify.com",
+   "kalk": "podzial-abonamentu",
+   "pole": "p",
+   "link": "podzial-abonamentu",
+   "skutek": {
+    "x": 12,
+    "t": "rok Spotify kosztuje"
+   },
+   "url": "https://www.spotify.com/pl/premium/",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "spotify-family",
+   "nazwa": "Spotify Premium Family (do 6 kont)",
+   "krotko": "Spotify Family",
+   "r": "m",
+   "ik": "users-group",
+   "grupa": "Serwisy i subskrypcje",
+   "j": "zł/mies.",
+   "zrodlo": "spotify.com",
+   "kalk": "podzial-abonamentu",
+   "pole": "c",
+   "link": "podzial-abonamentu",
+   "skutek": {
+    "x": 12,
+    "t": "rok planu rodzinnego kosztuje"
+   },
+   "url": "https://www.spotify.com/pl/premium/",
+   "odczyty": [
+    [
+     "2026-11-29",
+     45.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "spotify-duo",
+   "nazwa": "Spotify Premium Duo",
+   "krotko": "Spotify Duo",
+   "r": "m",
+   "ik": "music",
+   "grupa": "Serwisy i subskrypcje",
+   "j": "zł/mies.",
+   "zrodlo": "spotify.com",
+   "skutek": {
+    "x": 12,
+    "t": "rok kosztuje"
+   },
+   "url": "https://www.spotify.com/pl/premium/",
+   "odczyty": [
+    [
+     "2026-11-29",
+     36.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "apple-music",
+   "nazwa": "Apple Music",
+   "krotko": "Apple Music",
+   "r": "m",
+   "ik": "music",
+   "grupa": "Serwisy i subskrypcje",
+   "j": "zł/mies.",
+   "zrodlo": "apple.com",
+   "link": "promocja-start",
+   "skutek": {
+    "x": 12,
+    "t": "rok Apple Music kosztuje"
+   },
+   "url": "https://www.apple.com/pl/apple-music/",
+   "odczyty": [
+    [
+     "2026-11-29",
+     26.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "empik-go",
+   "nazwa": "Empik Go Flex",
+   "krotko": "Empik Go Flex",
+   "r": "m",
+   "ik": "headphones",
+   "grupa": "Serwisy i subskrypcje",
+   "j": "zł/mies.",
+   "zrodlo": "empik.com",
+   "link": "promocja-start",
+   "skutek": {
+    "x": 12,
+    "t": "rok Empik Go kosztuje"
+   },
+   "url": "https://www.empik.com/go",
+   "odczyty": [
+    [
+     "2026-11-29",
+     24.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "bookbeat",
+   "nazwa": "BookBeat",
+   "krotko": "BookBeat",
+   "r": "m",
+   "ik": "headphones",
+   "grupa": "Serwisy i subskrypcje",
+   "j": "zł/mies.",
+   "zrodlo": "bookbeat.com",
+   "link": "promocja-start",
+   "skutek": {
+    "x": 12,
+    "t": "rok BookBeat kosztuje"
+   },
+   "url": "https://www.bookbeat.com/pl",
+   "odczyty": [
+    [
+     "2026-11-29",
+     22.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "player",
+   "nazwa": "Player",
+   "krotko": "Player",
+   "r": "m",
+   "ik": "movie",
+   "grupa": "Serwisy i subskrypcje",
+   "j": "zł/mies.",
+   "zrodlo": "player.pl",
+   "link": "promocja-start",
+   "skutek": {
+    "x": 12,
+    "t": "rok Playera kosztuje"
+   },
+   "url": "https://promocja.player.pl/black-week-3-miesiace-w-cenie-2-promocja",
+   "odczyty": [
+    [
+     "2026-11-29",
+     15.0
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "smart-rok",
+   "nazwa": "Allegro Smart! – na rok",
+   "krotko": "Allegro Smart! na rok",
+   "r": "m",
+   "ik": "package",
+   "grupa": "Zakupy",
+   "j": "zł/rok",
+   "zrodlo": "allegro.pl",
+   "kalk": "allegro-smart",
+   "pole": "r",
+   "link": "allegro-smart",
+   "skutek": {
+    "x": 1,
+    "t": "rok Smart! kosztuje"
+   },
+   "url": "https://allegro.pl/pomoc/dla-kupujacych/korzysci-i-aktywacja-allegro-smart/jak-kupic-usluge-allegro-smart-B8205YeWOID",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "smart-mies",
+   "nazwa": "Allegro Smart! – na miesiąc",
+   "krotko": "Allegro Smart! na miesiąc",
+   "r": "m",
+   "ik": "package",
+   "grupa": "Zakupy",
+   "j": "zł/mies.",
+   "zrodlo": "allegro.pl",
+   "kalk": "allegro-smart",
+   "pole": "m",
+   "link": "allegro-smart",
+   "skutek": {
+    "x": 12,
+    "t": "rok płacony co miesiąc kosztuje"
+   },
+   "url": "https://allegro.pl/pomoc/dla-kupujacych/korzysci-i-aktywacja-allegro-smart/jak-kupic-usluge-allegro-smart-B8205YeWOID",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "paczkomat",
+   "nazwa": "Allegro: Paczkomat InPost bez Smart!",
+   "krotko": "Dostawa do Paczkomatu InPost na Allegro",
+   "r": "z",
+   "ik": "package",
+   "grupa": "Zakupy",
+   "j": "zł/paczka",
+   "zrodlo": "allegro.pl",
+   "kalk": "allegro-smart",
+   "pole": "k",
+   "link": "allegro-smart",
+   "skutek": {
+    "x": 12,
+    "t": "12 paczek w roku kosztuje"
+   },
+   "url": "https://allegro.pl/pomoc/dla-kupujacych/zakupy-i-zwroty-z-allegro-smart-/metody-dostawy-i-zwrotu-przesylek-w-ramach-allegro-smart-a1WrzwbOXf6",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "mm-kurier",
+   "nazwa": "Media Markt – kurier poniżej progu darmowej dostawy",
+   "krotko": "Kurier Media Markt",
+   "r": "m",
+   "ik": "truck-delivery",
+   "grupa": "Zakupy",
+   "j": "zł/dostawa",
+   "zrodlo": "mediamarkt.pl",
+   "kalk": "dostawa",
+   "pole": "d",
+   "link": "dostawa",
+   "skutek": {
+    "x": 4,
+    "t": "4 dostawy w roku kosztują"
+   },
+   "url": "https://mediamarkt.pl/dostawa",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "mm-prog",
+   "nazwa": "Media Markt – darmowa dostawa od",
+   "krotko": "Próg darmowej dostawy Media Markt",
+   "r": "m",
+   "ik": "truck-delivery",
+   "grupa": "Zakupy",
+   "j": "zł",
+   "zrodlo": "mediamarkt.pl",
+   "kalk": "dostawa",
+   "pole": "p",
+   "link": "dostawa",
+   "url": "https://mediamarkt.pl/dostawa",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "finish39",
+   "nazwa": "Finish Ultimate Lemon 39 szt. (Rossmann)",
+   "krotko": "Finish Ultimate 39 szt.",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "rossmann.pl",
+   "kalk": "opakowanie",
+   "pole": "c1",
+   "link": "opakowanie",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
+   },
+   "url": "https://www.rossmann.pl/kategoria/x,19211",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "finish55",
+   "nazwa": "Finish Ultimate Lemon 55 szt. (Rossmann)",
+   "krotko": "Finish Ultimate 55 szt.",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "rossmann.pl",
+   "kalk": "opakowanie",
+   "pole": "c2",
+   "link": "opakowanie",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
+   },
+   "url": "https://www.rossmann.pl/kategoria/x,19211",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "finish-plus35",
+   "nazwa": "Finish Ultimate Plus Lemon 35 szt. (Rossmann)",
+   "krotko": "Finish Ultimate Plus 35 szt.",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "rossmann.pl",
+   "kalk": "opakowanie",
+   "pole": "c3",
+   "link": "opakowanie",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
+   },
+   "url": "https://www.rossmann.pl/kategoria/x,19211",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "pizza-skladniki",
+   "nazwa": "Składniki na 2 domowe margherity (Frisco.pl)",
+   "krotko": "Składniki na domową pizzę",
+   "r": "mn",
+   "ik": "pizza",
+   "grupa": "Zakupy",
+   "j": "zł/koszyk",
+   "zrodlo": "frisco.pl",
+   "kalk": "pizza",
+   "pole": "ds",
+   "link": "pizza",
+   "skutek": {
+    "x": 12,
+    "t": "pizza w domu raz w miesiącu kosztuje rocznie"
+   },
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "zentiva",
+   "nazwa": "Paracetamol Zentiva 500 mg, 20 szt. (DOZ.pl)",
+   "krotko": "Paracetamol Zentiva",
+   "r": "m",
+   "ik": "pill",
+   "grupa": "Apteka",
+   "j": "zł/opak.",
+   "zrodlo": "doz.pl",
+   "kalk": "lek-dawka",
+   "pole": "ac",
+   "link": "lek-dawka",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
+   },
+   "url": "https://www.doz.pl/apteka/p165072-Paracetamol_Zentiva_500_mg_tabletki_20_szt.",
+   "odczyty": [
+    [
+     "2026-11-29",
+     2.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "apap",
+   "nazwa": "Apap 500 mg, 24 tabl. (najtaniej, gdziepolek.pl)",
+   "krotko": "Apap",
+   "r": "m",
+   "ik": "pill",
+   "grupa": "Apteka",
+   "j": "zł/opak.",
+   "zrodlo": "gdziepolek.pl",
+   "kalk": "lek-dawka",
+   "pole": "bc",
+   "link": "lek-dawka",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
+   },
+   "url": "https://www.gdziepolek.pl/produkty/5684/apap-tabletki-powlekane/apteki",
+   "odczyty": [
+    [
+     "2026-11-29",
+     10.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  },
+  {
+   "id": "efferalgan",
+   "nazwa": "Efferalgan 500 mg, 16 tabl. musujących (najtaniej, gdziepolek.pl)",
+   "krotko": "Efferalgan",
+   "r": "m",
+   "ik": "pill",
+   "grupa": "Apteka",
+   "j": "zł/opak.",
+   "zrodlo": "gdziepolek.pl",
+   "kalk": "lek-dawka",
+   "pole": "cc",
+   "link": "lek-dawka",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
+   },
+   "url": "https://www.gdziepolek.pl/produkty/26254/efferalgan-tabletki-musujace/apteki",
+   "odczyty": [
+    [
+     "2026-11-29",
+     12.2
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
+   "bledy": 0
+  }
+ ]
+}

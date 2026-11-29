@@ -1,7 +1,7 @@
 {
  "name": "Ile Naprawdę – kalkulatory codziennych kosztów",
  "short_name": "Ile Naprawdę",
- "description": "Ile naprawdę kosztuje codzienne życie: kalkulatory, ranking oszczędności i dobre okazje.",
+ "description": "Ile naprawdę kosztuje codzienne życie: kalkulatory, ranking oszczędności, dobre okazje i ceny dziś.",
  "lang": "pl",
  "id": "/",
  "start_url": "/?z=app",
@@ -16,6 +16,7 @@
  ],
  "shortcuts": [
   {"name": "Ile możesz zaoszczędzić?", "url": "/oszczednosci/", "icons": [{"src": "/img/app/ikona-192.png", "sizes": "192x192"}]},
-  {"name": "Dobre okazje teraz", "url": "/okazje/", "icons": [{"src": "/img/app/ikona-192.png", "sizes": "192x192"}]}
+  {"name": "Dobre okazje teraz", "url": "/okazje/", "icons": [{"src": "/img/app/ikona-192.png", "sizes": "192x192"}]},
+  {"name": "Ceny dziś", "url": "/ceny/", "icons": [{"src": "/img/app/ikona-192.png", "sizes": "192x192"}]}
  ]
 }
