@@ -45,6 +45,7 @@ const ODCINKI=[
 {nr:22,id:'podroz',pa:'2026-12-02T19:00:00+01:00',nazwa:'Na święta: auto, pociąg czy FlixBus?',tytul:'Dojazd na święta: auto, pociąg czy FlixBus? (od 163 zł)',typ:'koszt',kwota:163,okres:'tam i z powrotem',podpis:'wolniejszy pociąg dla 4 osób, Warszawa–Kraków'},
 {nr:23,id:'allegro-smart',pa:'2026-12-03T19:00:00+01:00',nazwa:'Allegro Smart!: kiedy się zwraca?',tytul:'Allegro Smart!: przy ilu paczkach się zwraca? (6. paczka)',typ:'roznica',kwota:72,okres:'rok',podpis:'oszczędności przy 12 paczkach rocznie'},
 {nr:24,id:'opakowanie',pa:'2026-12-04T19:00:00+01:00',nazwa:'Tabletki do zmywarki: małe czy duże?',tytul:'Tabletki do zmywarki: dopłać 5 zł, oszczędź 171 zł rocznie',typ:'roznica',kwota:171,okres:'rok',podpis:'mniej rocznie za tabletki z dużego opakowania'},
+{nr:25,id:'pizza',pa:'2026-12-05T19:00:00+01:00',nazwa:'Pizza: aplikacja, telefon czy w domu?',tytul:'Pizza na Mikołajki: aplikacja, telefon czy w domu?'},
 {nr:26,id:'booking',pa:'2026-12-06T19:00:00+01:00',nazwa:'Booking czy bezpośrednio?',tytul:'Booking.com czy telefon bezpośrednio do obiektu?',typ:'roznica',kwota:4200,okres:'tydzień',procent:38,podpis:'mniej za ten sam dom na tydzień – rezerwacja bezpośrednio'},
 {nr:27,id:'paczki',pa:'2026-12-07T19:00:00+01:00',nazwa:'Paczka: automat, punkt czy kurier?',tytul:'Paczka na święta: Paczkomat, kurier czy Poczta?',typ:'roznica',kwota:17.8,okres:'paczka',podpis:'więcej za kuriera z domu niż za nadanie w automacie'}
 ];
