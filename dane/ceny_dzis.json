@@ -98,9 +98,14 @@
     "t": "pełny bak (45 l) kosztuje"
    },
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-29",
+     5.75
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
    "bledy": 0
   },
   {
@@ -124,9 +129,14 @@
     "t": "pełny bak (45 l) kosztuje"
    },
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-29",
+     7.1
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
    "bledy": 0
   },
   {
@@ -150,9 +160,14 @@
     "t": "45 l gazu kosztuje"
    },
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-29",
+     3.91
+    ]
+   ],
+   "ostatnia_proba": "2026-11-29",
+   "ostatni_ok": "2026-11-29",
    "bledy": 0
   },
   {
