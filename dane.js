@@ -51,20 +51,23 @@ const OPONY_KLASY=[[268,225,252],[358,251,314],[420,338,397]];
 // N171: nazwy opakowań z przykładu (odc. #24, Rossmann.pl) – w etykietach pól i w rachunku
 const OPAK_NAZ=['Finish 39 szt.','Finish 55 szt.','Finish Plus 35 szt.'];
 // N196: kalkulator „Czy promocja 2+1 się opłaca?” – przyciski promocji i ich liczenie (N szt. za M × cena)
-// N200: oferty „na start” (kalkulator promocja-start): [id, etykieta przycisku, cena za cały okres promocji, miesięcy, cena potem zł/mies., opis „za co”, kiedy znów, źródło, data odczytu]
+// N200: oferty „na start” (kalkulator promocja-start): [id, etykieta przycisku, cena za cały okres promocji, miesięcy, cena potem zł/mies., opis „za co”, kiedy znów, źródło, data odczytu, data końca oferty (opcjonalnie)]
 // Tylko oferty faktycznie odczytane z oficjalnych stron (fabryka/raporty/N200…); ceny trafiają też do historii cen (stan/historia_cen, id start.*). Oferta „z reklamy” bez potwierdzenia na stronie – opisana wprost.
 const OFERTY_START=[
- ["spotify-nowi","Spotify – nowi (3 mies. za 0 zł)","0","3","26,99","","Tylko dla osób, które nie korzystały jeszcze z Premium. Oferta do 31.12.2026.","https://www.spotify.com/pl/premium/","2026-11-29"],
+ ["spotify-nowi","Spotify – nowi (3 mies. za 0 zł)","0","3","26,99","","Tylko dla osób, które nie korzystały jeszcze z Premium. Oferta do 31.12.2026.","https://www.spotify.com/pl/premium/","2026-11-29","2026-12-31"],
  ["spotify-powrot","Spotify – powracający (2 mies. za 13 zł)","13","2","26,99","bez reklam","Dostaniesz ją, jeśli nie masz Premium od ponad 30 dni i nie korzystałeś z takiej oferty w ciągu ostatnich 24 miesięcy.","baner Spotify (zrzut Pawła)","2026-11-29"],
  ["spotify-student","Spotify – student (1 mies. za 0 zł)","0","1","14,49","","Tylko dla studentów zatwierdzonych uczelni; niedostępna dla osób, które korzystały już z Premium.","https://www.spotify.com/pl/premium/","2026-11-29"],
  ["apple-music","Apple Music – nowi (1 mies. za 0 zł)","0","1","26,99","","Tylko dla nowych subskrybentów. Odnawia się sama, dopóki nie anulujesz.","https://www.apple.com/pl/apple-music/","2026-11-29"],
  ["empik-go-flex","Empik Go Flex – 4 mies. po 14,99 zł","59,96","4","24,99","","Tylko dla nowych klientów Empik Go.","https://www.empik.com/go","2026-11-29"],
  ["bookbeat","BookBeat – 14 dni za 0 zł","0","0,47","22,99","","Z darmowego okresu próbnego skorzystasz tylko raz. Obowiązuje też, gdy przez ostatnie 6 miesięcy nie miałeś aktywnej subskrypcji.","https://www.bookbeat.com/pl","2026-11-29"],
- ["hbo-max","HBO Max – 12 mies. po 14,99 zł","179,88","12","29,99","","Tylko dla nowych subskrybentów, tylko na hbomax.com. Oferta do 30.11.2026 (Black Friday). Kończy się po anulowaniu, zmianie pakietu lub pauzie.","https://www.hbomax.com/pl/pl","2026-11-29"],
+ ["hbo-max","HBO Max – 12 mies. po 14,99 zł","179,88","12","29,99","","Tylko dla nowych subskrybentów, tylko na hbomax.com. Oferta do 30.11.2026 (Black Friday). Kończy się po anulowaniu, zmianie pakietu lub pauzie.","https://www.hbomax.com/pl/pl","2026-11-29","2026-11-30"],
  ["prime","Amazon Prime – 30 dni za 0 zł","0","1","15,50","","Strona nie podaje, komu przysługuje okres próbny – sprawdź w Amazon przed zapisem.","https://www.amazon.pl/prime","2026-11-29"],
  ["player","Player – 3 mies. w cenie 2","30","3","15","","Black Week. Strona oferty nie podaje, komu przysługuje ani do kiedy trwa – sprawdź na player.pl.","https://promocja.player.pl/black-week-3-miesiace-w-cenie-2-promocja","2026-11-29"]];
-const PROMO_PRE=OFERTY_START.map(o=>[o[1],{c:o[2],m:o[3],p:o[4]}]);
-const promoOferta=v=>OFERTY_START.find(o=>num(o[2])===v.c&&num(o[3])===v.m&&num(o[4])===v.p)||null;
+// Data końca oferty (10. element, włącznie): po tej dacie oferta sama znika z przycisków i z „Kiedy znów” (strona przebudowuje się codziennie, a przeglądarka liczy datę przy otwarciu).
+const dzisPL=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date());   // RRRR-MM-DD, czas polski
+const ofertaAktualna=o=>!o[9]||o[9]>=dzisPL();
+const PROMO_PRE=OFERTY_START.filter(ofertaAktualna).map(o=>[o[1],{c:o[2],m:o[3],p:o[4]}]);
+const promoOferta=v=>OFERTY_START.filter(ofertaAktualna).find(o=>num(o[2])===v.c&&num(o[3])===v.m&&num(o[4])===v.p)||null;
 const zk=x=>(Math.abs(x-Math.round(x))<.005?String(Math.round(x)):f2(x))+' zł';   // 13 zł, 26,99 zł
 const miesPL=n=>{if(n<1)return Math.round(n*30)+' dni';if(n!==Math.round(n))return f1(n)+' miesiąca';const i=Math.round(n);return i===1?'1 miesiąc':(i%10>=2&&i%10<=4&&(i%100<12||i%100>14))?i+' miesiące':i+' miesięcy'};
 const CJ_PROMO=[['2+1 (3 za 2)','1'],['1+1','4'],['druga sztuka −50%','3']];   // 2+1 i 3 za 2 to ta sama promocja (N196)
