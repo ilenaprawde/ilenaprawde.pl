@@ -18,9 +18,10 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // ---------- SEO podstron kalkulatorów (N101): tytuł, opis, „Jak liczymy”, „Pytania”, JSON-LD, okładka OG, lastmod ----------
 const { execFileSync } = require('child_process');
 const prerender = require('./prerender.js');   // N185
-try { const o = execFileSync('python', ['ogobrazy.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/^og /m.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: ogobrazy.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
+const PY = process.platform === 'win32' ? 'python' : 'python3';   // N202: chmura/Actions (Linux) nie mają polecenia `python`
+try { const o = execFileSync(PY, ['ogobrazy.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/^og /m.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: ogobrazy.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
 // N178: miniaturki odcinków (sam paragon, bez beżowego blatu) – tylko brakujące/starsze od okładki; bez Pythona/Pillow pomija
-try { const o = execFileSync('python', ['miniatury.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/miniatur: [1-9]/.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: miniatury.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
+try { const o = execFileSync(PY, ['miniatury.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/miniatur: [1-9]/.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: miniatury.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
 const num = window.ILE.num;
 const MIN = '−';
 const fk = v => { const x = Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ','), [a, d] = x.split(','); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (d ? ',' + d : '') + ' zł'; };

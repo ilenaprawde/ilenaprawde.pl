@@ -7,7 +7,8 @@ Wynik: img/og/<id>.png. Zbuduj.js używa pliku, gdy istnieje (inaczej wspólny o
 Użycie: python ogobrazy.py            (tylko brakujące; w CI/bez przeglądarki nic nie robi)
         python ogobrazy.py --wszystkie
         python ogobrazy.py --arkusz plik.png  (zestawienie podglądów)
-Czcionka: Segoe UI Black/Bold (Windows) – zamiennik Intera, którego nie ma w systemie."""
+Przeglądarka (N202): domyślnie Playwright/Chromium (chmura, GitHub Actions); gdy brak modułu playwright – Edge/Chrome z Windowsa (stara ścieżka).
+Czcionka: Segoe UI Black/Bold (Windows), na Linuksie Inter (pakiet fonts-inter) – bez niej wychodzi systemowa zastępcza."""
 import os, sys, json, subprocess, tempfile, shutil, time, glob, html
 from pathlib import Path
 
@@ -35,7 +36,7 @@ def szablon(c, mini):
 @font-face{{font-family:PM;font-weight:700;src:url({f400}) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}}
 @font-face{{font-family:PM;font-weight:700;src:url({f400x}) format("woff2");unicode-range:U+0100-02BA}}
 *{{box-sizing:border-box;margin:0}}
-html,body{{width:1200px;height:630px;overflow:hidden;background:#0F1115;color:#F4EFE3;font-family:"Segoe UI Black","Segoe UI",system-ui,sans-serif}}
+html,body{{width:1200px;height:630px;overflow:hidden;background:#0F1115;color:#F4EFE3;font-family:"Segoe UI Black","Segoe UI",Inter,system-ui,sans-serif}}
 body{{position:relative}}
 body::before{{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff16 1.4px,transparent 1.5px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at center,#000 35%,transparent 80%)}}
 .par{{position:absolute;left:64px;top:62px;width:446px;height:auto;display:block}}
@@ -62,12 +63,39 @@ var lin=Math.round(b.getBoundingClientRect().height/(fs*1.1));document.title='fs
 </script></body></html>"""
 
 def edge():
+    """'playwright' (preferowane) albo ścieżka do Edge/Chrome (Windows) albo None."""
+    try:
+        import playwright.sync_api  # noqa: F401
+        return 'playwright'
+    except Exception:
+        pass
     for p in PRZEGLADARKI:
         if os.path.exists(p):
             return p
     return None
 
+def zrob_pw(c, mini):
+    from playwright.sync_api import sync_playwright
+    OUT.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix='og_'))
+    try:
+        (tmp / 'o.html').write_text(szablon(c, mini), encoding='utf-8')
+        cel = OUT / f"{c['id']}.png"
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={'width': 1200, 'height': 630}, device_scale_factor=1)
+            pg.goto((tmp / 'o.html').as_uri())
+            pg.evaluate('document.fonts.ready')
+            pg.wait_for_timeout(300)
+            pg.screenshot(path=str(cel), clip={'x': 0, 'y': 0, 'width': 1200, 'height': 630})
+            b.close()
+        return cel.exists()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
 def zrob(c, mini, przegladarka):
+    if przegladarka == 'playwright':
+        return zrob_pw(c, mini)
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix='og_'))
     try:
@@ -107,7 +135,7 @@ def main():
             opub[o['id']] = max(opub.get(o['id'], 0), o['nr'])
     prz = edge()
     if not prz:
-        print('og: brak Edge/Chrome – pomijam'); return
+        print('og: brak Playwright/Edge/Chrome – pomijam'); return
     wszystkie = '--wszystkie' in sys.argv
     ids = []
     for c in d['K']:

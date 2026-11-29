@@ -5,7 +5,7 @@ pod kwotą (pieczątka nie wchodzi do kadru), zaokrągla rogi, dodaje lekki cie�
 Wynik: img/filmy/mini/N.webp + N.png (przezroczyste tło).
 
 Źródło klatki (pierwsze znalezione, preferowana większa rozdzielczość):
-  1. ../../filmy/odcNN_*/okladka_*.png lub .../auto/okladka.png  (pełna rozdzielczość, jeśli folder filmów jest dostępny),
+  1. ../../filmy/odcNN_*/okladka_*.png lub .../auto/okladka.png  (pełna rozdzielczość, tylko jeśli folder filmów jest dostępny – Windows),
   2. img/filmy/N.jpg  (okładka na stronie; nigdy nie jest podmieniana).
 Źródło nie jest powiększane ponad swój rozmiar.
 
@@ -18,7 +18,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops
 KOR = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(KOR, 'img', 'filmy')
 OUT = os.path.join(SRC, 'mini')
-FILMY = os.path.normpath(os.path.join(KOR, '..', '..', 'filmy'))
+# N202: w chmurze/Actions nie ma C:\IleNaprawde\filmy – wtedy źródłem jest okładka z repo (img/filmy/N.jpg). Lokalnie można podać ILE_FILMY.
+FILMY = os.environ.get('ILE_FILMY') or os.path.normpath(os.path.join(KOR, '..', '..', 'filmy'))
 W = 480            # szerokość kadru paragonu w pliku (2x dla ~240 px CSS)
 H = 480            # wysokość kadru (jednolita dla wszystkich): kwadrat
 CIEN = 14          # margines na cień
@@ -202,7 +203,8 @@ def main():
             continue
         cel = os.path.join(OUT, f'{nr}.webp')
         # w CI (świeży checkout = losowe czasy plików) generujemy tylko brakujące; lokalnie także starsze niż źródło/skrypt
-        stare = (not os.environ.get('CI')) and os.path.exists(cel) and os.path.getmtime(cel) < max(os.path.getmtime(zr), skrypt_t)
+        # N202: bez folderu filmów (chmura) istniejących miniatur NIE przerabiamy z okładek 508 px (są gorsze od oryginałów z Windowsa)
+        stare = skad == 'filmy' and (not os.environ.get('CI')) and os.path.exists(cel) and os.path.getmtime(cel) < max(os.path.getmtime(zr), skrypt_t)
         if not wszystkie and os.path.exists(cel) and not stare:
             continue
         rozm, info = zrob(zr, nr)

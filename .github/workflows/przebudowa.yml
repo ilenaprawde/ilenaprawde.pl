@@ -3,6 +3,7 @@
 #  - codziennie 05:20 UTC (6:20 PL zimą) – lista /odcinki/, sitemap, nowo opublikowane odcinki (godzina publikacji minęła),
 #  - po każdym pushu zmieniającym dane/** (np. słowa baneru z fabryki, ceny, promocje),
 #  - ręcznie.
+# N202: generator uruchamia też miniatury (Pillow, okładki z repo img/filmy/N.jpg) i podglądy linków og:image (Playwright/Chromium) – tylko brakujące pliki (CI=true).
 # Nie używa żadnych sekretów prywatnych (tylko domyślnego GITHUB_TOKEN tego repo); nie ma tu danych strategicznych.
 name: przebudowa
 on:
@@ -31,8 +32,16 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Narzędzia (Pillow, Playwright/Chromium, czcionka Inter)
+        run: |
+          pip install --quiet pillow playwright
+          playwright install --with-deps chromium > /dev/null
+          sudo apt-get install -y -qq fonts-inter > /dev/null || echo "::warning::brak fonts-inter – podglądy og użyją czcionki zastępczej"
       - name: Budowanie
-        run: node zbuduj.js > /dev/null
+        run: node zbuduj.js | tail -n 20
       - name: Commit (tylko gdy zmiana)
         run: |
           set -u; set +e
