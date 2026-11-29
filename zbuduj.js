@@ -849,7 +849,7 @@ ${analityka}
     const opis = 'Ceny prądu, paliw, abonamentów i serwisów, które sprawdzamy codziennie i co tydzień: co potaniało, co podrożało i ile to zł dla Ciebie. Ze źródłem i datą.';
     zapisz(cel('ceny/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/ceny/' })) + `
 <body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Co potaniało,', 'co podrożało?'], baza: BAZA })}
+${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA })}
 <main class="col nad">
 <section class="card rk-glowa"><h1>Co potaniało, co <mark>podrożało</mark>?</h1>
 <p class="pyt">Ceny, które sprawdzamy codziennie i co tydzień. Każda zmiana przeliczona na złotówki.</p></section>
@@ -866,11 +866,13 @@ ${analityka}
   // ---- N215: tygodnik /tydzien/RRRR-MM-DD/ – w niedzielę (od TYDZIEN_START) zrzut danych do dane/tydzien/<data>.json, strona z zrzutu; archiwum /tydzien/ ----
   {
     const dzisB = dataPL(Date.now()), I = window.ILE;
-    const nd = SC.niedziela(DZIS_C);
-    fs.mkdirSync('dane/tydzien', { recursive: true });
-    if (nd >= SC.TYDZIEN_START && !fs.existsSync(`dane/tydzien/${nd}.json`)) {
-      zapisz(`dane/tydzien/${nd}.json`, JSON.stringify(SC.tydzienZrzut(I, CENY.P, RANK, nd, DZIS_C), null, 1) + '\n');
-      console.log(`tygodnik: nowy zrzut ${nd}`);
+    // N215b: w niedzielę do 9:00 zrzut robi fabryka (workflow ceny_dzis: świeże ceny → zrzut → scenariusz filmu z tych samych liczb);
+    // budowa strony robi go sama dopiero później (zapas, gdy automat fabryki nie ruszył) – tak film i strona mają zawsze ten sam zrzut
+    const godzPL = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Warsaw', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
+    if (!process.env.TYDZIEN_DZIS && SC.niedziela(DZIS_C) === DZIS_C && godzPL < 9) console.log('tygodnik: niedziela przed 9:00 – zrzut robi fabryka (ceny_dzis)');
+    else {
+      const zr = SC.zrzutJesliBrak(I, CENY.P, RANK, DZIS_C);   // ta sama funkcja co tydzien_zrzut.js
+      if (zr.nowy) { wyniki.push(zr.plik); console.log(`tygodnik: nowy zrzut ${zr.nd}`); }
     }
     const lista = SC.tygodnikiNaDysku().map(d => { try { return JSON.parse(fs.readFileSync(`dane/tydzien/${d}.json`, 'utf8')); } catch (e) { console.log('UWAGA: zły plik tygodnika ' + d); return null; } }).filter(Boolean);
     lista.forEach(Z => {

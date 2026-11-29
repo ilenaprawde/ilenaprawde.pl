@@ -102,7 +102,10 @@ function pozycje(I, D, SPR, dzis) {
 // 3–5 największych zmian tygodnia (tylko ze skutkiem w zł), od największego skutku
 const top = (P, n = 5) => P.filter(p => p.tydzien && p.tydzien.zl != null && Math.abs(p.tydzien.zl) >= 0.005)
   .sort((a, b) => Math.abs(b.tydzien.zl) - Math.abs(a.tydzien.zl)).slice(0, n)
-  .map(p => ({ id: p.id, ik: p.ik, zd: zdanie(p, p.tydzien), link: p.link, zl: Math.round(p.tydzien.zl * 100) / 100, gora: p.tydzien.d > 0 }));
+  .map(p => ({ id: p.id, ik: p.ik, zd: zdanie(p, p.tydzien), link: p.link, zl: Math.round(p.tydzien.zl * 100) / 100, gora: p.tydzien.d > 0,
+    // N215b: pola do automatu filmu „Tygodnik” (fabryka silnik/tygodnik_film.py) – te same liczby co w zdaniu
+    krotko: p.krotko, r: p.r || 'm', pr: Math.round(p.tydzien.pr * 10) / 10, t: p.skutek && p.skutek.t, j: p.j,
+    stara: p.tydzien.stara, nowa: p.teraz, od: p.tydzien.od }));
 
 // kalkulatory, których cena zmieniła się w ostatnich 30 dniach: id kalkulatora → id pozycji na /ceny/
 function kalkZmiany(I, P, dzis) {
@@ -179,9 +182,19 @@ function tydzienZrzut(I, P, RANK, d, dzisBud) {
   };
 }
 
+// N215b: zrzut tygodnika za ostatnią niedzielę ≤ dzis (od TYDZIEN_START), jeśli jeszcze go nie ma – zbuduj.js i tydzien_zrzut.js (fabryka, niedziela rano)
+function zrzutJesliBrak(I, P, RANK, dzis) {
+  const nd = niedziela(dzis), plik = `dane/tydzien/${nd}.json`;
+  if (nd < TYDZIEN_START) return { nd, plik: null, nowy: false };
+  fs.mkdirSync('dane/tydzien', { recursive: true });
+  if (fs.existsSync(plik)) return { nd, plik, nowy: false };
+  fs.writeFileSync(plik, JSON.stringify(tydzienZrzut(I, P, RANK, nd, dzis), null, 1) + '\n');
+  return { nd, plik, nowy: true };
+}
+
 function trescTydzien(Z, baza) {
   const ok = Z.okazja, por = Z.porada;
-  return `<section class="card rk-glowa"><p class="cz-data">${Z.probny ? '<span class="cz-pr">Wydanie próbne</span> ' : ''}Niedziela, ${dlugaData(Z.data)}</p><h1>Tygodnik: co <mark>potaniało</mark>, co podrożało</h1>
+  return `<section class="card rk-glowa"><p class="cz-data">${Z.probny ? '<span class="cz-pr">Wydanie próbne</span> ' : ''}Niedziela, ${dlugaData(Z.data)}</p><h1>Co <mark>potaniało</mark>, co podrożało?</h1>
 <p class="pyt">5 zmian cen z tego tygodnia, jedna dobra okazja i jedna porada. Każda zmiana przeliczona na złotówki.</p></section>
 <section class="card cz-tyg" aria-labelledby="h5"><h2 id="h5">${Z.zmiany.length ? (Z.zmiany.length === 1 ? 'Zmiana tygodnia' : `${Z.zmiany.length} zmian${Z.zmiany.length <= 4 ? 'y' : ''} tygodnia`) : 'Zmiany tygodnia'}</h2>
 ${Z.zmiany.length ? `<ol class="cz-tl">\n${Z.zmiany.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
@@ -200,10 +213,10 @@ ${por ? `<section class="card cz-x" aria-labelledby="hpo"><h2 id="hpo">Porada ty
 }
 
 function trescArchiwum(lista, baza) {
-  return `<section class="card rk-glowa"><h1>Tygodnik: <mark>ceny</mark> co niedzielę</h1>
+  return `<section class="card rk-glowa"><h1>Wszystkie <mark>wydania</mark></h1>
 <p class="pyt">W każdą niedzielę: 5 zmian cen z tygodnia, jedna dobra okazja i jedna porada.</p></section>
 ${lista.length ? `<ol class="cz-arch">\n${lista.map(Z => `<li class="card"><a href="${baza}/tydzien/${Z.data}/"><b>${dlugaData(Z.data)}</b>${Z.probny ? ' <span class="cz-pr">próbny</span>' : ''}<small>${esc(Z.zmiany[0] ? Z.zmiany[0].zd : 'Ceny bez zmian.')}</small></a></li>`).join('\n')}\n</ol>`
     : `<section class="card"><p class="pyt">Pierwszy tygodnik: niedziela, ${dlugaData(TYDZIEN_START)}. Do tego czasu zobacz <a href="${baza}/ceny/">ceny dziś</a>.</p></section>`}`;
 }
 
-module.exports = { TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
+module.exports = { TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };

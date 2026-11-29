@@ -8,3 +8,6 @@ Nigdy nie używaj narzędzia podglądu (preview_start / serwer podglądu) – wy
 
 ## Dokumentacja (od N186)
 Dokumentacja projektu, decyzje i strategia są WYŁĄCZNIE w prywatnym repozytorium `ilenaprawde/fabryka` (katalog `docs/`) – tu (publiczne repo) nie umieszczamy dokumentów strategicznych, danych osobowych ani sekretów. Zmiana kodu strony → aktualizacja odpowiedniego dokumentu (docs/ARCHITEKTURA.md, docs/OBLICZENIA.md, docs/OPERACJE.md) w repo fabryka w tym samym zleceniu; decyzja właściciela → wiersz w docs/DECYZJE.md; po poleceniu N… → `python silnik/docs_indeks.py` w repo fabryka. Nazwisko administratora jest tylko w /prywatnosc/ i /regulamin/ (noindex). Przeliczenia oznaczamy jako przeliczenia (nie „cena z cennika”).
+
+## „Policz” na stronie – dozwolone (N215b, 29.11.2026, decyzja właściciela)
+Zakaz słowa „policz” (i odmian) dotyczy WYŁĄCZNIE lektora w filmach (fabryka: `silnik/zakazane_slowa.json`). Na stronie jest dozwolony – link „Policz →” na /ceny/ i w tygodniku zostaje, nie usuwaj go. Na /ceny/ tytuł tylko raz: baner „Ceny dziś”, karta „Co potaniało, co podrożało?”.
