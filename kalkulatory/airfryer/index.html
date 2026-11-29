@@ -34,13 +34,6 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="airfryer" data-baza="" class="dz-prad">
-<div class="intro" id="intro" aria-hidden="true"><div class="ilogo"><span>ILE</span><span class="q">?</span><span class="n">&nbsp;NAPRAWDĘ</span></div></div>
-<script>(function(){var el=document.getElementById('intro'),d=new Date(),dz=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),pokaz=false;
-try{if(/[?&]intro=1(&|$)/.test(location.search))pokaz=true;else if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&localStorage.getItem('in_intro')!==dz)pokaz=true;if(pokaz)localStorage.setItem('in_intro',dz)}catch(e){pokaz=false}
-function koniec(){if(!el.parentNode)return;el.remove();document.dispatchEvent(new Event('intro-koniec'))}
-if(!pokaz){window.__intro=false;el.remove();return}window.__intro=true;el.classList.add('on');
-var t=setTimeout(koniec,2050);function pomin(){clearTimeout(t);el.classList.add('off');setTimeout(koniec,160);removeEventListener('keydown',pomin)}
-el.addEventListener('click',pomin);el.addEventListener('touchstart',pomin,{passive:true});addEventListener('keydown',pomin)})()</script>
 <header class="ban k" id="ban"><a class="bback" href="/">← wszystkie rachunki</a><div class="bin">
 <a class="ey" href="/"><picture><source type="image/webp" srcset="/img/awatar/awatar-28.webp?v=n175 1x, /img/awatar/awatar-56.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-28.png?v=n175" srcset="/img/awatar/awatar-28.png?v=n175 1x, /img/awatar/awatar-56.png?v=n175 2x" width="28" height="28" alt=""></picture><span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>airfryer?</span></span></span></p>
@@ -105,7 +98,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <details><summary>Skąd są liczby?</summary><p>Zużycie wg testu Stiftung Warentest (kurczak: airfryer 0,2–0,3 kWh, piekarnik 1,0–1,2 kWh; przyjęto 0,3 i 1,0). Przy dużych porcjach airfryer piecze w kilku cyklach – wpisz wtedy większe zużycie. Cena prądu: Tauron G11 z dystrybucją (selectra.pl), aktualizowana co tydzień.</p></details>
 </section>
 <section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Powiązane</h2><div class="mini" id="mini"><a href="/kalkulatory/czuwanie/"><small>#1 · Prąd</small><p>Tryb czuwania</p></a><a href="/kalkulatory/czajnik/"><small>#2 · Prąd</small><p>Czajnik</p></a><a href="/kalkulatory/urzadzenie/"><small>Prąd</small><p>Dowolne urządzenie</p></a><a href="/kalkulatory/g12/"><small>Prąd</small><p>G11 czy G12</p></a></div></section>
-<section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam policzyć?</h2>
+<section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam sprawdzić?</h2>
 <form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="200" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
 <p class="licz"><span id="lpom">0</span>/200</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">
 <button class="cta" type="submit" id="bpom">Wyślij pomysł</button>
@@ -113,7 +106,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
 
 <script>(function(){var f=document.getElementById('fpom');if(!f)return;var t=document.getElementById('tpom'),l=document.getElementById('lpom'),m=document.getElementById('mpom'),b=document.getElementById('bpom'),t0=Date.now();
 t.addEventListener('input',function(){l.textContent=t.value.length});
-f.addEventListener('submit',function(e){e.preventDefault();var x=t.value.trim();if(!x){m.textContent='Wpisz, co mam policzyć.';m.className='pmsg zle';t.focus();return}
+f.addEventListener('submit',function(e){e.preventDefault();var x=t.value.trim();if(!x){m.textContent='Wpisz, co mam sprawdzić.';m.className='pmsg zle';t.focus();return}
 b.disabled=true;m.className='pmsg';m.textContent='Wysyłam…';var ts=f.querySelector('[name="cf-turnstile-response"]');
 fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tekst:x,strona:location.origin+location.pathname,www:document.getElementById('wpom').value,ms:Date.now()-t0,ts:ts?ts.value:''})})
 .then(function(r){return r.json().catch(function(){return{ok:false,tekst:'Nie udało się wysłać. Spróbuj jeszcze raz.'}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Najciekawsze tematy liczę w filmach.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok){t.value='';l.textContent='0'}b.disabled=false;if(window.turnstile)try{turnstile.reset()}catch(e){}})

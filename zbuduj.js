@@ -430,10 +430,12 @@ ${BEACON}
 const BW_DOMYSLNE = ['codzienne życie?', 'prąd?', 'pizza?', 'dojazd do pracy?', 'Netflix?', 'ogrzewanie?', 'kawa na mieście?', 'tankowanie?', 'Allegro Smart?', 'Wigilia?'];
 const bwLista = () => { try { const j = JSON.parse(fs.readFileSync('dane/baner_slowa.json', 'utf8')); if (Array.isArray(j.slowa) && j.slowa.length >= 2) return j.slowa; } catch (e) {} return BW_DOMYSLNE; };
 const JSHEAD = `<script>document.documentElement.classList.add('js')</script>`;
-// intro: nakładka (display:none bez JS – Google widzi zwykłą stronę); raz dziennie na urządzenie, ?intro=1 wymusza
+// intro: nakładka (display:none bez JS – Google widzi zwykłą stronę); N214b: TYLKO strona główna, bez zapisu w przeglądarce – przy wejściu spoza strony (nie po powrocie z kalkulatora), ?intro=1 wymusza
 const INTRO = `<div class="intro" id="intro" aria-hidden="true"><div class="ilogo"><span>ILE</span><span class="q">?</span><span class="n">&nbsp;NAPRAWDĘ</span></div></div>
-<script>(function(){var el=document.getElementById('intro'),d=new Date(),dz=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),pokaz=false;
-try{if(/[?&]intro=1(&|$)/.test(location.search))pokaz=true;else if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&localStorage.getItem('in_intro')!==dz)pokaz=true;if(pokaz)localStorage.setItem('in_intro',dz)}catch(e){pokaz=false}
+<script>(function(){var el=document.getElementById('intro'),pokaz=false;
+try{localStorage.removeItem('in_intro')}catch(e){}   // N214b: dawny zapis daty animacji – kasujemy, nic nie zapisujemy
+try{var r=document.referrer,nv=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},z=(!!r&&r.indexOf(location.origin+'/')===0)||nv.type==='back_forward'||nv.type==='reload';   // wejście z naszej strony, „wstecz” albo odświeżenie – bez animacji
+ if(/[?&]intro=1(&|$)/.test(location.search))pokaz=true;else if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&!z)pokaz=true}catch(e){pokaz=false}
 function koniec(){if(!el.parentNode)return;el.remove();document.dispatchEvent(new Event('intro-koniec'))}
 if(!pokaz){window.__intro=false;el.remove();return}window.__intro=true;el.classList.add('on');
 var t=setTimeout(koniec,2050);function pomin(){clearTimeout(t);el.classList.add('off');setTimeout(koniec,160);removeEventListener('keydown',pomin)}
@@ -442,7 +444,12 @@ el.addEventListener('click',pomin);el.addEventListener('touchstart',pomin,{passi
 const awatar = (n, alt = '') => `<picture><source type="image/webp" srcset="/img/awatar/awatar-${n}.webp?v=n175 1x, /img/awatar/awatar-${n * 2}.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-${n}.png?v=n175" srcset="/img/awatar/awatar-${n}.png?v=n175 1x, /img/awatar/awatar-${n * 2}.png?v=n175 2x" width="${n}" height="${n}" alt="${alt}"></picture>`;
 const STOPKA_PROBA = `<footer class="pstop">${awatar(56)}<p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> · <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebook</a> · <a href="/odcinki/">Wszystkie odcinki</a></p></footer>`;
 // N164: k = wersja niska (kalkulatory i inne podstrony), stop = słowo, na którym się zatrzymuje (bw kalkulatora), baza = '/proba' na próbie
-const banerPremium = ({ kalk = null, k = !!kalk, stop = null, baza = '' } = {}) => {
+const banerPremium = ({ kalk = null, k = !!kalk, stop = null, baza = '', staly = null } = {}) => {
+  // N214b: staly = [tekst, wyróżnione] – nagłówek dopasowany do strony, bez przewijanych haseł (np. /oszczednosci/, /okazje/)
+  if (staly) return `<header class="ban k" id="ban"><a class="bback" href="${baza}/">← wszystkie rachunki</a><div class="bin">
+<a class="ey" href="${baza}/">${awatar(28)}<span>ILE NAPRAWDĘ</span></a>
+<p class="bh1">${esc(staly[0])}<br><span class="box"><span class="w"><span>${esc(staly[1])}</span></span></span></p></div></header>
+<script>document.getElementById('ban').classList.add('go')</script>`;
   const L = bwLista();
   stop = stop || (kalk && kalk.bw) || null;
   const dane = JSON.stringify({ L, stop }).replace(/</g, '\\u003c');
@@ -501,9 +508,9 @@ let OD_LASTMOD = null;   // N181: data ostatniego opublikowanego odcinka (lastmo
   const stopkaN = `${STOPKA_PROBA}
 <p class="stopka">Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.<br>Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a> · <a href="${BAZA}/prywatnosc/">Prywatność</a> · <a href="${BAZA}/regulamin/">Regulamin</a><br>Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny (Cloudflare Web Analytics).</p>`;
   const analityka = NA_ZYWO ? BEACON : '';
-  // N168: „Co mam policzyć?” – pomysł od widza → Worker bota (POST /pomysl) → Telegram. Bez e-maila i danych osobowych; nic nie jest publikowane.
+  // N168: „Co mam sprawdzić?” (do N214b: „Co mam policzyć?”) – pomysł od widza → Worker bota (POST /pomysl) → Telegram. Bez e-maila i danych osobowych; nic nie jest publikowane.
   const FCFG = (() => { try { return JSON.parse(fs.readFileSync('dane/formularz.json', 'utf8')); } catch (e) { return {}; } })();
-  const FORMULARZ = `<section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam policzyć?</h2>
+  const FORMULARZ = `<section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam sprawdzić?</h2>
 <form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="200" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
 <p class="licz"><span id="lpom">0</span>/200</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">
 ${FCFG.turnstile_sitekey ? `<div class="cf-turnstile" data-sitekey="${esc(FCFG.turnstile_sitekey)}" data-size="flexible" data-appearance="interaction-only"></div>` : ''}<button class="cta" type="submit" id="bpom">Wyślij pomysł</button>
@@ -511,7 +518,7 @@ ${FCFG.turnstile_sitekey ? `<div class="cf-turnstile" data-sitekey="${esc(FCFG.t
 ${FCFG.turnstile_sitekey ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : ''}
 <script>(function(){var f=document.getElementById('fpom');if(!f)return;var t=document.getElementById('tpom'),l=document.getElementById('lpom'),m=document.getElementById('mpom'),b=document.getElementById('bpom'),t0=Date.now();
 t.addEventListener('input',function(){l.textContent=t.value.length});
-f.addEventListener('submit',function(e){e.preventDefault();var x=t.value.trim();if(!x){m.textContent='Wpisz, co mam policzyć.';m.className='pmsg zle';t.focus();return}
+f.addEventListener('submit',function(e){e.preventDefault();var x=t.value.trim();if(!x){m.textContent='Wpisz, co mam sprawdzić.';m.className='pmsg zle';t.focus();return}
 b.disabled=true;m.className='pmsg';m.textContent='Wysyłam…';var ts=f.querySelector('[name="cf-turnstile-response"]');
 fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tekst:x,strona:location.origin+location.pathname,www:document.getElementById('wpom').value,ms:Date.now()-t0,ts:ts?ts.value:''})})
 .then(function(r){return r.json().catch(function(){return{ok:false,tekst:'Nie udało się wysłać. Spróbuj jeszcze raz.'}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Najciekawsze tematy liczę w filmach.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok){t.value='';l.textContent='0'}b.disabled=false;if(window.turnstile)try{turnstile.reset()}catch(e){}})
@@ -530,7 +537,6 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
     const lk = c.lk ? `<a class="cta" href="${BAZA}${c.lk[0]}">${esc(c.lk[1])}</a>` : '';
     zapisz(cel(`kalkulatory/${c.id}/index.html`), glowa(stary) + `
 <body data-strona="kalk" data-id="${c.id}" data-baza="${BAZA}" class="${DZ[c.cat]}">
-${INTRO}
 ${banerPremium({ kalk: c, baza: BAZA })}
 <main class="col nad">
 <section class="card hero" aria-labelledby="h1">
@@ -655,7 +661,6 @@ ${analityka}
   // ---- C. pozostałe strony: ta sama treść w nowym wyglądzie ----
   const owin = (plik, wnetrze, stop, klasa = '', zrodloGlowy = plik, skrypty = '') => zapisz(cel(plik), glowa(fs.readFileSync(zrodloGlowy, 'utf8')) + `
 <body class="${/dz-/.test(klasa) ? '' : 'dz-zakupy '}${klasa}" data-baza="${BAZA}">
-${INTRO}
 ${banerPremium({ k: true, stop, baza: BAZA })}
 <main class="col nad">
 <section class="card tresc">
@@ -709,7 +714,6 @@ ${analityka}
     const opis = `Wszystkie odcinki „Ile naprawdę” po kolei od #1: ${lista.length} krótkich filmów z rachunkiem i kalkulator do każdego. Ze wzorem i źródłem.`;
     zapisz(cel('odcinki/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/odcinki/' })) + `
 <body class="dz-zakupy odcinki" data-baza="${BAZA}">
-${INTRO}
 ${banerPremium({ k: true, stop: 'wszystkie odcinki?', baza: BAZA })}
 <main class="col nad szeroka">
 <section class="card oc-glowa"><h1>Wszystkie odcinki</h1><p class="oc-lead">${lista.length ? `Opublikowane odcinki po kolei, od #1 do #${lista[lista.length - 1].nr}. ` : ''}Kliknij kartę, żeby przeliczyć na swoje liczby, albo obejrzyj film.</p></section>
@@ -750,14 +754,13 @@ ${analityka}
     const plikR = JSON.stringify({ _info: 'N214: generowane przez zbuduj.js z RANKING w dane.js (nie edytuj ręcznie). kw = zł na rok wg dzisiejszych cen w kalkulatorach.', data: dzisB, pozycje: R.map(p => ({ id: p.id, porada: p.t, zl_rok: p.kw, grupa: p.g || null, kalkulator: p.k, odcinek: p.nr, zalezy: p.zal, przyklad: p.prz })) }, null, 1) + '\n';
     try { if (fs.readFileSync('dane/oszczednosci.json', 'utf8') !== plikR) zapisz('dane/oszczednosci.json', plikR); } catch (e) { zapisz('dane/oszczednosci.json', plikR); }
     const tytul = 'Ile możesz zaoszczędzić w rok? Ranking porad | Ile Naprawdę';
-    const opis = `Ranking ${R.length} porad z filmów „Ile naprawdę”: ile zł na rok daje każda, na prawdziwym przykładzie. Zaznacz, co Cię dotyczy – policzymy Twoją sumę.`;
+    const opis = `Ranking ${R.length} porad z filmów „Ile naprawdę”: ile zł na rok daje każda, na prawdziwym przykładzie. Zaznacz, co Cię dotyczy – pokażemy Twoją sumę.`;
     zapisz(cel('oszczednosci/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/oszczednosci/' })) + `
 <body class="dz-zakupy rkpage" data-baza="${BAZA}">
-${INTRO}
-${banerPremium({ k: true, stop: 'oszczędzanie?', baza: BAZA })}
+${banerPremium({ staly: ['Ile możesz', 'zaoszczędzić?'], baza: BAZA })}
 <main class="col nad">
 <section class="card rk-glowa"><h1>Ile możesz <mark>zaoszczędzić</mark> w rok?</h1>
-<p class="pyt">Porady z naszych filmów, od największej kwoty. Zaznacz, co Cię dotyczy – policzymy Twoją sumę.</p></section>
+<p class="pyt">Porady z naszych filmów, od największej kwoty. Zaznacz, co Cię dotyczy – pokażemy Twoją sumę.</p></section>
 <ol class="rk-lista">
 ${lista}
 </ol>
@@ -808,8 +811,7 @@ ${analityka}
     const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '' })));
     zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/' })) + `
 <body class="dz-abonamenty okpage" data-baza="${BAZA}">
-${INTRO}
-${banerPremium({ k: true, stop: 'dobra okazja?', baza: BAZA })}
+${banerPremium({ staly: ['Dobre okazje', 'teraz'], baza: BAZA })}
 <main class="col nad">
 <section class="card rk-glowa"><h1>Dobre okazje <mark>teraz</mark></h1>
 <p class="pyt">Ile naprawdę zostaje w kieszeni, dla kogo i do kiedy. Zrezygnować możesz w każdej chwili.</p></section>
