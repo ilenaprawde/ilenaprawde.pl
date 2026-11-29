@@ -74,13 +74,13 @@
   zd.firstChild.nodeValue = 'W domu wydasz ';
   zd.lastChild.nodeValue = abs === 0 ? ' – tyle samo rocznie' : dd < 0 ? ' mniej rocznie' : ' więcej rocznie';
   kw.classList.toggle('drozej', dd > 0);
-  $('pod').textContent = 'niż zamawiając przez Pyszne / Glovo';
+  $('pod').textContent = 'niż zamawiając przez Pyszne.pl / Glovo';
   odlicz(abs);
   const lk = $('lk-k'); lk.textContent = (dd < 0 ? '−' : dd > 0 ? '+' : '') + zlc(abs) + ' rocznie'; lk.classList.toggle('drozej', dd > 0);
   // paragon
   const pr = $('pr'); pr.innerHTML = '';
   r.l.forEach(([a, b]) => {
-   const d = el('div', 'pl' + (/^Pyszne \/ Glovo rocznie|^Różnica rocznie: aplikacja/.test(a) ? ' sep' : ''));
+   const d = el('div', 'pl' + (/^Pyszne\.pl \/ Glovo rocznie|^Różnica rocznie: aplikacja/.test(a) ? ' sep' : ''));
    d.appendChild(el('span', 'l', a)); d.appendChild(el('span', 'f')); d.appendChild(el('span', 'r', b)); pr.appendChild(d);
   });
   const s = el('div', 'pl sep suma'); s.appendChild(el('span', 'l', r.sk)); s.appendChild(el('span', 'f')); s.appendChild(el('span', 'r', r.svt || zlg(r.sv))); pr.appendChild(s);
