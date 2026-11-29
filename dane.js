@@ -57,7 +57,7 @@ const ODCINKI=[
 {nr:34,id:'silownia',pa:'2026-12-14T19:00:00+01:00',nazwa:'Siłownia: gdzie karnet najtańszy?',tytul:'Siłownia: Zdrofit, Xtreme, Well Fitness, CityFit – gdzie karnet najtańszy?',typ:'koszt',kwota:1759.35,okres:'rok',podpis:'najtańszy karnet: CityFit z umową na rok, 8 treningów w miesiącu'},
 {nr:35,id:'drukarka',pa:'2026-12-15T19:00:00+01:00',nazwa:'Drukarka: tusz, tank czy laser?',tytul:'Drukarka: tusz, z tankiem czy laser? (290 zł)',typ:'koszt',kwota:290.18,okres:'rok',podpis:'za tusz do drukarki za 200 zł przy 50 stronach miesięcznie (tank: 3,20 zł)'},
 {nr:36,id:'wigilia',pa:'2026-12-16T19:00:00+01:00',nazwa:'Wigilia: gotować czy zamówić?',tytul:'Wigilia: gotować czy catering? (−304 zł)',typ:'roznica',kwota:303.91,okres:'Wigilia',podpis:'mniej za 7 potraw dla 4 osób ugotowanych w domu niż zestaw z dostawą'},
-{nr:37,id:'obnizka',pa:'2026-12-17T19:00:00+01:00',nazwa:'Prezent po świętach: taniej?',tytul:'Prezent: kupić teraz czy na wyprzedaży po świętach?',typ:'roznica',kwota:9,okres:'prezent za 200 zł',podpis:'średnio mniej po świętach – jeśli w ogóle stanieje (Deloitte 2021/22)'},
+{nr:37,id:'obnizka',pa:'2026-12-17T19:00:00+01:00',nazwa:'Prezent: teraz czy po świętach?',tytul:'Prezent: kupić teraz czy na wyprzedaży po świętach?'},
 {nr:38,id:'wyjazd',pa:'2026-12-18T19:00:00+01:00',nazwa:'Wyjazd zimą: przykręcić piec?',tytul:'Wyjazd na święta: przykręcić piec czy nie? (28 zł)',typ:'roznica',kwota:27.71,okres:'4 dni',podpis:'najwyżej mniej za gaz: dom z 21 na 16°C na 4 dni wyjazdu'}
 ];
 // ceny opon za sztukę [zimowe, letnie, całoroczne]: mediana oponeo.pl 15.11.2026 (N058b)
