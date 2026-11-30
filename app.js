@@ -90,12 +90,13 @@ function kalk(c){
  const fb=$('filmy'),fl=ODCINKI.filter(o=>o.id===c.id).sort((x,y)=>x.nr-y.nr);if(fb)fb.hidden=!fl.length;
  if(fb&&fl.length){fl.forEach(o=>{if(opub(o)){fb.appendChild(blokFilmu(o))}
    else fb.appendChild(el('div','soonl',wkrotce(o)))})}
- const asc=[...eps].sort((x,y)=>x-y),ktag=$('ktag');ktag.innerHTML='';
+ const asc=[...eps].sort((x,y)=>x-y),ktag=$('ktag');
+ if(!ktag.dataset.sig){ktag.innerHTML='';   // N226: znaczniki odcinków z budowy (data-sig) zostają – rysuje je nowy.js tylko przy zmianie stanu
  if(asc.length){ktag.appendChild(document.createTextNode('ODC. '));
   asc.forEach((n,i)=>{if(i>0)ktag.appendChild(document.createTextNode(i===asc.length-1?' i ':', '));ktag.appendChild(document.createTextNode('#'+n));
    const oo=ODCINKI.find(x=>x.nr===n);if(oo&&opub(oo))ktag.appendChild(playIcon(oo))});
   ktag.appendChild(document.createTextNode(' · '))}
- ktag.appendChild(document.createTextNode(CATS[c.cat]));
+ ktag.appendChild(document.createTextNode(CATS[c.cat]));}
  const box=$('cf');box.innerHTML='';
  c.in.forEach(x=>{const d=el('div','f');const id='f_'+x.id;const lb=el('label');lb.htmlFor=id;lb.appendChild(el('span',null,x.l));d.appendChild(lb);
   if(x.gdy)d.dataset.gdy=x.gdy;if(x.sek)d.classList.add('fsek');

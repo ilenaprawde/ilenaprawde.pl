@@ -1,0 +1,123 @@
+// Ile Naprawdę – SEO pod frazy z Google (N226). Jeden plik, dwie rzeczy:
+//  1) FRAZY – co zwykli ludzie wpisują w Google → która nasza strona ma na to odpowiadać. `node test_seo.js` sprawdza,
+//     czy słowa frazy są w tytule / H1 / opisie tej strony (bez upychania: jedna strona = jedno pytanie).
+//  2) SEO – tytuł (`st`), krótszy nagłówek strony (`h1`, gdy tytuł ma dopisek po pytaniu) i opis (`sd`) kalkulatora albo kategorii pod frazę. Wygrywa z `st`/`sd` z dane.js (nakłada to zbuduj.js
+//     zaraz po wczytaniu dane.js, więc H1, tytuł, opis, wyszukiwarka i sitemap wideo dostają to samo).
+//     `sd` jako FUNKCJA = opis z ŻYWYMI liczbami: liczony przy każdej budowie z przykładu kalkulatora (ILE.licz), więc po zmianie
+//     ceny prądu / paliwa opis w Google nie kłamie. Funkcja zwraca listę zdań – budowa bierze tyle zdań, ile mieści się w 155 znakach.
+//     Gdy funkcja nie znajdzie wiersza (ktoś zmienił pola kalkulatora) – budowa NIE pada: zostaje opis automatyczny + „UWAGA” w logu.
+// Zasady (docs/OPERACJE.md → „SEO: zasady”): tytuł ≤ 45 znaków (+ „ | Ile Naprawdę” = 60), pytanie tak, jak pyta człowiek;
+// opis ≤ 155 znaków i zaczyna się od odpowiedzi z kwotą; nazwy marek oficjalne (N217); rok w tytule tylko przy stronach sezonowych.
+(() => {
+const pl = (x, d) => Number(x).toLocaleString('pl-PL', d == null ? { maximumFractionDigits: 2 } : { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/ /g, ' ');
+// kwota: od 100 zł bez groszy („1712 zł”), poniżej z groszami („6,49 zł”); odstęp tysięcy dopiero od 10 000
+const zl = x => { x = Math.abs(Number(x)); const s = x >= 100 || Number.isInteger(x) ? String(Math.round(x)) : x.toFixed(2).replace('.', ','); const [a, d] = s.split(','); return (a.length > 4 ? a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : a) + (d ? ',' + d : '') + ' zł'; };
+const gr = x => Math.max(1, Math.round(Number(x) * 100)) + ' gr';
+const razy = n => (n === 1 ? 'raz' : pl(n) + ' razy');
+const bezNawiasu = s => String(s).replace(/\s*\([^)]*\)/g, '').trim();
+const k00 = s => String(s).replace(/,00(?= zł)/, '');   // „20,00 zł” → „20 zł”
+const minus = s => String(s).replace(/^[−+-]\s*/, '');
+
+// x: { v (wartości pól przykładu), r (wynik: l = wiersze, sk, sv, svt), w(etykieta|RegExp) → wartość wiersza, wiersz(…) → [etykieta, wartość] }
+const SEO = {
+ // ---------- Prąd ----------
+ czuwanie: { st: 'Ile prądu zużywa tryb czuwania telewizora?',
+  sd: x => [`Sprzęt w trybie czuwania (${pl(x.v.w)} W, np. nowy telewizor) zużywa ${x.w('Zużycie w roku')} prądu rocznie – ${zl(x.r.sv)}.`, `Starszy sprzęt (10 W): ok. ${zl(Math.round(10 * 8.76 * x.v.p * x.v.n))} rocznie.`, 'Wpisz moc z instrukcji.'] },
+ czajnik: { st: 'Ile prądu zużywa czajnik? Koszt gotowania', h1: 'Ile prądu zużywa czajnik?',
+  sd: x => [`Zagotowanie ${pl(x.v.l)} l wody w czajniku zużywa ${x.w('Energia na raz')} prądu – to ${gr(x.r.sv / 365 / x.v.d)}.`, `${razy(x.v.d).replace(/^r/, 'R')} dziennie to ${zl(x.r.sv)} rocznie.`, 'Wpisz, ile wody gotujesz.'] },
+ urzadzenie: { sd: x => ['Kalkulator zużycia prądu: wpisz moc urządzenia w watach i czas pracy.', `Przykład: ${pl(x.v.w)} W przez ${x.v.h < 1 ? Math.round(x.v.h * 60) + ' minut' : pl(x.v.h) + ' godz.'} dziennie kosztuje ${zl(x.r.sv)} rocznie.`] },
+ pralka: { st: 'Ile kosztuje jedno pranie? Prąd i woda', h1: 'Ile kosztuje jedno pranie?',
+  sd: x => [`Jedno pranie w pralce kosztuje ${x.w('Jedno pranie')}: ${x.w('Prąd na pranie')} prąd i ${x.w('Woda na pranie')} woda.`, `Pranie ${razy(x.v.tyg)} w tygodniu to ${zl(x.r.sv)} rocznie.`, 'Wpisz zużycie z etykiety swojej pralki.'] },
+ suszarka: { st: 'Ile prądu zużywa suszarka do ubrań? Koszt', h1: 'Ile prądu zużywa suszarka do ubrań?',
+  sd: x => [`Suszarka do ubrań z pompą ciepła zużywa ${pl(x.v.e)} kWh prądu na jedno suszenie – ${x.w('Suszarka: 1 suszenie')}.`, `Suszenie ${razy(x.v.tyg)} w tygodniu: ${zl(x.r.sv)} rocznie.`, 'Sprawdź, czy zakup się zwróci.'] },
+ g12: { sd: x => [`G11 czy G12? Przy ${pl(x.v.k)} kWh rocznie i ${pl(x.v.pr)}% prądu w tańszych godzinach: G11 ${x.w('Koszt w G11')}, G12 ${x.w('Koszt w G12')}.`, `G12 opłaca się od ${x.w('G12 opłaca się od').replace(/\s+%/, '%')} zużycia w nocy i po południu.`] },
+ led: { sd: x => [`Żarówka LED ${pl(x.v.b)} W zamiast zwykłej ${pl(x.v.a)} W: ${x.w('LED rocznie')} zamiast ${x.w('Stara żarówka rocznie')} za prąd rocznie (${pl(x.v.h)} godz. dziennie).`, `Zakup za ${zl(x.v.c)} zwraca się po ${x.w('Zwrot zakupu LED')}`] },
+ lodowka: { st: 'Ile prądu zużywa lodówka? Stara czy nowa', h1: 'Ile prądu zużywa lodówka?',
+  sd: x => [`Nowa lodówka (${pl(x.v.b)} kWh rocznie) zużywa prądu za ${x.w('Nowa rocznie')}, stara (${pl(x.v.a)} kWh) – za ${x.w('Stara rocznie')} rocznie.`, `Wymiana zwraca się po ${x.w('Zwrot zakupu')}.`, 'Wpisz zużycie z etykiety.'] },
+ telefon: { sd: x => [`Jedno ładowanie telefonu (bateria ${pl(x.v.mah)} mAh) kosztuje ok. ${gr(x.r.sv / 365 / x.v.d)} – ${zl(x.r.sv)} rocznie${x.v.d === 1 ? ' przy codziennym ładowaniu' : ''}.`, 'Wpisz pojemność swojej baterii i cenę prądu.'] },
+ lampki: { st: 'Ile prądu zużywają lampki choinkowe? Koszt', h1: 'Ile prądu zużywają lampki choinkowe?',
+  sd: x => [`Lampki choinkowe ${(/\(.*\)/.exec(x.wiersz(/^Lampki/)[0]) || [''])[0]} przez ${pl(x.v.d)} dni zużyją ${x.w(/^RAZEM: zużycie/)} prądu – ${zl(x.r.sv)}.`, `Przy ${pl(x.v.x)} godzinach dziennie: ${x.w(/^Gdyby wszystkie/)}.`, 'Wpisz moc swoich lampek.'] },
+ airfryer: { st: 'Airfryer czy piekarnik – zużycie prądu w zł',
+  sd: x => [`Porcja z airfryera to ${x.w('Porcja w airfryerze')} prądu, z piekarnika ${x.w('Porcja w piekarniku')}.`, `Pieczenie ${razy(x.v.n)} w tygodniu: airfryer ${x.w('Airfryer rocznie')} rocznie, piekarnik ${x.w('Piekarnik rocznie')}.`, 'Wpisz zużycie swojego sprzętu.'] },
+ // ---------- Ogrzewanie i dom ----------
+ ogrzewanie: { sd: x => { const w = x.r.l.filter(l => / rocznie$/.test(l[0])).map(l => [l[0].replace(/ rocznie$/, '').toLowerCase(), window.ILE.num(l[1])]).sort((a, b) => a[1] - b[1]);
+   if (w.length < 3) throw new Error('brak wierszy „… rocznie”');
+   return [`Ogrzewanie domu (${pl(x.v.q)} kWh ciepła rocznie): ${w.map(l => `${l[0]} ${zl(l[1])}`).join(', ')}.`, 'Wpisz swoje ceny.']; } },
+ stopien: { st: '1 stopień mniej: ile taniej za ogrzewanie?',
+  sd: x => [`Każdy 1°C mniej w domu to ok. ${pl(x.v.pr)}% niższy rachunek za ogrzewanie: ${x.w('Zmiana kosztu za 1°C')} przy ${zl(x.v.k)} rocznie.`, `Z ${pl(x.v.tn)} na ${pl(x.v.tp)}°C: ${minus(x.r.svt)} za sezon.`, 'Wpisz swój rachunek.'] },
+ // ---------- Auto i podróże ----------
+ 'sto-km': { st: 'Ile kosztuje 100 km jazdy autem? Koszt paliwa', h1: 'Ile kosztuje 100 km jazdy autem?',
+  sd: x => [`100 km przy spalaniu ${pl(x.v.sp)} l i benzynie po ${zl(x.v.pb)} za litr kosztuje ${x.w('Na 100 km')} – ${gr(window.ILE.num(x.w('Na 1 km')))} za kilometr.`, `Przy ${pl(x.v.km)} km rocznie: ${zl(x.r.sv)}.`, 'Wpisz swoje spalanie.'] },
+ tankowanie: { sd: x => [`Pełny bak ${pl(x.v.l)} l (${x.w('Paliwo').toLowerCase()}) kosztuje dziś ${zl(x.r.sv)}.`, `Średnio w Polsce za litr: benzyna 95 ${zl(x.v.pb)}, diesel ${zl(x.v.on)}, LPG ${zl(x.v.lpg)}.`, 'Ceny sprawdzamy codziennie.'] },
+ dojazd: { st: 'Ile kosztuje dojazd do pracy autem? Paliwo', h1: 'Ile kosztuje dojazd do pracy autem?',
+  sd: x => [`Dojazd autem ${pl(x.v.km)} km w jedną stronę (${pl(x.v.k)} × dziennie) kosztuje ${x.w('Dziennie')} dziennie, ${x.w('Miesięcznie')} miesięcznie i ${zl(x.r.sv)} rocznie – samo paliwo.`, 'Wpisz swoją trasę.'] },
+ lpg: { st: 'Czy instalacja LPG się opłaca? Kiedy zwrot', h1: 'Czy instalacja LPG się opłaca?',
+  sd: x => [`LPG zamiast benzyny przy ${pl(x.v.km)} km rocznie: ${x.w('LPG rocznie')} zamiast ${x.w('Benzyna rocznie')} za paliwo.`, `Instalacja za ${zl(x.v.c)} zwraca się po ${x.w('Zwrot instalacji')}`, 'Wpisz swoje spalanie i ceny.'] },
+ opony: { st: 'Opony całoroczne czy zimowe: co taniej?',
+  sd: x => { const c = x.wiersz(/^Całoroczne \(/); return [`Opony przez ${(/\((.*)\)/.exec(c[0]) || [, ''])[1]} przy ${pl(x.v.km)} km rocznie: całoroczne ${c[1]}, dwa komplety (zimowe i letnie) z wymianami ${x.w(/^Dwa komplety razem/)}.`, 'Liczymy tylko koszty.']; } },
+ 'auto-czy-bilet': { sd: x => [`Auto w mieście (${pl(x.v.km)} km miesięcznie, paliwo i parkowanie): ${x.w('Auto miesięcznie')}. Bilet miesięczny: ${x.w('Bilet miesięcznie')}.`, `Różnica: ${zl(x.r.sv)} rocznie.`, 'Wpisz swoje koszty.'] },
+ podroz: { sd: x => [`Podróż ${pl(x.v.km)} km${x.v.tz ? ' tam i z powrotem' : ''} dla ${pl(x.v.dd + x.v.dz)} osób: auto ${x.w('Auto: paliwo i opłaty')}, pociąg od ${x.w(/^Pociąg wolniejszy/)}, autobus ${x.w(/^Autobus/)}.`, 'Wpisz ceny swoich biletów.'] },
+ // ---------- Zakupy, paczki, apteka ----------
+ paczki: { st: 'Ile kosztuje paczka? Paczkomat InPost, kurier',
+  sd: x => { const w = x.r.l.filter(l => /zł$/.test(l[1]) && !/^Różnica/.test(l[0])); if (w.length < 4) throw new Error('za mało opcji');
+   return [`Paczka ${pl(x.v.w)} kg: ${w.slice(0, 4).map(l => `${bezNawiasu(l[0])} ${k00(l[1])}`).join(', ')}.`, 'Wpisz wagę i wysokość kartonu.']; } },
+ 'allegro-smart': { st: 'Czy Allegro Smart! się opłaca? Od ilu paczek', h1: 'Czy Allegro Smart! się opłaca?',
+  sd: x => [`Allegro Smart! na rok kosztuje ${zl(x.v.r)} i zwraca się od ${x.w('Roczny zwraca się od paczki nr')}. paczki w roku (dostawa bez Smart!: ${zl(x.v.k)})`, 'Wpisz, ile paczek zamawiasz, i sprawdź swój wynik.'] },
+ dostawa: { sd: x => [`Brakuje ${x.w('Brakuje do progu')} do darmowej dostawy, a kurier kosztuje ${zl(x.v.d)}?`, `Dorzucając do koszyka, wydasz ${x.w('Z dorzuceniem (bez dostawy)')} zamiast ${x.w('Bez dorzucania (z dostawą)')}.`, 'Sprawdź swój koszyk.'] },
+ obnizka: { sd: x => [`Sklep pisze −${Math.round((1 - x.v.pp / x.v.pr) * 100)}% (${zl(x.v.pr)} → ${zl(x.v.pp)}).`, `Ale najniższa cena z 30 dni to ${zl(x.v.pn)} – prawdziwy rabat to −${pl(Math.round((1 - x.v.pp / x.v.pn) * 1000) / 10)}%.`, 'Wpisz trzy ceny i sprawdź swoją promocję.'] },
+ gwarancja: { sd: x => { const o = x.wiersz(/^Płacisz za:/)[0].split(': ')[1]; return [`Przedłużona gwarancja na sprzęt za ${zl(x.v.c)}: ${zl(x.v.kw || x.v.c * x.v.p / 100)} za ${o}, czyli ${x.w('Za rok dodatkowej ochrony')} za rok ochrony.`, 'Sprawdź, po ilu naprawach to się zwraca.']; } },
+ bnpl: { sd: x => ['Allegro Pay, PayPo, BLIK Płacę Później: spłata w terminie zwykle nic nie kosztuje.', `${pl(x.v.dn)} dni spóźnienia przy ${zl(x.v.kw)}: ${x.r.svt} odsetek.`, 'Sprawdź też koszt rat.'] },
+ pizza: { sd: x => [`To samo zamówienie pizzy: Pyszne.pl ${x.w('Pyszne.pl / Glovo: jedno zamówienie')}, aplikacja sieci ${x.w('Aplikacja sieci: jedno zamówienie')}, zrobione w domu ${x.w('W domu: jedno zamówienie')}.`, 'Wpisz ceny ze swojego koszyka.'] },
+ opakowanie: { sd: x => { const w = x.r.l.filter(l => /: cena za sztukę$/.test(l[0])); if (w.length < 2) throw new Error('brak cen za sztukę');
+   return [`${w.slice(0, 2).map(l => `${l[0].split(':')[0]}: ${l[1]} za sztukę`).join(', ')}.`, 'Porównaj cenę za sztukę, kg lub litr i zobacz, ile zostaje rocznie.']; } },
+ 'lek-dawka': { sd: x => { const w = x.r.l.filter(l => /: za 1 szt\.$/.test(l[0])); if (w.length < 2) throw new Error('brak cen za sztukę');
+   return [`Ten sam lek, różna cena za tabletkę: ${w.map(l => `${l[0].split(':')[0]} ${l[1]}`).join(', ')}.`, 'Wpisz ceny i liczbę sztuk ze swojej apteki.']; } },
+ zamiennik: { sd: x => [`Zamiennik leku z tą samą substancją i dawką: ${zl(x.v.z)} zamiast ${zl(x.v.m)} – taniej o ${x.w('Taniej o')}.`, 'Wpisz ceny ze swojej apteki i zobacz, ile zostaje rocznie.'] },
+ // ---------- Abonamenty i serwisy ----------
+ streaming: { sd: x => { const s = x.c.in.filter(p => p.id && x.v[p.id] > 0 && /zł\/mies/.test(p.u || '')).map(p => `${p.l} ${zl(x.v[p.id])}`); if (s.length < 2) throw new Error('za mało serwisów');
+   return [`${s.join(', ')} – wszystkie naraz to ${x.w('Wszystko naraz: rocznie')} rocznie.`, `Jeden serwis naraz, po kolei: ${x.w('Po kolei: rocznie')}.`, 'Wpisz swoje plany.']; } },
+ abonament: { sd: x => { const w = x.r.l.filter(l => /^Koszt oferty /.test(l[0])); if (w.length < 2) throw new Error('brak dwóch ofert');
+   return [`Abonament na telefon: ${w.map(l => `${l[0].replace(/^Koszt oferty /, '')} ${k00(l[1])}`).join(', ')}.`, 'Porównaj dwie oferty razem z opłatą za aktywację.']; } },
+ choinka: { sd: x => { const z = x.wiersz(/^Żywa przez/); return [`Żywa choinka za ${zl(x.v.z)} co roku kosztuje ${z[1]} ${z[0].replace(/^Żywa /, '')}.`, `Sztuczna za ${zl(x.v.s)} zwraca się po ${x.w('Sztuczna zwraca się po')}.`, 'Wpisz swoje ceny.']; } },
+ // ---------- Sezon: święta i Nowy Rok (rok w tytule – test_seo.js przypomni, gdy rok minie) ----------
+ karp: { st: 'Karp 2026: cały czy filet – ile za kg mięsa?' },
+ wigilia: { st: 'Ile kosztuje Wigilia 2026? Dom czy catering' },
+ sylwester: { st: 'Sylwester 2026: klub czy bal – ile na osobę?' },
+};
+// kategorie (id z KATEGORIE w dane.js): tylko to, co zmieniamy pod sezon
+const SEO_KAT = {
+ 'swieta-i-okazje': { st: 'Święta 2026: ile kosztuje Wigilia i choinka?' },
+};
+
+// 25 fraz: [fraza z Google, adres strony]. Kolejność = ważność w sezonie zimowym.
+const FRAZY = [
+ ['płaca minimalna 2027 na rękę', '/kalkulatory/pensja-netto/'],
+ ['abonament RTV 2027', '/kalkulatory/abonament-rtv/'],
+ ['ile kosztuje wigilia 2026', '/kalkulatory/wigilia/'],
+ ['karp cena za kg 2026', '/kalkulatory/karp/'],
+ ['sylwester 2026 ile kosztuje bal', '/kalkulatory/sylwester/'],
+ ['ile kosztują fajerwerki', '/kalkulatory/fajerwerki/'],
+ ['ile prądu zużywają lampki choinkowe', '/kalkulatory/lampki/'],
+ ['choinka żywa czy sztuczna', '/kalkulatory/choinka/'],
+ ['ile kosztuje paczka InPost', '/kalkulatory/paczki/'],
+ ['ile prądu zużywa czajnik', '/kalkulatory/czajnik/'],
+ ['ile prądu zużywa telewizor w trybie czuwania', '/kalkulatory/czuwanie/'],
+ ['ile prądu zużywa lodówka', '/kalkulatory/lodowka/'],
+ ['ile kosztuje jedno pranie w pralce', '/kalkulatory/pralka/'],
+ ['ile prądu zużywa suszarka do ubrań', '/kalkulatory/suszarka/'],
+ ['kalkulator zużycia prądu', '/kalkulatory/urzadzenie/'],
+ ['G11 czy G12', '/kalkulatory/g12/'],
+ ['airfryer czy piekarnik zużycie prądu', '/kalkulatory/airfryer/'],
+ ['ile kosztuje ładowanie telefonu', '/kalkulatory/telefon/'],
+ ['najtańsze ogrzewanie domu', '/kalkulatory/ogrzewanie/'],
+ ['ile oszczędza 1 stopień mniej ogrzewanie', '/kalkulatory/stopien/'],
+ ['ile kosztuje 100 km benzyną', '/kalkulatory/sto-km/'],
+ ['ile kosztuje tankowanie do pełna', '/kalkulatory/tankowanie/'],
+ ['czy LPG się opłaca', '/kalkulatory/lpg/'],
+ ['opony całoroczne czy zimowe', '/kalkulatory/opony/'],
+ ['czy Allegro Smart się opłaca', '/kalkulatory/allegro-smart/'],
+];
+
+const api = { SEO, SEO_KAT, FRAZY, zl };
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})();

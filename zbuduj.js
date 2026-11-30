@@ -2,6 +2,7 @@
 // Ile Naprawdę – generator statycznych stron z dane.js. Uruchom w katalogu repo:  node zbuduj.js
 // Tworzy: index.html, 404.html, kalkulatory/<id>/index.html, <nr>/index.html (krótkie adresy odcinków), sitemap.xml, robots.txt.
 // Nie ruszaj tych plików ręcznie – edytuj dane.js (KALK, ODCINKI) i uruchom generator ponownie.
+// SEO (N226): tytuły/opisy pod frazy z Google – seo_frazy.js; po budowie: node test_seo.js (tytuły, opisy, canonical, sitemap, JSON-LD, linki, frazy).
 const fs = require('fs');
 const path = require('path');
 global.window = {};
@@ -9,6 +10,30 @@ require('./dane.js');
 const { KALK, ODCINKI, CATS, KATEGORIE } = window.ILE;
 // N219: każdy kalkulator ma kategorię główną (KATALOG w dane.js) – bez niej strona się nie zbuduje
 { const bez = KALK.filter(c => !(c.cat >= 0) || !c.haslo || !c.ik); if (bez.length) throw new Error('Kalkulator bez wpisu w KATALOG (dane.js): ' + bez.map(c => c.id).join(', ')); }
+// N226: SEO pod frazy z Google – tytuły (st) i opisy (sd) z seo_frazy.js nakładamy na KALK/KATEGORIE od razu po wczytaniu dane.js,
+// więc tytuł, H1, opis, wyszukiwarka i sitemap wideo dostają to samo. Opis-funkcja = żywe liczby z przykładu (ILE.licz);
+// gdy nie znajdzie wiersza (zmienione pola kalkulatora), budowa nie pada: zostaje opis z dane.js / automatyczny + UWAGA w logu.
+const SEOF = require('./seo_frazy.js');
+{
+  for (const [id, s] of Object.entries(SEOF.SEO)) {
+    const c = KALK.find(k => k.id === id);
+    if (!c) { console.log(`UWAGA seo_frazy.js: nie ma kalkulatora „${id}”`); continue; }
+    if (s.st) c.st = s.st;
+    if (s.h1) c.h1 = s.h1;
+    if (typeof s.sd !== 'function') { if (s.sd) c.sd = s.sd; continue; }
+    try {
+      const { v, r } = window.ILE.licz(c);
+      const wiersz = e => { const l = r.l.find(l => (e instanceof RegExp ? e.test(l[0]) : l[0] === e)); if (!l) throw new Error(`brak wiersza „${e}”`); return [l[0], String(l[1]).replace(/,00(?= zł)/, '')]; };
+      const zd = s.sd({ c, v, r, wiersz, w: e => wiersz(e)[1] }).map(z => (/[.!?]$/.test(z) ? z : z + '.'));
+      let o = '';
+      for (const z of zd) { const n = (o + ' ' + z).trim(); if (n.length > 155) break; o = n; }
+      if (!o) throw new Error('pierwsze zdanie ma ponad 155 znaków');
+      if (/undefined|NaN|null|Infinity/.test(o)) throw new Error('pusta liczba: ' + o);
+      c.sd = o;
+    } catch (e) { console.log(`UWAGA seo_frazy.js: opis „${id}” – ${e.message}; zostaje opis ${c.sd ? 'z dane.js' : 'automatyczny'}`); }
+  }
+  for (const [id, s] of Object.entries(SEOF.SEO_KAT)) { const k = KATEGORIE.find(x => x.id === id); if (k) Object.assign(k, s); else console.log(`UWAGA seo_frazy.js: nie ma kategorii „${id}”`); }
+}
 const katDla = c => KATEGORIE[c.cat];
 const katUrl = k => `/kategoria/${k.id}/`;
 
@@ -198,9 +223,14 @@ const wyniki = [];
 const zapisz = (p, t) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); wyniki.push(p); };
 
 // ---------- strona główna ----------
-const homeDesc = 'Ile Naprawdę – kalkulatory codziennych kosztów: prąd, apteka, auto, ogrzewanie. Wzór i źródło przy każdym rachunku.';
+const homeDesc = 'Ile naprawdę kosztuje prąd, ogrzewanie, auto, zakupy i abonamenty? Proste kalkulatory: wynik w zł, wzór i źródło. Ceny sprawdzamy co tydzień.';
+// N226: dane strukturalne strony głównej – kto to jest (WebSite + Organization z profilami kanału); bez SearchAction (Google wycofał pole wyszukiwania w wynikach)
+const homeLd = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': ORIGIN + '/#strona', url: ORIGIN + '/', name: 'Ile Naprawdę', alternateName: 'ilenaprawde.pl', inLanguage: 'pl-PL', description: homeDesc, publisher: { '@id': ORIGIN + '/#kanal' } },
+  { '@type': 'Organization', '@id': ORIGIN + '/#kanal', name: 'Ile Naprawdę', url: ORIGIN + '/', logo: ORIGIN + '/img/app/ikona-512.png',
+    sameAs: ['https://www.youtube.com/@ilenaprawde', 'https://www.tiktok.com/@ilenaprawde', 'https://www.facebook.com/ilenaprawde'] }] };
 const linki = KALK.map(c => `<li><a href="/kalkulatory/${c.id}/">${esc(c.t)}</a></li>`).join('\n');
-zapisz('index.html', head({ title: 'Ile Naprawdę – kalkulatory codziennych kosztów', desc: homeDesc, canonical: ORIGIN + '/' }) + `
+zapisz('index.html', head({ title: 'Ile Naprawdę – kalkulatory codziennych kosztów', desc: homeDesc, canonical: ORIGIN + '/', ld: homeLd }) + `
 <body data-strona="home">
 <main class="wrap">
 ${brand}
@@ -317,8 +347,8 @@ ODCINKI.filter(o => !o.plan).forEach(o => {   // zapowiedzi (plan:true) nie maj�
 });
 
 // ---------- porównywarka abonamentów: /abonamenty/ (+ krótki adres /abonament) ----------
-const abDesc = 'Abonament na telefon: ile naprawdę przez 2 lata? Porównanie najtańszych abonamentów Play, Virgin Mobile, Orange, nju, Plus, Plush, T-Mobile i Red Bull Mobile. Ceny z oficjalnych stron, sprawdzane codziennie.';
-zapisz('abonamenty/index.html', head({ title: 'Abonament na telefon: ile naprawdę przez 2 lata? – Ile Naprawdę', desc: abDesc, canonical: ORIGIN + '/abonamenty/' }) + `
+const abDesc = 'Najtańszy abonament na telefon: ile zapłacisz przez 2 lata w Play, Orange, T-Mobile, Plus, nju i Virgin Mobile. Ceny z oficjalnych stron, codziennie.';   // N226: ≤ 155 znaków
+zapisz('abonamenty/index.html', head({ title: 'Najtańszy abonament na telefon: koszt 2 lat | Ile Naprawdę', desc: abDesc, canonical: ORIGIN + '/abonamenty/' }) + `
 <body data-strona="abonamenty" class="cmp">
 <main class="wrap">
 ${brand}
@@ -400,8 +430,8 @@ ${s.promocje.map(p => karta(p, s.id)).join('\n')}
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Promocje na pizzę dziś', item: PZ_URL }] },
     { '@type': 'FAQPage', mainEntity: PZ_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
-  const pzDesc = "Promocje na pizzę dziś w Domino's i T-Pizza (dawna Telepizza): ceny, terminy, „tylko aplikacja”, „z kodem”. Z regulaminów sieci, sprawdzane codziennie rano.";
-  zapisz('promocje-pizza/index.html', head({ title: "Promocje na pizzę dziś – Domino's i T-Pizza (dawna Telepizza) | Ile Naprawdę", desc: pzDesc, canonical: PZ_URL, ld }) + `
+  const pzDesc = "Promocje na pizzę dziś w Domino's i T-Pizza (dawna Telepizza): ceny, terminy, „tylko aplikacja”, „z kodem”. Z regulaminów sieci, sprawdzane codziennie.";   // N226: ≤ 155 znaków
+  zapisz('promocje-pizza/index.html', head({ title: "Promocje na pizzę dziś: Domino's i T-Pizza | Ile Naprawdę", desc: pzDesc, canonical: PZ_URL, ld }) + `
 <body data-strona="pizza" class="pzpage">
 <main class="wrap">
 ${brand}
@@ -451,6 +481,7 @@ const awatar = (n, alt = '') => `<picture><source type="image/webp" srcset="/img
 const MENU = `<nav class="pmenu" aria-label="Menu"><a href="/ceny/">Ceny dziś</a><a href="/oszczednosci/">Oszczędności</a><a href="/okazje/">Okazje</a><a href="/tydzien/">Tygodnik</a><a href="/kalkulatory/">Kategorie</a></nav>`;   // N215
 const STOPKA_PROBA = `${MENU}<footer class="pstop">${awatar(56)}<p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> · <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebook</a> · <a href="/odcinki/">Wszystkie odcinki</a></p></footer>`;
 // N164: k = wersja niska (kalkulatory i inne podstrony), stop = słowo, na którym się zatrzymuje (bw kalkulatora), baza = '/proba' na próbie
+// N226: na stronie głównej (bez k) hasło banera jest nagłówkiem H1 strony („Ile naprawdę kosztuje codzienne życie?”) – wygląd bez zmian (klasa .bh1)
 const banerPremium = ({ kalk = null, k = !!kalk, stop = null, baza = '', staly = null } = {}) => {
   // N214b: staly = [tekst, wyróżnione] – nagłówek dopasowany do strony, bez przewijanych haseł (np. /oszczednosci/, /okazje/)
   if (staly) return `<header class="ban k" id="ban"><a class="bback" href="${baza}/">← Start</a><div class="bin">
@@ -462,7 +493,7 @@ const banerPremium = ({ kalk = null, k = !!kalk, stop = null, baza = '', staly =
   const dane = JSON.stringify({ L, stop }).replace(/</g, '\\u003c');
   return `<header class="ban${k ? ' k' : ''}" id="ban">${k ? `<a class="bback" href="${baza}/">← Start</a>` : ''}<div class="bin">
 <a class="ey" href="${baza}/">${awatar(k ? 28 : 80)}<span>ILE NAPRAWDĘ</span></a>
-<p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>${esc(stop || L[0])}</span></span></span></p>
+<${k ? 'p' : 'h1'} class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>${esc(stop || L[0])}</span></span></span></${k ? 'p' : 'h1'}>
 ${k ? '' : '<p class="bsub">Codziennie liczę. Ze wzorem i źródłem.</p>'}</div></header>
 <script>(function(){var D=${dane},box=document.getElementById('box'),w=document.getElementById('bw'),ban=document.getElementById('ban'),
 ruch=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -538,6 +569,15 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
   const CENY = SC.pozycje(window.ILE, CENY_D, SPRAWDZONE, DZIS_C);
   CENY.uwagi.forEach(u => console.log('UWAGA: ' + u));
   const KALK_ZM = SC.kalkZmiany(window.ILE, CENY.P, DZIS_C);
+  // N226: znaczniki odcinków („Odc. #2” z ikoną YouTube) od razu w HTML – wcześniej dopisywał je dopiero JS i przesuwał wynik w dół (CLS).
+  // data-sig = lista odcinków ze stanem (y = opublikowany, w = wkrótce); nowy.js przerysowuje tylko, gdy stan w przeglądarce jest inny.
+  const ktagHtml = c => {
+    const eps = ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).sort((a, b) => a.nr - b.nr);
+    const sig = eps.map(o => o.nr + (opubB(o) ? 'y' : 'w')).join(',');
+    return `<p class="ktag" id="ktag" data-sig="${sig}"${eps.length ? '' : ' hidden'}>${eps.map(o => opubB(o)
+      ? `<a class="ytl" href="https://youtube.com/shorts/${o.yt}" target="_blank" rel="noopener" aria-label="Odcinek #${o.nr} na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #${o.nr}</span></a>`
+      : `<span class="ytw">Odc. #${o.nr} wkrótce</span>`).join('')}</p>`;
+  };
   KALK.forEach(c => {
     const stary = fs.readFileSync(`kalkulatory/${c.id}/index.html`, 'utf8'), seo = seoKalk(c), PR = prerender(c, { I: window.ILE, opub: o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now()), baza: BAZA });   // N185
     const lk = c.lk ? `<a class="cta" href="${BAZA}${c.lk[0]}">${esc(c.lk[1])}</a>` : '';
@@ -549,7 +589,7 @@ ${banerPremium({ kalk: c, baza: BAZA })}
  <div class="dzial">${ikona(c.cat, c.id)}<nav class="okr" aria-label="Jesteś tutaj"><a href="${BAZA}/">Start</a> › <a href="${BAZA}${katUrl(katDla(c))}">${esc(katDla(c).nazwa)}</a></nav></div>
  <h1 id="h1">${esc(c.h1 || c.st || c.t)}</h1>
  <p class="pyt">${esc(c.i)}</p>
- <p class="ktag" id="ktag"></p>
+ ${ktagHtml(c)}
  <div class="wynik" id="wynik" aria-live="polite">${PR.zd}
   <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
@@ -718,7 +758,7 @@ ${analityka}
   {
     const n = KALK.filter(c => !c.bezListy).length;
     const tytul = 'Kalkulatory: prąd, dom, zakupy, auto | Ile Naprawdę';
-    const opis = `${ileKalk(n)} codziennych kosztów w ${KATEGORIE.length} kategoriach: prąd, ogrzewanie, zakupy, apteka, abonamenty, paczki, auto, święta, pensja i podatki. Wynik w zł, wzór i źródło.`;
+    const opis = `${ileKalk(n)} codziennych kosztów: prąd, ogrzewanie, zakupy, apteka, abonamenty, paczki, auto, święta, pensja i podatki. Wynik w zł, wzór i źródło.`;
     const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Kalkulatory', item: ORIGIN + '/kalkulatory/' }] }] };
     zapisz(cel('kalkulatory/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/kalkulatory/', ld })) + `
@@ -1057,7 +1097,10 @@ zapisz('panel/index.html', `<!doctype html><html lang="pl"><head><meta charset="
 // ---------- sitemap.xml + robots.txt ----------
 // lastmod: data ostatniej zmiany danego kalkulatora (git blame jego wpisu w dane.js), nie dzisiejsza dla wszystkich
 const dzis = dataPL(Date.now());
-const kurls = KALK.map(c => { const u = `${ORIGIN}/kalkulatory/${c.id}/`; return [u, lastmodKalk(c, u) || staraMapa[u] || dzis]; });
+// N226: zmiana tytułu/opisu w seo_frazy.js też zmienia stronę kalkulatora → lastmod = data ostatniej zmiany tego pliku
+// (niezatwierdzona zmiana = dziś; w płytkim klonie data commitu nic nie mówi – zostaje poprzedni lastmod)
+const seoZm = (() => { try { if (execFileSync('git', ['status', '--porcelain', '--', 'seo_frazy.js'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()) return dzis; } catch (e) {} return PLYTKI ? null : plikData('seo_frazy.js'); })();
+const kurls = KALK.map(c => { const u = `${ORIGIN}/kalkulatory/${c.id}/`, d = lastmodKalk(c, u) || staraMapa[u] || dzis; return [u, SEOF.SEO[c.id] && seoZm && seoZm > d ? seoZm : d]; });
 const naj = kurls.map(x => x[1]).sort().pop();
 const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/promocje_pizza.json']]
   .map(([p, f]) => { const u = ORIGIN + p; return [u, (PLYTKI ? null : plikData(f)) || staraMapa[u] || dzis]; });

@@ -1,23 +1,26 @@
 {
- "_info": "N194: blok „Na [miesiąc]” pod wyszukiwarką na stronie głównej. Zmieniasz bez kodu: sezony.<MM> (albo <RRRR-MM> – ma pierwszeństwo) = tytuł + lista id kalkulatorów (z dane.js), kolejność = kolejność kafelków (2–6). Brak wpisu na bieżący miesiąc → „domyslny”. Strona przebudowuje się codziennie ok. 6:20 PL (workflow przebudowa), więc nowy miesiąc zmienia blok sam; po zmianie pliku: node zbuduj.js i push. Od 28.11.2026 w listopadzie pokazujemy już blok „Na grudzień” (wpis „11”).",
+ "_info": "N194: blok „Na [miesiąc]” pod wyszukiwarką na stronie głównej. Zmieniasz bez kodu: sezony.<MM> (albo <RRRR-MM> – ma pierwszeństwo) = tytuł + lista id kalkulatorów (z dane.js), kolejność = kolejność kafelków (2–6). Brak wpisu na bieżący miesiąc → „domyslny”. Strona przebudowuje się codziennie ok. 6:20 PL (workflow przebudowa), więc nowy miesiąc zmienia blok sam; po zmianie pliku: node zbuduj.js i push. Od 28.11.2026 w listopadzie pokazujemy już blok „Na grudzień” (wpis „11”). N226: grudzień = strony świąteczne (Wigilia, karp, paczka, prąd w święta, choinka, sylwester), styczeń = zmiany od 1.01 (płaca minimalna, abonament RTV, opłata mocowa, renta wdowia, akcyza, papierosy) – linki z głównej pomagają Google znaleźć strony sezonowe z wyprzedzeniem.",
  "sezony": {
   "12": {
    "tytul": "Na grudzień",
    "kalkulatory": [
-    "lampki",
+    "wigilia",
+    "karp",
+    "paczki",
+    "prad-swieta",
     "choinka",
-    "obnizka",
-    "cena-jednostkowa",
-    "promocja-start"
+    "sylwester"
    ]
   },
   "01": {
    "tytul": "Na styczeń",
    "kalkulatory": [
-    "lodowka",
-    "dojazd",
-    "sto-km",
-    "abonament"
+    "pensja-netto",
+    "abonament-rtv",
+    "oplata-mocowa",
+    "renta-wdowia",
+    "akcyza-alkohol",
+    "papierosy"
    ]
   },
   "02": {
@@ -32,11 +35,12 @@
   "11": {
    "tytul": "Na grudzień",
    "kalkulatory": [
-    "lampki",
+    "wigilia",
+    "karp",
+    "paczki",
+    "prad-swieta",
     "choinka",
-    "obnizka",
-    "cena-jednostkowa",
-    "promocja-start"
+    "sylwester"
    ]
   }
  },

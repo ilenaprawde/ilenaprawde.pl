@@ -48,11 +48,14 @@
   anim = requestAnimationFrame(krok);
  }
 
+ // N226: nie przepisuj tekstu, który już jest w HTML z budowy – ponowne wstawienie tego samego akapitu przeglądarka liczy jako
+ // nowe „największe malowanie” (LCP) dopiero po wczytaniu skryptów
+ const ust = (e, t) => { if (e && e.textContent !== t) e.textContent = t; };
  function rysuj(r, v) {
   // zdanie
   const z = I.zdanie(c, r, v);
   const zd = $('zd'), kw = $('kw');
-  $('za').textContent = z.a; $('zb').textContent = z.b; $('zp').textContent = z.p || ''; $('zp').hidden = !z.p;
+  ust($('za'), z.a); ust($('zb'), z.b); ust($('zp'), z.p || ''); $('zp').hidden = !z.p;
   kw.className = 'kw' + (z.kol ? ' k-' + z.kol : '');
   kw.hidden = z.k == null;
   if (typeof z.k === 'number') odlicz(Math.abs(z.k)); else if (z.k != null) odlicz(0, String(z.k));
@@ -106,7 +109,7 @@
   const pz = $('przyk');
   if (pz && c.prz) {
    const zm = c.in.some(x => { const e = $('f_' + x.id); if (!e) return false; return x.chk ? (e.checked ? '1' : '0') !== x.v : x.opt ? e.value !== String(x.v) : x.txt ? e.value.trim() !== x.v : !(e.value.trim() === String(x.v).trim() || num(e.value) === num(x.v)); });
-   pz.textContent = zm ? 'Twoje liczby.' : I.przykladTekst(c) + ' Wpisz swoje.';
+   ust(pz, zm ? 'Twoje liczby.' : I.przykladTekst(c) + ' Wpisz swoje.');
    pz.classList.toggle('twoje', zm);
   }
   // suma paragonu
@@ -132,15 +135,17 @@
   // odcinki: oficjalna ikona YouTube + „Odc. #N” = jeden link do filmu (nowa karta); zapowiedzi bez linku
   const kt = $('ktag');
   if (kt) {
-   kt.innerHTML = '';
    const eps = I.ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).sort((a, b) => a.nr - b.nr);
+   // N226: znaczniki są już w HTML z budowy (data-sig) – przerysuj tylko, gdy stan jest inny (np. minęła godzina publikacji); bez przesuwania układu
+   const pub = o => !!(o.yt && o.pa && Date.now() >= Date.parse(o.pa)), sig = eps.map(o => o.nr + (pub(o) ? 'y' : 'w')).join(',');
+   if (kt.dataset.sig !== sig) { kt.innerHTML = ''; kt.dataset.sig = sig;
    eps.forEach(o => {
-    if (o.yt && o.pa && Date.now() >= Date.parse(o.pa)) {
+    if (pub(o)) {
      const a = el('a', 'ytl'); a.href = 'https://youtube.com/shorts/' + o.yt; a.target = '_blank'; a.rel = 'noopener';
      a.setAttribute('aria-label', 'Odcinek #' + o.nr + ' na YouTube (nowa karta)');
      const im = el('img'); im.src = '/img/youtube.svg'; im.alt = ''; im.width = 24; im.height = 17; a.appendChild(im); a.appendChild(el('span', null, 'Odc. #' + o.nr)); kt.appendChild(a);
     } else kt.appendChild(el('span', 'ytw', 'Odc. #' + o.nr + ' wkrótce'));
-   });
+   }); }
    kt.hidden = !eps.length;
   }
   // grupy pól: kolejne pola z tą samą nazwą przed „: ” w jednej ramce (np. „Pyszne / Glovo: …”)

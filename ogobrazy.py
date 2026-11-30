@@ -18,7 +18,8 @@ PRZEGLADARKI = [r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
                 r'C:\Program Files\Google\Chrome\Application\chrome.exe']
 
 def dane():
-    js = "global.window={};require('./dane.js');const I=window.ILE;console.log(JSON.stringify({K:I.KALK.map(c=>({id:c.id,krot:c.krot,og:c.og||'',st:c.st||''})),O:I.ODCINKI.filter(o=>!o.plan&&o.yt&&o.pa).map(o=>({nr:o.nr,id:o.id,pa:o.pa}))}))"
+    # N226: tytuł pod frazę z seo_frazy.js (ten sam, co w <title> i H1) ma pierwszeństwo przed st z dane.js
+    js = "global.window={};require('./dane.js');const I=window.ILE,S=require('./seo_frazy.js').SEO;console.log(JSON.stringify({K:I.KALK.map(c=>({id:c.id,krot:c.krot,og:c.og||'',st:(S[c.id]&&S[c.id].st)||c.st||''})),O:I.ODCINKI.filter(o=>!o.plan&&o.yt&&o.pa).map(o=>({nr:o.nr,id:o.id,pa:o.pa}))}))"
     return json.loads(subprocess.run(['node', '-e', js], cwd=KOR, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
 
 def slowo(krot):

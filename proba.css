@@ -129,6 +129,7 @@ details>summary::-webkit-details-marker{display:none}
 .ey{display:inline-block;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:5px;color:#FFE04A;text-decoration:none;padding:2px 0 2px 5px}
 .ey:focus-visible,.bback:focus-visible{outline:2px solid #FFE04A;outline-offset:3px}
 .bh1{font-size:31px;line-height:1.15;font-weight:800;margin:12px 0 0;letter-spacing:-1px}
+h1.bh1{text-align:inherit}   /* N226: na głównej hasło banera to H1 – wygląd jak <p class="bh1"> */
 .k .bh1{font-size:25px}
 .box{display:inline-block;margin-top:8px;background:#FFE04A;color:#0F1115;border-radius:7px;padding:0 14px;height:1.3em;line-height:1.3em;overflow:hidden;position:relative;white-space:nowrap;box-sizing:border-box;vertical-align:top}
 .box .w{display:block;will-change:transform}

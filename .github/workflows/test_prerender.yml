@@ -1,11 +1,11 @@
 # Ile Naprawdę – test zgodności prerenderu (N202): wynik w statycznym HTML kalkulatora = wynik po załadowaniu JS (wszystkie kalkulatory).
-# Publiczne repo = bezpłatne minuty. Ręcznie albo po zmianie kodu strony; nie publikuje niczego, nie używa sekretów.
+# N226: + test wyszukiwarki (test_szukaj.js) i kontrola SEO (test_seo.js). Publiczne repo = bezpłatne minuty. Ręcznie albo po zmianie kodu strony; nie publikuje niczego, nie używa sekretów.
 name: test_prerender
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "dane.js"]
+    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js"]
 
 permissions:
   contents: read
@@ -23,3 +23,6 @@ jobs:
           pip install --quiet playwright
           playwright install --with-deps chromium > /dev/null
       - run: python test_prerender.py
+      # N226: wyszukiwarka i kontrola SEO zbudowanej strony (tytuły, opisy, canonical, sitemap, JSON-LD, linki wewnętrzne, 25 fraz z seo_frazy.js)
+      - run: node test_szukaj.js | tail -n 3
+      - run: node test_seo.js
