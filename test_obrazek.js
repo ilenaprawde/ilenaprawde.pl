@@ -12,7 +12,9 @@
 //   4) /moje-rachunki/: po wpisaniu kwot obrazek z sumą „Możesz zaoszczędzić ok. X zł”; kwot nie ma w adresie ani w tekście wiadomości,
 //   5) /okazje/ (N233): KAŻDA oferta ma przycisk; obrazek mieści się, nazwa oferty, kwota = ta sama co na karcie („81 zł”), „zostaje w kieszeni”,
 //      „Do kiedy: DD.MM.RRRR” (jak na karcie), pasek „SPRAWDŹ” + ilenaprawde.pl/okazje; klik → jeden PNG, tekst „Dobra okazja: …/okazje/?z=obraz”,
-//   6) /oszczednosci/ (N233): KAŻDA porada ma przycisk; obrazek jak z kalkulatora (pytanie, kwota roczna z karty, hasło porady, krótki adres /N).
+//   6) /oszczednosci/ (N233): KAŻDA porada ma przycisk; obrazek jak z kalkulatora (pytanie, kwota roczna z karty, hasło porady, krótki adres /N),
+//   7) N235: KAŻDA porada ma `krotko` (≤ 8 słów) – na obrazku pod kwotą dokładnie 1 linijka z tym tekstem, na karcie „Przykład: …” zaraz pod kwotą;
+//      kalkulatory z ZALOZENIA (dane.js) – linijka z bieżących pól (zmiana pola → nowy tekst), pozostałe kalkulatory – bez linijki.
 // Użycie: node test_obrazek.js [--zapisz <katalog> [id …]]   (--zapisz: PNG obrazków wybranych kalkulatorów + moje-rachunki.png)
 'use strict';
 const path = require('path'), fs = require('fs'), http = require('http');
@@ -61,7 +63,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       const c = window.ILE.KALK.find(k => k.id === id), { v, r } = window.ILE.licz(c);
       const d = window.ILE_OBRAZ.zKalkulatora(c, r, v, document.getElementById('h1').textContent.trim()), cv = window.ILE_OBRAZ.rysuj(d), u = cv._u;
       const ile = co => u.linie.filter(l => l.co === co).length;
-      return { d, u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok }, wym: [cv.width, cv.height], lp: ile('P'), lr: ile('R'),
+      return { d, u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok }, wym: [cv.width, cv.height], lp: ile('P'), lr: ile('R'), lz: u.linie.filter(l => l.co === 'Z').map(l => l.t), maZ: !!(window.ILE.ZALOZENIA || {})[id],
         przycisk: (document.getElementById('share') || {}).textContent, zap: (document.getElementById('share-zap') || {}).textContent };
     }, id);
     if (w.wym[0] !== 1080 || w.wym[1] !== 1350) bledy.push(`${id}: obrazek ${w.wym.join('×')} zamiast 1080×1350`);
@@ -69,6 +71,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     if (id === 'papierosy' && (w.u.linie.find(l => l.kwota) || {}).t !== 'ok. 7530\u00a0zł') bledy.push(`papierosy: kwota na obrazku „${(w.u.linie.find(l => l.kwota) || {}).t}” zamiast „ok. 7530 zł”`);
     if (w.lp > 3) bledy.push(`${id}: pytanie w ${w.lp} liniach (max 3)`);
     if (w.lr > 2) bledy.push(`${id}: „co zmienić” w ${w.lr} liniach (max 2)`);
+    // N235: założenie pod kwotą – tylko kalkulatory z ZALOZENIA, zawsze 1 linia
+    if (w.maZ && (w.lz.length !== 1 || w.lz[0] !== w.d.zalozenie)) bledy.push(`${id}: brak założenia pod kwotą albo więcej niż 1 linia (${JSON.stringify(w.lz)})`);
+    if (!w.maZ && w.lz.length) bledy.push(`${id}: założenie pod kwotą, choć kalkulatora nie ma w ZALOZENIA`);
     if (!/^ilenaprawde\.pl\/(\d+|kalkulatory\/[a-z0-9-]+)$/.test(w.d.adres)) bledy.push(`${id}: zły adres na obrazku: ${w.d.adres}`);
     if (!/\?z=obraz$/.test(w.d.link)) bledy.push(`${id}: link bez ?z=obraz: ${w.d.link}`);
     if (!w.d.k && !w.d.b) bledy.push(`${id}: brak wyniku na obrazku`);
@@ -78,7 +83,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     const oczek = id === 'papierosy' ? 'Udostępnij komuś, kto pali' : 'Udostępnij';
     if ((w.przycisk || '').trim() !== oczek) bledy.push(`${id}: napis przycisku „${w.przycisk}” zamiast „${oczek}”`);
     if ((w.zap || '').trim() !== 'Zapisz obrazek w telefonie') bledy.push(`${id}: brak linku „Zapisz obrazek w telefonie” pod „Udostępnij”`);
-    console.log(`  ${id.padEnd(20)} ${w.d.adres.padEnd(38)} kwota ${String((w.u.linie.find(l => l.kwota) || {}).px || '–').padStart(3)} px, skala ${w.u.blok.skala} | ${(w.u.linie.find(l => l.kwota) || {}).t || ''} | ${w.d.rada || '–'}`);
+    console.log(`  ${id.padEnd(20)} ${w.d.adres.padEnd(38)} kwota ${String((w.u.linie.find(l => l.kwota) || {}).px || '–').padStart(3)} px, skala ${w.u.blok.skala} | ${(w.u.linie.find(l => l.kwota) || {}).t || ''}${w.lz.length ? ' | ' + w.lz[0] : ''} | ${w.d.rada || '–'}`);
     if (ZAP && ZAP_IDS.includes(id)) await zapisz(`${id}.png`, w.d);
   }
   // przycisk na „telefonie”: zmiana liczby → klik → jeden PNG, tekst bez liczb użytkownika
@@ -93,6 +98,14 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       console.log(`  klik ${id}: ${s[0].pliki[0].n} (${Math.round(s[0].pliki[0].s / 1024)} KB), „${s[0].text}”`);
     }
     if (!p.url().endsWith(`/kalkulatory/${id}/?test=1`)) bledy.push(`${id}: adres strony zmienił się po kliknięciu: ${p.url()}`);
+  }
+  // N235: założenie z BIEŻĄCYCH pól użytkownika (woda: 3 osoby) i bez napisu domyślnego po zmianie liczb (Wigilia)
+  for (const [id, pole, wart, ocz] of [['woda', 'f_os', '3', '3 osoby, po 1,5 l dziennie.'], ['wigilia', 'f_z', '500', '']]) {
+    await p.goto(`${B}/kalkulatory/${id}/?test=1`, { waitUntil: 'load' });
+    await p.fill('#' + pole, wart);
+    const z = await p.evaluate(([id, pole, wart]) => { const c = window.ILE.KALK.find(k => k.id === id), zm = {}; zm[pole.slice(2)] = wart; const { v, r } = window.ILE.licz(c, zm);
+      return window.ILE_OBRAZ.zKalkulatora(c, r, v, '').zalozenie; }, [id, pole, wart]);
+    if (z !== ocz) bledy.push(`${id}: po zmianie pola założenie „${z}” zamiast „${ocz}”`); else console.log(`  założenie ${id} po zmianie: „${z || '(brak – Twoje liczby)'}”`);
   }
   // N234: „Zapisz obrazek w telefonie” – pobiera PNG, bez okna udostępniania
   const zapisDl = async (sel, nazwa) => {
@@ -178,13 +191,18 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   await p.evaluate(() => window.ILE_OBRAZ.fonty());
   const rk = await p.evaluate(() => { const D = JSON.parse(document.getElementById('rk-dane').textContent);
     return D.p.map(x => { const li = document.getElementById('r-' + x.id); const d = window.ILE_OBRAZ.zPorady(x), u = window.ILE_OBRAZ.rysuj(d)._u;
-      return { x, d, przycisk: !!(li && li.querySelector('.rk-obr') && li.querySelector('.rk-obr').textContent.trim() === 'Udostępnij' && li.querySelector('.rk-zap')), u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok } }; }); });
+      const kp = li && li.querySelector('.rk-tt .rk-kw + .rk-p');
+      return { x, d, kartaP: kp ? kp.textContent.trim() : '', przycisk: !!(li && li.querySelector('.rk-obr') && li.querySelector('.rk-obr').textContent.trim() === 'Udostępnij' && li.querySelector('.rk-zap')), u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok } }; }); });
   for (const w of rk) {
     const id = 'oszczednosci ' + w.x.id;
     if (!w.przycisk) bledy.push(`${id}: brak przycisku „Udostępnij” z linkiem „Zapisz obrazek w telefonie”`);
     sprawdzUklad(id, w.u);
     if (!w.d.pyt) bledy.push(`${id}: brak pytania`);
     if (w.d.rada !== w.x.t) bledy.push(`${id}: „co zmienić” ≠ hasło porady`);
+    // N235: krotko – jest, ≤ 8 słów, na obrazku 1 linijka pod kwotą; na karcie „Przykład: …” zaraz pod kwotą
+    if (!w.x.kr || w.x.kr.trim().split(/\s+/).length > 8) bledy.push(`${id}: brak pola krotko albo dłuższe niż 8 słów („${w.x.kr || ''}”)`);
+    { const lz = w.u.linie.filter(l => l.co === 'Z'); if (lz.length !== 1 || lz[0].t !== w.x.kr) bledy.push(`${id}: założenie na obrazku ${JSON.stringify(lz.map(l => l.t))} zamiast 1 linii „${w.x.kr}”`); }
+    if (!/^Przykład: /.test(w.kartaP)) bledy.push(`${id}: na karcie brak „Przykład: …” zaraz pod kwotą`);
     if (w.u.linie.filter(l => l.co === 'P').length > 3) bledy.push(`${id}: pytanie w więcej niż 3 liniach`);
     if (w.u.linie.filter(l => l.co === 'R').length > 2) bledy.push(`${id}: hasło w więcej niż 2 liniach`);
     if (!/^ilenaprawde\.pl\/(\d+|kalkulatory\/[a-z0-9-]+)$/.test(w.d.adres)) bledy.push(`${id}: zły adres na obrazku: ${w.d.adres}`);

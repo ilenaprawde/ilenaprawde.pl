@@ -10,7 +10,8 @@
    "kalkulator": "papierosy",
    "odcinek": 53,
    "zalezy": "Zależy od: tylko jeśli palisz. Liczy się cena paczki i to, ile palisz.",
-   "przyklad": "Paczka dziennie w średniej cenie 20,63 zł (Ministerstwo Finansów)."
+   "przyklad": "Paczka dziennie w średniej cenie 20,63 zł (Ministerstwo Finansów).",
+   "krotko": "Paczka papierosów dziennie."
   },
   {
    "id": "pit-razem",
@@ -19,7 +20,8 @@
    "grupa": null,
    "kalkulator": "wspolne-rozliczenie",
    "zalezy": "Zależy od zarobków: zyskujecie, gdy jedno zarabia dużo mniej albo bardzo dużo (ponad 120 000 zł rocznie). Tylko małżeństwa ze wspólnością majątkową.",
-   "przyklad": "Jedno zarabia płacę minimalną 2026, drugie nie pracuje (np. urlop wychowawczy)."
+   "przyklad": "Jedno zarabia płacę minimalną 2026, drugie nie pracuje (np. urlop wychowawczy).",
+   "krotko": "Jedno zarabia płacę minimalną, drugie nie pracuje."
   },
   {
    "id": "woda-dzbanek",
@@ -29,7 +31,8 @@
    "kalkulator": "woda",
    "odcinek": 55,
    "zalezy": "Zależy od tego, ile pijecie i ile płacisz za wodę w butelkach.",
-   "przyklad": "2 osoby po 1,5 l dziennie: dzbanek z filtrem (dzbanek z wkładami w pierwszym roku) zamiast zgrzewek 6 × 1,5 l, butelki oddane do kaucji."
+   "przyklad": "2 osoby po 1,5 l dziennie: dzbanek z filtrem (dzbanek z wkładami w pierwszym roku) zamiast zgrzewek 6 × 1,5 l, butelki oddane do kaucji.",
+   "krotko": "2 osoby, po 1,5 l wody dziennie."
   },
   {
    "id": "seriale",
@@ -39,7 +42,8 @@
    "kalkulator": "streaming",
    "odcinek": 18,
    "zalezy": "Zależy od tego, ile serwisów płacisz naraz.",
-   "przyklad": "Netflix, HBO Max, Disney+ i Prime – co miesiąc opłacony tylko jeden."
+   "przyklad": "Netflix, HBO Max, Disney+ i Prime – co miesiąc opłacony tylko jeden.",
+   "krotko": "4 serwisy, płacisz tylko za jeden."
   },
   {
    "id": "pizza-dom",
@@ -49,7 +53,8 @@
    "kalkulator": "pizza",
    "odcinek": 25,
    "zalezy": "Zależy od tego, jak często zamawiasz.",
-   "przyklad": "2 duże margherity raz w miesiącu: składniki zamiast zamówienia z Pyszne.pl."
+   "przyklad": "2 duże margherity raz w miesiącu: składniki zamiast zamówienia z Pyszne.pl.",
+   "krotko": "2 duże pizze raz w miesiącu."
   },
   {
    "id": "pizza-aplikacja",
@@ -59,7 +64,8 @@
    "kalkulator": "pizza",
    "odcinek": 25,
    "zalezy": "Zależy od tego, jak często zamawiasz.",
-   "przyklad": "2 duże margherity raz w miesiącu: aplikacja pizzerii zamiast Pyszne.pl."
+   "przyklad": "2 duże margherity raz w miesiącu: aplikacja pizzerii zamiast Pyszne.pl.",
+   "krotko": "2 duże pizze raz w miesiącu."
   },
   {
    "id": "opony",
@@ -69,7 +75,8 @@
    "kalkulator": "opony",
    "odcinek": 9,
    "zalezy": "Zależy od przebiegu – opłaca się, gdy jeździsz mniej niż ok. 30 000 km rocznie.",
-   "przyklad": "Opony klasy średniej, 10 000 km rocznie, różnica za 5 lat podzielona na lata."
+   "przyklad": "Opony klasy średniej, 10 000 km rocznie, różnica za 5 lat podzielona na lata.",
+   "krotko": "10 tys. km rocznie, przez 5 lat."
   },
   {
    "id": "abonament",
@@ -79,7 +86,8 @@
    "kalkulator": "abonament",
    "odcinek": 8,
    "zalezy": "Zależy od tego, ile płacisz teraz.",
-   "przyklad": "Virgin Mobile S zamiast Play Oferta S (ta sama sieć Play), umowa na 24 miesiące."
+   "przyklad": "Virgin Mobile S zamiast Play Oferta S (ta sama sieć Play), umowa na 24 miesiące.",
+   "krotko": "Jeden telefon, umowa na 24 miesiące."
   },
   {
    "id": "frytki-domowe",
@@ -89,7 +97,8 @@
    "kalkulator": "frytki",
    "odcinek": 54,
    "zalezy": "Zależy od tego, jak często jecie frytki. Domowe to kwadrans obierania i krojenia.",
-   "przyklad": "Pół kilo frytek raz w tygodniu: domowe smażone zamiast mrożonych z piekarnika."
+   "przyklad": "Pół kilo frytek raz w tygodniu: domowe smażone zamiast mrożonych z piekarnika.",
+   "krotko": "Pół kilo frytek raz w tygodniu."
   },
   {
    "id": "wigilia",
@@ -99,7 +108,8 @@
    "kalkulator": "wigilia",
    "odcinek": 36,
    "zalezy": "Zależy od liczby osób i potraw.",
-   "przyklad": "7 potraw dla 4 osób: składniki zamiast gotowego zestawu z dostawą."
+   "przyklad": "7 potraw dla 4 osób: składniki zamiast gotowego zestawu z dostawą.",
+   "krotko": "Wigilia dla 4 osób, 7 potraw."
   },
   {
    "id": "stopien",
@@ -109,7 +119,8 @@
    "kalkulator": "stopien",
    "odcinek": 15,
    "zalezy": "Zależy od tego, ile płacisz za ogrzewanie.",
-   "przyklad": "Dom ogrzewany gazem, 4895 zł za sezon, 21°C zamiast 22°C."
+   "przyklad": "Dom ogrzewany gazem, 4895 zł za sezon, 21°C zamiast 22°C.",
+   "krotko": "Dom na gaz, z 22 na 21°C."
   },
   {
    "id": "spotify-family",
@@ -119,7 +130,8 @@
    "kalkulator": "podzial-abonamentu",
    "odcinek": 29,
    "zalezy": "Zależy od tego, ile osób dzieli plan (do 6, pod jednym adresem).",
-   "przyklad": "Spotify Family na 6 osób zamiast własnego planu Individual."
+   "przyklad": "Spotify Family na 6 osób zamiast własnego planu Individual.",
+   "krotko": "6 osób w jednym planie rodzinnym."
   },
   {
    "id": "czajnik",
@@ -129,7 +141,8 @@
    "kalkulator": "czajnik",
    "odcinek": 2,
    "zalezy": "Zależy od tego, ile razy dziennie gotujesz wodę.",
-   "przyklad": "Pół litra zamiast pełnego czajnika (1,7 l), 4 razy dziennie."
+   "przyklad": "Pół litra zamiast pełnego czajnika (1,7 l), 4 razy dziennie.",
+   "krotko": "Pół litra zamiast 1,7 l, 4 razy dziennie."
   },
   {
    "id": "opakowanie",
@@ -139,7 +152,8 @@
    "kalkulator": "opakowanie",
    "odcinek": 24,
    "zalezy": "Zależy od tego, jak często włączasz zmywarkę.",
-   "przyklad": "Finish 55 szt. zamiast 39 szt., 1 kapsułka dziennie."
+   "przyklad": "Finish 55 szt. zamiast 39 szt., 1 kapsułka dziennie.",
+   "krotko": "1 kapsułka dziennie, przez cały rok."
   },
   {
    "id": "g12",
@@ -149,7 +163,8 @@
    "kalkulator": "g12",
    "odcinek": 21,
    "zalezy": "Zależy od tego, ile prądu zużywasz w tańszych godzinach – opłaca się od ok. 1/4.",
-   "przyklad": "2000 kWh rocznie, 40% w tańszych godzinach (Tauron)."
+   "przyklad": "2000 kWh rocznie, 40% w tańszych godzinach (Tauron).",
+   "krotko": "2000 kWh rocznie, 40% w tańszych godzinach."
   },
   {
    "id": "airfryer",
@@ -159,7 +174,8 @@
    "kalkulator": "airfryer",
    "odcinek": 12,
    "zalezy": "Zależy od tego, jak często pieczesz.",
-   "przyklad": "Kurczak 4 razy w tygodniu (test Stiftung Warentest); airfryer trzeba mieć."
+   "przyklad": "Kurczak 4 razy w tygodniu (test Stiftung Warentest); airfryer trzeba mieć.",
+   "krotko": "Kurczak 4 razy w tygodniu."
   },
   {
    "id": "pokoj",
@@ -169,7 +185,8 @@
    "kalkulator": "pokoj",
    "odcinek": 31,
    "zalezy": "Zależy od wielkości pokoju i rachunku za ogrzewanie.",
-   "przyklad": "Pokój 12 m² z 20 na 16°C w domu 120 m² na gaz."
+   "przyklad": "Pokój 12 m² z 20 na 16°C w domu 120 m² na gaz.",
+   "krotko": "Pokój 12 m², 16°C zamiast 20°C."
   },
   {
    "id": "choinka",
@@ -179,7 +196,8 @@
    "kalkulator": "choinka",
    "odcinek": 11,
    "zalezy": "Zależy od ceny choinek i tego, ile lat posłuży sztuczna.",
-   "przyklad": "Żywa ok. 130 zł co roku, sztuczna 260 zł na 10 lat."
+   "przyklad": "Żywa ok. 130 zł co roku, sztuczna 260 zł na 10 lat.",
+   "krotko": "Sztuczna choinka na 10 lat."
   },
   {
    "id": "dostawa",
@@ -189,7 +207,8 @@
    "kalkulator": "dostawa",
    "odcinek": 17,
    "zalezy": "Zależy od tego, jak często kupujesz przez internet.",
-   "przyklad": "Koszyk 60 zł, darmowa dostawa od 99 zł; 4 takie zakupy w roku – założenie."
+   "przyklad": "Koszyk 60 zł, darmowa dostawa od 99 zł; 4 takie zakupy w roku – założenie.",
+   "krotko": "4 zakupy w roku, koszyk 60 zł."
   },
   {
    "id": "ulga-internet",
@@ -199,7 +218,8 @@
    "kalkulator": "ulga-internet",
    "odcinek": 50,
    "zalezy": "Tylko 2 lata z rzędu i tylko, jeśli wcześniej nie korzystałeś. Od 2027 r. ulga znika.",
-   "przyklad": "760 zł wydatków na internet w roku, podatek 12%."
+   "przyklad": "760 zł wydatków na internet w roku, podatek 12%.",
+   "krotko": "760 zł za internet, podatek 12%."
   },
   {
    "id": "czuwanie",
@@ -209,7 +229,8 @@
    "kalkulator": "czuwanie",
    "odcinek": 1,
    "zalezy": "Zależy od sprzętu: nowy w czuwaniu bierze ok. 4 zł rocznie, starszy dużo więcej.",
-   "przyklad": "Jedno starsze urządzenie, 10 W w czuwaniu przez cały rok."
+   "przyklad": "Jedno starsze urządzenie, 10 W w czuwaniu przez cały rok.",
+   "krotko": "Jedno starsze urządzenie, cały rok."
   },
   {
    "id": "zamiennik",
@@ -219,7 +240,8 @@
    "kalkulator": "zamiennik",
    "odcinek": 3,
    "zalezy": "Zależy od tego, ile leków kupujesz.",
-   "przyklad": "Ibuprofen 200 mg, 50 tabletek, 2 opakowania w roku."
+   "przyklad": "Ibuprofen 200 mg, 50 tabletek, 2 opakowania w roku.",
+   "krotko": "2 opakowania leku w roku."
   },
   {
    "id": "smart",
@@ -229,7 +251,8 @@
    "kalkulator": "allegro-smart",
    "odcinek": 23,
    "zalezy": "Zależy od liczby paczek – zwraca się od 6. paczki w roku.",
-   "przyklad": "12 paczek w roku do Paczkomatu."
+   "przyklad": "12 paczek w roku do Paczkomatu.",
+   "krotko": "12 paczek w roku."
   },
   {
    "id": "paczka-automat",
@@ -239,7 +262,8 @@
    "kalkulator": "paczki",
    "odcinek": 27,
    "zalezy": "Zależy od tego, ile paczek wysyłasz.",
-   "przyklad": "Paczka 5 kg; 4 paczki w roku – założenie."
+   "przyklad": "Paczka 5 kg; 4 paczki w roku – założenie.",
+   "krotko": "4 paczki po 5 kg w roku."
   },
   {
    "id": "drukarka",
@@ -249,7 +273,8 @@
    "kalkulator": "drukarka",
    "odcinek": 35,
    "zalezy": "Zależy od tego, ile drukujesz – przy zakupie nowej drukarki.",
-   "przyklad": "50 stron miesięcznie, razem z ceną drukarki, rozłożone na 3 lata."
+   "przyklad": "50 stron miesięcznie, razem z ceną drukarki, rozłożone na 3 lata.",
+   "krotko": "50 stron miesięcznie, przez 3 lata."
   },
   {
    "id": "led",
@@ -259,7 +284,8 @@
    "kalkulator": "led",
    "odcinek": 30,
    "zalezy": "Zależy od liczby żarówek – tyle daje każda.",
-   "przyklad": "1 żarówka 8,5 W zamiast 60 W, 3 godziny dziennie."
+   "przyklad": "1 żarówka 8,5 W zamiast 60 W, 3 godziny dziennie.",
+   "krotko": "1 żarówka, 3 godziny dziennie."
   },
   {
    "id": "zappsy",
@@ -269,7 +295,8 @@
    "kalkulator": "zappsy",
    "odcinek": 33,
    "zalezy": "Zależy od tego, ile wydajesz w Żabce.",
-   "przyklad": "50 zł tygodniowo w Żabce, żappsy wymienione na hot dogi."
+   "przyklad": "50 zł tygodniowo w Żabce, żappsy wymienione na hot dogi.",
+   "krotko": "50 zł tygodniowo w Żabce."
   },
   {
    "id": "karp",
@@ -279,7 +306,8 @@
    "kalkulator": "karp",
    "odcinek": 40,
    "zalezy": "Zależy od promocji – bez niej cały karp wychodzi tyle co filet.",
-   "przyklad": "1 kg mięsa: cały karp za 16,90 zł/kg (promocja) zamiast filetu za 69,90 zł/kg."
+   "przyklad": "1 kg mięsa: cały karp za 16,90 zł/kg (promocja) zamiast filetu za 69,90 zł/kg.",
+   "krotko": "1 kg mięsa z karpia."
   },
   {
    "id": "wyjazd",
@@ -289,7 +317,8 @@
    "kalkulator": "wyjazd",
    "odcinek": 38,
    "zalezy": "Zależy od liczby dni wyjazdu i rachunku za ogrzewanie.",
-   "przyklad": "Jeden wyjazd na 4 dni w roku, dom na gaz z 21 na 16°C."
+   "przyklad": "Jeden wyjazd na 4 dni w roku, dom na gaz z 21 na 16°C.",
+   "krotko": "Jeden wyjazd na 4 dni."
   },
   {
    "id": "lampki",
@@ -299,7 +328,8 @@
    "kalkulator": "lampki",
    "odcinek": 10,
    "zalezy": "Zależy od mocy lampek i liczby godzin.",
-   "przyklad": "Lampki 27,7 W przez 37 dni: 6 godzin zamiast całej doby."
+   "przyklad": "Lampki 27,7 W przez 37 dni: 6 godzin zamiast całej doby.",
+   "krotko": "Lampki 6 godzin dziennie zamiast całej doby."
   },
   {
    "id": "paracetamol",
@@ -309,7 +339,8 @@
    "kalkulator": "lek-dawka",
    "odcinek": 19,
    "zalezy": "Zależy od tego, jak często bierzesz lek.",
-   "przyklad": "Paracetamol 500 mg, 2 kuracje po 12 tabletek w roku – założenie."
+   "przyklad": "Paracetamol 500 mg, 2 kuracje po 12 tabletek w roku – założenie.",
+   "krotko": "2 kuracje po 12 tabletek w roku."
   }
  ]
 }

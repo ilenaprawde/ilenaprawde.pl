@@ -1149,42 +1149,85 @@ KALK.forEach(c=>{if(PRZYKLADY[c.id])c.prz=PRZYKLADY[c.id]});
 // N214: RANKING OSZCZĘDNOŚCI (/oszczednosci/) – porady z odcinków/kalkulatorów, które może powtarzać każdy (co roku, bez dużego zakupu powyżej ok. 500 zł i bez jednorazowych przypadków).
 // Kwota ROCZNA liczona przy budowie strony TYM SAMYM wzorem co kalkulator (licz(c, zm)) na opisanym przykładzie – po cotygodniowej zmianie cen ranking sam się przelicza.
 // Pola: id, k (kalkulator), nr (odcinek z filmem), ik (ikona: nazwa Tabler z ikony_strona.json), t (porada: proste hasło zrozumiałe bez filmu, konkret, max ok. 8 słów – wzór N214c „Netflix, HBO Max, Disney+: jeden naraz”), zm (pola przykładu; brak = wartości domyślne kalkulatora),
-//   rok(r,v) → zł rocznie (domyślnie |r.sv|), zal (JEDNO zdanie „Zależy od…”), prz (przykład jednym zdaniem; „założenie” = liczba przyjęta przez nas), g (grupa wykluczająca: liczy się jedna pozycja z grupy).
+//   rok(r,v) → zł rocznie (domyślnie |r.sv|), zal (JEDNO zdanie „Zależy od…”), prz (przykład jednym zdaniem; „założenie” = liczba przyjęta przez nas), g (grupa wykluczająca: liczy się jedna pozycja z grupy),
+//   krotko (N235, OBOWIĄZKOWE: założenie przykładu „dla kogo / dla ilu” w ≤ 8 słowach, np. „Wigilia dla 4 osób, 7 potraw.” – linijka pod kwotą na obrazku „Udostępnij” i 2. linijka posta „Porada dnia” na FB; bez niego budowa się przerywa).
 // NOWY ODCINEK: dopisz 1 wiersz tu ALBO numer do RANKING_POMIN (z powodem) – inaczej `node zbuduj.js` wypisze UWAGA.
 const wrs=(r,re)=>{const x=r.l.find(([a])=>re.test(a));if(!x)return NaN;const m=/(-?[\d\s ]+(?:,\d+)?)\s*zł/.exec(String(x[1]).replace(/−/g,'-'));return m?Math.abs(num(m[1].replace(/[\s ]/g,''))):NaN};
 const RANKING=[
- {id:'seriale',k:'streaming',nr:18,ik:'device-tv',t:'Netflix, HBO Max, Disney+: jeden naraz',zal:'Zależy od tego, ile serwisów płacisz naraz.',prz:'Netflix, HBO Max, Disney+ i Prime – co miesiąc opłacony tylko jeden.'},
- {id:'pizza-dom',k:'pizza',nr:25,ik:'pizza',t:'Pizza w domu zamiast z dowozu',g:'pizza',rok:r=>wrs(r,/^Różnica rocznie: dom/),zal:'Zależy od tego, jak często zamawiasz.',prz:'2 duże margherity raz w miesiącu: składniki zamiast zamówienia z Pyszne.pl.'},
- {id:'pizza-aplikacja',k:'pizza',nr:25,ik:'pizza',t:'Pizza z aplikacji pizzerii, nie z Pyszne.pl',g:'pizza',rok:r=>wrs(r,/^Różnica rocznie: aplikacja/),zal:'Zależy od tego, jak często zamawiasz.',prz:'2 duże margherity raz w miesiącu: aplikacja pizzerii zamiast Pyszne.pl.'},
- {id:'opony',k:'opony',nr:9,ik:'wheel',t:'Opony całoroczne zamiast zimowych i letnich',rok:(r,v)=>Math.abs(r.sv)/v.l,zal:'Zależy od przebiegu – opłaca się, gdy jeździsz mniej niż ok. 30 000 km rocznie.',prz:'Opony klasy średniej, 10 000 km rocznie, różnica za 5 lat podzielona na lata.'},
- {id:'abonament',k:'abonament',nr:8,ik:'device-mobile',t:'Tańszy abonament w tej samej sieci',rok:(r,v)=>Math.abs(r.sv)*12/v.am,zal:'Zależy od tego, ile płacisz teraz.',prz:'Virgin Mobile S zamiast Play Oferta S (ta sama sieć Play), umowa na 24 miesiące.'},
- {id:'stopien',k:'stopien',nr:15,ik:'temperature-minus',t:'Grzej o 1°C mniej',zm:{tn:'22',tp:'21'},zal:'Zależy od tego, ile płacisz za ogrzewanie.',prz:'Dom ogrzewany gazem, 4895 zł za sezon, 21°C zamiast 22°C.'},
- {id:'wigilia',k:'wigilia',nr:36,ik:'christmas-tree',t:'Wigilia gotowana w domu, nie z cateringu',zal:'Zależy od liczby osób i potraw.',prz:'7 potraw dla 4 osób: składniki zamiast gotowego zestawu z dostawą.'},
- {id:'czajnik',k:'czajnik',nr:2,ik:'coffee',t:'Gotuj tyle wody, ile wypijesz',ab:[{l:'1,7'},{l:'0,5'}],zal:'Zależy od tego, ile razy dziennie gotujesz wodę.',prz:'Pół litra zamiast pełnego czajnika (1,7 l), 4 razy dziennie.'},
- {id:'spotify-family',k:'podzial-abonamentu',nr:29,ik:'users-group',rok:r=>wrs(r,/^Mniej rocznie na osobę/),t:'Spotify: jeden plan rodzinny na 6 osób',zal:'Zależy od tego, ile osób dzieli plan (do 6, pod jednym adresem).',prz:'Spotify Family na 6 osób zamiast własnego planu Individual.'},
- {id:'opakowanie',k:'opakowanie',nr:24,ik:'shopping-cart',t:'Tabletki do zmywarki w większym opakowaniu',zal:'Zależy od tego, jak często włączasz zmywarkę.',prz:'Finish 55 szt. zamiast 39 szt., 1 kapsułka dziennie.'},
- {id:'g12',k:'g12',nr:21,ik:'bolt',t:'Tańszy prąd w nocy (taryfa G12)',zal:'Zależy od tego, ile prądu zużywasz w tańszych godzinach – opłaca się od ok. 1/4.',prz:'2000 kWh rocznie, 40% w tańszych godzinach (Tauron).'},
- {id:'airfryer',k:'airfryer',nr:12,ik:'tools-kitchen-2',t:'Airfryer zamiast piekarnika',zal:'Zależy od tego, jak często pieczesz.',prz:'Kurczak 4 razy w tygodniu (test Stiftung Warentest); airfryer trzeba mieć.'},
- {id:'pokoj',k:'pokoj',nr:31,ik:'door',t:'Pusty pokój: kaloryfer na 16°C',zal:'Zależy od wielkości pokoju i rachunku za ogrzewanie.',prz:'Pokój 12 m² z 20 na 16°C w domu 120 m² na gaz.'},
- {id:'choinka',k:'choinka',nr:11,ik:'christmas-tree',t:'Sztuczna choinka zamiast żywej co roku',rok:(r,v)=>Math.abs(r.sv)/v.l,zal:'Zależy od ceny choinek i tego, ile lat posłuży sztuczna.',prz:'Żywa ok. 130 zł co roku, sztuczna 260 zł na 10 lat.'},
- {id:'czuwanie',k:'czuwanie',nr:1,ik:'plug',t:'Stary sprzęt wyłączaj listwą, nie pilotem',zm:{w:'10'},zal:'Zależy od sprzętu: nowy w czuwaniu bierze ok. 4 zł rocznie, starszy dużo więcej.',prz:'Jedno starsze urządzenie, 10 W w czuwaniu przez cały rok.'},
- {id:'dostawa',k:'dostawa',nr:17,ik:'truck-delivery',t:'Nie dokupuj na siłę do darmowej dostawy',rok:r=>Math.abs(r.sv)*4,zal:'Zależy od tego, jak często kupujesz przez internet.',prz:'Koszyk 60 zł, darmowa dostawa od 99 zł; 4 takie zakupy w roku – założenie.'},
- {id:'zamiennik',k:'zamiennik',nr:3,ik:'pill',t:'Tańszy zamiennik leku – ta sama substancja',zal:'Zależy od tego, ile leków kupujesz.',prz:'Ibuprofen 200 mg, 50 tabletek, 2 opakowania w roku.'},
- {id:'smart',k:'allegro-smart',nr:23,ik:'package',t:'Allegro Smart! zamiast płacenia za każdą paczkę',zal:'Zależy od liczby paczek – zwraca się od 6. paczki w roku.',prz:'12 paczek w roku do Paczkomatu.'},
- {id:'paczka-automat',k:'paczki',nr:27,ik:'package',t:'Nadawaj paczki w automacie, nie kurierem',rok:r=>wrs(r,/^Różnica: kurier/)*4,zal:'Zależy od tego, ile paczek wysyłasz.',prz:'Paczka 5 kg; 4 paczki w roku – założenie.'},
- {id:'drukarka',k:'drukarka',nr:35,ik:'printer',t:'Drukarka z dolewanym tuszem zamiast kartridży',rok:(r,v)=>(wrs(r,/^Zwykła atramentowa: razem/)-wrs(r,/^Z tankiem: razem/))/v.y,zal:'Zależy od tego, ile drukujesz – przy zakupie nowej drukarki.',prz:'50 stron miesięcznie, razem z ceną drukarki, rozłożone na 3 lata.'},
- {id:'led',k:'led',nr:30,ik:'bulb',t:'Żarówka LED zamiast zwykłej',zal:'Zależy od liczby żarówek – tyle daje każda.',prz:'1 żarówka 8,5 W zamiast 60 W, 3 godziny dziennie.'},
- {id:'zappsy',k:'zappsy',nr:33,ik:'discount',t:'Żabka: zbieraj żappsy w aplikacji',zal:'Zależy od tego, ile wydajesz w Żabce.',prz:'50 zł tygodniowo w Żabce, żappsy wymienione na hot dogi.'},
- {id:'wyjazd',k:'wyjazd',nr:38,ik:'luggage',t:'Przykręć ogrzewanie, gdy wyjeżdżasz',zal:'Zależy od liczby dni wyjazdu i rachunku za ogrzewanie.',prz:'Jeden wyjazd na 4 dni w roku, dom na gaz z 21 na 16°C.'},
- {id:'lampki',k:'lampki',nr:10,ik:'christmas-tree',t:'Lampki choinkowe na wyłącznik czasowy',rok:r=>wrs(r,/^Różnica za sezon/),zal:'Zależy od mocy lampek i liczby godzin.',prz:'Lampki 27,7 W przez 37 dni: 6 godzin zamiast całej doby.'},
- {id:'karp',k:'karp',nr:40,ik:'fish',t:'Karp na Wigilię: cały w promocji, nie filet',zal:'Zależy od promocji – bez niej cały karp wychodzi tyle co filet.',prz:'1 kg mięsa: cały karp za 16,90 zł/kg (promocja) zamiast filetu za 69,90 zł/kg.'},
- {id:'paracetamol',k:'lek-dawka',nr:19,ik:'pill',t:'Paracetamol w tabletkach, nie musujący',rok:r=>Math.abs(r.sv)*2,zal:'Zależy od tego, jak często bierzesz lek.',prz:'Paracetamol 500 mg, 2 kuracje po 12 tabletek w roku – założenie.'},
- {id:'papierosy',k:'papierosy',nr:53,ik:'smoking-no',t:'Rzuć palenie: paczka dziennie mniej',zal:'Zależy od: tylko jeśli palisz. Liczy się cena paczki i to, ile palisz.',prz:'Paczka dziennie w średniej cenie 20,63 zł (Ministerstwo Finansów).'},
- {id:'woda-dzbanek',k:'woda',nr:55,ik:'bottle',t:'Woda z dzbanka zamiast z butelek',zal:'Zależy od tego, ile pijecie i ile płacisz za wodę w butelkach.',prz:'2 osoby po 1,5 l dziennie: dzbanek z filtrem (dzbanek z wkładami w pierwszym roku) zamiast zgrzewek 6 × 1,5 l, butelki oddane do kaucji.'},
- {id:'frytki-domowe',k:'frytki',nr:54,ik:'wl-frytki',t:'Frytki z ziemniaków zamiast mrożonych',zal:'Zależy od tego, jak często jecie frytki. Domowe to kwadrans obierania i krojenia.',prz:'Pół kilo frytek raz w tygodniu: domowe smażone zamiast mrożonych z piekarnika.'},
- {id:'ulga-internet',k:'ulga-internet',nr:50,ik:'receipt-tax',t:'Internet: odlicz od podatku za 2026 rok',zal:'Tylko 2 lata z rzędu i tylko, jeśli wcześniej nie korzystałeś. Od 2027 r. ulga znika.',prz:'760 zł wydatków na internet w roku, podatek 12%.'},
- {id:'pit-razem',k:'wspolne-rozliczenie',ik:'heart-handshake',t:'PIT razem z mężem lub żoną',zal:'Zależy od zarobków: zyskujecie, gdy jedno zarabia dużo mniej albo bardzo dużo (ponad 120 000 zł rocznie). Tylko małżeństwa ze wspólnością majątkową.',prz:'Jedno zarabia płacę minimalną 2026, drugie nie pracuje (np. urlop wychowawczy).'}
+ {id:'seriale',krotko:'4 serwisy, płacisz tylko za jeden.',k:'streaming',nr:18,ik:'device-tv',t:'Netflix, HBO Max, Disney+: jeden naraz',zal:'Zależy od tego, ile serwisów płacisz naraz.',prz:'Netflix, HBO Max, Disney+ i Prime – co miesiąc opłacony tylko jeden.'},
+ {id:'pizza-dom',krotko:'2 duże pizze raz w miesiącu.',k:'pizza',nr:25,ik:'pizza',t:'Pizza w domu zamiast z dowozu',g:'pizza',rok:r=>wrs(r,/^Różnica rocznie: dom/),zal:'Zależy od tego, jak często zamawiasz.',prz:'2 duże margherity raz w miesiącu: składniki zamiast zamówienia z Pyszne.pl.'},
+ {id:'pizza-aplikacja',krotko:'2 duże pizze raz w miesiącu.',k:'pizza',nr:25,ik:'pizza',t:'Pizza z aplikacji pizzerii, nie z Pyszne.pl',g:'pizza',rok:r=>wrs(r,/^Różnica rocznie: aplikacja/),zal:'Zależy od tego, jak często zamawiasz.',prz:'2 duże margherity raz w miesiącu: aplikacja pizzerii zamiast Pyszne.pl.'},
+ {id:'opony',krotko:'10 tys. km rocznie, przez 5 lat.',k:'opony',nr:9,ik:'wheel',t:'Opony całoroczne zamiast zimowych i letnich',rok:(r,v)=>Math.abs(r.sv)/v.l,zal:'Zależy od przebiegu – opłaca się, gdy jeździsz mniej niż ok. 30 000 km rocznie.',prz:'Opony klasy średniej, 10 000 km rocznie, różnica za 5 lat podzielona na lata.'},
+ {id:'abonament',krotko:'Jeden telefon, umowa na 24 miesiące.',k:'abonament',nr:8,ik:'device-mobile',t:'Tańszy abonament w tej samej sieci',rok:(r,v)=>Math.abs(r.sv)*12/v.am,zal:'Zależy od tego, ile płacisz teraz.',prz:'Virgin Mobile S zamiast Play Oferta S (ta sama sieć Play), umowa na 24 miesiące.'},
+ {id:'stopien',krotko:'Dom na gaz, z 22 na 21°C.',k:'stopien',nr:15,ik:'temperature-minus',t:'Grzej o 1°C mniej',zm:{tn:'22',tp:'21'},zal:'Zależy od tego, ile płacisz za ogrzewanie.',prz:'Dom ogrzewany gazem, 4895 zł za sezon, 21°C zamiast 22°C.'},
+ {id:'wigilia',krotko:'Wigilia dla 4 osób, 7 potraw.',k:'wigilia',nr:36,ik:'christmas-tree',t:'Wigilia gotowana w domu, nie z cateringu',zal:'Zależy od liczby osób i potraw.',prz:'7 potraw dla 4 osób: składniki zamiast gotowego zestawu z dostawą.'},
+ {id:'czajnik',krotko:'Pół litra zamiast 1,7 l, 4 razy dziennie.',k:'czajnik',nr:2,ik:'coffee',t:'Gotuj tyle wody, ile wypijesz',ab:[{l:'1,7'},{l:'0,5'}],zal:'Zależy od tego, ile razy dziennie gotujesz wodę.',prz:'Pół litra zamiast pełnego czajnika (1,7 l), 4 razy dziennie.'},
+ {id:'spotify-family',krotko:'6 osób w jednym planie rodzinnym.',k:'podzial-abonamentu',nr:29,ik:'users-group',rok:r=>wrs(r,/^Mniej rocznie na osobę/),t:'Spotify: jeden plan rodzinny na 6 osób',zal:'Zależy od tego, ile osób dzieli plan (do 6, pod jednym adresem).',prz:'Spotify Family na 6 osób zamiast własnego planu Individual.'},
+ {id:'opakowanie',krotko:'1 kapsułka dziennie, przez cały rok.',k:'opakowanie',nr:24,ik:'shopping-cart',t:'Tabletki do zmywarki w większym opakowaniu',zal:'Zależy od tego, jak często włączasz zmywarkę.',prz:'Finish 55 szt. zamiast 39 szt., 1 kapsułka dziennie.'},
+ {id:'g12',krotko:'2000 kWh rocznie, 40% w tańszych godzinach.',k:'g12',nr:21,ik:'bolt',t:'Tańszy prąd w nocy (taryfa G12)',zal:'Zależy od tego, ile prądu zużywasz w tańszych godzinach – opłaca się od ok. 1/4.',prz:'2000 kWh rocznie, 40% w tańszych godzinach (Tauron).'},
+ {id:'airfryer',krotko:'Kurczak 4 razy w tygodniu.',k:'airfryer',nr:12,ik:'tools-kitchen-2',t:'Airfryer zamiast piekarnika',zal:'Zależy od tego, jak często pieczesz.',prz:'Kurczak 4 razy w tygodniu (test Stiftung Warentest); airfryer trzeba mieć.'},
+ {id:'pokoj',krotko:'Pokój 12 m², 16°C zamiast 20°C.',k:'pokoj',nr:31,ik:'door',t:'Pusty pokój: kaloryfer na 16°C',zal:'Zależy od wielkości pokoju i rachunku za ogrzewanie.',prz:'Pokój 12 m² z 20 na 16°C w domu 120 m² na gaz.'},
+ {id:'choinka',krotko:'Sztuczna choinka na 10 lat.',k:'choinka',nr:11,ik:'christmas-tree',t:'Sztuczna choinka zamiast żywej co roku',rok:(r,v)=>Math.abs(r.sv)/v.l,zal:'Zależy od ceny choinek i tego, ile lat posłuży sztuczna.',prz:'Żywa ok. 130 zł co roku, sztuczna 260 zł na 10 lat.'},
+ {id:'czuwanie',krotko:'Jedno starsze urządzenie, cały rok.',k:'czuwanie',nr:1,ik:'plug',t:'Stary sprzęt wyłączaj listwą, nie pilotem',zm:{w:'10'},zal:'Zależy od sprzętu: nowy w czuwaniu bierze ok. 4 zł rocznie, starszy dużo więcej.',prz:'Jedno starsze urządzenie, 10 W w czuwaniu przez cały rok.'},
+ {id:'dostawa',krotko:'4 zakupy w roku, koszyk 60 zł.',k:'dostawa',nr:17,ik:'truck-delivery',t:'Nie dokupuj na siłę do darmowej dostawy',rok:r=>Math.abs(r.sv)*4,zal:'Zależy od tego, jak często kupujesz przez internet.',prz:'Koszyk 60 zł, darmowa dostawa od 99 zł; 4 takie zakupy w roku – założenie.'},
+ {id:'zamiennik',krotko:'2 opakowania leku w roku.',k:'zamiennik',nr:3,ik:'pill',t:'Tańszy zamiennik leku – ta sama substancja',zal:'Zależy od tego, ile leków kupujesz.',prz:'Ibuprofen 200 mg, 50 tabletek, 2 opakowania w roku.'},
+ {id:'smart',krotko:'12 paczek w roku.',k:'allegro-smart',nr:23,ik:'package',t:'Allegro Smart! zamiast płacenia za każdą paczkę',zal:'Zależy od liczby paczek – zwraca się od 6. paczki w roku.',prz:'12 paczek w roku do Paczkomatu.'},
+ {id:'paczka-automat',krotko:'4 paczki po 5 kg w roku.',k:'paczki',nr:27,ik:'package',t:'Nadawaj paczki w automacie, nie kurierem',rok:r=>wrs(r,/^Różnica: kurier/)*4,zal:'Zależy od tego, ile paczek wysyłasz.',prz:'Paczka 5 kg; 4 paczki w roku – założenie.'},
+ {id:'drukarka',krotko:'50 stron miesięcznie, przez 3 lata.',k:'drukarka',nr:35,ik:'printer',t:'Drukarka z dolewanym tuszem zamiast kartridży',rok:(r,v)=>(wrs(r,/^Zwykła atramentowa: razem/)-wrs(r,/^Z tankiem: razem/))/v.y,zal:'Zależy od tego, ile drukujesz – przy zakupie nowej drukarki.',prz:'50 stron miesięcznie, razem z ceną drukarki, rozłożone na 3 lata.'},
+ {id:'led',krotko:'1 żarówka, 3 godziny dziennie.',k:'led',nr:30,ik:'bulb',t:'Żarówka LED zamiast zwykłej',zal:'Zależy od liczby żarówek – tyle daje każda.',prz:'1 żarówka 8,5 W zamiast 60 W, 3 godziny dziennie.'},
+ {id:'zappsy',krotko:'50 zł tygodniowo w Żabce.',k:'zappsy',nr:33,ik:'discount',t:'Żabka: zbieraj żappsy w aplikacji',zal:'Zależy od tego, ile wydajesz w Żabce.',prz:'50 zł tygodniowo w Żabce, żappsy wymienione na hot dogi.'},
+ {id:'wyjazd',krotko:'Jeden wyjazd na 4 dni.',k:'wyjazd',nr:38,ik:'luggage',t:'Przykręć ogrzewanie, gdy wyjeżdżasz',zal:'Zależy od liczby dni wyjazdu i rachunku za ogrzewanie.',prz:'Jeden wyjazd na 4 dni w roku, dom na gaz z 21 na 16°C.'},
+ {id:'lampki',krotko:'Lampki 6 godzin dziennie zamiast całej doby.',k:'lampki',nr:10,ik:'christmas-tree',t:'Lampki choinkowe na wyłącznik czasowy',rok:r=>wrs(r,/^Różnica za sezon/),zal:'Zależy od mocy lampek i liczby godzin.',prz:'Lampki 27,7 W przez 37 dni: 6 godzin zamiast całej doby.'},
+ {id:'karp',krotko:'1 kg mięsa z karpia.',k:'karp',nr:40,ik:'fish',t:'Karp na Wigilię: cały w promocji, nie filet',zal:'Zależy od promocji – bez niej cały karp wychodzi tyle co filet.',prz:'1 kg mięsa: cały karp za 16,90 zł/kg (promocja) zamiast filetu za 69,90 zł/kg.'},
+ {id:'paracetamol',krotko:'2 kuracje po 12 tabletek w roku.',k:'lek-dawka',nr:19,ik:'pill',t:'Paracetamol w tabletkach, nie musujący',rok:r=>Math.abs(r.sv)*2,zal:'Zależy od tego, jak często bierzesz lek.',prz:'Paracetamol 500 mg, 2 kuracje po 12 tabletek w roku – założenie.'},
+ {id:'papierosy',krotko:'Paczka papierosów dziennie.',k:'papierosy',nr:53,ik:'smoking-no',t:'Rzuć palenie: paczka dziennie mniej',zal:'Zależy od: tylko jeśli palisz. Liczy się cena paczki i to, ile palisz.',prz:'Paczka dziennie w średniej cenie 20,63 zł (Ministerstwo Finansów).'},
+ {id:'woda-dzbanek',krotko:'2 osoby, po 1,5 l wody dziennie.',k:'woda',nr:55,ik:'bottle',t:'Woda z dzbanka zamiast z butelek',zal:'Zależy od tego, ile pijecie i ile płacisz za wodę w butelkach.',prz:'2 osoby po 1,5 l dziennie: dzbanek z filtrem (dzbanek z wkładami w pierwszym roku) zamiast zgrzewek 6 × 1,5 l, butelki oddane do kaucji.'},
+ {id:'frytki-domowe',krotko:'Pół kilo frytek raz w tygodniu.',k:'frytki',nr:54,ik:'wl-frytki',t:'Frytki z ziemniaków zamiast mrożonych',zal:'Zależy od tego, jak często jecie frytki. Domowe to kwadrans obierania i krojenia.',prz:'Pół kilo frytek raz w tygodniu: domowe smażone zamiast mrożonych z piekarnika.'},
+ {id:'ulga-internet',krotko:'760 zł za internet, podatek 12%.',k:'ulga-internet',nr:50,ik:'receipt-tax',t:'Internet: odlicz od podatku za 2026 rok',zal:'Tylko 2 lata z rzędu i tylko, jeśli wcześniej nie korzystałeś. Od 2027 r. ulga znika.',prz:'760 zł wydatków na internet w roku, podatek 12%.'},
+ {id:'pit-razem',krotko:'Jedno zarabia płacę minimalną, drugie nie pracuje.',k:'wspolne-rozliczenie',ik:'heart-handshake',t:'PIT razem z mężem lub żoną',zal:'Zależy od zarobków: zyskujecie, gdy jedno zarabia dużo mniej albo bardzo dużo (ponad 120 000 zł rocznie). Tylko małżeństwa ze wspólnością majątkową.',prz:'Jedno zarabia płacę minimalną 2026, drugie nie pracuje (np. urlop wychowawczy).'}
 ];
+// N235: kwota zawsze z założeniem „dla kogo / dla ilu” – na obrazku „Udostępnij” z KALKULATORA mała linijka pod kwotą, z BIEŻĄCYCH pól użytkownika,
+// tylko tam, gdzie kwota bez niej wprowadza w błąd (liczba osób, ilość, okres). Funkcja v → tekst; napis (string) = założenie, którego nie ma w polach
+// (np. Wigilia: 4 osoby, 7 potraw) – pokazywany tylko przy liczbach domyślnych. Kalkulator spoza listy: bez linijki. Test: node test_obrazek.js.
+const ZALOZENIA=(()=>{
+ const lz=x=>(+x).toLocaleString('pl-PL',{maximumFractionDigits:2}).replace(/\s/g,'\u00a0');
+ const odm=(n,a,b,c)=>{n=Math.abs(+n);if(n===1)return a;if(!Number.isInteger(n))return b;const d=n%10,s=n%100;return d>=2&&d<=4&&!(s>=12&&s<=14)?b:c};
+ const ile=(n,a,b,c)=>lz(n)+' '+odm(n,a,b,c);
+ const razy=n=>+n===1?'raz':lz(n)+' razy';
+ const prania=v=>ile(v.tyg,'pranie','prania','prań')+' w tygodniu';
+ return {
+  czajnik:v=>`${lz(v.l)} l wody, ${razy(v.d)} dziennie`,
+  pralka:prania, suszarka:prania,
+  led:v=>`1 żarówka, ${ile(v.h,'godzina','godziny','godzin')} dziennie`,
+  czuwanie:v=>`${ile(v.n,'urządzenie','urządzenia','urządzeń')} przez cały rok`,
+  urzadzenie:v=>`${v.h<1?ile(Math.round(v.h*60),'minuta','minuty','minut'):ile(v.h,'godzina','godziny','godzin')} dziennie, ${+v.dn===365?'cały rok':ile(v.dn,'dzień','dni','dni')+' w roku'}`,
+  telefon:v=>`${ile(v.d,'pełne ładowanie','pełne ładowania','pełnych ładowań')} dziennie`,
+  airfryer:v=>`${razy(v.n)} w tygodniu`,
+  dojazd:v=>`${ile(v.k,'przejazd','przejazdy','przejazdów')} po ${lz(v.km)} km, ${lz(v.dn)} dni w miesiącu`,
+  'sto-km':v=>`${lz(v.km)} km rocznie`,
+  lpg:v=>`${lz(v.km)} km rocznie`,
+  opony:v=>`${lz(v.km)} km rocznie`,
+  'auto-czy-bilet':v=>`${lz(v.km)} km w miesiącu`,
+  podroz:v=>`${ile(v.dd,'dorosły','dorosłych','dorosłych')}${+v.dz>0?' i '+ile(v.dz,'dziecko','dzieci','dzieci'):''}, ${+v.tz?'tam i z powrotem':'w jedną stronę'}`,
+  'allegro-smart':v=>`${ile(v.n,'paczka','paczki','paczek')} w roku`,
+  zamiennik:v=>`${ile(v.n,'opakowanie','opakowania','opakowań')} w roku`,
+  'lek-dawka':v=>`Kuracja: ${ile(v.k,'tabletka','tabletki','tabletek')}`,
+  silownia:v=>`${ile(v.n,'trening','treningi','treningów')} w miesiącu`,
+  drukarka:v=>`${ile(v.n,'strona','strony','stron')} miesięcznie`,
+  zappsy:v=>`${lz(v.w)} zł tygodniowo w Żabce`,
+  wyjazd:v=>`Wyjazd na ${ile(v.d,'dzień','dni','dni')}, ${lz(v.t)}°C mniej`,
+  stopien:v=>`Z ${lz(v.tn)} na ${lz(v.tp)}°C`,
+  pokoj:v=>`${lz(v.pp)} m² pokoi na ${lz(v.tp)}°C`,
+  g12:v=>`${lz(v.k)} kWh rocznie, ${lz(v.pr)}% w tańszych godzinach`,
+  'oplata-mocowa':v=>`${lz(v.z)} kWh prądu rocznie`,
+  pizza:v=>`${ile(v.n,'zamówienie','zamówienia','zamówień')} w miesiącu`,
+  'podzial-abonamentu':v=>`${ile(v.n,'osoba','osoby','osób')} w planie`,
+  papierosy:v=>+v.n===7?'Paczka dziennie':`${ile(v.n,'paczka','paczki','paczek')} w tygodniu`,
+  frytki:v=>`${ile(v.n,'porcja','porcje','porcji')} (pół kilo) w tygodniu`,
+  woda:v=>`${ile(v.os,'osoba','osoby','osób')}, po ${lz(v.l)} l dziennie`,
+  wigilia:'Wigilia dla 4 osób, 7 potraw'
+ };
+})();
 // odcinki poza rankingiem (i dlaczego) – żeby build nie zgłaszał ich jako brakujących
 const RANKING_POMIN={tankowanie:'koszt tankowania, nie oszczędność (kalkulator N215 bez odcinka)','ulga-na-dziecko':'prawo rodzica z ustawy, nie zmiana nawyku – urząd liczy ulgę sam w zeznaniu (kalkulator N230 bez odcinka)',4:'ten sam zamiennik leku co #3',5:'koszt, nie oszczędność',6:'LPG: zakup instalacji ok. 3500 zł',7:'zmiana ogrzewania: duża inwestycja',13:'jednorazowy zakup',14:'jednorazowy zakup na raty',16:'jednorazowa decyzja przy zakupie',20:'koszt i zakup suszarki ok. 2000 zł',22:'jednorazowa podróż',26:'jednorazowy przypadek (Booking)',28:'okazja czasowa – na /okazje/',32:'ocieplenie garażu: inwestycja, szacunek',34:'koszt karnetu, nie oszczędność',37:'jednorazowy zakup',39:'okazja czasowa – na /okazje/',42:'raz w roku – wybór stylu sylwestra, nie oszczędność (N220b)',41:'koszt prądu w święta, nie oszczędność (porada o lampkach: #10)',43:'podsumowanie rankingu (5 porad z #1, #2, #3, #8, #15)',44:'ciekawostka wigilijna – liczby z #36',45:'okazja czasowa – na /okazje/',46:'jednorazowa sytuacja (zwrot prezentu)',47:'wyższa pensja z przepisów, nie oszczędność',48:'wyższe świadczenie z przepisów, nie oszczędność',49:'opłata urzędowa; niższy próg tylko przy zużyciu tuż nad progiem',51:'raz w roku – koszt pokazu fajerwerków, nie oszczędność (N221b)','akcyza-alkohol':'kalkulator bez odcinka (N221b) – podatek w cenie, nie oszczędność',52:'okazja czasowa – na /okazje/'};
 // N214: „Według dzisiejszych cen” na stronie kalkulatora – odcinki, których wynik z filmu kalkulator odtwarza tymi samymi polami (params odcinka + poniższe):
@@ -1282,10 +1325,12 @@ const wartosciDomyslne=(c,zm)=>{const v={},wej=x=>String(zm&&zm[x.id]!=null?zm[x
  if(c.lista)v.items=LISTA_DOMYSLNA.map(z=>({nm:z.nm,w:num(z.w),n:num(z.n),h:num(z.h),o:z.o==='1'}));
  return v};
 const licz=(c,zm)=>{const v=wartosciDomyslne(c,zm);return{v,r:c.f(v)}};
+// N235: założenie pod kwotą na obrazku (ZALOZENIA); napis tylko przy liczbach domyślnych; '' = bez linijki
+const zalozenie=(c,v)=>{const z=ZALOZENIA[c.id];if(!z)return '';let t='';try{if(typeof z==='string'){const d=wartosciDomyslne(c);if(Object.keys(d).every(k=>String(d[k])===String(v[k])))t=z}else t=z(v)}catch(e){t=''}t=String(t||'').trim();if(!t||/NaN|undefined/.test(t))return '';t=t.charAt(0).toUpperCase()+t.slice(1);return /[.!?]$/.test(t)?t:t+'.'};
 const zlc=v => (Math.abs(v) < 9.995 && v !== 0 ? Math.abs(v).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(Math.abs(v)).toLocaleString('pl-PL', { useGrouping: true })).replace(/ /g, ' ') + ' zł';
 const zdanie=(c,r,v)=>{let z=null;try{z=c.zd?c.zd(r,v):null}catch(e){z=null}if(!z)z={a:'',k:r.svt||(r.sv!=null?r.sv:''),b:String(r.sk||'').toLowerCase(),kol:r.kol||'',p:''};return z};
 const RE_DATA_CEN=/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const przykladTekst=c=>{const dc=(RE_DATA_CEN.exec(c.s||'')||[])[1]||c.prz.d;const g12=KALK.find(k=>k.id==='g12'),dp=((g12&&RE_DATA_CEN.exec(g12.s||''))||[])[1]||'25.11.2026';
  return c.prz.t.replace('{data}',dc).replace('{prad}',(PRAD&&PRAD.v)||'').replace('{data_pradu}',dp)};
-window.ILE={ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst};
+window.ILE={ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst};
 })();

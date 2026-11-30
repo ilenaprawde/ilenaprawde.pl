@@ -580,6 +580,8 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
   const DATA_PRADU = ((/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec((KALK.find(k => k.id === 'g12') || {}).s || '')) || [])[1] || null;
   const RANK = N214.ranking(window.ILE);
   RANK.uwagi.forEach(u => console.log('UWAGA: ' + u));
+  // N235: każda porada ma `krotko` – założenie „dla kogo / dla ilu” w ≤ 8 słowach (obrazek „Udostępnij”, post „Porada dnia” na FB); bez niego budowa się przerywa
+  { const zle = window.ILE.RANKING.filter(p => !p.krotko || String(p.krotko).trim().split(/\s+/).length > 8).map(p => `${p.id} („${p.krotko || ''}”)`); if (zle.length) throw new Error('RANKING (dane.js): brak pola krotko albo dłuższe niż 8 słów: ' + zle.join(', ')); }
   { const b = N214.bezDecyzji(window.ILE); if (b.length) console.log('UWAGA: odcinki bez decyzji w rankingu oszczędności (dopisz do RANKING albo RANKING_POMIN w dane.js): #' + b.join(', #')); }
   const opubB = o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now());
   // N215: ceny dziś (dane/ceny_dzis.json z fabryki) – lista pozycji, zmiany, kalkulatory ze zmianą ceny (link „Zobacz zmiany cen”)
@@ -963,9 +965,8 @@ ${analityka}
     const filmL = p => { const o = ODCINKI.find(x => x.nr === p.nr); return o && opubB(o) ? `<a class="rk-f" href="https://youtube.com/shorts/${o.yt}" target="_blank" rel="noopener">${N214.ikona('play', 'tik m')}Film #${p.nr}</a>` : ''; };
     let nr = 0;
     const poz = (p, wGrupie) => `<li class="rk" id="r-${p.id}" data-id="${p.id}" data-kw="${p.kw}"${p.g ? ` data-g="${p.g}"` : ''}>
- <div class="rk-g">${N214.ikona(p.ik, 'tik rk-i')}<div class="rk-tt"><h2 class="rk-t">${wGrupie ? '' : `<span class="rk-n">${++nr}.</span> `}${esc(p.t)}</h2><p class="rk-kw"><b>${N214.kwota(p.kw)}</b> <small>na rok</small></p></div></div>
+ <div class="rk-g">${N214.ikona(p.ik, 'tik rk-i')}<div class="rk-tt"><h2 class="rk-t">${wGrupie ? '' : `<span class="rk-n">${++nr}.</span> `}${esc(p.t)}</h2><p class="rk-kw"><b>${N214.kwota(p.kw)}</b> <small>na rok</small></p><p class="rk-p">Przykład: ${esc(p.prz)}</p></div></div>
  <p class="rk-z">${esc(p.zal)}</p>
- <p class="rk-p">Przykład: ${esc(p.prz)}</p>
  <p class="rk-l"><a href="${BAZA}${p.url}">${N214.ikona('calculator', 'tik m')}Kalkulator</a>${filmL(p)}${udostepnij('class="rk-obr"', 'class="zap-obr rk-zap"')}</p>
  <p class="msg rk-omsg" role="status"></p>
  <div class="rk-m"><button type="button" class="mo dod" aria-pressed="false" aria-label="Dodaj do mojej listy: ${esc(p.t)}"><span class="mo-off">☆ Dodaj</span><span class="mo-on">★ Dodane</span></button></div>
@@ -980,9 +981,9 @@ ${analityka}
     // N233: obrazek porady (obrazek.js → zPorady): pytanie kalkulatora (H1) i krótki adres /N (jak „Udostępnij” w kalkulatorze)
     const scK = id => { const e = ODCINKI.filter(o => o.id === id && !o.plan && !o.href).sort((a, b) => (a.params ? 1 : 0) - (b.params ? 1 : 0) || b.nr - a.nr)[0]; return e ? '/' + e.nr : '/kalkulatory/' + id + '/'; };
     const pytK = id => { const c = I.KALK.find(k => k.id === id); return c ? (c.h1 || c.st || c.t) : ''; };
-    const dane = JSON.stringify({ d: dzisB, p: R.map(p => ({ id: p.id, t: p.t, kw: p.kw, g: p.g || null, k: p.k, nr: p.nr, pyt: pytK(p.k), sc: scK(p.k) })) });
+    const dane = JSON.stringify({ d: dzisB, p: R.map(p => ({ id: p.id, t: p.t, kw: p.kw, kr: p.krotko, g: p.g || null, k: p.k, nr: p.nr, pyt: pytK(p.k), sc: scK(p.k) })) });
     fs.mkdirSync('dane', { recursive: true });
-    const plikR = JSON.stringify({ _info: 'N214: generowane przez zbuduj.js z RANKING w dane.js (nie edytuj ręcznie). kw = zł na rok wg dzisiejszych cen w kalkulatorach.', data: dzisB, pozycje: R.map(p => ({ id: p.id, porada: p.t, zl_rok: p.kw, grupa: p.g || null, kalkulator: p.k, odcinek: p.nr, zalezy: p.zal, przyklad: p.prz })) }, null, 1) + '\n';
+    const plikR = JSON.stringify({ _info: 'N214: generowane przez zbuduj.js z RANKING w dane.js (nie edytuj ręcznie). kw = zł na rok wg dzisiejszych cen w kalkulatorach.', data: dzisB, pozycje: R.map(p => ({ id: p.id, porada: p.t, zl_rok: p.kw, grupa: p.g || null, kalkulator: p.k, odcinek: p.nr, zalezy: p.zal, przyklad: p.prz, krotko: p.krotko })) }, null, 1) + '\n';
     try { if (fs.readFileSync('dane/oszczednosci.json', 'utf8') !== plikR) zapisz('dane/oszczednosci.json', plikR); } catch (e) { zapisz('dane/oszczednosci.json', plikR); }
     const tytul = 'Ile możesz zaoszczędzić w rok? Ranking porad | Ile Naprawdę';
     const opis = `Ranking ${R.length} porad z filmów „Ile naprawdę”: ile zł na rok daje każda, na prawdziwym przykładzie. Dodaj porady dla siebie – pokażemy, ile zaoszczędzisz w rok.`;

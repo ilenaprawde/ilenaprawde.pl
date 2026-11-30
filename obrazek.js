@@ -1,5 +1,6 @@
 // Ile Naprawdę – N229: obrazek z wynikiem; N234: przycisk „Udostępnij” (dawniej „Wyślij jako obrazek”) + link „Zapisz obrazek w telefonie”. Obrazek 1080 × 1350 (4:5) w stylu paragonu z filmów (plansza z hakiem):
-// logo ILE?, pytanie, wynik jednym zdaniem z dużą kwotą (kółko długopisem), 1 linijka „co zmienić”, na dole „Sprawdź swoje” + krótki adres.
+// logo ILE?, pytanie, wynik jednym zdaniem z dużą kwotą (kółko długopisem), pod kwotą mała linijka z założeniem „dla kogo / dla ilu” (N235, d.zalozenie – max 1 linia),
+// 1 linijka „co zmienić”, na dole „Sprawdź swoje” + krótki adres.
 // Rysuje go PRZEGLĄDARKA (canvas) – bez serwera. PRYWATNOŚĆ: obrazek powstaje tylko na urządzeniu, niczego nie wysyłamy;
 // kwoty użytkownika są wyłącznie na obrazku – link w wiadomości to krótki adres z ?z=obraz (licznik wejść z obrazków, bez cookies), bez liczb.
 // Telefon: navigator.share z plikiem – systemowe okno udostępniania, w którym człowiek SAM wybiera aplikację (WhatsApp, Messenger, SMS, e-mail…);
@@ -9,7 +10,7 @@
 (function () {
   'use strict';
   var W = 1080, H = 1350;
-  var DESK = '#E9E2D3', PAPER = '#FFFDF6', INK = '#1F2328', MUT = '#7A7468', PEN = '#1D4ED8', ZOL = '#FFE04A';
+  var DESK = '#E9E2D3', PAPER = '#FFFDF6', INK = '#1F2328', MUT = '#7A7468', ZAL = '#5A544A', PEN = '#1D4ED8', ZOL = '#FFE04A';
   var KOL = { green: '#15803D', red: '#C62828', amber: '#B45309' };
   var FONT = '"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
   var DOMENA = 'ilenaprawde.pl';
@@ -96,7 +97,7 @@
     x.moveTo(cx - r * 0.45, cy + r * 0.02); x.lineTo(cx - r * 0.12, cy + r * 0.36); x.lineTo(cx + r * 0.48, cy - r * 0.32); x.stroke();
   }
 
-  // d = { pyt, a, k (tekst kwoty albo null), b, kol, rada, adres (np. „ilenaprawde.pl/53”), termin? („Do kiedy: …”, okazje), pasek? (napis na czarnym pasku) } → canvas 1080 × 1350; canvas._u = układ (test)
+  // d = { pyt, a, k (tekst kwoty albo null), b, kol, zalozenie? (N235: „Wigilia dla 4 osób, 7 potraw.” – 1 linia pod kwotą), rada, adres (np. „ilenaprawde.pl/53”), termin? („Do kiedy: …”, okazje), pasek? (napis na czarnym pasku) } → canvas 1080 × 1350; canvas._u = układ (test)
   function rysuj(d, cv) {
     cv = cv || document.createElement('canvas'); cv.width = W; cv.height = H;
     var x = ctx2d(cv), u = { linie: [], bledy: [] };
@@ -121,16 +122,18 @@
       if (kw) { blok.K = kwotaRozm(x, kw, ok, Math.round(170 * sk), 60, TW - 230); }
       else blok.K = null;
       blok.B = d.b ? dopasuj(x, d.b, '700', Math.round((kw ? 44 : 62) * sk), 28, TW, kw ? 2 : 3) : null;   // bez kwoty: zdanie samo, większe
+      blok.Z = d.zalozenie ? dopasuj(x, d.zalozenie, '400', Math.round(38 * sk), 26, TW, 1) : null;   // N235: założenie przykładu – zawsze 1 linia
       blok.R = d.rada ? dopasuj(x, d.rada, '700', Math.round(40 * sk), 28, TW - 150, 2) : null;
       blok.T = d.termin ? dopasuj(x, d.termin, '700', Math.round(42 * sk), 28, TW, 1) : null;   // N233: „Do kiedy: 31.12.2026” (okazje)
       var hP = blok.P.L.length * blok.P.px * 1.18, hA = blok.A ? blok.A.L.length * blok.A.px * 1.22 : 0,
         hK = blok.K ? blok.K.px * 1.05 + 70 : 0, hB = blok.B ? blok.B.L.length * blok.B.px * 1.22 : 0,
-        hR = blok.R ? Math.max(110, blok.R.L.length * blok.R.px * 1.3 + 60) : 0, hT = blok.T ? blok.T.px * 1.2 : 0;
+        hR = blok.R ? Math.max(110, blok.R.L.length * blok.R.px * 1.3 + 60) : 0, hT = blok.T ? blok.T.px * 1.2 : 0, hZ = blok.Z ? blok.Z.px * 1.25 : 0;
       var odst = 56 * sk;
-      blok.h = hP + odst + hA + (blok.A ? 16 : 0) + hK + (blok.B ? 16 : 0) + hB + (blok.R ? odst : 0) + hR + (blok.T ? odst * 0.6 : 0) + hT;
-      blok.hP = hP; blok.hT = hT; blok.hA = hA; blok.hK = hK; blok.hB = hB; blok.hR = hR; blok.odst = odst;
+      blok.h = hP + odst + hA + (blok.A ? 16 : 0) + hK + (blok.B ? 16 : 0) + hB + (blok.Z ? 14 : 0) + hZ + (blok.R ? odst : 0) + hR + (blok.T ? odst * 0.6 : 0) + hT;
+      blok.hP = hP; blok.hT = hT; blok.hA = hA; blok.hK = hK; blok.hB = hB; blok.hR = hR; blok.hZ = hZ; blok.odst = odst;
       if (blok.h <= dol - gora) break;
     }
+    if (blok.Z && blok.Z.L.length > 1) u.bledy.push('założenie pod kwotą w więcej niż 1 linii: „' + d.zalozenie + '” – skróć pole krotko / ZALOZENIA');
     if (blok.h > dol - gora) u.bledy.push('treść nie mieści się na obrazku (' + Math.round(blok.h) + ' > ' + (dol - gora) + ' px)');
     var y = gora + Math.max(0, (dol - gora - blok.h) / 2);
     var tekst = function (b, kol, wyr, x0, co) {   // wyr: 'center' | 'left'; co = blok (P pytanie, A/B zdanie, R co zmienić)
@@ -160,6 +163,7 @@
       y += blok.hK;
     }
     if (blok.B) { y += 16; tekst(blok.B, INK, 'center', 0, 'B'); y += blok.hB; }
+    if (blok.Z) { y += 14; tekst(blok.Z, ZAL, 'center', 0, 'Z'); y += blok.hZ; }   // N235: „dla kogo / dla ilu” pod kwotą
     // co zmienić: ramka z ptaszkiem
     if (blok.R) {
       y += blok.odst;
@@ -215,6 +219,7 @@
     if (typeof k === 'string') k = k.replace(/[,;:]\s*$/, '');   // „10 zł,” (zdanie ciągnie się dalej) – na obrazku sama kwota
     return {
       pyt: pyt || c.h1 || c.st || c.t, a: a, k: k, b: b, kol: z.kol || '',
+      zalozenie: I.zalozenie ? I.zalozenie(c, v) : '',   // N235: tylko kalkulatory z ZALOZENIA (osoby, ilość, okres) – z bieżących pól
       rada: rk ? rk.t : '', adres: ad.pokaz, link: pelny(ad.sciezka), plik: 'ile-naprawde-' + c.id + '.png'
     };
   }
@@ -236,10 +241,10 @@
   }
   // ---------- N233: porada z /oszczednosci/ → obrazek jak z kalkulatora: pytanie kalkulatora, „Zaoszczędzisz ok. X zł rocznie.”,
   // „co zmienić” = hasło porady, krótki adres kalkulatora (/N). Kwota = kwota roczna z rankingu (ta sama co na karcie, od 100 zł „ok.” – N229b).
-  // p = { id, t (hasło), kw (zł na rok), pyt (H1 kalkulatora), sc (ścieżka: /N albo /kalkulatory/<id>/) }
+  // p = { id, t (hasło), kw (zł na rok), kr (N235: założenie przykładu, pole krotko z RANKING), pyt (H1 kalkulatora), sc (ścieżka: /N albo /kalkulatory/<id>/) }
   function zPorady(p) {
     return {
-      pyt: p.pyt || p.t, a: 'Zaoszczędzisz', k: +p.kw, b: 'rocznie.', kol: 'green', rada: p.t,
+      pyt: p.pyt || p.t, a: 'Zaoszczędzisz', k: +p.kw, b: 'rocznie.', kol: 'green', zalozenie: p.kr || '', rada: p.t,
       adres: DOMENA + String(p.sc || '/oszczednosci/').replace(/\/$/, ''), link: pelny(p.sc || '/oszczednosci/'), plik: 'ile-naprawde-' + p.id + '.png'
     };
   }
