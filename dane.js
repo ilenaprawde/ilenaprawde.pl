@@ -975,7 +975,7 @@ const ZDANIA={
  czuwanie:r=>ZD('Tryb czuwania kosztuje',r.sv,'rocznie'),
  czajnik:r=>ZD('Czajnik kosztuje',r.sv,'rocznie'),
  urzadzenie:r=>ZD('To urządzenie kosztuje',r.sv,'rocznie'),
- pralka:r=>{const j=r.l.find(([a])=>/^Jedno pranie/.test(a));return j?ZD('Jedno pranie kosztuje',j[1],'czyli '+zlc(r.sv)+' rocznie'):ZD('Pranie kosztuje',r.sv,'rocznie')},   // N225: zdanie odpowiada na pytanie z tytułu (jedno pranie); roczny koszt obok
+ pralka:r=>{const j=r.l.find(([a])=>/^Jedno pranie/.test(a));return j?ZD('Jedno pranie kosztuje',j[1],'– to '+zlc(r.sv)+' rocznie'):ZD('Pranie kosztuje',r.sv,'rocznie')},   // N225: zdanie odpowiada na pytanie z tytułu (jedno pranie); roczny koszt obok
  suszarka:r=>ZD('Prąd do suszarki kosztuje',r.sv,'rocznie'),
  g12:r=>/SPRAWDŹ/.test(r.sk)?null:ujemne(r)?ZD('Zaoszczędzisz',Math.abs(r.sv),'rocznie, jeśli przejdziesz na G12 (tańszy prąd w nocy)','green'):ZD('Na G12 stracisz',Math.abs(r.sv),'rocznie – zostań przy G11','red'),
  led:r=>ZD('Zaoszczędzisz',r.sv,'rocznie z żarówką LED','green'),
@@ -992,7 +992,7 @@ const ZDANIA={
  streaming:r=>/OSZCZ/.test(r.sk)?ZD('Zaoszczędzisz',r.sv,'rocznie, gdy oglądasz serwisy po kolei','green'):/ROCZNIE/.test(r.sk)?ZD('Streaming kosztuje',r.sv,'rocznie'):null,
  bnpl:r=>/ODSETKI/.test(r.sk)?ZD('Za spóźnienie zapłacisz',r.sv,'odsetek','red'):/KOSZT RAT/.test(r.sk)?ZD('Raty kosztują',r.sv,'za cały okres','red'):null,
  dojazd:r=>ZD('Dojazd autem kosztuje',r.sv,'rocznie'),
- 'sto-km':r=>{const j=r.l.find(([a])=>/^Na 100 km/.test(a));return j?ZD('100 km kosztuje',j[1],'czyli '+zlc(r.sv)+' rocznie'):ZD('Jazda autem kosztuje',r.sv,'rocznie')},   // N225: zdanie odpowiada na pytanie z tytułu (100 km)
+ 'sto-km':r=>{const j=r.l.find(([a])=>/^Na 100 km/.test(a));return j?ZD('100 km kosztuje',j[1],'– to '+zlc(r.sv)+' rocznie'):ZD('Jazda autem kosztuje',r.sv,'rocznie')},   // N225: zdanie odpowiada na pytanie z tytułu (100 km)
  tankowanie:(r,v)=>ZD('Zapłacisz',r.sv,'za '+f1(v.l)+' l '+r.nm),
  opony:r=>/^CAŁOROCZNE/.test(r.sk)?ZD('Opony całoroczne wyjdą',r.sv,'taniej '+okresSk(r),'green'):ZD('Dwa komplety opon wyjdą',r.sv,'taniej '+okresSk(r),'green'),
  lpg:r=>r.sv>=0?ZD('Na LPG zaoszczędzisz',r.sv,'rocznie','green','w porównaniu z benzyną'):ZD('LPG kosztuje',-r.sv,'więcej rocznie','red'),
