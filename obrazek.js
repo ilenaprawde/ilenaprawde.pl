@@ -1,5 +1,5 @@
 // Ile Naprawdę – N229: obrazek z wynikiem; N234: przycisk „Udostępnij” (dawniej „Wyślij jako obrazek”) + link „Zapisz obrazek w telefonie”. Obrazek 1080 × 1350 (4:5) w stylu paragonu z filmów (plansza z hakiem):
-// logo ILE?, pytanie, wynik jednym zdaniem z dużą kwotą (kółko długopisem), pod kwotą mała linijka z założeniem „dla kogo / dla ilu” (N235, d.zalozenie – max 1 linia),
+// okrągłe logo kanału (N237, img/app/ikona-512.png), pytanie, wynik jednym zdaniem z dużą kwotą (kółko długopisem), pod kwotą mała linijka z założeniem „dla kogo / dla ilu” (N235, d.zalozenie – max 1 linia),
 // 1 linijka „co zmienić”, na dole „Sprawdź swoje” + krótki adres.
 // Rysuje go PRZEGLĄDARKA (canvas) – bez serwera. PRYWATNOŚĆ: obrazek powstaje tylko na urządzeniu, niczego nie wysyłamy;
 // kwoty użytkownika są wyłącznie na obrazku – link w wiadomości to krótki adres z ?z=obraz (licznik wejść z obrazków, bez cookies), bez liczb.
@@ -16,7 +16,7 @@
   var DOMENA = 'ilenaprawde.pl';
   // papier paragonu i marginesy tekstu
   var X0 = 70, X1 = 1010, PT = 50, PB = 1300, PL = 130, PR = 950, TW = PR - PL;
-  // logo ILE? (logo.svg: żółty blok z literami) – te same kształty
+  // litery „ILE?” (logo.svg) – tylko zapasowy rysunek logo, gdy plik ikona-512.png się nie wczyta (N237)
   var LOGO = [
     'M100 195h90v34h-30v122h30v34h-90v-34h30V229h-30z',
     'M215 195h40v156h50v34h-90z',
@@ -72,15 +72,38 @@
   }
   function szer(x, b) { font(x, b.waga, b.px); return Math.max.apply(null, b.L.map(function (l) { return x.measureText(l).width; }).concat(0)); }
 
-  function logo(x, cx, y, s) {   // y = góra żółtego bloku, s = skala (blok 600 × 250 jednostek)
-    x.save(); x.translate(cx - 340 * s, y - 165 * s); x.scale(s, s);
-    x.translate(340, 290); x.rotate(-1.5 * Math.PI / 180); x.translate(-340, -290);
-    x.fillStyle = ZOL; x.beginPath(); if (x.roundRect) x.roundRect(40, 165, 600, 250, 16); else x.rect(40, 165, 600, 250); x.fill();
-    x.fillStyle = '#2A2722';
-    if (typeof Path2D === 'function') LOGO.forEach(function (d) { x.fill(new Path2D(d)); });
-    x.fillRect(480, 351, 36, 34);
-    x.strokeStyle = '#2A2722'; x.lineWidth = 36; x.lineCap = 'butt'; x.beginPath(); x.moveTo(452, 238);
-    x.bezierCurveTo(452, 186, 544, 186, 544, 242); x.bezierCurveTo(544, 276, 500, 282, 500, 322); x.stroke();
+  // N237: na górze okrągłe logo kanału (to samo co awatar YouTube/TikTok/FB: ciemne koło, paragon z „ILE?”) z pliku strony img/app/ikona-512.png –
+  // bez zewnętrznych adresów; obrazek rysujemy dopiero po wczytaniu logo (gotowe() = czcionki + logo). Gdyby plik się nie wczytał (np. brak sieci),
+  // rysujemy ten sam znak wektorowo (ciemne koło + żółty blok „ILE?”), żeby nigdy nie było pustego miejsca.
+  var LOGO_URL = '/img/app/ikona-512.png', LOGO_TLO = '#111418', logoImg = null, logoObiecane = null;
+  function logoWczytaj() {
+    if (logoObiecane) return logoObiecane;
+    logoObiecane = new Promise(function (ok) {
+      if (typeof Image !== 'function') return ok(null);
+      var im = new Image(), t = setTimeout(function () { ok(null); }, 8000);
+      im.onload = function () { clearTimeout(t); (im.decode ? im.decode().catch(function () { }) : Promise.resolve()).then(function () { logoImg = im; ok(im); }); };
+      im.onerror = function () { clearTimeout(t); logoObiecane = null; ok(null); };   // następna próba przy kolejnym kliknięciu
+      im.src = LOGO_URL;
+    });
+    return logoObiecane;
+  }
+  function logo(x, cx, cy, r) {   // cx, cy = środek koła, r = promień
+    x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.closePath();
+    x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = 16; x.shadowOffsetY = 5; x.fillStyle = LOGO_TLO; x.fill(); x.shadowColor = 'transparent';
+    x.clip();
+    if (logoImg && logoImg.naturalWidth) {
+      x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+      x.drawImage(logoImg, cx - r, cy - r, 2 * r, 2 * r);
+    } else {   // zapas: ten sam znak wektorowo (paragon + żółty blok z literami)
+      var s = r / 256; x.translate(cx - r, cy - r); x.scale(s, s);
+      x.fillStyle = '#F7F2E7'; x.fillRect(92, 76, 330, 360);
+      x.fillStyle = '#FFC93C'; if (x.roundRect) { x.beginPath(); x.roundRect(50, 172, 412, 166, 14); x.fill(); } else x.fillRect(50, 172, 412, 166);
+      x.save(); x.translate(256 - 340 * 0.62, 255 - 290 * 0.62); x.scale(0.62, 0.62); x.fillStyle = '#2A2722';
+      if (typeof Path2D === 'function') LOGO.forEach(function (d) { x.fill(new Path2D(d)); });
+      x.fillRect(480, 351, 36, 34);
+      x.strokeStyle = '#2A2722'; x.lineWidth = 36; x.beginPath(); x.moveTo(452, 238);
+      x.bezierCurveTo(452, 186, 544, 186, 544, 242); x.bezierCurveTo(544, 276, 500, 282, 500, 322); x.stroke(); x.restore();
+    }
     x.restore();
   }
   function kropki(x, y) { x.fillStyle = MUT; for (var k = PL; k < PR; k += 14) x.fillRect(k, y, 4, 4); }
@@ -106,33 +129,46 @@
     x.fillStyle = DESK; x.fillRect(0, 0, W, H);
     x.globalAlpha = 0.05; x.fillStyle = '#000'; for (var i = 0; i < 45; i++) x.fillRect(0, i * 32 + ((i * 7) % 11), W, 1); x.globalAlpha = 1;
     x.save(); x.shadowColor = 'rgba(0,0,0,.2)'; x.shadowBlur = 30; x.shadowOffsetY = 10; zygzak(x); x.fillStyle = PAPER; x.fill(); x.restore();
-    // ---- góra: logo + kropki
-    logo(x, W / 2, PT + 58, 0.42);
-    kropki(x, PT + 200);
     // ---- dół: czarny pasek „Sprawdź swoje” + adres
-    var bH = 168, bY = PB - 46 - bH;
-    // ---- środek: pytanie, zdanie z kwotą, co zmienić – dopasowanie skali, żeby wszystko weszło między kropki a pasek
-    var gora = PT + 236, dol = bY - 34, blok;
+    var bH = 168, bY = PB - 46 - bH, dol = bY - 34;
     var kz = zaokr(d.k, d.a), kw = kz.k, ok = kz.ok, dA = kz.a;   // N229b: od 100 zł „ok. 7530 zł” (tylko obrazek)
-    for (var sk = 1; sk >= 0.6; sk -= 0.05) {
-      blok = {};
-      blok.P = dopasuj(x, d.pyt, '700', Math.round(58 * sk), 34, TW, 2);
-      if (blok.P.L.length > 2) blok.P = dopasuj(x, d.pyt, '700', Math.round(46 * sk), 30, TW, 3);
-      blok.A = dA ? dopasuj(x, dA, '700', Math.round(48 * sk), 30, TW, 2) : null;
-      if (kw) { blok.K = kwotaRozm(x, kw, ok, Math.round(170 * sk), 60, TW - 230); }
-      else blok.K = null;
-      blok.B = d.b ? dopasuj(x, d.b, '700', Math.round((kw ? 44 : 62) * sk), 28, TW, kw ? 2 : 3) : null;   // bez kwoty: zdanie samo, większe
-      blok.Z = d.zalozenie ? dopasuj(x, d.zalozenie, '400', Math.round(38 * sk), 26, TW, 1) : null;   // N235: założenie przykładu – zawsze 1 linia
-      blok.R = d.rada ? dopasuj(x, d.rada, '700', Math.round(40 * sk), 28, TW - 150, 2) : null;
-      blok.T = d.termin ? dopasuj(x, d.termin, '700', Math.round(42 * sk), 28, TW, 1) : null;   // N233: „Do kiedy: 31.12.2026” (okazje)
-      var hP = blok.P.L.length * blok.P.px * 1.18, hA = blok.A ? blok.A.L.length * blok.A.px * 1.22 : 0,
-        hK = blok.K ? blok.K.px * 1.05 + 70 : 0, hB = blok.B ? blok.B.L.length * blok.B.px * 1.22 : 0,
-        hR = blok.R ? Math.max(110, blok.R.L.length * blok.R.px * 1.3 + 60) : 0, hT = blok.T ? blok.T.px * 1.2 : 0, hZ = blok.Z ? blok.Z.px * 1.25 : 0;
-      var odst = 56 * sk;
-      blok.h = hP + odst + hA + (blok.A ? 16 : 0) + hK + (blok.B ? 16 : 0) + hB + (blok.Z ? 14 : 0) + hZ + (blok.R ? odst : 0) + hR + (blok.T ? odst * 0.6 : 0) + hT;
-      blok.hP = hP; blok.hT = hT; blok.hA = hA; blok.hK = hK; blok.hB = hB; blok.hR = hR; blok.hZ = hZ; blok.odst = odst;
-      if (blok.h <= dol - gora) break;
+    // dopasowanie skali dla danej góry treści – najwyższa skala, przy której wszystko wchodzi między kropki a pasek
+    var uklad = function (gora) {
+      var sk, blok;
+      for (sk = 1; sk >= 0.6; sk -= 0.05) {
+        blok = {};
+        blok.P = dopasuj(x, d.pyt, '700', Math.round(58 * sk), 34, TW, 2);
+        if (blok.P.L.length > 2) blok.P = dopasuj(x, d.pyt, '700', Math.round(46 * sk), 30, TW, 3);
+        blok.A = dA ? dopasuj(x, dA, '700', Math.round(48 * sk), 30, TW, 2) : null;
+        if (kw) { blok.K = kwotaRozm(x, kw, ok, Math.round(170 * sk), 60, TW - 230); }
+        else blok.K = null;
+        blok.B = d.b ? dopasuj(x, d.b, '700', Math.round((kw ? 44 : 62) * sk), 28, TW, kw ? 2 : 3) : null;   // bez kwoty: zdanie samo, większe
+        blok.Z = d.zalozenie ? dopasuj(x, d.zalozenie, '400', Math.round(38 * sk), 26, TW, 1) : null;   // N235: założenie przykładu – zawsze 1 linia
+        blok.R = d.rada ? dopasuj(x, d.rada, '700', Math.round(40 * sk), 28, TW - 150, 2) : null;
+        blok.T = d.termin ? dopasuj(x, d.termin, '700', Math.round(42 * sk), 28, TW, 1) : null;   // N233: „Do kiedy: 31.12.2026” (okazje)
+        var hP = blok.P.L.length * blok.P.px * 1.18, hA = blok.A ? blok.A.L.length * blok.A.px * 1.22 : 0,
+          hK = blok.K ? blok.K.px * 1.05 + 70 : 0, hB = blok.B ? blok.B.L.length * blok.B.px * 1.22 : 0,
+          hR = blok.R ? Math.max(110, blok.R.L.length * blok.R.px * 1.3 + 60) : 0, hT = blok.T ? blok.T.px * 1.2 : 0, hZ = blok.Z ? blok.Z.px * 1.25 : 0;
+        var odst = 56 * sk;
+        blok.h = hP + odst + hA + (blok.A ? 16 : 0) + hK + (blok.B ? 16 : 0) + hB + (blok.Z ? 14 : 0) + hZ + (blok.R ? odst : 0) + hR + (blok.T ? odst * 0.6 : 0) + hT;
+        blok.hP = hP; blok.hT = hT; blok.hA = hA; blok.hK = hK; blok.hB = hB; blok.hR = hR; blok.hZ = hZ; blok.odst = odst;
+        if (blok.h <= dol - gora) break;
+      }
+      return { blok: blok, sk: sk, gora: gora, kw: blok.K ? blok.K.px : 0 };
+    };
+    // ---- góra (N237): okrągłe logo kanału (ø 200 px) zamiast żółtego „ILE?”, pod nim mała nazwa „ILE NAPRAWDĘ” – tylko gdy kwota
+    // i zdanie zostają tak duże jak przy dawnym logo (góra treści 286 px, kropki tuż pod logo); inaczej samo logo (nazwa pominięta)
+    var ref = uklad(PT + 236), zN = uklad(PT + 276), zL = ref;   // samo logo: treść od tej samej wysokości co dawniej
+    var nazwa = zN.sk >= ref.sk - 1e-9 && zN.kw >= ref.kw && zN.blok.h <= dol - zN.gora;
+    var wyb = nazwa ? zN : zL, blok = wyb.blok, sk = wyb.sk, gora = wyb.gora, LR = 100, LY = PT + 8 + LR;   // koło y 58–258, nazwa (linia bazowa) 296, kropki 270 / 310
+    logo(x, W / 2, LY, LR);
+    u.logo = { cx: W / 2, cy: LY, r: LR, plik: !!(logoImg && logoImg.naturalWidth), nazwa: nazwa };
+    if (nazwa) {
+      font(x, '700', 30); x.fillStyle = INK; x.textAlign = 'center';
+      if ('letterSpacing' in x) x.letterSpacing = '3px';
+      x.fillText('ILE NAPRAWDĘ', W / 2, LY + LR + 38); if ('letterSpacing' in x) x.letterSpacing = '0px'; x.textAlign = 'left';
     }
+    kropki(x, gora - 16);
     if (blok.Z && blok.Z.L.length > 1) u.bledy.push('założenie pod kwotą w więcej niż 1 linii: „' + d.zalozenie + '” – skróć pole krotko / ZALOZENIA');
     if (blok.h > dol - gora) u.bledy.push('treść nie mieści się na obrazku (' + Math.round(blok.h) + ' > ' + (dol - gora) + ' px)');
     var y = gora + Math.max(0, (dol - gora - blok.h) / 2);
@@ -251,7 +287,9 @@
 
   // ---------- fonty (IBM Plex Mono z polskimi znakami) – czekamy najwyżej 1,5 s, potem rysujemy czcionką systemową ----------
   var PL_ZN = 'ĄąĆćĘęŁłŃńÓóŚśŹźŻż zł 0123456789';
-  function fonty() {
+  // N237: fonty() = gotowe do rysowania: czcionki (najwyżej 1,5 s) ORAZ wczytane logo (img/app/ikona-512.png) – wołają je png(), test_obrazek.js i fb_porady_obrazki.js
+  function fonty() { return Promise.all([czcionki(), logoWczytaj()]); }
+  function czcionki() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     return Promise.race([
       Promise.all([document.fonts.load('700 40px "IBM Plex Mono"', PL_ZN), document.fonts.load('400 40px "IBM Plex Mono"', PL_ZN)]).catch(function () { }),

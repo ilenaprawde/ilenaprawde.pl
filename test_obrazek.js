@@ -15,6 +15,8 @@
 //   6) /oszczednosci/ (N233): KAŻDA porada ma przycisk; obrazek jak z kalkulatora (pytanie, kwota roczna z karty, hasło porady, krótki adres /N),
 //   7) N235: KAŻDA porada ma `krotko` (≤ 8 słów) – na obrazku pod kwotą dokładnie 1 linijka z tym tekstem, na karcie „Przykład: …” zaraz pod kwotą;
 //      kalkulatory z ZALOZENIA (dane.js) – linijka z bieżących pól (zmiana pola → nowy tekst), pozostałe kalkulatory – bez linijki.
+//   8) N237: na KAŻDYM obrazku okrągłe logo kanału z img/app/ikona-512.png (wczytane z pliku, ø 200–240 px, piksele logo w kole – nie pusto),
+//      brak starego żółtego prostokąta „ILE?” na górze; nazwa „ILE NAPRAWDĘ” pod logo tylko, gdy kwota zostaje tak duża jak bez niej.
 // Użycie: node test_obrazek.js [--zapisz <katalog> [id …]]   (--zapisz: PNG obrazków wybranych kalkulatorów + moje-rachunki.png)
 'use strict';
 const path = require('path'), fs = require('fs'), http = require('http');
@@ -44,7 +46,35 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     navigator.canShare = d => !!(d && d.files && d.files.length);
     navigator.share = async d => { window.__wyslane.push({ text: d.text, url: d.url, pliki: (d.files || []).map(f => ({ n: f.name, t: f.type, s: f.size })) }); };
   });
+  // N237: każdy narysowany obrazek – kontrola logo (okrągłe logo kanału z img/app/ikona-512.png zamiast żółtego „ILE?”):
+  //   logo wczytane z pliku strony (nie zapasowy rysunek), w kole są piksele logo (ciemne tło + żółty blok, nie pusto),
+  //   w górnym pasie poza kołem brak żółtego (stary prostokąt „ILE?”); liczymy też obrazki z nazwą „ILE NAPRAWDĘ” pod logo.
+  const logoIle = { n: 0, nazwa: 0 };
+  await ctx.exposeFunction('__logoZlicz', nazwa => { logoIle.n++; if (nazwa) logoIle.nazwa++; });
+  await ctx.addInitScript(() => {
+    const spr = cv => {
+      const u = cv._u, L = u && u.logo; if (!u) return cv;
+      if (window.__logoZlicz) window.__logoZlicz(!!(L && L.nazwa));
+      if (!L) { u.bledy.push('brak logo na obrazku (N237)'); return cv; }
+      if (!L.plik) u.bledy.push('logo nie wczytało się z img/app/ikona-512.png (zapasowy rysunek)');
+      const x = cv.getContext('2d'), y0 = 30, h = 270, dane = x.getImageData(0, y0, cv.width, h).data;
+      let w = 0, ciemne = 0, zolte = 0, zolteObok = 0;
+      for (let yy = 0; yy < h; yy += 2) for (let xx = 100; xx < cv.width - 100; xx += 2) {
+        const i = (yy * cv.width + xx) * 4, r = dane[i], g = dane[i + 1], b = dane[i + 2], zol = r > 200 && g > 150 && b < 130;
+        const odl = Math.hypot(xx - L.cx, yy + y0 - L.cy);
+        if (odl < L.r * 0.9) { w++; if (r + g + b < 150) ciemne++; if (zol) zolte++; }
+        else if (odl > L.r + 12 && zol) zolteObok++;
+      }
+      if (L.r < 100 || L.r > 120) u.bledy.push(`logo ø ${2 * L.r} px (oczekiwane 200–240)`);
+      if (ciemne / w < 0.15 || zolte / w < 0.05) u.bledy.push(`logo puste albo niepełne (ciemne ${Math.round(100 * ciemne / w)}%, żółte ${Math.round(100 * zolte / w)}%)`);
+      if (zolteObok > 20) u.bledy.push(`stary żółty prostokąt „ILE?” na górze obrazka (${zolteObok} żółtych punktów poza logo)`);
+      return cv;
+    };
+    let O; Object.defineProperty(window, 'ILE_OBRAZ', { configurable: true, get: () => O,
+      set: v => { if (v && v.rysuj && !v.rysuj.__n237) { const r = v.rysuj; v.rysuj = function () { return spr(r.apply(this, arguments)); }; v.rysuj.__n237 = true; } O = v; } });
+  });
   const p = await ctx.newPage();
+
   // N234b: czekamy na wywołanie okna udostępniania (wolniejszy serwer Actions: rysowanie + czcionki > 1,5 s), najwyżej 8 s
   const czekajShare = () => p.waitForFunction(() => window.__wyslane && window.__wyslane.length > 0, null, { timeout: 8000 }).catch(() => {});
   const zapisz = async (nazwa, d) => { const u = await p.evaluate(dd => window.ILE_OBRAZ.rysuj(dd).toDataURL('image/png'), d); fs.writeFileSync(path.join(ZAP, nazwa), Buffer.from(u.split(',')[1], 'base64')); };
@@ -237,6 +267,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   if (!obce.size) console.log('  sieć: tylko pliki strony');
   else console.log('  (zablokowane zewnętrzne adresy – np. statystyki: ' + [...obce].join(', ') + ')');
   await b.close(); srv.close();
+  console.log(`  logo (N237): ${logoIle.n} narysowanych obrazków sprawdzonych, z nazwą „ILE NAPRAWDĘ” pod logo: ${logoIle.nazwa}, samo logo: ${logoIle.n - logoIle.nazwa}`);
+  if (!logoIle.n) bledy.push('logo: żaden obrazek nie został sprawdzony');
   bledy.forEach(x => console.log('BŁĄD  ' + x));
   console.log(`\nObrazki: ${ids.length} kalkulatorów + Moje rachunki + ${ok.length} okazji + ${rk.length} porad z rankingu, błędów: ${bledy.length}`);
   process.exit(bledy.length ? 1 : 0);
