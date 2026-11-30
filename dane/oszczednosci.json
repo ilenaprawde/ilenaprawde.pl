@@ -3,6 +3,16 @@
  "data": "2026-11-30",
  "pozycje": [
   {
+   "id": "papierosy",
+   "porada": "Rzuć palenie: paczka dziennie mniej",
+   "zl_rok": 7529.95,
+   "grupa": null,
+   "kalkulator": "papierosy",
+   "odcinek": 53,
+   "zalezy": "Dotyczy palących – zależy od ceny paczki i tego, ile palisz.",
+   "przyklad": "Paczka dziennie w średniej cenie 20,63 zł (Ministerstwo Finansów)."
+  },
+  {
    "id": "seriale",
    "porada": "Netflix, HBO Max, Disney+: jeden naraz",
    "zl_rok": 1057.32,
@@ -151,6 +161,16 @@
    "odcinek": 17,
    "zalezy": "Zależy od tego, jak często kupujesz przez internet.",
    "przyklad": "Koszyk 60 zł, darmowa dostawa od 99 zł; 4 takie zakupy w roku – założenie."
+  },
+  {
+   "id": "ulga-internet",
+   "porada": "Internet: odlicz od podatku za 2026 rok",
+   "zl_rok": 91.2,
+   "grupa": null,
+   "kalkulator": "ulga-internet",
+   "odcinek": 50,
+   "zalezy": "Tylko 2 lata z rzędu i tylko, jeśli wcześniej nie korzystałeś. Od 2027 r. ulga znika.",
+   "przyklad": "760 zł wydatków na internet w roku, podatek 12%."
   },
   {
    "id": "czuwanie",

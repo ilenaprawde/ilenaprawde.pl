@@ -716,7 +716,7 @@ ${analityka}
   {
     const n = KALK.filter(c => !c.bezListy).length;
     const tytul = 'Kalkulatory: prąd, dom, zakupy, auto | Ile Naprawdę';
-    const opis = `${ileKalk(n)} codziennych kosztów w ${KATEGORIE.length} kategoriach: prąd, ogrzewanie, zakupy, apteka, abonamenty, paczki, auto i święta. Wynik w zł, wzór i źródło.`;
+    const opis = `${ileKalk(n)} codziennych kosztów w ${KATEGORIE.length} kategoriach: prąd, ogrzewanie, zakupy, apteka, abonamenty, paczki, auto, święta, pensja i podatki. Wynik w zł, wzór i źródło.`;
     const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Kalkulatory', item: ORIGIN + '/kalkulatory/' }] }] };
     zapisz(cel('kalkulatory/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/kalkulatory/', ld })) + `
@@ -927,21 +927,21 @@ ${analityka}
     const zrodlo = o => { const u = /^https?:/.test(o.zr) ? o.zr : 'https://' + o.zr; const t = o.zr.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); return `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)}</a>`; };
     const karta = o => {
       const op = ODCINKI.find(x => x.nr === o.nr), film = op && opubB(op) ? `<a class="rk-f" href="https://youtube.com/shorts/${op.yt}" target="_blank" rel="noopener">${N214.ikona('play', 'tik m')}Film #${o.nr}</a>` : '';
-      const przyp = N214.ICS.icsDzien(dzisB, o.dni, o.mm);
-      return `<article class="card ok" data-do="${o.do || ''}" data-id="${o.id}" data-dni="${o.dni}" data-mm="${o.mm || 0}">
+      const przyp = N214.ICS.icsDzien(dzisB, o.dni, o.mm, o.termin && o.do);
+      return `<article class="card ok" data-do="${o.do || ''}" data-id="${o.id}" data-dni="${o.dni}" data-mm="${o.mm || 0}"${o.termin ? ` data-termin="${o.do}"` : ''}>
  <div class="rk-g">${N214.ikona(o.ik, 'tik rk-i')}<div class="rk-tt"><h2 class="rk-t">${esc(o.t)}</h2><p class="rk-kw"><b>${N214.kwota(o.zysk)}</b> <small>zostaje w kieszeni</small></p></div></div>
  <p class="ok-w"><b>Dla kogo:</b> ${esc(o.dla)}</p>
  <p class="ok-w"><b>Do kiedy:</b> ${o.do ? N214.dataPL(o.do) : 'strona nie podaje terminu'}</p>
  ${o.war ? `<p class="ok-w"><b>Warunek:</b> ${esc(o.war)}</p>` : ''}
  <p class="rk-p">Źródło: ${zrodlo(o)}, sprawdzone ${N214.dataPL(o.zrd)}.</p>
  <p class="ok-b"><a class="cta ok-ics" href="/okazje/przypomnij/${o.id}.ics" download="${o.id}.ics" data-t="${esc(o.t)}">${N214.ikona('bell', 'tik m')}Przypomnij mi</a></p>
- <p class="rk-p ok-pd" data-dzis="${dzisB}">Zaczniesz dziś? Przypomnimy ${N214.dataPL(przyp)}, 3 dni przed końcem ${o.cena > 0 ? 'okresu promocyjnego' : 'darmowego okresu'}.</p>
+ <p class="rk-p ok-pd" data-dzis="${dzisB}">${o.termin ? `Przypomnimy ${N214.dataPL(przyp)}, przed terminem wpłaty.` : `Zaczniesz dziś? Przypomnimy ${N214.dataPL(przyp)}, 3 dni przed końcem ${o.cena > 0 ? 'okresu promocyjnego' : 'darmowego okresu'}.`}</p>
  <p class="rk-l">${o.k ? `<a href="${BAZA}/kalkulatory/${o.k}/">${N214.ikona('calculator', 'tik m')}Kalkulator</a>` : ''}${film}</p>
 </article>`;
     };
     const tytul = 'Dobre okazje teraz – sprawdzone oferty | Ile Naprawdę';
     const opis = 'Dobre okazje teraz: ile naprawdę zostaje w kieszeni, dla kogo i do kiedy. Sprawdzone na oficjalnych stronach, z datą. Przypomnienie w kalendarzu telefonu.';
-    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '' })));
+    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0 })));
     zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/' })) + `
 <body class="dz-abonamenty okpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA })}
@@ -957,7 +957,7 @@ ${stopkaN}
 var D=${DANE_ICS.replace(/</g, '\\u003c')},dz=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date()),n=0;
 var pd=function(s){return s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4)};
 document.querySelectorAll('.ok').forEach(function(a){var d=a.dataset.do;if(d&&d<dz){a.hidden=true;return}n++;
- var p=a.querySelector('.ok-pd');if(p&&p.dataset.dzis!==dz)p.textContent=p.textContent.replace(/\\d{2}\\.\\d{2}\\.\\d{4}/,pd(icsDzien(dz,+a.dataset.dni,+a.dataset.mm)));
+ var p=a.querySelector('.ok-pd');if(p&&p.dataset.dzis!==dz)p.textContent=p.textContent.replace(/\\d{2}\\.\\d{2}\\.\\d{4}/,pd(icsDzien(dz,+a.dataset.dni,+a.dataset.mm,a.dataset.termin)));
  var b=a.querySelector('.ok-ics');if(b)b.addEventListener('click',function(e){if(p&&p.dataset.dzis===dz)return;var o=D.filter(function(x){return x.id===a.dataset.id})[0];if(!o)return;e.preventDefault();
   var u=URL.createObjectURL(new Blob([icsTekst(o,dz,new Date())],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download=o.id+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)})});
 var z=document.getElementById('ok-0');if(z)z.hidden=n>0})()</script>

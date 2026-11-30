@@ -21,6 +21,7 @@
 .dz-apteka{--akc:#0E7490;--akc-tlo:#CFFAFE}
 .dz-paczki{--akc:#15803D;--akc-tlo:#DCFCE7}
 .dz-swieta{--akc:#B91C1C;--akc-tlo:#FEE2E2}
+.dz-pensja{--akc:#475569;--akc-tlo:#E2E8F0}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--tlo);color:var(--tekst);font:16px/1.5 var(--sans)}
@@ -583,7 +584,8 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .kat-sek h1,.kat-sek h2,.kat-rada h2,.kpage .card>h2{text-align:left;font-size:19px;margin:0 0 12px}
 .kat-sek h1{font-size:22px}
 .kat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(min-width:720px){.kat-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:720px){.kat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:719px){.kat-grid>.kat-k:last-child:nth-child(odd){grid-column:1/-1}}
 .kat-k{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 8px 12px;border-radius:14px;background:#FBF9F3;border:1px solid var(--linia);border-top:4px solid var(--akc);text-decoration:none;color:var(--tekst)}
 .kat-k .ico{width:46px;height:46px;padding:9px}
 .kat-k b{font-size:15.5px;line-height:1.2}

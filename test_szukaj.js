@@ -64,6 +64,20 @@ const PRZYPADKI = [
   ['bal sylwestrowy', K('sylwester'), 1],
   ['impreza sylwestrowa w klubie', K('sylwester')],
   ['zwrot paczki', K('paczki')],          // #46 → paczki
+  ['płaca minimalna', K('pensja-netto'), 1],        // #47 (N221)
+  ['ile na rękę', K('pensja-netto'), 1],
+  ['najniższa krajowa 2027', K('pensja-netto')],
+  ['renta wdowia', K('renta-wdowia'), 1],           // #48
+  ['renta po mężu', K('renta-wdowia')],
+  ['opłata mocowa', K('oplata-mocowa'), 1],         // #49
+  ['ulga na internet', K('ulga-internet'), 1],      // #50
+  ['pit internet', K('ulga-internet')],
+  ['akcyza', K('akcyza-alkohol'), 1],               // #51
+  ['ile zdrożeje wódka', K('akcyza-alkohol')],
+  ['szampan', K('akcyza-alkohol')],
+  ['abonament rtv', K('abonament-rtv'), 1],         // #52
+  ['papierosy', K('papierosy'), 1],                 // #53
+  ['rzucam palenie', K('papierosy'), 1],
   ['pies', 'brak'],
   ['xyz', 'brak'],
 ];
