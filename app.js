@@ -168,10 +168,12 @@ function kalk(c){
  fetch('/dane/ceny_sprawdzone.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{const d=j&&j[c.id],e=$('csd');if(e&&/^\d{4}-\d{2}-\d{2}$/.test(d||'')){e.textContent='Ceny sprawdzone: '+d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4);e.hidden=false}}).catch(()=>{});
  function link(){const q=new URLSearchParams();c.in.forEach(x=>{const e=$('f_'+x.id);q.set(x.id,x.chk?(e.checked?'1':'0'):e.value.trim())});if(c.lista)q.set('k',c.zS(items));return location.origin+(window.__p0?window.__p0.split('?')[0].split('#')[0]:location.pathname)+'?'+q.toString()}
  const msg=$('msg');
- $('share').onclick=async()=>{const u=link();
-  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:c.t+' – Ile Naprawdę',url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(u)}catch(e){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
-  msg.textContent='Skopiowano link z Twoimi liczbami.';setTimeout(()=>{msg.textContent=''},4000)};
+ $('share').onclick=async()=>{const u=link();let tx='';   // N221b: c.ud.t(r,v) = gotowe zdanie z kwotą z liczb użytkownika (np. „Wyślij komuś, kto pali”)
+  try{if(c.ud&&c.ud.t){const w=wartosci();if(!w.bad)tx=String(c.ud.t(c.f(w.v),w.v)||'')}}catch(e){tx=''}
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share(tx?{title:c.t+' – Ile Naprawdę',text:tx,url:u}:{title:c.t+' – Ile Naprawdę',url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const sk=tx?tx+' '+u:u;
+  try{await navigator.clipboard.writeText(sk)}catch(e){const t=document.createElement('textarea');t.value=sk;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
+  msg.textContent=tx?'Skopiowano tekst z linkiem – wklej i wyślij.':'Skopiowano link z Twoimi liczbami.';setTimeout(()=>{msg.textContent=''},4000)};
  // POLICZ TEŻ: dwa inne rachunki (najpierw z tego samego działu)
  const sc=x=>(c.rel&&c.rel.includes(x.id)?2:0)+(x.cat===c.cat?1:0),inne=KALK.filter(x=>x.id!==c.id).sort((a,b)=>sc(b)-sc(a)).slice(0,3),mini=$('mini');
  if(mini&&!mini.children.length)inne.forEach(x=>{const a=el('a');a.href=url(x.id);const ee=ODCINKI.filter(o=>o.id===x.id).map(o=>o.nr).sort((p,q)=>q-p)[0];

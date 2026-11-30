@@ -72,7 +72,10 @@ const PRZYPADKI = [
   ['opłata mocowa', K('oplata-mocowa'), 1],         // #49
   ['ulga na internet', K('ulga-internet'), 1],      // #50
   ['pit internet', K('ulga-internet')],
-  ['akcyza', K('akcyza-alkohol'), 1],               // #51
+  ['akcyza', K('akcyza-alkohol'), 1],               // kalkulator bez filmu (N221b)
+  ['fajerwerki', K('fajerwerki'), 1],               // #51 (N221b)
+  ['ile kosztują fajerwerki', K('fajerwerki'), 1],
+  ['petardy', K('fajerwerki')],
   ['ile zdrożeje wódka', K('akcyza-alkohol')],
   ['szampan', K('akcyza-alkohol')],
   ['abonament rtv', K('abonament-rtv'), 1],         // #52

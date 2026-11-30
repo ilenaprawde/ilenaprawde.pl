@@ -284,7 +284,7 @@ ${brand}
  <div id="cl"></div>
  <div id="bars" hidden></div>
  <p class="small note">Liczby domyślne to przykłady do podmiany na Twoje. Wyliczenie poglądowe, to nie jest porada.</p>
- <button class="share" id="share" type="button">UDOSTĘPNIJ WYNIK</button>
+ <button class="share" id="share" type="button">${c.ud && c.ud.l ? esc(c.ud.l.toUpperCase()) : 'UDOSTĘPNIJ WYNIK'}</button>
  <div class="msg" id="msg" role="status"></div>
 </div></div>
 ${sekcje}<section class="rels" aria-labelledby="rh"><h2 class="sec" id="rh">POWIĄZANE <span>${esc(CATS[c.cat])}</span></h2><div class="mini" id="mini"></div></section>
@@ -555,7 +555,7 @@ ${banerPremium({ kalk: c, baza: BAZA })}
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
  <p class="przyk" id="przyk">${PR.przyk}</p>
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
- <div class="akcje"><button class="rst2" id="share" type="button">Udostępnij wynik</button>${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
+ <div class="akcje"><button class="rst2" id="share" type="button">${c.ud && c.ud.l ? esc(c.ud.l) : 'Udostępnij wynik'}</button>${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
