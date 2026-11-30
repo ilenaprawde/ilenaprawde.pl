@@ -3,7 +3,7 @@
 // Rysuje go PRZEGLĄDARKA (canvas) – bez serwera. PRYWATNOŚĆ: obrazek powstaje tylko na urządzeniu, niczego nie wysyłamy;
 // kwoty użytkownika są wyłącznie na obrazku – link w wiadomości to krótki adres z ?z=obraz (licznik wejść z obrazków, bez cookies), bez liczb.
 // Telefon: navigator.share z plikiem (WhatsApp, Messenger, SMS…); gdy się nie da (komputer, stara przeglądarka) – pobranie pliku + link w schowku.
-// Używają: app.js (pod wynikiem każdego kalkulatora) i rachunki.js (/moje-rachunki/). Test: node test_obrazek.js (wszystkie kalkulatory).
+// Używają: app.js (pod wynikiem każdego kalkulatora), rachunki.js (/moje-rachunki/), /okazje/ i /oszczednosci/ (N233: zOkazji, zPorady). Test: node test_obrazek.js (wszystkie kalkulatory).
 (function () {
   'use strict';
   var W = 1080, H = 1350;
@@ -94,7 +94,7 @@
     x.moveTo(cx - r * 0.45, cy + r * 0.02); x.lineTo(cx - r * 0.12, cy + r * 0.36); x.lineTo(cx + r * 0.48, cy - r * 0.32); x.stroke();
   }
 
-  // d = { pyt, a, k (tekst kwoty albo null), b, kol, rada, adres (np. „ilenaprawde.pl/53”) } → canvas 1080 × 1350; canvas._u = układ (test)
+  // d = { pyt, a, k (tekst kwoty albo null), b, kol, rada, adres (np. „ilenaprawde.pl/53”), termin? („Do kiedy: …”, okazje), pasek? (napis na czarnym pasku) } → canvas 1080 × 1350; canvas._u = układ (test)
   function rysuj(d, cv) {
     cv = cv || document.createElement('canvas'); cv.width = W; cv.height = H;
     var x = ctx2d(cv), u = { linie: [], bledy: [] };
@@ -120,12 +120,13 @@
       else blok.K = null;
       blok.B = d.b ? dopasuj(x, d.b, '700', Math.round((kw ? 44 : 62) * sk), 28, TW, kw ? 2 : 3) : null;   // bez kwoty: zdanie samo, większe
       blok.R = d.rada ? dopasuj(x, d.rada, '700', Math.round(40 * sk), 28, TW - 150, 2) : null;
+      blok.T = d.termin ? dopasuj(x, d.termin, '700', Math.round(42 * sk), 28, TW, 1) : null;   // N233: „Do kiedy: 31.12.2026” (okazje)
       var hP = blok.P.L.length * blok.P.px * 1.18, hA = blok.A ? blok.A.L.length * blok.A.px * 1.22 : 0,
         hK = blok.K ? blok.K.px * 1.05 + 70 : 0, hB = blok.B ? blok.B.L.length * blok.B.px * 1.22 : 0,
-        hR = blok.R ? Math.max(110, blok.R.L.length * blok.R.px * 1.3 + 60) : 0;
+        hR = blok.R ? Math.max(110, blok.R.L.length * blok.R.px * 1.3 + 60) : 0, hT = blok.T ? blok.T.px * 1.2 : 0;
       var odst = 56 * sk;
-      blok.h = hP + odst + hA + (blok.A ? 16 : 0) + hK + (blok.B ? 16 : 0) + hB + (blok.R ? odst : 0) + hR;
-      blok.hP = hP; blok.hA = hA; blok.hK = hK; blok.hB = hB; blok.hR = hR; blok.odst = odst;
+      blok.h = hP + odst + hA + (blok.A ? 16 : 0) + hK + (blok.B ? 16 : 0) + hB + (blok.R ? odst : 0) + hR + (blok.T ? odst * 0.6 : 0) + hT;
+      blok.hP = hP; blok.hT = hT; blok.hA = hA; blok.hK = hK; blok.hB = hB; blok.hR = hR; blok.odst = odst;
       if (blok.h <= dol - gora) break;
     }
     if (blok.h > dol - gora) u.bledy.push('treść nie mieści się na obrazku (' + Math.round(blok.h) + ' > ' + (dol - gora) + ' px)');
@@ -167,9 +168,11 @@
       var y0 = y; y = y + (rH - blok.R.L.length * blok.R.px * 1.3) / 2;
       tekst(blok.R, INK, 'left', rX + 112, 'R'); y = y0 + rH;
     }
+    // N233: termin oferty pod ramką (okazje)
+    if (blok.T) { y += blok.odst * 0.6; tekst(blok.T, KOL.red, 'center', 0, 'T'); y += blok.hT; }
     // ---- pasek na dole
     x.fillStyle = INK; x.fillRect(PL - 10, bY, TW + 20, bH);
-    font(x, '700', 36); x.fillStyle = ZOL; x.textAlign = 'center'; x.fillText('SPRAWDŹ SWOJE', W / 2, bY + 58);
+    font(x, '700', 36); x.fillStyle = ZOL; x.textAlign = 'center'; x.fillText(d.pasek || 'SPRAWDŹ SWOJE', W / 2, bY + 58);   // N233: okazje – „SPRAWDŹ”
     var A = dopasuj(x, d.adres || DOMENA, '700', 56, 26, TW - 40, 1);
     font(x, '700', A.px); x.fillStyle = PAPER; x.fillText(A.L[0] || '', W / 2, bY + 58 + 26 + A.px * 0.95); x.textAlign = 'left';
     u.linie.push({ t: A.L[0], x0: W / 2 - x.measureText(A.L[0] || '').width / 2, x1: W / 2 + x.measureText(A.L[0] || '').width / 2, y: bY + 84 + A.px * 0.95, px: A.px, adres: true });
@@ -211,6 +214,31 @@
     return {
       pyt: pyt || c.h1 || c.st || c.t, a: a, k: k, b: b, kol: z.kol || '',
       rada: rk ? rk.t : '', adres: ad.pokaz, link: pelny(ad.sciezka), plik: 'ile-naprawde-' + c.id + '.png'
+    };
+  }
+
+  // ---------- N233: okazja z /okazje/ → obrazek: nazwa oferty, duża kwota „81 zł” (TA SAMA co na karcie) + „zostaje w kieszeni”,
+  // „Dla kogo” w ramce, „Do kiedy: 31.12.2026”, pasek „SPRAWDŹ” + ilenaprawde.pl/okazje. o = { id, t, zysk, dla, do (RRRR-MM-DD albo '') }
+  function kwotaKarty(v) {   // jak N214.kwota na kartach: od 10 zł bez groszy, poniżej z groszami
+    v = Math.abs(+v || 0);
+    return (v < 9.995 ? v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString('pl-PL')).replace(/\s/g, '\u00a0') + '\u00a0zł';
+  }
+  function zOkazji(o) {
+    var dz = o.do ? o.do.slice(8, 10) + '.' + o.do.slice(5, 7) + '.' + o.do.slice(0, 4) : '';
+    return {
+      pyt: String(o.t || '').replace(/(\d) (?=\S)/g, '$1\u00a0'), a: '', k: kwotaKarty(o.zysk), b: 'zostaje w kieszeni',   // pyt: „3 miesiące” nie rozdziela się na dwie linie
+      kol: 'green', rada: o.dla || '',
+      termin: 'Do kiedy: ' + (dz || 'strona nie podaje terminu'), pasek: 'SPRAWDŹ',
+      adres: DOMENA + '/okazje', link: pelny('/okazje/'), plik: 'ile-naprawde-okazja-' + o.id + '.png'
+    };
+  }
+  // ---------- N233: porada z /oszczednosci/ → obrazek jak z kalkulatora: pytanie kalkulatora, „Zaoszczędzisz ok. X zł rocznie.”,
+  // „co zmienić” = hasło porady, krótki adres kalkulatora (/N). Kwota = kwota roczna z rankingu (ta sama co na karcie, od 100 zł „ok.” – N229b).
+  // p = { id, t (hasło), kw (zł na rok), pyt (H1 kalkulatora), sc (ścieżka: /N albo /kalkulatory/<id>/) }
+  function zPorady(p) {
+    return {
+      pyt: p.pyt || p.t, a: 'Zaoszczędzisz', k: +p.kw, b: 'rocznie.', kol: 'green', rada: p.t,
+      adres: DOMENA + String(p.sc || '/oszczednosci/').replace(/\/$/, ''), link: pelny(p.sc || '/oszczednosci/'), plik: 'ile-naprawde-' + p.id + '.png'
     };
   }
 
@@ -267,5 +295,5 @@
     }).then(koniec, function () { koniec(); komunikat(msg, 'Nie udało się zrobić obrazka. Spróbuj jeszcze raz.'); });
   }
 
-  window.ILE_OBRAZ = { bezDopisku: bezDopisku, zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, adresKalk: adresKalk, link: pelny, wyslij: wyslij, fonty: fonty, W: W, H: H };
+  window.ILE_OBRAZ = { bezDopisku: bezDopisku, zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, zOkazji: zOkazji, zPorady: zPorady, kwotaKarty: kwotaKarty, adresKalk: adresKalk, link: pelny, wyslij: wyslij, fonty: fonty, W: W, H: H };
 })();

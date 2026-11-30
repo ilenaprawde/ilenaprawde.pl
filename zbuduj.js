@@ -936,7 +936,8 @@ ${analityka}
  <div class="rk-g">${N214.ikona(p.ik, 'tik rk-i')}<div class="rk-tt"><h2 class="rk-t">${wGrupie ? '' : `<span class="rk-n">${++nr}.</span> `}${esc(p.t)}</h2><p class="rk-kw"><b>${N214.kwota(p.kw)}</b> <small>na rok</small></p></div></div>
  <p class="rk-z">${esc(p.zal)}</p>
  <p class="rk-p">Przykład: ${esc(p.prz)}</p>
- <p class="rk-l"><a href="${BAZA}${p.url}">${N214.ikona('calculator', 'tik m')}Kalkulator</a>${filmL(p)}</p>
+ <p class="rk-l"><a href="${BAZA}${p.url}">${N214.ikona('calculator', 'tik m')}Kalkulator</a>${filmL(p)}<button type="button" class="rk-obr">${N214.ikona('share', 'tik m')}Wyślij jako obrazek</button></p>
+ <p class="msg rk-omsg" role="status"></p>
  <div class="rk-m"><button type="button" class="mo dod" aria-pressed="false" aria-label="Dodaj do mojej listy: ${esc(p.t)}"><span class="mo-off">☆ Dodaj</span><span class="mo-on">★ Dodane</span></button></div>
 </li>`;
     const byly = new Set();
@@ -946,7 +947,10 @@ ${analityka}
       byly.add(p.g);
       return `<li class="rk-grp"><p class="rk-gh"><span class="rk-n">${++nr}.</span> Dwa sposoby na to samo – wybierz jeden:</p><ol class="rk-l2">${grupy[p.g].map(x => poz(x, true)).join('\n')}</ol></li>`;
     }).join('\n');
-    const dane = JSON.stringify({ d: dzisB, p: R.map(p => ({ id: p.id, t: p.t, kw: p.kw, g: p.g || null, k: p.k, nr: p.nr })) });
+    // N233: obrazek porady (obrazek.js → zPorady): pytanie kalkulatora (H1) i krótki adres /N (jak „Wyślij jako obrazek” w kalkulatorze)
+    const scK = id => { const e = ODCINKI.filter(o => o.id === id && !o.plan && !o.href).sort((a, b) => (a.params ? 1 : 0) - (b.params ? 1 : 0) || b.nr - a.nr)[0]; return e ? '/' + e.nr : '/kalkulatory/' + id + '/'; };
+    const pytK = id => { const c = I.KALK.find(k => k.id === id); return c ? (c.h1 || c.st || c.t) : ''; };
+    const dane = JSON.stringify({ d: dzisB, p: R.map(p => ({ id: p.id, t: p.t, kw: p.kw, g: p.g || null, k: p.k, nr: p.nr, pyt: pytK(p.k), sc: scK(p.k) })) });
     fs.mkdirSync('dane', { recursive: true });
     const plikR = JSON.stringify({ _info: 'N214: generowane przez zbuduj.js z RANKING w dane.js (nie edytuj ręcznie). kw = zł na rok wg dzisiejszych cen w kalkulatorach.', data: dzisB, pozycje: R.map(p => ({ id: p.id, porada: p.t, zl_rok: p.kw, grupa: p.g || null, kalkulator: p.k, odcinek: p.nr, zalezy: p.zal, przyklad: p.prz })) }, null, 1) + '\n';
     try { if (fs.readFileSync('dane/oszczednosci.json', 'utf8') !== plikR) zapisz('dane/oszczednosci.json', plikR); } catch (e) { zapisz('dane/oszczednosci.json', plikR); }
@@ -975,6 +979,7 @@ ${lista}
 ${stopkaN}
 </main>
 <script type="application/json" id="rk-dane">${dane.replace(/</g, '\\u003c')}</script>
+<script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/oszczednosci.js?v=${VO}"></script>
 ${analityka}
 </body>
@@ -1049,14 +1054,14 @@ ${analityka}
  <p class="ok-w"><b>Do kiedy:</b> ${o.do ? N214.dataPL(o.do) : 'strona nie podaje terminu'}</p>
  ${o.war ? `<p class="ok-w"><b>Warunek:</b> ${esc(o.war)}</p>` : ''}
  <p class="rk-p">Źródło: ${zrodlo(o)}, sprawdzone ${N214.dataPL(o.zrd)}.</p>
- <p class="ok-b"><a class="cta ok-ics" href="/okazje/przypomnij/${o.id}.ics" download="${o.id}.ics" data-t="${esc(o.t)}">${N214.ikona('bell', 'tik m')}Przypomnij mi</a></p>
+ <div class="ok-b"><a class="cta ok-ics" href="/okazje/przypomnij/${o.id}.ics" download="${o.id}.ics" data-t="${esc(o.t)}">${N214.ikona('bell', 'tik m')}Przypomnij mi</a><button class="rst2 obr ok-obr" type="button">Wyślij jako obrazek</button><p class="msg ok-msg" role="status"></p></div>
  <p class="rk-p ok-pd" data-dzis="${dzisB}">${o.termin ? `Przypomnimy ${N214.dataPL(przyp)}, przed terminem wpłaty.` : `Zaczniesz dziś? Przypomnimy ${N214.dataPL(przyp)}, 3 dni przed końcem ${o.cena > 0 ? 'okresu promocyjnego' : 'darmowego okresu'}.`}</p>
  <p class="rk-l">${o.k ? `<a href="${BAZA}/kalkulatory/${o.k}/">${N214.ikona('calculator', 'tik m')}Kalkulator</a>` : ''}${film}</p>
 </article>`;
     };
     const tytul = 'Dobre okazje teraz – sprawdzone oferty | Ile Naprawdę';
     const opis = 'Dobre okazje teraz: ile naprawdę zostaje w kieszeni, dla kogo i do kiedy. Sprawdzone na oficjalnych stronach, z datą. Przypomnienie w kalendarzu telefonu.';
-    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0 })));
+    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0, zysk: o.zysk, dla: o.dla || '' })));   // N233: zysk, dla – obrazek
     zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/' })) + `
 <body class="dz-abonamenty okpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA })}
@@ -1075,7 +1080,11 @@ document.querySelectorAll('.ok').forEach(function(a){var d=a.dataset.do;if(d&&d<
  var p=a.querySelector('.ok-pd');if(p&&p.dataset.dzis!==dz)p.textContent=p.textContent.replace(/\\d{2}\\.\\d{2}\\.\\d{4}/,pd(icsDzien(dz,+a.dataset.dni,+a.dataset.mm,a.dataset.termin)));
  var b=a.querySelector('.ok-ics');if(b)b.addEventListener('click',function(e){if(p&&p.dataset.dzis===dz)return;var o=D.filter(function(x){return x.id===a.dataset.id})[0];if(!o)return;e.preventDefault();
   var u=URL.createObjectURL(new Blob([icsTekst(o,dz,new Date())],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download=o.id+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)})});
-var z=document.getElementById('ok-0');if(z)z.hidden=n>0})()</script>
+var z=document.getElementById('ok-0');if(z)z.hidden=n>0;
+// N233: „Wyślij jako obrazek” – obrazek rysuje przeglądarka (obrazek.js), nic nie wysyłamy; w wiadomości tylko adres /okazje/?z=obraz
+document.querySelectorAll('.ok-obr').forEach(function(b){b.addEventListener('click',function(){var a=b.closest('.ok'),o=D.filter(function(x){return x.id===a.dataset.id})[0];if(!o||!window.ILE_OBRAZ)return;
+ window.ILE_OBRAZ.wyslij(window.ILE_OBRAZ.zOkazji(o),{msg:a.querySelector('.ok-msg'),tekst:'Dobra okazja:'})})})})()</script>
+<script src="/obrazek.js?v=${VN.obr}"></script>
 ${analityka}
 </body>
 </html>

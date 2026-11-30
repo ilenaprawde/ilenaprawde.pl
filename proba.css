@@ -503,7 +503,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .rk-i{width:38px;height:38px;padding:7px;border-radius:10px;background:var(--akc-tlo);color:var(--akc)}
 .rk-t{font-size:17px;line-height:1.25;margin:2px 0 0;font-weight:800;text-align:left}
 .rk-kw{margin:4px 0 0}
-.rk-kw b{font-family:var(--mono);font-size:22px;color:var(--zielony);white-space:nowrap}
+.rk-kw b{font-size:24px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--zielony);white-space:nowrap}   /* N233: kwota jak w kalkulatorach (bez mono – „81 zł” bez szerokiej spacji) */
 .rk-kw small{font-size:13px;color:var(--mut)}
 .rk-z{margin:10px 0 0;font-size:15px}
 .rk-p,.ok-w{margin:6px 0 0;font-size:13.5px;color:var(--mut);line-height:1.45}
@@ -511,6 +511,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .rk-l{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;font-weight:700}
 .rk-l a{color:var(--akc);text-decoration:none}.rk-l a:hover{text-decoration:underline}
 .rk-l:empty{display:none}
+.rk-obr{font:inherit;font-size:15px;font-weight:700;color:var(--akc);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center}.rk-obr:hover{text-decoration:underline}.rk-omsg{min-height:0;margin:4px 0 0}   /* N233 */
 .rk-m{display:none;gap:8px;margin-top:12px}
 .js .rk-m{display:flex}
 .mo{flex:1;font:inherit;font-size:15px;font-weight:700;border:2px solid var(--linia);background:#fff;color:var(--tekst);border-radius:12px;padding:10px 8px;cursor:pointer}
@@ -524,7 +525,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .rk-bar[hidden]{display:none}.rk-bar b{color:#FFE04A;font-family:var(--mono)}
 .rk-st{font-size:13.5px;text-align:left}
 .ok[hidden]{display:none}
-.ok-b{margin:12px 0 0}.ok-b .cta{font-size:16px;padding:13px 16px}
+.ok-b{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}.ok-b .cta{font-size:16px;padding:13px 16px}.ok-b .rst2{background:#fff}.ok-b .msg{flex-basis:100%;margin:0;min-height:0}   /* N233: „Wyślij jako obrazek” obok „Przypomnij mi” */
 .ok-ics .tik{stroke:#fff}
 .zfilmu{margin:12px auto 0;max-width:560px;text-align:center;font-size:14.5px;line-height:1.5;background:var(--akc-tlo);border-radius:12px;padding:8px 12px}
 .zfilmu span{display:block}.zfilmu b{font-family:var(--mono)}

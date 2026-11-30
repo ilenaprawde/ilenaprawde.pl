@@ -10,6 +10,14 @@
   var D; try { D = JSON.parse(el.textContent); } catch (e) { return; }
   var KLUCZ = 'ile_lista_v1', STARY = 'ile_moje_v1', $ = function (id) { return document.getElementById(id); };
   var KW = {}, G = {}; D.p.forEach(function (p) { KW[p.id] = p.kw; G[p.id] = p.g; });
+  // N233: „Wyślij jako obrazek” przy poradzie – obrazek jak z kalkulatora (obrazek.js, zPorady); nic nie wysyłamy, w wiadomości tylko krótki adres z ?z=obraz
+  var P = {}; D.p.forEach(function (p) { P[p.id] = p; });
+  document.querySelectorAll('.rk-obr').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var li = b.closest('.rk'), p = li && P[li.dataset.id]; if (!p || !window.ILE_OBRAZ) return;
+      window.ILE_OBRAZ.wyslij(window.ILE_OBRAZ.zPorady(p), { msg: li.querySelector('.rk-omsg') });
+    });
+  });
   var lista = {}, filtr = false;   // id → true (dodane)
   var zl = function (v) { return (v < 9.995 && v > 0 ? v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString('pl-PL')).replace(/\s/g, ' ') + ' zł'; };
   var msg = function (t) { var m = $('mo-msg'); m.textContent = t; clearTimeout(msg.t); msg.t = setTimeout(function () { m.textContent = ''; }, 5000); };
