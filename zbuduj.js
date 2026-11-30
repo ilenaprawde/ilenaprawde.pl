@@ -52,6 +52,7 @@ const { execFileSync } = require('child_process');
 const prerender = require('./prerender.js');   // N185
 const N214 = require('./strony_n214.js');   // N214: /oszczednosci/, /okazje/, „Wynik z filmu”, ikony
 const SC = require('./strony_ceny.js');   // N215: /ceny/ (co potaniało, co podrożało) i tygodnik /tydzien/
+const SR = require('./strony_rachunki.js');   // N227: /moje-rachunki/ (modele pozycji z RACHUNKI w dane.js)
 const PY = process.platform === 'win32' ? 'python' : 'python3';   // N202: chmura/Actions (Linux) nie mają polecenia `python`
 try { const o = execFileSync(PY, ['ogobrazy.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/^og /m.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: ogobrazy.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
 // N178: miniaturki odcinków (sam paragon, bez beżowego blatu) – tylko brakujące/starsze od okładki; bez Pythona/Pillow pomija
@@ -481,7 +482,7 @@ var t=setTimeout(koniec,2050);function pomin(){clearTimeout(t);el.classList.add(
 el.addEventListener('click',pomin);el.addEventListener('touchstart',pomin,{passive:true});addEventListener('keydown',pomin)})()</script>`;
 // N162 pkt 5: oryginalny awatar przycięty do koła (img/awatar/awatar-N.webp + .png), 1x i 2x
 const awatar = (n, alt = '') => `<picture><source type="image/webp" srcset="/img/awatar/awatar-${n}.webp?v=n175 1x, /img/awatar/awatar-${n * 2}.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-${n}.png?v=n175" srcset="/img/awatar/awatar-${n}.png?v=n175 1x, /img/awatar/awatar-${n * 2}.png?v=n175 2x" width="${n}" height="${n}" alt="${alt}"></picture>`;
-const MENU = `<nav class="pmenu" aria-label="Menu"><a href="/ceny/">Ceny dziś</a><a href="/oszczednosci/">Oszczędności</a><a href="/okazje/">Okazje</a><a href="/tydzien/">Tygodnik</a><a href="/kalkulatory/">Kategorie</a></nav>`;   // N215
+const MENU = `<nav class="pmenu" aria-label="Menu"><a href="/moje-rachunki/">Moje rachunki</a><a href="/ceny/">Ceny dziś</a><a href="/oszczednosci/">Oszczędności</a><a href="/okazje/">Okazje</a><a href="/tydzien/">Tygodnik</a><a href="/kalkulatory/">Kategorie</a></nav>`;   // N215; N227: Moje rachunki
 const STOPKA_PROBA = `${MENU}<footer class="pstop">${awatar(56)}<p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> · <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebook</a> · <a href="/odcinki/">Wszystkie odcinki</a></p></footer>`;
 // N164: k = wersja niska (kalkulatory i inne podstrony), stop = słowo, na którym się zatrzymuje (bw kalkulatora), baza = '/proba' na próbie
 // N226: na stronie głównej (bez k) hasło banera jest nagłówkiem H1 strony („Ile naprawdę kosztuje codzienne życie?”) – wygląd bez zmian (klasa .bh1)
@@ -536,7 +537,7 @@ let OD_LASTMOD = null;   // N181: data ostatniego opublikowanego odcinka (lastmo
     const robots = (/<meta name="robots" content="([^"]+)"/.exec(h) || [])[1];
     if (!NA_ZYWO) { linie = linie.map(l => l.replace(/<title>/, '<title>PRÓBA – ')); linie.splice(2, 0, '<meta name="robots" content="noindex, nofollow">'); }
     else if (robots) linie.splice(2, 0, `<meta name="robots" content="${robots}">`);
-    return `<!doctype html>\n<html lang="pl">\n<head>\n${linie.join('\n')}\n<meta name="theme-color" content="#0F1115">\n<link rel="manifest" href="/manifest.webmanifest?v=n215">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Ile Naprawdę">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">\n<link rel="stylesheet" href="/proba.css?v=${VN.css}">\n${JSHEAD}\n</head>`;
+    return `<!doctype html>\n<html lang="pl">\n<head>\n${linie.join('\n')}\n<meta name="theme-color" content="#0F1115">\n<link rel="manifest" href="/manifest.webmanifest?v=n227">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Ile Naprawdę">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">\n<link rel="stylesheet" href="/proba.css?v=${VN.css}">\n${JSHEAD}\n</head>`;
   };
   const cel = p => (NA_ZYWO ? '' : 'proba/') + p;
   const stopkaN = `${STOPKA_PROBA}
@@ -572,6 +573,9 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
   const CENY = SC.pozycje(window.ILE, CENY_D, SPRAWDZONE, DZIS_C);
   CENY.uwagi.forEach(u => console.log('UWAGA: ' + u));
   const KALK_ZM = SC.kalkZmiany(window.ILE, CENY.P, DZIS_C);
+  // N227: „Moje rachunki” – modele pozycji (ten sam wzór co kalkulatory + dzisiejsze ceny + najtańsza oferta z porównywarki abonamentów)
+  const RACH = SR.modele(window.ILE, { P: CENY.P, AB: (() => { try { return JSON.parse(fs.readFileSync('dane/abonamenty.json', 'utf8')); } catch (e) { return null; } })(), dzis: DZIS_C });
+  RACH.uwagi.forEach(u => console.log('UWAGA: ' + u));
   // N226: znaczniki odcinków („Odc. #2” z ikoną YouTube) od razu w HTML – wcześniej dopisywał je dopiero JS i przesuwał wynik w dół (CLS).
   // data-sig = lista odcinków ze stanem (y = opublikowany, w = wkrótce); nowy.js przerysowuje tylko, gdy stan w przeglądarce jest inny.
   const ktagHtml = c => {
@@ -686,7 +690,8 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       s: [c.t, c.k, c.szukaj, katDla(c).nazwa, c.st, c.h1, ...odc.map(o => (o.nazwa || '') + ' ' + (o.tytul || ''))].filter(Boolean).join(' ') });
   });
   STR.forEach(x => { SZ_IK.add(x.ik || 'calculator'); szE.push({ typ: 'strona', u: x.href, h: x.nazwa, w: x.tag + (x.am ? ' · ' + x.am : ''), ik: x.ik || 'calculator', dz: DZ[x.cat], s: x.szukaj + ' ' + KATEGORIE[x.cat].nazwa, waga: -0.2 }); });
-  [['/ceny/', 'Ceny dziś: co potaniało, co podrożało', 'trending-down', 'codziennie', 'ceny dziś zmiany cen potaniało podrożało tanieje drożeje paliwo prąd'],
+  [['/moje-rachunki/', 'Moje rachunki: ile przepłacasz?', 'wallet', 'wpisz swoje kwoty', 'moje rachunki ile przepłacam przepłacać przepłacanie za dużo płacę opłaty miesięczne domowe wydatki budżet obniżyć rachunki płacić mniej'],
+   ['/ceny/', 'Ceny dziś: co potaniało, co podrożało', 'trending-down', 'codziennie', 'ceny dziś zmiany cen potaniało podrożało tanieje drożeje paliwo prąd'],
    ['/oszczednosci/', 'Ile możesz zaoszczędzić w rok', 'pig-money', 'ranking porad', 'oszczędności oszczędzanie oszczędzać ranking porady jak oszczędzić'],
    ['/okazje/', 'Dobre okazje teraz', 'sparkles', 'sprawdzone oferty', 'okazje okazja oferty za darmo za 0 zł promocje teraz'],
    ['/tydzien/', 'Tygodnik: zmiany cen co niedzielę', 'calendar', 'co niedzielę', 'tygodnik niedziela tydzień zmiany cen'],
@@ -739,7 +744,7 @@ ${INTRO}
 ${banerPremium({ baza: BAZA })}
 <main class="col nad szeroka">
 ${SZ_HTML}
-<nav class="wejscia" aria-label="Na start" data-poza-szukaniem><a class="wej" href="${BAZA}/oszczednosci/">${N214.ikona('pig-money', 'wik')}<span><b>Ile możesz zaoszczędzić?</b><small>Porady z filmów, w zł na rok</small></span></a><a class="wej" href="${BAZA}/okazje/">${N214.ikona('sparkles', 'wik')}<span><b>Dobre okazje teraz</b><small>Sprawdzone oferty: dla kogo, do kiedy</small></span></a><a class="wej" href="${BAZA}/ceny/">${N214.ikona('trending-down', 'wik')}<span><b>Ceny dziś</b><small>Co potaniało, co podrożało – w zł</small></span></a></nav>
+<nav class="wejscia" aria-label="Na start" data-poza-szukaniem><a class="wej" href="${BAZA}/moje-rachunki/">${N214.ikona('wallet', 'wik')}<span><b>Moje rachunki</b><small>Wpisz, ile płacisz – zobacz, gdzie przepłacasz</small></span></a><a class="wej" href="${BAZA}/oszczednosci/">${N214.ikona('pig-money', 'wik')}<span><b>Ile możesz zaoszczędzić?</b><small>Porady z filmów, w zł na rok</small></span></a><a class="wej" href="${BAZA}/okazje/">${N214.ikona('sparkles', 'wik')}<span><b>Dobre okazje teraz</b><small>Sprawdzone oferty: dla kogo, do kiedy</small></span></a><a class="wej" href="${BAZA}/ceny/">${N214.ikona('trending-down', 'wik')}<span><b>Ceny dziś</b><small>Co potaniało, co podrożało – w zł</small></span></a></nav>
 <section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kategorie</h2>${siatkaKategorii()}<a class="wszystkie" href="${BAZA}/kalkulatory/">Wszystkie kalkulatory (${KALK.filter(c => !c.bezListy).length}) →</a></section>
 <section class="card" id="nowe" aria-labelledby="hn" data-poza-szukaniem><h2 id="hn">Najnowsze odcinki</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
 ${sezonHtml.replace('<section class="card sezon"', '<section class="card sezon" data-poza-szukaniem')}
@@ -938,7 +943,8 @@ ${banerPremium({ staly: ['Ranking', 'oszczędności'], baza: BAZA })}
 <main class="col nad">
 <section class="card rk-glowa"><h1>Ile możesz <mark>zaoszczędzić</mark> w rok?</h1>
 <p class="pyt">Dodaj porady dla siebie – pokażemy, ile zaoszczędzisz w rok.</p>
-<p class="rk-fw"><button type="button" class="filtr" id="rk-filtr" aria-pressed="false" hidden>★ Moja lista</button></p></section>
+<p class="rk-fw"><button type="button" class="filtr" id="rk-filtr" aria-pressed="false" hidden>★ Moja lista</button></p>
+<p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Wpisz swoje rachunki – sprawdzimy, gdzie przepłacasz →</a></p></section>
 <p class="card rk-pusto" id="rk-pusto" hidden>Twoja lista jest pusta. Dodaj porady przyciskiem „☆ Dodaj”.</p>
 <ol class="rk-lista">
 ${lista}
@@ -955,6 +961,53 @@ ${stopkaN}
 </main>
 <script type="application/json" id="rk-dane">${dane.replace(/</g, '\\u003c')}</script>
 <script src="/oszczednosci.js?v=${VO}"></script>
+${analityka}
+</body>
+</html>
+`);
+  }
+
+  // ---- N227: /moje-rachunki/ – człowiek zaznacza, co płaci, wpisuje jedną kwotę na pozycję; porównanie z naszymi danymi liczy rachunki.js w przeglądarce ----
+  // Bez JS widać: pytanie, listę „Co porównujemy” z przykładami (liczonymi przy budowie) i pytania. Zapis w przeglądarce tylko po kliknięciu (art. 399 PKE).
+  {
+    const T = SR.tresc(RACH.poz, BAZA), url = ORIGIN + '/moje-rachunki/';
+    const tytul = 'Moje rachunki: ile przepłacasz? | Ile Naprawdę';
+    if (T.opis.length > 155 || !/^Ok\. \d/.test(T.opis)) throw new Error('moje-rachunki: zły opis SEO – ' + T.opis);
+    const ld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Moje rachunki', item: url }] },
+      { '@type': 'FAQPage', mainEntity: T.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
+    zapisz(cel('moje-rachunki/index.html'), glowa(head({ title: tytul, desc: T.opis, canonical: url, ld })) + `
+<body class="dz-zakupy rkpage mrpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Moje', 'rachunki'], baza: BAZA })}
+<main class="col nad">
+<section class="card rk-glowa mr-glowa" id="mr-glowa" aria-labelledby="h1"><h1 id="h1">Ile <mark>przepłacasz</mark> za rachunki?</h1>
+<p class="pyt">Zaznacz, co płacisz, i wpisz jedną kwotę. Pokażemy, gdzie możesz płacić mniej.</p>
+<div class="mr-wynik" id="mr-wynik" aria-live="polite" hidden><p class="mr-zd" id="mr-zd"></p><p class="mr-zp" id="mr-zp"></p></div>
+<div class="mr-powrot" id="mr-powrot" hidden></div></section>
+<section class="card mr-wyb" id="mr-wyb" aria-labelledby="hwy" hidden><h2 id="hwy">Co płacisz?</h2>
+<div class="mr-kafle">${T.kafle}</div></section>
+<ol class="mr-lista" id="mr-lista">
+${T.wiersze}
+</ol>
+<div class="rk-bar" id="mr-bar" hidden><span>Razem ok. <b id="mr-bs">0&nbsp;zł</b> rocznie</span> <a href="#mr-zapis">Zapisz ↓</a></div>
+<section class="card moje" id="mr-zapis" aria-labelledby="hmz" hidden><h2 id="hmz">Wróć i sprawdź, co się zmieniło</h2>
+ <div class="mo-b"><button type="button" class="cta" id="mr-zap">Zapisz moje rachunki</button></div>
+ <p class="mo-i">Niczego nie wysyłamy – liczymy w Twojej przeglądarce. Zapis zostaje tylko na tym urządzeniu i nie przenosi się na inne. <button type="button" class="mo-us" id="mr-us" hidden>Usuń zapisane</button></p>
+ <p class="msg" id="mr-msg" role="status" aria-live="polite"></p>
+</section>
+<noscript><p class="card rk-pusto">Żeby wpisać swoje rachunki, włącz JavaScript – liczymy w Twojej przeglądarce i niczego nie wysyłamy. Niżej zobaczysz, co porównujemy.</p></noscript>
+<section class="card" aria-labelledby="hco"><h2 id="hco">Co porównujemy</h2>
+<ul class="mr-co">
+${T.lista}
+</ul></section>
+<section class="card faq" aria-labelledby="hf"><h2 id="hf">Pytania</h2>
+${T.faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+</section>
+<section class="card"><p class="pyt rk-st">Kwoty liczymy wzorami z naszych kalkulatorów i dzisiejszymi cenami (<a href="${BAZA}/ceny/">ceny dziś</a>). To szacunek – Twoja kwota zależy od Twojej umowy i zużycia. Pozycje „Warto sprawdzić” zależą od Twojej sytuacji, więc nie wliczamy ich do sumy. Więcej porad: <a href="${BAZA}/oszczednosci/">ranking oszczędności</a>. Bez linków partnerskich. To nie jest porada finansowa ani prawna.</p></section>
+${stopkaN}
+</main>
+<script type="application/json" id="mr-dane">${T.dane}</script>
+<script src="/rachunki.js?v=${V('rachunki.js')}"></script>
 ${analityka}
 </body>
 </html>
@@ -1023,7 +1076,8 @@ ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA })}
 <section class="card rk-glowa"><h1>Co potaniało, co <mark>podrożało</mark>?</h1>
 <p class="pyt">Ceny, które sprawdzamy codziennie i co tydzień. Każda zmiana przeliczona na złotówki.</p></section>
 ${SC.trescCeny(CENY.P, CENY_D.grupy, DZIS_C, BAZA, tyg)}
-<section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p></section>
+<section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p>
+<p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Co te ceny znaczą dla Twoich rachunków? →</a></p></section>
 ${stopkaN}
 </main>
 ${analityka}
@@ -1108,7 +1162,7 @@ const naj = kurls.map(x => x[1]).sort().pop();
 const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/promocje_pizza.json']]
   .map(([p, f]) => { const u = ORIGIN + p; return [u, (PLYTKI ? null : plikData(f)) || staraMapa[u] || dzis]; });
 const katurls = KATEGORIE.map((k, i) => [ORIGIN + katUrl(k), kurls.filter((_, j) => KALK[j].cat === i).map(x => x[1]).sort().pop() || naj]);   // N219: data najnowszej zmiany kalkulatora w kategorii
-const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/okazje/', dzis], [ORIGIN + '/ceny/', dzis],   // N214, N215
+const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/moje-rachunki/', naj], [ORIGIN + '/okazje/', dzis], [ORIGIN + '/ceny/', dzis],   // N214, N215, N227
   ...(TYG_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/tydzien/', TYG_LISTA.filter(Z => !Z.probny)[0].data]] : []), ...TYG_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/tydzien/${Z.data}/`, Z.data])];
 // N185: wpisy wideo (video sitemap) – tylko OPUBLIKOWANE odcinki (film + data publikacji minęła), przy stronie kalkulatora odcinka
 const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

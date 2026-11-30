@@ -88,6 +88,10 @@ const PRZYPADKI = [
   ['dzbanek z filtrem', K('woda'), 1],
   ['kaucja za butelki', K('woda'), 1],
   ['kranówka', K('woda'), 1],
+  ['moje rachunki', '/moje-rachunki/', 1],          // N227
+  ['ile przepłacam', '/moje-rachunki/', 1],
+  ['rachunki', '/moje-rachunki/'],
+  ['jak płacić mniej za rachunki', '/moje-rachunki/'],
   ['pies', 'brak'],
   ['xyz', 'brak'],
 ];

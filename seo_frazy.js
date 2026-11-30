@@ -116,6 +116,7 @@ const FRAZY = [
  ['czy LPG się opłaca', '/kalkulatory/lpg/'],
  ['opony całoroczne czy zimowe', '/kalkulatory/opony/'],
  ['czy Allegro Smart się opłaca', '/kalkulatory/allegro-smart/'],
+ ['ile przepłacam za rachunki', '/moje-rachunki/'],   // N227
 ];
 
 const api = { SEO, SEO_KAT, FRAZY, zl };

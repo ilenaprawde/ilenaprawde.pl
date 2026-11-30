@@ -85,6 +85,9 @@ const blokFilmu=o=>{
 function kalk(c){
  const eps=ODCINKI.filter(o=>o.id===c.id).map(o=>o.nr).sort((a,b)=>b-a);
  const P=new URLSearchParams(location.search);
+ // N227: liczby z „Moich rachunków” przychodzą po znaku # (np. #k=1996&tn=22) – tej części adresu przeglądarka nie wysyła do serwera,
+ // a tutaj od razu znika z adresu (zanim ruszy licznik odwiedzin). Działają jak zwykłe parametry pól; obce nazwy są pomijane.
+ try{const H=location.hash.slice(1);if(H.indexOf('=')>0){new URLSearchParams(H).forEach((w,k)=>{if(c.in.some(x=>x.id===k))P.set(k,w)});history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
  const hasP=id=>P.has(id)&&!(id==='z'&&/^[a-z]+$/i.test(P.get(id)));   // ?z=fb to znacznik promocji, nie wartość pola 'z'
  if(c.id==='abonament'){const ln=el('a','cmpl','Porównaj oferty wszystkich sieci →');ln.href=(window.ILE_BAZA||'')+'/abonamenty/';const sh=$('share'),ak=sh&&(sh.closest('.akcje')||sh);if(ak)ak.parentNode.insertBefore(ln,ak)}
  const fb=$('filmy'),fl=ODCINKI.filter(o=>o.id===c.id).sort((x,y)=>x.nr-y.nr);if(fb)fb.hidden=!fl.length;

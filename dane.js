@@ -1156,6 +1156,69 @@ const okazja=o=>{const s=o.s?OFERTY_START.find(x=>x[0]===o.s):null;if(o.s&&!s)re
  const m=s?num(s[3]):null,zysk=o.zysk!=null?o.zysk:Math.round((m*num(s[4])-num(s[2]))*100)/100;
  const mm=!o.dni&&s&&m>=1&&Math.round(m)===m?m:0;   // pełne miesiące = przypomnienie wg kalendarza
  return Object.assign({},o,{zysk,mm,dni:o.dni||(s?Math.round(m*30.4):30),do:o.do||(s&&s[9])||'',zr:o.zr||(s&&s[7])||'',zrd:o.zrd||(s&&s[8])||'',cena:s?num(s[2]):0,potem:s?num(s[4]):null,mies:m})};
+// N227: MOJE RACHUNKI (/moje-rachunki/) – co człowiek płaci co miesiąc i z czym to porównujemy. JEDNA liczba na pozycję.
+// Tylko pozycje, dla których MAMY dane do porównania (kalkulator, porównywarka abonamentów, ceny dziś). Kwoty liczy budowa
+// (strony_rachunki.js) TYM SAMYM wzorem co kalkulator, a przeglądarka (rachunki.js) tylko mnoży przez wpisaną kwotę.
+// Pola: id, ik (ikona), n (napis na kafelku), pyt (pytanie przy polu – o JEDNĄ kwotę), j (jednostka, domyślnie „zł miesięcznie”), okres (ile razy w roku: 12 albo 1),
+//   pod (dopisek pod polem; można użyć {zmiennych} z m().s), co (z czym porównujemy – do listy „Co porównujemy”, małą literą),
+//   prz() → {x, t} = PRAWDZIWY nazwany przykład z kalkulatora/filmu (N171): podpowiedź w polu i przykład na liście,
+//   m(C) → model: {typ:'prog',b} (płacisz x, najtaniej b) · {typ:'proc',p,dz?} (zmiana daje p rachunku) · {typ:'ulga',lim,p} · {typ:'lpg',…} · {typ:'wejscia',e};
+//          s = gotowe teksty do zdań ({nazwa}, {pr}…); do = data końca (RRRR-MM-DD, po niej pozycja znika). false = brak danych → pozycja pominięta + UWAGA.
+//          C = dane spoza tego pliku: C.dzis(id) – dzisiejsza cena z /ceny/ (dane/ceny_dzis.json), C.ab – najtańsza oferta z porównywarki (dane/abonamenty.json), C.zl(v) – „18,50 zł”.
+//   spr(x, w, C) → ta sama kwota policzona kalkulatorem (budowa porównuje z modelem; różnica > 1 zł = pozycja pominięta + UWAGA); sprMax: model nie może dać WIĘCEJ niż kalkulator,
+//   rada (co zmienić – jedno zdanie), war (od czego zależy / jak liczymy), dobrze (zdanie po „Płacisz dobrze, nic nie zmieniaj.” – tylko gdy umiemy to stwierdzić),
+//   info (zdanie, gdy nie ma kwoty), h (własny nagłówek „Warto sprawdzić…”), min (zł rocznie – poniżej „Płacisz dobrze”),
+//   sum:false = zależy od sytuacji człowieka (drugi domownik, wcześniejsza ulga, zakup instalacji) → „Warto sprawdzić”, NIE wchodzi do sumy,
+//   k (kalkulator do linku „Sprawdź na swoich liczbach”), q (pola kalkulatora z liczb użytkownika – po znaku #), u + lt (inny adres i napis linku),
+//   rk (id porady w RANKING → „☆ Dodaj do mojej listy”), ceny (id pozycji z /ceny/ → „ceny od tego czasu”), skala (słowa „przy Twoim rachunku” = zmiana ceny przenosi się na cały rachunek).
+// NOWA POZYCJA: 1 wiersz tutaj + przypadek w test_rachunki.js; opis: fabryka/docs/OPERACJE.md → „Moje rachunki: nowa pozycja”.
+const kalk_=id=>KALK.find(k=>k.id===id),pole_=(id,f)=>kalk_(id).in.find(x=>x.id===f),wiersz_=(r,re)=>(r.l.find(([a])=>re.test(a))||[])[1],naw_=s=>(/\(([^)]*)\)/.exec(s)||[])[1]||'';
+const RACHUNKI=[
+ {id:'prad',ik:'bolt',n:'Prąd',pyt:'Ile płacisz za prąd miesięcznie?',pod:'Rachunek za 2 miesiące podziel na 2.',co:'zwykła taryfa czy nocna G12',k:'g12',q:'k={ilq}',rk:'g12',ceny:['prad'],skala:'przy Twoim rachunku',min:60,
+  prz:()=>{const v=licz(kalk_('g12')).v;return{x:Math.round(v.k*v.g/12),t:'zużycie z filmu #21, Tauron'}},
+  m:()=>{const{r,v}=licz(kalk_('g12'),{k:'1000'});return r.sv<0&&{typ:'proc',p:-r.sv/(1000*v.g),dz:v.g,s:{pr:f1(v.pr),od:String(Math.round(num(wiersz_(r,/^G12 opłaca się od/))))}}},
+  spr:(x,w)=>-licz(kalk_('g12'),{k:String(w.v.il)}).r.sv,
+  rada:'Taryfa nocna G12 zamiast zwykłej: tańszy prąd w nocy i po południu.',war:'Zależy od tego, ile prądu zużywasz w tańszych godzinach. Liczymy dla {pr}% – opłaca się od ok. {od}%.',dobrze:'Przy takim rachunku zmiana taryfy da mniej niż 5 zł miesięcznie.'},
+ {id:'ogrzewanie',ik:'flame',n:'Ogrzewanie',pyt:'Ile płacisz za ogrzewanie przez cały rok?',j:'zł za rok',okres:1,co:'ile daje 1°C mniej w domu',k:'stopien',q:'k={xq}&tn=22&tp=21',rk:'stopien',
+  prz:()=>{const p=pole_('stopien','k');return{x:num(p.v),t:naw_(p.l)}},
+  m:()=>{const{r,v}=licz(kalk_('stopien'),{k:'1000',tn:'22',tp:'21'});return r.sv>0&&{typ:'proc',p:r.sv/1000,s:{pr:f1(v.pr)}}},
+  spr:x=>licz(kalk_('stopien'),{k:String(x),tn:'22',tp:'21'}).r.sv,
+  rada:'Grzej o 1°C mniej, np. 21°C zamiast 22°C.',war:'Każdy 1°C mniej to ok. {pr}% niższy rachunek. To reguła orientacyjna – zależy od domu.'},
+ {id:'telefon',ik:'device-mobile',n:'Telefon',pyt:'Ile płacisz za abonament miesięcznie?',co:'najtańsza oferta z naszej porównywarki abonamentów',u:'/abonamenty/',lt:'Porównaj oferty',rk:'abonament',ceny:['virgin-s','redbull','nju-mono','plus-s','play-s','tmobile'],min:60,
+  prz:()=>{const p=pole_('abonament','aa');return{x:num(p.v),t:p.l.split(':')[0]}},
+  m:C=>C.ab&&{typ:'prog',b:C.ab.koszt24/24,s:{c:C.zl(C.ab.cena),nazwa:C.ab.nazwa,gb:C.ab.gb}},
+  rada:'{nazwa}: {c} miesięcznie zamiast Twoich {x}.',war:'Zależy od tego, ile internetu w telefonie potrzebujesz – tu: {gb}. Liczymy 2 lata razem z opłatą na start.',dobrze:'Najtańsza oferta w naszej porównywarce to {c} miesięcznie ({nazwa}).'},
+ {id:'internet',ik:'wifi',n:'Internet',pyt:'Ile płacisz za internet miesięcznie?',co:'ulga na internet w podatku za 2026 rok',k:'ulga-internet',q:'w={podq}',rk:'ulga-internet',sum:false,do:'2027-04-30',h:'Warto sprawdzić: do {kw} mniej podatku',
+  prz:()=>{const w=num(pole_('ulga-internet','w').v);return{x:Math.round(w/12),t:f1(w)+' zł rocznie – limit ulgi'}},
+  m:()=>{const{r,v}=licz(kalk_('ulga-internet'));return r.sv>0&&{typ:'ulga',lim:v.w,p:r.sv/v.w,s:{st:f1(v.s),lim:f1(v.w)}}},
+  spr:(x,w)=>licz(kalk_('ulga-internet'),{w:String(w.v.pod)}).r.sv,
+  rada:'Internet odliczysz od podatku za 2026 rok (ulga na internet).',war:'Tylko gdy korzystasz z tej ulgi pierwszy albo drugi rok z rzędu. Podatek {st}%, limit {lim} zł rocznie. Od 2027 r. ulga znika. Cen internetu nie porównujemy.'},
+ {id:'seriale',ik:'movie',n:'Seriale i filmy',pyt:'Ile płacisz miesięcznie za Netflix, HBO Max, Disney+ i podobne – razem?',co:'kilka serwisów naraz czy jeden po drugim',k:'streaming',rk:'seriale',ceny:['netflix','hbo','disney','prime'],min:12,sprMax:true,
+  prz:()=>{const c=kalk_('streaming'),{r,v}=licz(c),n=c.in.filter(x=>v[x.id]>0).map(x=>x.l);return{x:num(wiersz_(r,/^Wszystko naraz: miesięcznie/)),t:n.slice(0,-1).join(', ')+' i '+n[n.length-1]+' naraz'}},
+  m:C=>{const c=kalk_('streaming'),v=licz(c).v,f=c.in.filter(x=>v[x.id]>0).sort((a,b)=>v[b.id]-v[a.id])[0];return f&&{typ:'prog',b:v[f.id],s:{b:C.zl(v[f.id]),nb:f.l}}},
+  spr:()=>licz(kalk_('streaming')).r.sv,
+  rada:'Oglądaj po kolei: jeden serwis naraz, co miesiąc inny.',war:'Liczymy tak: zostaje jeden serwis za {b} ({nb}), reszta po kolei. Masz tylko jeden? Nic nie zmieniaj.',dobrze:'Płacisz tyle, co za jeden serwis.'},
+ {id:'muzyka',ik:'music',n:'Muzyka',pyt:'Ile płacisz miesięcznie za Spotify albo inny serwis z muzyką?',co:'własny plan czy wspólny na 2 osoby (Spotify)',k:'podzial-abonamentu',rk:'spotify-family',sum:false,ceny:['spotify','spotify-duo','spotify-family','apple-music'],min:12,
+  prz:()=>{const p=pole_('podzial-abonamentu','p');return{x:num(p.v),t:naw_(p.l)}},
+  m:C=>{const d=C.dzis('spotify-duo'),r=licz(kalk_('podzial-abonamentu')).r;return d>0&&{typ:'prog',b:d/2,s:{b:C.zl(d/2),duo:C.zl(d),fam:wiersz_(r,/^Na osobę: miesięcznie/)}}},
+  spr:(x,w,C)=>wrs(licz(kalk_('podzial-abonamentu'),{c:String(C.dzis('spotify-duo')),n:'2',p:String(x)}).r,/^Mniej rocznie na osobę/),
+  rada:'Plan na 2 osoby (Spotify Premium Duo, {duo}): {b} na osobę zamiast Twoich {x}.',war:'Tylko gdy mieszkasz z kimś, kto też płaci za muzykę. W 6 osób (Spotify Premium Family) wychodzi {fam} na osobę.',dobrze:'Płacisz mniej niż w planie na 2 osoby ({b} na osobę).'},
+ {id:'paliwo',ik:'gas-station',n:'Paliwo',pyt:'Ile wydajesz na paliwo miesięcznie?',co:'benzyna czy LPG po dzisiejszych cenach',k:'lpg',q:'km={kmq}&pb={pbq}&pg={pgq}',sum:false,ceny:['pb95','on','lpg'],skala:'przy takim tankowaniu',
+  prz:()=>{const c=kalk_('sto-km'),{r,v}=licz(c);return{x:Math.round(num(wiersz_(r,/^Miesięcznie/))),t:naw_(pole_('sto-km','sp').l).split(',')[0]+', '+v.km.toLocaleString('pl-PL').replace(/\s/g,' ')+' km rocznie'}},
+  m:C=>{const v=licz(kalk_('lpg')).v,pb=C.dzis('pb95')||num(PALIWO.v),pg=C.dzis('lpg'),q=x=>String(x).replace('.',',');return pg>0&&{typ:'lpg',p:1-v.sg*pg/(v.sb*pb),pb,sb:v.sb,ki:v.c,s:{c:C.zl(v.c),pb:C.zl(pb),pg:C.zl(pg),pbq:q(pb),pgq:q(pg)}}},
+  spr:(x,w,C)=>Math.max(0,licz(kalk_('lpg'),{km:String(w.v.km),pb:String(C.dzis('pb95')||num(PALIWO.v)),pg:String(C.dzis('lpg'))}).r.sv),
+  rada:'LPG zamiast benzyny. Instalacja kosztuje ok. {c} i zwraca się po {zw}.',war:'Benzyna 95 kosztuje dziś średnio {pb} za litr, LPG {pg}. Tankujesz ok. {l} l benzyny miesięcznie. Cen na stacjach nie porównujemy.',info:'Tu nie mamy prostej porady – pilnujemy ceny paliwa.'},
+ {id:'silownia',ik:'barbell',n:'Siłownia',pyt:'Ile płacisz za karnet miesięcznie?',co:'karnet czy pojedyncze wejścia',k:'silownia',q:'k={xq}&w=0',sum:false,
+  prz:()=>{const p=pole_('silownia','k');return{x:num(p.v),t:naw_(p.l)}},
+  m:C=>{const p=pole_('silownia','e');return num(p.v)>0&&{typ:'wejscia',e:num(p.v),s:{e:C.zl(num(p.v)),gdzie:naw_(p.l).split(',')[0]}}},
+  spr:x=>num(wiersz_(licz(kalk_('silownia'),{k:String(x),w:'0'}).r,/^Karnet opłaca się od/)),
+  rada:'Karnet opłaca się od {n} w miesiącu.',war:'Jedno wejście bez karnetu kosztuje {e} ({gdzie}). Chodzisz rzadziej? Pojedyncze wejścia wyjdą taniej.'},
+ {id:'rtv',ik:'device-tv',n:'Abonament RTV',pyt:'Ile płacisz za abonament RTV miesięcznie?',pod:'Telewizor: {tv}, samo radio: {radio}.',co:'płacenie co miesiąc czy za cały rok z góry',k:'abonament-rtv',
+  prz:()=>({x:wrs(licz(kalk_('abonament-rtv')).r,/^Co miesiąc/)/12,t:'telewizor albo telewizor i radio'}),
+  m:C=>{const c=kalk_('abonament-rtv'),r=licz(c).r,m=wrs(r,/^Co miesiąc/),o=OKAZJE.find(x=>x.id==='rtv-rok');return m>0&&r.sv>0&&o&&{typ:'proc',p:r.sv/m,do:o.do,s:{pp:f1(r.sv/m*100),rok:o.do.slice(0,4),do:o.do.slice(8,10)+'.'+o.do.slice(5,7)+'.'+o.do.slice(0,4),tv:C.zl(m/12),radio:C.zl(wrs(licz(c,{o:'2'}).r,/^Co miesiąc/)/12)}}},
+  spr:()=>licz(kalk_('abonament-rtv')).r.sv,
+  rada:'Zapłać za cały {rok} rok z góry – wychodzi {pp}% taniej.',war:'Wpłata do {do}. Później zniżka jest mniejsza.'}
+];
 // N185: wspólne funkcje – używane przez app.js/nowy.js w przeglądarce ORAZ przez prerender (zbuduj.js → prerender.js), więc wynik w HTML = wynik po JS
 const LISTA_DOMYSLNA=[{nm:'Lampki',w:'27,7',n:'1',h:'24',o:'0'}];
 const widoczne=(x,v)=>{if(!x.gdy)return true;return x.gdy.split('|').some(alt=>alt.split('&').every(g=>{const [k,w]=g.split('=');return w===undefined?!!v[k]:String(v[k])===w}))};   // 'a=1&b=2' = oba warunki; 'a=1|a=2' = któryś (N193)   // 'a=1&b=2' = oba warunki
@@ -1170,5 +1233,5 @@ const zdanie=(c,r,v)=>{let z=null;try{z=c.zd?c.zd(r,v):null}catch(e){z=null}if(!
 const RE_DATA_CEN=/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const przykladTekst=c=>{const dc=(RE_DATA_CEN.exec(c.s||'')||[])[1]||c.prz.d;const g12=KALK.find(k=>k.id==='g12'),dp=((g12&&RE_DATA_CEN.exec(g12.s||''))||[])[1]||'25.11.2026';
  return c.prz.t.replace('{data}',dc).replace('{prad}',(PRAD&&PRAD.v)||'').replace('{data_pradu}',dp)};
-window.ILE={ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst};
+window.ILE={ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst};
 })();
