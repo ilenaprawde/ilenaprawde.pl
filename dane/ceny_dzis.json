@@ -27,9 +27,14 @@
     "t": "czajnik kosztuje Cię rocznie"
    },
    "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     0.9741
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -49,9 +54,14 @@
     "t": "800 kWh w tańszych godzinach kosztuje rocznie"
    },
    "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     0.6362
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -71,9 +81,14 @@
     "t": "1200 kWh w droższych godzinach kosztuje rocznie"
    },
    "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     1.0769
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -102,10 +117,14 @@
     [
      "2026-11-29",
      5.75
+    ],
+    [
+     "2026-11-30",
+     5.69
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -133,10 +152,14 @@
     [
      "2026-11-29",
      7.1
+    ],
+    [
+     "2026-11-30",
+     7.07
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -164,10 +187,14 @@
     [
      "2026-11-29",
      3.91
+    ],
+    [
+     "2026-11-30",
+     3.89
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -357,9 +384,14 @@
     "t": "rok Netflixa kosztuje"
    },
    "url": "https://help.netflix.com/pl/node/24926/pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     37.0
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -379,9 +411,14 @@
     "t": "rok HBO Max kosztuje"
    },
    "url": "https://www.hbomax.com/pl/pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     29.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -401,9 +438,14 @@
     "t": "rok Disney+ kosztuje"
    },
    "url": "https://www.disneyplus.com/pl-pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     34.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -423,9 +465,14 @@
     "t": "rok Amazon Prime kosztuje"
    },
    "url": "https://www.amazon.pl/prime",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     15.5
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -445,9 +492,14 @@
     "t": "rok Spotify kosztuje"
    },
    "url": "https://www.spotify.com/pl/premium/",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     26.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -471,10 +523,14 @@
     [
      "2026-11-29",
      45.99
+    ],
+    [
+     "2026-11-30",
+     45.99
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -618,9 +674,14 @@
     "t": "rok Smart! kosztuje"
    },
    "url": "https://allegro.pl/pomoc/dla-kupujacych/korzysci-i-aktywacja-allegro-smart/jak-kupic-usluge-allegro-smart-B8205YeWOID",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     59.9
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -640,9 +701,14 @@
     "t": "rok płacony co miesiąc kosztuje"
    },
    "url": "https://allegro.pl/pomoc/dla-kupujacych/korzysci-i-aktywacja-allegro-smart/jak-kupic-usluge-allegro-smart-B8205YeWOID",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     14.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -662,9 +728,14 @@
     "t": "12 paczek w roku kosztuje"
    },
    "url": "https://allegro.pl/pomoc/dla-kupujacych/zakupy-i-zwroty-z-allegro-smart-/metody-dostawy-i-zwrotu-przesylek-w-ramach-allegro-smart-a1WrzwbOXf6",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     10.95
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -684,9 +755,14 @@
     "t": "4 dostawy w roku kosztują"
    },
    "url": "https://mediamarkt.pl/dostawa",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     14.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -702,9 +778,14 @@
    "pole": "p",
    "link": "dostawa",
    "url": "https://mediamarkt.pl/dostawa",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     99.0
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -724,9 +805,14 @@
     "t": "opakowanie kosztuje"
    },
    "url": "https://www.rossmann.pl/kategoria/x,19211",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     74.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -746,9 +832,14 @@
     "t": "opakowanie kosztuje"
    },
    "url": "https://www.rossmann.pl/kategoria/x,19211",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     79.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -768,9 +859,14 @@
     "t": "opakowanie kosztuje"
    },
    "url": "https://www.rossmann.pl/kategoria/x,19211",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     74.99
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -790,9 +886,14 @@
     "t": "pizza w domu raz w miesiącu kosztuje rocznie"
    },
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-11-30",
+     14.36
+    ]
+   ],
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -816,10 +917,14 @@
     [
      "2026-11-29",
      2.99
+    ],
+    [
+     "2026-11-30",
+     2.99
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -843,10 +948,14 @@
     [
      "2026-11-29",
      10.99
+    ],
+    [
+     "2026-11-30",
+     10.99
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   },
   {
@@ -870,10 +979,14 @@
     [
      "2026-11-29",
      12.2
+    ],
+    [
+     "2026-11-30",
+     12.2
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-11-30",
+   "ostatni_ok": "2026-11-30",
    "bledy": 0
   }
  ]

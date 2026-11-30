@@ -4,10 +4,10 @@ PRODID:-//Ile Naprawde//Dobre okazje//PL
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:okazja-bookbeat-20261129@ilenaprawde.pl
-DTSTAMP:20261129T050000Z
-DTSTART:20261210T170000Z
-DTEND:20261210T171500Z
+UID:okazja-bookbeat-20261130@ilenaprawde.pl
+DTSTAMP:20261130T050000Z
+DTSTART:20261211T170000Z
+DTEND:20261211T171500Z
 SUMMARY:Za 3 dni koniec promocji – BookBeat: 14 dni za 0 zł
 DESCRIPTION:Zdecyduj\, czy zostajesz. Zrezygnować możesz w każdej chwili
  .\nSzczegóły: ilenaprawde.pl/okazje/

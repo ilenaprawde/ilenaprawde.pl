@@ -1,9 +1,12 @@
 {
- "streaming": "2026-11-24",
- "dostawa": "2026-11-24",
- "lek-dawka": "2026-11-24",
- "abonament": "2026-11-15",
- "g12": "2026-11-25",
- "pizza": "2026-11-27",
- "tankowanie": "2026-11-29"
+ "streaming": "2026-11-30",
+ "dostawa": "2026-11-30",
+ "lek-dawka": "2026-11-30",
+ "abonament": "2026-11-30",
+ "g12": "2026-11-30",
+ "pizza": "2026-11-30",
+ "tankowanie": "2026-11-30",
+ "podzial-abonamentu": "2026-11-30",
+ "allegro-smart": "2026-11-30",
+ "opakowanie": "2026-11-30"
 }

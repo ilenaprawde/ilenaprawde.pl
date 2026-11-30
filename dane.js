@@ -9,7 +9,7 @@ const zl=v=>f2(v)+' zł', kwh=v=>f2(v)+' kWh';
 const yrs=m=>m<24?f1(m)+' mies.':f1(m/12)+' lat';
 const PRAD={id:'p',l:'Cena prądu za 1 kWh – z opłatą za dystrybucję (z rachunku)',v:'0,9741',u:'zł/kWh'};   // N172: Tauron G11 brutto z dystrybucją, selectra.pl – co tydzień ceny_strona (prad-g11)
 // Pb95: średnia krajowa z autocentrum.pl (N128); od N215 aktualizacja CODZIENNA (workflow ceny_dzis w fabryce) + poniedziałkowa (ceny_strona); konfiguracja: fabryka/silnik/ceny_strona.json (paliwo-pb95)
-const PALIWO={id:'pb',l:'Cena paliwa',v:'5,75',u:'zł/l'};
+const PALIWO={id:'pb',l:'Cena paliwa',v:'5,69',u:'zł/l'};
 // działy (N143): 0 Prąd · 1 Dom i ogrzewanie · 2 Auto i podróże · 3 Zakupy · 4 Abonamenty · 5 Apteka
 const CATS=['Prąd','Dom i ogrzewanie','Auto i podróże','Zakupy','Abonamenty','Apteka'];
 // strony bez kalkulatora, pokazywane jako karta w dziale (N152)
@@ -294,9 +294,9 @@ const KALK=[
 {id:'tankowanie',krot:'Tankowanie',st:'Tankowanie: ile zapłacisz dziś za pełny bak',cat:2,t:'Tankowanie: ile zapłacisz?',nowe:true,k:'tankowanie tankować bak benzyna pb95 95 paliwo diesel on olej napędowy lpg gaz autogaz stacja cena paliwa dziś litr',
  i:'Ile zapłacisz za tankowanie po dzisiejszej średniej cenie w Polsce?',
  in:[{id:'r',l:'Co tankujesz',v:'1',opt:[['Benzyna 95','1'],['Diesel (ON)','2'],['LPG (gaz)','3']],duze:true},{id:'l',l:'Ile litrów (pełny bak Skody Octavii 1.5 TSI: 45 l)',v:'45',u:'l'},
-  {id:'pb',l:'Benzyna 95 – średnia cena w Polsce',v:'5,75',u:'zł/l',gdy:'r=1'},{id:'on',l:'Diesel (ON) – średnia cena w Polsce',v:'7,10',u:'zł/l',gdy:'r=2'},{id:'lpg',l:'LPG – średnia cena w Polsce',v:'3,91',u:'zł/l',gdy:'r=3'}],
+  {id:'pb',l:'Benzyna 95 – średnia cena w Polsce',v:'5,69',u:'zł/l',gdy:'r=1'},{id:'on',l:'Diesel (ON) – średnia cena w Polsce',v:'7,07',u:'zł/l',gdy:'r=2'},{id:'lpg',l:'LPG – średnia cena w Polsce',v:'3,89',u:'zł/l',gdy:'r=3'}],
  f:v=>{const c=v.r===2?v.on:v.r===3?v.lpg:v.pb,n=v.r===2?'diesla':v.r===3?'LPG':'benzyny 95';return{l:[['Paliwo',v.r===2?'Diesel (ON)':v.r===3?'LPG':'Benzyna 95'],['Litrów',f1(v.l)+' l'],['Cena za litr',zl(c)]],sk:'ZA TANKOWANIE',sv:v.l*c,nm:n}},
- w:'litry × cena za litr',s:'Pojemność zbiornika: Skoda Octavia IV 1.5 TSI – 45 l (auto-data.net). Ceny: średnie ceny paliw w Polsce z autocentrum.pl (ceny zgłaszane przez kierowców), sprawdzane codziennie rano. Ceny w polach domyślnych (stan na 29.11.2026): benzyna 95 5,75 zł/l, diesel (ON) 7,10 zł/l, LPG 3,91 zł/l (średnie w Polsce, autocentrum.pl). Na Twojej stacji cena może być inna. To nie jest porada.'},
+ w:'litry × cena za litr',s:'Pojemność zbiornika: Skoda Octavia IV 1.5 TSI – 45 l (auto-data.net). Ceny: średnie ceny paliw w Polsce z autocentrum.pl (ceny zgłaszane przez kierowców), sprawdzane codziennie rano. Ceny w polach domyślnych (stan na 30.11.2026): benzyna 95 5,69 zł/l, diesel (ON) 7,07 zł/l, LPG 3,89 zł/l (średnie w Polsce, autocentrum.pl). Na Twojej stacji cena może być inna. To nie jest porada.'},
 {id:'opony',krot:'Opony: dwa komplety czy całoroczne',tk:'Opony całoroczne czy 2 komplety',st:"Opony całoroczne czy 2 komplety – co taniej",faq:[["Dlaczego w kosztach opon sezonowych są wymiana i przechowalnia?","Koszt sezonowych = (zimowe + letnie) × komplety + 2 × lata × wymiana + 2 × lata × przechowalnia; całoroczne: komplety × (cena + montaż). Zużycie liczymy proporcjonalnie do przebiegu."]],cat:2,op:"^Koszty równe",sl:"^(Dwa komplety razem|Całoroczne)",t:'Opony zimowe + letnie czy całoroczne: co wychodzi taniej',k:'opony zimowe letnie całoroczne wielosezonowe wymiana opon przechowalnia felgi auto samochód',
  i:'Dwa komplety (zimowe i letnie) czy jeden komplet całoroczny? Liczymy zakup, wymiany i przechowywanie przez wybraną liczbę lat. Bierzemy pod uwagę tylko koszty. O wyborze może zdecydować bezpieczeństwo, np. w górach albo przy śniegu.',
  in:[{id:'km',l:'Przebieg rocznie',v:'10000',u:'km'},{id:'l',l:'Ile lat liczymy',v:'5',u:'lat'},
