@@ -37,6 +37,36 @@
     }
     font(x, waga, min); return { px: min, L: lamanie(x, t, max), waga: waga };
   }
+  // N229b: kwota na obrazku – od 100 zł w górę pełne złote z „ok.” (7529,95 zł → ok. 7530 zł), poniżej 100 zł z groszami.
+  // Tylko obrazek: strona i kalkulator pokazują kwotę dokładnie. Tekst inny niż „liczba zł” (×5,11, −49%) – bez zmian.
+  // Gdy zdanie kończy się już na „ok.” („Możesz zaoszczędzić ok.”), „ok.” przechodzi do kwoty (bez powtórzenia).
+  function zaokr(k, a) {
+    a = String(a || '').trim();
+    var zl = function (n) { return Math.round(n).toLocaleString('pl-PL', { maximumFractionDigits: 0 }).replace(/\s/g, '\u00a0') + '\u00a0zł'; };
+    var okA = /\bok\.$/.test(a), bezOk = a.replace(/\s*\bok\.$/, '');
+    if (k == null || String(k) === '') return { k: null, ok: false, a: a };
+    var v, grosze;
+    if (typeof k === 'number') {   // liczba z kalkulatora (I.zdanie) – dokładna
+      v = Math.abs(k); grosze = Math.abs(v - Math.round(v)) >= 0.005;
+      if (v < 99.995) return { k: window.ILE && window.ILE.zlc ? window.ILE.zlc(v) : v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0zł', ok: false, a: a };
+    } else {
+      var t = String(k).trim().replace(/[,;:]\s*$/, ''), m = /^(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,(\d{1,2}))?[ \u00a0]*zł$/.exec(t);
+      if (!m) return { k: t, ok: false, a: a };
+      v = parseFloat(m[1].replace(/[ \u00a0\u202f]/g, '') + '.' + (m[2] || '0')); grosze = !!m[2] && +m[2] > 0;
+      if (!(v >= 99.995)) return { k: t, ok: false, a: a };
+    }
+    // „ok.” tylko, gdy coś zaokrąglamy (były grosze) albo zdanie już mówi „ok.”
+    return { k: zl(v), ok: grosze || okA, a: okA ? bezOk : a };
+  }
+  // rozmiar kwoty: „ok.” w połowie wielkości przed liczbą; całość ≤ max
+  function kwotaRozm(x, kw, ok, maks, min, max) {
+    for (var px = maks; px >= min; px -= 2) {
+      var r = { px: px, pxOk: Math.round(px * 0.5), odst: Math.round(px * 0.18), wOk: 0 };
+      if (ok) { font(x, '700', r.pxOk); r.wOk = x.measureText('ok.').width; }
+      font(x, '700', px); r.w = x.measureText(kw).width + (ok ? r.wOk + r.odst : 0);
+      if (r.w <= max || px - 2 < min) return r;
+    }
+  }
   function szer(x, b) { font(x, b.waga, b.px); return Math.max.apply(null, b.L.map(function (l) { return x.measureText(l).width; }).concat(0)); }
 
   function logo(x, cx, y, s) {   // y = góra żółtego bloku, s = skala (blok 600 × 250 jednostek)
@@ -80,13 +110,13 @@
     var bH = 168, bY = PB - 46 - bH;
     // ---- środek: pytanie, zdanie z kwotą, co zmienić – dopasowanie skali, żeby wszystko weszło między kropki a pasek
     var gora = PT + 236, dol = bY - 34, blok;
-    var kw = d.k != null && String(d.k) !== '' ? String(d.k) : null;
+    var kz = zaokr(d.k, d.a), kw = kz.k, ok = kz.ok, dA = kz.a;   // N229b: od 100 zł „ok. 7530 zł” (tylko obrazek)
     for (var sk = 1; sk >= 0.6; sk -= 0.05) {
       blok = {};
       blok.P = dopasuj(x, d.pyt, '700', Math.round(58 * sk), 34, TW, 2);
       if (blok.P.L.length > 2) blok.P = dopasuj(x, d.pyt, '700', Math.round(46 * sk), 30, TW, 3);
-      blok.A = d.a ? dopasuj(x, d.a, '700', Math.round(48 * sk), 30, TW, 2) : null;
-      if (kw) { blok.K = dopasuj(x, kw, '700', Math.round(170 * sk), 60, TW - 230, 1); }
+      blok.A = dA ? dopasuj(x, dA, '700', Math.round(48 * sk), 30, TW, 2) : null;
+      if (kw) { blok.K = kwotaRozm(x, kw, ok, Math.round(170 * sk), 60, TW - 230); }
       else blok.K = null;
       blok.B = d.b ? dopasuj(x, d.b, '700', Math.round((kw ? 44 : 62) * sk), 28, TW, kw ? 2 : 3) : null;   // bez kwoty: zdanie samo, większe
       blok.R = d.rada ? dopasuj(x, d.rada, '700', Math.round(40 * sk), 28, TW - 150, 2) : null;
@@ -116,9 +146,11 @@
     if (blok.A) { tekst(blok.A, INK, 'center', 0, 'A'); y += blok.hA + 16; }
     if (blok.K) {
       var kol = KOL[d.kol] || INK; font(x, '700', blok.K.px); x.fillStyle = kol; x.textAlign = 'center';
-      var kwW = x.measureText(kw).width, ky = y + 35 + blok.K.px * 0.82;
-      x.fillText(kw, W / 2, ky); x.textAlign = 'left';
-      u.linie.push({ t: kw, x0: W / 2 - kwW / 2, x1: W / 2 + kwW / 2, y: ky, px: blok.K.px, kwota: true, co: 'K' });
+      var kwW = blok.K.w, ky = y + 35 + blok.K.px * 0.82, kx = W / 2 - kwW / 2;
+      x.textAlign = 'left';
+      if (ok) { font(x, '700', blok.K.pxOk); x.fillText('ok.', kx, ky); kx += blok.K.wOk + blok.K.odst; font(x, '700', blok.K.px); }   // „ok.” mniejsze, kwota duża
+      x.fillText(kw, kx, ky);
+      u.linie.push({ t: (ok ? 'ok. ' : '') + kw, x0: W / 2 - kwW / 2, x1: W / 2 + kwW / 2, y: ky, px: blok.K.px, kwota: true, co: 'K' });
       x.strokeStyle = PEN; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath();
       x.ellipse(W / 2, y + blok.hK / 2 + 2, Math.min(TW / 2 + 50, kwW / 2 + 85), blok.hK / 2 + 4, -0.03, 0, Math.PI * 2); x.stroke();
       u.kolo = { x0: W / 2 - Math.min(TW / 2 + 50, kwW / 2 + 85) - 4, x1: W / 2 + Math.min(TW / 2 + 50, kwW / 2 + 85) + 4 };
@@ -162,9 +194,9 @@
   // „Gotuj tyle wody, ile wypijesz”) – kalkulator bez porady w rankingu (koszt, ciekawostka, podatek) nie ma tej linijki
   function zKalkulatora(c, r, v, pyt) {
     var I = window.ILE, z = I.zdanie(c, r, v), rk = (I.RANKING || []).filter(function (x) { return x.k === c.id; })[0];
-    var k = z.k == null || z.k === '' ? null : typeof z.k === 'number' ? I.zlc(Math.abs(z.k)) : String(z.k);
+    var k = z.k == null || z.k === '' ? null : typeof z.k === 'number' ? z.k : String(z.k);   // liczba zostaje liczbą – zaokrągla rysuj() (N229b)
     var ad = adresKalk(c, I.ODCINKI);
-    if (k) k = k.replace(/[,;:]\s*$/, '');   // „10 zł,” (zdanie ciągnie się dalej) – na obrazku sama kwota
+    if (typeof k === 'string') k = k.replace(/[,;:]\s*$/, '');   // „10 zł,” (zdanie ciągnie się dalej) – na obrazku sama kwota
     return {
       pyt: pyt || c.h1 || c.st || c.t, a: String(z.a || '').trim(), k: k, b: String(z.b || '').trim(), kol: z.kol || '',
       rada: rk ? rk.t : '', adres: ad.pokaz, link: pelny(ad.sciezka), plik: 'ile-naprawde-' + c.id + '.png'
@@ -224,5 +256,5 @@
     }).then(koniec, function () { koniec(); komunikat(msg, 'Nie udało się zrobić obrazka. Spróbuj jeszcze raz.'); });
   }
 
-  window.ILE_OBRAZ = { rysuj: rysuj, zKalkulatora: zKalkulatora, adresKalk: adresKalk, link: pelny, wyslij: wyslij, fonty: fonty, W: W, H: H };
+  window.ILE_OBRAZ = { zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, adresKalk: adresKalk, link: pelny, wyslij: wyslij, fonty: fonty, W: W, H: H };
 })();
