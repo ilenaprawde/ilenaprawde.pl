@@ -1046,6 +1046,12 @@ ${analityka}
   }
 }
 
+// ---------- N222b: /panel → prywatny panel „Co działa?” (Worker, hasło) ----------
+// Samo przekierowanie: bez treści i licznika, noindex, bez canonical; poza sitemap i menu. Hasło chroni panel w Workerze.
+// Gdy zadziała panel.ilenaprawde.pl (DNS w Cloudflare – fabryka docs/OPERACJE.md „Panel Co działa?”), zmienić adres tutaj.
+const PANEL_URL = 'https://ilenaprawde-bot.ilenaprawde.workers.dev/panel';
+zapisz('panel/index.html', `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="refresh" content="0;url=${PANEL_URL}"><title>Panel</title><script>location.replace(${JSON.stringify(PANEL_URL)})</script></head><body></body></html>\n`);
+
 // ---------- sitemap.xml + robots.txt ----------
 // lastmod: data ostatniej zmiany danego kalkulatora (git blame jego wpisu w dane.js), nie dzisiejsza dla wszystkich
 const dzis = dataPL(Date.now());
