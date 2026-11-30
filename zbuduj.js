@@ -761,26 +761,24 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
     const ostatnie = zFilmem.filter(o => Date.parse(o.pa) <= Date.now()).slice(0, 3);
     const kandydaci = [...zFilmem.filter(o => Date.parse(o.pa) > Date.now()), ...ostatnie].map(o => ({ nr: o.nr, pa: o.pa, h: kafelekFilmu(o) }));
     const kafelkiFilmow = ostatnie.map(kafelekFilmu).join('');
-    // N234: JEDEN blok sezonu na głównej, tylko gdy sezon trwa: sezon na zakres dni (okresy, np. PIT 1.01–30.04) i/lub „Na [miesiąc]” (sezony.MM).
-    // „Polecane teraz” (domyslny) to nie sezon – na głównej go nie ma. Zapowiedź sezonu (pokaz_od, np. PIT od 1.12) = jedna linijka z linkiem
-    // do strony kategorii (tam blok sezonu jest na górze), żeby nie robić ściany kafelków. Każdy kalkulator w bloku najwyżej raz.
+    // N234/N234b: blok sezonu na głównej = JEDEN NISKI PASEK, tylko gdy sezon trwa: tytuł (np. „Na grudzień”, „Sezon PIT”) + najwyżej 4 małe
+    // przyciski (ikona + 1–2 słowa, bez opisów i kwot; telefon 2 × 2). Trwający okres (okresy, np. PIT 1.01–30.04) ma pierwszeństwo przed
+    // „Na [miesiąc]” (sezony.MM). „Polecane teraz” (domyslny) i zapowiedź okresu (pokaz_od) na głównej się nie pokazują – zapowiedź jest
+    // na górze strony kategorii (N230). Cel: na 375 × 667 widać wyszukiwarkę, pasek i górny rząd 4 kafelków działów (test_porzadek.js).
+    // Krótkie nazwy przycisków: dane/sezon.json → „nazwy” (id → 1–2 słowa), inaczej krot kalkulatora do dwukropka, bez roku.
     const SEZ = (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })();
     const sezonHtml = (() => {
       const md = (process.env.SEZON_DZIS || dataPL(Date.now())), [rr, mm] = md.split('-');
       const mies = SEZ && ((SEZ.sezony || {})[`${rr}-${mm}`] || (SEZ.sezony || {})[mm]);
-      const byly = new Set(), grupy = [];
-      const ids = (lista, max) => lista.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok && !byly.has(id); }).slice(0, max).map(id => (byly.add(id), id));
-      const trwa = okresTeraz.filter(o => o.trwa);
-      // na głównej najwyżej 4 kafelki sezonu (4 kafelki działów mają być blisko góry ekranu); reszta jest w kategorii (siatka niżej) – bez osobnego linku (link raz)
-      trwa.forEach(o => { const l = ids(o.kalkulatory, 4); if (l.length) grupy.push({ t: o.tytul, zd: o.zd, l, kat: o.kategoria, n: o.kalkulatory.length }); });
-      if (mies && Array.isArray(mies.kalkulatory)) { const l = ids(mies.kalkulatory, trwa.length ? 2 : 4); if (l.length >= 2) grupy.push({ t: mies.tytul || 'Teraz', l, kat: mies.kategoria, n: mies.kalkulatory.length }); }
-      // zapowiedź → pierwszy kalkulator sezonu, którego jeszcze nie ma w bloku (strona kategorii jest już w siatce niżej – link raz)
-      const zapow = okresTeraz.filter(o => !o.trwa).map(o => ({ ...o, cel: o.kalkulatory.find(id => !byly.has(id) && KALK.some(k => k.id === id && !k.bezListy)) })).filter(o => o.cel);
-      if (!grupy.length && !zapow.length) return '';
-      const dm = x => `${+x.slice(3, 5)}.${x.slice(0, 2)}`;
-      const h = grupy.map((g, j) => `${j ? '<h3 class="sz-h3">' : '<h2 id="hsz">'}${N214.ikona('calendar', 'tik')}${esc(g.t)}${j ? '</h3>' : '</h2>'}${g.zd ? `<p class="pyt">${esc(g.zd)}</p>` : ''}<div class="kt-grid">${g.l.map(id => kafelek(KALK.find(k => k.id === id))).join('')}</div>`).join('');
-      const z = zapow.map(o => `<p class="sz-zap">${N214.ikona('calendar', 'tik m')}<span>Wkrótce, od ${dm(o.od)}: <a href="${BAZA}/kalkulatory/${o.cel}/">${esc(o.tytul)} →</a></span></p>`).join('');
-      return `<section class="card sezon sezon-wyr" aria-label="Sezon" data-poza-szukaniem>${grupy.length ? h : ''}${z}</section>`;
+      const okres = okresTeraz.find(o => o.trwa);
+      const zr = okres || (mies && Array.isArray(mies.kalkulatory) ? mies : null);
+      if (!zr) return '';
+      const ids = zr.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok; }).slice(0, 4);
+      if (ids.length < 2) return '';
+      const nazwa = c => ((SEZ && SEZ.nazwy) || {})[c.id] || c.krot.split(':')[0].replace(/\s*\b20\d\d\b/, '').trim();
+      const tytul = String(zr.tytul_pasek || zr.tytul || 'Teraz').split(':')[0].trim();
+      ids.forEach(id => { const n = nazwa(KALK.find(k => k.id === id)); if (n.split(/\s+/).length > 3 || n.length > 18) console.log(`UWAGA: pasek sezonu – za długa nazwa „${n}” (${id}); dopisz krótką w dane/sezon.json → nazwy`); });
+      return `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}${esc(tytul)}</h2><div class="sz-g">${ids.map(id => { const c = KALK.find(k => k.id === id); return `<a class="sz-c ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${id}/">${N214.ikona(c.ik, 'tik')}<span>${esc(nazwa(c))}</span></a>`; }).join('')}</div></section>`;
     })();
     // N234: 4 duże kafelki – dokładnie te miejsca, które na podstronach są w menu (oprócz „Kalkulatory” = siatka kategorii niżej)
     const DZIALY4 = [['rach', 'Wpisz, ile płacisz – zobacz, gdzie przepłacasz.'], ['osz', 'Na czym zaoszczędzisz – w zł na rok.'], ['oka', 'Promocje teraz: dla kogo i do kiedy.'], ['ceny', 'Co podrożało? Ile kosztuje paliwo?']]

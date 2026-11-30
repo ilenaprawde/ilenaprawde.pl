@@ -9,7 +9,10 @@
 //  • stopka: inna na którejś stronie (także na głównej);
 //  • okruszki: brak na podstronie, nie zaczynają się od „Start” (/), ostatnia pozycja nie jest bieżącą stroną;
 //  • tytuł strony dwa razy (baner = H1);
-//  • strona główna: ten sam link więcej niż raz, zamiar z mapa_strony.json → zamiary dalej niż „max” kliknięć.
+//  • strona główna: ten sam link więcej niż raz, zamiar z mapa_strony.json → zamiary dalej niż „max” kliknięć;
+//  • N234b: pasek sezonu – więcej niż 4 przyciski, kwoty/opisy w pasku, nazwa przycisku > 3 słów;
+//    pierwszy ekran telefonu (375 × 667, Playwright): „Czego szukasz?”, pasek sezonu (gdy jest) i górny rząd 4 kafelków działów
+//    muszą być widoczne bez przewijania (bez Playwrighta ten punkt jest pomijany z uwagą; w workflow Playwright jest).
 // Opis: fabryka docs/MAPA_STRONY.md, docs/OPERACJE.md → „Porządek strony”.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -147,11 +150,53 @@ for (const z of MAPA.zamiary) {
 // film → kalkulator: każdy odcinek na /odcinki/ prowadzi do kalkulatora (2. kliknięcie)
 if (strony['/odcinki/']) { const k = strony['/odcinki/'].h.match(/class="oc-main" href="\/kalkulatory\//g) || []; if (!k.length) blad('/odcinki/', 'odcinki bez linku do kalkulatora'); }
 
+// ---------- 9. N234b: pasek sezonu (statycznie) ----------
+if (strony['/']) {
+  const pas = (/<section class="card sezon-pasek"[\s\S]*?<\/section>/.exec(strony['/'].body) || [])[0];
+  if (/class="card sezon[ "]/.test(strony['/'].body)) blad('/', 'stary duży blok sezonu na głównej – ma być niski pasek (sezon-pasek)');
+  if (pas) {
+    const przyc = [...pas.matchAll(/<a class="sz-c[^"]*" href="[^"]+">[\s\S]*?<span>([^<]+)<\/span><\/a>/g)].map(m => odk(m[1]));
+    if (przyc.length > 4) blad('/', `pasek sezonu: ${przyc.length} przycisków (max 4)`);
+    przyc.forEach(n => { if (n.split(/\s+/).length > 3) blad('/', `pasek sezonu: za długa nazwa „${n}” (1–2 słowa)`); });
+    if (/zł|<small|<p\b/.test(pas)) blad('/', 'pasek sezonu: kwoty albo opisy w pasku (ma być tytuł + przyciski)');
+  }
+}
+
+// ---------- 10. N234b: pierwszy ekran telefonu (375 × 667) ----------
+async function pierwszyEkran() {
+  let chromium; try { ({ chromium } = require('playwright')); } catch (e) { uwaga('/', 'brak modułu playwright – pomiar pierwszego ekranu telefonu pominięty'); return; }
+  const http = require('http'), KOR = process.cwd();
+  const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+  const srv = http.createServer((q, r) => { let f = path.join(KOR, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(KOR)) { r.writeHead(403).end(); return; }
+    if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); if (!fs.existsSync(f)) { r.writeHead(404).end(); return; }
+    r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const B = `http://127.0.0.1:${srv.address().port}`;
+  const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  await ctx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+  const p = await ctx.newPage();
+  await p.goto(B + '/?test=1', { waitUntil: 'load' }); await p.waitForTimeout(300);
+  const m = await p.evaluate(() => { const d = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().bottom + scrollY) : null; };
+    const w = [...document.querySelectorAll('.wejscia .wej')].slice(0, 2).map(e => Math.round(e.getBoundingClientRect().bottom + scrollY));
+    return { szukaj: d('#szf'), pasek: d('.sezon-pasek'), rzad1: w.length ? Math.max(...w) : null, szer: document.documentElement.scrollWidth }; });
+  await b.close(); srv.close();
+  const H = 667;
+  if (m.szukaj == null || m.szukaj > H) blad('/', `telefon 375 × 667: „Czego szukasz?” poza pierwszym ekranem (${m.szukaj} px)`);
+  if (m.pasek != null && m.pasek > H) blad('/', `telefon 375 × 667: pasek sezonu kończy się na ${m.pasek} px (poza pierwszym ekranem)`);
+  if (m.rzad1 == null || m.rzad1 > H) blad('/', `telefon 375 × 667: górny rząd 4 kafelków działów kończy się na ${m.rzad1} px (max ${H}) – skróć pasek sezonu/nagłówek`);
+  if (m.szer > 375) blad('/', `telefon: strona szersza niż ekran (${m.szer} px)`);
+  EKRAN = m;
+}
+var EKRAN = null;
+
 // ---------- wynik ----------
+(async () => {
+await pierwszyEkran();
 if (TABELA) { console.log('Zamiar | Droga | Kliknięcia'); TAB.forEach(r => console.log(r.join(' | '))); }
+if (EKRAN) console.log(`Telefon 375 × 667: wyszukiwarka do ${EKRAN.szukaj} px, pasek sezonu ${EKRAN.pasek == null ? '– (brak sezonu)' : 'do ' + EKRAN.pasek + ' px'}, górny rząd kafelków działów do ${EKRAN.rzad1} px`);
 if (!CICHO) uwagi.forEach(u => console.log('uwaga ' + u));
 bledy.forEach(b => console.log('BŁĄD  ' + b));
 const dz = {}; Object.values(dzialStrony).forEach(d => { dz[d] = (dz[d] || 0) + 1; });
 console.log(`Porządek: ${tresc.length} stron z treścią (${Object.entries(dz).map(([d, n]) => d + ' ' + n).join(', ')}), ${Object.values(strony).filter(s => s.przekier).length} przekierowań, menu ${MENU ? MENU.length : 0} pozycji, zamiary ${TAB.filter(r => r[2] !== '—').length}/${TAB.length}; błędy: ${bledy.length}, uwagi: ${uwagi.length}`);
-module.exports = { bledy };
-if (require.main === module) process.exit(bledy.length ? 1 : 0);
+process.exit(bledy.length ? 1 : 0);
+})();

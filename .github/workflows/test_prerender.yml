@@ -26,9 +26,6 @@ jobs:
       # N226: wyszukiwarka i kontrola SEO zbudowanej strony (tytuły, opisy, canonical, sitemap, JSON-LD, linki wewnętrzne, 25 fraz z seo_frazy.js)
       - run: node test_szukaj.js | tail -n 3
       - run: node test_seo.js
-      # N234: porządek strony – każda strona w dziale (mapa_strony.json), menu i stopka takie same wszędzie, okruszki, bez sierot i martwych linków,
-      # na głównej każdy link raz, zamiary „gdzie kliknę?” w ≤ 2 kliknięciach
-      - run: node test_porzadek.js --tabela
       # N225: prostota kalkulatorów – pola widoczne 2–4, jedno zdanie wyniku z kwotą na początku, bez żargonu, nazwany przykład
       - run: node test_prostota.js
       # N227: „Moje rachunki” – modele = kalkulatory, wpisz → wynik → zapisz → odśwież → usuń na telefonie 375 px, nic nie zapisuje się bez kliknięcia
@@ -38,3 +35,6 @@ jobs:
           node test_rachunki.js
       # N229: „Wyślij jako obrazek” – obrazek 1080×1350 każdego kalkulatora i Moich rachunków mieści się, duża kwota, link ?z=obraz bez liczb użytkownika
       - run: node test_obrazek.js
+      # N234: porządek strony – każda strona w dziale (mapa_strony.json), menu i stopka takie same wszędzie, okruszki, bez sierot i martwych linków,
+      # na głównej każdy link raz, zamiary „gdzie kliknę?” w ≤ 2 kliknięciach; N234b: pierwszy ekran telefonu 375 × 667 (Playwright – po npm install wyżej)
+      - run: node test_porzadek.js --tabela
