@@ -81,6 +81,13 @@ const PRZYPADKI = [
   ['abonament rtv', K('abonament-rtv'), 1],         // #52
   ['papierosy', K('papierosy'), 1],                 // #53
   ['rzucam palenie', K('papierosy'), 1],
+  ['frytki', K('frytki'), 1],                       // #54 (N223)
+  ['frytki mrożone', K('frytki'), 1],
+  ['domowe frytki', K('frytki'), 1],
+  ['woda butelkowana', K('woda'), 1],               // #55 (N223)
+  ['dzbanek z filtrem', K('woda'), 1],
+  ['kaucja za butelki', K('woda'), 1],
+  ['kranówka', K('woda'), 1],
   ['pies', 'brak'],
   ['xyz', 'brak'],
 ];

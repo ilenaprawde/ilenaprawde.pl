@@ -13,6 +13,16 @@
    "przyklad": "Paczka dziennie w średniej cenie 20,63 zł (Ministerstwo Finansów)."
   },
   {
+   "id": "woda-dzbanek",
+   "porada": "Woda z dzbanka zamiast z butelek",
+   "zl_rok": 1190.81,
+   "grupa": null,
+   "kalkulator": "woda",
+   "odcinek": 55,
+   "zalezy": "Zależy od tego, ile pijecie i ile płacisz za wodę w butelkach.",
+   "przyklad": "2 osoby po 1,5 l dziennie: dzbanek z filtrem (dzbanek z wkładami w pierwszym roku) zamiast zgrzewek 6 × 1,5 l, butelki oddane do kaucji."
+  },
+  {
    "id": "seriale",
    "porada": "Netflix, HBO Max, Disney+: jeden naraz",
    "zl_rok": 1057.32,
@@ -61,6 +71,16 @@
    "odcinek": 8,
    "zalezy": "Zależy od tego, ile płacisz teraz.",
    "przyklad": "Virgin Mobile S zamiast Play Oferta S (ta sama sieć Play), umowa na 24 miesiące."
+  },
+  {
+   "id": "frytki-domowe",
+   "porada": "Frytki z ziemniaków zamiast mrożonych",
+   "zl_rok": 305.85,
+   "grupa": null,
+   "kalkulator": "frytki",
+   "odcinek": 54,
+   "zalezy": "Zależy od tego, jak często jecie frytki. Domowe to kwadrans obierania i krojenia.",
+   "przyklad": "Pół kilo frytek raz w tygodniu: domowe smażone zamiast mrożonych z piekarnika."
   },
   {
    "id": "wigilia",
