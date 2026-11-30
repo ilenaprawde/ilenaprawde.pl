@@ -2,6 +2,7 @@
 // Ile Naprawdę – test „Wyślij jako obrazek” (N229). Playwright (Chromium), zbudowana strona z dysku.
 // Dla KAŻDEGO kalkulatora (strona /kalkulatory/<id>/, liczby domyślne) i dla /moje-rachunki/:
 //   1) obrazek 1080 × 1350 powstaje w przeglądarce; cały tekst w granicach paragonu, treść mieści się między logo a paskiem,
+//   1a) zdanie na obrazku bez dopisku po myślniku (N231b; dopisek zostaje tylko na stronie kalkulatora),
 //   2) duża kwota (≥ 80 px na obrazku 1080 px – na telefonie ok. 25 px; od 100 zł pełne złote z „ok.” – N229b), pytanie najwyżej 3 linie, „co zmienić” (hasło z RANKING) najwyżej 2 linie,
 //   3) przycisk pod wynikiem (telefon, udawany navigator.share): wysyła JEDEN plik PNG, a tekst wiadomości to „Sprawdź swoje:” + krótki adres
 //      z ?z=obraz – bez liczb wpisanych przez użytkownika; nic nie idzie do sieci poza plikami strony,
@@ -52,7 +53,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       const c = window.ILE.KALK.find(k => k.id === id), { v, r } = window.ILE.licz(c);
       const d = window.ILE_OBRAZ.zKalkulatora(c, r, v, document.getElementById('h1').textContent.trim()), cv = window.ILE_OBRAZ.rysuj(d), u = cv._u;
       const ile = co => u.linie.filter(l => l.co === co).length;
-      return { d, u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota })), blok: u.blok }, wym: [cv.width, cv.height], lp: ile('P'), lr: ile('R'),
+      return { d, u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok }, wym: [cv.width, cv.height], lp: ile('P'), lr: ile('R'),
         przycisk: (document.getElementById('share') || {}).textContent };
     }, id);
     if (w.wym[0] !== 1080 || w.wym[1] !== 1350) bledy.push(`${id}: obrazek ${w.wym.join('×')} zamiast 1080×1350`);
@@ -63,6 +64,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     if (!/^ilenaprawde\.pl\/(\d+|kalkulatory\/[a-z0-9-]+)$/.test(w.d.adres)) bledy.push(`${id}: zły adres na obrazku: ${w.d.adres}`);
     if (!/\?z=obraz$/.test(w.d.link)) bledy.push(`${id}: link bez ?z=obraz: ${w.d.link}`);
     if (!w.d.k && !w.d.b) bledy.push(`${id}: brak wyniku na obrazku`);
+    // N231b: na obrazku tylko główne zdanie z kwotą – bez dopisku po myślniku („ – to 50,65 zł za godzinę pracy”)
+    if (/\s[\u2013\u2014](\s|$)|^[\u2013\u2014]/.test(w.d.a + ' ' + w.d.b) || w.u.linie.some(l => (l.co === 'A' || l.co === 'B') && /(^|\s)[\u2013\u2014](\s|$)/.test(l.t)))
+      bledy.push(`${id}: zdanie na obrazku z dopiskiem po myślniku: „${w.d.a} … ${w.d.b}”`);
     const oczek = id === 'papierosy' ? 'Wyślij komuś, kto pali' : 'Wyślij jako obrazek';
     if ((w.przycisk || '').trim() !== oczek) bledy.push(`${id}: napis przycisku „${w.przycisk}” zamiast „${oczek}”`);
     console.log(`  ${id.padEnd(20)} ${w.d.adres.padEnd(38)} kwota ${String((w.u.linie.find(l => l.kwota) || {}).px || '–').padStart(3)} px, skala ${w.u.blok.skala} | ${(w.u.linie.find(l => l.kwota) || {}).t || ''} | ${w.d.rada || '–'}`);

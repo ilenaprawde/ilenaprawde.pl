@@ -190,15 +190,26 @@
     var o = /^https?:/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.origin : 'https://' + DOMENA;
     return o + sc + '?z=obraz';
   }
-  // dane obrazka z kalkulatora: zdanie wyniku jak na stronie (I.zdanie); „co zmienić” = hasło porady z rankingu oszczędności (RANKING, np.
+  // N231b: na obrazku tylko GŁÓWNE zdanie z kwotą – bez dopisku po myślniku („przy gotowaniu w domu – to 50,65 zł za godzinę pracy.”
+  // → „przy gotowaniu w domu.”). Dopisek zostaje tylko na stronie kalkulatora. Myślnik = „ – ” / „ — ” ze spacjami (nie łącznik w słowie).
+  function bezDopisku(t) {
+    var s = String(t || '').trim(), m = /^(.*?)\s*[\u2013\u2014](\s|$)/.exec(s);
+    if (!m) return s;
+    var r = m[1].replace(/[\s,;:]+$/, '');
+    return r && /[.!?]$/.test(s) && !/[.!?]$/.test(r) ? r + '.' : r;
+  }
+  // dane obrazka z kalkulatora: zdanie wyniku jak na stronie (I.zdanie), ale bez dopisku po myślniku (N231b); „co zmienić” = hasło porady z rankingu oszczędności (RANKING, np.
   // „Gotuj tyle wody, ile wypijesz”) – kalkulator bez porady w rankingu (koszt, ciekawostka, podatek) nie ma tej linijki
   function zKalkulatora(c, r, v, pyt) {
     var I = window.ILE, z = I.zdanie(c, r, v), rk = (I.RANKING || []).filter(function (x) { return x.k === c.id; })[0];
     var k = z.k == null || z.k === '' ? null : typeof z.k === 'number' ? z.k : String(z.k);   // liczba zostaje liczbą – zaokrągla rysuj() (N229b)
+    var a = bezDopisku(z.a), b = String(z.b || '').trim();
+    if (a !== String(z.a || '').trim()) b = '';   // dopisek już w części przed kwotą – reszta zdania odpada
+    else b = bezDopisku(b);
     var ad = adresKalk(c, I.ODCINKI);
     if (typeof k === 'string') k = k.replace(/[,;:]\s*$/, '');   // „10 zł,” (zdanie ciągnie się dalej) – na obrazku sama kwota
     return {
-      pyt: pyt || c.h1 || c.st || c.t, a: String(z.a || '').trim(), k: k, b: String(z.b || '').trim(), kol: z.kol || '',
+      pyt: pyt || c.h1 || c.st || c.t, a: a, k: k, b: b, kol: z.kol || '',
       rada: rk ? rk.t : '', adres: ad.pokaz, link: pelny(ad.sciezka), plik: 'ile-naprawde-' + c.id + '.png'
     };
   }
@@ -256,5 +267,5 @@
     }).then(koniec, function () { koniec(); komunikat(msg, 'Nie udało się zrobić obrazka. Spróbuj jeszcze raz.'); });
   }
 
-  window.ILE_OBRAZ = { zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, adresKalk: adresKalk, link: pelny, wyslij: wyslij, fonty: fonty, W: W, H: H };
+  window.ILE_OBRAZ = { bezDopisku: bezDopisku, zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, adresKalk: adresKalk, link: pelny, wyslij: wyslij, fonty: fonty, W: W, H: H };
 })();
