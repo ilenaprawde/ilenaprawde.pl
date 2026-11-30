@@ -11,3 +11,6 @@ Dokumentacja projektu, decyzje i strategia są WYŁĄCZNIE w prywatnym repozytor
 
 ## „Policz” na stronie – dozwolone (N215b, 29.11.2026, decyzja właściciela)
 Zakaz słowa „policz” (i odmian) dotyczy WYŁĄCZNIE lektora w filmach (fabryka: `silnik/zakazane_slowa.json`). Na stronie jest dozwolony – link „Policz →” na /ceny/ i w tygodniku zostaje, nie usuwaj go. Na /ceny/ tytuł tylko raz: baner „Ceny dziś”, karta „Co potaniało, co podrożało?”.
+
+## SEO – stała zasada (N226, 30.11.2026)
+Jedna strona = jedno pytanie tak, jak pyta człowiek w Google. Tytuł `st` ≤ 45 znaków (+ „ | Ile Naprawdę”), opis `sd` ≤ 155 znaków zaczyna się od odpowiedzi z kwotą. Tytuły/opisy pod frazy i lista 25 fraz są w `seo_frazy.js` (wygrywa z `st`/`sd` z `dane.js`; opis-funkcja = żywe liczby z kalkulatora). Po KAŻDEJ zmianie strony: `CI=true node zbuduj.js` → `node test_seo.js` (0 błędów) → `node test_szukaj.js` → `python3 test_prerender.py`. Zmieniony tytuł kalkulatora → usuń `img/og/<id>.png` przed budową. Pełne zasady: `fabryka/docs/OPERACJE.md` → „SEO: zasady”.
