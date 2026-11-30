@@ -53,6 +53,8 @@ const prerender = require('./prerender.js');   // N185
 const N214 = require('./strony_n214.js');   // N214: /oszczednosci/, /okazje/, „Wynik z filmu”, ikony
 const SC = require('./strony_ceny.js');   // N215: /ceny/ (co potaniało, co podrożało) i tygodnik /tydzien/
 const SR = require('./strony_rachunki.js');   // N227: /moje-rachunki/ (modele pozycji z RACHUNKI w dane.js)
+const SZM = require('./strony_zmiany.js');   // N239: /ceny/zmiany-RRRR/ – co zdrożeje od 1 stycznia (dane/zmiany_RRRR.json)
+const ZMIANY = SZM.wczytaj();
 const PY = process.platform === 'win32' ? 'python' : 'python3';   // N202: chmura/Actions (Linux) nie mają polecenia `python`
 try { const o = execFileSync(PY, ['ogobrazy.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/^og /m.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: ogobrazy.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
 // N178: miniaturki odcinków (sam paragon, bez beżowego blatu) – tylko brakujące/starsze od okładki; bez Pythona/Pillow pomija
@@ -593,6 +595,9 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
   // N227: „Moje rachunki” – modele pozycji (ten sam wzór co kalkulatory + dzisiejsze ceny + najtańsza oferta z porównywarki abonamentów)
   const RACH = SR.modele(window.ILE, { P: CENY.P, AB: (() => { try { return JSON.parse(fs.readFileSync('dane/abonamenty.json', 'utf8')); } catch (e) { return null; } })(), dzis: DZIS_C });
   RACH.uwagi.forEach(u => console.log('UWAGA: ' + u));
+  // N239: „Co zdrożeje od 1 stycznia” – kontrola danych (oficjalne źródło przy każdej pozycji) i kwot tym samym kalkulatorem; rozjazd = budowa stop
+  ZMIANY.forEach(Z => { const b = SZM.sprawdz(window.ILE, Z); if (b.length) throw new Error(`${Z.plik}: ${b.join('; ')}`); Z.W = SZM.licz(Z); });
+  const ZM_NAJ = ZMIANY.length ? ZMIANY[ZMIANY.length - 1] : null;   // najnowszy rok – link z /ceny/
   // N226: znaczniki odcinków („Odc. #2” z ikoną YouTube) od razu w HTML – wcześniej dopisywał je dopiero JS i przesuwał wynik w dół (CLS).
   // data-sig = lista odcinków ze stanem (y = opublikowany, w = wkrótce); nowy.js przerysowuje tylko, gdy stan w przeglądarce jest inny.
   const ktagHtml = c => {
@@ -713,7 +718,8 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
    ['/oszczednosci/', 'Ile możesz zaoszczędzić w rok', 'pig-money', 'ranking porad', 'oszczędności oszczędzanie oszczędzać ranking porady jak oszczędzić'],
    ['/okazje/', 'Dobre okazje teraz', 'sparkles', 'sprawdzone oferty', 'okazje okazja oferty za darmo za 0 zł promocje teraz'],
    ['/tydzien/', 'Tygodnik: zmiany cen co niedzielę', 'calendar', 'co niedzielę', 'tygodnik niedziela tydzień zmiany cen'],
-   ['/odcinki/', 'Wszystkie odcinki', 'play', 'filmy', 'odcinki filmy film youtube tiktok facebook wideo']].forEach(([u, h, ik, w, s]) => { SZ_IK.add(ik); szE.push({ typ: 'strona', u, h, w, ik, dz: 'dz-zakupy', s, waga: -0.3 }); });
+   ['/odcinki/', 'Wszystkie odcinki', 'play', 'filmy', 'odcinki filmy film youtube tiktok facebook wideo'],
+   ...ZMIANY.map(Z => [Z.adres, `Co zdrożeje od 1 stycznia ${Z.rok}?`, 'trending-up', 'zmiany od stycznia', `co zdrożeje podrożeje podwyżki zmiany od 1 stycznia ${Z.rok} nowy rok ${Z.pozycje.map(p => p.t).join(' ')} akcyza opłata paliwowa`])].forEach(([u, h, ik, w, s]) => { SZ_IK.add(ik); szE.push({ typ: 'strona', u, h, w, ik, dz: 'dz-zakupy', s, waga: -0.3 }); });
   // N234: numer filmu w wyszukiwarce → kalkulator z odcinka (ten sam cel co krótki adres /N, ale bez znacznika ?z=film)
   ODCINKI.filter(o => !o.plan && o.yt && o.pa && (o.href || KALK.some(k => k.id === o.id))).forEach(o => {
     const c = KALK.find(k => k.id === o.id), q = o.params && Object.keys(o.params).length ? '?' + new URLSearchParams(o.params).toString() : '';
@@ -775,12 +781,16 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       const okres = okresTeraz.find(o => o.trwa);
       const zr = okres || (mies && Array.isArray(mies.kalkulatory) ? mies : null);
       if (!zr) return '';
-      const ids = zr.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok; }).slice(0, 4);
+      // N239: strony sezonowe (dane/sezon.json → strony: adres, krótka nazwa, ikona, od–do RRRR-MM-DD) – przycisk PRZED kalkulatorami w tym samym pasku
+      // (np. „Co zdrożeje” 15.12–31.01 obok świątecznych kalkulatorów i PIT); razem najwyżej 4 przyciski
+      const dzisS = process.env.SEZON_DZIS || dataPL(Date.now());
+      const strS = ((SEZ && SEZ.strony) || []).filter(x => x && x.u && x.n && x.od <= dzisS && dzisS <= x.do).filter(x => { const ok = ZMIANY.some(Z => Z.adres === x.u) || fs.existsSync('.' + x.u + 'index.html'); if (!ok) console.log('UWAGA: dane/sezon.json (strony) – nie ma strony ' + x.u); return ok; }).slice(0, 2);
+      const ids = zr.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok; }).slice(0, 4 - strS.length);
       if (ids.length < 2) return '';
       const nazwa = c => ((SEZ && SEZ.nazwy) || {})[c.id] || c.krot.split(':')[0].replace(/\s*\b20\d\d\b/, '').trim();
       const tytul = String(zr.tytul_pasek || zr.tytul || 'Teraz').split(':')[0].trim();
       ids.forEach(id => { const n = nazwa(KALK.find(k => k.id === id)); if (n.split(/\s+/).length > 3 || n.length > 18) console.log(`UWAGA: pasek sezonu – za długa nazwa „${n}” (${id}); dopisz krótką w dane/sezon.json → nazwy`); });
-      return `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}${esc(tytul)}</h2><div class="sz-g">${ids.map(id => { const c = KALK.find(k => k.id === id); return `<a class="sz-c ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${id}/">${N214.ikona(c.ik, 'tik')}<span>${esc(nazwa(c))}</span></a>`; }).join('')}</div></section>`;
+      return `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}${esc(tytul)}</h2><div class="sz-g">${strS.map(x => `<a class="sz-c ${x.dz || 'dz-zakupy'}" href="${BAZA}${x.u}">${N214.ikona(x.ik || 'calendar', 'tik')}<span>${esc(x.n)}</span></a>`).join('')}${ids.map(id => { const c = KALK.find(k => k.id === id); return `<a class="sz-c ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${id}/">${N214.ikona(c.ik, 'tik')}<span>${esc(nazwa(c))}</span></a>`; }).join('')}</div></section>`;
     })();
     // N234: 4 duże kafelki – dokładnie te miejsca, które na podstronach są w menu (oprócz „Kalkulatory” = siatka kategorii niżej)
     const DZIALY4 = [['rach', 'Wpisz, ile płacisz – zobacz, gdzie przepłacasz.'], ['osz', 'Na czym zaoszczędzisz – w zł na rok.'], ['oka', 'Promocje teraz: dla kogo i do kiedy.'], ['ceny', 'Co podrożało? Ile kosztuje paliwo?']]
@@ -1132,7 +1142,8 @@ ${analityka}
 ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
 <section class="card rk-glowa">${okruszki([['Ceny dziś']], BAZA)}<h1>Co potaniało, co <mark>podrożało</mark>?</h1>
-<p class="pyt">Ceny, które sprawdzamy codziennie i co tydzień. Każda zmiana przeliczona na złotówki.</p></section>
+<p class="pyt">Ceny, które sprawdzamy codziennie i co tydzień. Każda zmiana przeliczona na złotówki.</p>${ZM_NAJ ? `
+<p class="rk-mr zm-link"><a href="${BAZA}${ZM_NAJ.adres}">${N214.ikona('calendar', 'tik m')}Co zdrożeje od 1 stycznia ${ZM_NAJ.rok}? →</a></p>` : ''}</section>
 ${SC.trescCeny(CENY.P, CENY_D.grupy, DZIS_C, BAZA, tyg)}
 <section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p>
 <p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Co te ceny znaczą dla Twoich rachunków? →</a></p></section>
@@ -1143,6 +1154,33 @@ ${analityka}
 </html>
 `);
   }
+
+  // ---- N239: /ceny/zmiany-RRRR/ – co zdrożeje od 1 stycznia (dane/zmiany_RRRR.json; tylko zmiany z oficjalnym źródłem; suma tylko z pozycji „każdy dom”) ----
+  ZMIANY.forEach(Z => {
+    const W = Z.W, url = ORIGIN + Z.adres, nazwa = `Zmiany ${Z.rok}`;
+    const tytul = `Co zdrożeje od 1 stycznia ${Z.rok}? | Ile Naprawdę`;
+    if (W.sd.length > 155 || !/\d zł/.test(W.sd.slice(0, 60))) throw new Error(`${Z.plik}: zły opis SEO – ${W.sd}`);
+    const ld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Ceny dziś', item: ORIGIN + '/ceny/' }, { '@type': 'ListItem', position: 3, name: nazwa, item: url }] },
+      { '@type': 'FAQPage', mainEntity: Z.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
+    const OBR = JSON.stringify(SZM.obrazekDane(Z, W)).replace(/</g, '\\u003c');
+    zapisz(cel(Z.adres.slice(1) + 'index.html'), glowa(head({ title: tytul, desc: W.sd, canonical: url, ld })) + `
+<body class="dz-zakupy rkpage czpage zmpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Ceny', 'od stycznia'], baza: BAZA, menu: 'ceny' })}
+<main class="col nad">
+${SZM.tresc(Z, W, BAZA, okruszki([['Ceny dziś', '/ceny/'], [nazwa]], BAZA), udostepnij)}
+${stopkaN}
+</main>
+<script type="application/json" id="zm-dane">${OBR}</script>
+<script>(function(){var D=JSON.parse(document.getElementById('zm-dane').textContent),m=document.getElementById('zm-msg');
+// N239: „Udostępnij” – obrazek rysuje przeglądarka (obrazek.js): suma + 3 największe podwyżki; w wiadomości tylko adres z ?z=obraz
+[['zm-obr','wyslij'],['zm-zap','zapisz']].forEach(function(x){var b=document.getElementById(x[0]);if(b)b.addEventListener('click',function(){if(!window.ILE_OBRAZ)return;var d=window.ILE_OBRAZ.zZmian(D,document.getElementById('h1').textContent.trim());window.ILE_OBRAZ[x[1]](d,{msg:m})})})})()</script>
+<script src="/obrazek.js?v=${VN.obr}"></script>
+${analityka}
+</body>
+</html>
+`);
+  });
 
   // ---- N215: tygodnik /tydzien/RRRR-MM-DD/ – w niedzielę (od TYDZIEN_START) zrzut danych do dane/tydzien/<data>.json, strona z zrzutu; archiwum /tydzien/ ----
   {
@@ -1221,6 +1259,7 @@ const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/prom
   .map(([p, f]) => { const u = ORIGIN + p; return [u, (PLYTKI ? null : plikData(f)) || staraMapa[u] || dzis]; });
 const katurls = KATEGORIE.map((k, i) => [ORIGIN + katUrl(k), kurls.filter((_, j) => KALK[j].cat === i).map(x => x[1]).sort().pop() || naj]);   // N219: data najnowszej zmiany kalkulatora w kategorii
 const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/moje-rachunki/', naj], [ORIGIN + '/okazje/', dzis], [ORIGIN + '/ceny/', dzis],   // N214, N215, N227
+  ...ZMIANY.map(Z => { const u = ORIGIN + Z.adres; return [u, (PLYTKI ? null : plikData(Z.plik)) || staraMapa[u] || dzis]; }),   // N239
   ...(TYG_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/tydzien/', TYG_LISTA.filter(Z => !Z.probny)[0].data]] : []), ...TYG_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/tydzien/${Z.data}/`, Z.data])];
 // N185: wpisy wideo (video sitemap) – tylko OPUBLIKOWANE odcinki (film + data publikacji minęła), przy stronie kalkulatora odcinka
 const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -119,6 +119,7 @@ const FRAZY = [
  ['ile przepłacam za rachunki', '/moje-rachunki/'],   // N227
  ['ulga na dziecko 2026', '/kalkulatory/ulga-na-dziecko/'],   // N230: sezon PIT
  ['czy opłaca się wspólne rozliczenie', '/kalkulatory/wspolne-rozliczenie/'],   // N230
+ ['co zdrożeje od 1 stycznia 2027', '/ceny/zmiany-2027/'],   // N239: strona sezonowa (rok w tytule), opis z danymi – dane/zmiany_2027.json
 ];
 
 const api = { SEO, SEO_KAT, FRAZY, zl };

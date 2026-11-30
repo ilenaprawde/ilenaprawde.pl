@@ -757,3 +757,15 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 }
 @media(max-width:639px){.sz-g{gap:5px}.sz-c{font-size:13.5px;padding:5px 8px;gap:5px}}   /* N234b: nazwy 1–2 słów w jednej linii (np. „Ulga na internet”) */
 @media(max-width:400px){h1.bh1{font-size:28px}}   /* N234b: hasło głównej w 2 liniach także przy szerszych czcionkach systemowych (np. DejaVu w Actions) – pierwszy ekran telefonu */
+/* N239: /ceny/zmiany-RRRR/ – co zdrożeje od 1 stycznia: suma na górze (kolor zwykły – bez straszenia), karty z kwotą w zdaniu */
+.zm-suma{margin-top:14px;text-align:center}
+.zm-suma .mr-zd b{color:var(--tekst)}
+.zm-gr h2{margin-bottom:2px}
+.zm-dop{margin:0 0 6px!important}
+.zm-zd{margin:2px 0 0;font-size:16px;line-height:1.4}
+.zm-zd b{font-family:var(--mono);white-space:nowrap}
+.zm.up .zm-zd b{color:var(--czerwony)}.zm.dn .zm-zd b{color:var(--zielony)}
+.zm-prz{color:var(--tekst)}
+.zm-cz{margin:2px 0 0!important}
+.zm-link{margin:10px 0 0}
+.zm-link a{display:inline-flex;align-items:center;gap:6px}

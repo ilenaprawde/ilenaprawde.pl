@@ -6,8 +6,8 @@
     "strony": ["^/kalkulatory/$", "^/kategoria/[a-z0-9-]+/$", "^/kalkulatory/[a-z0-9-]+/$", "^/abonamenty/$", "^/moje-rachunki/$"] },
   { "id": "oszczedzaj", "nazwa": "Oszczędzaj", "po_co": "Na czym zaoszczędzisz (ranking porad) i dobre okazje teraz.", "menu": ["/oszczednosci/", "/okazje/"],
     "strony": ["^/oszczednosci/$", "^/okazje/$", "^/promocje-pizza/$"] },
-  { "id": "ceny", "nazwa": "Ceny", "po_co": "Co potaniało, co podrożało – codziennie (Ceny dziś) i co niedzielę (Tygodnik).", "menu": ["/ceny/"],
-    "strony": ["^/ceny/$", "^/tydzien/$", "^/tydzien/\\d{4}-\\d{2}-\\d{2}/$"] },
+  { "id": "ceny", "nazwa": "Ceny", "po_co": "Co potaniało, co podrożało – codziennie (Ceny dziś), co niedzielę (Tygodnik) i co zdrożeje od 1 stycznia (zmiany roku).", "menu": ["/ceny/"],
+    "strony": ["^/ceny/$", "^/ceny/zmiany-\\d{4}/$", "^/tydzien/$", "^/tydzien/\\d{4}-\\d{2}-\\d{2}/$"] },
   { "id": "odcinki", "nazwa": "Odcinki", "po_co": "Wszystkie filmy po kolei, każdy z kalkulatorem.", "strony": ["^/odcinki/$"] },
   { "id": "info", "nazwa": "Informacje", "po_co": "Prywatność i regulamin (stopka).", "strony": ["^/prywatnosc/$", "^/regulamin/$", "^/404\\.html$"] }
  ],
@@ -30,6 +30,7 @@
   { "zamiar": "Co podrożało, ile kosztuje paliwo?", "cel": "/ceny/", "max": 1, "droga": "kafelek Ceny dziś" },
   { "zamiar": "Widziałem film, chcę kalkulator z filmu", "cel": "/odcinki/", "max": 1, "droga": "Nowe odcinki › Wszystkie odcinki (albo numer filmu w wyszukiwarce)" },
   { "zamiar": "PIT", "cel": "/kalkulatory/ulga-na-dziecko/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Pensja i podatki" },
+  { "zamiar": "Co zdrożeje od stycznia?", "cel": "/ceny/zmiany-2027/", "max": 2, "droga": "kafelek Ceny dziś › Co zdrożeje od 1 stycznia (od 15.12 też pasek sezonu)" },
   { "zamiar": "Święta", "cel": "/kalkulatory/wigilia/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Święta i okazje" }
  ]
 }

@@ -18,6 +18,8 @@
 //   8) N237: na KAŻDYM obrazku okrągłe logo kanału z img/app/ikona-512.png (wczytane z pliku, ø 200–240 px, piksele logo w kole – nie pusto),
 //      brak starego żółtego prostokąta „ILE?” na górze; N237b: zawsze samo logo (bez napisu „ILE NAPRAWDĘ”),
 //   9) N237b: założenie pod kwotą znika, gdy jego treść jest już w pytaniu (#53 „Paczka dziennie”; bez wielkości liter i kropki).
+//  10) N239: /ceny/zmiany-RRRR/ – obrazek z sumą „Typowy dom zapłaci X zł więcej” (= suma na stronie), założeniem „dla kogo” i listą 3 największych
+//      podwyżek (od największej), klik → jeden PNG, tekst „Sprawdź swoje: …/ceny/zmiany-RRRR/?z=obraz”; „Zapisz obrazek w telefonie” = sam PNG.
 // Użycie: node test_obrazek.js [--zapisz <katalog> [id …]]   (--zapisz: PNG obrazków wybranych kalkulatorów + moje-rachunki.png)
 'use strict';
 const path = require('path'), fs = require('fs'), http = require('http');
@@ -267,6 +269,37 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     else console.log(`  klik oszczednosci: ${s[0].pliki[0].n}, „${s[0].text}”`);
     if (!p.url().endsWith('/oszczednosci/?test=1')) bledy.push('oszczednosci: adres strony zmienił się po kliknięciu'); }
   await zapisDl('.rk-zap', 'oszczednosci');
+  // N239: /ceny/zmiany-RRRR/ – „Co zdrożeje od 1 stycznia”: obrazek = suma „Typowy dom zapłaci X zł więcej” + 3 największe podwyżki (lista w ramce)
+  let zmIle = 0;
+  for (const plik of fs.readdirSync(path.join(KOR, 'dane')).filter(n => /^zmiany_\d{4}\.json$/.test(n))) {
+    const Zd = JSON.parse(fs.readFileSync(path.join(KOR, 'dane', plik), 'utf8')), sc = `/ceny/zmiany-${Zd.rok}/`, nz = 'zmiany ' + Zd.rok;
+    await p.goto(`${B}${sc}?test=1`, { waitUntil: 'load' });
+    await p.evaluate(() => window.ILE_OBRAZ.fonty());
+    const w = await p.evaluate(() => { const D = JSON.parse(document.getElementById('zm-dane').textContent), d = window.ILE_OBRAZ.zZmian(D, document.getElementById('h1').textContent.trim()), u = window.ILE_OBRAZ.rysuj(d)._u;
+      return { D, d, sumaStrona: (document.querySelector('#zm-zd b') || {}).textContent || '', przycisk: (document.getElementById('zm-obr') || {}).textContent || '', zap: !!document.getElementById('zm-zap'),
+        u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co, adres: !!l.adres })), blok: u.blok } }; });
+    zmIle++;
+    sprawdzUklad(nz, w.u);
+    if (w.przycisk.trim() !== 'Udostępnij' || !w.zap) bledy.push(`${nz}: brak przycisku „Udostępnij” z linkiem „Zapisz obrazek w telefonie”`);
+    const kw = w.u.linie.find(l => l.kwota), nb = t => String(t || '').replace(/[\s\u00a0]+/g, ' ').trim();
+    if (!kw || nb(kw.t).replace(/^ok\. /, '') !== nb(w.sumaStrona).replace(/,00 zł$/, ' zł') && !(w.D.kw >= 100)) bledy.push(`${nz}: kwota na obrazku „${kw && kw.t}” ≠ suma na stronie „${w.sumaStrona}”`);
+    const L = w.u.linie.filter(l => l.co === 'L');
+    if (w.D.lista.length < 1 || w.D.lista.length > 3) bledy.push(`${nz}: na obrazku ${w.D.lista.length} pozycji listy (1–3)`);
+    if (L.length !== 1 + 2 * w.D.lista.length) bledy.push(`${nz}: lista na obrazku ma ${L.length} napisów (oczekiwane ${1 + 2 * w.D.lista.length})`);
+    for (let i = 1; i < w.D.lista.length; i++) if (w.D.lista[i][1] > w.D.lista[i - 1][1]) bledy.push(`${nz}: lista nie od największej kwoty`);
+    if (w.u.linie.filter(l => l.co === 'Z').length !== 1) bledy.push(`${nz}: brak założenia sumy („dla kogo”) pod kwotą`);
+    if (w.d.adres !== 'ilenaprawde.pl' + sc.replace(/\/$/, '') || !/\?z=obraz$/.test(w.d.link)) bledy.push(`${nz}: zły adres/link „${w.d.adres}” „${w.d.link}”`);
+    console.log(`  ${nz}: ${kw && kw.t} | ${w.D.lista.map(x => x[0] + ' ' + x[1]).join(', ')} | skala ${w.u.blok.skala}`);
+    if (ZAP) await zapisz(`zmiany-${Zd.rok}.png`, w.d);
+    await p.evaluate(() => { window.__wyslane = []; });
+    await p.click('#zm-obr'); await czekajShare();
+    { const s = await p.evaluate(() => window.__wyslane);
+      if (s.length !== 1 || s[0].pliki[0].t !== 'image/png') bledy.push(`${nz}: przycisk nie wysłał obrazka`);
+      else if (s[0].text !== `Sprawdź swoje: https://ilenaprawde.pl${sc}?z=obraz` || s[0].url) bledy.push(`${nz}: tekst wiadomości „${s[0].text}”`);
+      else console.log(`  klik ${nz}: ${s[0].pliki[0].n}, „${s[0].text}”`); }
+    await zapisDl('#zm-zap', nz);
+  }
+  if (!zmIle) bledy.push('zmiany: brak strony /ceny/zmiany-RRRR/ (dane/zmiany_RRRR.json)');
   // N234: komputer (bez navigator.share z plikami) – „Udostępnij” = pobranie PNG + link w schowku + komunikat
   { const ctx2 = await b.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
     await ctx2.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
@@ -287,6 +320,6 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   console.log(`  logo (N237): ${logoIle.n} narysowanych obrazków sprawdzonych, z napisem pod logo: ${logoIle.nazwa} (ma być 0 – N237b)`);
   if (!logoIle.n) bledy.push('logo: żaden obrazek nie został sprawdzony');
   bledy.forEach(x => console.log('BŁĄD  ' + x));
-  console.log(`\nObrazki: ${ids.length} kalkulatorów + Moje rachunki + ${ok.length} okazji + ${rk.length} porad z rankingu, błędów: ${bledy.length}`);
+  console.log(`\nObrazki: ${ids.length} kalkulatorów + Moje rachunki + ${ok.length} okazji + ${rk.length} porad z rankingu + ${zmIle} stron „Co zdrożeje”, błędów: ${bledy.length}`);
   process.exit(bledy.length ? 1 : 0);
 })();

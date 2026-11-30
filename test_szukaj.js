@@ -52,6 +52,8 @@ const PRZYPADKI = [
   ['pralka', K('pralka'), 1],
   ['telewizor', K('czuwanie'), 1],
   ['ceny dziś', '/ceny/', 1],
+  ['co zdrożeje od stycznia', '/ceny/zmiany-2027/', 1],   // N239
+  ['podwyżki 2027', '/ceny/zmiany-2027/'],
   ['ogrzewanie gazem', K('ogrzewanie'), 1],   // odmiana krótkiego słowa (gaz → gazem)
   ['leki na katar', K('zamiennik'), 1],
   ['herbata', K('czajnik'), 1],

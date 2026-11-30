@@ -154,11 +154,13 @@
         blok.Z = zal ? dopasuj(x, zal, '400', Math.round(38 * sk), 26, TW, 1) : null;   // N235: założenie przykładu – zawsze 1 linia
         blok.R = d.rada ? dopasuj(x, d.rada, '700', Math.round(40 * sk), 28, TW - 150, 2) : null;
         blok.T = d.termin ? dopasuj(x, d.termin, '700', Math.round(42 * sk), 28, TW, 1) : null;   // N233: „Do kiedy: 31.12.2026” (okazje)
+        // N239: lista (np. 3 największe podwyżki) – nagłówek + do 3 wierszy „nazwa … kwota” w ramce; zamiast „co zmienić”
+        blok.L = d.lista && d.lista.length ? { px: Math.round(40 * sk), n: Math.min(3, d.lista.length) } : null;
         var hP = blok.P.L.length * blok.P.px * 1.18, hA = blok.A ? blok.A.L.length * blok.A.px * 1.22 : 0,
           hK = blok.K ? blok.K.px * 1.05 + 70 : 0, hB = blok.B ? blok.B.L.length * blok.B.px * 1.22 : 0,
-          hR = blok.R ? Math.max(110, blok.R.L.length * blok.R.px * 1.3 + 60) : 0, hT = blok.T ? blok.T.px * 1.2 : 0, hZ = blok.Z ? blok.Z.px * 1.25 : 0;
+          hR = blok.R ? Math.max(110, blok.R.L.length * blok.R.px * 1.3 + 60) : blok.L ? (blok.L.n + (d.listaTyt ? 1 : 0)) * blok.L.px * 1.45 + 56 : 0, hT = blok.T ? blok.T.px * 1.2 : 0, hZ = blok.Z ? blok.Z.px * 1.25 : 0;
         var odst = 56 * sk;
-        blok.h = hP + odst + hA + (blok.A ? 16 : 0) + hK + (blok.B ? 16 : 0) + hB + (blok.Z ? 14 : 0) + hZ + (blok.R ? odst : 0) + hR + (blok.T ? odst * 0.6 : 0) + hT;
+        blok.h = hP + odst + hA + (blok.A ? 16 : 0) + hK + (blok.B ? 16 : 0) + hB + (blok.Z ? 14 : 0) + hZ + (blok.R || blok.L ? odst : 0) + hR + (blok.T ? odst * 0.6 : 0) + hT;
         blok.hP = hP; blok.hT = hT; blok.hA = hA; blok.hK = hK; blok.hB = hB; blok.hR = hR; blok.hZ = hZ; blok.odst = odst;
         if (blok.h <= dol - gora) break;
       }
@@ -210,6 +212,25 @@
       ptaszek(x, rX + 58, y + rH / 2, 30, KOL.green);
       var y0 = y; y = y + (rH - blok.R.L.length * blok.R.px * 1.3) / 2;
       tekst(blok.R, INK, 'left', rX + 112, 'R'); y = y0 + rH;
+    }
+    // N239: lista w ramce – nagłówek (szary) i wiersze: nazwa z lewej, kwota z prawej (czerwona przy podwyżce)
+    if (blok.L) {
+      y += blok.odst;
+      var lH = blok.hR, lX = PL - 10, lW = TW + 20, lp = blok.L.px, ly = y + 28;
+      x.strokeStyle = INK; x.lineWidth = 3; x.setLineDash([12, 8]); x.beginPath();
+      if (x.roundRect) x.roundRect(lX, y, lW, lH, 14); else x.rect(lX, y, lW, lH); x.stroke(); x.setLineDash([]);
+      if (d.listaTyt) { font(x, '400', Math.round(lp * 0.85)); x.fillStyle = ZAL; x.textAlign = 'left'; ly += lp * 1.1; x.fillText(d.listaTyt, lX + 30, ly); u.linie.push({ t: d.listaTyt, x0: lX + 30, x1: lX + 30 + x.measureText(d.listaTyt).width, y: ly, px: lp, co: 'L' }); ly += lp * 0.35; }
+      d.lista.slice(0, 3).forEach(function (w) {
+        ly += lp * 1.45; var kt = w[1], kwW, nz = String(w[0]), pxN = lp;
+        font(x, '700', lp); kwW = x.measureText(kt).width;
+        while (pxN > 26) { font(x, '700', pxN); if (x.measureText(nz).width <= lW - 60 - kwW - 30) break; pxN -= 2; }
+        x.fillStyle = INK; x.textAlign = 'left'; x.fillText(nz, lX + 30, ly);
+        u.linie.push({ t: nz, x0: lX + 30, x1: lX + 30 + x.measureText(nz).width, y: ly, px: pxN, co: 'L' });
+        font(x, '700', lp); x.fillStyle = w[2] ? KOL[w[2]] || INK : INK; x.textAlign = 'right'; x.fillText(kt, lX + lW - 30, ly);
+        u.linie.push({ t: kt, x0: lX + lW - 30 - kwW, x1: lX + lW - 30, y: ly, px: lp, co: 'L' });
+        if (lX + 30 + x.measureText(nz).width > lX + lW - 30 - kwW - 10) u.bledy.push('lista: nazwa nachodzi na kwotę „' + nz + '”');
+      });
+      x.textAlign = 'left'; y += lH;
     }
     // N233: termin oferty pod ramką (okazje)
     if (blok.T) { y += blok.odst * 0.6; tekst(blok.T, KOL.red, 'center', 0, 'T'); y += blok.hT; }
@@ -286,6 +307,17 @@
     };
   }
 
+  // ---------- N239: „Co zdrożeje od 1 stycznia RRRR?” – suma „Typowy dom zapłaci X zł więcej” + 3 największe podwyżki roczne (lista w ramce)
+  // z = { rok, a, kw (suma), b, kr (założenie sumy), sc (ścieżka strony), lista: [[nazwa, zł rocznie], …] }
+  function zZmian(z, pyt) {
+    return {
+      pyt: pyt || 'Co zdrożeje od 1 stycznia ' + z.rok + '?', a: z.a, k: kwotaKarty(z.kw), b: z.b, kol: '', zalozenie: z.kr || '',   // k jak suma na stronie („48 zł”; od 100 zł „ok.” bez groszy)
+      listaTyt: 'Największe podwyżki (rocznie):',
+      lista: (z.lista || []).slice(0, 3).map(function (w) { return [w[0], '+' + kwotaKarty(w[1]), 'red']; }),
+      adres: DOMENA + String(z.sc).replace(/\/$/, ''), link: pelny(z.sc), plik: 'ile-naprawde-zmiany-' + z.rok + '.png'
+    };
+  }
+
   // ---------- fonty (IBM Plex Mono z polskimi znakami) – czekamy najwyżej 1,5 s, potem rysujemy czcionką systemową ----------
   var PL_ZN = 'ĄąĆćĘęŁłŃńÓóŚśŹźŻż zł 0123456789';
   // N237: fonty() = gotowe do rysowania: czcionki (najwyżej 1,5 s) ORAZ wczytane logo (img/app/ikona-512.png) – wołają je png(), test_obrazek.js i fb_porady_obrazki.js
@@ -349,5 +381,5 @@
     }).then(koniec, function () { koniec(); komunikat(o.msg, 'Nie udało się zrobić obrazka. Spróbuj jeszcze raz.'); });
   }
 
-  window.ILE_OBRAZ = { bezDopisku: bezDopisku, zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, zalNaObrazku: zalNaObrazku, zOkazji: zOkazji, zPorady: zPorady, kwotaKarty: kwotaKarty, adresKalk: adresKalk, link: pelny, wyslij: wyslij, zapisz: zapisz, fonty: fonty, W: W, H: H };
+  window.ILE_OBRAZ = { bezDopisku: bezDopisku, zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, zalNaObrazku: zalNaObrazku, zOkazji: zOkazji, zPorady: zPorady, zZmian: zZmian, kwotaKarty: kwotaKarty, adresKalk: adresKalk, link: pelny, wyslij: wyslij, zapisz: zapisz, fonty: fonty, W: W, H: H };
 })();
