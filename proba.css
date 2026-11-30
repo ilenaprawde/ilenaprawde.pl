@@ -628,6 +628,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .mr-zd b{display:block;font-family:var(--mono);font-size:34px;line-height:1.15;color:var(--zielony);white-space:nowrap}
 .mr-zp{margin:6px 0 0;font-size:13.5px;color:var(--mut)}
 .mr-zp:empty{display:none}
+.mr-akcje{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:6px}.mr-akcje .msg{margin:0}.mr-akcje .rst2{background:#fff}   /* N229: „Wyślij jako obrazek” */
 .mr-powrot{margin:14px 0 0;padding-top:12px;border-top:1.5px solid var(--linia);text-align:left;font-size:15px}
 .mr-powrot p{margin:0}
 .mr-powrot ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}

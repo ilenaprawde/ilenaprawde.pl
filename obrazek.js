@@ -1,0 +1,228 @@
+// Ile Naprawdę – N229: „Wyślij jako obrazek”. Obrazek 1080 × 1350 (4:5) w stylu paragonu z filmów (plansza z hakiem):
+// logo ILE?, pytanie, wynik jednym zdaniem z dużą kwotą (kółko długopisem), 1 linijka „co zmienić”, na dole „Sprawdź swoje” + krótki adres.
+// Rysuje go PRZEGLĄDARKA (canvas) – bez serwera. PRYWATNOŚĆ: obrazek powstaje tylko na urządzeniu, niczego nie wysyłamy;
+// kwoty użytkownika są wyłącznie na obrazku – link w wiadomości to krótki adres z ?z=obraz (licznik wejść z obrazków, bez cookies), bez liczb.
+// Telefon: navigator.share z plikiem (WhatsApp, Messenger, SMS…); gdy się nie da (komputer, stara przeglądarka) – pobranie pliku + link w schowku.
+// Używają: app.js (pod wynikiem każdego kalkulatora) i rachunki.js (/moje-rachunki/). Test: node test_obrazek.js (wszystkie kalkulatory).
+(function () {
+  'use strict';
+  var W = 1080, H = 1350;
+  var DESK = '#E9E2D3', PAPER = '#FFFDF6', INK = '#1F2328', MUT = '#7A7468', PEN = '#1D4ED8', ZOL = '#FFE04A';
+  var KOL = { green: '#15803D', red: '#C62828', amber: '#B45309' };
+  var FONT = '"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
+  var DOMENA = 'ilenaprawde.pl';
+  // papier paragonu i marginesy tekstu
+  var X0 = 70, X1 = 1010, PT = 50, PB = 1300, PL = 130, PR = 950, TW = PR - PL;
+  // logo ILE? (logo.svg: żółty blok z literami) – te same kształty
+  var LOGO = [
+    'M100 195h90v34h-30v122h30v34h-90v-34h30V229h-30z',
+    'M215 195h40v156h50v34h-90z',
+    'M330 195h95v34h-59v46h50v34h-50v42h59v34h-95z'
+  ];
+
+  function ctx2d(cv) { return cv.getContext('2d'); }
+  function font(x, waga, px) { x.font = waga + ' ' + px + 'px ' + FONT; }
+  // łamanie na linie (słowa); jedno za długie słowo zostaje samo w linii (zmniejszy je dopasowanie rozmiaru)
+  function lamanie(x, t, max) {
+    var s = String(t || '').trim().split(/[ \t\n]+/).filter(Boolean), out = [], l = '';   // twarda spacja (1 200 zł) nie łamie linii
+    s.forEach(function (w) { var p = l ? l + ' ' + w : w; if (l && x.measureText(p).width > max) { out.push(l); l = w; } else l = p; });
+    if (l) out.push(l);
+    return out;
+  }
+  // największy rozmiar (od maks do min), przy którym tekst mieści się w maxLinii liniach o szerokości max
+  function dopasuj(x, t, waga, maks, min, max, maxLinii) {
+    for (var px = maks; px >= min; px -= 2) {
+      font(x, waga, px); var L = lamanie(x, t, max);
+      if (L.length <= maxLinii && L.every(function (l) { return x.measureText(l).width <= max; })) return { px: px, L: L, waga: waga };
+    }
+    font(x, waga, min); return { px: min, L: lamanie(x, t, max), waga: waga };
+  }
+  function szer(x, b) { font(x, b.waga, b.px); return Math.max.apply(null, b.L.map(function (l) { return x.measureText(l).width; }).concat(0)); }
+
+  function logo(x, cx, y, s) {   // y = góra żółtego bloku, s = skala (blok 600 × 250 jednostek)
+    x.save(); x.translate(cx - 340 * s, y - 165 * s); x.scale(s, s);
+    x.translate(340, 290); x.rotate(-1.5 * Math.PI / 180); x.translate(-340, -290);
+    x.fillStyle = ZOL; x.beginPath(); if (x.roundRect) x.roundRect(40, 165, 600, 250, 16); else x.rect(40, 165, 600, 250); x.fill();
+    x.fillStyle = '#2A2722';
+    if (typeof Path2D === 'function') LOGO.forEach(function (d) { x.fill(new Path2D(d)); });
+    x.fillRect(480, 351, 36, 34);
+    x.strokeStyle = '#2A2722'; x.lineWidth = 36; x.lineCap = 'butt'; x.beginPath(); x.moveTo(452, 238);
+    x.bezierCurveTo(452, 186, 544, 186, 544, 242); x.bezierCurveTo(544, 276, 500, 282, 500, 322); x.stroke();
+    x.restore();
+  }
+  function kropki(x, y) { x.fillStyle = MUT; for (var k = PL; k < PR; k += 14) x.fillRect(k, y, 4, 4); }
+  function zygzak(x) {
+    x.beginPath(); x.moveTo(X0, PB);
+    for (var k = 0; k < X1 - X0; k += 24) x.lineTo(X0 + k, PB + (k / 24 % 2 ? 14 : 0));
+    x.lineTo(X1, PB); x.lineTo(X1, PT + 16);
+    for (k = X1 - X0; k >= 0; k -= 24) x.lineTo(X0 + k, PT + (k / 24 % 2 ? 0 : 16));
+    x.lineTo(X0, PT + 16); x.closePath();
+  }
+  function ptaszek(x, cx, cy, r, kol) {
+    x.fillStyle = kol; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = PAPER; x.lineWidth = r * 0.28; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath();
+    x.moveTo(cx - r * 0.45, cy + r * 0.02); x.lineTo(cx - r * 0.12, cy + r * 0.36); x.lineTo(cx + r * 0.48, cy - r * 0.32); x.stroke();
+  }
+
+  // d = { pyt, a, k (tekst kwoty albo null), b, kol, rada, adres (np. „ilenaprawde.pl/53”) } → canvas 1080 × 1350; canvas._u = układ (test)
+  function rysuj(d, cv) {
+    cv = cv || document.createElement('canvas'); cv.width = W; cv.height = H;
+    var x = ctx2d(cv), u = { linie: [], bledy: [] };
+    x.textBaseline = 'alphabetic';
+    // ---- tło: biurko i paragon
+    x.fillStyle = DESK; x.fillRect(0, 0, W, H);
+    x.globalAlpha = 0.05; x.fillStyle = '#000'; for (var i = 0; i < 45; i++) x.fillRect(0, i * 32 + ((i * 7) % 11), W, 1); x.globalAlpha = 1;
+    x.save(); x.shadowColor = 'rgba(0,0,0,.2)'; x.shadowBlur = 30; x.shadowOffsetY = 10; zygzak(x); x.fillStyle = PAPER; x.fill(); x.restore();
+    // ---- góra: logo + kropki
+    logo(x, W / 2, PT + 58, 0.42);
+    kropki(x, PT + 200);
+    // ---- dół: czarny pasek „Sprawdź swoje” + adres
+    var bH = 168, bY = PB - 46 - bH;
+    // ---- środek: pytanie, zdanie z kwotą, co zmienić – dopasowanie skali, żeby wszystko weszło między kropki a pasek
+    var gora = PT + 236, dol = bY - 34, blok;
+    var kw = d.k != null && String(d.k) !== '' ? String(d.k) : null;
+    for (var sk = 1; sk >= 0.6; sk -= 0.05) {
+      blok = {};
+      blok.P = dopasuj(x, d.pyt, '700', Math.round(58 * sk), 34, TW, 2);
+      if (blok.P.L.length > 2) blok.P = dopasuj(x, d.pyt, '700', Math.round(46 * sk), 30, TW, 3);
+      blok.A = d.a ? dopasuj(x, d.a, '700', Math.round(48 * sk), 30, TW, 2) : null;
+      if (kw) { blok.K = dopasuj(x, kw, '700', Math.round(170 * sk), 60, TW - 230, 1); }
+      else blok.K = null;
+      blok.B = d.b ? dopasuj(x, d.b, '700', Math.round((kw ? 44 : 62) * sk), 28, TW, kw ? 2 : 3) : null;   // bez kwoty: zdanie samo, większe
+      blok.R = d.rada ? dopasuj(x, d.rada, '700', Math.round(40 * sk), 28, TW - 150, 2) : null;
+      var hP = blok.P.L.length * blok.P.px * 1.18, hA = blok.A ? blok.A.L.length * blok.A.px * 1.22 : 0,
+        hK = blok.K ? blok.K.px * 1.05 + 70 : 0, hB = blok.B ? blok.B.L.length * blok.B.px * 1.22 : 0,
+        hR = blok.R ? Math.max(110, blok.R.L.length * blok.R.px * 1.3 + 60) : 0;
+      var odst = 56 * sk;
+      blok.h = hP + odst + hA + (blok.A ? 16 : 0) + hK + (blok.B ? 16 : 0) + hB + (blok.R ? odst : 0) + hR;
+      blok.hP = hP; blok.hA = hA; blok.hK = hK; blok.hB = hB; blok.hR = hR; blok.odst = odst;
+      if (blok.h <= dol - gora) break;
+    }
+    if (blok.h > dol - gora) u.bledy.push('treść nie mieści się na obrazku (' + Math.round(blok.h) + ' > ' + (dol - gora) + ' px)');
+    var y = gora + Math.max(0, (dol - gora - blok.h) / 2);
+    var tekst = function (b, kol, wyr, x0, co) {   // wyr: 'center' | 'left'; co = blok (P pytanie, A/B zdanie, R co zmienić)
+      font(x, b.waga, b.px); x.fillStyle = kol; x.textAlign = wyr;
+      b.L.forEach(function (l, j) {
+        var yy = y + (j + 0.82) * b.px * (b === blok.R ? 1.3 : 1.2);
+        x.fillText(l, wyr === 'center' ? W / 2 : x0, yy);
+        var w = x.measureText(l).width, lx = wyr === 'center' ? W / 2 - w / 2 : x0;
+        u.linie.push({ t: l, x0: lx, x1: lx + w, y: yy, px: b.px, co: co });
+      });
+      x.textAlign = 'left';
+    };
+    // pytanie
+    tekst(blok.P, INK, 'center', 0, 'P'); y += blok.hP + blok.odst;
+    // zdanie: początek – kwota – koniec
+    if (blok.A) { tekst(blok.A, INK, 'center', 0, 'A'); y += blok.hA + 16; }
+    if (blok.K) {
+      var kol = KOL[d.kol] || INK; font(x, '700', blok.K.px); x.fillStyle = kol; x.textAlign = 'center';
+      var kwW = x.measureText(kw).width, ky = y + 35 + blok.K.px * 0.82;
+      x.fillText(kw, W / 2, ky); x.textAlign = 'left';
+      u.linie.push({ t: kw, x0: W / 2 - kwW / 2, x1: W / 2 + kwW / 2, y: ky, px: blok.K.px, kwota: true, co: 'K' });
+      x.strokeStyle = PEN; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath();
+      x.ellipse(W / 2, y + blok.hK / 2 + 2, Math.min(TW / 2 + 50, kwW / 2 + 85), blok.hK / 2 + 4, -0.03, 0, Math.PI * 2); x.stroke();
+      u.kolo = { x0: W / 2 - Math.min(TW / 2 + 50, kwW / 2 + 85) - 4, x1: W / 2 + Math.min(TW / 2 + 50, kwW / 2 + 85) + 4 };
+      y += blok.hK;
+    }
+    if (blok.B) { y += 16; tekst(blok.B, INK, 'center', 0, 'B'); y += blok.hB; }
+    // co zmienić: ramka z ptaszkiem
+    if (blok.R) {
+      y += blok.odst;
+      var rH = blok.hR, rX = PL - 10, rW = TW + 20;
+      x.strokeStyle = INK; x.lineWidth = 3; x.setLineDash([12, 8]); x.beginPath();
+      if (x.roundRect) x.roundRect(rX, y, rW, rH, 14); else x.rect(rX, y, rW, rH); x.stroke(); x.setLineDash([]);
+      ptaszek(x, rX + 58, y + rH / 2, 30, KOL.green);
+      var y0 = y; y = y + (rH - blok.R.L.length * blok.R.px * 1.3) / 2;
+      tekst(blok.R, INK, 'left', rX + 112, 'R'); y = y0 + rH;
+    }
+    // ---- pasek na dole
+    x.fillStyle = INK; x.fillRect(PL - 10, bY, TW + 20, bH);
+    font(x, '700', 36); x.fillStyle = ZOL; x.textAlign = 'center'; x.fillText('SPRAWDŹ SWOJE', W / 2, bY + 58);
+    var A = dopasuj(x, d.adres || DOMENA, '700', 56, 26, TW - 40, 1);
+    font(x, '700', A.px); x.fillStyle = PAPER; x.fillText(A.L[0] || '', W / 2, bY + 58 + 26 + A.px * 0.95); x.textAlign = 'left';
+    u.linie.push({ t: A.L[0], x0: W / 2 - x.measureText(A.L[0] || '').width / 2, x1: W / 2 + x.measureText(A.L[0] || '').width / 2, y: bY + 84 + A.px * 0.95, px: A.px, adres: true });
+    u.blok = { gora: gora, dol: dol, h: Math.round(blok.h), skala: Math.round(sk * 100) / 100 };
+    u.linie.forEach(function (l) { if (l.x0 < PL - 1 || l.x1 > PR + 1) u.bledy.push('tekst wystaje poza paragon: „' + l.t + '”'); });
+    cv._u = u;
+    return cv;
+  }
+
+  // ---------- krótki adres: /N odcinka (bez parametrów, najnowszy), inaczej /kalkulatory/<id>/ ----------
+  function adresKalk(c, ODC) {
+    var e = (ODC || []).filter(function (o) { return o.id === c.id && !o.plan && !o.href; })
+      .sort(function (a, b) { return (a.params ? 1 : 0) - (b.params ? 1 : 0) || b.nr - a.nr; })[0];
+    var sc = e ? '/' + e.nr : '/kalkulatory/' + c.id + '/';
+    return { pokaz: DOMENA + sc.replace(/\/$/, ''), sciezka: sc };
+  }
+  function pelny(sc) {
+    var o = /^https?:/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.origin : 'https://' + DOMENA;
+    return o + sc + '?z=obraz';
+  }
+  // dane obrazka z kalkulatora: zdanie wyniku jak na stronie (I.zdanie); „co zmienić” = hasło porady z rankingu oszczędności (RANKING, np.
+  // „Gotuj tyle wody, ile wypijesz”) – kalkulator bez porady w rankingu (koszt, ciekawostka, podatek) nie ma tej linijki
+  function zKalkulatora(c, r, v, pyt) {
+    var I = window.ILE, z = I.zdanie(c, r, v), rk = (I.RANKING || []).filter(function (x) { return x.k === c.id; })[0];
+    var k = z.k == null || z.k === '' ? null : typeof z.k === 'number' ? I.zlc(Math.abs(z.k)) : String(z.k);
+    var ad = adresKalk(c, I.ODCINKI);
+    if (k) k = k.replace(/[,;:]\s*$/, '');   // „10 zł,” (zdanie ciągnie się dalej) – na obrazku sama kwota
+    return {
+      pyt: pyt || c.h1 || c.st || c.t, a: String(z.a || '').trim(), k: k, b: String(z.b || '').trim(), kol: z.kol || '',
+      rada: rk ? rk.t : '', adres: ad.pokaz, link: pelny(ad.sciezka), plik: 'ile-naprawde-' + c.id + '.png'
+    };
+  }
+
+  // ---------- fonty (IBM Plex Mono z polskimi znakami) – czekamy najwyżej 1,5 s, potem rysujemy czcionką systemową ----------
+  var PL_ZN = 'ĄąĆćĘęŁłŃńÓóŚśŹźŻż zł 0123456789';
+  function fonty() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.race([
+      Promise.all([document.fonts.load('700 40px "IBM Plex Mono"', PL_ZN), document.fonts.load('400 40px "IBM Plex Mono"', PL_ZN)]).catch(function () { }),
+      new Promise(function (r) { setTimeout(r, 1500); })
+    ]);
+  }
+  function wstepnie() { try { fonty(); } catch (e) { } }
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(wstepnie, { timeout: 4000 }); else setTimeout(wstepnie, 2500);
+
+  function doSchowka(t) {
+    return (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () {
+      var e = document.createElement('textarea'); e.value = t; e.setAttribute('readonly', ''); e.style.position = 'fixed'; e.style.opacity = '0';
+      document.body.appendChild(e); e.select(); try { document.execCommand('copy'); } catch (_) { } e.remove();
+    });
+  }
+  function pobierz(blob, nazwa) {
+    var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = nazwa; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
+  }
+  function komunikat(m, t) { if (!m) return; m.textContent = t; clearTimeout(m._t); m._t = setTimeout(function () { m.textContent = ''; }, 7000); }
+
+  // d = dane obrazka (zKalkulatora / rachunki.js), o = { msg: element komunikatu, tekst: tekst wiadomości przed linkiem }
+  var zajete = false;
+  function wyslij(d, o) {
+    o = o || {}; if (zajete) return Promise.resolve(); zajete = true;
+    var msg = o.msg, tekst = (o.tekst ? o.tekst + ' ' : 'Sprawdź swoje: ') + d.link;
+    var koniec = function () { zajete = false; };
+    return fonty().then(function () {
+      var cv = rysuj(d);
+      return new Promise(function (r) { cv.toBlob(r, 'image/png'); });
+    }).then(function (blob) {
+      if (!blob) { komunikat(msg, 'Ta przeglądarka nie umie zrobić obrazka.'); return; }
+      var plik = null; try { plik = new File([blob], d.plik || 'ile-naprawde.png', { type: 'image/png' }); } catch (e) { plik = null; }
+      var dotyk = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+      if (plik && dotyk && navigator.share && navigator.canShare && navigator.canShare({ files: [plik] })) {
+        var udostepnij = function () { return navigator.share({ files: [plik], text: tekst }); };
+        return udostepnij().catch(function (e) {
+          if (e && e.name === 'AbortError') return;
+          if (e && e.name === 'NotAllowedError' && msg) {   // przeglądarka chce świeżego dotknięcia (np. wolne wczytanie czcionki)
+            msg.textContent = ''; var b = document.createElement('button'); b.type = 'button'; b.className = 'rst2'; b.textContent = 'Obrazek gotowy – wyślij';
+            b.onclick = function () { udostepnij().catch(function () { }); msg.textContent = ''; }; msg.appendChild(b); return;
+          }
+          pobierz(blob, plik.name); doSchowka(d.link); komunikat(msg, 'Zapisano obrazek. Link skopiowany – wklej go obok obrazka.');
+        });
+      }
+      pobierz(blob, d.plik || 'ile-naprawde.png'); doSchowka(d.link);
+      komunikat(msg, 'Zapisano obrazek. Link skopiowany – wklej go obok obrazka.');
+    }).then(koniec, function () { koniec(); komunikat(msg, 'Nie udało się zrobić obrazka. Spróbuj jeszcze raz.'); });
+  }
+
+  window.ILE_OBRAZ = { rysuj: rysuj, zKalkulatora: zKalkulatora, adresKalk: adresKalk, link: pelny, wyslij: wyslij, fonty: fonty, W: W, H: H };
+})();

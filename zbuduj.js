@@ -524,7 +524,7 @@ let OD_LASTMOD = null;   // N181: data ostatniego opublikowanego odcinka (lastmo
 {
   const NW = (() => { try { return JSON.parse(fs.readFileSync('nowy_wyglad.json', 'utf8')); } catch (e) { return { wlaczony: false }; } })();
   const NA_ZYWO = NW.wlaczony === true, BAZA = NA_ZYWO ? '' : '/proba';
-  const VN = { css: V('proba.css'), js: V('nowy.js') };
+  const VN = { css: V('proba.css'), js: V('nowy.js'), obr: V('obrazek.js') };   // N229: obrazek.js – „Wyślij jako obrazek”
   const DZ = KATEGORIE.map(k => k.dz);   // N219: kolor kategorii (klasa dz-… w proba.css)
   // N219: ikony kategorii i kalkulatorów – Tabler (ikony_strona.json); kalkulator ma własną ikonę z KATALOG (dane.js)
   const ikona = (cat, id) => { const c = id && KALK.find(k => k.id === id); return N214.ikona((c && c.ik) || KATEGORIE[cat].ik, 'ico'); };
@@ -602,7 +602,7 @@ ${banerPremium({ kalk: c, baza: BAZA })}
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
  <p class="przyk" id="przyk">${PR.przyk}</p>
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
- <div class="akcje"><button class="rst2" id="share" type="button">${c.ud && c.ud.l ? esc(c.ud.l) : 'Udostępnij wynik'}</button>${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
+ <div class="akcje"><button class="rst2 obr" id="share" type="button">${c.ud && c.ud.l ? esc(c.ud.l) : 'Wyślij jako obrazek'}</button>${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -634,6 +634,7 @@ ${stopkaN}
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
 <script src="/dane.js?v=${VER.dane}"></script>
 <script src="/nowy.js?v=${VN.js}"></script>
+<script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/app.js?v=${VER.app}"></script>
 ${analityka}
 </body>
@@ -982,7 +983,8 @@ ${banerPremium({ staly: ['Moje', 'rachunki'], baza: BAZA })}
 <main class="col nad">
 <section class="card rk-glowa mr-glowa" id="mr-glowa" aria-labelledby="h1"><h1 id="h1">Ile <mark>przepłacasz</mark> za rachunki?</h1>
 <p class="pyt">Zaznacz, co płacisz, i wpisz jedną kwotę. Pokażemy, gdzie możesz płacić mniej.</p>
-<div class="mr-wynik" id="mr-wynik" aria-live="polite" hidden><p class="mr-zd" id="mr-zd"></p><p class="mr-zp" id="mr-zp"></p></div>
+<div class="mr-wynik" id="mr-wynik" aria-live="polite" hidden><p class="mr-zd" id="mr-zd"></p><p class="mr-zp" id="mr-zp"></p>
+<div class="akcje mr-akcje"><button class="rst2 obr" id="mr-obr" type="button">Wyślij jako obrazek</button><p class="msg" id="mr-omsg" role="status"></p></div></div>
 <div class="mr-powrot" id="mr-powrot" hidden></div></section>
 <section class="card mr-wyb" id="mr-wyb" aria-labelledby="hwy" hidden><h2 id="hwy">Co płacisz?</h2>
 <div class="mr-kafle">${T.kafle}</div></section>
@@ -1007,6 +1009,7 @@ ${T.faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p><
 ${stopkaN}
 </main>
 <script type="application/json" id="mr-dane">${T.dane}</script>
+<script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/rachunki.js?v=${V('rachunki.js')}"></script>
 ${analityka}
 </body>

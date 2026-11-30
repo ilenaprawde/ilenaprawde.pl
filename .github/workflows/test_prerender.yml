@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css"]
+    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "test_obrazek.js"]
 
 permissions:
   contents: read
@@ -33,3 +33,5 @@ jobs:
           npm install --no-save --silent playwright
           npx playwright install chromium > /dev/null
           node test_rachunki.js
+      # N229: „Wyślij jako obrazek” – obrazek 1080×1350 każdego kalkulatora i Moich rachunków mieści się, duża kwota, link ?z=obraz bez liczb użytkownika
+      - run: node test_obrazek.js
