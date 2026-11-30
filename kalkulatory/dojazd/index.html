@@ -30,11 +30,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=f3291b7e">
+<link rel="stylesheet" href="/proba.css?v=25160141">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="dojazd" data-baza="" class="dz-auto">
-<header class="ban k" id="ban"><a class="bback" href="/">← wszystkie rachunki</a><div class="bin">
+<header class="ban k" id="ban"><a class="bback" href="/">← Start</a><div class="bin">
 <a class="ey" href="/"><picture><source type="image/webp" srcset="/img/awatar/awatar-28.webp?v=n175 1x, /img/awatar/awatar-56.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-28.png?v=n175" srcset="/img/awatar/awatar-28.png?v=n175 1x, /img/awatar/awatar-56.png?v=n175 2x" width="28" height="28" alt=""></picture><span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>dojazd do pracy?</span></span></span></p>
 </div></header>
@@ -96,7 +96,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <details><summary>Jak to policzyć samemu?</summary><p>Wzór: km × przejazdy × spalanie ÷ 100 × cena paliwa × dni.</p></details>
  <details><summary>Skąd są liczby?</summary><p>Spalanie: Skoda Octavia 1.5 TSI 115 KM 6MT – WLTP 5,2–5,7 l/100 km (Auto Świat, auto-data.net), przyjęto 5,7 (krótkie przejazdy palą więcej). Cena paliwa: średnia krajowa Pb95 (autocentrum.pl), aktualizowana co tydzień. Trasa 4 × 5 km dziennie przez 22 dni – założenie.</p></details>
 </section>
-<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Podobne: Auto i podróże</h2><div class="mini" id="mini"><a href="/kalkulatory/sto-km/"><p>100 km autem: ile kosztuje</p></a><a href="/kalkulatory/tankowanie/"><p>Tankowanie: ile zapłacisz dziś</p></a><a href="/kalkulatory/opony/"><small>Film #9</small><p>Opony całoroczne czy dwa komplety</p></a></div><a class="wszystkie" href="/kategoria/auto-i-podroze/">Wszystkie: Auto i podróże →</a></section>
+<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Podobne: Auto i podróże</h2><div class="mini" id="mini"><a href="/kalkulatory/sto-km/"><p>100 km autem: ile kosztuje</p></a><a href="/kalkulatory/tankowanie/"><p>Tankowanie: ile zapłacisz dziś</p></a><a href="/kalkulatory/opony/"><small>Film #9</small><p>Opony całoroczne zamiast dwóch kompletów</p></a></div><a class="wszystkie" href="/kategoria/auto-i-podroze/">Wszystkie: Auto i podróże →</a></section>
 <section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam sprawdzić?</h2>
 <form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="200" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
 <p class="licz"><span id="lpom">0</span>/200</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">
@@ -115,7 +115,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=4cec85d7"></script>
+<script src="/dane.js?v=64216e58"></script>
 <script src="/nowy.js?v=e2047cc8"></script>
 <script src="/app.js?v=a784dbf8"></script>
 <!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}try{var q=location.search,ls=window.localStorage,cicho=/[?&]nieliczmnie=cicho(&|$)/.test(q),stop=/[?&]nieliczmnie(=|&|$)/.test(q),wroc=/[?&]liczmnie(=|&|$)/.test(q);function msg(t){if(cicho)return;var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;background:#0F1115;color:#F4EFE3;font:600 14px system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 4px 18px #0006;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}if(wroc){try{ls.removeItem('nie_licz')}catch(e){}msg('Ta przeglądarka jest znów liczona w statystykach.')}else if(stop){try{ls.setItem('nie_licz','1')}catch(e){}msg('Ta przeglądarka nie jest liczona w statystykach.');return}else if(ls.getItem('nie_licz')==='1')return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->

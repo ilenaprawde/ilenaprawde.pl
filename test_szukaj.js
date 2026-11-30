@@ -18,7 +18,10 @@ const PRZYPADKI = [
   ['Netflixa', K('streaming'), 1],      // odmiana
   ['hbo max', K('streaming')],
   ['tabletki', KAT('apteka')],
-  ['tabletki do zmywarki', K('cena-jednostkowa'), 1],
+  ['tabletki do zmywarki', K('opakowanie'), 1],   // #24 (N219b: wraca do list i wyszukiwarki)
+  ['zmywarka', K('opakowanie'), 1],
+  ['promocja 2+1', K('cena-jednostkowa'), 1],
+  ['3 za 2', K('cena-jednostkowa'), 1],
   ['paracetamol', K('lek-dawka'), 1],
   ['ibuprofen', K('zamiennik'), 1],
   ['paczka', KAT('paczki-i-dostawy')],

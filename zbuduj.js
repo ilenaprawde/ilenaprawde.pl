@@ -234,7 +234,7 @@ zapisz('404.html', head({ title: 'Nie ma takiej strony – Ile Naprawdę', desc:
 <main class="wrap">
 ${brand}
 <h1>Nie ma takiej <mark>strony</mark></h1>
-<p class="lead">Ten rachunek się zgubił. Wróć do <a href="/">wszystkich rachunków</a>.</p>
+<p class="lead">Tej strony nie ma. Wróć na <a href="/">stronę główną</a>.</p>
 ${stopka2}
 </main>
 ${BEACON}
@@ -268,7 +268,7 @@ ${seo.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}</sec
 <body data-strona="kalk" data-id="${c.id}">
 <main class="wrap">
 ${brand}
-<a class="back" href="/">← wszystkie rachunki</a>
+<a class="back" href="/">← Start</a>
 <div class="kcard"><i class="pin" style="background:${pins[i % pins.length]};position:absolute;top:-6px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;z-index:2;box-shadow:inset -2px -2px 0 #0003,0 2px 2px #0004"></i><div class="p">
  <div class="tag" id="ktag"></div>
  <h1>${esc(c.h1 || c.st || c.t)}</h1>
@@ -322,7 +322,7 @@ zapisz('abonamenty/index.html', head({ title: 'Abonament na telefon: ile naprawd
 <body data-strona="abonamenty" class="cmp">
 <main class="wrap">
 ${brand}
-<a class="back" href="/">← wszystkie rachunki</a>
+<a class="back" href="/">← Start</a>
 <h1>Abonament na telefon: ile <mark>naprawdę</mark> przez 2 lata?</h1>
 <p class="stan" id="stan">Wczytuję ceny…</p>
 <p class="lead">Koszt 24 miesięcy = abonament × 24 + opłata aktywacyjna. Abonament bez telefonu, nowy numer, ceny po rabatach (e-faktura, zgody marketingowe), chyba że zaznaczysz inaczej.</p>
@@ -405,7 +405,7 @@ ${s.promocje.map(p => karta(p, s.id)).join('\n')}
 <body data-strona="pizza" class="pzpage">
 <main class="wrap">
 ${brand}
-<a class="back" href="/">← wszystkie rachunki</a>
+<a class="back" href="/">← Start</a>
 <h1>Promocje na pizzę <mark>dziś</mark></h1>
 <p class="stan" id="pzstan" data-spr="${esc(spr || '')}">${spr ? `Sprawdzone ${spr.slice(0, 10) === dzisPL ? 'dziś' : dm(spr)} o ${esc(godz(spr))}` : 'Brak odczytu'}</p>
 <p class="lead">Promocje ogólnopolskie z regulaminów sieci, które obowiązują dziś. Cena, termin i warunki – bez rankingu.</p>
@@ -453,14 +453,14 @@ const STOPKA_PROBA = `${MENU}<footer class="pstop">${awatar(56)}<p>Oglądaj na <
 // N164: k = wersja niska (kalkulatory i inne podstrony), stop = słowo, na którym się zatrzymuje (bw kalkulatora), baza = '/proba' na próbie
 const banerPremium = ({ kalk = null, k = !!kalk, stop = null, baza = '', staly = null } = {}) => {
   // N214b: staly = [tekst, wyróżnione] – nagłówek dopasowany do strony, bez przewijanych haseł (np. /oszczednosci/, /okazje/)
-  if (staly) return `<header class="ban k" id="ban"><a class="bback" href="${baza}/">← wszystkie rachunki</a><div class="bin">
+  if (staly) return `<header class="ban k" id="ban"><a class="bback" href="${baza}/">← Start</a><div class="bin">
 <a class="ey" href="${baza}/">${awatar(28)}<span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">${esc(staly[0])}<br><span class="box"><span class="w"><span>${esc(staly[1])}</span></span></span></p></div></header>
 <script>document.getElementById('ban').classList.add('go')</script>`;
   const L = bwLista();
   stop = stop || (kalk && kalk.bw) || null;
   const dane = JSON.stringify({ L, stop }).replace(/</g, '\\u003c');
-  return `<header class="ban${k ? ' k' : ''}" id="ban">${k ? `<a class="bback" href="${baza}/">← wszystkie rachunki</a>` : ''}<div class="bin">
+  return `<header class="ban${k ? ' k' : ''}" id="ban">${k ? `<a class="bback" href="${baza}/">← Start</a>` : ''}<div class="bin">
 <a class="ey" href="${baza}/">${awatar(k ? 28 : 80)}<span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>${esc(stop || L[0])}</span></span></span></p>
 ${k ? '' : '<p class="bsub">Codziennie liczę. Ze wzorem i źródłem.</p>'}</div></header>
@@ -598,27 +598,37 @@ ${analityka}
   const STR = window.ILE.STRONY || [];
   const odm = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;
   const ileKalk = n => `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')}`;
-  const naListe = i => KALK.filter(c => c.cat === i && !c.bezListy);   // bezListy (N193: opakowanie → „2+1”) – strona zostaje, poza listami i wyszukiwarką
+  const naListe = i => KALK.filter(c => c.cat === i && !c.bezListy);   // bezListy: strona zostaje, poza listami i wyszukiwarką (od N219b żaden kalkulator go nie ma)
   const strDla = i => STR.filter(x => x.cat === i);
-  // wynik na kafelek: ostatni OPUBLIKOWANY film kalkulatora (kwota z filmu), inaczej kwota z przykładu w kalkulatorze
+  // N219b: wynik na kafelek – zawsze słowo + kwota + okres: „oszczędzasz 211 zł / rok” (zielone) albo „kosztuje 4,82 zł / rok”; bez minusów.
+  // Opis kafelka: 5. pole KATALOG w dane.js (w = słowo, o = okres, kw = kwota z wierszy rachunku, z:'kalk' = bez filmu, wf = słowo dla filmu).
+  // Kwota: ostatni OPUBLIKOWANY film z wynikiem w zł, inaczej kalkulator (zdanie wyniku albo kw).
+  const OKRES_FILM = { 'lata 3–5': '3 lata', 'tam i z powrotem': 'podróż', '1. miesiąc': '1. miesiąc' };
+  const SLOWO = { o: 'oszczędzasz', k: 'kosztuje' };
   const wynikKafelka = c => {
-    const o = ODCINKI.filter(x => x.id === c.id && !x.plan && opubB(x)).sort((a, b) => b.nr - a.nr)[0];
-    if (o) {
-      const t = o.typ || 'koszt', per = o.okres ? ' / ' + o.okres : '';
-      if (t === 'razy' && o.razy != null) return { kw: String(o.razy).replace('.', ',') + '× drożej', pod: `film #${o.nr}` };
-      if (t === 'procent' && o.procent != null) return { kw: MIN + proc(o.procent), pod: `film #${o.nr}` };
-      if (typeof o.kwota === 'number') return { kw: (t === 'roznica' ? MIN : (o.znak || '')) + N214.kwota(o.kwota) + per, pod: `film #${o.nr}` };
+    const sp = c.kafel || {};
+    const o = sp.z === 'kalk' ? null : ODCINKI.filter(x => x.id === c.id && !x.plan && opubB(x) && ['koszt', 'roznica'].includes(x.typ || 'koszt') && typeof x.kwota === 'number').sort((a, b) => b.nr - a.nr)[0];
+    let t, kw, okres, pod;
+    if (o) { t = sp.wf || ((o.typ || 'koszt') === 'roznica' ? 'o' : 'k'); kw = o.kwota; okres = OKRES_FILM[o.okres] || o.okres; pod = `film #${o.nr}`; }
+    else {
+      try {
+        const { r, v } = window.ILE.licz(c), q = window.ILE.zdanie(c, r, v);
+        kw = sp.kw ? sp.kw(r, v) : typeof q.k === 'number' ? q.k : isFinite(r.sv) ? r.sv : window.ILE.num(String(q.k || '').replace(/[^\d,.]/g, ''));   // zdanie z kwotą tekstem (np. „117,48 zł”) → r.sv
+      } catch (e) { kw = NaN; }
+      t = sp.w || 'k'; okres = sp.o; pod = 'przykład';
     }
-    try {   // kwota ze zdania wyniku kalkulatora + krótki dopisek („rocznie”, „za sezon”), gdy ma ≤ 4 słowa
-      const { r, v } = window.ILE.licz(c), q = window.ILE.zdanie(c, r, v);
-      const kw = typeof q.k === 'number' && isFinite(q.k) ? window.ILE.zlc(q.k) : (q.k ? String(q.k).replace(/,$/, '') : '');
-      const b0 = String(q.b || '').trim(), b = /^[–,.(-]/.test(b0) ? '' : b0.split(/\s[–(]|[.,]/)[0].trim();
-      if (kw) return { kw: b && b.split(/\s+/).length <= 4 ? kw + ' ' + b : kw, pod: 'przykład' };
-    } catch (e) {}
-    return null;
+    if (!(isFinite(kw) && Math.abs(kw) > 0)) { console.log('UWAGA: kafelek bez kwoty – ' + c.id); return null; }
+    const zielone = t === 'o', tekst = `${SLOWO[t] || t} ${N214.kwota(Math.abs(kw))}${okres ? ' / ' + okres : ''}`;
+    return { tekst, zielone, pod };
   };
-  const kafelek = c => { const w = wynikKafelka(c);
-    return `<a class="kt ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${c.id}/">${N214.ikona(c.ik, 'tik kt-i')}<span><b>${esc(c.haslo)}</b>${w ? `<small><em>${esc(w.kw)}</em> · ${esc(w.pod)}</small>` : ''}</span></a>`; };
+  // ten sam format dla konkretnego odcinka (kafelki „Najnowsze odcinki”): wynik filmu w zł, inaczej kafelek kalkulatora
+  const wynikFilmu = (o, c) => {
+    if (!['koszt', 'roznica'].includes(o.typ || 'koszt') || typeof o.kwota !== 'number') return wynikKafelka(c);
+    const t = (c.kafel || {}).wf || ((o.typ || 'koszt') === 'roznica' ? 'o' : 'k'), okres = OKRES_FILM[o.okres] || o.okres;
+    return { tekst: `${SLOWO[t] || t} ${N214.kwota(o.kwota)}${okres ? ' / ' + okres : ''}`, zielone: t === 'o', pod: `film #${o.nr}` };
+  };
+  const wynikHtml = w => w ? `<small><em class="${w.zielone ? 'osz' : 'kos'}">${esc(w.tekst)}</em> · ${esc(w.pod)}</small>` : '';
+  const kafelek = c => `<a class="kt ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${c.id}/">${N214.ikona(c.ik, 'tik kt-i')}<span><b>${esc(c.haslo)}${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</b>${wynikHtml(wynikKafelka(c))}</span></a>`;
   const kafelekStrony = x => `<a class="kt ${DZ[x.cat]}" href="${BAZA}${x.href}">${N214.ikona(x.ik || 'calculator', 'tik kt-i')}<span><b>${esc(x.nazwa)}</b><small>${esc(x.tag)}${x.am ? ' · ' + esc(x.am) : ''}</small></span></a>`;
   const siatkaKategorii = (bez = -1) => `<div class="kat-grid">${KATEGORIE.map((k, i) => i === bez ? '' : `<a class="kat-k ${k.dz}" href="${BAZA}${katUrl(k)}">${N214.ikona(k.ik, 'ico')}<b>${esc(k.nazwa)}</b><small>${ileKalk(naListe(i).length)}</small></a>`).join('')}</div>`;
   // indeks wyszukiwarki → szukaj_indeks.js (generowany; logika: szukaj.js, test: node test_szukaj.js)
@@ -627,7 +637,7 @@ ${analityka}
   KALK.filter(c => !c.bezListy).forEach(c => {
     const w = wynikKafelka(c), odc = ODCINKI.filter(o => o.id === c.id && !o.plan);
     SZ_IK.add(c.ik);
-    szE.push({ typ: 'kalk', u: `/kalkulatory/${c.id}/`, h: c.haslo, n: [c.krot, ...odc.map(o => o.nazwa || '')].join(' '), w: [w && w.kw, katDla(c).nazwa].filter(Boolean).join(' · '), ik: c.ik, dz: DZ[c.cat],
+    szE.push({ typ: 'kalk', u: `/kalkulatory/${c.id}/`, h: c.haslo, n: [c.krot, ...odc.map(o => o.nazwa || '')].join(' '), w: [w && w.tekst, katDla(c).nazwa].filter(Boolean).join(' · '), ik: c.ik, dz: DZ[c.cat],
       s: [c.t, c.k, c.szukaj, katDla(c).nazwa, c.st, c.h1, ...odc.map(o => (o.nazwa || '') + ' ' + (o.tytul || ''))].filter(Boolean).join(' ') });
   });
   STR.forEach(x => { SZ_IK.add(x.ik || 'calculator'); szE.push({ typ: 'strona', u: x.href, h: x.nazwa, w: x.tag + (x.am ? ' · ' + x.am : ''), ik: x.ik || 'calculator', dz: DZ[x.cat], s: x.szukaj + ' ' + KATEGORIE[x.cat].nazwa, waga: -0.2 }); });
@@ -648,7 +658,7 @@ ${analityka}
     const kk = naListe(i), s = strDla(i);
     if (!kk.length && !s.length) return '';
     return `<section class="card dzk ${k.dz}" aria-labelledby="dz${i}"><div class="dzh">${N214.ikona(k.ik, 'ico')}<h2 id="dz${i}"><a href="${BAZA}${katUrl(k)}">${esc(k.nazwa)}</a></h2><span class="ile">${kk.length + s.length}</span></div>
-<ul>${kk.map(c => `<li><a href="${BAZA}/kalkulatory/${c.id}/">${esc(c.haslo)}</a>${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</li>`).join('')}${s.map(x => `<li><a href="${BAZA}${x.href}">${esc(x.nazwa)}</a> <small>${esc(x.tag)}</small></li>`).join('')}</ul></section>`;
+<div class="kt-grid">${kk.map(kafelek).join('')}${s.map(kafelekStrony).join('')}</div></section>`;
   }).join('\n');
 
   // ---- B. strona główna (N219: wyszukiwarka → 3 wejścia → kategorie → najnowsze odcinki; pełna lista na /kalkulatory/) ----
@@ -658,11 +668,9 @@ ${analityka}
     // a kandydaci na „najnowsze” (z godziną publikacji) w małym JSON; przeglądarka podmienia, gdy po budowie minie godzina publikacji
     const kafelekFilmu = o => {
       const c = KALK.find(k => k.id === o.id);
-      let zd = '';   // jedno zdanie z wynikiem: to samo „zdanie wyniku” co na stronie kalkulatora (liczone wspólną funkcją, wartości z przykładu filmu)
-      try { const { r, v } = window.ILE.licz(c), q = window.ILE.zdanie(c, r, v), kw = typeof q.k === 'number' ? window.ILE.zlc(q.k) : (q.k == null ? '' : String(q.k)); zd = [q.a, kw, q.b].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim(); if (zd && !/[.!?]$/.test(zd)) zd += '.'; } catch (e) { zd = ''; }
-      if (!zd) zd = wynikOdc(o);
+      const w = wynikFilmu(o, c);   // N219b: ten sam format co kafelki kalkulatorów („oszczędzasz 1057 zł / rok”)
       const mini = fs.existsSync(`img/filmy/mini/${o.nr}.webp`) ? `<picture><source type="image/webp" srcset="/img/filmy/mini/${o.nr}.webp?v=n180"><img src="/img/filmy/mini/${o.nr}.png?v=n180" alt="" width="116" height="116" loading="lazy"></picture>` : '';
-      return `<a class="film3" data-nr="${o.nr}" href="${BAZA}/kalkulatory/${c.id}/">${mini}<span><small>Odc. #${o.nr}</small><b>${esc(o.tytul || o.nazwa || c.krot)}</b>${zd ? `<em class="wyn">${esc(zd)}</em>` : ''}</span></a>`;
+      return `<a class="film3" data-nr="${o.nr}" href="${BAZA}/kalkulatory/${c.id}/">${mini}<span><small>Odc. #${o.nr}</small><b>${esc(o.tytul || o.nazwa || c.krot)}</b>${w ? `<em class="wyn${w.zielone ? ' osz' : ''}">${esc(w.tekst)}</em>` : ''}</span></a>`;
     };
     const zFilmem = ODCINKI.filter(o => !o.plan && !o.href && o.yt && o.pa && KALK.find(k => k.id === o.id)).sort((a, b) => b.nr - a.nr);
     const ostatnie = zFilmem.filter(o => Date.parse(o.pa) <= Date.now()).slice(0, 3);
@@ -677,13 +685,8 @@ ${analityka}
       if (!s || !Array.isArray(s.kalkulatory)) return '';
       const ids = s.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok; }).slice(0, 6);
       if (ids.length < 2) return '';
-      const kafle = ids.map(id => {
-        const c = KALK.find(k => k.id === id);
-        let w = c.sztxt || '';   // krótki podpis kafelka: sztxt z dane.js albo zdanie wyniku kalkulatora (wspólna funkcja)
-        if (!w) try { const { r, v } = window.ILE.licz(c), q = window.ILE.zdanie(c, r, v), kw = typeof q.k === 'number' ? window.ILE.zlc(q.k) : (q.k == null ? '' : String(q.k)); w = [q.a, kw, q.b].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim(); } catch (e) { w = ''; }
-        return `<a class="sz-k ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${c.id}/"><b>${esc(c.haslo || c.nazwaListy || c.krot)}${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</b>${w ? `<small>${esc(w)}</small>` : ''}</a>`;
-      }).join('');
-      return `<section class="card sezon" aria-labelledby="hsz"><h2 id="hsz">${esc(s.tytul || 'Polecane teraz')}</h2><div class="sz-grid">${kafle}</div></section>`;
+      const kafle = ids.map(id => kafelek(KALK.find(k => k.id === id))).join('');   // N219b: ten sam kafelek co w kategoriach (słowo + kwota + okres)
+      return `<section class="card sezon" aria-labelledby="hsz"><h2 id="hsz">${esc(s.tytul || 'Polecane teraz')}</h2><div class="kt-grid">${kafle}</div></section>`;
     })();
     zapisz(cel('index.html'), glowa(stary) + `
 <body data-strona="home2" data-baza="${BAZA}">
@@ -767,7 +770,7 @@ ${analityka}
 ${banerPremium({ staly: ['Kategoria', k.nazwa], baza: BAZA })}
 <main class="col nad">
 <section class="card hero kat-glowa" aria-labelledby="h1">
- <div class="dzial">${N214.ikona(k.ik, 'ico')}<nav class="okr" aria-label="Jesteś tutaj"><a href="${BAZA}/">Start</a> › <a href="${BAZA}/kalkulatory/">Kalkulatory</a></nav></div>
+ <div class="dzial">${N214.ikona(k.ik, 'ico')}<nav class="okr" aria-label="Jesteś tutaj"><a href="${BAZA}/">Start</a> › <a href="${BAZA}/kalkulatory/">Kalkulatory</a> › <span aria-current="page">${esc(k.nazwa)}</span></nav></div>
  <h1 id="h1">${esc(k.h1)}</h1>
  <p class="pyt">${esc(k.zd)}</p>
 </section>

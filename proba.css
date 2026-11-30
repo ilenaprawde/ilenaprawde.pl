@@ -597,7 +597,11 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .kt span{display:flex;flex-direction:column;min-width:0}
 .kt b{font-size:15.5px;line-height:1.25}
 .kt small{font-size:13px;color:var(--mut);margin-top:2px}
-.kt em{font-style:normal;font-family:var(--mono);font-weight:700;color:var(--tekst)}
+.kt small em{font-style:normal;font-weight:700;color:var(--tekst)}
+.kt small em.osz,.film3 .wyn.osz{color:var(--zielony)}
+.film3 .wyn{font-weight:700;color:var(--tekst)}
+.kt b .nowe{font-size:11px;vertical-align:2px}
+.dzk .kt-grid{grid-template-columns:1fr}
 .kat-cena{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:15.5px;line-height:1.45}
 .kat-cena .tik{margin-top:1px}
 .kat-cena.up .tik{color:var(--czerwony)}.kat-cena.dn .tik{color:var(--zielony)}
