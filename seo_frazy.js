@@ -117,6 +117,8 @@ const FRAZY = [
  ['opony całoroczne czy zimowe', '/kalkulatory/opony/'],
  ['czy Allegro Smart się opłaca', '/kalkulatory/allegro-smart/'],
  ['ile przepłacam za rachunki', '/moje-rachunki/'],   // N227
+ ['ulga na dziecko 2026', '/kalkulatory/ulga-na-dziecko/'],   // N230: sezon PIT
+ ['czy opłaca się wspólne rozliczenie', '/kalkulatory/wspolne-rozliczenie/'],   // N230
 ];
 
 const api = { SEO, SEO_KAT, FRAZY, zl };

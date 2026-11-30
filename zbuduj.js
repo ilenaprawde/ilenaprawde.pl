@@ -712,6 +712,18 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
 <div class="kt-grid">${kk.map(kafelek).join('')}${s.map(kafelekStrony).join('')}</div></section>`;
   }).join('\n');
 
+  // N230: sezon na zakres dni (dane/sezon.json → okresy), np. sezon PIT 1.01–30.04 – blok wyróżniony na głównej i na górze strony kategorii;
+  // widoczny od pokaz_od (miesiąc przed sezonem, N226) do „do” włącznie. Test innego dnia: SEZON_DZIS=RRRR-MM-DD node zbuduj.js
+  const OKRESY = (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')).okresy || []; } catch (e) { return []; } })();
+  const okresTeraz = (() => {
+    const md = (process.env.SEZON_DZIS || dataPL(Date.now())).slice(5), w = (a, b) => (a <= b ? md >= a && md <= b : md >= a || md <= b);
+    return OKRESY.filter(o => o && o.tytul && Array.isArray(o.kalkulatory) && w(o.pokaz_od || o.od, o.do));
+  })();
+  const okresHtml = (o, h) => {
+    const ids = o.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json (okresy) – nieznany kalkulator: ' + id); return ok; }).slice(0, 6);
+    if (!ids.length) return '';
+    return `<section class="card sezon sezon-wyr" aria-labelledby="${h}" data-poza-szukaniem><h2 id="${h}">${N214.ikona('calendar', 'tik')}${esc(o.tytul)}</h2>${o.zd ? `<p class="pyt">${esc(o.zd)}</p>` : ''}<div class="kt-grid">${ids.map(id => kafelek(KALK.find(k => k.id === id))).join('')}</div></section>`;
+  };
   // ---- B. strona główna (N219: wyszukiwarka → 3 wejścia → kategorie → najnowsze odcinki; pełna lista na /kalkulatory/) ----
   {
     const stary = fs.readFileSync('index.html', 'utf8');
@@ -746,6 +758,7 @@ ${banerPremium({ baza: BAZA })}
 <main class="col nad szeroka">
 ${SZ_HTML}
 <nav class="wejscia" aria-label="Na start" data-poza-szukaniem><a class="wej" href="${BAZA}/moje-rachunki/">${N214.ikona('wallet', 'wik')}<span><b>Moje rachunki</b><small>Wpisz, ile płacisz – zobacz, gdzie przepłacasz</small></span></a><a class="wej" href="${BAZA}/oszczednosci/">${N214.ikona('pig-money', 'wik')}<span><b>Ile możesz zaoszczędzić?</b><small>Porady z filmów, w zł na rok</small></span></a><a class="wej" href="${BAZA}/okazje/">${N214.ikona('sparkles', 'wik')}<span><b>Dobre okazje teraz</b><small>Sprawdzone oferty: dla kogo, do kiedy</small></span></a><a class="wej" href="${BAZA}/ceny/">${N214.ikona('trending-down', 'wik')}<span><b>Ceny dziś</b><small>Co potaniało, co podrożało – w zł</small></span></a></nav>
+${okresTeraz.map((o, j) => okresHtml(o, 'hsw' + j)).join('')}
 <section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kategorie</h2>${siatkaKategorii()}<a class="wszystkie" href="${BAZA}/kalkulatory/">Wszystkie kalkulatory (${KALK.filter(c => !c.bezListy).length}) →</a></section>
 <section class="card" id="nowe" aria-labelledby="hn" data-poza-szukaniem><h2 id="hn">Najnowsze odcinki</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
 ${sezonHtml.replace('<section class="card sezon"', '<section class="card sezon" data-poza-szukaniem')}
@@ -825,6 +838,7 @@ ${banerPremium({ staly: ['Kategoria', k.nazwa], baza: BAZA })}
  <h1 id="h1">${esc(k.h1)}</h1>
  <p class="pyt">${esc(k.zd)}</p>
 </section>
+${okresTeraz.filter(o => o.kategoria === k.id).map((o, j) => okresHtml(o, 'hsw' + j)).join('')}
 ${cenaHtml}
 ${radaHtml}
 <section class="card" aria-labelledby="hkk"><h2 id="hkk">Kalkulatory</h2><div class="kt-grid">${kk.map(kafelek).join('')}${s.map(kafelekStrony).join('')}</div></section>

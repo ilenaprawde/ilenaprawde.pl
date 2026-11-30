@@ -461,6 +461,11 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 /* N194: wynik w kafelku filmu, blok sezonowy „Na [miesiąc]” */
 .film3 .wyn{display:block;font-style:normal;font-size:13px;line-height:1.35;color:var(--mut);margin-top:4px}
 .sezon h2{text-align:left;font-size:19px;margin:0 0 12px}
+/* N230: sezon na zakres dni (np. sezon PIT) – wyróżniony blok na głównej i w kategorii */
+.sezon-wyr{border:2px solid var(--akc);background:var(--papier)}
+.sezon-wyr h2{display:flex;align-items:center;gap:8px}
+.sezon-wyr h2 .tik{width:22px;height:22px;flex:none;color:var(--akc)}
+.sezon-wyr .pyt{margin:-4px 0 12px}
 .sz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(min-width:720px){.sz-grid{grid-template-columns:repeat(4,1fr)}}
 .sz-k{display:flex;flex-direction:column;gap:4px;justify-content:space-between;min-height:84px;padding:12px 12px 10px;border-radius:14px;background:#FBF9F3;border:1px solid var(--linia);border-top:4px solid var(--akc);text-decoration:none;color:var(--tekst)}

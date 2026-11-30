@@ -1,5 +1,5 @@
 {
- "_info": "N194: blok „Na [miesiąc]” pod wyszukiwarką na stronie głównej. Zmieniasz bez kodu: sezony.<MM> (albo <RRRR-MM> – ma pierwszeństwo) = tytuł + lista id kalkulatorów (z dane.js), kolejność = kolejność kafelków (2–6). Brak wpisu na bieżący miesiąc → „domyslny”. Strona przebudowuje się codziennie ok. 6:20 PL (workflow przebudowa), więc nowy miesiąc zmienia blok sam; po zmianie pliku: node zbuduj.js i push. Od 28.11.2026 w listopadzie pokazujemy już blok „Na grudzień” (wpis „11”). N226: grudzień = strony świąteczne (Wigilia, karp, paczka, prąd w święta, choinka, sylwester), styczeń = zmiany od 1.01 (płaca minimalna, abonament RTV, opłata mocowa, renta wdowia, akcyza, papierosy) – linki z głównej pomagają Google znaleźć strony sezonowe z wyprzedzeniem.",
+ "_info": "N194: blok „Na [miesiąc]” pod wyszukiwarką na stronie głównej. Zmieniasz bez kodu: sezony.<MM> (albo <RRRR-MM> – ma pierwszeństwo) = tytuł + lista id kalkulatorów (z dane.js), kolejność = kolejność kafelków (2–6). Brak wpisu na bieżący miesiąc → „domyslny”. Strona przebudowuje się codziennie ok. 6:20 PL (workflow przebudowa), więc nowy miesiąc zmienia blok sam; po zmianie pliku: node zbuduj.js i push. Od 28.11.2026 w listopadzie pokazujemy już blok „Na grudzień” (wpis „11”). N226: grudzień = strony świąteczne (Wigilia, karp, paczka, prąd w święta, choinka, sylwester), styczeń = zmiany od 1.01 (płaca minimalna, abonament RTV, opłata mocowa, renta wdowia, akcyza, papierosy) – linki z głównej pomagają Google znaleźć strony sezonowe z wyprzedzeniem. N230: „okresy” = sezon na zakres dni (MM-DD, może przechodzić przez Nowy Rok): blok wyróżniony na głównej (nad „Na [miesiąc]”) i na górze strony kategorii „kategoria”; widoczny od „pokaz_od” (miesiąc przed sezonem – N226) do „do” włącznie. Sezon PIT: 1.01–30.04, pokazujemy od 1.12. Co roku przed grudniem: rok w „tytul”/„zd” (zeznanie za rok poprzedni).",
  "sezony": {
   "12": {
    "tytul": "Na grudzień",
@@ -53,5 +53,21 @@
    "cena-jednostkowa",
    "promocja-start"
   ]
- }
+ },
+ "okresy": [
+  {
+   "id": "pit",
+   "od": "01-01",
+   "do": "04-30",
+   "pokaz_od": "12-01",
+   "kategoria": "pensja-i-podatki",
+   "tytul": "Sezon PIT: ile dostaniesz zwrotu?",
+   "zd": "Zeznanie za 2026 r. złożysz od 15 lutego do 30 kwietnia 2027 r. Sprawdź, co możesz odliczyć.",
+   "kalkulatory": [
+    "ulga-na-dziecko",
+    "wspolne-rozliczenie",
+    "ulga-internet"
+   ]
+  }
+ ]
 }

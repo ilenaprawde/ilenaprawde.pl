@@ -13,6 +13,15 @@
    "przyklad": "Paczka dziennie w średniej cenie 20,63 zł (Ministerstwo Finansów)."
   },
   {
+   "id": "pit-razem",
+   "porada": "PIT razem z mężem lub żoną",
+   "zl_rok": 2011.8,
+   "grupa": null,
+   "kalkulator": "wspolne-rozliczenie",
+   "zalezy": "Zależy od zarobków: zyskujecie, gdy jedno zarabia dużo mniej albo bardzo dużo (ponad 120 000 zł rocznie). Tylko małżeństwa ze wspólnością majątkową.",
+   "przyklad": "Jedno zarabia płacę minimalną 2026, drugie nie pracuje (np. urlop wychowawczy)."
+  },
+  {
    "id": "woda-dzbanek",
    "porada": "Woda z dzbanka zamiast z butelek",
    "zl_rok": 1190.81,

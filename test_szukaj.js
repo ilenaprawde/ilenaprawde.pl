@@ -88,6 +88,13 @@ const PRZYPADKI = [
   ['dzbanek z filtrem', K('woda'), 1],
   ['kaucja za butelki', K('woda'), 1],
   ['kranówka', K('woda'), 1],
+  ['ulga na dziecko', K('ulga-na-dziecko'), 1],     // N230 (kalkulator bez filmu, sezon PIT)
+  ['ulga na dzieci', K('ulga-na-dziecko'), 1],
+  ['ulga prorodzinna', K('ulga-na-dziecko'), 1],
+  ['zwrot podatku na dzieci', K('ulga-na-dziecko')],
+  ['wspólne rozliczenie', K('wspolne-rozliczenie'), 1], // N230
+  ['rozliczenie z żoną', K('wspolne-rozliczenie'), 1],
+  ['pit z mężem', K('wspolne-rozliczenie')],
   ['moje rachunki', '/moje-rachunki/', 1],          // N227
   ['ile przepłacam', '/moje-rachunki/', 1],
   ['rachunki', '/moje-rachunki/'],
