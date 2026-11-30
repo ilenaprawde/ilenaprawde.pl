@@ -214,6 +214,12 @@ h1.bh1{text-align:inherit}   /* N226: na głównej hasło banera to H1 – wygl�
 .pola2 .fsek{border-top:1.5px dashed var(--linia);padding-top:12px}
 .grupa{border:1.5px solid var(--linia);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .kchips{display:flex;flex-wrap:wrap;gap:8px}
+/* N225: „Ustawienia zaawansowane” – pola dla dociekliwych, zwinięte na samym dole (c.zaaw w dane.js) */
+.zaaw{grid-column:1/-1;border-top:1.5px dashed var(--linia);padding-top:12px}.zaaw[hidden]{display:none}
+.zaaw summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--mut);padding:6px 0;min-height:32px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.zaaw summary::after{content:"▾";color:var(--akc);font-size:18px;transition:transform .2s}.zaaw[open] summary::after{transform:rotate(180deg)}
+.zaaw summary:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+.zaaw-in{display:flex;flex-direction:column;gap:12px;margin-top:10px}
 .presek{grid-column:1/-1;border-top:1.5px dashed var(--linia);padding-top:12px}.presek summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--mut);padding:4px 0}.presek .kchips{margin-top:10px}
 .chip{font:inherit;font-size:14px;background:#fff;color:var(--tekst);border:1.5px solid var(--linia);border-radius:999px;padding:7px 12px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--akc);border-color:var(--akc);color:#fff}
@@ -366,6 +372,7 @@ h1.bh1{text-align:inherit}   /* N226: na głównej hasło banera to H1 – wygl�
 @media(min-width:640px){
  .pola2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start}
  .pola2>.kchips,.pola2>.lwrap,.pola2>.fsek{grid-column:1/-1}
+ .zaaw-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start}
 }
 @media(min-width:960px){
  .pola2{grid-template-columns:repeat(3,minmax(0,1fr))}

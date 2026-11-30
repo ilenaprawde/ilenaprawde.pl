@@ -110,6 +110,12 @@ function kalk(c){
   c.pre.forEach(([lab,set])=>{const b=el('button','chip',lab);b.type='button';b.onclick=()=>{Object.entries(set).forEach(([k,v])=>{const e=$('f_'+k);e.value=v;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(v))))});run()};ch.appendChild(b)});
   if(c.preSek){const dt=el('details','presek');dt.appendChild(el('summary',null,c.preSek));dt.appendChild(ch);box.appendChild(dt)}   // N200: długa lista ofert zwinięta na dole
   else box.insertBefore(ch,box.children[0])}
+ // N225: pola zaawansowane (c.zaaw = lista id pól, dane.js → ZAAW) – zwinięte na samym dole w „Ustawienia zaawansowane”. Liczą się ZAWSZE
+ // (zwinięcie to tylko wygląd), więc wynik, linki z liczbami i parametry odcinków działają jak dotąd. Sekcja otwiera się sama, gdy adres zmienia któreś z tych pól.
+ const ZA=(c.zaaw||[]).map(id=>c.in.find(x=>x.id===id)).filter(Boolean);let zaawD=null;
+ if(ZA.length){zaawD=el('details','zaaw');zaawD.id='zaaw';zaawD.appendChild(el('summary',null,c.zaawT||'Ustawienia zaawansowane'));const zw=el('div','zaaw-in');zaawD.appendChild(zw);
+  ZA.forEach(x=>{const d=$('f_'+x.id).closest('.f');if(d)zw.appendChild(d)});box.appendChild(zaawD);
+  zaawD.open=ZA.some(x=>{if(!hasP(x.id))return false;const w=P.get(x.id);return x.chk||x.opt||x.txt?String(w)!==String(x.v):num(w)!==num(x.v)})}
 
  let items=[];const LK='ile_lampki_v1';
  if(c.lista){
@@ -141,6 +147,7 @@ function kalk(c){
  function ustaw(id,val){const e=$('f_'+id);if(e)e.value=val}
  function wartosci(){const v={};let bad=false;c.in.forEach(x=>{const e=$('f_'+x.id);v[x.id]=x.chk?(e.checked?1:0):x.txt?e.value.trim():num(e.value)});
   c.in.forEach(x=>{const wid=widoczne(x,v),d=$('f_'+x.id).closest('.f');if(d)d.hidden=!wid;if(!wid)v[x.id]=x.txt?x.v:num(x.v);else if(x.txt){}else if(!(v[x.id]>=0)){if(x.opc&&!$('f_'+x.id).value.trim())v[x.id]=0;else bad=true}});   // opc: puste pole = 0 (źródło „brak”)
+  if(zaawD)zaawD.hidden=![...zaawD.querySelectorAll('.f')].some(d=>!d.hidden);
   if(c.lista){v.items=items.map(z=>({nm:z.nm.trim(),w:num(z.w),n:num(z.n),h:num(z.h),o:z.o==='1'}));v.items.forEach(z=>{if(!(z.w>=0&&z.n>=0&&z.h>=0&&z.h<=24))bad=true});if(!(v.d>=1))bad=true}
   return{v,bad}}  // ukryte pola: nie liczą się (wartość domyślna)
  function run(){const {v,bad}=wartosci();$('cerr').hidden=!bad;if(bad)return;

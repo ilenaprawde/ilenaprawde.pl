@@ -34,6 +34,9 @@ const SEOF = require('./seo_frazy.js');
   }
   for (const [id, s] of Object.entries(SEOF.SEO_KAT)) { const k = KATEGORIE.find(x => x.id === id); if (k) Object.assign(k, s); else console.log(`UWAGA seo_frazy.js: nie ma kategorii „${id}”`); }
 }
+// N225: prostota kalkulatorów (zasada nadrzędna N196) – ta sama kontrola co `node test_prostota.js`: pola widoczne 2–4, jedno zdanie wyniku z kwotą na początku,
+// bez żargonu, nazwany przykład. Zły identyfikator pola w ZAAW przerywa budowę; reszta wypisuje UWAGA (popraw przed wdrożeniem).
+{ const { bledy } = require('./test_prostota.js').sprawdz(window.ILE); bledy.forEach(b => console.log('UWAGA: prostota – ' + b)); const z = bledy.filter(b => /ZAAW wskazuje/.test(b)); if (z.length) throw new Error('ZAAW (dane.js): ' + z.join('; ')); }
 const katDla = c => KATEGORIE[c.cat];
 const katUrl = k => `/kategoria/${k.id}/`;
 

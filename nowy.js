@@ -27,7 +27,8 @@
   pizza: () => null,                                                          // N171: „Ceny z przykładowego lokalu… Wpisz swoje.” = linijka „Przykład”                                                        // „Przepłacasz 24,01 zł.” = zdanie
   'allegro-smart': () => null,                                                // „Roczny Smart zwraca się przy 6. paczce” = wykres progu
   g12: t => t.replace(/\s*Opłaca się od[^.]*\.\s*$/, ''),              // próg jest na wykresie; „bo …” zostaje
-  podroz: t => t.replace(/^Dla .*?najtaniej jest:[^.]*\.\s*/, '')      // kto najtańszy = zdanie; zostają zastrzeżenia
+  podroz: t => t.replace(/^Dla .*?najtaniej jest:[^.]*\.\s*/, ''),     // kto najtańszy = zdanie; zostają zastrzeżenia
+  'promocja-start': () => null                                                // N225: „Zapomnisz o 1 miesiąc?…” = to samo co druga linijka („Anuluj przed końcem promocji…”); prosty, pozytywny przekaz (N207c)
  };
  const BEZ_OP = { g12: 1, 'allegro-smart': 1, opony: 1 };                      // ramka progu = to samo co wykres progu
  // ---- jedna liczba: rozbicie dziennie / miesięcznie / rocznie (koszty roczne) ----
@@ -150,8 +151,8 @@
   }
   // grupy pól: kolejne pola z tą samą nazwą przed „: ” w jednej ramce (np. „Pyszne / Glovo: …”)
   const cf = $('cf');
-  if (cf) {
-   const pola = [...cf.children].filter(d => d.classList.contains('f'));
+  if (cf) [cf, cf.querySelector('.zaaw-in')].filter(Boolean).forEach(kont => {   // N225: tak samo w zwiniętych „Ustawieniach zaawansowanych”
+   const pola = [...kont.children].filter(d => d.classList.contains('f'));
    let i = 0;
    while (i < pola.length) {
     const nm = d => { const s = d.querySelector('label > span'); const t = s ? s.textContent : ''; const k = t.indexOf(': '); return k > 0 ? t.slice(0, k) : null; };
@@ -163,7 +164,7 @@
     }
     i = j;
    }
-  }
+  });
   // pasek na dole: gdy wynik poza ekranem (liczone przy przewijaniu)
   const lepki = $('lepki'), wy = $('wynik');
   function lep() { const r = wy.getBoundingClientRect(), h = window.visualViewport ? visualViewport.height : innerHeight, poza = r.bottom < 0 || r.top > h; if (lepki) lepki.classList.toggle('wid', poza); if (!poza && !widac) { widac = true; sprobuj(); } }
