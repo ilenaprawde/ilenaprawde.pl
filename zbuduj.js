@@ -310,8 +310,8 @@ ODCINKI.filter(o => !o.plan).forEach(o => {   // zapowiedzi (plan:true) nie maj�
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${ORIGIN}${o.href || `/kalkulatory/${o.id}/`}">
-<noscript><meta http-equiv="refresh" content="0;url=${esc(dest)}"></noscript>
-<script>window.__nb=1;(function(){var d=${JSON.stringify(dest)},m=/[?&]z=([a-z0-9]{1,12})(&|$)/i.exec(location.search);if(m)d+=(d.indexOf("?")<0?"?":"&")+"z="+m[1];location.replace(d)})()</script>
+<noscript><meta http-equiv="refresh" content="0;url=${esc(dest + (dest.includes('?') ? '&' : '?') + 'z=film')}"></noscript>
+<script>window.__nb=1;(function(){var d=${JSON.stringify(dest)},m=/[?&]z=([a-z0-9]{1,12})(&|$)/i.exec(location.search);d+=(d.indexOf("?")<0?"?":"&")+"z="+(m?m[1]:"film");location.replace(d)})()</script>
 </head><body><p><a href="${esc(dest)}">Przejdź do kalkulatora odcinka #${o.nr}</a></p>${BEACON}</body></html>
 `);
 });
@@ -604,12 +604,14 @@ ${analityka}
   // Opis kafelka: 5. pole KATALOG w dane.js (w = słowo, o = okres, kw = kwota z wierszy rachunku, z:'kalk' = bez filmu, wf = słowo dla filmu).
   // Kwota: ostatni OPUBLIKOWANY film z wynikiem w zł, inaczej kalkulator (zdanie wyniku albo kw).
   const OKRES_FILM = { 'lata 3–5': '3 lata', 'tam i z powrotem': 'podróż', '1. miesiąc': '1. miesiąc' };
-  const SLOWO = { o: 'oszczędzasz', k: 'kosztuje' };
+  // r = wynik zależy od sytuacji (może wyjść na minus) → neutralnie „w przykładzie różnica”; p = wynik filmu (taniej w filmie) – N224
+  const SLOWO = { o: 'oszczędzasz', k: 'kosztuje', r: 'w przykładzie różnica', p: 'w filmie taniej o' };
+const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return sp.wf === 'p' ? (rozn ? 'p' : 'k') : sp.wf || (rozn ? 'o' : 'k'); };
   const wynikKafelka = c => {
     const sp = c.kafel || {};
     const o = sp.z === 'kalk' ? null : ODCINKI.filter(x => x.id === c.id && !x.plan && opubB(x) && ['koszt', 'roznica'].includes(x.typ || 'koszt') && typeof x.kwota === 'number').sort((a, b) => b.nr - a.nr)[0];
     let t, kw, okres, pod;
-    if (o) { t = sp.wf || ((o.typ || 'koszt') === 'roznica' ? 'o' : 'k'); kw = o.kwota; okres = OKRES_FILM[o.okres] || o.okres; pod = `film #${o.nr}`; }
+    if (o) { t = tFilm(sp, o); kw = o.kwota; okres = OKRES_FILM[o.okres] || o.okres; pod = `film #${o.nr}`; }
     else {
       try {
         const { r, v } = window.ILE.licz(c), q = window.ILE.zdanie(c, r, v);
@@ -618,14 +620,14 @@ ${analityka}
       t = sp.w || 'k'; okres = sp.o; pod = 'przykład';
     }
     if (!(isFinite(kw) && Math.abs(kw) > 0)) { console.log('UWAGA: kafelek bez kwoty – ' + c.id); return null; }
-    const zielone = t === 'o', tekst = `${SLOWO[t] || t} ${N214.kwota(Math.abs(kw))}${okres ? ' / ' + okres : ''}`;
+    const zielone = t === 'o' || t === 'p', tekst = `${SLOWO[t] || t} ${N214.kwota(Math.abs(kw))}${okres ? ' / ' + okres : ''}`;
     return { tekst, zielone, pod };
   };
   // ten sam format dla konkretnego odcinka (kafelki „Najnowsze odcinki”): wynik filmu w zł, inaczej kafelek kalkulatora
   const wynikFilmu = (o, c) => {
     if (!['koszt', 'roznica'].includes(o.typ || 'koszt') || typeof o.kwota !== 'number') return wynikKafelka(c);
-    const t = (c.kafel || {}).wf || ((o.typ || 'koszt') === 'roznica' ? 'o' : 'k'), okres = OKRES_FILM[o.okres] || o.okres;
-    return { tekst: `${SLOWO[t] || t} ${N214.kwota(o.kwota)}${okres ? ' / ' + okres : ''}`, zielone: t === 'o', pod: `film #${o.nr}` };
+    const t = tFilm(c.kafel || {}, o), okres = OKRES_FILM[o.okres] || o.okres;
+    return { tekst: `${SLOWO[t] || t} ${N214.kwota(o.kwota)}${okres ? ' / ' + okres : ''}`, zielone: t === 'o' || t === 'p', pod: `film #${o.nr}` };
   };
   const wynikHtml = w => w ? `<small><em class="${w.zielone ? 'osz' : 'kos'}">${esc(w.tekst)}</em> · ${esc(w.pod)}</small>` : '';
   const kafelek = c => `<a class="kt ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${c.id}/">${N214.ikona(c.ik, 'tik kt-i')}<span><b>${esc(c.haslo)}${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</b>${wynikHtml(wynikKafelka(c))}</span></a>`;
