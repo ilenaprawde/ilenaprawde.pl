@@ -769,3 +769,4 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .zm-cz{margin:2px 0 0!important}
 .zm-link{margin:10px 0 0}
 .zm-link a{display:inline-flex;align-items:center;gap:6px}
+.zm-dla{font-weight:400;color:var(--mut);font-size:14px}   /* N239b: dla kogo przy nazwie */

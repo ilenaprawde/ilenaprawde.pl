@@ -220,15 +220,19 @@
       x.strokeStyle = INK; x.lineWidth = 3; x.setLineDash([12, 8]); x.beginPath();
       if (x.roundRect) x.roundRect(lX, y, lW, lH, 14); else x.rect(lX, y, lW, lH); x.stroke(); x.setLineDash([]);
       if (d.listaTyt) { font(x, '400', Math.round(lp * 0.85)); x.fillStyle = ZAL; x.textAlign = 'left'; ly += lp * 1.1; x.fillText(d.listaTyt, lX + 30, ly); u.linie.push({ t: d.listaTyt, x0: lX + 30, x1: lX + 30 + x.measureText(d.listaTyt).width, y: ly, px: lp, co: 'L' }); ly += lp * 0.35; }
-      d.lista.slice(0, 3).forEach(function (w) {
-        ly += lp * 1.45; var kt = w[1], kwW, nz = String(w[0]), pxN = lp;
-        font(x, '700', lp); kwW = x.measureText(kt).width;
-        while (pxN > 26) { font(x, '700', pxN); if (x.measureText(nz).width <= lW - 60 - kwW - 30) break; pxN -= 2; }
+      // N239b: nazwa (pogrubiona) + „ (dla kogo)” (zwykła, szara) – jeden rozmiar dla wszystkich wierszy (najmniejszy, przy którym każdy się mieści)
+      var W3 = d.lista.slice(0, 3), szerW = function (w, px) { font(x, '700', px); var a = x.measureText(String(w[0])).width, kk = x.measureText(w[1]).width; font(x, '400', px); return a + (w[3] ? x.measureText(' (' + w[3] + ')').width : 0) + kk + 30; };
+      var pxW = lp; while (pxW > 24 && W3.some(function (w) { return szerW(w, pxW) > lW - 60; })) pxW -= 1;
+      W3.forEach(function (w) {
+        ly += lp * 1.45; var kt = w[1], nz = String(w[0]), dl = w[3] ? ' (' + w[3] + ')' : '';
+        font(x, '700', pxW); var nW = x.measureText(nz).width, kwW = x.measureText(kt).width;
         x.fillStyle = INK; x.textAlign = 'left'; x.fillText(nz, lX + 30, ly);
-        u.linie.push({ t: nz, x0: lX + 30, x1: lX + 30 + x.measureText(nz).width, y: ly, px: pxN, co: 'L' });
-        font(x, '700', lp); x.fillStyle = w[2] ? KOL[w[2]] || INK : INK; x.textAlign = 'right'; x.fillText(kt, lX + lW - 30, ly);
-        u.linie.push({ t: kt, x0: lX + lW - 30 - kwW, x1: lX + lW - 30, y: ly, px: lp, co: 'L' });
-        if (lX + 30 + x.measureText(nz).width > lX + lW - 30 - kwW - 10) u.bledy.push('lista: nazwa nachodzi na kwotę „' + nz + '”');
+        font(x, '400', pxW); var dW = dl ? x.measureText(dl).width : 0;
+        if (dl) { x.fillStyle = ZAL; x.fillText(dl, lX + 30 + nW, ly); }
+        u.linie.push({ t: nz + dl, x0: lX + 30, x1: lX + 30 + nW + dW, y: ly, px: pxW, co: 'L' });
+        font(x, '700', pxW); x.fillStyle = w[2] ? KOL[w[2]] || INK : INK; x.textAlign = 'right'; x.fillText(kt, lX + lW - 30, ly);
+        u.linie.push({ t: kt, x0: lX + lW - 30 - kwW, x1: lX + lW - 30, y: ly, px: pxW, co: 'L' });
+        if (lX + 30 + nW + dW > lX + lW - 30 - kwW - 10) u.bledy.push('lista: nazwa nachodzi na kwotę „' + nz + dl + '”');
       });
       x.textAlign = 'left'; y += lH;
     }
@@ -313,7 +317,7 @@
     return {
       pyt: pyt || 'Co zdrożeje od 1 stycznia ' + z.rok + '?', a: z.a, k: kwotaKarty(z.kw), b: z.b, kol: '', zalozenie: z.kr || '',   // k jak suma na stronie („48 zł”; od 100 zł „ok.” bez groszy)
       listaTyt: 'Największe podwyżki (rocznie):',
-      lista: (z.lista || []).slice(0, 3).map(function (w) { return [w[0], '+' + kwotaKarty(w[1]), 'red']; }),
+      lista: (z.lista || []).slice(0, 3).map(function (w) { return [w[0], '+' + kwotaKarty(w[1]), 'red', w[2] || '']; }),   // N239b: w[2] = dla kogo („paczka dziennie”)
       adres: DOMENA + String(z.sc).replace(/\/$/, ''), link: pelny(z.sc), plik: 'ile-naprawde-zmiany-' + z.rok + '.png'
     };
   }

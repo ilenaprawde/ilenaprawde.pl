@@ -49,7 +49,13 @@ function sprawdz(I, Z) {
     if (p.k && !I.KALK.some(k => k.id === p.k)) bl.push(`${n}: nieznany kalkulator ${p.k}`);
     if (!p.spr && !p.licz) bl.push(`${n}: brak kontroli kwoty (spr albo licz)`);
     if (p.spr) { const w = zKalk(I, p.spr); if (w.blad) bl.push(`${n}: ${w.blad}`); else if (!(Math.abs(w.v - p.kw) < 0.006)) bl.push(`${n}: kwota ${p.kw} ≠ kalkulator ${p.spr.k} (${w.v})`); }
-    if (p.licz) { const L = p.licz, v = r2((L.nowa - L.stara) * L.ile * (L.vat || 1)); if (Math.abs(v - p.kw) > 0.006) bl.push(`${n}: kwota ${p.kw} ≠ rachunek (${v})`); }
+    if (p.licz) {   // N239b: litry = to samo założenie co kalkulator (sto-km: spalanie × km ÷ 100 z pól domyślnych), stawka za 1000 l
+      const L = p.licz; let ile = L.ile;
+      if (L.litry) { const c = I.KALK.find(k => k.id === L.litry); if (!c) bl.push(`${n}: nieznany kalkulator ${L.litry}`); else { const { v } = I.licz(c); ile = v.sp * v.km / 100 / 1000; } }
+      const v = r2((L.nowa - L.stara) * ile * (L.vat || 1)); if (!(Math.abs(v - p.kw) <= 0.006)) bl.push(`${n}: kwota ${p.kw} ≠ rachunek (${v})`);
+    }
+    if (p.dla != null && (!String(p.dla).trim() || String(p.dla).trim().split(/\s+/).length > 5)) bl.push(`${n}: „dla” puste albo dłuższe niż 5 słów`);
+    if (p.top && !p.dla) bl.push(`${n}: pozycja na obrazku bez „dla” (dla kogo – N239b)`);
     if (p.top && p.okres !== 'rok') bl.push(`${n}: top tylko dla kwot rocznych`);
   });
   if (!(Z.pozycje || []).some(p => p.grupa === 'kazdy')) bl.push('brak pozycji „kazdy” – nie ma z czego liczyć sumy');
@@ -78,7 +84,7 @@ const zrodlaHtml = (p, Z) => p.zrodla.map(z => `<a href="${esc(z.u)}" target="_b
 function karta(p, Z, baza) {
   const kl = p.grupa === 'portfel' ? 'dn' : p.kw > 0 ? 'up' : '';
   return `<li class="cz zm ${kl}" id="z-${p.id}">
- <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.t)}</h3><p class="zm-zd">${zdanieHtml(p)}</p></div></div>
+ <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.t)}${p.dla ? ` <small class="zm-dla">(${esc(p.dla)})</small>` : ''}</h3><p class="zm-zd">${zdanieHtml(p)}</p></div></div>
  <p class="cz-s zm-prz">Przykład: ${esc(p.krotko)}</p>
  <p class="cz-s">Źródło: ${zrodlaHtml(p, Z)}${p.k ? ` · <a href="${baza}/kalkulatory/${p.k}/">Sprawdź swoje →</a>` : ''}</p>
 </li>`;
@@ -117,6 +123,6 @@ ${Z.faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p><
 
 // dane obrazka „Udostępnij”: suma + 3 największe podwyżki roczne (obrazek.js → ILE_OBRAZ.zZmian)
 const obrazekDane = (Z, W) => ({ rok: Z.rok, a: 'Typowy dom zapłaci', kw: W.suma, b: `więcej w ${Z.rok} r.`, kr: Z.suma.krotko, sc: Z.adres,
-  lista: W.top.map(p => [p.obr || p.t, p.kw]) });
+  lista: W.top.map(p => [p.obr || p.t, p.kw, p.dla || '']) });
 
 module.exports = { wczytaj, sprawdz, licz, tresc, obrazekDane, adres, zl };

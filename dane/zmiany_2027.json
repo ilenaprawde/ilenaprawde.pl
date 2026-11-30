@@ -1,5 +1,5 @@
 {
- "_info": "N239: strona „Co zdrożeje od 1 stycznia RRRR?” (/ceny/zmiany-RRRR/, dział Ceny). Buduje ją zbuduj.js + strony_zmiany.js z KAŻDEGO pliku dane/zmiany_RRRR.json. TYLKO zmiany potwierdzone oficjalnym dokumentem (Dz.U., M.P., URE, ZUS, KRRiT) – każda z linkiem i datą sprawdzenia; czego nie da się potwierdzić → „czekamy” (strona: „Jeszcze nie wiadomo”) albo raport. grupa: kazdy = dotyczy każdego domu (TYLKO te idą do sumy na górze), jesli = „Jeśli Cię dotyczy”, portfel = „Więcej w portfelu” (zmiany na plus, poza sumą). kw = kwota w zł (na „okres”); zd = zdanie z {kw}; krotko = założenie „dla kogo” (≤ 8 słów, N235). Kontrola przy budowie (budowa się przerywa przy rozjeździe): spr = ten sam kalkulator (k, zm = pola, wiersz = wiersz rachunku zamiast wyniku, minus = pola „przed zmianą” → różnica), licz = (nowa − stara) × ile × vat. top = pozycja na obrazku „Udostępnij” (3 największe podwyżki roczne; obr = krótka nazwa na obrazku). Na karcie: tytuł t + zdanie zd od dwukropka (kwota na początku); pełne zd idzie do opisu SEO. Co roku w grudniu: nowy plik na kolejny rok (docs/OPERACJE.md → „Co zdrożeje od 1 stycznia”).",
+ "_info": "N239: strona „Co zdrożeje od 1 stycznia RRRR?” (/ceny/zmiany-RRRR/, dział Ceny). Buduje ją zbuduj.js + strony_zmiany.js z KAŻDEGO pliku dane/zmiany_RRRR.json. TYLKO zmiany potwierdzone oficjalnym dokumentem (Dz.U., M.P., URE, ZUS, KRRiT) – każda z linkiem i datą sprawdzenia; czego nie da się potwierdzić → „czekamy” (strona: „Jeszcze nie wiadomo”) albo raport. grupa: kazdy = dotyczy każdego domu (TYLKO te idą do sumy na górze), jesli = „Jeśli Cię dotyczy”, portfel = „Więcej w portfelu” (zmiany na plus, poza sumą). kw = kwota w zł (na „okres”); zd = zdanie z {kw}; krotko = założenie „dla kogo” (≤ 8 słów, N235). Kontrola przy budowie (budowa się przerywa przy rozjeździe): spr = ten sam kalkulator (k, zm = pola, wiersz = wiersz rachunku zamiast wyniku, minus = pola „przed zmianą” → różnica), licz = (nowa − stara) × ile × vat. top = pozycja na obrazku „Udostępnij” (3 największe podwyżki roczne; obr = krótka nazwa na obrazku, gdy inna niż t). dla = krótko „dla kogo” (1–4 słowa) – w nawiasie przy nazwie na karcie i na obrazku (N239b). licz.litry = id kalkulatora (sto-km): litry rocznie = spalanie × km ÷ 100 z jego pól domyślnych (to samo założenie co kalkulator). Na karcie: tytuł t + zdanie zd od dwukropka (kwota na początku); pełne zd idzie do opisu SEO. Co roku w grudniu: nowy plik na kolejny rok (docs/OPERACJE.md → „Co zdrożeje od 1 stycznia”).",
  "rok": 2027,
  "sprawdzono": "2026-11-30",
  "suma": {
@@ -9,8 +9,8 @@
  },
  "pozycje": [
   {
-   "id": "rtv", "grupa": "kazdy", "ik": "device-tv", "t": "Abonament RTV",
-   "zd": "Abonament RTV: {kw} więcej przez cały rok.", "kw": 48, "okres": "rok", "top": true, "obr": "Abonament RTV",
+   "id": "rtv", "grupa": "kazdy", "ik": "device-tv", "t": "Abonament RTV", "dla": "telewizor",
+   "zd": "Abonament RTV: {kw} więcej przez cały rok.", "kw": 48, "okres": "rok", "top": true,
    "krotko": "Telewizor: 34,50 zł zamiast 30,50 zł miesięcznie.",
    "licz": { "nowa": 34.5, "stara": 30.5, "ile": 12 },
    "k": "abonament-rtv",
@@ -20,7 +20,7 @@
    ]
   },
   {
-   "id": "mocowa", "grupa": "kazdy", "ik": "bolt", "t": "Opłata mocowa za prąd",
+   "id": "mocowa", "grupa": "kazdy", "ik": "bolt", "t": "Opłata mocowa za prąd", "dla": "każdy dom",
    "zd": "Opłata mocowa za prąd: {kw} więcej – stawki bez zmian.", "kw": 0, "okres": "rok",
    "krotko": "Każdy próg zużycia, stawki z 2026 r.",
    "licz": { "nowa": 24.05, "stara": 24.05, "ile": 12, "vat": 1.23 },
@@ -30,7 +30,7 @@
    ]
   },
   {
-   "id": "papierosy", "grupa": "jesli", "ik": "smoking-no", "t": "Paczka papierosów dziennie", "obr": "Papierosy",
+   "id": "papierosy", "grupa": "jesli", "ik": "smoking-no", "t": "Papierosy", "dla": "paczka dziennie",
    "zd": "Paczka papierosów dziennie: {kw} więcej podatku przez rok.", "kw": 557.6, "okres": "rok", "top": true,
    "krotko": "Paczka dziennie, 1,53 zł więcej w paczce.",
    "spr": { "k": "papierosy", "wiersz": "Wyższa akcyza przez rok" },
@@ -40,10 +40,10 @@
    ]
   },
   {
-   "id": "paliwo", "grupa": "jesli", "ik": "gas-station", "t": "Benzyna i olej napędowy", "obr": "Benzyna",
-   "zd": "Benzyna: {kw} więcej na 1000 litrów (opłata paliwowa).", "kw": 7.5, "okres": "rok", "top": true,
-   "krotko": "Auto na benzynę, 1000 l rocznie.",
-   "licz": { "nowa": 216.39, "stara": 210.29, "ile": 1, "vat": 1.23 },
+   "id": "paliwo", "grupa": "jesli", "ik": "gas-station", "t": "Benzyna", "dla": "auto, ok. 15 000 km/rok",
+   "zd": "Benzyna: {kw} więcej przez rok (opłata paliwowa).", "kw": 6.42, "okres": "rok", "top": true,
+   "krotko": "Ok. 15 000 km rocznie, 855 l benzyny.",
+   "licz": { "nowa": 216.39, "stara": 210.29, "vat": 1.23, "litry": "sto-km" },
    "k": "tankowanie",
    "zrodla": [
     { "n": "M.P. 2026 poz. 1132 (stawki na 2027 r.)", "u": "https://monitorpolski.gov.pl/MP/2026/1132" },
@@ -71,7 +71,7 @@
    ]
   },
   {
-   "id": "placa", "grupa": "portfel", "ik": "coins", "t": "Płaca minimalna",
+   "id": "placa", "grupa": "portfel", "ik": "coins", "t": "Płaca minimalna", "dla": "pełny etat",
    "zd": "Płaca minimalna: {kw} więcej na rękę co miesiąc.", "kw": 98.08, "okres": "miesiąc",
    "krotko": "4950 zł brutto, umowa o pracę.",
    "spr": { "k": "pensja-netto", "minus": { "b": "4806" } },
@@ -98,7 +98,7 @@
  "faq": [
   ["Ile więcej zapłaci typowy dom w 2027 r.?", "Na dziś 48 zł: abonament RTV rośnie z 30,50 zł do 34,50 zł miesięcznie, a opłata mocowa za prąd zostaje bez zmian. Ceny prądu i gazu na 2027 r. Urząd Regulacji Energetyki zatwierdza zwykle w drugiej połowie grudnia – wtedy dopiszemy je do sumy."],
   ["O ile drożeją papierosy od 1 stycznia 2027 r.?", "Stała część akcyzy rośnie z 414 zł do 476,10 zł za 1000 sztuk. W paczce 20 sztuk to 1,53 zł więcej podatku z VAT, przy paczce dziennie 557,60 zł rocznie. Cenę w sklepie ustala producent."],
-  ["Czy benzyna zdrożeje od stycznia?", "Opłata paliwowa rośnie: benzyna z 210,29 zł do 216,39 zł za 1000 litrów, olej napędowy z 453,52 zł do 466,68 zł (z VAT: 7,50 zł i 16,19 zł na 1000 litrów). Akcyza na paliwa zostaje bez zmian. Cena na stacji zależy głównie od cen ropy."],
+  ["Czy benzyna zdrożeje od stycznia?", "Opłata paliwowa rośnie: benzyna z 210,29 zł do 216,39 zł za 1000 litrów, olej napędowy z 453,52 zł do 466,68 zł (z VAT: 7,50 zł i 16,19 zł na 1000 litrów). Auto na benzynę, które przejeżdża 15 000 km rocznie (855 l przy 5,7 l na 100 km), zapłaci 6,42 zł więcej przez rok. Akcyza na paliwa zostaje bez zmian. Cena na stacji zależy głównie od cen ropy."],
   ["Co zmienia się na plus?", "Płaca minimalna rośnie do 4950 zł brutto – na rękę 3703,93 zł, o 98,08 zł więcej niż w 2026 r. Renta wdowia to od stycznia 25% drugiego świadczenia zamiast 15% – ZUS podwyższy ją sam, bez wniosku."]
  ]
 }
