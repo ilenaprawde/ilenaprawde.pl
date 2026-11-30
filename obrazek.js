@@ -190,8 +190,8 @@
     var o = /^https?:/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.origin : 'https://' + DOMENA;
     return o + sc + '?z=obraz';
   }
-  // N231b: na obrazku tylko GŁÓWNE zdanie z kwotą – bez dopisku po myślniku („przy gotowaniu w domu – to 50,65 zł za godzinę pracy.”
-  // → „przy gotowaniu w domu.”). Dopisek zostaje tylko na stronie kalkulatora. Myślnik = „ – ” / „ — ” ze spacjami (nie łącznik w słowie).
+  // N231b: na obrazku tylko GŁÓWNE zdanie z kwotą – bez dopisku po myślniku (np. „– 4,17 zł za sekundę.” w fajerwerkach
+  // zostaje „Za minutę pokazu płacisz 249,97 zł.”). Dopisek zostaje tylko na stronie kalkulatora. Myślnik = „ – ” / „ — ” ze spacjami (nie łącznik w słowie).
   function bezDopisku(t) {
     var s = String(t || '').trim(), m = /^(.*?)\s*[\u2013\u2014](\s|$)/.exec(s);
     if (!m) return s;

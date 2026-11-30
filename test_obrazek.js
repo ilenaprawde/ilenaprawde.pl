@@ -64,7 +64,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     if (!/^ilenaprawde\.pl\/(\d+|kalkulatory\/[a-z0-9-]+)$/.test(w.d.adres)) bledy.push(`${id}: zły adres na obrazku: ${w.d.adres}`);
     if (!/\?z=obraz$/.test(w.d.link)) bledy.push(`${id}: link bez ?z=obraz: ${w.d.link}`);
     if (!w.d.k && !w.d.b) bledy.push(`${id}: brak wyniku na obrazku`);
-    // N231b: na obrazku tylko główne zdanie z kwotą – bez dopisku po myślniku („ – to 50,65 zł za godzinę pracy”)
+    // N231b: na obrazku tylko główne zdanie z kwotą – bez dopisku po myślniku (np. „ – 4,17 zł za sekundę” w fajerwerkach)
     if (/\s[\u2013\u2014](\s|$)|^[\u2013\u2014]/.test(w.d.a + ' ' + w.d.b) || w.u.linie.some(l => (l.co === 'A' || l.co === 'B') && /(^|\s)[\u2013\u2014](\s|$)/.test(l.t)))
       bledy.push(`${id}: zdanie na obrazku z dopiskiem po myślniku: „${w.d.a} … ${w.d.b}”`);
     const oczek = id === 'papierosy' ? 'Wyślij komuś, kto pali' : 'Wyślij jako obrazek';
