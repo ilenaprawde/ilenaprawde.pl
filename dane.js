@@ -27,9 +27,9 @@ const KATEGORIE=[
 ];
 const CATS=KATEGORIE.map(k=>k.nazwa);   // nazwy kategorii (indeks = c.cat); do N219 było 6 działów
 // strony bez kalkulatora, pokazywane jako karta w dziale (N152)
-// kat = id kategorii (KATEGORIE), ik = ikona (N219)
-const STRONY=[{href:'/promocje-pizza/',nazwa:'Promocje na pizzę dziś',kat:'zakupy-i-jedzenie',ik:'pizza',tag:'codziennie',am:"Domino's · T-Pizza",szukaj:'pizza promocje domino tpizza t-pizza telepizza jedzenie dostawa'},
- {href:'/abonamenty/',nazwa:'Porównywarka abonamentów',kat:'abonamenty-i-serwisy',ik:'device-sim',tag:'codziennie',am:'Play · Orange · T-Mobile · Plus',szukaj:'porównanie abonamentów najtańszy abonament sieć komórkowa play orange t-mobile plus nju virgin mobile plush red bull mobile'}];
+// kat = id kategorii (KATEGORIE), ik = ikona (N219); dzial = główne miejsce strony w mapie (N234, fabryka docs/MAPA_STRONY.md): 'okazje' | 'kalk' (okruszki, karta na /okazje/)
+const STRONY=[{href:'/promocje-pizza/',nazwa:'Promocje na pizzę dziś',kat:'zakupy-i-jedzenie',dzial:'okazje',ik:'pizza',tag:'codziennie',am:"Domino's · T-Pizza",szukaj:'pizza promocje domino tpizza t-pizza telepizza jedzenie dostawa'},
+ {href:'/abonamenty/',nazwa:'Porównywarka abonamentów',kat:'abonamenty-i-serwisy',dzial:'kalk',ik:'device-sim',tag:'codziennie',am:'Play · Orange · T-Mobile · Plus',szukaj:'porównanie abonamentów najtańszy abonament sieć komórkowa play orange t-mobile plus nju virgin mobile plush red bull mobile'}];
 STRONY.forEach(x=>{x.cat=KATEGORIE.findIndex(k=>k.id===x.kat)});
 // ODCINKI: nr, id kalkulatora, wynik z filmu: typ ('roznica' = ile można zyskać → zielone „−620 zł / 2 lata”; 'procent' → zielone „−77%”; 'koszt' → neutralne „96 zł / rok”), kwota (liczba), okres ('rok' | '2 lata' | 'sezon' …; zawsze widoczny), procent (opcjonalnie, liczba bez znaku), podpis pod kwotą,
 // kalkulatory bez odcinka: typ/okres wynikają z etykiety wyniku (sk), można je nadpisać polami typ/okres w KALK,
@@ -851,7 +851,7 @@ const KALK=[
  rel:['akcyza-alkohol','cena-jednostkowa'],
  i:'Wpisz cenę paczki i ile paczek palisz w tygodniu. Zobaczysz, ile to kosztuje przez rok.',
  in:[{id:'c',l:'Cena paczki (średnia cena wg Ministerstwa Finansów, 20 sztuk)',v:'20,63',u:'zł'},{id:'n',l:'Ile paczek w tygodniu',v:'7',u:''}],
- ud:{l:'Wyślij komuś, kto pali',t:(r,v)=>(v.n===7?'Paczka dziennie to ':'Papierosy (paczek w tygodniu: '+f1(v.n)+') to ')+zlc(r.sv)+' rocznie. Sprawdź swoje:'},
+ ud:{l:'Udostępnij komuś, kto pali',t:(r,v)=>(v.n===7?'Paczka dziennie to ':'Papierosy (paczek w tygodniu: '+f1(v.n)+') to ')+zlc(r.sv)+' rocznie. Sprawdź swoje:'},
  f:v=>{const r2=x=>Math.round(x*100+1e-9)/100;
   if(!(v.c>0&&v.n>0&&v.n<=100))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wpisz cenę paczki i liczbę paczek w tygodniu (większe od zera).'};
   const rok=r2(v.c*v.n*365/7),ak=r2(62.1/1000*20*1.23);

@@ -99,6 +99,12 @@ const PRZYPADKI = [
   ['ile przepłacam', '/moje-rachunki/', 1],
   ['rachunki', '/moje-rachunki/'],
   ['jak płacić mniej za rachunki', '/moje-rachunki/'],
+  ['19', K('lek-dawka'), 1],                        // N234: numer filmu → kalkulator z odcinka
+  ['#2', K('czajnik'), 1],
+  ['odcinek 18', K('streaming'), 1],
+  ['film 8', '/abonamenty/', 1],                    // odcinek z własnym adresem (href)
+  ['3 za 2', K('cena-jednostkowa'), 1],             // liczby w zwykłym pytaniu dalej szukają normalnie
+  ['999', 'brak'],
   ['pies', 'brak'],
   ['xyz', 'brak'],
 ];

@@ -1,8 +1,10 @@
-// Ile Naprawdę – N229: „Wyślij jako obrazek”. Obrazek 1080 × 1350 (4:5) w stylu paragonu z filmów (plansza z hakiem):
+// Ile Naprawdę – N229: obrazek z wynikiem; N234: przycisk „Udostępnij” (dawniej „Wyślij jako obrazek”) + link „Zapisz obrazek w telefonie”. Obrazek 1080 × 1350 (4:5) w stylu paragonu z filmów (plansza z hakiem):
 // logo ILE?, pytanie, wynik jednym zdaniem z dużą kwotą (kółko długopisem), 1 linijka „co zmienić”, na dole „Sprawdź swoje” + krótki adres.
 // Rysuje go PRZEGLĄDARKA (canvas) – bez serwera. PRYWATNOŚĆ: obrazek powstaje tylko na urządzeniu, niczego nie wysyłamy;
 // kwoty użytkownika są wyłącznie na obrazku – link w wiadomości to krótki adres z ?z=obraz (licznik wejść z obrazków, bez cookies), bez liczb.
-// Telefon: navigator.share z plikiem (WhatsApp, Messenger, SMS…); gdy się nie da (komputer, stara przeglądarka) – pobranie pliku + link w schowku.
+// Telefon: navigator.share z plikiem – systemowe okno udostępniania, w którym człowiek SAM wybiera aplikację (WhatsApp, Messenger, SMS, e-mail…);
+// gdy się nie da (komputer, stara przeglądarka) – pobranie pliku + link w schowku („Obrazek zapisany, link skopiowany”).
+// zapisz(d, o) – sam plik PNG (link „Zapisz obrazek w telefonie” pod przyciskiem; okno udostępniania nie zawsze ma „Zapisz”).
 // Używają: app.js (pod wynikiem każdego kalkulatora), rachunki.js (/moje-rachunki/), /okazje/ i /oszczednosci/ (N233: zOkazji, zPorady). Test: node test_obrazek.js (wszystkie kalkulatory).
 (function () {
   'use strict';
@@ -268,14 +270,13 @@
 
   // d = dane obrazka (zKalkulatora / rachunki.js), o = { msg: element komunikatu, tekst: tekst wiadomości przed linkiem }
   var zajete = false;
+  var ZAPISANO = 'Obrazek zapisany, link skopiowany.';
+  function png(d) { return fonty().then(function () { var cv = rysuj(d); return new Promise(function (r) { cv.toBlob(r, 'image/png'); }); }); }
   function wyslij(d, o) {
     o = o || {}; if (zajete) return Promise.resolve(); zajete = true;
     var msg = o.msg, tekst = (o.tekst ? o.tekst + ' ' : 'Sprawdź swoje: ') + d.link;
     var koniec = function () { zajete = false; };
-    return fonty().then(function () {
-      var cv = rysuj(d);
-      return new Promise(function (r) { cv.toBlob(r, 'image/png'); });
-    }).then(function (blob) {
+    return png(d).then(function (blob) {
       if (!blob) { komunikat(msg, 'Ta przeglądarka nie umie zrobić obrazka.'); return; }
       var plik = null; try { plik = new File([blob], d.plik || 'ile-naprawde.png', { type: 'image/png' }); } catch (e) { plik = null; }
       var dotyk = window.matchMedia && matchMedia('(pointer:coarse)').matches;
@@ -284,16 +285,25 @@
         return udostepnij().catch(function (e) {
           if (e && e.name === 'AbortError') return;
           if (e && e.name === 'NotAllowedError' && msg) {   // przeglądarka chce świeżego dotknięcia (np. wolne wczytanie czcionki)
-            msg.textContent = ''; var b = document.createElement('button'); b.type = 'button'; b.className = 'rst2'; b.textContent = 'Obrazek gotowy – wyślij';
+            msg.textContent = ''; var b = document.createElement('button'); b.type = 'button'; b.className = 'rst2'; b.textContent = 'Obrazek gotowy – udostępnij';
             b.onclick = function () { udostepnij().catch(function () { }); msg.textContent = ''; }; msg.appendChild(b); return;
           }
-          pobierz(blob, plik.name); doSchowka(d.link); komunikat(msg, 'Zapisano obrazek. Link skopiowany – wklej go obok obrazka.');
+          pobierz(blob, plik.name); doSchowka(d.link); komunikat(msg, ZAPISANO);
         });
       }
       pobierz(blob, d.plik || 'ile-naprawde.png'); doSchowka(d.link);
-      komunikat(msg, 'Zapisano obrazek. Link skopiowany – wklej go obok obrazka.');
+      komunikat(msg, ZAPISANO);
     }).then(koniec, function () { koniec(); komunikat(msg, 'Nie udało się zrobić obrazka. Spróbuj jeszcze raz.'); });
   }
+  // N234: „Zapisz obrazek w telefonie” – tylko plik PNG (bez okna udostępniania i bez schowka)
+  function zapisz(d, o) {
+    o = o || {}; if (zajete) return Promise.resolve(); zajete = true;
+    var koniec = function () { zajete = false; };
+    return png(d).then(function (blob) {
+      if (!blob) { komunikat(o.msg, 'Ta przeglądarka nie umie zrobić obrazka.'); return; }
+      pobierz(blob, d.plik || 'ile-naprawde.png'); komunikat(o.msg, 'Obrazek zapisany.');
+    }).then(koniec, function () { koniec(); komunikat(o.msg, 'Nie udało się zrobić obrazka. Spróbuj jeszcze raz.'); });
+  }
 
-  window.ILE_OBRAZ = { bezDopisku: bezDopisku, zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, zOkazji: zOkazji, zPorady: zPorady, kwotaKarty: kwotaKarty, adresKalk: adresKalk, link: pelny, wyslij: wyslij, fonty: fonty, W: W, H: H };
+  window.ILE_OBRAZ = { bezDopisku: bezDopisku, zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, zOkazji: zOkazji, zPorady: zPorady, kwotaKarty: kwotaKarty, adresKalk: adresKalk, link: pelny, wyslij: wyslij, zapisz: zapisz, fonty: fonty, W: W, H: H };
 })();

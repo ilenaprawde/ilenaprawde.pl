@@ -1,5 +1,8 @@
 #!/usr/bin/env node
-// Ile Naprawdę – test „Wyślij jako obrazek” (N229). Playwright (Chromium), zbudowana strona z dysku.
+// Ile Naprawdę – test „Udostępnij” (obrazek z wynikiem; N229, N234: dawniej „Wyślij jako obrazek”). Playwright (Chromium), zbudowana strona z dysku.
+// N234: na każdej stronie z obrazkiem przycisk „Udostępnij” (#53: „Udostępnij komuś, kto pali”) i pod nim link „Zapisz obrazek w telefonie”;
+//   klik „Udostępnij” na telefonie = systemowe okno udostępniania wywołane z PLIKIEM (navigator.share({files}) – aplikację wybiera człowiek),
+//   klik „Zapisz…” = pobranie PNG bez okna udostępniania; komputer (bez share) = pobranie + link w schowku + „Obrazek zapisany, link skopiowany.”
 // Dla KAŻDEGO kalkulatora (strona /kalkulatory/<id>/, liczby domyślne) i dla /moje-rachunki/:
 //   1) obrazek 1080 × 1350 powstaje w przeglądarce; cały tekst w granicach paragonu, treść mieści się między logo a paskiem,
 //   1a) zdanie na obrazku bez dopisku po myślniku (N231b; dopisek zostaje tylko na stronie kalkulatora),
@@ -57,7 +60,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       const d = window.ILE_OBRAZ.zKalkulatora(c, r, v, document.getElementById('h1').textContent.trim()), cv = window.ILE_OBRAZ.rysuj(d), u = cv._u;
       const ile = co => u.linie.filter(l => l.co === co).length;
       return { d, u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok }, wym: [cv.width, cv.height], lp: ile('P'), lr: ile('R'),
-        przycisk: (document.getElementById('share') || {}).textContent };
+        przycisk: (document.getElementById('share') || {}).textContent, zap: (document.getElementById('share-zap') || {}).textContent };
     }, id);
     if (w.wym[0] !== 1080 || w.wym[1] !== 1350) bledy.push(`${id}: obrazek ${w.wym.join('×')} zamiast 1080×1350`);
     sprawdzUklad(id, w.u);
@@ -70,8 +73,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     // N231b: na obrazku tylko główne zdanie z kwotą – bez dopisku po myślniku (np. „ – 4,17 zł za sekundę” w fajerwerkach)
     if (/\s[\u2013\u2014](\s|$)|^[\u2013\u2014]/.test(w.d.a + ' ' + w.d.b) || w.u.linie.some(l => (l.co === 'A' || l.co === 'B') && /(^|\s)[\u2013\u2014](\s|$)/.test(l.t)))
       bledy.push(`${id}: zdanie na obrazku z dopiskiem po myślniku: „${w.d.a} … ${w.d.b}”`);
-    const oczek = id === 'papierosy' ? 'Wyślij komuś, kto pali' : 'Wyślij jako obrazek';
+    const oczek = id === 'papierosy' ? 'Udostępnij komuś, kto pali' : 'Udostępnij';
     if ((w.przycisk || '').trim() !== oczek) bledy.push(`${id}: napis przycisku „${w.przycisk}” zamiast „${oczek}”`);
+    if ((w.zap || '').trim() !== 'Zapisz obrazek w telefonie') bledy.push(`${id}: brak linku „Zapisz obrazek w telefonie” pod „Udostępnij”`);
     console.log(`  ${id.padEnd(20)} ${w.d.adres.padEnd(38)} kwota ${String((w.u.linie.find(l => l.kwota) || {}).px || '–').padStart(3)} px, skala ${w.u.blok.skala} | ${(w.u.linie.find(l => l.kwota) || {}).t || ''} | ${w.d.rada || '–'}`);
     if (ZAP && ZAP_IDS.includes(id)) await zapisz(`${id}.png`, w.d);
   }
@@ -88,12 +92,25 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     }
     if (!p.url().endsWith(`/kalkulatory/${id}/?test=1`)) bledy.push(`${id}: adres strony zmienił się po kliknięciu: ${p.url()}`);
   }
+  // N234: „Zapisz obrazek w telefonie” – pobiera PNG, bez okna udostępniania
+  const zapisDl = async (sel, nazwa) => {
+    await p.evaluate(() => { window.__wyslane = []; });
+    if (!await p.isVisible(sel)) { bledy.push(`${nazwa}: link „Zapisz obrazek w telefonie” niewidoczny na telefonie`); return; }
+    const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click(sel)]);
+    const s = await p.evaluate(() => window.__wyslane);
+    if (!dl || !/\.png$/.test(dl.suggestedFilename())) bledy.push(`${nazwa}: „Zapisz obrazek w telefonie” nie pobrał PNG`);
+    else console.log(`  zapisz ${nazwa}: ${dl.suggestedFilename()}`);
+    if (s.length) bledy.push(`${nazwa}: „Zapisz…” otworzył okno udostępniania`);
+  };
+  await p.goto(`${B}/kalkulatory/czajnik/?test=1`, { waitUntil: 'load' });
+  await zapisDl('#share-zap', 'czajnik');
   // Moje rachunki
   await p.goto(`${B}/moje-rachunki/?test=1`, { waitUntil: 'load' });
   if (await p.isVisible('#mr-obr')) bledy.push('moje-rachunki: przycisk obrazka widoczny bez wpisanych kwot');
   for (const [id, x] of [['prad', '250'], ['seriale', '120'], ['telefon', '95']]) { await p.click(`.mr-k[data-id="${id}"]`); await p.fill('#i-' + id, x); }
   await p.waitForTimeout(200);
-  if (!await p.isVisible('#mr-obr')) bledy.push('moje-rachunki: brak przycisku „Wyślij jako obrazek” przy wyniku');
+  if (!await p.isVisible('#mr-obr')) bledy.push('moje-rachunki: brak przycisku „Udostępnij” przy wyniku');
+  if ((await p.textContent('#mr-obr')).trim() !== 'Udostępnij') bledy.push('moje-rachunki: napis przycisku inny niż „Udostępnij”');
   await p.evaluate(() => window.ILE_OBRAZ.fonty());
   const m = await p.evaluate(() => { const zd = document.getElementById('mr-zd').textContent; return { zd, przycisk: document.getElementById('mr-obr').textContent }; });
   await p.click('#mr-obr'); await p.waitForTimeout(1500);
@@ -104,6 +121,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     console.log(`  klik moje-rachunki: ${sm[0].pliki[0].n} (${Math.round(sm[0].pliki[0].s / 1024)} KB), „${sm[0].text}” | wynik na stronie: ${m.zd}`);
   }
   { const U = new URL(p.url()); if (U.search !== '?test=1' || U.hash) bledy.push('moje-rachunki: coś doszło do adresu strony: ' + p.url()); }
+  await zapisDl('#mr-zap', 'moje-rachunki');
   // układ obrazka z „Moich rachunków” (te same dane, które poszły po kliknięciu)
   const ur = await p.evaluate(() => {
     const zd = document.getElementById('mr-zd'), b = zd.querySelector('b');
@@ -119,7 +137,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     const D = { id: a.dataset.id, t: a.querySelector('.rk-t').textContent.trim(), kwota: a.querySelector('.rk-kw b').textContent.trim(),
       kiedy: (([...a.querySelectorAll('.ok-w')].find(x => /Do kiedy/.test(x.textContent)) || {}).textContent || '').replace(/\s+/g, ' ').trim(),
       dla: (([...a.querySelectorAll('.ok-w')].find(x => /Dla kogo/.test(x.textContent)) || {}).textContent || '').replace(/^Dla kogo:\s*/, '').trim(),
-      przycisk: (a.querySelector('.ok-obr') || {}).textContent || '', obokIcs: !!a.querySelector('.ok-b .ok-ics') && !!a.querySelector('.ok-b .ok-obr') };
+      przycisk: (a.querySelector('.ok-obr') || {}).textContent || '', zap: !!a.querySelector('.ok-b .ok-zap'), obokIcs: !!a.querySelector('.ok-b .ok-ics') && !!a.querySelector('.ok-b .ok-obr') };
     return D;
   }));
   const okD = await p.evaluate(() => { const s = [...document.scripts].map(x => x.textContent).find(t => /var D=\[/.test(t)); return JSON.parse(/var D=(\[.*?\]),dz=/.exec(s)[1]); });
@@ -127,7 +145,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   for (const o of ok) {
     const od = okD.find(x => x.id === o.id);
     if (!od) { bledy.push(`okazje ${o.id}: brak danych obrazka`); continue; }
-    if (o.przycisk.trim() !== 'Wyślij jako obrazek' || !o.obokIcs) bledy.push(`okazje ${o.id}: brak przycisku „Wyślij jako obrazek” obok „Przypomnij mi”`);
+    if (o.przycisk.trim() !== 'Udostępnij' || !o.obokIcs) bledy.push(`okazje ${o.id}: brak przycisku „Udostępnij” obok „Przypomnij mi”`);
+    if (!o.zap) bledy.push(`okazje ${o.id}: brak linku „Zapisz obrazek w telefonie”`);
     if (/\s{2,}|\d[\s\u00a0]{2,}zł/.test(o.kwota)) bledy.push(`okazje ${o.id}: podwójna spacja w kwocie „${o.kwota}”`);
     const w = await p.evaluate(od => { const d = window.ILE_OBRAZ.zOkazji(od), u = window.ILE_OBRAZ.rysuj(d)._u; return { d, u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co, adres: !!l.adres })), blok: u.blok } }; }, od);
     sprawdzUklad('okazje ' + o.id, w.u);
@@ -151,15 +170,16 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     if (s.length !== 1 || s[0].pliki.length !== 1 || s[0].pliki[0].t !== 'image/png' || !(s[0].pliki[0].s > 20000)) bledy.push(`okazje: przycisk nie wysłał jednego obrazka PNG (${JSON.stringify(s)})`);
     else if (s[0].text !== 'Dobra okazja: https://ilenaprawde.pl/okazje/?z=obraz' || s[0].url) bledy.push(`okazje: tekst wiadomości „${s[0].text}”`);
     else console.log(`  klik okazje: ${s[0].pliki[0].n} (${Math.round(s[0].pliki[0].s / 1024)} KB), „${s[0].text}”`); }
+  await zapisDl('.ok:not([hidden]) .ok-zap', 'okazje');
   // N233: /oszczednosci/ – każda porada z rankingu
   await p.goto(`${B}/oszczednosci/?test=1`, { waitUntil: 'load' });
   await p.evaluate(() => window.ILE_OBRAZ.fonty());
   const rk = await p.evaluate(() => { const D = JSON.parse(document.getElementById('rk-dane').textContent);
     return D.p.map(x => { const li = document.getElementById('r-' + x.id); const d = window.ILE_OBRAZ.zPorady(x), u = window.ILE_OBRAZ.rysuj(d)._u;
-      return { x, d, przycisk: !!(li && li.querySelector('.rk-obr')), u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok } }; }); });
+      return { x, d, przycisk: !!(li && li.querySelector('.rk-obr') && li.querySelector('.rk-obr').textContent.trim() === 'Udostępnij' && li.querySelector('.rk-zap')), u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok } }; }); });
   for (const w of rk) {
     const id = 'oszczednosci ' + w.x.id;
-    if (!w.przycisk) bledy.push(`${id}: brak przycisku „Wyślij jako obrazek”`);
+    if (!w.przycisk) bledy.push(`${id}: brak przycisku „Udostępnij” z linkiem „Zapisz obrazek w telefonie”`);
     sprawdzUklad(id, w.u);
     if (!w.d.pyt) bledy.push(`${id}: brak pytania`);
     if (w.d.rada !== w.x.t) bledy.push(`${id}: „co zmienić” ≠ hasło porady`);
@@ -179,6 +199,21 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     else if (!/^Sprawdź swoje: https:\/\/ilenaprawde\.pl\/(\d+|kalkulatory\/[a-z0-9-]+\/)\?z=obraz$/.test(s[0].text)) bledy.push(`oszczednosci: tekst wiadomości „${s[0].text}”`);
     else console.log(`  klik oszczednosci: ${s[0].pliki[0].n}, „${s[0].text}”`);
     if (!p.url().endsWith('/oszczednosci/?test=1')) bledy.push('oszczednosci: adres strony zmienił się po kliknięciu'); }
+  await zapisDl('.rk-zap', 'oszczednosci');
+  // N234: komputer (bez navigator.share z plikami) – „Udostępnij” = pobranie PNG + link w schowku + komunikat
+  { const ctx2 = await b.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
+    await ctx2.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+    const p2 = await ctx2.newPage();
+    await p2.goto(`${B}/kalkulatory/czajnik/?test=1`, { waitUntil: 'load' });
+    const [dl] = await Promise.all([p2.waitForEvent('download', { timeout: 8000 }).catch(() => null), p2.click('#share')]);
+    await p2.waitForTimeout(300);
+    const kom = (await p2.textContent('#msg')).trim(), schowek = await p2.evaluate(() => navigator.clipboard.readText()).catch(() => '');
+    if (!dl) bledy.push('komputer: „Udostępnij” nie pobrał obrazka');
+    if (kom !== 'Obrazek zapisany, link skopiowany.') bledy.push(`komputer: komunikat „${kom}”`);
+    if (!/^https:\/\/ilenaprawde\.pl\/\d+\?z=obraz$/.test(schowek)) bledy.push(`komputer: w schowku „${schowek}”`);
+    if (await p2.isVisible('#share-zap')) bledy.push('komputer: link „Zapisz obrazek w telefonie” widoczny na komputerze (Udostępnij i tak zapisuje)');
+    console.log(`  komputer: ${dl ? dl.suggestedFilename() : '–'}, „${kom}”, schowek: ${schowek}`);
+    await ctx2.close(); }
   if (!obce.size) console.log('  sieć: tylko pliki strony');
   else console.log('  (zablokowane zewnętrzne adresy – np. statystyki: ' + [...obce].join(', ') + ')');
   await b.close(); srv.close();

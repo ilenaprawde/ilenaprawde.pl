@@ -192,9 +192,9 @@ function zrzutJesliBrak(I, P, RANK, dzis) {
   return { nd, plik, nowy: true };
 }
 
-function trescTydzien(Z, baza) {
+function trescTydzien(Z, baza, okr = '') {   // N234: okr = okruszki (HTML) na górze pierwszej karty
   const ok = Z.okazja, por = Z.porada;
-  return `<section class="card rk-glowa"><p class="cz-data">${Z.probny ? '<span class="cz-pr">Wydanie próbne</span> ' : ''}Niedziela, ${dlugaData(Z.data)}</p><h1>Co <mark>potaniało</mark>, co podrożało?</h1>
+  return `<section class="card rk-glowa">${okr}<p class="cz-data">${Z.probny ? '<span class="cz-pr">Wydanie próbne</span> ' : ''}Niedziela, ${dlugaData(Z.data)}</p><h1>Co <mark>potaniało</mark>, co podrożało?</h1>
 <p class="pyt">5 zmian cen z tego tygodnia, jedna dobra okazja i jedna porada. Każda zmiana przeliczona na złotówki.</p></section>
 <section class="card cz-tyg" aria-labelledby="h5"><h2 id="h5">${Z.zmiany.length ? (Z.zmiany.length === 1 ? 'Zmiana tygodnia' : `${Z.zmiany.length} zmian${Z.zmiany.length <= 4 ? 'y' : ''} tygodnia`) : 'Zmiany tygodnia'}</h2>
 ${Z.zmiany.length ? `<ol class="cz-tl">\n${Z.zmiany.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
@@ -212,8 +212,8 @@ ${por ? `<section class="card cz-x" aria-labelledby="hpo"><h2 id="hpo">Porada ty
 <p class="pyt rk-st">Stan cen z ${dataPL(Z.zbudowano)}. Zmiany liczymy tylko z potwierdzonych odczytów ze stron sklepów i serwisów. To nie jest porada.</p></section>`;
 }
 
-function trescArchiwum(lista, baza) {
-  return `<section class="card rk-glowa"><h1>Wszystkie <mark>wydania</mark></h1>
+function trescArchiwum(lista, baza, okr = '') {
+  return `<section class="card rk-glowa">${okr}<h1>Wszystkie <mark>wydania</mark></h1>
 <p class="pyt">W każdą niedzielę: 5 zmian cen z tygodnia, jedna dobra okazja i jedna porada.</p></section>
 ${lista.length ? `<ol class="cz-arch">\n${lista.map(Z => `<li class="card"><a href="${baza}/tydzien/${Z.data}/"><b>${dlugaData(Z.data)}</b>${Z.probny ? ' <span class="cz-pr">próbny</span>' : ''}<small>${esc(Z.zmiany[0] ? Z.zmiany[0].zd : 'Ceny bez zmian.')}</small></a></li>`).join('\n')}\n</ol>`
     : `<section class="card"><p class="pyt">Pierwszy tygodnik: niedziela, ${dlugaData(TYDZIEN_START)}. Do tego czasu zobacz <a href="${baza}/ceny/">ceny dziś</a>.</p></section>`}`;

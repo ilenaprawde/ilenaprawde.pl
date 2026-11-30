@@ -286,8 +286,9 @@ KALK.forEach((c, i) => {
   if (tytuly.has(seo.title)) throw new Error('Powtórzony tytuł: ' + seo.title); tytuly.add(seo.title);
   const graf = [{ '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' },
-    { '@type': 'ListItem', position: 2, name: katDla(c).nazwa, item: ORIGIN + katUrl(katDla(c)) },   // N219: kategoria
-    { '@type': 'ListItem', position: 3, name: c.krot, item: canonical }] }];
+    { '@type': 'ListItem', position: 2, name: 'Kalkulatory', item: ORIGIN + '/kalkulatory/' },   // N234: okruszki Start › Kalkulatory › kategoria › kalkulator
+    { '@type': 'ListItem', position: 3, name: katDla(c).nazwa, item: ORIGIN + katUrl(katDla(c)) },   // N219: kategoria
+    { '@type': 'ListItem', position: 4, name: c.krot, item: canonical }] }];
   if (seo.faq.length) graf.push({ '@type': 'FAQPage', mainEntity: seo.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   odcinkiDla(c.id).filter(o => o.yt && o.pa && fs.existsSync(`img/filmy/${o.nr}.jpg`)).forEach(o => graf.push({ '@type': 'VideoObject',
     name: o.tytul || o.nazwa || c.krot, description: (o.podpis ? `${o.nazwa || c.krot}: ${o.podpis}. ` : '') + c.i,
@@ -432,7 +433,7 @@ ${s.promocje.map(p => karta(p, s.id)).join('\n')}
   };
   const spr = PZ && PZ.sprawdzono;
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Promocje na pizzę dziś', item: PZ_URL }] },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Okazje', item: ORIGIN + '/okazje/' }, { '@type': 'ListItem', position: 3, name: 'Promocje na pizzę dziś', item: PZ_URL }] },   // N234: dział Okazje
     { '@type': 'FAQPage', mainEntity: PZ_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
   const pzDesc = "Promocje na pizzę dziś w Domino's i T-Pizza (dawna Telepizza): ceny, terminy, „tylko aplikacja”, „z kodem”. Z regulaminów sieci, sprawdzane codziennie.";   // N226: ≤ 155 znaków
   zapisz('promocje-pizza/index.html', head({ title: "Promocje na pizzę dziś: Domino's i T-Pizza | Ile Naprawdę", desc: pzDesc, canonical: PZ_URL, ld }) + `
@@ -482,23 +483,36 @@ var t=setTimeout(koniec,2050);function pomin(){clearTimeout(t);el.classList.add(
 el.addEventListener('click',pomin);el.addEventListener('touchstart',pomin,{passive:true});addEventListener('keydown',pomin)})()</script>`;
 // N162 pkt 5: oryginalny awatar przycięty do koła (img/awatar/awatar-N.webp + .png), 1x i 2x
 const awatar = (n, alt = '') => `<picture><source type="image/webp" srcset="/img/awatar/awatar-${n}.webp?v=n175 1x, /img/awatar/awatar-${n * 2}.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-${n}.png?v=n175" srcset="/img/awatar/awatar-${n}.png?v=n175 1x, /img/awatar/awatar-${n * 2}.png?v=n175 2x" width="${n}" height="${n}" alt="${alt}"></picture>`;
-const MENU = `<nav class="pmenu" aria-label="Menu"><a href="/moje-rachunki/">Moje rachunki</a><a href="/ceny/">Ceny dziś</a><a href="/oszczednosci/">Oszczędności</a><a href="/okazje/">Okazje</a><a href="/tydzien/">Tygodnik</a><a href="/kalkulatory/">Kategorie</a></nav>`;   // N215; N227: Moje rachunki
-const STOPKA_PROBA = `${MENU}<footer class="pstop">${awatar(56)}<p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> · <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebook</a> · <a href="/odcinki/">Wszystkie odcinki</a></p></footer>`;
+// N234: JEDNO menu – 5 pozycji, ta sama kolejność i nazwy na każdej podstronie (w nagłówku, pod tytułem). Na stronie głównej menu nie ma:
+// te same miejsca są tam dużymi kafelkami (Moje rachunki, Oszczędności, Okazje, Ceny dziś) i siatką kategorii (Kalkulatory) – każdy link raz.
+// Działy i ich strony: fabryka docs/MAPA_STRONY.md (kontrola: node test_porzadek.js). Tygodnik = część „Ceny dziś”, odcinki = blok na głównej.
+const MENU_POZ = [['kalk', '/kalkulatory/', 'Kalkulatory', 'calculator'], ['rach', '/moje-rachunki/', 'Moje rachunki', 'wallet'], ['osz', '/oszczednosci/', 'Oszczędności', 'pig-money'], ['oka', '/okazje/', 'Okazje', 'sparkles'], ['ceny', '/ceny/', 'Ceny dziś', 'trending-down']];
+const menuGora = (akt, baza = '') => `<nav class="pmenu" aria-label="Menu">${MENU_POZ.map(([k, u, n, ik]) => `<a href="${baza}${u}"${k === akt ? ' aria-current="page"' : ''}>${N214.ikona(ik, 'mik')}<span>${n}</span></a>`).join('')}</nav>`;
+// N234: okruszki „Start › Dział › Strona” – ostatnia pozycja = bieżąca strona (bez linku). sc = [[nazwa, adres], …, [nazwa bieżącej]]
+const okruszki = (sc, baza = '') => `<nav class="okr" aria-label="Jesteś tutaj"><a href="${baza}/">Start</a>${sc.map(([n, u], i) => ` › ${u && i < sc.length - 1 ? `<a href="${baza}${u}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}`).join('')}</nav>`;
+// N234 (dopisek): „Udostępnij” (dawniej „Wyślij jako obrazek”) – wszędzie ten sam przycisk z ikoną udostępniania, a pod nim mały link
+// „Zapisz obrazek w telefonie” (sam plik PNG). Telefon: systemowe okno udostępniania (człowiek sam wybiera aplikację); komputer: pobranie + link w schowku.
+// a = atrybuty przycisku (id/klasa), z = atrybuty linku „Zapisz…”
+const udostepnij = (a, z, napis = 'Udostępnij') => `<span class="udo"><button type="button" ${a}>${N214.ikona('share', 'tik m')}<span>${esc(napis)}</span></button><button type="button" ${z}>Zapisz obrazek w telefonie</button></span>`;
+// N234: stopka identyczna na każdej stronie (także na głównej) – bez powtórki menu: profile kanału, kontakt, prywatność, regulamin
+const STOPKA_PROBA = `<footer class="pstop">${awatar(56)}<p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> / <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebooku</a></p></footer>`;
 // N164: k = wersja niska (kalkulatory i inne podstrony), stop = słowo, na którym się zatrzymuje (bw kalkulatora), baza = '/proba' na próbie
 // N226: na stronie głównej (bez k) hasło banera jest nagłówkiem H1 strony („Ile naprawdę kosztuje codzienne życie?”) – wygląd bez zmian (klasa .bh1)
-const banerPremium = ({ kalk = null, k = !!kalk, stop = null, baza = '', staly = null } = {}) => {
+// N234: menu = klucz aktywnej pozycji menu (MENU_POZ) albo '' – każda podstrona (k / staly) ma menu w nagłówku; „← Start” zastąpiły okruszki
+const banerPremium = ({ kalk = null, k = !!kalk, stop = null, baza = '', staly = null, menu = '' } = {}) => {
   // N214b: staly = [tekst, wyróżnione] – nagłówek dopasowany do strony, bez przewijanych haseł (np. /oszczednosci/, /okazje/)
-  if (staly) return `<header class="ban k" id="ban"><a class="bback" href="${baza}/">← Start</a><div class="bin">
+  if (staly) return `<header class="ban k" id="ban"><div class="bin">
 <a class="ey" href="${baza}/">${awatar(28)}<span>ILE NAPRAWDĘ</span></a>
-<p class="bh1">${esc(staly[0])}<br><span class="box"><span class="w"><span>${esc(staly[1])}</span></span></span></p></div></header>
+<p class="bh1">${esc(staly[0])}<br><span class="box"><span class="w"><span>${esc(staly[1])}</span></span></span></p>
+${menuGora(menu, baza)}</div></header>
 <script>document.getElementById('ban').classList.add('go')</script>`;
   const L = bwLista();
   stop = stop || (kalk && kalk.bw) || null;
   const dane = JSON.stringify({ L, stop }).replace(/</g, '\\u003c');
-  return `<header class="ban${k ? ' k' : ''}" id="ban">${k ? `<a class="bback" href="${baza}/">← Start</a>` : ''}<div class="bin">
+  return `<header class="ban${k ? ' k' : ''}" id="ban"><div class="bin">
 <a class="ey" href="${baza}/">${awatar(k ? 28 : 80)}<span>ILE NAPRAWDĘ</span></a>
 <${k ? 'p' : 'h1'} class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>${esc(stop || L[0])}</span></span></span></${k ? 'p' : 'h1'}>
-${k ? '' : '<p class="bsub">Codziennie liczę. Ze wzorem i źródłem.</p>'}</div></header>
+${k ? menuGora(menu, baza) : '<p class="bsub">Codziennie liczę. Ze wzorem i źródłem.</p>'}</div></header>
 <script>(function(){var D=${dane},box=document.getElementById('box'),w=document.getElementById('bw'),ban=document.getElementById('ban'),
 ruch=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 var L=D.stop?D.L.filter(function(x){return x!==D.stop}).slice(0,3).concat(D.stop):D.L.slice();
@@ -524,7 +538,7 @@ let OD_LASTMOD = null;   // N181: data ostatniego opublikowanego odcinka (lastmo
 {
   const NW = (() => { try { return JSON.parse(fs.readFileSync('nowy_wyglad.json', 'utf8')); } catch (e) { return { wlaczony: false }; } })();
   const NA_ZYWO = NW.wlaczony === true, BAZA = NA_ZYWO ? '' : '/proba';
-  const VN = { css: V('proba.css'), js: V('nowy.js'), obr: V('obrazek.js') };   // N229: obrazek.js – „Wyślij jako obrazek”
+  const VN = { css: V('proba.css'), js: V('nowy.js'), obr: V('obrazek.js') };   // N229: obrazek.js – „Udostępnij” (N234; dawniej „Wyślij jako obrazek”)
   const DZ = KATEGORIE.map(k => k.dz);   // N219: kolor kategorii (klasa dz-… w proba.css)
   // N219: ikony kategorii i kalkulatorów – Tabler (ikony_strona.json); kalkulator ma własną ikonę z KATALOG (dane.js)
   const ikona = (cat, id) => { const c = id && KALK.find(k => k.id === id); return N214.ikona((c && c.ik) || KATEGORIE[cat].ik, 'ico'); };
@@ -553,6 +567,7 @@ ${FCFG.turnstile_sitekey ? `<div class="cf-turnstile" data-sitekey="${esc(FCFG.t
 ${FCFG.turnstile_sitekey ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : ''}
 <script>(function(){var f=document.getElementById('fpom');if(!f)return;var t=document.getElementById('tpom'),l=document.getElementById('lpom'),m=document.getElementById('mpom'),b=document.getElementById('bpom'),t0=Date.now();
 t.addEventListener('input',function(){l.textContent=t.value.length});
+var hp=/^#pomysl=(.*)$/.exec(location.hash);if(hp){try{t.value=decodeURIComponent(hp[1]).slice(0,200)}catch(e){}l.textContent=t.value.length;history.replaceState(null,'',location.pathname+location.search);setTimeout(function(){f.scrollIntoView({block:'center'});t.focus()},80)}   // N234: „napisz, co chcesz policzyć” z wyszukiwarki strony bez formularza (tekst po #, nie trafia na serwer)
 f.addEventListener('submit',function(e){e.preventDefault();var x=t.value.trim();if(!x){m.textContent='Wpisz, co mam sprawdzić.';m.className='pmsg zle';t.focus();return}
 b.disabled=true;m.className='pmsg';m.textContent='Wysyłam…';var ts=f.querySelector('[name="cf-turnstile-response"]');
 fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tekst:x,strona:location.origin+location.pathname,www:document.getElementById('wpom').value,ms:Date.now()-t0,ts:ts?ts.value:''})})
@@ -590,10 +605,10 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
     const lk = c.lk ? `<a class="cta" href="${BAZA}${c.lk[0]}">${esc(c.lk[1])}</a>` : '';
     zapisz(cel(`kalkulatory/${c.id}/index.html`), glowa(stary) + `
 <body data-strona="kalk" data-id="${c.id}" data-baza="${BAZA}" class="${DZ[c.cat]}">
-${banerPremium({ kalk: c, baza: BAZA })}
+${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
 <main class="col nad">
 <section class="card hero" aria-labelledby="h1">
- <div class="dzial">${ikona(c.cat, c.id)}<nav class="okr" aria-label="Jesteś tutaj"><a href="${BAZA}/">Start</a> › <a href="${BAZA}${katUrl(katDla(c))}">${esc(katDla(c).nazwa)}</a></nav></div>
+ <div class="dzial">${ikona(c.cat, c.id)}${okruszki([['Kalkulatory', '/kalkulatory/'], [katDla(c).nazwa, katUrl(katDla(c))], [c.krot]], BAZA)}</div>
  <h1 id="h1">${esc(c.h1 || c.st || c.t)}</h1>
  <p class="pyt">${esc(c.i)}</p>
  ${ktagHtml(c)}
@@ -602,7 +617,7 @@ ${banerPremium({ kalk: c, baza: BAZA })}
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
  <p class="przyk" id="przyk">${PR.przyk}</p>
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
- <div class="akcje"><button class="rst2 obr" id="share" type="button">${c.ud && c.ud.l ? esc(c.ud.l) : 'Wyślij jako obrazek'}</button>${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
+ <div class="akcje">${udostepnij('class="obr" id="share"', 'class="zap-obr" id="share-zap"', c.ud && c.ud.l ? c.ud.l : 'Udostępnij')}${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -697,6 +712,12 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
    ['/okazje/', 'Dobre okazje teraz', 'sparkles', 'sprawdzone oferty', 'okazje okazja oferty za darmo za 0 zł promocje teraz'],
    ['/tydzien/', 'Tygodnik: zmiany cen co niedzielę', 'calendar', 'co niedzielę', 'tygodnik niedziela tydzień zmiany cen'],
    ['/odcinki/', 'Wszystkie odcinki', 'play', 'filmy', 'odcinki filmy film youtube tiktok facebook wideo']].forEach(([u, h, ik, w, s]) => { SZ_IK.add(ik); szE.push({ typ: 'strona', u, h, w, ik, dz: 'dz-zakupy', s, waga: -0.3 }); });
+  // N234: numer filmu w wyszukiwarce → kalkulator z odcinka (ten sam cel co krótki adres /N, ale bez znacznika ?z=film)
+  ODCINKI.filter(o => !o.plan && o.yt && o.pa && (o.href || KALK.some(k => k.id === o.id))).forEach(o => {
+    const c = KALK.find(k => k.id === o.id), q = o.params && Object.keys(o.params).length ? '?' + new URLSearchParams(o.params).toString() : '';
+    szE.push({ typ: 'odc', nr: o.nr, pa: o.pa, u: o.href || `/kalkulatory/${o.id}/${q}`, h: `Odcinek #${o.nr}: ${o.nazwa || (c && c.krot) || ''}`, w: 'kalkulator z filmu', ik: 'play', dz: c ? DZ[c.cat] : 'dz-zakupy', s: '' });
+  });
+  SZ_IK.add('play');
   SZ_IK.add('calculator');
   { const { norm } = require('./szukaj.js');   // słowa „reszty” już znormalizowane i bez powtórek (mniejszy plik)
     szE.forEach(e => { const tyt = new Set(norm(e.h + ' ' + (e.n || '')).split(' ')); e.s = [...new Set(norm(e.s).split(' '))].filter(w => w && !tyt.has(w)).join(' '); }); }
@@ -717,14 +738,15 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
   const OKRESY = (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')).okresy || []; } catch (e) { return []; } })();
   const okresTeraz = (() => {
     const md = (process.env.SEZON_DZIS || dataPL(Date.now())).slice(5), w = (a, b) => (a <= b ? md >= a && md <= b : md >= a || md <= b);
-    return OKRESY.filter(o => o && o.tytul && Array.isArray(o.kalkulatory) && w(o.pokaz_od || o.od, o.do));
+    return OKRESY.filter(o => o && o.tytul && Array.isArray(o.kalkulatory) && w(o.pokaz_od || o.od, o.do)).map(o => ({ ...o, trwa: w(o.od, o.do) }));   // N234: trwa = sezon już się zaczął (nie tylko zapowiedź)
   })();
   const okresHtml = (o, h) => {
     const ids = o.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json (okresy) – nieznany kalkulator: ' + id); return ok; }).slice(0, 6);
     if (!ids.length) return '';
     return `<section class="card sezon sezon-wyr" aria-labelledby="${h}" data-poza-szukaniem><h2 id="${h}">${N214.ikona('calendar', 'tik')}${esc(o.tytul)}</h2>${o.zd ? `<p class="pyt">${esc(o.zd)}</p>` : ''}<div class="kt-grid">${ids.map(id => kafelek(KALK.find(k => k.id === id))).join('')}</div></section>`;
   };
-  // ---- B. strona główna (N219: wyszukiwarka → 3 wejścia → kategorie → najnowsze odcinki; pełna lista na /kalkulatory/) ----
+  // ---- B. strona główna (N234: wyszukiwarka → blok sezonu (gdy trwa) → 4 kafelki działów → Kalkulatory (9 kategorii) → Nowe odcinki → stopka;
+  //      bez menu u góry (kafelki = menu), każdy link najwyżej raz; mapa: fabryka docs/MAPA_STRONY.md, kontrola: node test_porzadek.js) ----
   {
     const stary = fs.readFileSync('index.html', 'utf8');
     // N194: 3 ostatnie opublikowane odcinki w HTML (widoczne bez JS). N219: bez dane.js na głównej – kafelki gotowe w HTML,
@@ -739,31 +761,40 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
     const ostatnie = zFilmem.filter(o => Date.parse(o.pa) <= Date.now()).slice(0, 3);
     const kandydaci = [...zFilmem.filter(o => Date.parse(o.pa) > Date.now()), ...ostatnie].map(o => ({ nr: o.nr, pa: o.pa, h: kafelekFilmu(o) }));
     const kafelkiFilmow = ostatnie.map(kafelekFilmu).join('');
-    // N194: blok sezonowy „Na [miesiąc]” z dane/sezon.json (miesiąc → lista kalkulatorów), bez kodu
+    // N234: JEDEN blok sezonu na głównej, tylko gdy sezon trwa: sezon na zakres dni (okresy, np. PIT 1.01–30.04) i/lub „Na [miesiąc]” (sezony.MM).
+    // „Polecane teraz” (domyslny) to nie sezon – na głównej go nie ma. Zapowiedź sezonu (pokaz_od, np. PIT od 1.12) = jedna linijka z linkiem
+    // do strony kategorii (tam blok sezonu jest na górze), żeby nie robić ściany kafelków. Każdy kalkulator w bloku najwyżej raz.
     const SEZ = (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })();
     const sezonHtml = (() => {
-      if (!SEZ) return '';
-      const [rr, mm] = dataPL(Date.now()).split('-');
-      const s = (SEZ.sezony || {})[`${rr}-${mm}`] || (SEZ.sezony || {})[mm] || SEZ.domyslny;
-      if (!s || !Array.isArray(s.kalkulatory)) return '';
-      const ids = s.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok; }).slice(0, 6);
-      if (ids.length < 2) return '';
-      const kafle = ids.map(id => kafelek(KALK.find(k => k.id === id))).join('');   // N219b: ten sam kafelek co w kategoriach (słowo + kwota + okres)
-      return `<section class="card sezon" aria-labelledby="hsz"><h2 id="hsz">${esc(s.tytul || 'Polecane teraz')}</h2><div class="kt-grid">${kafle}</div></section>`;
+      const md = (process.env.SEZON_DZIS || dataPL(Date.now())), [rr, mm] = md.split('-');
+      const mies = SEZ && ((SEZ.sezony || {})[`${rr}-${mm}`] || (SEZ.sezony || {})[mm]);
+      const byly = new Set(), grupy = [];
+      const ids = (lista, max) => lista.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok && !byly.has(id); }).slice(0, max).map(id => (byly.add(id), id));
+      const trwa = okresTeraz.filter(o => o.trwa);
+      // na głównej najwyżej 4 kafelki sezonu (4 kafelki działów mają być blisko góry ekranu); reszta jest w kategorii (siatka niżej) – bez osobnego linku (link raz)
+      trwa.forEach(o => { const l = ids(o.kalkulatory, 4); if (l.length) grupy.push({ t: o.tytul, zd: o.zd, l, kat: o.kategoria, n: o.kalkulatory.length }); });
+      if (mies && Array.isArray(mies.kalkulatory)) { const l = ids(mies.kalkulatory, trwa.length ? 2 : 4); if (l.length >= 2) grupy.push({ t: mies.tytul || 'Teraz', l, kat: mies.kategoria, n: mies.kalkulatory.length }); }
+      // zapowiedź → pierwszy kalkulator sezonu, którego jeszcze nie ma w bloku (strona kategorii jest już w siatce niżej – link raz)
+      const zapow = okresTeraz.filter(o => !o.trwa).map(o => ({ ...o, cel: o.kalkulatory.find(id => !byly.has(id) && KALK.some(k => k.id === id && !k.bezListy)) })).filter(o => o.cel);
+      if (!grupy.length && !zapow.length) return '';
+      const dm = x => `${+x.slice(3, 5)}.${x.slice(0, 2)}`;
+      const h = grupy.map((g, j) => `${j ? '<h3 class="sz-h3">' : '<h2 id="hsz">'}${N214.ikona('calendar', 'tik')}${esc(g.t)}${j ? '</h3>' : '</h2>'}${g.zd ? `<p class="pyt">${esc(g.zd)}</p>` : ''}<div class="kt-grid">${g.l.map(id => kafelek(KALK.find(k => k.id === id))).join('')}</div>`).join('');
+      const z = zapow.map(o => `<p class="sz-zap">${N214.ikona('calendar', 'tik m')}<span>Wkrótce, od ${dm(o.od)}: <a href="${BAZA}/kalkulatory/${o.cel}/">${esc(o.tytul)} →</a></span></p>`).join('');
+      return `<section class="card sezon sezon-wyr" aria-label="Sezon" data-poza-szukaniem>${grupy.length ? h : ''}${z}</section>`;
     })();
+    // N234: 4 duże kafelki – dokładnie te miejsca, które na podstronach są w menu (oprócz „Kalkulatory” = siatka kategorii niżej)
+    const DZIALY4 = [['rach', 'Wpisz, ile płacisz – zobacz, gdzie przepłacasz.'], ['osz', 'Na czym zaoszczędzisz – w zł na rok.'], ['oka', 'Promocje teraz: dla kogo i do kiedy.'], ['ceny', 'Co podrożało? Ile kosztuje paliwo?']]
+      .map(([k, zd]) => { const [, u, n, ik] = MENU_POZ.find(m => m[0] === k); return `<a class="wej" href="${BAZA}${u}">${N214.ikona(ik, 'wik')}<span><b>${n}</b><small>${zd}</small></span></a>`; }).join('');
     zapisz(cel('index.html'), glowa(stary) + `
 <body data-strona="home2" data-baza="${BAZA}">
 ${INTRO}
 ${banerPremium({ baza: BAZA })}
 <main class="col nad szeroka">
 ${SZ_HTML}
-<nav class="wejscia" aria-label="Na start" data-poza-szukaniem><a class="wej" href="${BAZA}/moje-rachunki/">${N214.ikona('wallet', 'wik')}<span><b>Moje rachunki</b><small>Wpisz, ile płacisz – zobacz, gdzie przepłacasz</small></span></a><a class="wej" href="${BAZA}/oszczednosci/">${N214.ikona('pig-money', 'wik')}<span><b>Ile możesz zaoszczędzić?</b><small>Porady z filmów, w zł na rok</small></span></a><a class="wej" href="${BAZA}/okazje/">${N214.ikona('sparkles', 'wik')}<span><b>Dobre okazje teraz</b><small>Sprawdzone oferty: dla kogo, do kiedy</small></span></a><a class="wej" href="${BAZA}/ceny/">${N214.ikona('trending-down', 'wik')}<span><b>Ceny dziś</b><small>Co potaniało, co podrożało – w zł</small></span></a></nav>
-${okresTeraz.map((o, j) => okresHtml(o, 'hsw' + j)).join('')}
-<section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kategorie</h2>${siatkaKategorii()}<a class="wszystkie" href="${BAZA}/kalkulatory/">Wszystkie kalkulatory (${KALK.filter(c => !c.bezListy).length}) →</a></section>
-<section class="card" id="nowe" aria-labelledby="hn" data-poza-szukaniem><h2 id="hn">Najnowsze odcinki</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
-${sezonHtml.replace('<section class="card sezon"', '<section class="card sezon" data-poza-szukaniem')}
-<section class="card" data-poza-szukaniem><h2>Skąd liczby</h2><p class="pyt">Liczymy na danych publicznych: przepisy UE, GUS, URE, NBP, Eurostat, etykiety energetyczne. Przy każdym rachunku podajemy wzór i zaznaczamy, które liczby są przykładem.</p></section>
-${FORMULARZ}
+${sezonHtml}
+<nav class="wejscia" aria-label="Działy" data-poza-szukaniem>${DZIALY4}</nav>
+<section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kalkulatory</h2>${siatkaKategorii()}<a class="wszystkie" href="${BAZA}/kalkulatory/">Wszystkie kalkulatory (${KALK.filter(c => !c.bezListy).length}) →</a></section>
+<section class="card" id="nowe" aria-labelledby="hn" data-poza-szukaniem><h2 id="hn">Nowe odcinki</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
 ${stopkaN}
 </main>
 <script>(function(){var K=${JSON.stringify(kandydaci).replace(/</g, '\\u003c')},w=document.getElementById('wall');if(!w)return;
@@ -785,10 +816,10 @@ ${analityka}
       { '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Kalkulatory', item: ORIGIN + '/kalkulatory/' }] }] };
     zapisz(cel('kalkulatory/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/kalkulatory/', ld })) + `
 <body class="dz-zakupy kpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Wszystkie', 'kalkulatory'], baza: BAZA })}
+${banerPremium({ staly: ['Wszystkie', 'kalkulatory'], baza: BAZA, menu: 'kalk' })}
 <main class="col nad szeroka">
 ${SZ_HTML}
-<section class="card kat-sek" aria-labelledby="h1" data-poza-szukaniem><h1 id="h1">${ileKalk(n)} w ${KATEGORIE.length} kategoriach</h1>${siatkaKategorii()}</section>
+<section class="card kat-sek" aria-labelledby="h1" data-poza-szukaniem>${okruszki([['Kalkulatory']], BAZA)}<h1 id="h1">${ileKalk(n)} w ${KATEGORIE.length} kategoriach</h1>${siatkaKategorii()}</section>
 <div class="dzialy" data-poza-szukaniem>
 ${listaKategorii()}
 </div>
@@ -831,10 +862,10 @@ ${analityka}
     if (k.sd.length > 155) throw new Error('opis kategorii > 155 znaków: ' + k.id);
     zapisz(cel(`kategoria/${k.id}/index.html`), glowa(head({ title: tytul, desc: k.sd, canonical: url, ld })) + `
 <body class="${k.dz} kpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Kategoria', k.nazwa], baza: BAZA })}
+${banerPremium({ staly: ['Kategoria', k.nazwa], baza: BAZA, menu: 'kalk' })}
 <main class="col nad">
 <section class="card hero kat-glowa" aria-labelledby="h1">
- <div class="dzial">${N214.ikona(k.ik, 'ico')}<nav class="okr" aria-label="Jesteś tutaj"><a href="${BAZA}/">Start</a> › <a href="${BAZA}/kalkulatory/">Kalkulatory</a> › <span aria-current="page">${esc(k.nazwa)}</span></nav></div>
+ <div class="dzial">${N214.ikona(k.ik, 'ico')}${okruszki([['Kalkulatory', '/kalkulatory/'], [k.nazwa]], BAZA)}</div>
  <h1 id="h1">${esc(k.h1)}</h1>
  <p class="pyt">${esc(k.zd)}</p>
 </section>
@@ -856,12 +887,13 @@ ${analityka}
   });
 
   // ---- C. pozostałe strony: ta sama treść w nowym wyglądzie ----
-  const owin = (plik, wnetrze, stop, klasa = '', zrodloGlowy = plik, skrypty = '') => zapisz(cel(plik), glowa(fs.readFileSync(zrodloGlowy, 'utf8')) + `
+  // N234: okr = okruszki strony (Start › Dział › Strona), menu = aktywna pozycja menu
+  const owin = (plik, wnetrze, stop, klasa = '', zrodloGlowy = plik, skrypty = '', okr = null, menu = '') => zapisz(cel(plik), glowa(fs.readFileSync(zrodloGlowy, 'utf8')) + `
 <body class="${/dz-/.test(klasa) ? '' : 'dz-zakupy '}${klasa}" data-baza="${BAZA}">
-${banerPremium({ k: true, stop, baza: BAZA })}
+${banerPremium({ k: true, stop, baza: BAZA, menu })}
 <main class="col nad">
 <section class="card tresc">
-${doBazy(wnetrze.indexOf('<h1') >= 0 ? wnetrze.slice(wnetrze.indexOf('<h1')) : wnetrze)}
+${okr ? okruszki(okr, BAZA) + '\n' : ''}${doBazy(wnetrze.indexOf('<h1') >= 0 ? wnetrze.slice(wnetrze.indexOf('<h1')) : wnetrze)}
 </section>
 ${stopkaN}
 </main>
@@ -876,14 +908,14 @@ ${analityka}
   {
     const p = fs.readFileSync('promocje-pizza/index.html', 'utf8');
     const skr = (/<\/main>\s*(<script>\(function\(\)\{var t=new Intl[\s\S]*?<\/script>)/.exec(p) || [, ''])[1];
-    owin('promocje-pizza/index.html', czysc(srodek(p, /<main class="wrap">([\s\S]*?)<\/main>/)) + '\n' + skr, 'pizza?', 'pzpage');
+    owin('promocje-pizza/index.html', czysc(srodek(p, /<main class="wrap">([\s\S]*?)<\/main>/)) + '\n' + skr, 'pizza?', 'pzpage', 'promocje-pizza/index.html', '', [['Okazje', '/okazje/'], ['Promocje na pizzę dziś']], 'oka');
   }
-  [['prywatnosc/index.html', 'strony_zrodlo/prywatnosc.html'], ['regulamin/index.html', 'strony_zrodlo/regulamin.html']].forEach(([f, zr]) => owin(f, czysc(srodek(fs.readFileSync(zr, 'utf8'), /<main class="paper doc">([\s\S]*?)<\/main>/)), 'codzienne życie?', 'doc', zr));
+  [['prywatnosc/index.html', 'strony_zrodlo/prywatnosc.html'], ['regulamin/index.html', 'strony_zrodlo/regulamin.html']].forEach(([f, zr]) => owin(f, czysc(srodek(fs.readFileSync(zr, 'utf8'), /<main class="paper doc">([\s\S]*?)<\/main>/)), 'codzienne życie?', 'doc', zr, '', [[/^prywat/.test(f) ? 'Prywatność' : 'Regulamin']]));
   {   // N165: porównywarka abonamentów – dane i działanie bez zmian (abonamenty.js), nowy wygląd
     const a = fs.readFileSync('abonamenty/index.html', 'utf8');
-    owin('abonamenty/index.html', czysc(srodek(a, /<main class="wrap">([\s\S]*?)<\/main>/)), 'abonament?', 'cmp dz-abonamenty', 'abonamenty/index.html', `<script src="/abonamenty.js?v=${VER.ab}"></script>`);
+    owin('abonamenty/index.html', czysc(srodek(a, /<main class="wrap">([\s\S]*?)<\/main>/)), 'abonament?', 'cmp dz-abonamenty', 'abonamenty/index.html', `<script src="/abonamenty.js?v=${VER.ab}"></script>`, [['Kalkulatory', '/kalkulatory/'], ['Abonamenty i serwisy', '/kategoria/abonamenty-i-serwisy/'], ['Porównywarka abonamentów']], 'kalk');
   }
-  owin('404.html', czysc(srodek(fs.readFileSync('404.html', 'utf8'), /<main class="wrap">([\s\S]*?)<\/main>/)).replace(/<mark>|<\/mark>/g, ''), 'codzienne życie?');
+  owin('404.html', czysc(srodek(fs.readFileSync('404.html', 'utf8'), /<main class="wrap">([\s\S]*?)<\/main>/)).replace(/<mark>|<\/mark>/g, ''), 'codzienne życie?', '', '404.html', '', [['Nie ma takiej strony']]);
   // ---- N181: /odcinki/ – wszystkie OPUBLIKOWANE odcinki (rosnąco). Statyczna lista budowana przy każdym buildzie (codziennie ok. 6:00):
   //      pozycja trafia do HTML dopiero, gdy minęła data i godzina publikacji (pa) i jest film (yt). Zaplanowane odcinki nie występują
   //      ani na liście, ani w kodzie tej strony (strona nie ładuje dane.js ani app.js).
@@ -911,9 +943,9 @@ ${analityka}
     const opis = `Wszystkie odcinki „Ile naprawdę” po kolei od #1: ${lista.length} krótkich filmów z rachunkiem i kalkulator do każdego. Ze wzorem i źródłem.`;
     zapisz(cel('odcinki/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/odcinki/' })) + `
 <body class="dz-zakupy odcinki" data-baza="${BAZA}">
-${banerPremium({ k: true, stop: 'wszystkie odcinki?', baza: BAZA })}
+${banerPremium({ staly: ['Filmy', 'po kolei'], baza: BAZA })}
 <main class="col nad szeroka">
-<section class="card oc-glowa"><h1>Wszystkie odcinki</h1><p class="oc-lead">${lista.length ? `Opublikowane odcinki po kolei, od #1 do #${lista[lista.length - 1].nr}. ` : ''}Kliknij kartę, żeby przeliczyć na swoje liczby, albo obejrzyj film.</p></section>
+<section class="card oc-glowa">${okruszki([['Odcinki']], BAZA)}<h1>Wszystkie odcinki</h1><p class="oc-lead">${lista.length ? `Opublikowane odcinki po kolei, od #1 do #${lista[lista.length - 1].nr}. ` : ''}Kliknij kartę, żeby przeliczyć na swoje liczby, albo obejrzyj film.</p></section>
 <section class="oc-lista" aria-label="Lista odcinków">
 ${lista.map(karta).join('\n')}
 </section>
@@ -936,7 +968,7 @@ ${analityka}
  <div class="rk-g">${N214.ikona(p.ik, 'tik rk-i')}<div class="rk-tt"><h2 class="rk-t">${wGrupie ? '' : `<span class="rk-n">${++nr}.</span> `}${esc(p.t)}</h2><p class="rk-kw"><b>${N214.kwota(p.kw)}</b> <small>na rok</small></p></div></div>
  <p class="rk-z">${esc(p.zal)}</p>
  <p class="rk-p">Przykład: ${esc(p.prz)}</p>
- <p class="rk-l"><a href="${BAZA}${p.url}">${N214.ikona('calculator', 'tik m')}Kalkulator</a>${filmL(p)}<button type="button" class="rk-obr">${N214.ikona('share', 'tik m')}Wyślij jako obrazek</button></p>
+ <p class="rk-l"><a href="${BAZA}${p.url}">${N214.ikona('calculator', 'tik m')}Kalkulator</a>${filmL(p)}${udostepnij('class="rk-obr"', 'class="zap-obr rk-zap"')}</p>
  <p class="msg rk-omsg" role="status"></p>
  <div class="rk-m"><button type="button" class="mo dod" aria-pressed="false" aria-label="Dodaj do mojej listy: ${esc(p.t)}"><span class="mo-off">☆ Dodaj</span><span class="mo-on">★ Dodane</span></button></div>
 </li>`;
@@ -947,7 +979,7 @@ ${analityka}
       byly.add(p.g);
       return `<li class="rk-grp"><p class="rk-gh"><span class="rk-n">${++nr}.</span> Dwa sposoby na to samo – wybierz jeden:</p><ol class="rk-l2">${grupy[p.g].map(x => poz(x, true)).join('\n')}</ol></li>`;
     }).join('\n');
-    // N233: obrazek porady (obrazek.js → zPorady): pytanie kalkulatora (H1) i krótki adres /N (jak „Wyślij jako obrazek” w kalkulatorze)
+    // N233: obrazek porady (obrazek.js → zPorady): pytanie kalkulatora (H1) i krótki adres /N (jak „Udostępnij” w kalkulatorze)
     const scK = id => { const e = ODCINKI.filter(o => o.id === id && !o.plan && !o.href).sort((a, b) => (a.params ? 1 : 0) - (b.params ? 1 : 0) || b.nr - a.nr)[0]; return e ? '/' + e.nr : '/kalkulatory/' + id + '/'; };
     const pytK = id => { const c = I.KALK.find(k => k.id === id); return c ? (c.h1 || c.st || c.t) : ''; };
     const dane = JSON.stringify({ d: dzisB, p: R.map(p => ({ id: p.id, t: p.t, kw: p.kw, g: p.g || null, k: p.k, nr: p.nr, pyt: pytK(p.k), sc: scK(p.k) })) });
@@ -958,9 +990,9 @@ ${analityka}
     const opis = `Ranking ${R.length} porad z filmów „Ile naprawdę”: ile zł na rok daje każda, na prawdziwym przykładzie. Dodaj porady dla siebie – pokażemy, ile zaoszczędzisz w rok.`;
     zapisz(cel('oszczednosci/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/oszczednosci/' })) + `
 <body class="dz-zakupy rkpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Ranking', 'oszczędności'], baza: BAZA })}
+${banerPremium({ staly: ['Ranking', 'oszczędności'], baza: BAZA, menu: 'osz' })}
 <main class="col nad">
-<section class="card rk-glowa"><h1>Ile możesz <mark>zaoszczędzić</mark> w rok?</h1>
+<section class="card rk-glowa">${okruszki([['Oszczędności']], BAZA)}<h1>Ile możesz <mark>zaoszczędzić</mark> w rok?</h1>
 <p class="pyt">Dodaj porady dla siebie – pokażemy, ile zaoszczędzisz w rok.</p>
 <p class="rk-fw"><button type="button" class="filtr" id="rk-filtr" aria-pressed="false" hidden>★ Moja lista</button></p>
 <p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Wpisz swoje rachunki – sprawdzimy, gdzie przepłacasz →</a></p></section>
@@ -998,12 +1030,12 @@ ${analityka}
       { '@type': 'FAQPage', mainEntity: T.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
     zapisz(cel('moje-rachunki/index.html'), glowa(head({ title: tytul, desc: T.opis, canonical: url, ld })) + `
 <body class="dz-zakupy rkpage mrpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Moje', 'rachunki'], baza: BAZA })}
+${banerPremium({ staly: ['Moje', 'rachunki'], baza: BAZA, menu: 'rach' })}
 <main class="col nad">
-<section class="card rk-glowa mr-glowa" id="mr-glowa" aria-labelledby="h1"><h1 id="h1">Ile <mark>przepłacasz</mark> za rachunki?</h1>
+<section class="card rk-glowa mr-glowa" id="mr-glowa" aria-labelledby="h1">${okruszki([['Moje rachunki']], BAZA)}<h1 id="h1">Ile <mark>przepłacasz</mark> za rachunki?</h1>
 <p class="pyt">Zaznacz, co płacisz, i wpisz jedną kwotę. Pokażemy, gdzie możesz płacić mniej.</p>
 <div class="mr-wynik" id="mr-wynik" aria-live="polite" hidden><p class="mr-zd" id="mr-zd"></p><p class="mr-zp" id="mr-zp"></p>
-<div class="akcje mr-akcje"><button class="rst2 obr" id="mr-obr" type="button">Wyślij jako obrazek</button><p class="msg" id="mr-omsg" role="status"></p></div></div>
+<div class="akcje mr-akcje">${udostepnij('class="obr" id="mr-obr"', 'class="zap-obr" id="mr-zap"')}<p class="msg" id="mr-omsg" role="status"></p></div></div>
 <div class="mr-powrot" id="mr-powrot" hidden></div></section>
 <section class="card mr-wyb" id="mr-wyb" aria-labelledby="hwy" hidden><h2 id="hwy">Co płacisz?</h2>
 <div class="mr-kafle">${T.kafle}</div></section>
@@ -1054,7 +1086,7 @@ ${analityka}
  <p class="ok-w"><b>Do kiedy:</b> ${o.do ? N214.dataPL(o.do) : 'strona nie podaje terminu'}</p>
  ${o.war ? `<p class="ok-w"><b>Warunek:</b> ${esc(o.war)}</p>` : ''}
  <p class="rk-p">Źródło: ${zrodlo(o)}, sprawdzone ${N214.dataPL(o.zrd)}.</p>
- <div class="ok-b"><a class="cta ok-ics" href="/okazje/przypomnij/${o.id}.ics" download="${o.id}.ics" data-t="${esc(o.t)}">${N214.ikona('bell', 'tik m')}Przypomnij mi</a><button class="rst2 obr ok-obr" type="button">Wyślij jako obrazek</button><p class="msg ok-msg" role="status"></p></div>
+ <div class="ok-b"><a class="cta ok-ics" href="/okazje/przypomnij/${o.id}.ics" download="${o.id}.ics" data-t="${esc(o.t)}">${N214.ikona('bell', 'tik m')}Przypomnij mi</a>${udostepnij('class="obr ok-obr"', 'class="zap-obr ok-zap"')}<p class="msg ok-msg" role="status"></p></div>
  <p class="rk-p ok-pd" data-dzis="${dzisB}">${o.termin ? `Przypomnimy ${N214.dataPL(przyp)}, przed terminem wpłaty.` : `Zaczniesz dziś? Przypomnimy ${N214.dataPL(przyp)}, 3 dni przed końcem ${o.cena > 0 ? 'okresu promocyjnego' : 'darmowego okresu'}.`}</p>
  <p class="rk-l">${o.k ? `<a href="${BAZA}/kalkulatory/${o.k}/">${N214.ikona('calculator', 'tik m')}Kalkulator</a>` : ''}${film}</p>
 </article>`;
@@ -1064,12 +1096,13 @@ ${analityka}
     const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0, zysk: o.zysk, dla: o.dla || '' })));   // N233: zysk, dla – obrazek
     zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/' })) + `
 <body class="dz-abonamenty okpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA })}
+${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA, menu: 'oka' })}
 <main class="col nad">
-<section class="card rk-glowa"><h1>Dobre okazje <mark>teraz</mark></h1>
+<section class="card rk-glowa">${okruszki([['Okazje']], BAZA)}<h1>Dobre okazje <mark>teraz</mark></h1>
 <p class="pyt">Ile naprawdę zostaje w kieszeni, dla kogo i do kiedy. Zrezygnować możesz w każdej chwili.</p></section>
 ${OK.map(karta).join('\n')}
 <section class="card" id="ok-0"${OK.length ? ' hidden' : ''}><p class="pyt">Teraz nie mamy sprawdzonej okazji. Nowe dodajemy w piątki.</p></section>
+<section class="card" aria-labelledby="hcp"><h2 id="hcp">Promocje sprawdzane codziennie</h2><div class="kt-grid">${STR.filter(x => x.dzial === 'okazje').map(kafelekStrony).join('')}</div></section>
 <section class="card"><p class="pyt rk-st">Nowe okazje dodajemy w piątki, razem z filmem z serii „Dobra okazja”. Oferta po terminie sama znika. Kwota „w kieszeni” to cena zwykła za okres promocji minus cena promocyjna. Bez linków partnerskich. Warunki mogą się zmienić – przed zapisem sprawdź na stronie usługi. To nie jest porada.</p></section>
 ${stopkaN}
 </main>
@@ -1081,9 +1114,9 @@ document.querySelectorAll('.ok').forEach(function(a){var d=a.dataset.do;if(d&&d<
  var b=a.querySelector('.ok-ics');if(b)b.addEventListener('click',function(e){if(p&&p.dataset.dzis===dz)return;var o=D.filter(function(x){return x.id===a.dataset.id})[0];if(!o)return;e.preventDefault();
   var u=URL.createObjectURL(new Blob([icsTekst(o,dz,new Date())],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download=o.id+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)})});
 var z=document.getElementById('ok-0');if(z)z.hidden=n>0;
-// N233: „Wyślij jako obrazek” – obrazek rysuje przeglądarka (obrazek.js), nic nie wysyłamy; w wiadomości tylko adres /okazje/?z=obraz
-document.querySelectorAll('.ok-obr').forEach(function(b){b.addEventListener('click',function(){var a=b.closest('.ok'),o=D.filter(function(x){return x.id===a.dataset.id})[0];if(!o||!window.ILE_OBRAZ)return;
- window.ILE_OBRAZ.wyslij(window.ILE_OBRAZ.zOkazji(o),{msg:a.querySelector('.ok-msg'),tekst:'Dobra okazja:'})})})})()</script>
+// N233/N234: „Udostępnij” – obrazek rysuje przeglądarka (obrazek.js), nic nie wysyłamy; w wiadomości tylko adres /okazje/?z=obraz; „Zapisz obrazek w telefonie” = sam PNG
+document.querySelectorAll('.ok-obr,.ok-zap').forEach(function(b){b.addEventListener('click',function(){var a=b.closest('.ok'),o=D.filter(function(x){return x.id===a.dataset.id})[0];if(!o||!window.ILE_OBRAZ)return;
+ var d=window.ILE_OBRAZ.zOkazji(o),m={msg:a.querySelector('.ok-msg'),tekst:'Dobra okazja:'};if(b.classList.contains('ok-zap'))window.ILE_OBRAZ.zapisz(d,m);else window.ILE_OBRAZ.wyslij(d,m)})})})()</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
 ${analityka}
 </body>
@@ -1097,9 +1130,9 @@ ${analityka}
     const opis = 'Ceny prądu, paliw, abonamentów i serwisów, które sprawdzamy codziennie i co tydzień: co potaniało, co podrożało i ile to zł dla Ciebie. Ze źródłem i datą.';
     zapisz(cel('ceny/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/ceny/' })) + `
 <body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA })}
+${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
-<section class="card rk-glowa"><h1>Co potaniało, co <mark>podrożało</mark>?</h1>
+<section class="card rk-glowa">${okruszki([['Ceny dziś']], BAZA)}<h1>Co potaniało, co <mark>podrożało</mark>?</h1>
 <p class="pyt">Ceny, które sprawdzamy codziennie i co tydzień. Każda zmiana przeliczona na złotówki.</p></section>
 ${SC.trescCeny(CENY.P, CENY_D.grupy, DZIS_C, BAZA, tyg)}
 <section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p>
@@ -1130,9 +1163,9 @@ ${analityka}
       const g = glowa(head({ title: tytul, desc: opis.slice(0, 155), canonical: `${ORIGIN}/tydzien/${Z.data}/`, robots: Z.probny ? 'noindex' : null }));
       zapisz(cel(`tydzien/${Z.data}/index.html`), g + `
 <body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Tygodnik', `${+Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}`], baza: BAZA })}
+${banerPremium({ staly: ['Tygodnik', `${+Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}`], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
-${SC.trescTydzien(Z, BAZA)}
+${SC.trescTydzien(Z, BAZA, okruszki([['Ceny dziś', '/ceny/'], ['Tygodnik', '/tydzien/'], [`${+Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}.${Z.data.slice(0, 4)}`]], BAZA))}
 ${stopkaN}
 </main>
 ${analityka}
@@ -1143,9 +1176,9 @@ ${analityka}
     TYG_LISTA = lista;
     zapisz(cel('tydzien/index.html'), glowa(head({ title: 'Tygodnik: co potaniało, co podrożało – archiwum | Ile Naprawdę', desc: 'Tygodnik „Ile naprawdę” co niedzielę: 5 zmian cen z tygodnia przeliczonych na złotówki, jedna dobra okazja i jedna porada. Wszystkie wydania.', canonical: ORIGIN + '/tydzien/', robots: lista.some(Z => !Z.probny) ? null : 'noindex' })) + `
 <body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Tygodnik', 'co niedzielę'], baza: BAZA })}
+${banerPremium({ staly: ['Tygodnik', 'co niedzielę'], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
-${SC.trescArchiwum(lista, BAZA)}
+${SC.trescArchiwum(lista, BAZA, okruszki([['Ceny dziś', '/ceny/'], ['Tygodnik']], BAZA))}
 ${stopkaN}
 </main>
 ${analityka}

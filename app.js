@@ -179,11 +179,14 @@ function kalk(c){
  fetch('/dane/ceny_sprawdzone.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{const d=j&&j[c.id],e=$('csd');if(e&&/^\d{4}-\d{2}-\d{2}$/.test(d||'')){e.textContent='Ceny sprawdzone: '+d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4);e.hidden=false}}).catch(()=>{});
  function link(){const q=new URLSearchParams();c.in.forEach(x=>{const e=$('f_'+x.id);q.set(x.id,x.chk?(e.checked?'1':'0'):e.value.trim())});if(c.lista)q.set('k',c.zS(items));return location.origin+(window.__p0?window.__p0.split('?')[0].split('#')[0]:location.pathname)+'?'+q.toString()}
  const msg=$('msg');
- // N229: „Wyślij jako obrazek” (obrazek.js) – obrazek z wynikiem powstaje w przeglądarce, niczego nie wysyłamy. Kwoty użytkownika są TYLKO na obrazku:
- // wiadomość to „Sprawdź swoje:” + krótki adres z ?z=obraz (bez liczb). Na #53 napis przycisku zostaje „Wyślij komuś, kto pali” (c.ud.l).
+ // N229: „Udostępnij” (N234; dawniej „Wyślij jako obrazek”, obrazek.js) – obrazek z wynikiem powstaje w przeglądarce, niczego nie wysyłamy. Kwoty użytkownika są TYLKO na obrazku:
+ // wiadomość to „Sprawdź swoje:” + krótki adres z ?z=obraz (bez liczb). Na #53 napis przycisku „Udostępnij komuś, kto pali” (c.ud.l).
  if(window.ILE_OBRAZ)$('share').onclick=()=>{const w=wartosci();if(w.bad){msg.textContent='Popraw liczby – wtedy zrobię obrazek.';return}
   const r=c.f(w.v),h=$('h1');window.ILE_OBRAZ.wyslij(window.ILE_OBRAZ.zKalkulatora(c,r,w.v,h?h.textContent.trim():''),{msg})};
- else $('share').onclick=async()=>{const u=link();let tx='';   // N221b: c.ud.t(r,v) = gotowe zdanie z kwotą z liczb użytkownika (np. „Wyślij komuś, kto pali”)
+ // N234: „Zapisz obrazek w telefonie” pod „Udostępnij” – sam plik PNG
+ if(window.ILE_OBRAZ&&$('share-zap'))$('share-zap').onclick=()=>{const w=wartosci();if(w.bad){msg.textContent='Popraw liczby – wtedy zrobię obrazek.';return}
+  const r=c.f(w.v),h=$('h1');window.ILE_OBRAZ.zapisz(window.ILE_OBRAZ.zKalkulatora(c,r,w.v,h?h.textContent.trim():''),{msg})};
+ else $('share').onclick=async()=>{const u=link();let tx='';   // N221b: c.ud.t(r,v) = gotowe zdanie z kwotą z liczb użytkownika (np. „Udostępnij komuś, kto pali”)
   try{if(c.ud&&c.ud.t){const w=wartosci();if(!w.bad)tx=String(c.ud.t(c.f(w.v),w.v)||'')}}catch(e){tx=''}
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share(tx?{title:c.t+' – Ile Naprawdę',text:tx,url:u}:{title:c.t+' – Ile Naprawdę',url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
   const sk=tx?tx+' '+u:u;

@@ -1,0 +1,35 @@
+{
+ "_info": "N234: mapa strony dla automatu (node test_porzadek.js). Każda strona HTML należy do DOKŁADNIE jednego działu (wzór adresu); przekierowania (stare adresy) – lista „przekierowania”; „zamiary” = test „gdzie kliknę?” na stronie głównej (cel osiągalny w ≤ max kliknięć). Opis dla ludzi: fabryka docs/MAPA_STRONY.md. Nowa strona = najpierw wpis tutaj (dział) i w MAPA_STRONY.md, potem budowa.",
+ "dzialy": [
+  { "id": "start", "nazwa": "Start", "po_co": "Strona główna: wyszukiwarka, sezon, 4 działy, kategorie, nowe odcinki.", "strony": ["^/$"] },
+  { "id": "sprawdz", "nazwa": "Sprawdź swoje", "po_co": "Policz swój koszt: kalkulatory w 9 kategoriach i Moje rachunki.", "menu": ["/kalkulatory/", "/moje-rachunki/"],
+    "strony": ["^/kalkulatory/$", "^/kategoria/[a-z0-9-]+/$", "^/kalkulatory/[a-z0-9-]+/$", "^/abonamenty/$", "^/moje-rachunki/$"] },
+  { "id": "oszczedzaj", "nazwa": "Oszczędzaj", "po_co": "Na czym zaoszczędzisz (ranking porad) i dobre okazje teraz.", "menu": ["/oszczednosci/", "/okazje/"],
+    "strony": ["^/oszczednosci/$", "^/okazje/$", "^/promocje-pizza/$"] },
+  { "id": "ceny", "nazwa": "Ceny", "po_co": "Co potaniało, co podrożało – codziennie (Ceny dziś) i co niedzielę (Tygodnik).", "menu": ["/ceny/"],
+    "strony": ["^/ceny/$", "^/tydzien/$", "^/tydzien/\\d{4}-\\d{2}-\\d{2}/$"] },
+  { "id": "odcinki", "nazwa": "Odcinki", "po_co": "Wszystkie filmy po kolei, każdy z kalkulatorem.", "strony": ["^/odcinki/$"] },
+  { "id": "info", "nazwa": "Informacje", "po_co": "Prywatność i regulamin (stopka).", "strony": ["^/prywatnosc/$", "^/regulamin/$", "^/404\\.html$"] }
+ ],
+ "przekierowania": [
+  { "wzor": "^/\\d+/$", "po_co": "krótki adres odcinka /N (z filmów) → kalkulator z ?z=film" },
+  { "wzor": "^/abonament/$", "po_co": "stary krótki adres → /abonamenty/" },
+  { "wzor": "^/kategoria/$", "po_co": "→ /kalkulatory/" },
+  { "wzor": "^/(prywatnosc|regulamin)\\.html$", "po_co": "stare adresy dokumentów → /prywatnosc/, /regulamin/" },
+  { "wzor": "^/proba/", "po_co": "adresy próby nowego wyglądu (N161–N167) → prawdziwe adresy" },
+  { "wzor": "^/panel/$", "po_co": "prywatny panel (Worker), noindex" }
+ ],
+ "pomin": ["^/google[0-9a-f]+\\.html$"],
+ "zamiary": [
+  { "zamiar": "Ile płacę za prąd?", "cel": "/kalkulatory/czajnik/", "max": 2, "droga": "Kalkulatory › Prąd › kalkulator (albo wyszukiwarka)" },
+  { "zamiar": "Ile płacę za ogrzewanie?", "cel": "/kalkulatory/ogrzewanie/", "max": 2, "droga": "Kalkulatory › Ogrzewanie i dom › kalkulator" },
+  { "zamiar": "Ile płacę za telefon?", "cel": "/abonamenty/", "max": 2, "droga": "Kalkulatory › Abonamenty i serwisy › Porównywarka abonamentów" },
+  { "zamiar": "Gdzie przepłacam?", "cel": "/moje-rachunki/", "max": 1, "droga": "kafelek Moje rachunki" },
+  { "zamiar": "Na czym mogę zaoszczędzić?", "cel": "/oszczednosci/", "max": 1, "droga": "kafelek Oszczędności" },
+  { "zamiar": "Jakie są teraz promocje?", "cel": "/okazje/", "max": 1, "droga": "kafelek Okazje" },
+  { "zamiar": "Co podrożało, ile kosztuje paliwo?", "cel": "/ceny/", "max": 1, "droga": "kafelek Ceny dziś" },
+  { "zamiar": "Widziałem film, chcę kalkulator z filmu", "cel": "/odcinki/", "max": 1, "droga": "Nowe odcinki › Wszystkie odcinki (albo numer filmu w wyszukiwarce)" },
+  { "zamiar": "PIT", "cel": "/kalkulatory/ulga-na-dziecko/", "max": 2, "droga": "blok sezonu (gdy trwa) albo Kalkulatory › Pensja i podatki" },
+  { "zamiar": "Święta", "cel": "/kalkulatory/wigilia/", "max": 2, "droga": "blok sezonu (gdy trwa) albo Kalkulatory › Święta i okazje" }
+ ]
+}

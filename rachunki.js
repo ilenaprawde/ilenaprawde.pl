@@ -148,7 +148,7 @@
       } else if (ps.n.dobrze && !ps.n.sprawdz && !ps.n.info) { box.className = 'mr-wynik ok'; zd.textContent = 'Płacisz dobrze, nic nie zmieniaj.'; }
       else { box.className = 'mr-wynik ok'; zd.textContent = 'Pewnej oszczędności tu nie widzimy.'; zp.textContent = 'Zobacz niżej, co warto sprawdzić.'; }
     }
-    // N229: dane obrazka „Wyślij jako obrazek” – suma + rada pozycji, która daje najwięcej; kwoty tylko na obrazku (link bez liczb, ?z=obraz)
+    // N229: dane obrazka „Udostępnij” (N234; dawniej „Wyślij jako obrazek”) – suma + rada pozycji, która daje najwięcej; kwoty tylko na obrazku (link bez liczb, ?z=obraz)
     var top = W.filter(function (w) { return w.stan === 'rada'; }).sort(function (a, b) { return b.kw - a.kw; })[0], h1 = $('h1');
     stan.obraz = W.length && root.ILE_OBRAZ ? {
       pyt: h1 ? h1.textContent.trim() : 'Ile przepłacasz za rachunki?', a: ps.suma > 0 ? 'Możesz zaoszczędzić ok.' : '', k: ps.suma > 0 ? zl(ps.suma) : null,
@@ -156,6 +156,7 @@
       adres: 'ilenaprawde.pl/moje-rachunki', link: root.ILE_OBRAZ.link('/moje-rachunki/'), plik: 'ile-naprawde-moje-rachunki.png'
     } : null;
     if ($('mr-obr')) $('mr-obr').hidden = !stan.obraz;
+    if ($('mr-zap')) $('mr-zap').hidden = !stan.obraz;   // N234: „Zapisz obrazek w telefonie”
     stan.bar = ps.suma > 0; bar.hidden = !(stan.bar && !stan.widac); $('mr-bs').textContent = zl(ps.suma);
     $('mr-zapis').hidden = !(Object.keys(wyb).some(function (k) { return wyb[k]; }) || zapisane);
   }
@@ -194,6 +195,7 @@
   if (zapisane && !$('mr-powrot').hidden) { var lc = el('a', null, 'Wszystkie ceny dziś →'); lc.href = (D.b || '') + '/ceny/'; var pc = el('p', 'mr-wt'); pc.appendChild(lc); $('mr-powrot').appendChild(pc); }
 
   if ($('mr-obr')) $('mr-obr').addEventListener('click', function () { if (stan.obraz) root.ILE_OBRAZ.wyslij(stan.obraz, { msg: $('mr-omsg') }); });
+  if ($('mr-zap')) $('mr-zap').addEventListener('click', function () { if (stan.obraz) root.ILE_OBRAZ.zapisz(stan.obraz, { msg: $('mr-omsg') }); });
   $('mr-zap').addEventListener('click', function () {
     if (!Object.keys(stan.r).length) { msg('Najpierw wpisz choć jedną kwotę.'); return; }
     try {

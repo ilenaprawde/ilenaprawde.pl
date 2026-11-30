@@ -10,12 +10,13 @@
   var D; try { D = JSON.parse(el.textContent); } catch (e) { return; }
   var KLUCZ = 'ile_lista_v1', STARY = 'ile_moje_v1', $ = function (id) { return document.getElementById(id); };
   var KW = {}, G = {}; D.p.forEach(function (p) { KW[p.id] = p.kw; G[p.id] = p.g; });
-  // N233: „Wyślij jako obrazek” przy poradzie – obrazek jak z kalkulatora (obrazek.js, zPorady); nic nie wysyłamy, w wiadomości tylko krótki adres z ?z=obraz
+  // N233/N234: „Udostępnij” przy poradzie – obrazek jak z kalkulatora (obrazek.js, zPorady); nic nie wysyłamy, w wiadomości tylko krótki adres z ?z=obraz;
+  // „Zapisz obrazek w telefonie” (.rk-zap) = sam plik PNG
   var P = {}; D.p.forEach(function (p) { P[p.id] = p; });
-  document.querySelectorAll('.rk-obr').forEach(function (b) {
+  document.querySelectorAll('.rk-obr,.rk-zap').forEach(function (b) {
     b.addEventListener('click', function () {
       var li = b.closest('.rk'), p = li && P[li.dataset.id]; if (!p || !window.ILE_OBRAZ) return;
-      window.ILE_OBRAZ.wyslij(window.ILE_OBRAZ.zPorady(p), { msg: li.querySelector('.rk-omsg') });
+      window.ILE_OBRAZ[b.classList.contains('rk-zap') ? 'zapisz' : 'wyslij'](window.ILE_OBRAZ.zPorady(p), { msg: li.querySelector('.rk-omsg') });
     });
   });
   var lista = {}, filtr = false;   // id → true (dodane)

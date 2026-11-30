@@ -1,0 +1,157 @@
+#!/usr/bin/env node
+// Ile Naprawdę – kontrola porządku strony (N234). Uruchom po budowie:  node test_porzadek.js [--cicho] [--tabela]
+// Czyta WYNIK budowy (pliki HTML, sitemap.xml) i mapę działów mapa_strony.json – niczego nie zmienia, bez sieci.
+// BŁĄD (kod wyjścia 1):
+//  • strona bez działu w mapa_strony.json (albo w dwóch), przekierowanie spoza listy „przekierowania”, przekierowanie na nieistniejący adres;
+//  • martwy link wewnętrzny; strona z sitemap bez wejścia z nawigacji (główna, menu, strony działów, kategorie) albo dalej niż 3 kliknięcia od głównej;
+//  • strona-sierota (do indeksu, a żadna inna strona do niej nie linkuje);
+//  • menu: inne na którejś podstronie (pozycje, kolejność, nazwy), > 5 pozycji, brak menu na podstronie, menu na głównej;
+//  • stopka: inna na którejś stronie (także na głównej);
+//  • okruszki: brak na podstronie, nie zaczynają się od „Start” (/), ostatnia pozycja nie jest bieżącą stroną;
+//  • tytuł strony dwa razy (baner = H1);
+//  • strona główna: ten sam link więcej niż raz, zamiar z mapa_strony.json → zamiary dalej niż „max” kliknięć.
+// Opis: fabryka docs/MAPA_STRONY.md, docs/OPERACJE.md → „Porządek strony”.
+'use strict';
+const fs = require('fs'), path = require('path');
+const arg = process.argv.slice(2), CICHO = arg.includes('--cicho'), TABELA = arg.includes('--tabela');
+const ORIGIN = 'https://ilenaprawde.pl';
+const MAPA = JSON.parse(fs.readFileSync('mapa_strony.json', 'utf8'));
+const bledy = [], uwagi = [];
+const blad = (u, t) => bledy.push(`${u}  ${t}`), uwaga = (u, t) => uwagi.push(`${u}  ${t}`);
+const odk = s => String(s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+const tekst = h => odk(String(h).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const norm = t => t.toLowerCase().replace(/[^a-ząćęłńóśźż0-9]+/g, ' ').trim();
+
+// ---------- pliki → adresy ----------
+const POMIN_K = new Set(['.git', '.github', 'node_modules', 'strony_zrodlo', 'fonts', 'img', 'thumbs', 'dane']);
+const strony = {};
+(function idz(kat) {
+  for (const e of fs.readdirSync(kat, { withFileTypes: true })) {
+    if (e.isDirectory()) { if (!POMIN_K.has(e.name)) idz(path.join(kat, e.name)); continue; }
+    if (!e.name.endsWith('.html')) continue;
+    const p = path.join(kat, e.name).replace(/\\/g, '/').replace(/^\.\//, '');
+    const u = '/' + (e.name === 'index.html' ? p.slice(0, -10) : p);
+    strony[u === '/index.html' ? '/' : u] = { plik: p };
+  }
+})('.');
+const istnieje = u => { const p = decodeURI(u.split(/[?#]/)[0]); if (p.endsWith('/')) return !!strony[p] || fs.existsSync('.' + p + 'index.html'); return fs.existsSync('.' + p) || !!strony[p + '/']; };
+const pasuje = (u, wz) => wz.some(w => new RegExp(w).test(u));
+const pomin = u => pasuje(u, MAPA.pomin || []);
+
+for (const [u, s] of Object.entries(strony)) {
+  const h = fs.readFileSync(s.plik, 'utf8');
+  s.h = h;
+  s.przekier = /http-equiv="refresh"/.test(h);
+  s.noindex = /<meta name="robots" content="[^"]*noindex/.test(h);
+  s.cel = s.przekier ? ((/http-equiv="refresh" content="0;\s*url=([^"]+)"/.exec(h) || [])[1] || null) : null;
+  const body = (/<body[^>]*>([\s\S]*)<\/body>/.exec(h) || [, ''])[1];
+  s.body = body;
+  s.linkiPelne = [...body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => odk(m[1]));
+  s.linki = [...new Set(s.linkiPelne.filter(x => x.startsWith('/') && !x.startsWith('//')).map(x => x.split(/[?#]/)[0]))];
+  s.menu = (/<nav class="pmenu"[^>]*>([\s\S]*?)<\/nav>/.exec(body) || [])[1] || null;
+  s.stopka = ((/<footer class="pstop">[\s\S]*?<\/footer>/.exec(body) || [''])[0] + ((/<p class="stopka">[\s\S]*?<\/p>/.exec(body) || [''])[0]));
+  s.okr = (/<nav class="okr"[^>]*>([\s\S]*?)<\/nav>/.exec(body) || [])[1] || null;
+  s.h1 = [...body.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map(m => tekst(m[1]));
+  s.baner = tekst((/<p class="bh1">([\s\S]*?)<\/p>/.exec(body) || [, ''])[1]);
+}
+let mapaSt = [];
+try { mapaSt = [...fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].slice(ORIGIN.length)); } catch (e) { blad('/sitemap.xml', 'brak pliku'); }
+const tresc = Object.keys(strony).filter(u => !strony[u].przekier && !pomin(u));   // strony z treścią
+const podstrony = tresc.filter(u => u !== '/');
+
+// ---------- 1. każda strona w jednym dziale; przekierowania tylko z listy, cel istnieje ----------
+const dzialStrony = {};
+for (const u of tresc) {
+  const d = MAPA.dzialy.filter(x => pasuje(u, x.strony));
+  if (d.length !== 1) blad(u, d.length ? `strona w ${d.length} działach: ${d.map(x => x.id).join(', ')}` : 'strona bez działu w mapa_strony.json (dopisz dział, potem MAPA_STRONY.md w fabryce)');
+  else dzialStrony[u] = d[0].id;
+}
+for (const [u, s] of Object.entries(strony)) if (s.przekier) {
+  if (!pasuje(u, MAPA.przekierowania.map(p => p.wzor))) blad(u, 'przekierowanie spoza listy „przekierowania” w mapa_strony.json');
+  if (!s.noindex) blad(u, 'przekierowanie bez noindex');
+  if (s.cel && s.cel.startsWith('/') && !istnieje(s.cel)) blad(u, `przekierowanie na nieistniejący adres ${s.cel}`);
+}
+
+// ---------- 2. martwe linki ----------
+for (const [u, s] of Object.entries(strony)) s.linki.forEach(l => { if (!istnieje(l)) blad(u, `martwy link: ${l}`); });
+
+// ---------- 3. menu: jedno, takie samo na każdej podstronie, ≤ 5 pozycji; na głównej nie ma ----------
+const menuNorm = m => m.replace(/ aria-current="page"/g, '');
+const wzorMenu = strony['/kalkulatory/'] && strony['/kalkulatory/'].menu;
+if (!wzorMenu) blad('/kalkulatory/', 'brak menu (wzór do porównania)');
+else {
+  const poz = [...wzorMenu.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<span>([^<]+)<\/span><\/a>/g)].map(m => [m[1], odk(m[2])]);
+  if (poz.length > 5) blad('menu', `${poz.length} pozycji (max 5 na telefonie)`);
+  MENU = poz;
+  for (const u of podstrony) {
+    const s = strony[u];
+    if (!s.menu) { blad(u, 'brak menu na podstronie'); continue; }
+    if (menuNorm(s.menu) !== menuNorm(wzorMenu)) blad(u, 'menu inne niż na pozostałych stronach (pozycje/kolejność/nazwy)');
+    if ((s.menu.match(/aria-current="page"/g) || []).length > 1) blad(u, 'menu: więcej niż jedna aktywna pozycja');
+  }
+  if (strony['/'] && strony['/'].menu) blad('/', 'menu na stronie głównej – tam są kafelki działów (link najwyżej raz)');
+}
+var MENU;
+
+// ---------- 4. stopka: identyczna na każdej stronie (z główną) ----------
+const stopkaW = strony['/'] && strony['/'].stopka;
+if (!stopkaW) blad('/', 'brak stopki');
+for (const u of tresc) if (strony[u].stopka !== stopkaW) blad(u, 'stopka inna niż na stronie głównej');
+
+// ---------- 5. okruszki: Start › Dział › Strona ----------
+for (const u of podstrony) {
+  const o = strony[u].okr;
+  if (!o) { blad(u, 'brak okruszków (Start › Dział › Strona)'); continue; }
+  if (!/^<a href="\/">Start<\/a>/.test(o)) blad(u, 'okruszki nie zaczynają się od „Start” (link do /)');
+  if (!/<span aria-current="page">[^<]+<\/span>$/.test(o.trim())) blad(u, 'okruszki: ostatnia pozycja to nie bieżąca strona');
+  [...o.matchAll(/href="([^"]+)"/g)].forEach(m => { if (!istnieje(m[1])) blad(u, 'okruszki: martwy link ' + m[1]); });
+}
+
+// ---------- 6. jeden tytuł strony (baner ≠ H1) ----------
+for (const u of tresc) { const s = strony[u]; if (s.baner && s.h1[0] && norm(s.baner) === norm(s.h1[0])) blad(u, `tytuł dwa razy: baner = H1 („${s.h1[0]}”)`); }
+
+// ---------- 7. wejścia: każda strona z sitemap osiągalna z nawigacji (≤ 3 kliknięcia), bez sierot ----------
+const gl = {};   // głębokość od strony głównej (liczba kliknięć)
+{
+  let fala = ['/']; gl['/'] = 0;
+  for (let d = 1; d <= 4 && fala.length; d++) {
+    const nast = [];
+    fala.forEach(u => (strony[u] ? strony[u].linki : []).forEach(l => { const k = strony[l] && strony[l].przekier && strony[l].cel ? strony[l].cel.split(/[?#]/)[0] : l; if (gl[k] == null && strony[k]) { gl[k] = d; nast.push(k); } }));
+    fala = nast;
+  }
+}
+const wchodzace = {}; for (const [u, s] of Object.entries(strony)) if (!s.przekier) s.linki.forEach(l => { if (l !== u) (wchodzace[l] = wchodzace[l] || new Set()).add(u); });
+for (const u of mapaSt) {
+  if (!strony[u]) { blad(u, 'w sitemap, a nie ma pliku'); continue; }
+  if (u === '/') continue;
+  if (!wchodzace[u] || !wchodzace[u].size) blad(u, 'strona-sierota: żadna strona do niej nie linkuje');
+  if (gl[u] == null || gl[u] > 3) blad(u, `za daleko od strony głównej (${gl[u] == null ? 'nieosiągalna' : gl[u] + ' kliknięcia'}; max 3)`);
+}
+// strony z treścią poza sitemap (noindex) – też muszą mieć wejście (np. tygodnik próbny), oprócz 404
+for (const u of tresc) if (u !== '/' && u !== '/404.html' && !mapaSt.includes(u) && (!wchodzace[u] || !wchodzace[u].size)) blad(u, 'strona bez żadnego linku do niej (poza sitemap) – usuń albo przekieruj');
+
+// ---------- 8. strona główna: link najwyżej raz, zamiary ≤ max kliknięć ----------
+if (strony['/']) {
+  const ile = {}; strony['/'].linkiPelne.filter(x => x.startsWith('/') && !x.startsWith('//')).forEach(l => { ile[l] = (ile[l] || 0) + 1; });
+  Object.entries(ile).filter(([, n]) => n > 1).forEach(([l, n]) => blad('/', `ten sam link ${n} razy na stronie głównej: ${l}`));
+  // każda pozycja menu (podstron) ma na głównej dokładnie jedno wejście
+  (MENU || []).forEach(([u, n]) => { if (!ile[u]) blad('/', `brak wejścia do „${n}” (${u}) na stronie głównej`); });
+}
+const TAB = [];
+for (const z of MAPA.zamiary) {
+  const d = gl[z.cel];
+  TAB.push([z.zamiar, z.droga, d == null ? '—' : d]);
+  if (d == null) blad('/', `zamiar „${z.zamiar}”: ${z.cel} nieosiągalny ze strony głównej`);
+  else if (d > z.max) blad('/', `zamiar „${z.zamiar}”: ${d} kliknięcia do ${z.cel} (max ${z.max})`);
+}
+// film → kalkulator: każdy odcinek na /odcinki/ prowadzi do kalkulatora (2. kliknięcie)
+if (strony['/odcinki/']) { const k = strony['/odcinki/'].h.match(/class="oc-main" href="\/kalkulatory\//g) || []; if (!k.length) blad('/odcinki/', 'odcinki bez linku do kalkulatora'); }
+
+// ---------- wynik ----------
+if (TABELA) { console.log('Zamiar | Droga | Kliknięcia'); TAB.forEach(r => console.log(r.join(' | '))); }
+if (!CICHO) uwagi.forEach(u => console.log('uwaga ' + u));
+bledy.forEach(b => console.log('BŁĄD  ' + b));
+const dz = {}; Object.values(dzialStrony).forEach(d => { dz[d] = (dz[d] || 0) + 1; });
+console.log(`Porządek: ${tresc.length} stron z treścią (${Object.entries(dz).map(([d, n]) => d + ' ' + n).join(', ')}), ${Object.values(strony).filter(s => s.przekier).length} przekierowań, menu ${MENU ? MENU.length : 0} pozycji, zamiary ${TAB.filter(r => r[2] !== '—').length}/${TAB.length}; błędy: ${bledy.length}, uwagi: ${uwagi.length}`);
+module.exports = { bledy };
+if (require.main === module) process.exit(bledy.length ? 1 : 0);

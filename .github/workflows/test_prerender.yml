@@ -1,11 +1,11 @@
 # Ile Naprawdę – test zgodności prerenderu (N202): wynik w statycznym HTML kalkulatora = wynik po załadowaniu JS (wszystkie kalkulatory).
-# N226: + test wyszukiwarki (test_szukaj.js) i kontrola SEO (test_seo.js). Publiczne repo = bezpłatne minuty. Ręcznie albo po zmianie kodu strony; nie publikuje niczego, nie używa sekretów.
+# N226: + test wyszukiwarki (test_szukaj.js) i kontrola SEO (test_seo.js). N234: + porządek strony (test_porzadek.js). Publiczne repo = bezpłatne minuty. Ręcznie albo po zmianie kodu strony; nie publikuje niczego, nie używa sekretów.
 name: test_prerender
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "test_obrazek.js"]
+    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_n214.js", "szukaj_indeks.js"]
 
 permissions:
   contents: read
@@ -26,6 +26,9 @@ jobs:
       # N226: wyszukiwarka i kontrola SEO zbudowanej strony (tytuły, opisy, canonical, sitemap, JSON-LD, linki wewnętrzne, 25 fraz z seo_frazy.js)
       - run: node test_szukaj.js | tail -n 3
       - run: node test_seo.js
+      # N234: porządek strony – każda strona w dziale (mapa_strony.json), menu i stopka takie same wszędzie, okruszki, bez sierot i martwych linków,
+      # na głównej każdy link raz, zamiary „gdzie kliknę?” w ≤ 2 kliknięciach
+      - run: node test_porzadek.js --tabela
       # N225: prostota kalkulatorów – pola widoczne 2–4, jedno zdanie wyniku z kwotą na początku, bez żargonu, nazwany przykład
       - run: node test_prostota.js
       # N227: „Moje rachunki” – modele = kalkulatory, wpisz → wynik → zapisz → odśwież → usuń na telefonie 375 px, nic nie zapisuje się bez kliknięcia

@@ -53,13 +53,23 @@
     });
     return best;
   }
-  function znajdz(I, zapytanie, n) {
+  // N234: numer filmu („19”, „#19”, „odc. 19”, „odcinek 19”, „film 19”) → kalkulator z tego odcinka (wpisy typ 'odc' w indeksie).
+  // Tylko gdy całe pytanie to numer – „3 za 2” czy „100 km” szukają dalej normalnie. teraz = czas (ms) – odcinek przed publikacją nie wychodzi.
+  var NR = /^\s*(?:(?:odc(?:inek|inka)?|film|nr|numer)\.?\s*)?#?\s*(\d{1,3})\s*$/i;
+  function znajdz(I, zapytanie, n, teraz) {
     przygotuj(I);
+    var mn = NR.exec(String(zapytanie || ''));
+    if (mn) {
+      var t = teraz || Date.now();
+      var o = I.e.filter(function (e) { return e.typ === 'odc' && e.nr === +mn[1] && (!e.pa || Date.parse(e.pa) <= t); });
+      if (o.length) return o;
+    }
     var qs = slowa(zapytanie).filter(function (w) { return STOP.indexOf(' ' + w + ' ') < 0; });
     if (!qs.length) return [];
     var W = qs.map(function (q) { return warianty(I, q); });
     var wyn = [];
     I.e.forEach(function (e, idx) {
+      if (e.typ === 'odc') return;   // odcinki tylko po numerze (wyżej)
       var suma = 0, ile = 0;
       W.forEach(function (war) { var p = punkty(e, war); if (p) { suma += p; ile++; } });
       if (ile) wyn.push({ e: e, ile: ile, pkt: suma + (e.typ === 'kat' ? 0.5 : 0) + (e.waga || 0), idx: idx });
@@ -102,7 +112,7 @@
       if (!r.length) {
         var p = el('p', 'sz-0'), a = el('a', null, 'napisz, co chcesz policzyć');
         p.appendChild(document.createTextNode('Nie mamy jeszcze takiego kalkulatora – '));
-        a.href = document.getElementById('tpom') ? '#hpom' : 'mailto:ilenaprawde@gmail.com';
+        a.href = document.getElementById('tpom') ? '#hpom' : B + '/kalkulatory/#pomysl=' + encodeURIComponent(t.slice(0, 200));   // N234: strona bez formularza (główna) → formularz na /kalkulatory/
         a.addEventListener('click', function () { var ta = document.getElementById('tpom'); if (ta) { ukryj.forEach(function (x) { x.hidden = false; }); if (!ta.value) { ta.value = t; ta.dispatchEvent(new Event('input')); } setTimeout(function () { ta.focus(); }, 50); } });
         p.appendChild(a); p.appendChild(document.createTextNode('.'));
         box.appendChild(p);
