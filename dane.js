@@ -75,7 +75,14 @@ const ODCINKI=[
 {nr:36,id:'wigilia',pa:'2026-12-16T19:00:00+01:00',nazwa:'Wigilia: gotować czy zamówić?',tytul:'Wigilia: gotować czy catering? (−304 zł)',typ:'roznica',kwota:303.91,okres:'Wigilia',podpis:'mniej za 7 potraw dla 4 osób ugotowanych w domu niż zestaw z dostawą'},
 {nr:37,id:'obnizka',pa:'2026-12-17T19:00:00+01:00',nazwa:'Prezent: teraz czy po świętach?',tytul:'Prezent: kupić teraz czy na wyprzedaży po świętach?'},
 {nr:38,id:'wyjazd',pa:'2026-12-18T19:00:00+01:00',nazwa:'Wyjazd zimą: przykręcić piec?',tytul:'Wyjazd na święta: przykręcić piec czy nie? (28 zł)',typ:'roznica',kwota:27.71,okres:'4 dni',podpis:'najwyżej mniej za gaz: dom z 21 na 16°C na 4 dni wyjazdu'},
-{nr:39,id:'abonament',pa:'2026-12-19T19:00:00+01:00',nazwa:'Dobra okazja: T-Mobile na kartę',tytul:'T-Mobile na kartę: pierwszy miesiąc za 0 zł (35 zł w kieszeni)',typ:'roznica',kwota:35,okres:'1. miesiąc',podpis:'zostaje w kieszeni: pakiet GO! M przez pierwsze 30 dni za 0 zł'}
+{nr:39,id:'abonament',pa:'2026-12-19T19:00:00+01:00',nazwa:'Dobra okazja: T-Mobile na kartę',tytul:'T-Mobile na kartę: pierwszy miesiąc za 0 zł (35 zł w kieszeni)',typ:'roznica',kwota:35,okres:'1. miesiąc',podpis:'zostaje w kieszeni: pakiet GO! M przez pierwsze 30 dni za 0 zł'},
+{nr:40,id:'karp',pa:'2026-12-20T19:00:00+01:00',nazwa:'Karp: cały czy filet?',tytul:'Karp: cały czy filet? Ile płacisz za kilogram mięsa',typ:'roznica',kwota:30.6,okres:'kg mięsa',podpis:'mniej za kilogram mięsa z całego karpia w promocji niż za filet'},
+{nr:41,id:'prad-swieta',pa:'2026-12-21T19:00:00+01:00',nazwa:'Prąd w święta: ile więcej?',tytul:'Prąd w święta: ile więcej na rachunku? (10,69 zł)',typ:'koszt',znak:'+',kwota:10.69,okres:'14 dni świąt',podpis:'więcej za prąd: lampki 8 h dziennie, 6 pieczeń, 10 czajników dla gości'},
+{nr:42,id:'sylwester',pa:'2026-12-22T19:00:00+01:00',nazwa:'Sylwester: w domu czy na mieście?',tytul:'Sylwester: w domu czy na mieście? (−733 zł na osobę)',typ:'roznica',kwota:732.84,okres:'osoba',podpis:'mniej na osobę: domówka na 6 osób zamiast biletu do restauracji'},
+{nr:43,href:'/oszczednosci/',pa:'2026-12-23T19:00:00+01:00',nazwa:'5 prostych zmian na nowy rok',tytul:'Ile zaoszczędzisz w nowym roku? 5 prostych zmian (952 zł)'},
+{nr:44,id:'wigilia',pa:'2026-12-24T19:00:00+01:00',nazwa:'Dodatkowe nakrycie na Wigilię',tytul:'Dodatkowe nakrycie na Wigilię: ile kosztuje? (34 zł)',typ:'koszt',kwota:33.77,okres:'osoba',podpis:'na osobę: 7 potraw ugotowanych w domu (z gotowego zestawu z dostawą 109,75 zł)'},
+{nr:45,href:'/okazje/',pa:'2026-12-25T19:00:00+01:00',nazwa:'Dobra okazja: ostatni tydzień',tytul:'Ostatni tydzień: Spotify Premium i T-Mobile na kartę za 0 zł (116 zł)'},
+{nr:46,id:'paczki',pa:'2026-12-26T19:00:00+01:00',nazwa:'Zwrot prezentu: ile kosztuje odesłanie?',tytul:'Nietrafiony prezent z internetu: ile kosztuje zwrot? (0–27 zł)',typ:'koszt',kwota:16.49,okres:'zwrot',podpis:'odesłanie małej paczki w Paczkomacie InPost (ORLEN Paczka 13,49 zł, kurier z odbiorem 27,29 zł)'}
 ];
 // ceny opon za sztukę [zimowe, letnie, całoroczne]: mediana oponeo.pl 15.11.2026 (N058b)
 const OPONY_KLASY=[[268,225,252],[358,251,314],[420,338,397]];
@@ -85,7 +92,7 @@ const OPAK_NAZ=['Finish 39 szt.','Finish 55 szt.','Finish Plus 35 szt.'];
 // N200: oferty „na start” (kalkulator promocja-start): [id, etykieta przycisku, cena za cały okres promocji, miesięcy, cena potem zł/mies., opis „za co”, kiedy znów, źródło, data odczytu, data końca oferty (opcjonalnie)]
 // Tylko oferty faktycznie odczytane z oficjalnych stron (fabryka/raporty/N200…); ceny trafiają też do historii cen (stan/historia_cen, id start.*). Oferta „z reklamy” bez potwierdzenia na stronie – opisana wprost.
 const OFERTY_START=[
- ["spotify-nowi","Spotify – nowi (3 mies. za 0 zł)","0","3","26,99","","Tylko dla osób, które nie korzystały jeszcze z Premium. Oferta do 31.12.2026.","https://www.spotify.com/pl/premium/","2026-11-29","2026-12-31"],
+ ["spotify-nowi","Spotify – nowi (3 mies. za 0 zł)","0","3","26,99","","Tylko dla osób, które nie korzystały jeszcze z Premium. Oferta do 31.12.2026.","https://www.spotify.com/pl/premium/","2026-11-30","2026-12-31"],
  ["spotify-powrot","Spotify – powracający (2 mies. za 13 zł)","13","2","26,99","bez reklam","Dostaniesz ją, jeśli nie masz Premium od ponad 30 dni i nie korzystałeś z takiej oferty w ciągu ostatnich 24 miesięcy.","baner Spotify (zrzut Pawła)","2026-11-29"],
  ["spotify-student","Spotify – student (1 mies. za 0 zł)","0","1","14,49","","Tylko dla studentów zatwierdzonych uczelni; niedostępna dla osób, które korzystały już z Premium.","https://www.spotify.com/pl/premium/","2026-11-29"],
  ["apple-music","Apple Music – nowi (1 mies. za 0 zł)","0","1","26,99","","Tylko dla nowych subskrybentów. Odnawia się sama, dopóki nie anulujesz.","https://www.apple.com/pl/apple-music/","2026-11-29"],
@@ -636,9 +643,59 @@ const KALK=[
   return{l,sk:'NA OSOBĘ MIESIĘCZNIE',sv:pr,svt:zl(pr),kol:rk>0?'green':'red',z,pod:''}},
  w:'na osobę = cena planu ÷ liczba osób; rocznie = × 12; różnica rocznie = (cena planu dla jednej osoby − cena planu ÷ liczba osób) × 12',
  s:'Ceny ze spotify.com/pl/premium, odczyt 29.11.2026: Premium Individual 26,99 zł/mies., Duo 36,99 zł/mies. (2 konta), Family 45,99 zł/mies. (do 6 kont). Regulamin Spotify Premium dla rodziny (spotify.com/pl/legal/premium-family-terms): właściciel i członkowie planu „muszą należeć do tej samej rodziny i mieszkać pod tym samym adresem”; Spotify może prosić o ponowną weryfikację adresu. Inne usługi: wpisz cenę swojego planu i liczbę osób. Ceny w polach domyślnych (stan na 29.11.2026): Spotify Premium Family 45,99 zł/mies., Premium Individual 26,99 zł/mies. To nie jest porada.'},
+{id:'karp',nowe:true,nazwaListy:'Karp: cały czy filet?',og:'karp',krot:'Karp: cały czy filet',tk:'Karp: cały czy filet – co taniej?',t:'Karp: cały czy filet – ile płacisz za kilogram mięsa?',st:"Karp cały czy filet: ile za kg mięsa?",
+ sd:"Z kilograma karpia zostaje ok. 43 dag filetu. Cały w promocji (16,90 zł/kg) to 39,30 zł za kg mięsa, filet bez ości 69,90 zł. Wpisz swoje ceny.",
+ k:'karp filet z karpia tusza karp na wigilię cena karpia ile mięsa z karpia ryba wigilijna płaty żywy karp patroszony',
+ faq:[["Ile mięsa jest w karpiu?","Z całego karpia zostaje ok. 43% filetu ze skórą (36% bez skóry), z tuszy bez głowy – ok. 66%. To dane z ręcznej obróbki kilku tysięcy karpi (Białowąs 2006, za: A. Dowgiałło, „Mechaniczna obróbka karpi”, MIR Gdynia) – orientacyjne, bo zależą od ryby."],["Kiedy cały karp się opłaca?","Gdy kilogram całej ryby kosztuje mniej niż ok. 43% ceny filetu. Przy filecie za 69,90 zł – gdy cały karp jest tańszy niż ok. 30 zł/kg. W zwykłej cenie (31,90 zł/kg) kilogram mięsa wychodzi 74,19 zł – drożej niż filet."],["A tusza?","Tusza (bez głowy i wnętrzności) za 46,90 zł/kg to ok. 70,90 zł za kilogram mięsa – prawie tyle co filet bez ości (Auchan, 30.11.2026)."]],
+ rel:['wigilia'],
+ i:'Wpisz cenę całego karpia i filetu za kilogram. Zobaczysz, ile płacisz za kilogram samego mięsa.',
+ in:[{id:'c',l:'Cały karp – cena za kg (Pewni Dobrego, Auchan, w promocji)',v:'16,90',u:'zł/kg'},{id:'f',l:'Filet bez ości – cena za kg (Pewni Dobrego, Auchan)',v:'69,90',u:'zł/kg'},{id:'m',l:'Ile mięsa potrzebujesz',v:'1',u:'kg'}],
+ f:v=>{const r2=x=>Math.round(x*100+1e-9)/100,W=0.43;
+  if(!(v.c>0&&v.f>0&&v.m>0))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wpisz obie ceny i ilość mięsa (większe od zera).'};
+  const cm=r2(v.c/W),kc=r2(cm*v.m),kf=r2(v.f*v.m),roz=r2(kf-kc),kg=f1(v.m)+' kg';
+  const l=[['Cały karp: tyle ryby kupujesz',f2(v.m/W)+' kg'],['Cały karp: za kg mięsa',zl(cm)],['Filet: za kg mięsa',zl(v.f)],['Cały karp: razem za '+kg+' mięsa',zl(kc)],['Filet: razem za '+kg+' mięsa',zl(kf)],[roz>=0?'Cały taniej o':'Filet taniej o',zl(Math.abs(roz))]];
+  const z=roz>0?{a:'Cały karp wyjdzie',k:zk(roz),b:'taniej za '+kg+' mięsa.',kol:'green',p:'Z kilograma całej ryby zostaje ok. 43 dag filetu.'}
+   :{a:'Filet wyjdzie',k:zk(-roz),b:'taniej – i bez czyszczenia ryby.',kol:'green',p:'Cały karp opłaca się tylko w dobrej promocji.'};
+  return{l,sk:roz>=0?'CAŁY TANIEJ O':'FILET TANIEJ O',sv:Math.abs(roz),svt:zl(Math.abs(roz)),kol:'green',z,pod:''}},
+ w:'mięso z całego karpia = 43% (filet ze skórą); cena kg mięsa = cena kg całej ryby ÷ 0,43; różnica = (cena filetu − cena kg mięsa z całego) × kg mięsa',
+ s:'Przykład z odc. #40: karp Pewni Dobrego w sklepie internetowym Auchan (zakupy.auchan.pl): cały świeży 16,90 zł/kg w promocji (zwykła cena 31,90 zł/kg), tusza 46,90 zł/kg, filet bez ości 69,90 zł/kg. Wydajność: filet ze skórą 43% całego karpia, bez skóry 36%, tusza 65% (Białowąs 2006, za: A. Dowgiałło, „Mechaniczna obróbka karpi”, MIR Gdynia) – dane orientacyjne. Ceny w polach domyślnych (stan na 30.11.2026). To nie jest porada.'},
+{id:'prad-swieta',nowe:true,nazwaListy:'Prąd w święta: ile więcej?',og:'prąd w święta',krot:'Prąd w święta',tk:'Prąd w święta: ile więcej na rachunku?',t:'Prąd w święta: ile więcej na rachunku?',st:"Prąd w święta: ile więcej na rachunku?",
+ sd:"Lampki 8 godzin dziennie, 6 pieczeń w piekarniku i 10 czajników dla gości przez 14 dni świąt: ok. 11 zł więcej za prąd. Wpisz swoje.",
+ k:'prąd w święta rachunek za prąd święta lampki choinkowe piekarnik pieczenie ciasta czajnik goście boże narodzenie ile prądu w święta',
+ faq:[["Co bierze najwięcej prądu w święta?","W naszym przykładzie piekarnik: 6 pieczeń po ok. 1 kWh (Stiftung Warentest) to 6 kWh – prawie dwa razy więcej niż lampki przez 14 dni (3,1 kWh). Pieczesz kilka blach naraz – płacisz mniej."],["Ile prądu biorą lampki choinkowe?","Diodowe – mało: LED 100 diod 6 W (MediaMarkt) i kurtyna 500 LED 21,7 W (Murator Dom) to razem 27,7 W, czyli ok. 0,22 kWh przez 8 godzin. Stare lampki na zwykłych żarówkach (16 × 3 W = 48 W) biorą 8 razy więcej niż 100 diod LED."],["Ile prądu zużywa pełny czajnik?","Ok. 0,19 kWh na 1,7 l wody z kranu (15°C) przy sprawności 90% – kilkanaście groszy za jedno gotowanie."]],
+ rel:['lampki','airfryer','czajnik'],
+ i:'Wpisz, ile godzin świecą lampki, ile razy pieczesz i ile pełnych czajników zagotujesz dla gości.',
+ in:[{id:'h',l:'Lampki: ile godzin dziennie świecą',v:'8',u:'h'},{id:'pk',l:'Ile razy pieczesz w piekarniku (ok. 1 kWh na raz)',v:'6',u:'razy'},{id:'cz',l:'Ile pełnych czajników (1,7 l) dla gości',v:'10',u:''},
+  {id:'za',l:'Ustawienia zaawansowane',v:'0',chk:true,sek:true},
+  {id:'w',l:'Moc lampek razem (LED 100 diod 6 W + kurtyna 500 LED 21,7 W)',v:'27,7',u:'W',gdy:'za'},{id:'d',l:'Ile dni świąt (od Wigilii do Trzech Króli)',v:'14',u:'dni',gdy:'za'},Object.assign({},PRAD,{gdy:'za'})],
+ f:v=>{const r2=x=>Math.round(x*100+1e-9)/100;
+  if(!(v.h>=0&&v.h<=24&&v.pk>=0&&v.cz>=0&&v.w>=0&&v.d>0&&v.p>0))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wpisz godziny (0–24), liczbę pieczeń i czajników (0 lub więcej) oraz cenę prądu.'};
+  const kl=v.w/1000*v.h*v.d,kp=v.pk*1.0,kc=v.cz*0.1867,e=kl+kp+kc,k=r2(e*v.p);
+  const l=[['Lampki ('+f1(v.w)+' W, '+f1(v.h)+' h × '+f1(v.d)+' dni)',zl(r2(kl*v.p)),kwh(kl)],['Piekarnik ('+f1(v.pk)+' × 1 kWh)',zl(r2(kp*v.p)),kwh(kp)],['Czajnik ('+f1(v.cz)+' × 1,7 l)',zl(r2(kc*v.p)),kwh(kc)],['Razem więcej za prąd',zl(k),kwh(e)]];
+  const naj=[['lampki',kl],['piekarnik',kp],['czajnik',kc]].sort((a,b)=>b[1]-a[1])[0][0];
+  const z={a:'Za prąd w święta zapłacisz',k:zk(k),b:'więcej.',kol:'',p:e>0?'Najwięcej bierze '+naj+'.':''};
+  return{l,sk:'WIĘCEJ ZA PRĄD',sv:k,svt:zl(k),kol:'',z,pod:''}},
+ w:'lampki = moc (kW) × godziny × dni; piekarnik = liczba pieczeń × 1 kWh; czajnik = liczba × 0,1867 kWh (1,7 l z 15°C do wrzenia, sprawność 90%); razem kWh × cena prądu',
+ s:'Przykład z odc. #41: 14 dni od Wigilii do Trzech Króli; lampki LED 100 diod 6 W (MediaMarkt) + kurtyna 500 LED 21,7 W (Murator Dom), 8 h dziennie; piekarnik 1 kWh na pieczenie (Stiftung Warentest), 6 pieczeń; 10 pełnych czajników 1,7 l (0,1867 kWh) – liczby godzin, pieczeń i czajników to założenia. Cena prądu: Tauron G11 z dystrybucją (selectra.pl), aktualizowana co tydzień. To nie jest porada.'},
+{id:'sylwester',nowe:true,nazwaListy:'Sylwester: w domu czy na mieście?',og:'sylwester',krot:'Sylwester: w domu czy na mieście',tk:'Sylwester: w domu czy na mieście?',t:'Sylwester: w domu czy na mieście – ile taniej?',st:"Sylwester w domu czy na mieście: ile taniej?",
+ sd:"Sylwester w restauracji od 750 zł za osobę (PONTI, Wrocław) albo domówka na 6 osób za 103 zł – 17 zł na osobę. Wpisz swoje ceny i liczbę gości.",
+ k:'sylwester nowy rok impreza sylwestrowa domówka bal sylwestrowy restauracja party 31 grudnia ile kosztuje sylwester w domu',
+ faq:[["Co jest w cenie biletu za 750 zł?","„Sylwester nad Odrą w PONTI” (Wrocław, 31.12.2026): powitanie i bufet, kolacja z 3 dań, butelka wódki 0,5 l lub wina na parę, prosecco o północy i DJ do 3:00 (wroclaw.pl, 30.11.2026). To cena „od” – najtańsza opcja tej oferty."],["Co jest w domówce za 102,93 zł?","Dla 6 osób: 3 domowe pizze (składniki jak w kalkulatorze pizzy – 23,19 zł), 2 × Lambrusco Emilia 750 ml (53,78 zł), 2 × chipsy Lay's 200 g (17,98 zł) i 2 × paluszki Lubella 275 g (7,98 zł) – Frisco.pl, 30.11.2026."],["Czy to uczciwe porównanie?","Nie całkiem: w restauracji płacisz też za obsługę, muzykę i to, że nie gotujesz i nie sprzątasz. Kalkulator pokazuje tylko różnicę w złotówkach."]],
+ rel:['pizza','wigilia'],
+ i:'Wpisz cenę biletu na osobę, ile wydasz na domówkę i ile osób przyjdzie.',
+ in:[{id:'b',l:'Bilet na sylwestra na osobę (PONTI, Wrocław)',v:'750',u:'zł'},{id:'d',l:'Domówka: zakupy razem (3 pizze, 2 wina musujące, chipsy, paluszki – Frisco.pl)',v:'102,93',u:'zł'},{id:'n',l:'Ile osób na domówce',v:'6',u:'osób'}],
+ f:v=>{const r2=x=>Math.round(x*100+1e-9)/100;
+  if(!(v.b>=0&&v.d>=0&&v.n>=1))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wpisz cenę biletu, koszt domówki (0 lub więcej) i liczbę osób (co najmniej 1).'};
+  const n=Math.round(v.n),per=r2(v.d/n),roz=r2(v.b-per);
+  const l=[['Na mieście: na osobę',zl(v.b)],['Domówka: na osobę',zl(per)],[roz>=0?'W domu taniej na osobę o':'Na mieście taniej na osobę o',zl(Math.abs(roz))],['Dla pary',zl(Math.abs(r2(roz*2)))]];
+  const z=roz>0?{a:'W domu zostaje Ci',k:zk(roz),b:'na osobę – dla pary '+zk(r2(roz*2))+'.',kol:'green',p:'Na mieście nie gotujesz i nie sprzątasz – tego nie wycenisz.'}
+   :{a:'Na mieście wyjdzie',k:zk(-roz),b:'taniej na osobę.',kol:'red',p:''};
+  return{l,sk:roz>=0?'W DOMU TANIEJ O':'NA MIEŚCIE TANIEJ O',sv:Math.abs(roz),svt:zl(Math.abs(roz)),kol:roz>=0?'green':'red',z,pod:''}},
+ w:'domówka na osobę = zakupy razem ÷ liczba osób; różnica = bilet − domówka na osobę; dla pary × 2',
+ s:'Przykład z odc. #42: „Sylwester nad Odrą w PONTI”, Wrocław, 31.12.2026 – bilet od 750 zł (wroclaw.pl, 30.11.2026); domówka na 6 osób z Frisco.pl: 3 pizze domowe (składniki jak w #25) 23,19 zł, 2 × Lambrusco Emilia 750 ml po 26,89 zł, 2 × chipsy Lay\'s 200 g po 8,99 zł, 2 × paluszki Lubella 275 g po 3,99 zł = 102,93 zł. Ceny w polach domyślnych (stan na 30.11.2026). To nie jest porada.'},
 ];
 // N161: słowo do baneru „Ile naprawdę kosztuje …?” (pole bw kalkulatora; max 16 znaków z „?”, liczba pojedyncza). Osobna mapa, żeby nie ruszać wierszy KALK (lastmod w sitemap).
-const BANER_BW={'tankowanie':'tankowanie?','czuwanie':'tryb czuwania?','czajnik':'czajnik?','urzadzenie':'prąd w domu?','pralka':'pranie?','suszarka':'suszarka?','g12':'prąd?','led':'żarówka?','lodowka':'lodówka?','telefon':'ładowanie?','ogrzewanie':'ogrzewanie?','lampki':'oświetlenie?','airfryer':'airfryer?','choinka':'choinka?','obnizka':'promocja?','stopien':'1°C w domu?','gwarancja':'gwarancja?','dostawa':'dostawa?','streaming':'Netflix?','bnpl':'zakup na raty?','dojazd':'dojazd do pracy?','sto-km':'100 km jazdy?','opony':'komplet opon?','lpg':'tankowanie?','auto-czy-bilet':'podróż autem?','podroz':'podróż?','cena-jednostkowa':'promocja 2+1?','allegro-smart':'Allegro Smart?','pizza':'pizza?','opakowanie':'duże opakowanie?','lek-dawka':'tabletka?','zamiennik':'lek z apteki?','abonament':'abonament?','podzial-abonamentu':'plan rodzinny?','pokoj':'pusty pokój?','garaz':'garaż?','silownia':'siłownia?','drukarka':'drukarka?','wigilia':'Wigilia?','zappsy':'hot dog za żappsy?','wyjazd':'wyjazd zimą?'};
+const BANER_BW={'tankowanie':'tankowanie?','czuwanie':'tryb czuwania?','czajnik':'czajnik?','urzadzenie':'prąd w domu?','pralka':'pranie?','suszarka':'suszarka?','g12':'prąd?','led':'żarówka?','lodowka':'lodówka?','telefon':'ładowanie?','ogrzewanie':'ogrzewanie?','lampki':'oświetlenie?','airfryer':'airfryer?','choinka':'choinka?','obnizka':'promocja?','stopien':'1°C w domu?','gwarancja':'gwarancja?','dostawa':'dostawa?','streaming':'Netflix?','bnpl':'zakup na raty?','dojazd':'dojazd do pracy?','sto-km':'100 km jazdy?','opony':'komplet opon?','lpg':'tankowanie?','auto-czy-bilet':'podróż autem?','podroz':'podróż?','cena-jednostkowa':'promocja 2+1?','allegro-smart':'Allegro Smart?','pizza':'pizza?','opakowanie':'duże opakowanie?','lek-dawka':'tabletka?','zamiennik':'lek z apteki?','abonament':'abonament?','podzial-abonamentu':'plan rodzinny?','pokoj':'pusty pokój?','garaz':'garaż?','silownia':'siłownia?','drukarka':'drukarka?','wigilia':'Wigilia?','zappsy':'hot dog za żappsy?','wyjazd':'wyjazd zimą?','karp':'karp?','prad-swieta':'prąd w święta?','sylwester':'sylwester?'};
 KALK.forEach(c=>{if(BANER_BW[c.id])c.bw=BANER_BW[c.id]});
 // N219: KATALOG – dla KAŻDEGO kalkulatora (id z KALK) w jednym miejscu: [kategoria główna, ikona, hasło na kafelek, słowa do wyszukiwarki].
 // Hasło: proste i krótkie (wzór N214c, max ok. 6 słów, oficjalne nazwy marek). Słowa: synonimy, marki, potoczne nazwy (pole k kalkulatora też się liczy).
@@ -688,6 +745,9 @@ const KATALOG={
  choinka:['swieta-i-okazje','christmas-tree','Sztuczna choinka zamiast żywej','drzewko świąteczne jodła świerk',{w:'o',o:'10 lat'}],
  wigilia:['swieta-i-okazje','fish','Wigilia w domu zamiast cateringu','catering wigilijny 12 potraw karp barszcz pierogi kolacja wigilijna',{w:'o',o:'Wigilia'}],
  lampki:['swieta-i-okazje','sparkles','Lampki choinkowe: koszt prądu','oświetlenie świąteczne dekoracje',{w:'k',o:'sezon',z:'kalk'}],
+ karp:['swieta-i-okazje','fish','Karp: cały w promocji zamiast filetu','ryba na wigilię filet z karpia tusza cena karpia za kilogram karp żywy',{w:'o',o:'kg mięsa'}],
+ 'prad-swieta':['prad','bolt','Prąd w święta: ile więcej','rachunek za prąd w święta lampki piekarnik pieczenie czajnik goście boże narodzenie',{w:'k',o:'święta'}],
+ sylwester:['swieta-i-okazje','home','Sylwester w domu zamiast na mieście','nowy rok impreza domówka bal sylwestrowy restauracja party 31 grudnia',{w:'o',o:'osoba'}],
 };
 // N219: synonimy do wyszukiwarki – słowo z jednej grupy znajduje wszystko, co ma inne słowo z tej grupy (polskie znaki nieważne)
 const SYNONIMY=[
@@ -755,6 +815,9 @@ const ZDANIA={
  wigilia:r=>r.z||null,
  zappsy:r=>r.z||null,
  wyjazd:r=>r.z||null,
+ karp:r=>r.z||null,
+ 'prad-swieta':r=>r.z||null,
+ sylwester:r=>r.z||null,
  garaz:r=>r.z||null,
  podroz:r=>{const m=/^NAJTAŃSZE: ([^,]+)/.exec(r.sk||'');if(!m)return null;const n=m[1].toLowerCase();return ZD(n.charAt(0).toUpperCase()+n.slice(1)+' wyjdzie najtaniej:',r.sv,'tam i z powrotem','green')},
  'allegro-smart':r=>!/RÓŻNICA/.test(r.sk)?null:ujemne(r)?ZD('Z abonamentem Smart! na rok zaoszczędzisz',Math.abs(r.sv),'','green','w porównaniu z płaceniem za każdą dostawę'):ZD('Abonament Smart! na rok kosztuje',Math.abs(r.sv),'więcej niż same dostawy','red'),
@@ -811,6 +874,9 @@ const PRZYKLADY={
  'pokoj':{t:'Przykład z odc. #31: dom 120 m² na gaz (4895 zł rocznie, jak w #7), pokój 12 m² przykręcony z 20 do 16°C; 1°C ≈ 6% (KAPE, Viessmann).',d:''},
  'garaz':{t:'Przykład z odc. #32: ściana 6 × 2,6 m, mur z cegły bez ocieplenia i zwykłe drzwi, garaż 5°C – szacunek z fizyki (U wg CIBSE), gaz jak w #7.',d:''},
  'podzial-abonamentu':{t:'Przykład z odc. #29: Spotify Premium Family na 6 osób (45,99 zł) zamiast Premium Individual (26,99 zł) – spotify.com/pl/premium, {data}.',d:'29.11.2026'},
+ 'karp':{t:'Przykład z odc. #40: karp Pewni Dobrego – cały świeży 16,90 zł/kg w promocji i filet bez ości 69,90 zł/kg (zakupy.auchan.pl, {data}); 43% filetu z całej ryby (Białowąs 2006, za: MIR Gdynia).',d:'30.11.2026'},
+ 'prad-swieta':{t:'Przykład z odc. #41: 14 dni świąt, lampki 27,7 W (LED 100 diod 6 W – MediaMarkt, kurtyna 500 LED – Murator Dom) 8 h dziennie, 6 pieczeń po 1 kWh (Stiftung Warentest), 10 czajników 1,7 l – liczby to założenia. Prąd: Tauron G11 z dystrybucją, {prad} zł/kWh (selectra.pl, {data_pradu}).',d:''},
+ 'sylwester':{t:'Przykład z odc. #42: bilet „Sylwester nad Odrą w PONTI” (Wrocław) od 750 zł – wroclaw.pl; domówka na 6 osób z Frisco.pl za 102,93 zł ({data}).',d:'30.11.2026'},
  'abonament':{t:'Przykład z odc. #8: Play Oferta S i Virgin Mobile S – ceny po rabatach za e-fakturę i zgody ({data}).',d:'24.11.2026'}
 };
 KALK.forEach(c=>{if(PRZYKLADY[c.id])c.prz=PRZYKLADY[c.id]});
@@ -845,13 +911,15 @@ const RANKING=[
  {id:'zappsy',k:'zappsy',nr:33,ik:'discount',t:'Żabka: zbieraj żappsy w aplikacji',zal:'Zależy od tego, ile wydajesz w Żabce.',prz:'50 zł tygodniowo w Żabce, żappsy wymienione na hot dogi.'},
  {id:'wyjazd',k:'wyjazd',nr:38,ik:'luggage',t:'Przykręć ogrzewanie, gdy wyjeżdżasz',zal:'Zależy od liczby dni wyjazdu i rachunku za ogrzewanie.',prz:'Jeden wyjazd na 4 dni w roku, dom na gaz z 21 na 16°C.'},
  {id:'lampki',k:'lampki',nr:10,ik:'christmas-tree',t:'Lampki choinkowe na wyłącznik czasowy',rok:r=>wrs(r,/^Różnica za sezon/),zal:'Zależy od mocy lampek i liczby godzin.',prz:'Lampki 27,7 W przez 37 dni: 6 godzin zamiast całej doby.'},
+ {id:'karp',k:'karp',nr:40,ik:'fish',t:'Karp na Wigilię: cały w promocji, nie filet',zal:'Zależy od promocji – bez niej cały karp wychodzi tyle co filet.',prz:'1 kg mięsa: cały karp za 16,90 zł/kg (promocja) zamiast filetu za 69,90 zł/kg.'},
+ {id:'sylwester',k:'sylwester',nr:42,ik:'home',t:'Sylwester w domu zamiast w restauracji',zal:'Zależy od biletu i tego, ile osób przyjdzie.',prz:'Bilet od 750 zł na osobę zamiast domówki na 6 osób za 102,93 zł (na 1 osobę).'},
  {id:'paracetamol',k:'lek-dawka',nr:19,ik:'pill',t:'Paracetamol w tabletkach, nie musujący',rok:r=>Math.abs(r.sv)*2,zal:'Zależy od tego, jak często bierzesz lek.',prz:'Paracetamol 500 mg, 2 kuracje po 12 tabletek w roku – założenie.'}
 ];
 // odcinki poza rankingiem (i dlaczego) – żeby build nie zgłaszał ich jako brakujących
-const RANKING_POMIN={tankowanie:'koszt tankowania, nie oszczędność (kalkulator N215 bez odcinka)',4:'ten sam zamiennik leku co #3',5:'koszt, nie oszczędność',6:'LPG: zakup instalacji ok. 3500 zł',7:'zmiana ogrzewania: duża inwestycja',13:'jednorazowy zakup',14:'jednorazowy zakup na raty',16:'jednorazowa decyzja przy zakupie',20:'koszt i zakup suszarki ok. 2000 zł',22:'jednorazowa podróż',26:'jednorazowy przypadek (Booking)',28:'okazja czasowa – na /okazje/',32:'ocieplenie garażu: inwestycja, szacunek',34:'koszt karnetu, nie oszczędność',37:'jednorazowy zakup',39:'okazja czasowa – na /okazje/'};
+const RANKING_POMIN={tankowanie:'koszt tankowania, nie oszczędność (kalkulator N215 bez odcinka)',4:'ten sam zamiennik leku co #3',5:'koszt, nie oszczędność',6:'LPG: zakup instalacji ok. 3500 zł',7:'zmiana ogrzewania: duża inwestycja',13:'jednorazowy zakup',14:'jednorazowy zakup na raty',16:'jednorazowa decyzja przy zakupie',20:'koszt i zakup suszarki ok. 2000 zł',22:'jednorazowa podróż',26:'jednorazowy przypadek (Booking)',28:'okazja czasowa – na /okazje/',32:'ocieplenie garażu: inwestycja, szacunek',34:'koszt karnetu, nie oszczędność',37:'jednorazowy zakup',39:'okazja czasowa – na /okazje/',41:'koszt prądu w święta, nie oszczędność (porada o lampkach: #10)',43:'podsumowanie rankingu (5 porad z #1, #2, #3, #8, #15)',44:'ciekawostka wigilijna – liczby z #36',45:'okazja czasowa – na /okazje/',46:'jednorazowa sytuacja (zwrot prezentu)'};
 // N214: „Według dzisiejszych cen” na stronie kalkulatora – odcinki, których wynik z filmu kalkulator odtwarza tymi samymi polami (params odcinka + poniższe):
 // {} = |wynik| kalkulatora; zm = dodatkowe pola; ab = różnica dwóch zestawów pól; w = kwota z wiersza rachunku (regex). Pokazujemy tylko, gdy ceny się zmieniły (0,5–30%).
-const DZIS={1:{},2:{ab:[{l:'1,7'},{l:'0,5'}]},5:{},10:{w:/^Różnica za sezon/},12:{},17:{},18:{},21:{},23:{},24:{},29:{w:/^Mniej rocznie na osobę/},30:{},31:{},33:{},36:{},38:{}};
+const DZIS={40:{},41:{},42:{},1:{},2:{ab:[{l:'1,7'},{l:'0,5'}]},5:{},10:{w:/^Różnica za sezon/},12:{},17:{},18:{},21:{},23:{},24:{},29:{w:/^Mniej rocznie na osobę/},30:{},31:{},33:{},36:{},38:{}};
 const wynikDzis=o=>{const d=DZIS[o.nr],c=KALK.find(k=>k.id===o.id);if(!d||!c)return null;const zm=Object.assign({},o.params,d.zm);
  try{if(d.ab)return Math.abs(licz(c,Object.assign({},zm,d.ab[0])).r.sv-licz(c,Object.assign({},zm,d.ab[1])).r.sv);const r=licz(c,zm).r;return d.w?wrs(r,d.w):Math.abs(r.sv)}catch(e){return null}};
 // N214: DOBRE OKAZJE (/okazje/) – sprawdzone oferty z kalkulatora promocja-start (OFERTY_START, s = id) i z serii „Dobra okazja” (#39…).
@@ -860,7 +928,7 @@ const wynikDzis=o=>{const d=DZIS[o.nr],c=KALK.find(k=>k.id===o.id);if(!d||!c)ret
 //   zr (źródło), zrd (data sprawdzenia RRRR-MM-DD), nr (odcinek), k (kalkulator). Po dacie „do” oferta sama znika. Odświeżanie: w piątki razem z serią „Dobra okazja” (fabryka/docs/OPERACJE.md).
 const OKAZJE=[
  {id:'spotify-nowi',s:'spotify-nowi',t:'Spotify Premium: 3 miesiące za 0 zł',ik:'music',dla:'Dla osób, które nie miały jeszcze Premium.',nr:28,k:'promocja-start'},
- {id:'tmobile-karta',t:'T-Mobile na kartę: pierwszy miesiąc za 0 zł',ik:'device-sim',zysk:35,dni:30,dla:'Dla nowych klientów T-Mobile na kartę.',war:'Starter 5 zł i doładowanie min. 10 zł w ciągu 30 dni (zostaje na koncie).',do:'2026-12-31',zr:'t-mobile.pl/na-karte',zrd:'2026-11-29',nr:39,k:'abonament'},
+ {id:'tmobile-karta',t:'T-Mobile na kartę: pierwszy miesiąc za 0 zł',ik:'device-sim',zysk:35,dni:30,dla:'Dla nowych klientów T-Mobile na kartę.',war:'Starter 5 zł i doładowanie min. 10 zł w ciągu 30 dni (zostaje na koncie).',do:'2026-12-31',zr:'t-mobile.pl/na-karte',zrd:'2026-11-30',nr:39,k:'abonament'},
  {id:'hbo-max',s:'hbo-max',t:'HBO Max: 12 miesięcy po 14,99 zł',ik:'movie',dla:'Dla nowych subskrybentów, tylko na hbomax.com.',k:'promocja-start'},
  {id:'empik-go',s:'empik-go-flex',t:'Empik Go Flex: 4 miesiące po 14,99 zł',ik:'headphones',dla:'Dla nowych klientów Empik Go.',k:'promocja-start'},
  {id:'apple-music',s:'apple-music',t:'Apple Music: 1 miesiąc za 0 zł',ik:'music',dla:'Dla nowych subskrybentów.',k:'promocja-start'},

@@ -56,6 +56,13 @@ const PRZYPADKI = [
   ['leki na katar', K('zamiennik'), 1],
   ['herbata', K('czajnik'), 1],
   ['prąd w nocy', K('g12'), 1],
+  ['karp', K('karp'), 1],                 // #40 (N220)
+  ['filet z karpia', K('karp'), 1],
+  ['prąd w święta', K('prad-swieta'), 1],  // #41
+  ['ile prądu na święta', K('prad-swieta')],
+  ['sylwester', K('sylwester'), 1],       // #42
+  ['domówka', K('sylwester')],
+  ['zwrot paczki', K('paczki')],          // #46 → paczki
   ['pies', 'brak'],
   ['xyz', 'brak'],
 ];

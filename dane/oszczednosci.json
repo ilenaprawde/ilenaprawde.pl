@@ -33,6 +33,16 @@
    "przyklad": "2 duże margherity raz w miesiącu: aplikacja pizzerii zamiast Pyszne.pl."
   },
   {
+   "id": "sylwester",
+   "porada": "Sylwester w domu zamiast w restauracji",
+   "zl_rok": 732.84,
+   "grupa": null,
+   "kalkulator": "sylwester",
+   "odcinek": 42,
+   "zalezy": "Zależy od biletu i tego, ile osób przyjdzie.",
+   "przyklad": "Bilet od 750 zł na osobę zamiast domówki na 6 osób za 102,93 zł (na 1 osobę)."
+  },
+  {
    "id": "opony",
    "porada": "Opony całoroczne zamiast zimowych i letnich",
    "zl_rok": 402.63,
@@ -221,6 +231,16 @@
    "odcinek": 33,
    "zalezy": "Zależy od tego, ile wydajesz w Żabce.",
    "przyklad": "50 zł tygodniowo w Żabce, żappsy wymienione na hot dogi."
+  },
+  {
+   "id": "karp",
+   "porada": "Karp na Wigilię: cały w promocji, nie filet",
+   "zl_rok": 30.6,
+   "grupa": null,
+   "kalkulator": "karp",
+   "odcinek": 40,
+   "zalezy": "Zależy od promocji – bez niej cały karp wychodzi tyle co filet.",
+   "przyklad": "1 kg mięsa: cały karp za 16,90 zł/kg (promocja) zamiast filetu za 69,90 zł/kg."
   },
   {
    "id": "wyjazd",
