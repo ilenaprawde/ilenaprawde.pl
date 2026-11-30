@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+// Test wyszukiwarki „Czego szukasz?” (N219): ta sama funkcja co w przeglądarce (szukaj.js) na indeksie z budowy (szukaj_indeks.js).
+// Uruchom po `node zbuduj.js`:  node test_szukaj.js   (kod wyjścia 1 = błąd)
+// Każdy przypadek: zapytanie → oczekiwany adres w pierwszych N wynikach (domyślnie 3); „brak” = brak wyników (komunikat „Nie mamy jeszcze…”).
+'use strict';
+global.window = {};
+const I = require('./szukaj_indeks.js');
+const { znajdz } = require('./szukaj.js');
+
+const K = id => `/kalkulatory/${id}/`, KAT = id => `/kategoria/${id}/`;
+const PRZYPADKI = [
+  ['prąd', KAT('prad'), 1],
+  ['prad', KAT('prad'), 1],            // bez polskich znaków
+  ['PRĄD', KAT('prad'), 1],            // wielkie litery
+  ['rachunek za prąd', KAT('prad')],
+  ['rachunek', KAT('prad')],
+  ['netflix', K('streaming'), 1],
+  ['Netflixa', K('streaming'), 1],      // odmiana
+  ['hbo max', K('streaming')],
+  ['tabletki', KAT('apteka')],
+  ['tabletki do zmywarki', K('cena-jednostkowa'), 1],
+  ['paracetamol', K('lek-dawka'), 1],
+  ['ibuprofen', K('zamiennik'), 1],
+  ['paczka', KAT('paczki-i-dostawy')],
+  ['paczkomat', K('paczki')],
+  ['benzyna', K('tankowanie')],
+  ['ile kosztuje tankowanie', K('tankowanie'), 1],
+  ['ropa', K('tankowanie')],              // synonim
+  ['czajnik', K('czajnik'), 1],
+  ['ile prądu zużywa czajnik', K('czajnik'), 1],
+  ['lodowka', K('lodowka'), 1],
+  ['żarówka', K('led'), 1],
+  ['pompa ciepła', K('ogrzewanie'), 1],
+  ['kaloryfer', KAT('ogrzewanie-i-dom')],
+  ['spotify', K('podzial-abonamentu')],
+  ['abonament play', K('abonament')],
+  ['siłownia', K('silownia'), 1],
+  ['wigilia', K('wigilia'), 1],
+  ['choinka', K('choinka'), 1],
+  ['black friday', K('obnizka'), 1],
+  ['allegro smart', K('allegro-smart'), 1],
+  ['booking', K('booking'), 1],
+  ['pociąg', K('podroz'), 1],
+  ['opony zimowe', K('opony'), 1],
+  ['lpg', K('lpg'), 1],
+  ['pizza', K('pizza')],
+  ['żabka', K('zappsy'), 1],
+  ['raty', K('bnpl'), 1],
+  ['pralka', K('pralka'), 1],
+  ['telewizor', K('czuwanie'), 1],
+  ['ceny dziś', '/ceny/', 1],
+  ['ogrzewanie gazem', K('ogrzewanie'), 1],   // odmiana krótkiego słowa (gaz → gazem)
+  ['leki na katar', K('zamiennik'), 1],
+  ['herbata', K('czajnik'), 1],
+  ['prąd w nocy', K('g12'), 1],
+  ['pies', 'brak'],
+  ['xyz', 'brak'],
+];
+
+let zle = 0;
+for (const [q, cel, n = 3] of PRZYPADKI) {
+  const w = znajdz(I, q, 8).map(e => e.u);
+  const ok = cel === 'brak' ? w.length === 0 : w.slice(0, n).includes(cel);
+  if (!ok) zle++;
+  console.log(`${ok ? 'OK   ' : 'BŁĄD '} „${q}” → ${cel}${cel === 'brak' ? '' : ` (w pierwszych ${n})`} | wyniki: ${w.slice(0, 4).join(', ') || '(brak)'}`);
+}
+console.log(`\nWyszukiwarka: ${PRZYPADKI.length - zle}/${PRZYPADKI.length} zapytań z oczekiwanym wynikiem`);
+process.exit(zle ? 1 : 0);

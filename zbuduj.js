@@ -6,12 +6,16 @@ const fs = require('fs');
 const path = require('path');
 global.window = {};
 require('./dane.js');
-const { KALK, ODCINKI, CATS } = window.ILE;
+const { KALK, ODCINKI, CATS, KATEGORIE } = window.ILE;
+// N219: każdy kalkulator ma kategorię główną (KATALOG w dane.js) – bez niej strona się nie zbuduje
+{ const bez = KALK.filter(c => !(c.cat >= 0) || !c.haslo || !c.ik); if (bez.length) throw new Error('Kalkulator bez wpisu w KATALOG (dane.js): ' + bez.map(c => c.id).join(', ')); }
+const katDla = c => KATEGORIE[c.cat];
+const katUrl = k => `/kategoria/${k.id}/`;
 
 const ORIGIN = 'https://ilenaprawde.pl';
 const crypto = require('crypto');
 const V = f => crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);   // znacznik wersji w adresach plików (omija stare pamięci podręczne)
-const VER = { css: V('strona.css'), dane: V('dane.js'), app: V('app.js'), ab: V('abonamenty.js') };
+const VER = { css: V('strona.css'), dane: V('dane.js'), app: V('app.js'), ab: V('abonamenty.js'), sz: V('szukaj.js') };
 const BEACON = `<!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}try{var q=location.search,ls=window.localStorage,cicho=/[?&]nieliczmnie=cicho(&|$)/.test(q),stop=/[?&]nieliczmnie(=|&|$)/.test(q),wroc=/[?&]liczmnie(=|&|$)/.test(q);function msg(t){if(cicho)return;var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;background:#0F1115;color:#F4EFE3;font:600 14px system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 4px 18px #0006;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}if(wroc){try{ls.removeItem('nie_licz')}catch(e){}msg('Ta przeglądarka jest znów liczona w statystykach.')}else if(stop){try{ls.setItem('nie_licz','1')}catch(e){}msg('Ta przeglądarka nie jest liczona w statystykach.');return}else if(ls.getItem('nie_licz')==='1')return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -248,7 +252,8 @@ KALK.forEach((c, i) => {
   if (tytuly.has(seo.title)) throw new Error('Powtórzony tytuł: ' + seo.title); tytuly.add(seo.title);
   const graf = [{ '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' },
-    { '@type': 'ListItem', position: 2, name: c.krot, item: canonical }] }];
+    { '@type': 'ListItem', position: 2, name: katDla(c).nazwa, item: ORIGIN + katUrl(katDla(c)) },   // N219: kategoria
+    { '@type': 'ListItem', position: 3, name: c.krot, item: canonical }] }];
   if (seo.faq.length) graf.push({ '@type': 'FAQPage', mainEntity: seo.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   odcinkiDla(c.id).filter(o => o.yt && o.pa && fs.existsSync(`img/filmy/${o.nr}.jpg`)).forEach(o => graf.push({ '@type': 'VideoObject',
     name: o.tytul || o.nazwa || c.krot, description: (o.podpis ? `${o.nazwa || c.krot}: ${o.podpis}. ` : '') + c.i,
@@ -443,7 +448,7 @@ var t=setTimeout(koniec,2050);function pomin(){clearTimeout(t);el.classList.add(
 el.addEventListener('click',pomin);el.addEventListener('touchstart',pomin,{passive:true});addEventListener('keydown',pomin)})()</script>`;
 // N162 pkt 5: oryginalny awatar przycięty do koła (img/awatar/awatar-N.webp + .png), 1x i 2x
 const awatar = (n, alt = '') => `<picture><source type="image/webp" srcset="/img/awatar/awatar-${n}.webp?v=n175 1x, /img/awatar/awatar-${n * 2}.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-${n}.png?v=n175" srcset="/img/awatar/awatar-${n}.png?v=n175 1x, /img/awatar/awatar-${n * 2}.png?v=n175 2x" width="${n}" height="${n}" alt="${alt}"></picture>`;
-const MENU = `<nav class="pmenu" aria-label="Menu"><a href="/ceny/">Ceny dziś</a><a href="/oszczednosci/">Oszczędności</a><a href="/okazje/">Okazje</a><a href="/tydzien/">Tygodnik</a></nav>`;   // N215
+const MENU = `<nav class="pmenu" aria-label="Menu"><a href="/ceny/">Ceny dziś</a><a href="/oszczednosci/">Oszczędności</a><a href="/okazje/">Okazje</a><a href="/tydzien/">Tygodnik</a><a href="/kalkulatory/">Kategorie</a></nav>`;   // N215
 const STOPKA_PROBA = `${MENU}<footer class="pstop">${awatar(56)}<p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> · <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebook</a> · <a href="/odcinki/">Wszystkie odcinki</a></p></footer>`;
 // N164: k = wersja niska (kalkulatory i inne podstrony), stop = słowo, na którym się zatrzymuje (bw kalkulatora), baza = '/proba' na próbie
 const banerPremium = ({ kalk = null, k = !!kalk, stop = null, baza = '', staly = null } = {}) => {
@@ -485,17 +490,9 @@ let OD_LASTMOD = null;   // N181: data ostatniego opublikowanego odcinka (lastmo
   const NW = (() => { try { return JSON.parse(fs.readFileSync('nowy_wyglad.json', 'utf8')); } catch (e) { return { wlaczony: false }; } })();
   const NA_ZYWO = NW.wlaczony === true, BAZA = NA_ZYWO ? '' : '/proba';
   const VN = { css: V('proba.css'), js: V('nowy.js') };
-  const DZ = ['dz-prad', 'dz-dom', 'dz-auto', 'dz-zakupy', 'dz-abonamenty', 'dz-apteka'];
-  const IKONY = [   // proste ikony działów (własne SVG)
-    '<path d="M27 4 10 27h12l-3 17 19-25H26l5-15Z" fill="var(--akc-tlo)" stroke="var(--akc)" stroke-width="3" stroke-linejoin="round"/>',
-    '<path d="M6 23 24 8l18 15" fill="none" stroke="var(--akc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 20v21h26V20" fill="var(--akc-tlo)" stroke="var(--akc)" stroke-width="3" stroke-linejoin="round"/><path d="M20 41V29h8v12" fill="none" stroke="var(--akc)" stroke-width="3"/>',
-    '<path d="M7 31v-7l5-10h24l5 10v7Z" fill="var(--akc-tlo)" stroke="var(--akc)" stroke-width="3" stroke-linejoin="round"/><path d="M7 24h34" stroke="var(--akc)" stroke-width="3"/><circle cx="15" cy="33" r="4" fill="#fff" stroke="var(--akc)" stroke-width="3"/><circle cx="33" cy="33" r="4" fill="#fff" stroke="var(--akc)" stroke-width="3"/>',
-    '<path d="M9 16h30l-3 26H12Z" fill="var(--akc-tlo)" stroke="var(--akc)" stroke-width="3" stroke-linejoin="round"/><path d="M17 20v-6a7 7 0 0 1 14 0v6" fill="none" stroke="var(--akc)" stroke-width="3" stroke-linecap="round"/>',
-    '<rect x="14" y="5" width="20" height="38" rx="4" fill="var(--akc-tlo)" stroke="var(--akc)" stroke-width="3"/><path d="M21 37h6" stroke="var(--akc)" stroke-width="3" stroke-linecap="round"/>',
-    '<rect x="6" y="17" width="36" height="14" rx="7" transform="rotate(-35 24 24)" fill="var(--akc-tlo)" stroke="var(--akc)" stroke-width="3"/><path d="m19 13 10 22" transform="rotate(-35 24 24)" stroke="var(--akc)" stroke-width="3"/>'
-  ];
-  const PIZZA_IKONA = '<path d="M24 44 6 10c11-6 25-6 36 0L24 44Z" fill="var(--akc-tlo)" stroke="var(--akc)" stroke-width="3" stroke-linejoin="round"/><path d="M8.5 14.5c10-5 21-5 31 0" fill="none" stroke="var(--akc)" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="20" r="3.2" fill="var(--akc)"/><circle cx="29" cy="22" r="3.2" fill="var(--akc)"/><circle cx="24" cy="31" r="3.2" fill="var(--akc)"/>';
-  const ikona = (cat, id) => `<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${id === 'pizza' ? PIZZA_IKONA : IKONY[cat] || IKONY[3]}</svg>`;
+  const DZ = KATEGORIE.map(k => k.dz);   // N219: kolor kategorii (klasa dz-… w proba.css)
+  // N219: ikony kategorii i kalkulatorów – Tabler (ikony_strona.json); kalkulator ma własną ikonę z KATALOG (dane.js)
+  const ikona = (cat, id) => { const c = id && KALK.find(k => k.id === id); return N214.ikona((c && c.ik) || KATEGORIE[cat].ik, 'ico'); };
   const doBazy = h => h.replace(/href="\/(?!\/)/g, `href="${BAZA}/`).replace(new RegExp(`href="${BAZA}/(img|dane|fonts)/`, 'g'), 'href="/$1/');
   // nagłówek SEO ze starej strony (bez arkuszy i stylów) + nowy arkusz; na próbie: noindex i „PRÓBA – ” w tytule
   const glowa = stary => {
@@ -549,7 +546,7 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
 ${banerPremium({ kalk: c, baza: BAZA })}
 <main class="col nad">
 <section class="card hero" aria-labelledby="h1">
- <div class="dzial">${ikona(c.cat, c.id)}<span>${esc(CATS[c.cat])}</span></div>
+ <div class="dzial">${ikona(c.cat, c.id)}<nav class="okr" aria-label="Jesteś tutaj"><a href="${BAZA}/">Start</a> › <a href="${BAZA}${katUrl(katDla(c))}">${esc(katDla(c).nazwa)}</a></nav></div>
  <h1 id="h1">${esc(c.h1 || c.st || c.t)}</h1>
  <p class="pyt">${esc(c.i)}</p>
  <p class="ktag" id="ktag"></p>
@@ -582,7 +579,7 @@ ${seo.faq.length ? `<section class="card faq" aria-labelledby="hf">
  <h2 id="hf">Pytania</h2>
 ${seo.faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </section>` : ''}
-<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Powiązane</h2><div class="mini" id="mini">${PR.mini}</div></section>
+<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Podobne: ${esc(katDla(c).nazwa)}</h2><div class="mini" id="mini">${PR.mini}</div><a class="wszystkie" href="${BAZA}${katUrl(katDla(c))}">Wszystkie: ${esc(katDla(c).nazwa)} →</a></section>
 ${FORMULARZ}
 ${stopkaN}
 </main>
@@ -597,25 +594,80 @@ ${analityka}
 `);
   });
 
-  // ---- B. strona główna ----
+  // ---- N219: kategorie, /kalkulatory/, wyszukiwarka „Czego szukasz?” ----
+  const STR = window.ILE.STRONY || [];
+  const odm = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;
+  const ileKalk = n => `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')}`;
+  const naListe = i => KALK.filter(c => c.cat === i && !c.bezListy);   // bezListy (N193: opakowanie → „2+1”) – strona zostaje, poza listami i wyszukiwarką
+  const strDla = i => STR.filter(x => x.cat === i);
+  // wynik na kafelek: ostatni OPUBLIKOWANY film kalkulatora (kwota z filmu), inaczej kwota z przykładu w kalkulatorze
+  const wynikKafelka = c => {
+    const o = ODCINKI.filter(x => x.id === c.id && !x.plan && opubB(x)).sort((a, b) => b.nr - a.nr)[0];
+    if (o) {
+      const t = o.typ || 'koszt', per = o.okres ? ' / ' + o.okres : '';
+      if (t === 'razy' && o.razy != null) return { kw: String(o.razy).replace('.', ',') + '× drożej', pod: `film #${o.nr}` };
+      if (t === 'procent' && o.procent != null) return { kw: MIN + proc(o.procent), pod: `film #${o.nr}` };
+      if (typeof o.kwota === 'number') return { kw: (t === 'roznica' ? MIN : (o.znak || '')) + N214.kwota(o.kwota) + per, pod: `film #${o.nr}` };
+    }
+    try {   // kwota ze zdania wyniku kalkulatora + krótki dopisek („rocznie”, „za sezon”), gdy ma ≤ 4 słowa
+      const { r, v } = window.ILE.licz(c), q = window.ILE.zdanie(c, r, v);
+      const kw = typeof q.k === 'number' && isFinite(q.k) ? window.ILE.zlc(q.k) : (q.k ? String(q.k).replace(/,$/, '') : '');
+      const b0 = String(q.b || '').trim(), b = /^[–,.(-]/.test(b0) ? '' : b0.split(/\s[–(]|[.,]/)[0].trim();
+      if (kw) return { kw: b && b.split(/\s+/).length <= 4 ? kw + ' ' + b : kw, pod: 'przykład' };
+    } catch (e) {}
+    return null;
+  };
+  const kafelek = c => { const w = wynikKafelka(c);
+    return `<a class="kt ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${c.id}/">${N214.ikona(c.ik, 'tik kt-i')}<span><b>${esc(c.haslo)}</b>${w ? `<small><em>${esc(w.kw)}</em> · ${esc(w.pod)}</small>` : ''}</span></a>`; };
+  const kafelekStrony = x => `<a class="kt ${DZ[x.cat]}" href="${BAZA}${x.href}">${N214.ikona(x.ik || 'calculator', 'tik kt-i')}<span><b>${esc(x.nazwa)}</b><small>${esc(x.tag)}${x.am ? ' · ' + esc(x.am) : ''}</small></span></a>`;
+  const siatkaKategorii = (bez = -1) => `<div class="kat-grid">${KATEGORIE.map((k, i) => i === bez ? '' : `<a class="kat-k ${k.dz}" href="${BAZA}${katUrl(k)}">${N214.ikona(k.ik, 'ico')}<b>${esc(k.nazwa)}</b><small>${ileKalk(naListe(i).length)}</small></a>`).join('')}</div>`;
+  // indeks wyszukiwarki → szukaj_indeks.js (generowany; logika: szukaj.js, test: node test_szukaj.js)
+  const SZ_IK = new Set(), szE = [];
+  KATEGORIE.forEach((k, i) => { SZ_IK.add(k.ik); szE.push({ typ: 'kat', u: katUrl(k), h: k.nazwa, w: ileKalk(naListe(i).length), ik: k.ik, dz: k.dz, s: [k.slowa, k.zd, k.h1].join(' ') }); });
+  KALK.filter(c => !c.bezListy).forEach(c => {
+    const w = wynikKafelka(c), odc = ODCINKI.filter(o => o.id === c.id && !o.plan);
+    SZ_IK.add(c.ik);
+    szE.push({ typ: 'kalk', u: `/kalkulatory/${c.id}/`, h: c.haslo, n: [c.krot, ...odc.map(o => o.nazwa || '')].join(' '), w: [w && w.kw, katDla(c).nazwa].filter(Boolean).join(' · '), ik: c.ik, dz: DZ[c.cat],
+      s: [c.t, c.k, c.szukaj, katDla(c).nazwa, c.st, c.h1, ...odc.map(o => (o.nazwa || '') + ' ' + (o.tytul || ''))].filter(Boolean).join(' ') });
+  });
+  STR.forEach(x => { SZ_IK.add(x.ik || 'calculator'); szE.push({ typ: 'strona', u: x.href, h: x.nazwa, w: x.tag + (x.am ? ' · ' + x.am : ''), ik: x.ik || 'calculator', dz: DZ[x.cat], s: x.szukaj + ' ' + KATEGORIE[x.cat].nazwa, waga: -0.2 }); });
+  [['/ceny/', 'Ceny dziś: co potaniało, co podrożało', 'trending-down', 'codziennie', 'ceny dziś zmiany cen potaniało podrożało tanieje drożeje paliwo prąd'],
+   ['/oszczednosci/', 'Ile możesz zaoszczędzić w rok', 'pig-money', 'ranking porad', 'oszczędności oszczędzanie oszczędzać ranking porady jak oszczędzić'],
+   ['/okazje/', 'Dobre okazje teraz', 'sparkles', 'sprawdzone oferty', 'okazje okazja oferty za darmo za 0 zł promocje teraz'],
+   ['/tydzien/', 'Tygodnik: zmiany cen co niedzielę', 'calendar', 'co niedzielę', 'tygodnik niedziela tydzień zmiany cen'],
+   ['/odcinki/', 'Wszystkie odcinki', 'play', 'filmy', 'odcinki filmy film youtube tiktok facebook wideo']].forEach(([u, h, ik, w, s]) => { SZ_IK.add(ik); szE.push({ typ: 'strona', u, h, w, ik, dz: 'dz-zakupy', s, waga: -0.3 }); });
+  SZ_IK.add('calculator');
+  { const { norm } = require('./szukaj.js');   // słowa „reszty” już znormalizowane i bez powtórek (mniejszy plik)
+    szE.forEach(e => { const tyt = new Set(norm(e.h + ' ' + (e.n || '')).split(' ')); e.s = [...new Set(norm(e.s).split(' '))].filter(w => w && !tyt.has(w)).join(' '); }); }
+  const IKT = JSON.parse(fs.readFileSync('ikony_strona.json', 'utf8')).ikony, szI = {}; [...SZ_IK].sort().forEach(n => { if (IKT[n]) szI[n] = IKT[n]; });
+  const SZ_TXT = `// N219: indeks wyszukiwarki „Czego szukasz?” – GENERUJE zbuduj.js z dane.js (KATEGORIE, KATALOG, KALK, STRONY, SYNONIMY). Nie edytuj ręcznie.\nwindow.ILE_SZUKAJ=${JSON.stringify({ syn: window.ILE.SYNONIMY, i: szI, e: szE }).replace(/</g, '\\u003c')};\nif(typeof module!=='undefined')module.exports=window.ILE_SZUKAJ;\n`;
+  { let st = null; try { st = fs.readFileSync('szukaj_indeks.js', 'utf8'); } catch (e) {} if (st !== SZ_TXT) zapisz('szukaj_indeks.js', SZ_TXT); }
+  const SZ_HTML = `<form class="card szukaj" id="szf" role="search" action="${BAZA}/kalkulatory/" method="get"><label class="sz-l" for="q">${N214.ikona('search', 'tik')}Czego szukasz?</label><input id="q" name="q" type="search" placeholder="np. prąd, Netflix, paczka" autocomplete="off" enterkeyhint="search"><div class="sz-w" id="szw" aria-live="polite" hidden></div></form>`;
+  const SZ_SKRYPTY = `<script src="/szukaj_indeks.js?v=${V('szukaj_indeks.js')}" defer></script>\n<script src="/szukaj.js?v=${VER.sz}" defer></script>`;
+  const listaKategorii = () => KATEGORIE.map((k, i) => {
+    const kk = naListe(i), s = strDla(i);
+    if (!kk.length && !s.length) return '';
+    return `<section class="card dzk ${k.dz}" aria-labelledby="dz${i}"><div class="dzh">${N214.ikona(k.ik, 'ico')}<h2 id="dz${i}"><a href="${BAZA}${katUrl(k)}">${esc(k.nazwa)}</a></h2><span class="ile">${kk.length + s.length}</span></div>
+<ul>${kk.map(c => `<li><a href="${BAZA}/kalkulatory/${c.id}/">${esc(c.haslo)}</a>${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</li>`).join('')}${s.map(x => `<li><a href="${BAZA}${x.href}">${esc(x.nazwa)}</a> <small>${esc(x.tag)}</small></li>`).join('')}</ul></section>`;
+  }).join('\n');
+
+  // ---- B. strona główna (N219: wyszukiwarka → 3 wejścia → kategorie → najnowsze odcinki; pełna lista na /kalkulatory/) ----
   {
-    const stary = fs.readFileSync('index.html', 'utf8'), STR = window.ILE.STRONY || [];
-    const dzialy = CATS.map((n, i) => {
-      const k = KALK.filter(c => c.cat === i && !c.bezListy), s = STR.filter(x => x.cat === i);
-      if (!k.length && !s.length) return '';
-      return `<section class="card dzk ${DZ[i]}" aria-labelledby="dz${i}"><div class="dzh">${ikona(i)}<h2 id="dz${i}">${esc(n)}</h2><span class="ile">${k.length + s.length}</span></div>
-<ul>${k.map(c => `<li data-s="${esc([c.krot, c.t, c.k, n, ...ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).map(o => o.nr + ' ' + (o.nazwa || ''))].join(' '))}"><a href="${BAZA}/kalkulatory/${c.id}/">${esc(c.nazwaListy || c.krot)}</a>${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</li>`).join('')}${s.map(x => `<li data-s="${esc(x.nazwa + ' ' + (x.szukaj || '') + ' ' + n)}"><a href="${BAZA}${x.href}">${esc(x.nazwa)}</a> <small>${esc(x.tag)}</small></li>`).join('')}</ul></section>`;
-    }).join('\n');
-    // N194: 3 ostatnie opublikowane odcinki w HTML (widoczne bez JS) – opublikowany = film + godzina publikacji minęła (stan na budowanie; odświeża codzienna przebudowa)
-    const ostatnie = ODCINKI.filter(o => !o.plan && !o.href && o.yt && o.pa && Date.parse(o.pa) <= Date.now()).sort((a, b) => b.nr - a.nr).slice(0, 3).filter(o => KALK.find(k => k.id === o.id));
-    const kafelkiFilmow = ostatnie.map(o => {
+    const stary = fs.readFileSync('index.html', 'utf8');
+    // N194: 3 ostatnie opublikowane odcinki w HTML (widoczne bez JS). N219: bez dane.js na głównej – kafelki gotowe w HTML,
+    // a kandydaci na „najnowsze” (z godziną publikacji) w małym JSON; przeglądarka podmienia, gdy po budowie minie godzina publikacji
+    const kafelekFilmu = o => {
       const c = KALK.find(k => k.id === o.id);
       let zd = '';   // jedno zdanie z wynikiem: to samo „zdanie wyniku” co na stronie kalkulatora (liczone wspólną funkcją, wartości z przykładu filmu)
       try { const { r, v } = window.ILE.licz(c), q = window.ILE.zdanie(c, r, v), kw = typeof q.k === 'number' ? window.ILE.zlc(q.k) : (q.k == null ? '' : String(q.k)); zd = [q.a, kw, q.b].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim(); if (zd && !/[.!?]$/.test(zd)) zd += '.'; } catch (e) { zd = ''; }
       if (!zd) zd = wynikOdc(o);
       const mini = fs.existsSync(`img/filmy/mini/${o.nr}.webp`) ? `<picture><source type="image/webp" srcset="/img/filmy/mini/${o.nr}.webp?v=n180"><img src="/img/filmy/mini/${o.nr}.png?v=n180" alt="" width="116" height="116" loading="lazy"></picture>` : '';
       return `<a class="film3" data-nr="${o.nr}" href="${BAZA}/kalkulatory/${c.id}/">${mini}<span><small>Odc. #${o.nr}</small><b>${esc(o.tytul || o.nazwa || c.krot)}</b>${zd ? `<em class="wyn">${esc(zd)}</em>` : ''}</span></a>`;
-    }).join('');
+    };
+    const zFilmem = ODCINKI.filter(o => !o.plan && !o.href && o.yt && o.pa && KALK.find(k => k.id === o.id)).sort((a, b) => b.nr - a.nr);
+    const ostatnie = zFilmem.filter(o => Date.parse(o.pa) <= Date.now()).slice(0, 3);
+    const kandydaci = [...zFilmem.filter(o => Date.parse(o.pa) > Date.now()), ...ostatnie].map(o => ({ nr: o.nr, pa: o.pa, h: kafelekFilmu(o) }));
+    const kafelkiFilmow = ostatnie.map(kafelekFilmu).join('');
     // N194: blok sezonowy „Na [miesiąc]” z dane/sezon.json (miesiąc → lista kalkulatorów), bez kodu
     const SEZ = (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })();
     const sezonHtml = (() => {
@@ -629,7 +681,7 @@ ${analityka}
         const c = KALK.find(k => k.id === id);
         let w = c.sztxt || '';   // krótki podpis kafelka: sztxt z dane.js albo zdanie wyniku kalkulatora (wspólna funkcja)
         if (!w) try { const { r, v } = window.ILE.licz(c), q = window.ILE.zdanie(c, r, v), kw = typeof q.k === 'number' ? window.ILE.zlc(q.k) : (q.k == null ? '' : String(q.k)); w = [q.a, kw, q.b].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim(); } catch (e) { w = ''; }
-        return `<a class="sz-k ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${c.id}/"><b>${esc(c.nazwaListy || c.krot)}${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</b>${w ? `<small>${esc(w)}</small>` : ''}</a>`;
+        return `<a class="sz-k ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${c.id}/"><b>${esc(c.haslo || c.nazwaListy || c.krot)}${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</b>${w ? `<small>${esc(w)}</small>` : ''}</a>`;
       }).join('');
       return `<section class="card sezon" aria-labelledby="hsz"><h2 id="hsz">${esc(s.tytul || 'Polecane teraz')}</h2><div class="sz-grid">${kafle}</div></section>`;
     })();
@@ -638,34 +690,102 @@ ${analityka}
 ${INTRO}
 ${banerPremium({ baza: BAZA })}
 <main class="col nad szeroka">
-<nav class="wejscia" aria-label="Na start"><a class="wej" href="${BAZA}/oszczednosci/">${N214.ikona('pig-money', 'wik')}<span><b>Ile możesz zaoszczędzić?</b><small>Porady z filmów, w zł na rok</small></span></a><a class="wej" href="${BAZA}/okazje/">${N214.ikona('sparkles', 'wik')}<span><b>Dobre okazje teraz</b><small>Sprawdzone oferty: dla kogo, do kiedy</small></span></a><a class="wej" href="${BAZA}/ceny/">${N214.ikona('trending-down', 'wik')}<span><b>Ceny dziś</b><small>Co potaniało, co podrożało – w zł</small></span></a></nav>
-<div class="card szukaj"><label class="sr" for="q">Szukaj rachunku</label><input id="q" type="search" placeholder="Szukaj: np. czajnik, LED, pizza" autocomplete="off"><p class="none" id="none" hidden>Nie mam jeszcze takiego rachunku. Nowe dodaję na bieżąco.</p></div>
-${sezonHtml}
-<section class="card" id="nowe" aria-labelledby="hn"><h2 id="hn">Najnowsze filmy</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
-<div class="dzialy">
-${dzialy}
-</div>
-<section class="card"><h2>Skąd liczby</h2><p class="pyt">Liczymy na danych publicznych: przepisy UE, GUS, URE, NBP, Eurostat, etykiety energetyczne. Przy każdym rachunku podajemy wzór i zaznaczamy, które liczby są przykładem.</p></section>
+${SZ_HTML}
+<nav class="wejscia" aria-label="Na start" data-poza-szukaniem><a class="wej" href="${BAZA}/oszczednosci/">${N214.ikona('pig-money', 'wik')}<span><b>Ile możesz zaoszczędzić?</b><small>Porady z filmów, w zł na rok</small></span></a><a class="wej" href="${BAZA}/okazje/">${N214.ikona('sparkles', 'wik')}<span><b>Dobre okazje teraz</b><small>Sprawdzone oferty: dla kogo, do kiedy</small></span></a><a class="wej" href="${BAZA}/ceny/">${N214.ikona('trending-down', 'wik')}<span><b>Ceny dziś</b><small>Co potaniało, co podrożało – w zł</small></span></a></nav>
+<section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kategorie</h2>${siatkaKategorii()}<a class="wszystkie" href="${BAZA}/kalkulatory/">Wszystkie kalkulatory (${KALK.filter(c => !c.bezListy).length}) →</a></section>
+<section class="card" id="nowe" aria-labelledby="hn" data-poza-szukaniem><h2 id="hn">Najnowsze odcinki</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
+${sezonHtml.replace('<section class="card sezon"', '<section class="card sezon" data-poza-szukaniem')}
+<section class="card" data-poza-szukaniem><h2>Skąd liczby</h2><p class="pyt">Liczymy na danych publicznych: przepisy UE, GUS, URE, NBP, Eurostat, etykiety energetyczne. Przy każdym rachunku podajemy wzór i zaznaczamy, które liczby są przykładem.</p></section>
 ${FORMULARZ}
 ${stopkaN}
 </main>
-<script src="/dane.js?v=${VER.dane}"></script>
-<script>(function(){var I=window.ILE,B='${BAZA}',w=document.getElementById('wall');if(!I||!w)return;
-var opub=function(o){return!!(o.yt&&o.pa&&Date.now()>=Date.parse(o.pa))};
-var top3=I.ODCINKI.filter(function(o){return!o.plan&&!o.href&&opub(o)}).sort(function(a,b){return b.nr-a.nr}).slice(0,3);
-if(top3.length&&w.querySelector('a[data-nr="'+top3[0].nr+'"]'))return;w.innerHTML='';
-top3.forEach(function(o){var c=I.KALK.find(function(k){return k.id===o.id});if(!c)return;
-var a=document.createElement('a');a.className='film3';a.href=B+'/kalkulatory/'+c.id+'/';var pc=document.createElement('picture');var so=document.createElement('source');so.type='image/webp';so.srcset='/img/filmy/mini/'+o.nr+'.webp?v=n180';pc.appendChild(so);var im=document.createElement('img');im.src='/img/filmy/mini/'+o.nr+'.png?v=n180';im.alt='';im.width=116;im.height=116;im.loading='lazy';im.onerror=function(){pc.remove()};pc.appendChild(im);a.appendChild(pc);
-var t=document.createElement('span');var s=document.createElement('small');s.textContent='#'+o.nr;var b=document.createElement('b');b.textContent=o.tytul||o.nazwa||c.krot;t.appendChild(s);t.appendChild(b);a.appendChild(t);w.appendChild(a)})})();
-(function(){var q=document.getElementById('q');if(!q)return;var norm=function(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l')};
-var dz=[].slice.call(document.querySelectorAll('.dzk'));function f(){var ws=norm(q.value.trim()).split(/\\s+/).filter(Boolean),ile=0;
-dz.forEach(function(s){var k=0;[].slice.call(s.querySelectorAll('li')).forEach(function(li){var t=norm(li.dataset.s||li.textContent),ok=ws.every(function(x){return t.indexOf(x)>=0});li.hidden=!ok;if(ok)k++});s.hidden=!k;var e=s.querySelector('.ile');if(e)e.textContent=k;ile+=k});
-document.getElementById('nowe').hidden=ws.length>0;document.getElementById('none').hidden=ile>0}q.addEventListener('input',f);f()})()</script>
+<script>(function(){var K=${JSON.stringify(kandydaci).replace(/</g, '\\u003c')},w=document.getElementById('wall');if(!w)return;
+var t=Date.now(),top=K.filter(function(o){return Date.parse(o.pa)<=t}).sort(function(a,b){return b.nr-a.nr}).slice(0,3);
+if(!top.length||w.querySelector('a[data-nr="'+top[0].nr+'"]'))return;w.innerHTML=top.map(function(o){return o.h}).join('')})()</script>
+${SZ_SKRYPTY}
 ${analityka}
 </body>
 </html>
 `);
   }
+
+  // ---- N219: /kalkulatory/ – wszystkie kalkulatory pogrupowane kategoriami (dawna długa lista ze strony głównej) + wyszukiwarka ----
+  {
+    const n = KALK.filter(c => !c.bezListy).length;
+    const tytul = 'Kalkulatory: prąd, dom, zakupy, auto | Ile Naprawdę';
+    const opis = `${ileKalk(n)} codziennych kosztów w ${KATEGORIE.length} kategoriach: prąd, ogrzewanie, zakupy, apteka, abonamenty, paczki, auto i święta. Wynik w zł, wzór i źródło.`;
+    const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Kalkulatory', item: ORIGIN + '/kalkulatory/' }] }] };
+    zapisz(cel('kalkulatory/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/kalkulatory/', ld })) + `
+<body class="dz-zakupy kpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Wszystkie', 'kalkulatory'], baza: BAZA })}
+<main class="col nad szeroka">
+${SZ_HTML}
+<section class="card kat-sek" aria-labelledby="h1" data-poza-szukaniem><h1 id="h1">${ileKalk(n)} w ${KATEGORIE.length} kategoriach</h1>${siatkaKategorii()}</section>
+<div class="dzialy" data-poza-szukaniem>
+${listaKategorii()}
+</div>
+${FORMULARZ}
+${stopkaN}
+</main>
+${SZ_SKRYPTY}
+${analityka}
+</body>
+</html>
+`);
+    // /kategoria/ bez nazwy → /kalkulatory/
+    zapisz(cel('kategoria/index.html'), `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/kalkulatory/"><link rel="canonical" href="${ORIGIN}/kalkulatory/"><title>Kategorie – Ile Naprawdę</title><script>location.replace('/kalkulatory/'+location.search)</script></head><body><a href="/kalkulatory/">Wszystkie kalkulatory</a></body></html>\n`);
+  }
+
+  // ---- N219: /kategoria/<id>/ – nagłówek z ikoną, 1 zdanie, najlepsza porada, zmiana ceny, kafelki, „Jak liczymy”, pytania (FAQPage), okruszki ----
+  KATEGORIE.forEach((k, i) => {
+    const kk = naListe(i), s = strDla(i), url = ORIGIN + katUrl(k);
+    // najlepsza porada z rankingu (RANK posortowany od najwyższej kwoty)
+    const rada = RANK.pozycje.find(p => { const c = KALK.find(x => x.id === p.k); return c && c.cat === i; });
+    const radaHtml = rada ? `<section class="card kat-rada" aria-labelledby="hr"><h2 id="hr">Najlepsza porada</h2>
+ <div class="rk-g">${N214.ikona(rada.ik, 'tik rk-i')}<div class="rk-tt"><p class="rk-t">${esc(rada.t)}</p><p class="rk-kw"><b>${N214.kwota(rada.kw)}</b> <small>na rok</small></p></div></div>
+ <p class="rk-l"><a href="${BAZA}${rada.url}">${N214.ikona('calculator', 'tik m')}Sprawdź na swoich liczbach</a><a href="${BAZA}/oszczednosci/?dodaj=${rada.id}#r-${rada.id}">☆ Dodaj do mojej listy</a></p></section>` : '';
+    // aktualna zmiana ceny (ostatnie 30 dni) z /ceny/ – pozycja, która dotyczy kalkulatora z tej kategorii; największy skutek w zł
+    const zm = CENY.P.filter(p => p.zmiana && Object.entries(KALK_ZM).some(([id, pid]) => pid === p.id && (KALK.find(x => x.id === id) || {}).cat === i))
+      .sort((a, b) => Math.abs(b.zmiana.zl || 0) - Math.abs(a.zmiana.zl || 0) || Math.abs(b.zmiana.pr) - Math.abs(a.zmiana.pr))[0];
+    const cenaHtml = zm ? `<p class="card kat-cena ${zm.zmiana.d > 0 ? 'up' : 'dn'}">${N214.ikona(zm.zmiana.d > 0 ? 'trending-up' : 'trending-down', 'tik')}<span>${esc(SC.zdanie(zm, zm.zmiana))} <a href="${BAZA}/ceny/#c-${zm.id}">Ceny dziś →</a></span></p>` : '';
+    // pytania – tylko z naszych danych (ranking, filmy, źródła kalkulatorów)
+    const faq = [];
+    if (rada) faq.push([`Na czym najwięcej zaoszczędzisz w kategorii „${k.nazwa}”?`, `${rada.t}: ok. ${N214.kwota(rada.kw)} na rok. Przykład: ${rada.prz} ${rada.zal} Sprawdź w kalkulatorze na swoich liczbach.`]);
+    const filmy = ODCINKI.filter(o => !o.plan && opubB(o) && kk.some(c => c.id === o.id) && (typeof o.kwota === 'number' || o.procent != null || o.razy != null)).sort((a, b) => b.nr - a.nr).slice(0, 3);
+    if (filmy.length) faq.push([filmy.length > 1 ? 'Ile wyszło w filmach?' : 'Ile wyszło w filmie?', filmy.map(o => `Odc. #${o.nr} (${o.nazwa || o.tytul}): ${wynikOdc(o).replace(/\.$/, '')}`).join('. ') + '. To wyniki dla przykładów z filmów – w kalkulatorze wpiszesz swoje liczby.']);
+    const dom = [...new Set(kk.flatMap(c => (String(c.s || '').match(/\b(?:[a-z0-9-]+\.)+(?:com\.pl|pl|com|eu|org)\b/gi) || []).map(d => d.toLowerCase())))].filter(d => !/ilenaprawde/.test(d)).slice(0, 5);
+    faq.push(['Skąd są liczby?', `${dom.length ? `Z publicznych źródeł, m.in. ${dom.join(', ')}. ` : 'Z publicznych źródeł podanych przy każdym kalkulatorze. '}Przy każdym kalkulatorze podajemy źródło, wzór i datę cen. To przykłady – wpisz swoje liczby.`]);
+    const ld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Kalkulatory', item: ORIGIN + '/kalkulatory/' }, { '@type': 'ListItem', position: 3, name: k.nazwa, item: url }] },
+      { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
+    const tytul = k.st + ' | Ile Naprawdę';
+    if (tytul.length > 60) throw new Error('title kategorii > 60 znaków: ' + tytul);
+    if (k.sd.length > 155) throw new Error('opis kategorii > 155 znaków: ' + k.id);
+    zapisz(cel(`kategoria/${k.id}/index.html`), glowa(head({ title: tytul, desc: k.sd, canonical: url, ld })) + `
+<body class="${k.dz} kpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Kategoria', k.nazwa], baza: BAZA })}
+<main class="col nad">
+<section class="card hero kat-glowa" aria-labelledby="h1">
+ <div class="dzial">${N214.ikona(k.ik, 'ico')}<nav class="okr" aria-label="Jesteś tutaj"><a href="${BAZA}/">Start</a> › <a href="${BAZA}/kalkulatory/">Kalkulatory</a></nav></div>
+ <h1 id="h1">${esc(k.h1)}</h1>
+ <p class="pyt">${esc(k.zd)}</p>
+</section>
+${cenaHtml}
+${radaHtml}
+<section class="card" aria-labelledby="hkk"><h2 id="hkk">Kalkulatory</h2><div class="kt-grid">${kk.map(kafelek).join('')}${s.map(kafelekStrony).join('')}</div></section>
+<section class="card" aria-labelledby="hj"><h2 id="hj">Jak liczymy</h2><p class="pyt">Każdy kalkulator liczy prostym wzorem, który pokazujemy pod wynikiem. W polach jest prawdziwy przykład z filmu albo z cennika – wpisz swoje liczby, a wynik zmieni się od razu. Liczymy w Twojej przeglądarce, nic nie wysyłamy.</p></section>
+<section class="card faq" aria-labelledby="hf"><h2 id="hf">Pytania</h2>
+${faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+</section>
+<section class="card kat-sek" aria-labelledby="hi"><h2 id="hi">Inne kategorie</h2>${siatkaKategorii(i)}</section>
+${stopkaN}
+</main>
+${analityka}
+</body>
+</html>
+`);
+  });
 
   // ---- C. pozostałe strony: ta sama treść w nowym wyglądzie ----
   const owin = (plik, wnetrze, stop, klasa = '', zrodloGlowy = plik, skrypty = '') => zapisz(cel(plik), glowa(fs.readFileSync(zrodloGlowy, 'utf8')) + `
@@ -930,7 +1050,8 @@ const kurls = KALK.map(c => { const u = `${ORIGIN}/kalkulatory/${c.id}/`; return
 const naj = kurls.map(x => x[1]).sort().pop();
 const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/promocje_pizza.json']]
   .map(([p, f]) => { const u = ORIGIN + p; return [u, (PLYTKI ? null : plikData(f)) || staraMapa[u] || dzis]; });
-const urls = [[ORIGIN + '/', naj], ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/okazje/', dzis], [ORIGIN + '/ceny/', dzis],   // N214, N215
+const katurls = KATEGORIE.map((k, i) => [ORIGIN + katUrl(k), kurls.filter((_, j) => KALK[j].cat === i).map(x => x[1]).sort().pop() || naj]);   // N219: data najnowszej zmiany kalkulatora w kategorii
+const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/okazje/', dzis], [ORIGIN + '/ceny/', dzis],   // N214, N215
   ...(TYG_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/tydzien/', TYG_LISTA.filter(Z => !Z.probny)[0].data]] : []), ...TYG_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/tydzien/${Z.data}/`, Z.data])];
 // N185: wpisy wideo (video sitemap) – tylko OPUBLIKOWANE odcinki (film + data publikacji minęła), przy stronie kalkulatora odcinka
 const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
