@@ -43,6 +43,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     navigator.share = async d => { window.__wyslane.push({ text: d.text, url: d.url, pliki: (d.files || []).map(f => ({ n: f.name, t: f.type, s: f.size })) }); };
   });
   const p = await ctx.newPage();
+  // N234b: czekamy na wywołanie okna udostępniania (wolniejszy serwer Actions: rysowanie + czcionki > 1,5 s), najwyżej 8 s
+  const czekajShare = () => p.waitForFunction(() => window.__wyslane && window.__wyslane.length > 0, null, { timeout: 8000 }).catch(() => {});
   const zapisz = async (nazwa, d) => { const u = await p.evaluate(dd => window.ILE_OBRAZ.rysuj(dd).toDataURL('image/png'), d); fs.writeFileSync(path.join(ZAP, nazwa), Buffer.from(u.split(',')[1], 'base64')); };
   const sprawdzUklad = (id, u) => {
     u.bledy.forEach(x => bledy.push(`${id}: ${x}`));
@@ -82,7 +84,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   // przycisk na „telefonie”: zmiana liczby → klik → jeden PNG, tekst bez liczb użytkownika
   for (const [id, pole, wart] of [['czajnik', 'f_d', '7'], ['papierosy', 'f_c', '23,47']]) {
     await p.goto(`${B}/kalkulatory/${id}/?test=1`, { waitUntil: 'load' });
-    await p.fill('#' + pole, wart); await p.click('#share'); await p.waitForTimeout(1500);
+    await p.fill('#' + pole, wart); await p.click('#share'); await czekajShare();
     const s = await p.evaluate(() => window.__wyslane);
     if (s.length !== 1 || s[0].pliki.length !== 1 || s[0].pliki[0].t !== 'image/png' || !(s[0].pliki[0].s > 20000)) bledy.push(`${id}: przycisk nie wysłał jednego obrazka PNG (${JSON.stringify(s)})`);
     else {
@@ -113,7 +115,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   if ((await p.textContent('#mr-obr')).trim() !== 'Udostępnij') bledy.push('moje-rachunki: napis przycisku inny niż „Udostępnij”');
   await p.evaluate(() => window.ILE_OBRAZ.fonty());
   const m = await p.evaluate(() => { const zd = document.getElementById('mr-zd').textContent; return { zd, przycisk: document.getElementById('mr-obr').textContent }; });
-  await p.click('#mr-obr'); await p.waitForTimeout(1500);
+  await p.click('#mr-obr'); await czekajShare();
   const sm = await p.evaluate(() => window.__wyslane);
   if (sm.length !== 1 || sm[0].pliki[0].t !== 'image/png') bledy.push('moje-rachunki: przycisk nie wysłał obrazka');
   else {
@@ -165,7 +167,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   }
   // klik na „telefonie” (pierwsza oferta)
   await p.evaluate(() => { window.__wyslane = []; });
-  await p.click('.ok:not([hidden]) .ok-obr'); await p.waitForTimeout(1500);
+  await p.click('.ok:not([hidden]) .ok-obr'); await czekajShare();
   { const s = await p.evaluate(() => window.__wyslane);
     if (s.length !== 1 || s[0].pliki.length !== 1 || s[0].pliki[0].t !== 'image/png' || !(s[0].pliki[0].s > 20000)) bledy.push(`okazje: przycisk nie wysłał jednego obrazka PNG (${JSON.stringify(s)})`);
     else if (s[0].text !== 'Dobra okazja: https://ilenaprawde.pl/okazje/?z=obraz' || s[0].url) bledy.push(`okazje: tekst wiadomości „${s[0].text}”`);
@@ -193,7 +195,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   }
   console.log(`  oszczednosci: ${rk.length} porad, np. ${rk[0] && rk[0].d.adres} | ${rk[0] && (rk[0].u.linie.find(l => l.kwota) || {}).t}`);
   await p.evaluate(() => { window.__wyslane = []; });
-  await p.click('.rk-obr'); await p.waitForTimeout(1500);
+  await p.click('.rk-obr'); await czekajShare();
   { const s = await p.evaluate(() => window.__wyslane);
     if (s.length !== 1 || s[0].pliki[0].t !== 'image/png') bledy.push('oszczednosci: przycisk nie wysłał obrazka');
     else if (!/^Sprawdź swoje: https:\/\/ilenaprawde\.pl\/(\d+|kalkulatory\/[a-z0-9-]+\/)\?z=obraz$/.test(s[0].text)) bledy.push(`oszczednosci: tekst wiadomości „${s[0].text}”`);
