@@ -16,7 +16,8 @@
 //   7) N235: KAŻDA porada ma `krotko` (≤ 8 słów) – na obrazku pod kwotą dokładnie 1 linijka z tym tekstem, na karcie „Przykład: …” zaraz pod kwotą;
 //      kalkulatory z ZALOZENIA (dane.js) – linijka z bieżących pól (zmiana pola → nowy tekst), pozostałe kalkulatory – bez linijki.
 //   8) N237: na KAŻDYM obrazku okrągłe logo kanału z img/app/ikona-512.png (wczytane z pliku, ø 200–240 px, piksele logo w kole – nie pusto),
-//      brak starego żółtego prostokąta „ILE?” na górze; nazwa „ILE NAPRAWDĘ” pod logo tylko, gdy kwota zostaje tak duża jak bez niej.
+//      brak starego żółtego prostokąta „ILE?” na górze; N237b: zawsze samo logo (bez napisu „ILE NAPRAWDĘ”),
+//   9) N237b: założenie pod kwotą znika, gdy jego treść jest już w pytaniu (#53 „Paczka dziennie”; bez wielkości liter i kropki).
 // Użycie: node test_obrazek.js [--zapisz <katalog> [id …]]   (--zapisz: PNG obrazków wybranych kalkulatorów + moje-rachunki.png)
 'use strict';
 const path = require('path'), fs = require('fs'), http = require('http');
@@ -56,6 +57,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       const u = cv._u, L = u && u.logo; if (!u) return cv;
       if (window.__logoZlicz) window.__logoZlicz(!!(L && L.nazwa));
       if (!L) { u.bledy.push('brak logo na obrazku (N237)'); return cv; }
+      if (L.nazwa) u.bledy.push('napis „ILE NAPRAWDĘ” pod logo – ma być samo logo (N237b)');
       if (!L.plik) u.bledy.push('logo nie wczytało się z img/app/ikona-512.png (zapasowy rysunek)');
       const x = cv.getContext('2d'), y0 = 30, h = 270, dane = x.getImageData(0, y0, cv.width, h).data;
       let w = 0, ciemne = 0, zolte = 0, zolteObok = 0;
@@ -93,7 +95,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       const c = window.ILE.KALK.find(k => k.id === id), { v, r } = window.ILE.licz(c);
       const d = window.ILE_OBRAZ.zKalkulatora(c, r, v, document.getElementById('h1').textContent.trim()), cv = window.ILE_OBRAZ.rysuj(d), u = cv._u;
       const ile = co => u.linie.filter(l => l.co === co).length;
-      return { d, u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok }, wym: [cv.width, cv.height], lp: ile('P'), lr: ile('R'), lz: u.linie.filter(l => l.co === 'Z').map(l => l.t), maZ: !!(window.ILE.ZALOZENIA || {})[id],
+      return { d, u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok }, wym: [cv.width, cv.height], lp: ile('P'), lr: ile('R'), lz: u.linie.filter(l => l.co === 'Z').map(l => l.t), zEf: u.zalozenie, maZ: !!(window.ILE.ZALOZENIA || {})[id],
         przycisk: (document.getElementById('share') || {}).textContent, zap: (document.getElementById('share-zap') || {}).textContent };
     }, id);
     if (w.wym[0] !== 1080 || w.wym[1] !== 1350) bledy.push(`${id}: obrazek ${w.wym.join('×')} zamiast 1080×1350`);
@@ -102,7 +104,10 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     if (w.lp > 3) bledy.push(`${id}: pytanie w ${w.lp} liniach (max 3)`);
     if (w.lr > 2) bledy.push(`${id}: „co zmienić” w ${w.lr} liniach (max 2)`);
     // N235: założenie pod kwotą – tylko kalkulatory z ZALOZENIA, zawsze 1 linia
-    if (w.maZ && (w.lz.length !== 1 || w.lz[0] !== w.d.zalozenie)) bledy.push(`${id}: brak założenia pod kwotą albo więcej niż 1 linia (${JSON.stringify(w.lz)})`);
+    // N237b: założenie, którego treść jest już w pytaniu (#53 „Paczka dziennie”), na obrazku nie występuje
+    if (w.maZ && w.zEf && (w.lz.length !== 1 || w.lz[0] !== w.zEf)) bledy.push(`${id}: brak założenia pod kwotą albo więcej niż 1 linia (${JSON.stringify(w.lz)})`);
+    if (w.maZ && !w.zEf && w.lz.length) bledy.push(`${id}: założenie „${w.lz[0]}” powtarza pytanie, a jest na obrazku`);
+    if (id === 'papierosy' && w.lz.length) bledy.push(`papierosy: pod kwotą „${w.lz[0]}”, choć pytanie kończy się „Paczka dziennie” (N237b)`);
     if (!w.maZ && w.lz.length) bledy.push(`${id}: założenie pod kwotą, choć kalkulatora nie ma w ZALOZENIA`);
     if (!/^ilenaprawde\.pl\/(\d+|kalkulatory\/[a-z0-9-]+)$/.test(w.d.adres)) bledy.push(`${id}: zły adres na obrazku: ${w.d.adres}`);
     if (!/\?z=obraz$/.test(w.d.link)) bledy.push(`${id}: link bez ?z=obraz: ${w.d.link}`);
@@ -137,6 +142,17 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       return window.ILE_OBRAZ.zKalkulatora(c, r, v, '').zalozenie; }, [id, pole, wart]);
     if (z !== ocz) bledy.push(`${id}: po zmianie pola założenie „${z}” zamiast „${ocz}”`); else console.log(`  założenie ${id} po zmianie: „${z || '(brak – Twoje liczby)'}”`);
   }
+  // N237b: założenie powtarzające pytanie znika (bez wielkości liter i kropki); inne zostaje
+  { const P = await p.evaluate(() => [
+      ['Ile kosztuje palenie? Paczka dziennie', 'Paczka dziennie.', ''],
+      ['ILE KOSZTUJE PALENIE? PACZKA DZIENNIE.', 'paczka  dziennie', ''],
+      ['Ile kosztuje palenie? Paczka dziennie', 'Paczka papierosów dziennie.', 'Paczka papierosów dziennie.'],
+      ['Ile kosztuje Wigilia 2026? Dom czy catering', 'Wigilia dla 4 osób, 7 potraw.', 'Wigilia dla 4 osób, 7 potraw.'],
+      ['Ile prądu zużywa czajnik?', '', '']
+    ].map(([pyt, zalozenie, ocz]) => { const cv = window.ILE_OBRAZ.rysuj({ pyt, a: 'Kosztuje', k: 7529.95, b: 'rocznie.', zalozenie, adres: 'ilenaprawde.pl/53' });
+      const Z = cv._u.linie.filter(l => l.co === 'Z').map(l => l.t); return { pyt, zalozenie, ocz, f: window.ILE_OBRAZ.zalNaObrazku({ pyt, zalozenie }), Z }; }));
+    P.forEach(c => { if (c.f !== c.ocz || (c.ocz ? c.Z.length !== 1 || c.Z[0] !== c.ocz : c.Z.length)) bledy.push(`N237b: pytanie „${c.pyt}”, założenie „${c.zalozenie}” → „${c.f}” / na obrazku ${JSON.stringify(c.Z)} zamiast „${c.ocz}”`); });
+    console.log(`  N237b: założenie powtarzające pytanie – ${P.length} przypadków sprawdzonych`); }
   // N234: „Zapisz obrazek w telefonie” – pobiera PNG, bez okna udostępniania
   const zapisDl = async (sel, nazwa) => {
     await p.evaluate(() => { window.__wyslane = []; });
@@ -222,7 +238,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   const rk = await p.evaluate(() => { const D = JSON.parse(document.getElementById('rk-dane').textContent);
     return D.p.map(x => { const li = document.getElementById('r-' + x.id); const d = window.ILE_OBRAZ.zPorady(x), u = window.ILE_OBRAZ.rysuj(d)._u;
       const kp = li && li.querySelector('.rk-tt .rk-kw + .rk-p');
-      return { x, d, kartaP: kp ? kp.textContent.trim() : '', przycisk: !!(li && li.querySelector('.rk-obr') && li.querySelector('.rk-obr').textContent.trim() === 'Udostępnij' && li.querySelector('.rk-zap')), u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok } }; }); });
+      return { x, d, zEf: u.zalozenie, kartaP: kp ? kp.textContent.trim() : '', przycisk: !!(li && li.querySelector('.rk-obr') && li.querySelector('.rk-obr').textContent.trim() === 'Udostępnij' && li.querySelector('.rk-zap')), u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok } }; }); });
   for (const w of rk) {
     const id = 'oszczednosci ' + w.x.id;
     if (!w.przycisk) bledy.push(`${id}: brak przycisku „Udostępnij” z linkiem „Zapisz obrazek w telefonie”`);
@@ -231,7 +247,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     if (w.d.rada !== w.x.t) bledy.push(`${id}: „co zmienić” ≠ hasło porady`);
     // N235: krotko – jest, ≤ 8 słów, na obrazku 1 linijka pod kwotą; na karcie „Przykład: …” zaraz pod kwotą
     if (!w.x.kr || w.x.kr.trim().split(/\s+/).length > 8) bledy.push(`${id}: brak pola krotko albo dłuższe niż 8 słów („${w.x.kr || ''}”)`);
-    { const lz = w.u.linie.filter(l => l.co === 'Z'); if (lz.length !== 1 || lz[0].t !== w.x.kr) bledy.push(`${id}: założenie na obrazku ${JSON.stringify(lz.map(l => l.t))} zamiast 1 linii „${w.x.kr}”`); }
+    { const lz = w.u.linie.filter(l => l.co === 'Z'), ocz = w.zEf;   // N237b: krotko powtarzające pytanie → bez linijki
+      if (ocz ? (lz.length !== 1 || lz[0].t !== ocz) : lz.length) bledy.push(`${id}: założenie na obrazku ${JSON.stringify(lz.map(l => l.t))} zamiast ${ocz ? '1 linii „' + ocz + '”' : 'braku (powtarza pytanie)'}`); }
     if (!/^Przykład: /.test(w.kartaP)) bledy.push(`${id}: na karcie brak „Przykład: …” zaraz pod kwotą`);
     if (w.u.linie.filter(l => l.co === 'P').length > 3) bledy.push(`${id}: pytanie w więcej niż 3 liniach`);
     if (w.u.linie.filter(l => l.co === 'R').length > 2) bledy.push(`${id}: hasło w więcej niż 2 liniach`);
@@ -267,7 +284,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   if (!obce.size) console.log('  sieć: tylko pliki strony');
   else console.log('  (zablokowane zewnętrzne adresy – np. statystyki: ' + [...obce].join(', ') + ')');
   await b.close(); srv.close();
-  console.log(`  logo (N237): ${logoIle.n} narysowanych obrazków sprawdzonych, z nazwą „ILE NAPRAWDĘ” pod logo: ${logoIle.nazwa}, samo logo: ${logoIle.n - logoIle.nazwa}`);
+  console.log(`  logo (N237): ${logoIle.n} narysowanych obrazków sprawdzonych, z napisem pod logo: ${logoIle.nazwa} (ma być 0 – N237b)`);
   if (!logoIle.n) bledy.push('logo: żaden obrazek nie został sprawdzony');
   bledy.forEach(x => console.log('BŁĄD  ' + x));
   console.log(`\nObrazki: ${ids.length} kalkulatorów + Moje rachunki + ${ok.length} okazji + ${rk.length} porad z rankingu, błędów: ${bledy.length}`);

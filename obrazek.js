@@ -70,6 +70,13 @@
       if (r.w <= max || px - 2 < min) return r;
     }
   }
+  // N237b: linijka założenia pod kwotą (N235) znika, gdy jej treść jest już w pytaniu/tytule obrazka
+  // (#53: pytanie „Ile kosztuje palenie? Paczka dziennie”, założenie „Paczka dziennie.” → bez linijki). Porównanie bez wielkości liter, kropek i nadmiarowych spacji.
+  function norm(t) { return String(t || '').toLowerCase().replace(/[.\u2026]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function zalNaObrazku(d) {
+    var z = String(d.zalozenie || '').trim(), n = norm(z);
+    return z && n && norm(d.pyt).indexOf(n) >= 0 ? '' : z;
+  }
   function szer(x, b) { font(x, b.waga, b.px); return Math.max.apply(null, b.L.map(function (l) { return x.measureText(l).width; }).concat(0)); }
 
   // N237: na górze okrągłe logo kanału (to samo co awatar YouTube/TikTok/FB: ciemne koło, paragon z „ILE?”) z pliku strony img/app/ikona-512.png –
@@ -132,6 +139,7 @@
     // ---- dół: czarny pasek „Sprawdź swoje” + adres
     var bH = 168, bY = PB - 46 - bH, dol = bY - 34;
     var kz = zaokr(d.k, d.a), kw = kz.k, ok = kz.ok, dA = kz.a;   // N229b: od 100 zł „ok. 7530 zł” (tylko obrazek)
+    var zal = zalNaObrazku(d); u.zalozenie = zal;   // N237b: bez linijki, gdy jej treść jest już w pytaniu
     // dopasowanie skali dla danej góry treści – najwyższa skala, przy której wszystko wchodzi między kropki a pasek
     var uklad = function (gora) {
       var sk, blok;
@@ -143,7 +151,7 @@
         if (kw) { blok.K = kwotaRozm(x, kw, ok, Math.round(170 * sk), 60, TW - 230); }
         else blok.K = null;
         blok.B = d.b ? dopasuj(x, d.b, '700', Math.round((kw ? 44 : 62) * sk), 28, TW, kw ? 2 : 3) : null;   // bez kwoty: zdanie samo, większe
-        blok.Z = d.zalozenie ? dopasuj(x, d.zalozenie, '400', Math.round(38 * sk), 26, TW, 1) : null;   // N235: założenie przykładu – zawsze 1 linia
+        blok.Z = zal ? dopasuj(x, zal, '400', Math.round(38 * sk), 26, TW, 1) : null;   // N235: założenie przykładu – zawsze 1 linia
         blok.R = d.rada ? dopasuj(x, d.rada, '700', Math.round(40 * sk), 28, TW - 150, 2) : null;
         blok.T = d.termin ? dopasuj(x, d.termin, '700', Math.round(42 * sk), 28, TW, 1) : null;   // N233: „Do kiedy: 31.12.2026” (okazje)
         var hP = blok.P.L.length * blok.P.px * 1.18, hA = blok.A ? blok.A.L.length * blok.A.px * 1.22 : 0,
@@ -156,18 +164,11 @@
       }
       return { blok: blok, sk: sk, gora: gora, kw: blok.K ? blok.K.px : 0 };
     };
-    // ---- góra (N237): okrągłe logo kanału (ø 200 px) zamiast żółtego „ILE?”, pod nim mała nazwa „ILE NAPRAWDĘ” – tylko gdy kwota
-    // i zdanie zostają tak duże jak przy dawnym logo (góra treści 286 px, kropki tuż pod logo); inaczej samo logo (nazwa pominięta)
-    var ref = uklad(PT + 236), zN = uklad(PT + 276), zL = ref;   // samo logo: treść od tej samej wysokości co dawniej
-    var nazwa = zN.sk >= ref.sk - 1e-9 && zN.kw >= ref.kw && zN.blok.h <= dol - zN.gora;
-    var wyb = nazwa ? zN : zL, blok = wyb.blok, sk = wyb.sk, gora = wyb.gora, LR = 100, LY = PT + 8 + LR;   // koło y 58–258, nazwa (linia bazowa) 296, kropki 270 / 310
+    // ---- góra (N237, N237b): okrągłe logo kanału (ø 200 px) zamiast żółtego „ILE?” – zawsze samo logo, bez napisu pod spodem (jednolicie);
+    // treść od tej samej wysokości co przy dawnym logo (286 px), kropki tuż pod logo → kwota i zdanie bez zmian
+    var wyb = uklad(PT + 236), blok = wyb.blok, sk = wyb.sk, gora = wyb.gora, LR = 100, LY = PT + 8 + LR;   // koło y 58–258, kropki 270
     logo(x, W / 2, LY, LR);
-    u.logo = { cx: W / 2, cy: LY, r: LR, plik: !!(logoImg && logoImg.naturalWidth), nazwa: nazwa };
-    if (nazwa) {
-      font(x, '700', 30); x.fillStyle = INK; x.textAlign = 'center';
-      if ('letterSpacing' in x) x.letterSpacing = '3px';
-      x.fillText('ILE NAPRAWDĘ', W / 2, LY + LR + 38); if ('letterSpacing' in x) x.letterSpacing = '0px'; x.textAlign = 'left';
-    }
+    u.logo = { cx: W / 2, cy: LY, r: LR, plik: !!(logoImg && logoImg.naturalWidth), nazwa: false };
     kropki(x, gora - 16);
     if (blok.Z && blok.Z.L.length > 1) u.bledy.push('założenie pod kwotą w więcej niż 1 linii: „' + d.zalozenie + '” – skróć pole krotko / ZALOZENIA');
     if (blok.h > dol - gora) u.bledy.push('treść nie mieści się na obrazku (' + Math.round(blok.h) + ' > ' + (dol - gora) + ' px)');
@@ -348,5 +349,5 @@
     }).then(koniec, function () { koniec(); komunikat(o.msg, 'Nie udało się zrobić obrazka. Spróbuj jeszcze raz.'); });
   }
 
-  window.ILE_OBRAZ = { bezDopisku: bezDopisku, zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, zOkazji: zOkazji, zPorady: zPorady, kwotaKarty: kwotaKarty, adresKalk: adresKalk, link: pelny, wyslij: wyslij, zapisz: zapisz, fonty: fonty, W: W, H: H };
+  window.ILE_OBRAZ = { bezDopisku: bezDopisku, zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, zalNaObrazku: zalNaObrazku, zOkazji: zOkazji, zPorady: zPorady, kwotaKarty: kwotaKarty, adresKalk: adresKalk, link: pelny, wyslij: wyslij, zapisz: zapisz, fonty: fonty, W: W, H: H };
 })();
