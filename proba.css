@@ -755,3 +755,4 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
  .szeroka>.szukaj .sz-l{margin-bottom:8px;font-size:18px}
 }
 @media(max-width:639px){.sz-g{gap:5px}.sz-c{font-size:13.5px;padding:5px 8px;gap:5px}}   /* N234b: nazwy 1–2 słów w jednej linii (np. „Ulga na internet”) */
+@media(max-width:400px){h1.bh1{font-size:28px}}   /* N234b: hasło głównej w 2 liniach także przy szerszych czcionkach systemowych (np. DejaVu w Actions) – pierwszy ekran telefonu */

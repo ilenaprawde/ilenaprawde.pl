@@ -29,7 +29,7 @@
   { "zamiar": "Jakie są teraz promocje?", "cel": "/okazje/", "max": 1, "droga": "kafelek Okazje" },
   { "zamiar": "Co podrożało, ile kosztuje paliwo?", "cel": "/ceny/", "max": 1, "droga": "kafelek Ceny dziś" },
   { "zamiar": "Widziałem film, chcę kalkulator z filmu", "cel": "/odcinki/", "max": 1, "droga": "Nowe odcinki › Wszystkie odcinki (albo numer filmu w wyszukiwarce)" },
-  { "zamiar": "PIT", "cel": "/kalkulatory/ulga-na-dziecko/", "max": 2, "droga": "blok sezonu (gdy trwa) albo Kalkulatory › Pensja i podatki" },
-  { "zamiar": "Święta", "cel": "/kalkulatory/wigilia/", "max": 2, "droga": "blok sezonu (gdy trwa) albo Kalkulatory › Święta i okazje" }
+  { "zamiar": "PIT", "cel": "/kalkulatory/ulga-na-dziecko/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Pensja i podatki" },
+  { "zamiar": "Święta", "cel": "/kalkulatory/wigilia/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Święta i okazje" }
  ]
 }
