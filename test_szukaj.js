@@ -61,7 +61,8 @@ const PRZYPADKI = [
   ['prąd w święta', K('prad-swieta'), 1],  // #41
   ['ile prądu na święta', K('prad-swieta')],
   ['sylwester', K('sylwester'), 1],       // #42
-  ['domówka', K('sylwester')],
+  ['bal sylwestrowy', K('sylwester'), 1],
+  ['impreza sylwestrowa w klubie', K('sylwester')],
   ['zwrot paczki', K('paczki')],          // #46 → paczki
   ['pies', 'brak'],
   ['xyz', 'brak'],

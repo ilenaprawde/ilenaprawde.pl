@@ -33,16 +33,6 @@
    "przyklad": "2 duże margherity raz w miesiącu: aplikacja pizzerii zamiast Pyszne.pl."
   },
   {
-   "id": "sylwester",
-   "porada": "Sylwester w domu zamiast w restauracji",
-   "zl_rok": 732.84,
-   "grupa": null,
-   "kalkulator": "sylwester",
-   "odcinek": 42,
-   "zalezy": "Zależy od biletu i tego, ile osób przyjdzie.",
-   "przyklad": "Bilet od 750 zł na osobę zamiast domówki na 6 osób za 102,93 zł (na 1 osobę)."
-  },
-  {
    "id": "opony",
    "porada": "Opony całoroczne zamiast zimowych i letnich",
    "zl_rok": 402.63,
