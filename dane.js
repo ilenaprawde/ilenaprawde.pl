@@ -1489,27 +1489,33 @@ const wynikDzis=o=>{const d=DZIS[o.nr],c=KALK.find(k=>k.id===o.id);if(!d||!c)ret
 // Pola: id, s (id z OFERTY_START – cena, miesiące, cena potem, źródło, data, koniec), t (nazwa), ik, dla (dla kogo – krótko), war (warunek jednym zdaniem),
 //   zysk (zł; brak = miesiące × cena potem − cena promocyjna), dni (długość darmowego/promocyjnego okresu w dniach – do przypomnienia), do (koniec oferty RRRR-MM-DD, włącznie),
 //   zr (źródło), zrd (data sprawdzenia RRRR-MM-DD), nr (odcinek), k (kalkulator), termin:true (N221) = oferta ze stałym terminem „do” (np. abonament RTV do 25.01) – przypomnienie 3 dni przed „do”. Po dacie „do” oferta sama znika. Odświeżanie: w piątki razem z serią „Dobra okazja” (fabryka/docs/OPERACJE.md).
-// N252 (zasada działu: nie pokazujemy okazji do wydawania pieniędzy – pokazujemy okazje do wydawania mniej na to, za co ludzie i tak płacą):
+// N252b (zasada działu: pokazujemy, jak taniej mieć to, czego ludzie potrzebują albo chcą na co dzień – i uczciwie mówimy, ile to będzie kosztować potem):
 //   rodzaj (OBOWIĄZKOWE): 'rachunek' (mniejszy rachunek) | 'zakup' (tańszy zakup) | 'bezplatny' (bezpłatny okres) | 'alternatywa' (tańsza alternatywa) → zdanie z kwotą (okazjaZdanie),
-//   usl (przy 'bezplatny': za co i tak płacisz – „Oszczędzasz X zł, jeśli i tak płacisz za <usl>.”), potem (cena po promocji tekstem, np. '26,99 zł/mies.'; puste = nie pokazujemy),
+//   okres (opcjonalnie, np. '1 miesiąc'; brak = z OFERTY_START albo z dni), potem (cena po promocji tekstem, np. '26,99 zł/mies.'; puste = nie pokazujemy),
 //   odnawia (true / false / brak = strona nie mówi), rez (oficjalna strona rezygnacji / zarządzania subskrypcją – do pliku .ics), wyr:true = „Najlepsze teraz” (max 3).
 //   Brak danych na oficjalnej stronie = pole puste (nie zmyślamy).
 const OKAZJE=[
- {id:'spotify-nowi',s:'spotify-nowi',t:'Spotify Premium: 3 miesiące za 0 zł',ik:'music',rodzaj:'bezplatny',usl:'serwis z muzyką',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Dla osób, które nie miały jeszcze Premium.',nr:28,k:'promocja-start'},
- {id:'tmobile-karta',t:'T-Mobile na kartę: pierwszy miesiąc za 0 zł',ik:'device-sim',rodzaj:'bezplatny',usl:'telefon na kartę',potem:'35 zł co 30 dni',odnawia:true,rez:'https://www.t-mobile.pl/aplikacja',zysk:35,dni:30,dla:'Dla nowych klientów T-Mobile na kartę.',war:'Starter 5 zł i doładowanie min. 10 zł w ciągu 30 dni (zostaje na koncie).',do:'2026-12-31',zr:'t-mobile.pl/na-karte',zrd:'2026-12-01',nr:39,k:'abonament'},
+ {id:'spotify-nowi',s:'spotify-nowi',t:'Spotify Premium: 3 miesiące za 0 zł',ik:'music',rodzaj:'bezplatny',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Dla osób, które nie miały jeszcze Premium.',nr:28,k:'promocja-start'},
+ {id:'tmobile-karta',t:'T-Mobile na kartę: pierwszy miesiąc za 0 zł',ik:'device-sim',rodzaj:'bezplatny',okres:'pierwszy miesiąc',potem:'35 zł co 30 dni',odnawia:true,rez:'https://www.t-mobile.pl/aplikacja',zysk:35,dni:30,dla:'Dla nowych klientów T-Mobile na kartę.',war:'Starter 5 zł i doładowanie min. 10 zł w ciągu 30 dni (zostaje na koncie).',do:'2026-12-31',zr:'t-mobile.pl/na-karte',zrd:'2026-12-01',nr:39,k:'abonament'},
  {id:'rtv-rok',t:'Abonament RTV za cały rok z góry: 10% taniej',ik:'device-tv',rodzaj:'rachunek',odnawia:false,zysk:41.4,termin:true,dla:'Dla osób, które płacą abonament RTV.',war:'Wpłata za cały 2027 r. z góry: 372,60 zł zamiast 414 zł (samo radio 116,70 zł zamiast 129,60 zł).',do:'2027-01-25',zr:'rtv.poczta-polska.pl/?action=Wysokosc_oplat_2027',zrd:'2026-12-01',nr:52,k:'abonament-rtv'},
  {id:'hbo-max',s:'hbo-max',t:'HBO Max: 12 miesięcy po 14,99 zł',ik:'movie',rodzaj:'zakup',potem:'29,99 zł/mies.',dla:'Dla nowych subskrybentów, tylko na hbomax.com.',k:'promocja-start'},
  {id:'empik-go',s:'empik-go-flex',t:'Empik Go Flex: 4 miesiące po 14,99 zł',ik:'headphones',rodzaj:'zakup',potem:'24,99 zł/mies.',dla:'Dla nowych klientów Empik Go.',k:'promocja-start'},
- {id:'apple-music',s:'apple-music',t:'Apple Music: 1 miesiąc za 0 zł',ik:'music',rodzaj:'bezplatny',usl:'serwis z muzyką',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.apple.com/pl-pl/118428',dla:'Dla nowych subskrybentów.',k:'promocja-start'},
- {id:'spotify-student',s:'spotify-student',t:'Spotify dla studentów: 1 miesiąc za 0 zł',ik:'school',rodzaj:'bezplatny',usl:'serwis z muzyką',potem:'14,49 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Dla studentów, którzy nie mieli Premium.',k:'promocja-start'},
- {id:'bookbeat',s:'bookbeat',t:'BookBeat: 14 dni za 0 zł',ik:'headphones',rodzaj:'bezplatny',usl:'audiobooki',potem:'od 22,99 zł/mies.',odnawia:true,dni:14,dla:'Dla nowych użytkowników (albo po 6 miesiącach przerwy).',k:'promocja-start'}
+ {id:'apple-music',s:'apple-music',t:'Apple Music: 1 miesiąc za 0 zł',ik:'music',rodzaj:'bezplatny',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.apple.com/pl-pl/118428',dla:'Dla nowych subskrybentów.',k:'promocja-start'},
+ {id:'spotify-student',s:'spotify-student',t:'Spotify dla studentów: 1 miesiąc za 0 zł',ik:'school',rodzaj:'bezplatny',potem:'14,49 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Dla studentów, którzy nie mieli Premium.',k:'promocja-start'},
+ {id:'bookbeat',s:'bookbeat',t:'BookBeat: 14 dni za 0 zł',ik:'headphones',rodzaj:'bezplatny',potem:'od 22,99 zł/mies.',odnawia:true,dni:14,dla:'Dla nowych użytkowników (albo po 6 miesiącach przerwy).',k:'promocja-start'}
 ];
-// N252: rodzaj → zdanie z kwotą (karta /okazje/, obrazek „Udostępnij”, tygodnik, piątkowy post FB). k = kwota tekstem (jak na karcie, np. „81 zł”).
-//   a = przed kwotą, b = po kwocie (na obrazku osobna linia – bez przecinka), tekst = całe zdanie.
+// N252b: rodzaj → zdanie z kwotą (karta /okazje/, obrazek „Udostępnij”, tygodnik na stronie, piątkowy post FB, „Na stronie znajdziesz…”).
+//   Bezpłatny okres / tańszy zakup na start (oferta z okresem promocji): „3 miesiące za 0 zł – zwykle 81 zł.” / „4 miesiące po 14,99 zł – zwykle 100 zł.”
+//   – duża kwota = ZWYKŁA cena za ten okres (zysk + cena promocyjna); rachunek: „41 zł mniej na rachunku.”; alternatywa: „X zł mniej rocznie.”; zakup bez okresu: „X zł taniej niż zwykle.”
+//   fmt = funkcja kwoty (jak na karcie: N214.kwota); a = przed kwotą, k = kwota, b = po kwocie ('' = sama kropka), v = liczba kwoty, tekst = całe zdanie.
 const OK_RODZAJE={rachunek:'mniejszy rachunek',zakup:'tańszy zakup',bezplatny:'bezpłatny okres',alternatywa:'tańsza alternatywa'};
-const okazjaZdanie=(o,k)=>{const b={rachunek:'mniej na rachunku.',zakup:'taniej niż zwykle.',alternatywa:'mniej rocznie.'}[o.rodzaj];
- if(o.rodzaj==='bezplatny'&&o.usl)return{a:'Oszczędzasz',k,b:'jeśli i tak płacisz za '+o.usl+'.',tekst:'Oszczędzasz '+k+', jeśli i tak płacisz za '+o.usl+'.'};
- if(b)return{a:'',k,b,tekst:k+' '+b};return null};
+const okazjaStart=o=>o.rodzaj==='bezplatny'||(o.rodzaj==='zakup'&&o.mies>0);
+const okazjaZdanie=(o,fmt)=>{fmt=typeof fmt==='function'?fmt:zk;
+ if(okazjaStart(o)){const c=o.cena||0,m=o.mies||(o.dni?o.dni/30:0),v=Math.round(((o.zysk||0)+c)*100)/100,okres=o.okres||miesPL(m);
+  const pr=c<=0?'za 0 zł':(m>=2&&m===Math.round(m)?'po '+zk(c/m):'za '+zk(c)),a=(okres.charAt(0).toUpperCase()+okres.slice(1))+' '+pr+' – zwykle',k=fmt(v);
+  return{a,k,b:'',v,tekst:a+' '+k+'.'}}
+ const b={rachunek:'mniej na rachunku.',zakup:'taniej niż zwykle.',alternatywa:'mniej rocznie.'}[o.rodzaj];
+ if(b){const k=fmt(o.zysk);return{a:'',k,b,v:o.zysk,tekst:k+' '+b}}return null};
 // N252: jedna spokojna linijka pod kwotą: „Później 26,99 zł/mies., odnawia się samo.” (bez straszenia; w filmach bez zmian – N207c)
 const okazjaPotem=o=>o.potem?'Później '+o.potem+(o.odnawia===true?', odnawia się samo.':o.odnawia===false?', nie odnawia się samo.':/\.$/.test(o.potem)?'':'.'):'';
 const okazja=o=>{const s=o.s?OFERTY_START.find(x=>x[0]===o.s):null;if(o.s&&!s)return null;
@@ -1595,5 +1601,5 @@ const zdanie=(c,r,v)=>{let z=null;try{z=c.zd?c.zd(r,v):null}catch(e){z=null}if(!
 const RE_DATA_CEN=/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const przykladTekst=c=>{const dc=(RE_DATA_CEN.exec(c.s||'')||[])[1]||c.prz.d;const g12=KALK.find(k=>k.id==='g12'),dp=((g12&&RE_DATA_CEN.exec(g12.s||''))||[])[1]||'25.11.2026';
  return c.prz.t.replace('{data}',dc).replace('{prad}',(PRAD&&PRAD.v)||'').replace('{data_pradu}',dp)};
-window.ILE={ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,OK_RODZAJE,okazjaZdanie,okazjaPotem,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,KOSZYK,koszyk};
+window.ILE={ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,OK_RODZAJE,okazjaStart,okazjaZdanie,okazjaPotem,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,KOSZYK,koszyk};
 })();

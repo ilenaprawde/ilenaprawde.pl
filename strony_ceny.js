@@ -171,14 +171,14 @@ const tygodnikiNaDysku = () => { try { return fs.readdirSync('dane/tydzien').fil
 // zrzut tygodnika: 5 zmian tygodnia + 1 dobra okazja + 1 porada z rankingu (porada co tydzień inna – kolejna z rankingu)
 function tydzienZrzut(I, P, RANK, d, dzisBud) {
   const ok = N214.wyroznione(N214.okazje(I, dzisBud)).wyr[0] || null, R = RANK.pozycje;   // N252: pierwsza z „Najlepsze teraz” na /okazje/
-  const okZd = ok && I.okazjaZdanie ? I.okazjaZdanie(ok, '') : null;
+  const okZd = ok && I.okazjaZdanie ? I.okazjaZdanie(ok) : null;
   const nrTyg = Math.max(0, Math.round((Date.parse(d) - Date.parse(TYDZIEN_START)) / (7 * 864e5)));
   const por = R.length ? R[nrTyg % R.length] : null;
   return {
     _info: 'N215: tygodnik – zrzut danych z dnia wydania (generuje zbuduj.js w niedzielę; nie zmienia się później). Nie edytuj ręcznie.',
     data: d, zbudowano: dzisBud, probny: TYDZIEN_PROBNE.includes(d),
     zmiany: top(P), bez_zmian: P.filter(p => !p.tydzien).length, wszystkie: P.length,
-    okazja: ok ? Object.assign({ id: ok.id, t: ok.t, ik: ok.ik, zysk: ok.zysk, dla: ok.dla, do: ok.do || '' }, okZd ? { rodzaj: ok.rodzaj, za: okZd.a, zb: okZd.b } : {}) : null,   // N252: zdanie wg rodzaju (tylko strona; mowa filmu bez zmian)
+    okazja: ok ? Object.assign({ id: ok.id, t: ok.t, ik: ok.ik, zysk: ok.zysk, dla: ok.dla, do: ok.do || '' }, okZd ? { rodzaj: ok.rodzaj, za: okZd.a, kw: okZd.v, zb: okZd.b } : {}) : null,   // N252: zdanie wg rodzaju (tylko strona; mowa filmu bez zmian)
     porada: por ? { id: por.id, t: por.t, ik: por.ik, kw: por.kw, zal: por.zal, url: por.url } : null
   };
 }
@@ -202,7 +202,7 @@ ${Z.zmiany.length ? `<ol class="cz-tl">\n${Z.zmiany.map(t => zdTop(t, baza)).joi
 ${Z.bez_zmian ? `<p class="cz-s">Bez zmian: ${Z.bez_zmian} z ${Z.wszystkie} śledzonych cen.</p>` : ''}
 </section>
 ${ok ? `<section class="card cz-x" aria-labelledby="hok"><h2 id="hok">Dobra okazja</h2>
-<div class="rk-g">${ikona(ok.ik, 'tik rk-i')}<div class="rk-tt"><h3 class="rk-t">${esc(ok.t)}</h3><p class="rk-kw ok-zd">${ok.zb ? `${ok.za ? esc(ok.za) + ' ' : ''}<b>${kwota(ok.zysk)}</b>${ok.za ? ', ' : ' '}${esc(ok.zb)}` : `<b>${kwota(ok.zysk)}</b> <small>zostaje w kieszeni</small>`}</p></div></div>
+<div class="rk-g">${ikona(ok.ik, 'tik rk-i')}<div class="rk-tt"><h3 class="rk-t">${esc(ok.t)}</h3><p class="rk-kw ok-zd">${ok.za || ok.zb ? `${ok.za ? esc(ok.za) + ' ' : ''}<b>${kwota(ok.kw != null ? ok.kw : ok.zysk)}</b>${ok.zb ? ' ' + esc(ok.zb) : '.'}` : `<b>${kwota(ok.zysk)}</b> <small>zostaje w kieszeni</small>`}</p></div></div>
 <p class="ok-w"><b>Dla kogo:</b> ${esc(ok.dla)}</p>${ok.do ? `<p class="ok-w"><b>Do kiedy:</b> ${dataPL(ok.do)}</p>` : ''}
 <p class="rk-l"><a href="${baza}/okazje/">${ikona('sparkles', 'tik m')}Wszystkie okazje</a></p></section>` : ''}
 ${por ? `<section class="card cz-x" aria-labelledby="hpo"><h2 id="hpo">Porada tygodnia</h2>

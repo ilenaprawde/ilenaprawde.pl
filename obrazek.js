@@ -286,9 +286,9 @@
     };
   }
 
-  // ---------- N233: okazja z /okazje/ → obrazek: nazwa oferty, duża kwota „81 zł” (TA SAMA co na karcie) + zdanie wg rodzaju (N252: za / zb z ILE.okazjaZdanie,
-  // np. „Oszczędzasz” · „81 zł” · „jeśli i tak płacisz za serwis z muzyką.”; „taniej niż zwykle.”; „mniej na rachunku.”; „mniej rocznie.”),
-  // „Dla kogo” w ramce, „Do kiedy: 31.12.2026”, pasek „SPRAWDŹ” + ilenaprawde.pl/okazje. o = { id, t, zysk, za, zb, dla, do (RRRR-MM-DD albo '') }
+  // ---------- N233: okazja z /okazje/ → obrazek: nazwa oferty, duża kwota (TA SAMA co na karcie) + zdanie wg rodzaju (N252b: za / kw / zb z ILE.okazjaZdanie:
+  // nad kwotą „3 miesiące za 0 zł – zwykle” · „81 zł” (zwykła cena); rachunek: „41 zł” · pod kwotą „mniej na rachunku.”; „taniej niż zwykle.”; „mniej rocznie.”),
+  // „Dla kogo” w ramce, „Do kiedy: 31.12.2026”, pasek „SPRAWDŹ” + ilenaprawde.pl/okazje. o = { id, t, zysk, kw, za, zb, dla, do (RRRR-MM-DD albo '') }
   function kwotaKarty(v) {   // jak N214.kwota na kartach: od 10 zł bez groszy, poniżej z groszami
     v = Math.abs(+v || 0);
     return (v < 9.995 ? v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString('pl-PL')).replace(/\s/g, '\u00a0') + '\u00a0zł';
@@ -296,7 +296,7 @@
   function zOkazji(o) {
     var dz = o.do ? o.do.slice(8, 10) + '.' + o.do.slice(5, 7) + '.' + o.do.slice(0, 4) : '';
     return {
-      pyt: String(o.t || '').replace(/(\d) (?=\S)/g, '$1\u00a0'), a: o.za || '', k: kwotaKarty(o.zysk), b: o.zb || 'zostaje w kieszeni',   // pyt: „3 miesiące” nie rozdziela się na dwie linie
+      pyt: String(o.t || '').replace(/(\d) (?=\S)/g, '$1\u00a0'), a: o.za || '', k: kwotaKarty(o.kw != null ? o.kw : o.zysk), b: o.za || o.zb ? o.zb || '' : 'zostaje w kieszeni',   // pyt: „3 miesiące” nie rozdziela się na dwie linie
       kol: 'green', rada: o.dla || '',
       termin: 'Do kiedy: ' + (dz || 'strona nie podaje terminu'), pasek: 'SPRAWDŹ',
       adres: DOMENA + '/okazje', link: pelny('/okazje/'), plik: 'ile-naprawde-okazja-' + o.id + '.png'

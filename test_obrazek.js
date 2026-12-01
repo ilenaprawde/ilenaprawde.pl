@@ -224,8 +224,10 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     if (!kw || nb(kw.t) !== nb(o.kwota)) bledy.push(`okazje ${o.id}: kwota na obrazku „${kw && kw.t}” ≠ na karcie „${o.kwota}”`);
     if (w.d.pyt.replace(/\u00a0/g, ' ') !== o.t) bledy.push(`okazje ${o.id}: nazwa oferty na obrazku „${w.d.pyt}”`);
     // N252: zdanie wg rodzaju – na obrazku te same słowa co na karcie (a · kwota · b), bez dawnego „zostaje w kieszeni”
-    const zdObr = nb([w.d.a, w.d.k, w.d.b].filter(Boolean).join(' ')), zdKarta = nb(o.zd).replace(/, /g, ' ');
-    if (!od.zb || w.d.b !== od.zb || /zostaje w kieszeni/.test(w.d.b)) bledy.push(`okazje ${o.id}: na obrazku zdanie „${w.d.b}” zamiast zdania wg rodzaju`);
+    // N252b: bez dopisku „jeśli i tak płacisz…”; oferta na start – nad kwotą „okres za cenę – zwykle”, duża kwota = zwykła cena
+    const bezKr = t => nb(t).replace(/\.$/, ''), zdObr = bezKr([w.d.a, w.d.k, w.d.b].filter(Boolean).join(' ')), zdKarta = bezKr(o.zd);
+    if ((!od.za && !od.zb) || /zostaje w kieszeni/.test(w.d.b)) bledy.push(`okazje ${o.id}: na obrazku zdanie „${w.d.b}” zamiast zdania wg rodzaju`);
+    else if (/i tak płacisz/.test(o.zd + ' ' + zdObr)) bledy.push(`okazje ${o.id}: dawny dopisek „jeśli i tak płacisz…” (N252b – usunięty)`);
     else if (zdObr !== zdKarta) bledy.push(`okazje ${o.id}: zdanie na obrazku „${zdObr}” ≠ na karcie „${zdKarta}”`);
     const dt = w.u.linie.find(l => l.co === 'T');
     if (!dt || nb(dt.t) !== nb(o.kiedy)) bledy.push(`okazje ${o.id}: termin na obrazku „${dt && dt.t}” ≠ na karcie „${o.kiedy}”`);
