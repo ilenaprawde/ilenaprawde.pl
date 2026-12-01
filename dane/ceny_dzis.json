@@ -121,10 +121,14 @@
     [
      "2026-11-30",
      5.69
+    ],
+    [
+     "2026-12-01",
+     5.65
     ]
    ],
-   "ostatnia_proba": "2026-11-30",
-   "ostatni_ok": "2026-11-30",
+   "ostatnia_proba": "2026-12-01",
+   "ostatni_ok": "2026-12-01",
    "bledy": 0
   },
   {
@@ -156,10 +160,14 @@
     [
      "2026-11-30",
      7.07
+    ],
+    [
+     "2026-12-01",
+     7.04
     ]
    ],
-   "ostatnia_proba": "2026-11-30",
-   "ostatni_ok": "2026-11-30",
+   "ostatnia_proba": "2026-12-01",
+   "ostatni_ok": "2026-12-01",
    "bledy": 0
   },
   {
@@ -191,10 +199,14 @@
     [
      "2026-11-30",
      3.89
+    ],
+    [
+     "2026-12-01",
+     3.87
     ]
    ],
-   "ostatnia_proba": "2026-11-30",
-   "ostatni_ok": "2026-11-30",
+   "ostatnia_proba": "2026-12-01",
+   "ostatni_ok": "2026-12-01",
    "bledy": 0
   },
   {
@@ -220,10 +232,18 @@
     [
      "2026-11-29",
      45.0
+    ],
+    [
+     "2026-11-30",
+     45.0
+    ],
+    [
+     "2026-12-01",
+     45.0
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-12-01",
+   "ostatni_ok": "2026-12-01",
    "bledy": 0
   },
   {
@@ -249,10 +269,18 @@
     [
      "2026-11-29",
      20.0
+    ],
+    [
+     "2026-11-30",
+     20.0
+    ],
+    [
+     "2026-12-01",
+     20.0
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-12-01",
+   "ostatni_ok": "2026-12-01",
    "bledy": 0
   },
   {
@@ -278,10 +306,18 @@
     [
      "2026-11-29",
      31.0
+    ],
+    [
+     "2026-11-30",
+     31.0
+    ],
+    [
+     "2026-12-01",
+     31.0
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-12-01",
+   "ostatni_ok": "2026-12-01",
    "bledy": 0
   },
   {
@@ -307,10 +343,18 @@
     [
      "2026-11-29",
      40.0
+    ],
+    [
+     "2026-11-30",
+     40.0
+    ],
+    [
+     "2026-12-01",
+     40.0
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-12-01",
+   "ostatni_ok": "2026-12-01",
    "bledy": 0
   },
   {
@@ -332,10 +376,18 @@
     [
      "2026-11-29",
      75.0
+    ],
+    [
+     "2026-11-30",
+     75.0
+    ],
+    [
+     "2026-12-01",
+     75.0
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-12-01",
+   "ostatni_ok": "2026-12-01",
    "bledy": 0
   },
   {
@@ -361,10 +413,18 @@
     [
      "2026-11-29",
      30.0
+    ],
+    [
+     "2026-11-30",
+     30.0
+    ],
+    [
+     "2026-12-01",
+     30.0
     ]
    ],
-   "ostatnia_proba": "2026-11-29",
-   "ostatni_ok": "2026-11-29",
+   "ostatnia_proba": "2026-12-01",
+   "ostatni_ok": "2026-12-01",
    "bledy": 0
   },
   {
@@ -894,6 +954,204 @@
    ],
    "ostatnia_proba": "2026-11-30",
    "ostatni_ok": "2026-11-30",
+   "bledy": 0
+  },
+  {
+   "id": "frytki-mrozone",
+   "nazwa": "Frytki mrożone AVIKO Original 750 g (Frisco.pl)",
+   "krotko": "Mrożone frytki",
+   "r": "mn",
+   "ik": "wl-frytki",
+   "grupa": "Zakupy",
+   "j": "zł/kg",
+   "zrodlo": "frisco.pl",
+   "kalk": "frytki",
+   "pole": "m",
+   "link": "frytki",
+   "skutek": {
+    "x": 33.33,
+    "t": "pół kilo mrożonych frytek raz w tygodniu kosztuje rocznie"
+   },
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "ziemniaki",
+   "nazwa": "Ziemniaki BIAŁUTY na placki i frytki 2 kg (Frisco.pl)",
+   "krotko": "Ziemniaki",
+   "r": "mn",
+   "ik": "wl-frytki",
+   "grupa": "Zakupy",
+   "j": "zł/kg",
+   "zrodlo": "frisco.pl",
+   "kalk": "frytki",
+   "pole": "z",
+   "link": "frytki",
+   "skutek": {
+    "x": 59.09,
+    "t": "domowe frytki raz w tygodniu kosztują rocznie"
+   },
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "woda-butelki",
+   "nazwa": "Woda PRIMAVERA niegazowana 6 × 1,5 l (Frisco.pl)",
+   "krotko": "Woda w butelkach",
+   "r": "z",
+   "ik": "bottle",
+   "grupa": "Zakupy",
+   "j": "zł/zgrzewka",
+   "zrodlo": "frisco.pl",
+   "kalk": "woda",
+   "pole": "b",
+   "link": "woda",
+   "skutek": {
+    "x": 121.67,
+    "t": "woda z butelek dla 2 osób kosztuje rocznie"
+   },
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "kawa-kapsulki",
+   "nazwa": "Kawa MK CAFE Espresso kapsułki 10 szt. (Frisco.pl)",
+   "krotko": "Kawa w kapsułkach",
+   "r": "z",
+   "ik": "coffee",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "kawa",
+   "pole": "k",
+   "link": "kawa",
+   "skutek": {
+    "x": 73,
+    "t": "2 kawy dziennie z kapsułek kosztują rocznie"
+   },
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "kawa-mielona",
+   "nazwa": "Kawa mielona JACOBS Krönung 500 g (Frisco.pl)",
+   "krotko": "Kawa mielona",
+   "r": "z",
+   "ik": "coffee",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "kawa",
+   "pole": "m",
+   "link": "kawa",
+   "skutek": {
+    "x": 8.32,
+    "t": "2 kawy dziennie z kawy mielonej kosztują rocznie"
+   },
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "persil-kapsulki",
+   "nazwa": "PERSIL kapsułki do prania Power 60 szt. (Frisco.pl)",
+   "krotko": "Kapsułki do prania",
+   "r": "mn",
+   "ik": "wash-machine",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "kapsulki-czy-proszek",
+   "pole": "k",
+   "link": "kapsulki-czy-proszek",
+   "skutek": {
+    "x": 3.47,
+    "t": "4 prania w tygodniu z kapsułkami kosztują rocznie"
+   },
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "persil-proszek",
+   "nazwa": "PERSIL proszek do prania Deep Clean Color 80 prań (Frisco.pl)",
+   "krotko": "Proszek do prania",
+   "r": "m",
+   "ik": "wash-machine",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "kapsulki-czy-proszek",
+   "pole": "p",
+   "link": "kapsulki-czy-proszek",
+   "skutek": {
+    "x": 2.6,
+    "t": "4 prania w tygodniu z proszkiem kosztują rocznie"
+   },
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "brokul-swiezy",
+   "nazwa": "FRISCO FRESH Brokuł 0,5 kg (Frisco.pl)",
+   "krotko": "Świeży brokuł",
+   "r": "m",
+   "ik": "salad",
+   "grupa": "Zakupy",
+   "j": "zł/szt.",
+   "zrodlo": "frisco.pl",
+   "kalk": "swieze-czy-mrozone",
+   "pole": "cs",
+   "link": "swieze-czy-mrozone",
+   "skutek": {
+    "x": 52,
+    "t": "brokuł raz w tygodniu kosztuje rocznie"
+   },
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "brokul-mrozony",
+   "nazwa": "HORTEX Brokuły różyczki mrożone 450 g (Frisco.pl)",
+   "krotko": "Mrożone brokuły",
+   "r": "mn",
+   "ik": "salad",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "swieze-czy-mrozone",
+   "pole": "cm",
+   "link": "swieze-czy-mrozone",
+   "skutek": {
+    "x": 52,
+    "t": "mrożony brokuł raz w tygodniu kosztuje rocznie"
+   },
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
    "bledy": 0
   },
   {
