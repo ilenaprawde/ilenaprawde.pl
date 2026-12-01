@@ -65,7 +65,7 @@
     var o = zmienne(M, w), s = w.stan;
     return {
       stan: s,
-      h: s === 'rada' ? 'ok. ' + o.kw + ' rocznie mniej' : s === 'sprawdz' ? wstaw(M.h || 'Warto sprawdzić: do {kw} rocznie', o) : s === 'dobrze' ? 'Płacisz dobrze, nic nie zmieniaj.' : '',
+      h: s === 'rada' ? 'Możesz płacić ok. ' + o.kw + ' rocznie mniej' : s === 'sprawdz' ? wstaw(M.h || 'Warto sprawdzić: do {kw} rocznie', o) : s === 'dobrze' ? 'Płacisz dobrze, nic nie zmieniaj.' : '',
       rada: wstaw(s === 'dobrze' ? M.dobrze : s === 'info' && M.info != null ? M.info : M.rada, o),
       war: s === 'dobrze' ? '' : wstaw(M.war, o),
       link: M.lu ? M.lu + (M.lq ? '#' + wstaw(M.lq, o) : '') : ''

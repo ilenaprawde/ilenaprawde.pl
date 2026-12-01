@@ -53,7 +53,7 @@ for (const [id, x, stan, spr] of PRZYPADKI) {
   ok(!stan || w.stan === stan, `${id} ${x}: stan „${w.stan}”, oczekiwany „${stan}”`);
   ok(!spr || spr(w), `${id} ${x}: zła kwota ${JSON.stringify(w)}`);
   ok(!/\{|\}|NaN|undefined|null/.test(t.h + t.rada + t.war + t.link), `${id} ${x}: niewypełnione zdanie – ${t.h} | ${t.rada} | ${t.war} | ${t.link}`);
-  ok(w.stan !== 'rada' || (m.sum && /^ok\. [\d\s,]+zł rocznie mniej$/.test(t.h)), `${id} ${x}: nagłówek porady – „${t.h}”`);
+  ok(w.stan !== 'rada' || (m.sum && /^Możesz płacić ok\. [\d\s,]+zł rocznie mniej$/.test(t.h)), `${id} ${x}: nagłówek porady – „${t.h}”`);
   ok(w.stan !== 'dobrze' || t.h === 'Płacisz dobrze, nic nie zmieniaj.', `${id} ${x}: nagłówek „dobrze” – „${t.h}”`);
 }
 // suma: tylko pozycje „rada”
@@ -134,7 +134,7 @@ async function przegladarka() {
     // 2. jedna kwota → wynik od razu; bez kliknięcia „Zapisz” pamięć przeglądarki pusta
     await wpisz('telefon', '45');
     ok(await suma() === oczek([['telefon', 45]]), `telefon 45: na górze ${await suma()}, oczekiwane ${oczek([['telefon', 45]])}`);
-    ok(/^ok\. .*zł rocznie mniej$/.test((await p.textContent('#w-telefon .mr-h')).trim()), 'telefon 45: brak nagłówka z kwotą');
+    ok(/^Możesz płacić ok\. .*zł rocznie mniej$/.test((await p.textContent('#w-telefon .mr-h')).trim()), 'telefon 45: brak nagłówka z kwotą');
     ok((await p.$$('#w-telefon .rk-l a')).length === 2, 'telefon: mają być 2 linki (porównaj oferty + dodaj do mojej listy)');
     ok(Object.keys(await zapis()).length === 0, 'zapis w przeglądarce BEZ kliknięcia „Zapisz”: ' + JSON.stringify(await zapis()));
     // 3. kolejne pozycje, błędny wpis, „płacisz dobrze”, pozycja poza sumą
