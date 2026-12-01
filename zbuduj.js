@@ -1209,7 +1209,8 @@ ${analityka}
     }
     const lista = SC.tygodnikiNaDysku().map(d => { try { return JSON.parse(fs.readFileSync(`dane/tydzien/${d}.json`, 'utf8')); } catch (e) { console.log('UWAGA: zły plik tygodnika ' + d); return null; } }).filter(Boolean);
     lista.forEach(Z => {
-      const tytul = `Tygodnik ${Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}.${Z.data.slice(0, 4)}: co potaniało, co podrożało | Ile Naprawdę`;
+      // N246: tytuł ≤ 60 znaków (test_seo) – pytanie + data; wcześniej 62 znaki = błąd SEO od pierwszego prawdziwego tygodnika (13.12)
+      const tytul = `Co potaniało, co podrożało? ${Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}.${Z.data.slice(0, 4)} | Ile Naprawdę`;
       const opis = (Z.zmiany[0] ? Z.zmiany[0].zd + ' ' : '') + 'Tygodnik „Ile naprawdę”: 5 zmian cen, dobra okazja i porada tygodnia.';
       const g = glowa(head({ title: tytul, desc: opis.slice(0, 155), canonical: `${ORIGIN}/tydzien/${Z.data}/`, robots: Z.probny ? 'noindex' : null }));
       zapisz(cel(`tydzien/${Z.data}/index.html`), g + `
@@ -1225,7 +1226,7 @@ ${analityka}
 `);
     });
     TYG_LISTA = lista;
-    zapisz(cel('tydzien/index.html'), glowa(head({ title: 'Tygodnik: co potaniało, co podrożało – archiwum | Ile Naprawdę', desc: 'Tygodnik „Ile naprawdę” co niedzielę: 5 zmian cen z tygodnia przeliczonych na złotówki, jedna dobra okazja i jedna porada. Wszystkie wydania.', canonical: ORIGIN + '/tydzien/', robots: lista.some(Z => !Z.probny) ? null : 'noindex' })) + `
+    zapisz(cel('tydzien/index.html'), glowa(head({ title: 'Tygodnik cen: co potaniało, co podrożało | Ile Naprawdę', desc: 'Tygodnik „Ile naprawdę” co niedzielę: 5 zmian cen z tygodnia przeliczonych na złotówki, jedna dobra okazja i jedna porada. Wszystkie wydania.', canonical: ORIGIN + '/tydzien/', robots: lista.some(Z => !Z.probny) ? null : 'noindex' })) + `
 <body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Tygodnik', 'co niedzielę'], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
