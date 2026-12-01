@@ -2,7 +2,7 @@
  "_info": "N234: mapa strony dla automatu (node test_porzadek.js). Każda strona HTML należy do DOKŁADNIE jednego działu (wzór adresu); przekierowania (stare adresy) – lista „przekierowania”; „zamiary” = test „gdzie kliknę?” na stronie głównej (cel osiągalny w ≤ max kliknięć; N244: na głównej menu jak na podstronach, bez kafelków działów). Opis dla ludzi: fabryka docs/MAPA_STRONY.md. Nowa strona = najpierw wpis tutaj (dział) i w MAPA_STRONY.md, potem budowa.",
  "dzialy": [
   { "id": "start", "nazwa": "Start", "po_co": "Strona główna: menu (jak na podstronach), wyszukiwarka, pasek sezonu, kategorie kalkulatorów, nowe odcinki (N244: bez kafelków działów).", "strony": ["^/$"] },
-  { "id": "sprawdz", "nazwa": "Sprawdź swoje", "po_co": "Policz swój koszt: kalkulatory w 9 kategoriach i Moje rachunki.", "menu": ["/kalkulatory/", "/moje-rachunki/"],
+  { "id": "sprawdz", "nazwa": "Sprawdź swoje", "po_co": "Policz swój koszt: kalkulatory w 9 kategoriach i Moje rachunki. N251: /kalkulatory/ = wyszukiwarka + po 3 kafelki na kategorię i „Wszystkie: <Kategoria> (N) →”; pełna lista kalkulatorów kategorii TYLKO na /kategoria/<id>/.", "menu": ["/kalkulatory/", "/moje-rachunki/"],
     "strony": ["^/kalkulatory/$", "^/kategoria/[a-z0-9-]+/$", "^/kalkulatory/[a-z0-9-]+/$", "^/abonamenty/$", "^/moje-rachunki/$"] },
   { "id": "oszczedzaj", "nazwa": "Oszczędzaj", "po_co": "Na czym zaoszczędzisz (ranking porad) i dobre okazje teraz.", "menu": ["/oszczednosci/", "/okazje/"],
     "strony": ["^/oszczednosci/$", "^/okazje/$", "^/promocje-pizza/$"] },

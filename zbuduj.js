@@ -763,11 +763,33 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
   { let st = null; try { st = fs.readFileSync('szukaj_indeks.js', 'utf8'); } catch (e) {} if (st !== SZ_TXT) zapisz('szukaj_indeks.js', SZ_TXT); }
   const SZ_HTML = `<form class="card szukaj" id="szf" role="search" action="${BAZA}/kalkulatory/" method="get"><label class="sz-l" for="q">${N214.ikona('search', 'tik')}Czego szukasz?</label><input id="q" name="q" type="search" placeholder="np. prąd, Netflix, paczka" autocomplete="off" enterkeyhint="search"><div class="sz-w" id="szw" aria-live="polite" hidden></div></form>`;
   const SZ_SKRYPTY = `<script src="/szukaj_indeks.js?v=${V('szukaj_indeks.js')}" defer></script>\n<script src="/szukaj.js?v=${VER.sz}" defer></script>`;
+  // N251: /kalkulatory/ = po 3 kafelki na kategorię + „Wszystkie: <Kategoria> (N) →” (pełna lista = TYLKO strona kategorii – N234; Google: bez
+  // dwóch prawie takich samych stron). Kolejność wyboru: (1) kalkulatory sezonowe w trwającym sezonie (dane/sezon.json: sezony.<RRRR-MM|MM>
+  // + trwające okresy), (2) wejścia z 30 dni (dane/wejscia_30d.json {id: liczba} – opcjonalny; dziś go nie ma), (3) stała kolejność
+  // KATEGORIE[].top w dane.js, (4) reszta w kolejności KALK. Test innego dnia: SEZON_DZIS=RRRR-MM-DD node zbuduj.js
+  const TOP_N = 3;
+  const sezonIds = (() => {
+    let S = null; try { S = JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) {}
+    const dz = process.env.SEZON_DZIS || dataPL(Date.now()), [rr, mm] = dz.split('-'), md = dz.slice(5, 10), w = (a, b) => (a <= b ? md >= a && md <= b : md >= a || md <= b);
+    const mies = S && ((S.sezony || {})[`${rr}-${mm}`] || (S.sezony || {})[mm]);
+    return [...((mies && mies.kalkulatory) || []), ...((S && S.okresy) || []).filter(o => o && Array.isArray(o.kalkulatory) && w(o.od, o.do)).flatMap(o => o.kalkulatory)];
+  })();
+  const WEJ = (() => { try { return JSON.parse(fs.readFileSync('dane/wejscia_30d.json', 'utf8')); } catch (e) { return {}; } })();
+  const wybierz3 = i => {
+    const kk = naListe(i), k = KATEGORIE[i], pkt = c => {
+      const s = sezonIds.indexOf(c.id), t = (k.top || []).indexOf(c.id), w = +WEJ[c.id] || 0;
+      return [s >= 0 ? 0 : 1, s >= 0 ? s : 0, -w, t >= 0 ? t : 99, KALK.indexOf(c)];
+    };
+    (k.top || []).forEach(id => { if (!kk.some(c => c.id === id)) console.log(`UWAGA: KATEGORIE[${k.id}].top – nie ma kalkulatora ${id} w tej kategorii`); });
+    return kk.slice().sort((a, b) => { const x = pkt(a), y = pkt(b); for (let j = 0; j < x.length; j++) if (x[j] !== y[j]) return x[j] - y[j]; return 0; }).slice(0, TOP_N);
+  };
+  const TOP3 = KATEGORIE.map((k, i) => wybierz3(i).map(c => c.id));
   const listaKategorii = () => KATEGORIE.map((k, i) => {
-    const kk = naListe(i), s = strDla(i);
-    if (!kk.length && !s.length) return '';
-    return `<section class="card dzk ${k.dz}" aria-labelledby="dz${i}"><div class="dzh">${N214.ikona(k.ik, 'ico')}<h2 id="dz${i}"><a href="${BAZA}${katUrl(k)}">${esc(k.nazwa)}</a></h2><span class="ile">${kk.length + s.length}</span></div>
-<div class="kt-grid">${kk.map(kafelek).join('')}${s.map(kafelekStrony).join('')}</div></section>`;
+    const kk = naListe(i), s = strDla(i), n = kk.length + s.length;
+    if (!n) return '';
+    const wyb = TOP3[i].map(id => KALK.find(c => c.id === id));
+    return `<section class="card dzk ${k.dz}" aria-labelledby="dz${i}"><div class="dzh">${N214.ikona(k.ik, 'ico')}<h2 id="dz${i}"><a href="${BAZA}${katUrl(k)}">${esc(k.nazwa)}</a></h2><span class="ile">${n}</span></div>
+<div class="kt-grid">${wyb.map(kafelek).join('')}</div><a class="kat-wsz" href="${BAZA}${katUrl(k)}">Wszystkie: ${esc(k.nazwa)} (${n}) →</a></section>`;
   }).join('\n');
 
   // N230: sezon na zakres dni (dane/sezon.json → okresy), np. sezon PIT 1.01–30.04 – blok wyróżniony na głównej i na górze strony kategorii;
@@ -846,8 +868,9 @@ ${analityka}
   // ---- N219: /kalkulatory/ – wszystkie kalkulatory pogrupowane kategoriami (dawna długa lista ze strony głównej) + wyszukiwarka ----
   {
     const n = KALK.filter(c => !c.bezListy).length;
-    const tytul = 'Kalkulatory: prąd, dom, zakupy, auto | Ile Naprawdę';
-    const opis = `${ileKalk(n)} codziennych kosztów: prąd, ogrzewanie, zakupy, apteka, abonamenty, paczki, auto, święta, pensja i podatki. Wynik w zł, wzór i źródło.`;
+    // N251: własna krótka treść i inny tytuł/opis niż kategorie; po 3 kafelki na kategorię (pełne listy są na /kategoria/<id>/)
+    const tytul = 'Wszystkie kalkulatory kosztów | Ile Naprawdę';
+    const opis = `${ileKalk(n)} w ${KATEGORIE.length} kategoriach: wpisz, czego szukasz, albo wybierz kategorię. Po 3 z każdej kategorii, pełna lista jednym kliknięciem.`;
     const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Kalkulatory', item: ORIGIN + '/kalkulatory/' }] }] };
     zapisz(cel('kalkulatory/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/kalkulatory/', ld })) + `
@@ -855,7 +878,7 @@ ${analityka}
 ${banerPremium({ staly: ['Wszystkie', 'kalkulatory'], baza: BAZA, menu: 'kalk' })}
 <main class="col nad szeroka">
 ${SZ_HTML}
-<section class="card kat-sek" aria-labelledby="h1" data-poza-szukaniem>${okruszki([['Kalkulatory']], BAZA)}<h1 id="h1">${ileKalk(n)} w ${KATEGORIE.length} kategoriach</h1>${siatkaKategorii()}</section>
+<section class="card kat-sek" aria-labelledby="h1" data-poza-szukaniem>${okruszki([['Kalkulatory']], BAZA)}<h1 id="h1">${ileKalk(n)} w ${KATEGORIE.length} kategoriach</h1><p class="pyt">Wpisz wyżej, czego szukasz – szukamy we wszystkich ${n} kalkulatorach. Niżej po 3 z każdej kategorii, a pod nimi link do pełnej listy.</p></section>
 <div class="dzialy" data-poza-szukaniem>
 ${listaKategorii()}
 </div>

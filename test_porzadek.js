@@ -190,6 +190,19 @@ async function pierwszyEkran() {
 }
 var EKRAN = null;
 
+// ---------- N251: /kalkulatory/ – po ≤ 3 kafelki na kategorię + „Wszystkie: <Kategoria> (N) →” (pełna lista tylko na /kategoria/<id>/) ----------
+{
+  const h = fs.readFileSync('kalkulatory/index.html', 'utf8'), sek = [...h.matchAll(/<section class="card dzk[\s\S]*?<\/section>/g)].map(m => m[0]);
+  if (sek.length < 2) blad('/kalkulatory/', `za mało sekcji kategorii (${sek.length})`);
+  sek.forEach(x => {
+    const kat = (/<h2[^>]*><a href="[^"]*(\/kategoria\/[^"]+\/)"/.exec(x) || [])[1] || '?', kaf = (x.match(/class="kt /g) || []).length;
+    const w = /<a class="kat-wsz" href="[^"]*(\/kategoria\/[^"]+\/)">Wszystkie: [^<]+\((\d+)\) →<\/a>/.exec(x);
+    if (kaf < 1 || kaf > 3) blad('/kalkulatory/', `${kat}: ${kaf} kafelków (ma być 1–3)`);
+    if (!w || w[1] !== kat) blad('/kalkulatory/', `${kat}: brak linku „Wszystkie: … (N) →” do strony kategorii`);
+    else { const pk = path.join(kat.slice(1), 'index.html'); if (fs.existsSync(pk)) { const n = (/<section class="card" aria-labelledby="hkk">[\s\S]*?<\/section>/.exec(fs.readFileSync(pk, 'utf8')) || [''])[0].match(/class="kt /g); if ((n ? n.length : 0) !== +w[2]) blad('/kalkulatory/', `${kat}: „Wszystkie (${w[2]})”, a na stronie kategorii ${n ? n.length : 0} kafelków`); } }
+  });
+}
+
 // ---------- wynik ----------
 (async () => {
 await pierwszyEkran();

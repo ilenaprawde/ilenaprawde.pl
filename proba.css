@@ -282,6 +282,8 @@ h1.bh1{text-align:inherit}   /* N226: na głównej hasło banera to H1 – wygl�
 .dzk li a{flex:1;display:block;padding:10px 2px;color:var(--tekst);text-decoration:none;font-weight:600}
 .dzk li a:hover,.dzk li a:focus-visible{color:var(--akc)}
 .dzk li small{color:var(--mut);font-size:12px}
+.kat-wsz{display:block;margin-top:10px;padding:10px 2px 2px;border-top:1px solid var(--linia);color:var(--akc);font-weight:800;text-decoration:none;text-align:right}
+.kat-wsz:hover,.kat-wsz:focus-visible{text-decoration:underline}
 /* pozostałe strony */
 .tresc h1{text-align:left;font-size:clamp(24px,6vw,32px)}
 .tresc h2{text-align:left;font-size:19px;margin:22px 0 8px}
