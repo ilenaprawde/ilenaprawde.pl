@@ -779,3 +779,19 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .zm-link{margin:10px 0 0}
 .zm-link a{display:inline-flex;align-items:center;gap:6px}
 .zm-dla{font-weight:400;color:var(--mut);font-size:14px}   /* N239b: dla kogo przy nazwie */
+/* N256: dostępność – pole dotyku ≥ 44 px (palec na telefonie), bez zmiany wielkości tekstu. Gdzie większy przycisk przesunąłby wynik w dół, powiększamy samo pole dotyku (padding + ujemny margines). */
+.zap-obr{min-height:44px;padding:4px 10px}
+.chip{min-height:44px;min-width:44px}
+.ldel,.lnm{min-height:44px}
+.kat-wsz{min-height:44px;box-sizing:border-box;padding-bottom:9px}
+.zaaw summary{min-height:44px}
+.cz-bez summary{min-height:44px;display:flex;align-items:center;box-sizing:border-box}
+.presek summary{min-height:44px;display:flex;align-items:center}
+.sz-c{min-height:44px}
+.ban.k .ey{padding-top:2px;padding-bottom:2px;margin-top:-2px;margin-bottom:-2px}
+.okr a{display:inline-block;padding:14px 4px;margin:-14px -4px}
+.dzh h2 a{display:inline-block;padding:10px 0;margin:-10px 0}
+.ytl{padding:12px 6px;margin:-8px 0}
+.filtr{min-height:44px}
+/* N256: kontrast – „dziś” na różowym tle (4,1 : 1 → 6 : 1) */
+.zf-dz{color:#166534}

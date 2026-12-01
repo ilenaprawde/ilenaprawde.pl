@@ -45,7 +45,7 @@ const SEO = {
  telefon: { sd: x => [`Jedno ładowanie telefonu (bateria ${pl(x.v.mah)} mAh) kosztuje ok. ${gr(x.r.sv / 365 / x.v.d)} – ${zl(x.r.sv)} rocznie${x.v.d === 1 ? ' przy codziennym ładowaniu' : ''}.`, 'Wpisz pojemność swojej baterii i cenę prądu.'] },
  lampki: { st: 'Ile prądu zużywają lampki choinkowe? Koszt', h1: 'Ile prądu zużywają lampki choinkowe?',
   sd: x => [`Lampki choinkowe ${(/\(.*\)/.exec(x.wiersz(/^Lampki/)[0]) || [''])[0]} przez ${pl(x.v.d)} dni zużyją ${x.w(/^RAZEM: zużycie/)} prądu – ${zl(x.r.sv)}.`, `Przy ${pl(x.v.x)} godzinach dziennie: ${x.w(/^Gdyby wszystkie/)}.`, 'Wpisz moc swoich lampek.'] },
- airfryer: { st: 'Airfryer czy piekarnik – zużycie prądu w zł',
+ airfryer: { st: 'Airfryer czy piekarnik – zużycie prądu w zł', h1: 'Airfryer czy piekarnik: co zużywa mniej prądu?',   // N256: H1 = jedno pytanie
   sd: x => [`Porcja z airfryera to ${x.w('Porcja w airfryerze')} prądu, z piekarnika ${x.w('Porcja w piekarniku')}.`, `Pieczenie ${razy(x.v.n)} w tygodniu: airfryer ${x.w('Airfryer rocznie')} rocznie, piekarnik ${x.w('Piekarnik rocznie')}.`, 'Wpisz zużycie swojego sprzętu.'] },
  // ---------- Ogrzewanie i dom ----------
  ogrzewanie: { sd: x => { const w = x.r.l.filter(l => / rocznie$/.test(l[0])).map(l => [l[0].replace(/ rocznie$/, '').toLowerCase(), window.ILE.num(l[1])]).sort((a, b) => a[1] - b[1]);
@@ -67,7 +67,7 @@ const SEO = {
  podroz: { st: 'Auto czy pociąg: co taniej w podróży?',
   sd: x => [`Podróż ${pl(x.v.km)} km${x.v.tz ? ' tam i z powrotem' : ''} dla ${pl(x.v.dd + x.v.dz)} osób: auto ${x.w('Auto: paliwo i opłaty')}, pociąg od ${x.w(/^Pociąg wolniejszy/)}, autobus ${x.w(/^Autobus/)}.`, 'Wpisz ceny swoich biletów.'] },
  // ---------- Zakupy, paczki, apteka ----------
- paczki: { st: 'Ile kosztuje paczka? Paczkomat InPost, kurier',
+ paczki: { st: 'Ile kosztuje paczka? Paczkomat InPost, kurier', h1: 'Ile kosztuje wysłanie paczki?',   // N256: H1 = jedno pytanie
   sd: x => { const w = x.r.l.filter(l => /zł$/.test(l[1]) && !/^Różnica/.test(l[0])); if (w.length < 4) throw new Error('za mało opcji');
    return [`Paczka ${pl(x.v.w)} kg: ${w.slice(0, 4).map(l => `${bezNawiasu(l[0])} ${k00(l[1])}`).join(', ')}.`, 'Wpisz wagę i wysokość kartonu.']; } },
  'allegro-smart': { st: 'Czy Allegro Smart! się opłaca? Od ilu paczek', h1: 'Czy Allegro Smart! się opłaca?',
@@ -102,6 +102,8 @@ const SEO = {
  karp: { st: 'Karp 2026: cały czy filet – ile za kg mięsa?' },
  wigilia: { st: 'Ile kosztuje kolacja wigilijna 2026?', h1: 'Kolacja wigilijna dla 4 osób: dom czy catering?' },   // N241: „kolacja wigilijna dla 4 osób” zamiast samego „Wigilia”
  sylwester: { st: 'Sylwester 2026: klub czy bal – ile na osobę?' },
+ fajerwerki: { h1: 'Ile kosztuje minuta pokazu fajerwerków?' },   // N256: H1 = jedno pytanie (tytuł Google z dane.js bez zmian)
+ papierosy: { h1: 'Palenie: ile kosztuje paczka dziennie?' },   // N256: jw. („paczka dziennie” zostaje w pytaniu – obrazek bez powtórki założenia, N237b)
  // N245: ferie – opis z żywych liczb przykładu (Hotel Tatra + Tatry Super Ski)
  ferie: { sd: x => [`Ferie w górach: ${pl(x.v.n)} nocy ze śniadaniem i ${pl(x.v.dn)} dni nart dla ${pl(x.v.d)} dorosłych i ${pl(x.v.dz)} dzieci to ${zl(x.r.sv)}.`, `Nocleg ${x.w('Nocleg razem')}, karnety ${x.w(/^Karnety na narty/)}.`, 'Wpisz swoje liczby.'] },
 };

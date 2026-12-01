@@ -79,7 +79,7 @@ const blokFilmu=o=>{
  const im=document.createElement('img');im.src='/img/filmy/mini/'+o.nr+'.png?v=n180';im.alt='';im.width=300;im.height=300;im.loading='lazy';im.onerror=()=>{th.remove()};pc.appendChild(im);th.appendChild(pc);bl.appendChild(th);
  const t=link(yt,'ftyt');t.appendChild(el('small',null,'Odc. #'+o.nr));if(opis(o))t.appendChild(el('b',null,opis(o)));bl.appendChild(t);
  const bt=el('div','fbtn');
- const by=link(yt,'fb-yt',lbl('YouTube'));by.appendChild(ikona('/img/youtube.svg?v=n180',29,20));by.appendChild(el('span',null,'YouTube'));bt.appendChild(by);
+ const by=link(yt,'fb-yt',lbl('YouTube'));by.appendChild(ikona('/img/youtube.svg',29,20));by.appendChild(el('span',null,'YouTube'));bt.appendChild(by);
  const bk=link(filmTT(o),'fb-tt',lbl('TikToku'));bk.appendChild(ikona('/img/tiktok.svg?v=n180',22,22));bk.appendChild(el('span',null,'TikTok'));bt.appendChild(bk);
  bl.appendChild(bt);return bl};
 function kalk(c){
@@ -103,8 +103,8 @@ function kalk(c){
  const box=$('cf');box.innerHTML='';
  c.in.forEach(x=>{const d=el('div','f');const id='f_'+x.id;const lb=el('label');lb.htmlFor=id;lb.appendChild(el('span',null,x.l));d.appendChild(lb);
   if(x.gdy)d.dataset.gdy=x.gdy;if(x.sek)d.classList.add('fsek');
-  if(x.opt){const inp=document.createElement('input');inp.type='hidden';inp.id=id;inp.value=hasP(x.id)?P.get(x.id):x.v;const ch=el('div','kchips'+(x.duze?' duze':''));ch.setAttribute('role','radiogroup');
-   x.opt.forEach(([lab,val])=>{const b=el('button','chip',lab);b.type='button';b.setAttribute('role','radio');b.dataset.v=val;b.setAttribute('aria-pressed',String(String(val)===inp.value));
+  if(x.opt){const inp=document.createElement('input');inp.type='hidden';inp.id=id;inp.value=hasP(x.id)?P.get(x.id):x.v;const ch=el('div','kchips'+(x.duze?' duze':''));ch.setAttribute('role','group');ch.setAttribute('aria-label',x.l);
+   x.opt.forEach(([lab,val])=>{const b=el('button','chip',lab);b.type='button';b.dataset.v=val;b.setAttribute('aria-pressed',String(String(val)===inp.value));
     b.onclick=()=>{inp.value=String(val);ch.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));if(c.zmiana)c.zmiana(x.id,ustaw);run()};ch.appendChild(b)});
    d.appendChild(inp);d.appendChild(ch);d.classList.add('fopt');box.appendChild(d);return}
   const w=el('div','fw');const inp=document.createElement('input');inp.id=id;

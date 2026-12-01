@@ -1646,11 +1646,21 @@ const RACHUNKI=[
   m:C=>{const d=C.dzis('spotify-duo'),r=licz(kalk_('podzial-abonamentu')).r;return d>0&&{typ:'prog',b:d/2,s:{b:C.zl(d/2),duo:C.zl(d),fam:wiersz_(r,/^Na osobę: miesięcznie/)}}},
   spr:(x,w,C)=>wrs(licz(kalk_('podzial-abonamentu'),{c:String(C.dzis('spotify-duo')),n:'2',p:String(x)}).r,/^Mniej rocznie na osobę/),
   rada:'Plan na 2 osoby (Spotify Premium Duo, {duo}): {b} na osobę zamiast Twoich {x}.',war:'Tylko gdy mieszkasz z kimś, kto też płaci za muzykę. W 6 osób (Spotify Premium Family) wychodzi {fam} na osobę.',dobrze:'Płacisz mniej niż w planie na 2 osoby ({b} na osobę).'},
+ {id:'smart',ik:'package',n:'Allegro Smart!',pyt:'Ile płacisz za Allegro Smart! miesięcznie?',pod:'Masz plan na cały rok? Podziel jego cenę na 12.',co:'Smart! miesięczny czy na cały rok',k:'allegro-smart',q:'m={xq}&mm=12',rk:'smart',ceny:['smart-rok','smart-mies'],min:6,
+  prz:()=>{const p=pole_('allegro-smart','m');return{x:num(p.v),t:'Allegro Smart! miesięczny, cennik Allegro'}},
+  m:C=>{const r=C.dzis('smart-rok')||num(pole_('allegro-smart','r').v);return r>0&&{typ:'prog',b:r/12,s:{r:C.zl(r),b:C.zl(r/12)}}},
+  spr:(x,w,C)=>{const r=licz(kalk_('allegro-smart'),{m:String(x),mm:'12',r:String(C.dzis('smart-rok')||num(pole_('allegro-smart','r').v))}).r;return wrs(r,/^Smart miesięczny przez/)-wrs(r,/^Smart roczny: koszt/)},
+  rada:'Kup Smart! na cały rok za {r} – wychodzi {b} miesięcznie zamiast Twoich {x}.',war:'Liczymy, gdy masz Smart! przez cały rok. Zamawiasz tylko czasem? Sprawdź, od ilu paczek Smart! w ogóle się zwraca.',dobrze:'Płacisz tyle, co w planie na cały rok ({b} miesięcznie).'},
  {id:'paliwo',ik:'gas-station',n:'Paliwo',pyt:'Ile wydajesz na paliwo miesięcznie?',co:'benzyna czy LPG po dzisiejszych cenach',k:'lpg',q:'km={kmq}&pb={pbq}&pg={pgq}',sum:false,ceny:['pb95','on','lpg'],skala:'przy takim tankowaniu',
   prz:()=>{const c=kalk_('sto-km'),{r,v}=licz(c);return{x:Math.round(num(wiersz_(r,/^Miesięcznie/))),t:naw_(pole_('sto-km','sp').l).split(',')[0]+', '+v.km.toLocaleString('pl-PL').replace(/\s/g,' ')+' km rocznie'}},
   m:C=>{const v=licz(kalk_('lpg')).v,pb=C.dzis('pb95')||num(PALIWO.v),pg=C.dzis('lpg'),q=x=>String(x).replace('.',',');return pg>0&&{typ:'lpg',p:1-v.sg*pg/(v.sb*pb),pb,sb:v.sb,ki:v.c,s:{c:C.zl(v.c),pb:C.zl(pb),pg:C.zl(pg),pbq:q(pb),pgq:q(pg)}}},
   spr:(x,w,C)=>Math.max(0,licz(kalk_('lpg'),{km:String(w.v.km),pb:String(C.dzis('pb95')||num(PALIWO.v)),pg:String(C.dzis('lpg'))}).r.sv),
   rada:'LPG zamiast benzyny. Instalacja kosztuje ok. {c} i zwraca się po {zw}.',war:'Benzyna 95 kosztuje dziś średnio {pb} za litr, LPG {pg}. Tankujesz ok. {l} l benzyny miesięcznie. Cen na stacjach nie porównujemy.',info:'Tu nie mamy prostej porady – pilnujemy ceny paliwa.'},
+ {id:'bilet',ik:'ticket',n:'Bilet miesięczny',pyt:'Ile płacisz za bilet miesięczny na autobus i tramwaj?',co:'bilet 30-dniowy czy 90-dniowy',k:'bilet-okresowy',q:'a={xq}',rk:'bilet-90',sum:false,
+  prz:()=>{const p=pole_('bilet-okresowy','a');return{x:num(p.v),t:naw_(p.l)}},
+  m:C=>{const{r,v}=licz(kalk_('bilet-okresowy'));return r.sv>0&&v.a>0&&{typ:'proc',p:r.sv/(12*v.a),s:{a:C.zl(v.a),b:C.zl(v.b),pp:f1(r.sv/(12*v.a)*100)}}},
+  spr:x=>licz(kalk_('bilet-okresowy'),{a:String(x)}).r.sv,
+  rada:'Kup bilet 90-dniowy zamiast trzech 30-dniowych.',war:'Liczymy na cenach ZTM Warszawa: 30 dni {a}, 90 dni {b} – wychodzi {pp}% taniej. Opłaca się, gdy jeździsz co miesiąc. W innym mieście sprawdź swój cennik.'},
  {id:'silownia',ik:'barbell',n:'Siłownia',pyt:'Ile płacisz za karnet miesięcznie?',co:'karnet czy pojedyncze wejścia',k:'silownia',q:'k={xq}&w=0',sum:false,
   prz:()=>{const p=pole_('silownia','k');return{x:num(p.v),t:naw_(p.l)}},
   m:C=>{const p=pole_('silownia','e');return num(p.v)>0&&{typ:'wejscia',e:num(p.v),s:{e:C.zl(num(p.v)),gdzie:naw_(p.l).split(',')[0]}}},
@@ -1674,7 +1684,9 @@ const licz=(c,zm)=>{const v=wartosciDomyslne(c,zm);return{v,r:c.f(v)}};
 // N235: założenie pod kwotą na obrazku (ZALOZENIA); napis tylko przy liczbach domyślnych; '' = bez linijki
 const zalozenie=(c,v)=>{const z=ZALOZENIA[c.id];if(!z)return '';let t='';try{if(typeof z==='string'){const d=wartosciDomyslne(c);if(Object.keys(d).every(k=>String(d[k])===String(v[k])))t=z}else t=z(v)}catch(e){t=''}t=String(t||'').trim();if(!t||/NaN|undefined/.test(t))return '';t=t.charAt(0).toUpperCase()+t.slice(1);return /[.!?]$/.test(t)?t:t+'.'};
 const zlc=v => (Math.abs(v) < 9.995 && v !== 0 ? Math.abs(v).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(Math.abs(v)).toLocaleString('pl-PL', { useGrouping: true })).replace(/ /g, ' ') + ' zł';
-const zdanie=(c,r,v)=>{let z=null;try{z=c.zd?c.zd(r,v):null}catch(e){z=null}if(!z)z={a:'',k:r.svt||(r.sv!=null?r.sv:''),b:String(r.sk||'').toLowerCase(),kol:r.kol||'',p:''};return z};
+// N256: w zdaniu wyniku kwoty od 1000 zł z odstępem tysięcy („3995,85 zł” → „3 995,85 zł”) – przeglądarka (pl-PL) sama nie dzieli liczb 4-cyfrowych. Tylko zapis: liczby i wzory bez zmian.
+const tys=t=>typeof t!=='string'?t:t.replace(/(^|[^\d,.\u00a0\u202f])(\d{4,})(?=(?:,\d+)?\s?zł)/g,(m,p,d)=>p+d.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'));
+const zdanie=(c,r,v)=>{let z=null;try{z=c.zd?c.zd(r,v):null}catch(e){z=null}if(!z)z={a:'',k:r.svt||(r.sv!=null?r.sv:''),b:String(r.sk||'').toLowerCase(),kol:r.kol||'',p:''};return Object.assign({},z,{a:tys(z.a),k:tys(z.k),b:tys(z.b),p:tys(z.p)})};
 const RE_DATA_CEN=/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const przykladTekst=c=>{const dc=(RE_DATA_CEN.exec(c.s||'')||[])[1]||c.prz.d;const g12=KALK.find(k=>k.id==='g12'),dp=((g12&&RE_DATA_CEN.exec(g12.s||''))||[])[1]||'25.11.2026';
  return c.prz.t.replace('{data}',dc).replace('{prad}',(PRAD&&PRAD.v)||'').replace('{data_pradu}',dp)};
