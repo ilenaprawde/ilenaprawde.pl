@@ -1128,11 +1128,11 @@ ${analityka}
 
   // ---- N214: /okazje/ – dobre okazje teraz (oferta po terminie znika: przy budowie i w przeglądarce); „Ustaw przypomnienie” (N252) = plik .ics ----
   // N252b: zasada działu – pokazujemy, jak taniej mieć to, czego ludzie potrzebują albo chcą na co dzień – i uczciwie mówimy, ile to będzie kosztować potem.
-  //   Karta: zdanie z kwotą wg rodzaju (ILE.okazjaZdanie: „3 miesiące za 0 zł – zwykle 81 zł.” / „41 zł mniej na rachunku.”), linijka „Później …, odnawia się samo.” (ILE.okazjaPotem), na górze „Najlepsze teraz” (3 – N214.wyroznione).
+  //   Karta: zdanie z kwotą wg rodzaju (ILE.okazjaZdanie: „W promocji: 0 zł” + „Normalna cena: 81 zł za 3 miesiące” / „41 zł mniej na rachunku.”), linijka „Później …, odnawia się samo.” (ILE.okazjaPotem), na górze „Najlepsze teraz” (3 – N214.wyroznione).
   {
     const I = window.ILE, dzisB = dataPL(Date.now()), OK = N214.okazje(I, dzisB);
     OK.forEach(o => { if (!I.OK_RODZAJE[o.rodzaj]) throw new Error(`okazje: ${o.id} – brak pola rodzaj (${Object.keys(I.OK_RODZAJE).join(' | ')}) w OKAZJE (dane.js)`);
-      const z = I.okazjaZdanie(o, N214.kwota); if (!z || !(z.v > 0) || /\bNaN\b|undefined/.test(z.tekst)) throw new Error(`okazje: ${o.id} – nie da się ułożyć zdania z kwotą („${z && z.tekst}”) – sprawdź okres, cenę i zysk w OKAZJE / OFERTY_START`); });
+      const z = I.okazjaZdanie(o, N214.kwota); if (!z || !(z.start ? z.zw > 0 && z.v >= 0 : z.v > 0) || /\bNaN\b|undefined/.test(z.tekst)) throw new Error(`okazje: ${o.id} – nie da się ułożyć zdania z kwotą („${z && z.tekst}”) – sprawdź okres, cenę i zysk w OKAZJE / OFERTY_START`); });
     if (OK.length > N214.LIMIT_UWAGA) console.log(`UWAGA: okazje: ${OK.length} aktywnych ofert (> ${N214.LIMIT_UWAGA}) – zostaw najlepsze, test_obrazek przerywa powyżej ${N214.LIMIT_BLAD}`);
     const icsO = o => Object.assign({}, o, { po: I.okazjaPotem(o), odn: o.odnawia, rez: o.rez || '' });   // N252: opis wydarzenia – cena po promocji, rezygnacja
     fs.mkdirSync('okazje/przypomnij', { recursive: true });
@@ -1146,7 +1146,7 @@ ${analityka}
       const przyp = N214.ICS.icsDzien(dzisB, o.dni, o.mm, o.termin && o.do);
       const z = I.okazjaZdanie(o, N214.kwota), po = I.okazjaPotem(o);
       return `<article class="card ok${wyr ? ' ok-wyr' : ''}" data-do="${o.do || ''}" data-id="${o.id}" data-dni="${o.dni}" data-mm="${o.mm || 0}" data-rodzaj="${o.rodzaj}"${o.termin ? ` data-termin="${o.do}"` : ''}>
- <div class="rk-g">${N214.ikona(o.ik, 'tik rk-i')}<div class="rk-tt"><h2 class="rk-t">${esc(o.t)}</h2><p class="rk-kw ok-zd">${z.a ? esc(z.a) + ' ' : ''}<b>${z.k}</b>${z.b ? ' ' + esc(z.b) : '.'}</p>${po ? `<p class="rk-p ok-po">${esc(po)}</p>` : ''}</div></div>
+ <div class="rk-g">${N214.ikona(o.ik, 'tik rk-i')}<div class="rk-tt"><h2 class="rk-t">${esc(o.t)}</h2><p class="rk-kw ok-zd" data-zd="${esc(z.tekst)}">${z.a ? esc(z.a) + ' ' : ''}<b>${z.k}</b>${z.start ? ` <span class="ok-nc">${esc(z.b)}</span>` : z.b ? ' ' + esc(z.b) : '.'}</p>${po ? `<p class="rk-p ok-po">${esc(po)}</p>` : ''}</div></div>
  <p class="ok-w"><b>Dla kogo:</b> ${esc(o.dla)}</p>
  <p class="ok-w"><b>Do kiedy:</b> ${o.do ? N214.dataPL(o.do) : 'strona nie podaje terminu'}</p>
  ${o.war ? `<p class="ok-w"><b>Warunek:</b> ${esc(o.war)}</p>` : ''}
@@ -1158,8 +1158,8 @@ ${analityka}
     };
     const tytul = 'Dobre okazje teraz – sprawdzone oferty | Ile Naprawdę';
     const opis = 'Dobre okazje teraz: jak taniej mieć to, z czego korzystasz na co dzień, ile kosztuje potem i do kiedy. Sprawdzone u źródła, bez prowizji.';
-    // N233: zysk, dla – obrazek; N252b: za · kw · zb – zdanie z kwotą na obrazku (kw = duża kwota zdania; przy ofercie na start zwykła cena), po/odn/rez – opis wydarzenia w kalendarzu
-    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0, zysk: o.zysk, dla: o.dla || '', rodzaj: o.rodzaj, za: I.okazjaZdanie(o).a, kw: I.okazjaZdanie(o).v, zb: I.okazjaZdanie(o).b, po: I.okazjaPotem(o), odn: o.odnawia === false ? false : (o.odnawia === true ? true : null), rez: o.rez || '' })));
+    // N233: zysk, dla – obrazek; N252b: za · kk · zb – zdanie z kwotą na obrazku (kk = duża kwota tekstem jak na karcie; przy ofercie na start cena w promocji), po/odn/rez – opis wydarzenia w kalendarzu
+    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0, zysk: o.zysk, dla: o.dla || '', rodzaj: o.rodzaj, za: I.okazjaZdanie(o, N214.kwota).a, kk: I.okazjaZdanie(o, N214.kwota).k, zb: I.okazjaZdanie(o, N214.kwota).b, po: I.okazjaPotem(o), odn: o.odnawia === false ? false : (o.odnawia === true ? true : null), rez: o.rez || '' })));
     const { wyr: WYR, reszta: RESZTA } = N214.wyroznione(OK);
     zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/' })) + `
 <body class="dz-abonamenty okpage" data-baza="${BAZA}">
@@ -1171,7 +1171,7 @@ ${WYR.length ? `<h2 class="ok-sek" id="ok-naj">Najlepsze teraz</h2>\n${WYR.map(o
 ${RESZTA.length ? `<h2 class="ok-sek" id="ok-inne">Pozostałe okazje</h2>\n${RESZTA.map(o => karta(o, false)).join('\n')}` : ''}
 <section class="card" id="ok-0"${OK.length ? ' hidden' : ''}><p class="pyt">Teraz nie mamy sprawdzonej okazji. Nowe dodajemy w piątki.</p></section>
 <section class="card" aria-labelledby="hcp"><h2 id="hcp">Promocje sprawdzane codziennie</h2><div class="kt-grid">${STR.filter(x => x.dzial === 'okazje').map(kafelekStrony).join('')}</div></section>
-<section class="card"><p class="pyt rk-st">Pokazujemy, jak taniej mieć to, czego ludzie potrzebują albo chcą na co dzień – i uczciwie mówimy, ile to będzie kosztować potem. Nowe okazje dodajemy po sprawdzeniu u źródła, najczęściej w piątki, razem z filmem z serii „Dobra okazja”. Oferta po terminie sama znika. Przy ofertach na start duża kwota to zwykła cena za okres promocji, a pod nią – ile zapłacisz później. Bez linków partnerskich. Warunki mogą się zmienić – przed zapisem sprawdź na stronie usługi. To nie jest porada.</p></section>
+<section class="card"><p class="pyt rk-st">Pokazujemy, jak taniej mieć to, czego ludzie potrzebują albo chcą na co dzień – i uczciwie mówimy, ile to będzie kosztować potem. Nowe okazje dodajemy po sprawdzeniu u źródła, najczęściej w piątki, razem z filmem z serii „Dobra okazja”. Oferta po terminie sama znika. Przy ofertach na start pokazujemy cenę w promocji i normalną cenę za ten sam okres, a pod nimi – ile zapłacisz później. Bez linków partnerskich. Warunki mogą się zmienić – przed zapisem sprawdź na stronie usługi. To nie jest porada.</p></section>
 ${stopkaN}
 </main>
 <script>(function(){${N214.ICS_JS}

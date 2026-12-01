@@ -541,6 +541,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .ok[hidden]{display:none}
 /* N252: zdanie z kwotą wg rodzaju, linijka „Później …”, notka o niezależności, „Najlepsze teraz” / „Pozostałe okazje” */
 .ok-zd{font-size:15.5px;line-height:1.35}.ok-zd b{font-size:24px}
+.ok-nc{display:block;margin-top:2px;font-size:14.5px;color:var(--mut)}   /* N252b: „Normalna cena: 81 zł za 3 miesiące” pod „W promocji: 0 zł” */
 .rk-tt .ok-po{margin:4px 0 0;color:var(--mut)}
 .ok-nota{font-weight:600}
 .ok-sek{margin:6px 4px -6px;font-size:19px;text-align:left}
