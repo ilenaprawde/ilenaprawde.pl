@@ -1,7 +1,8 @@
 // Ile Naprawdę – N214: „miejsca, do których ludzie wracają” (etap I). Używa zbuduj.js.
 //  • ranking(I)        – RANKING OSZCZĘDNOŚCI z dane.js przeliczony TYM SAMYM wzorem co kalkulatory (ILE.licz) → /oszczednosci/
 //  • okazje(I, dzis)   – DOBRE OKAZJE z dane.js (OKAZJE + OFERTY_START), bez ofert po terminie → /okazje/
-//  • ics(o, dzis)      – plik kalendarza „Przypomnij mi” (3 dni przed końcem darmowego/promocyjnego okresu, gdy zaczniesz dziś)
+//  • wyroznione(OK)    – N252: „Najlepsze teraz” (3 oferty: najpierw wyr:true, potem najwyższa kwota, przy remisie najbliższy termin) + reszta
+//  • ics(o, dzis)      – plik kalendarza „Ustaw przypomnienie” (N252; 3 dni przed końcem darmowego/promocyjnego okresu, gdy zaczniesz dziś) – przypomina kalendarz telefonu, my nic nie wysyłamy
 //  • filmWynik(...)    – „Wynik z filmu” i „Według dzisiejszych cen” na stronie kalkulatora (adres odcinka /N prowadzi do kalkulatora)
 //  • ikona(nazwa)      – ikony Tabler (MIT) z ikony_strona.json jako wbudowane SVG
 'use strict';
@@ -39,8 +40,17 @@ function ranking(I) {
 const bezDecyzji = I => I.ODCINKI.filter(o => !o.plan && o.id && !I.RANKING.some(p => p.nr === o.nr) && !I.RANKING_POMIN[o.nr]).map(o => o.nr);
 
 // ---------- OKAZJE ----------
+// kolejność: od najwyższej kwoty, przy remisie najbliższy termin (bez terminu – na końcu)
+const poKwocie = (a, b) => b.zysk - a.zysk || (a.do || '9999') .localeCompare(b.do || '9999');
 function okazje(I, dzis) {
-  return I.OKAZJE.map(I.okazja).filter(o => o && (!o.do || o.do >= dzis) && o.zysk > 0).sort((a, b) => b.zysk - a.zysk);
+  return I.OKAZJE.map(I.okazja).filter(o => o && (!o.do || o.do >= dzis) && o.zysk > 0).sort(poKwocie);
+}
+// N252: „Najlepsze teraz” – 3 wyróżnione: pole wyr:true (w kolejności kwot), wolne miejsca = najwyższa kwota (remis → najbliższy termin); reszta niżej
+const WYR_ILE = 3, LIMIT_UWAGA = 15, LIMIT_BLAD = 25;   // aktywne oferty: test ostrzega > 15, błąd > 25
+function wyroznione(OK) {
+  const wyr = OK.filter(o => o.wyr).slice(0, WYR_ILE);
+  OK.forEach(o => { if (wyr.length < WYR_ILE && !wyr.includes(o)) wyr.push(o); });
+  return { wyr, reszta: OK.filter(o => !wyr.includes(o)) };
 }
 // data przypomnienia: dziś + długość okresu − 3 dni (RRRR-MM-DD); w JS strony ta sama funkcja (ICS_JS)
 const ICS_JS = `function icsDzien(dzis,dni,mm,termin){var t=new Date(dzis+'T12:00:00Z');if(termin){var x=new Date(termin+'T12:00:00Z');x.setUTCDate(x.getUTCDate()-3);t.setUTCDate(t.getUTCDate()+1);return(x>t?x:t).toISOString().slice(0,10)}if(mm>0){var d=t.getUTCDate();t.setUTCDate(1);t.setUTCMonth(t.getUTCMonth()+mm);t.setUTCDate(Math.min(d,new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate()));t.setUTCDate(t.getUTCDate()-3)}else t.setUTCDate(t.getUTCDate()+Math.max(1,dni-3));return t.toISOString().slice(0,10)}
@@ -52,7 +62,7 @@ var zw=function(l){var b=new TextEncoder(),w=[],cur='',n=0;for(var ch of l){var 
 var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ile Naprawde//Dobre okazje//PL','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
 'UID:okazja-'+o.id+'-'+dzis.replace(/-/g,'')+'@ilenaprawde.pl','DTSTAMP:'+f(teraz),'DTSTART:'+f(st),'DTEND:'+f(en),
 'SUMMARY:'+e((o.termin?'Zbliża się termin – ':'Za 3 dni koniec promocji – ')+o.t),
-'DESCRIPTION:'+e((o.termin?'Ostatnie dni, żeby skorzystać.':'Zdecyduj, czy zostajesz. Zrezygnować możesz w każdej chwili.')+'\\nSzczegóły: ilenaprawde.pl/okazje/'),
+'DESCRIPTION:'+e((o.termin?['Ostatnie dni, żeby skorzystać.']:[o.po||'',o.odn===false?'':'Jeśli nie chcesz płacić dalej – zrezygnuj przed tą datą.',o.rez?'Rezygnacja i zarządzanie: '+o.rez:'']).filter(Boolean).concat('Szczegóły: ilenaprawde.pl/okazje/').join('\\n')),
 'URL:https://ilenaprawde.pl/okazje/','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(o.t),'TRIGGER:-PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
 return L.map(zw).join('\\r\\n')+'\\r\\n'}`;
 const ICS = new Function(ICS_JS + '; return { icsDzien, icsTekst };')();
@@ -78,4 +88,4 @@ function filmWynik(c, I, { opub, sprawdzone, dataPradu }) {
   return wiersze.join('');
 }
 
-module.exports = { ikona, kwota, dataPL, ranking, bezDecyzji, okazje, ICS_JS, ICS, filmWynik };
+module.exports = { ikona, kwota, dataPL, ranking, bezDecyzji, okazje, wyroznione, WYR_ILE, LIMIT_UWAGA, LIMIT_BLAD, ICS_JS, ICS, filmWynik };

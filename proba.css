@@ -539,6 +539,12 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .rk-bar[hidden]{display:none}.rk-bar b{color:#FFE04A;font-family:var(--mono)}
 .rk-st{font-size:13.5px;text-align:left}
 .ok[hidden]{display:none}
+/* N252: zdanie z kwotą wg rodzaju, linijka „Później …”, notka o niezależności, „Najlepsze teraz” / „Pozostałe okazje” */
+.ok-zd{font-size:15.5px;line-height:1.35}.ok-zd b{font-size:24px}
+.rk-tt .ok-po{margin:4px 0 0;color:var(--mut)}
+.ok-nota{font-weight:600}
+.ok-sek{margin:6px 4px -6px;font-size:19px;text-align:left}
+.ok-wyr{border-color:var(--zielony)}
 .ok-b{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}.ok-b .cta{font-size:16px;padding:13px 16px}.ok-b .rst2{background:#fff}.ok-b .msg{flex-basis:100%;margin:0;min-height:0}   /* N233: „Wyślij jako obrazek” obok „Przypomnij mi” */
 .ok-ics .tik{stroke:#fff}
 .zfilmu{margin:12px auto 0;max-width:560px;text-align:center;font-size:14.5px;line-height:1.5;background:var(--akc-tlo);border-radius:12px;padding:8px 12px}

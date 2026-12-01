@@ -9,8 +9,10 @@ DTSTAMP:20261201T050000Z
 DTSTART:20261229T170000Z
 DTEND:20261229T171500Z
 SUMMARY:Za 3 dni koniec promocji – Apple Music: 1 miesiąc za 0 zł
-DESCRIPTION:Zdecyduj\, czy zostajesz. Zrezygnować możesz w każdej chwili
- .\nSzczegóły: ilenaprawde.pl/okazje/
+DESCRIPTION:Później 26\,99 zł/mies.\, odnawia się samo.\nJeśli nie chc
+ esz płacić dalej – zrezygnuj przed tą datą.\nRezygnacja i zarządzan
+ ie: https://support.apple.com/pl-pl/118428\nSzczegóły: ilenaprawde.pl/ok
+ azje/
 URL:https://ilenaprawde.pl/okazje/
 BEGIN:VALARM
 ACTION:DISPLAY

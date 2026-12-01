@@ -10,8 +10,9 @@ DTSTART:20261228T170000Z
 DTEND:20261228T171500Z
 SUMMARY:Za 3 dni koniec promocji – T-Mobile na kartę: pierwszy miesiąc 
  za 0 zł
-DESCRIPTION:Zdecyduj\, czy zostajesz. Zrezygnować możesz w każdej chwili
- .\nSzczegóły: ilenaprawde.pl/okazje/
+DESCRIPTION:Później 35 zł co 30 dni\, odnawia się samo.\nJeśli nie chc
+ esz płacić dalej – zrezygnuj przed tą datą.\nRezygnacja i zarządzan
+ ie: https://www.t-mobile.pl/aplikacja\nSzczegóły: ilenaprawde.pl/okazje/
 URL:https://ilenaprawde.pl/okazje/
 BEGIN:VALARM
 ACTION:DISPLAY

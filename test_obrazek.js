@@ -10,7 +10,7 @@
 //   3) przycisk pod wynikiem (telefon, udawany navigator.share): wysyła JEDEN plik PNG, a tekst wiadomości to „Sprawdź swoje:” + krótki adres
 //      z ?z=obraz – bez liczb wpisanych przez użytkownika; nic nie idzie do sieci poza plikami strony,
 //   4) /moje-rachunki/: po wpisaniu kwot obrazek z sumą „Możesz zaoszczędzić ok. X zł”; kwot nie ma w adresie ani w tekście wiadomości,
-//   5) /okazje/ (N233): KAŻDA oferta ma przycisk; obrazek mieści się, nazwa oferty, kwota = ta sama co na karcie („81 zł”), „zostaje w kieszeni”,
+//   5) /okazje/ (N233): KAŻDA oferta ma przycisk; obrazek mieści się, nazwa oferty, kwota = ta sama co na karcie („81 zł”), zdanie wg rodzaju (N252) = to samo co na karcie,
 //      „Do kiedy: DD.MM.RRRR” (jak na karcie), pasek „SPRAWDŹ” + ilenaprawde.pl/okazje; klik → jeden PNG, tekst „Dobra okazja: …/okazje/?z=obraz”,
 //   6) /oszczednosci/ (N233): KAŻDA porada ma przycisk; obrazek jak z kalkulatora (pytanie, kwota roczna z karty, hasło porady, krótki adres /N),
 //   7) N235: KAŻDA porada ma `krotko` (≤ 8 słów) – na obrazku pod kwotą dokładnie 1 linijka z tym tekstem, na karcie „Przykład: …” zaraz pod kwotą;
@@ -200,15 +200,22 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     const D = { id: a.dataset.id, t: a.querySelector('.rk-t').textContent.trim(), kwota: a.querySelector('.rk-kw b').textContent.trim(),
       kiedy: (([...a.querySelectorAll('.ok-w')].find(x => /Do kiedy/.test(x.textContent)) || {}).textContent || '').replace(/\s+/g, ' ').trim(),
       dla: (([...a.querySelectorAll('.ok-w')].find(x => /Dla kogo/.test(x.textContent)) || {}).textContent || '').replace(/^Dla kogo:\s*/, '').trim(),
-      przycisk: (a.querySelector('.ok-obr') || {}).textContent || '', zap: !!a.querySelector('.ok-b .ok-zap'), obokIcs: !!a.querySelector('.ok-b .ok-ics') && !!a.querySelector('.ok-b .ok-obr') };
+      przycisk: (a.querySelector('.ok-obr') || {}).textContent || '', ics: ((a.querySelector('.ok-ics') || {}).textContent || '').trim(), zd: ((a.querySelector('.ok-zd') || {}).textContent || '').replace(/\s+/g, ' ').trim(), zap: !!a.querySelector('.ok-b .ok-zap'), obokIcs: !!a.querySelector('.ok-b .ok-ics') && !!a.querySelector('.ok-b .ok-obr') };
     return D;
   }));
   const okD = await p.evaluate(() => { const s = [...document.scripts].map(x => x.textContent).find(t => /var D=\[/.test(t)); return JSON.parse(/var D=(\[.*?\]),dz=/.exec(s)[1]); });
   if (!ok.length) bledy.push('okazje: brak ofert na stronie');
+  // N252: limit aktywnych ofert – ostrzeżenie > 15, błąd > 25; „Najlepsze teraz” = 3 pierwsze karty
+  { const N214 = require(path.join(KOR, 'strony_n214.js'));
+    if (ok.length > N214.LIMIT_BLAD) bledy.push(`okazje: ${ok.length} aktywnych ofert (> ${N214.LIMIT_BLAD}) – zostaw najlepsze`);
+    else if (ok.length > N214.LIMIT_UWAGA) console.log(`  UWAGA: okazje: ${ok.length} aktywnych ofert (> ${N214.LIMIT_UWAGA})`);
+    const wyr = await p.evaluate(() => [...document.querySelectorAll('.ok.ok-wyr')].length);
+    if (wyr !== Math.min(N214.WYR_ILE, ok.length)) bledy.push(`okazje: „Najlepsze teraz” ma ${wyr} ofert zamiast ${Math.min(N214.WYR_ILE, ok.length)}`); }
   for (const o of ok) {
     const od = okD.find(x => x.id === o.id);
     if (!od) { bledy.push(`okazje ${o.id}: brak danych obrazka`); continue; }
-    if (o.przycisk.trim() !== 'Udostępnij' || !o.obokIcs) bledy.push(`okazje ${o.id}: brak przycisku „Udostępnij” obok „Przypomnij mi”`);
+    if (o.przycisk.trim() !== 'Udostępnij' || !o.obokIcs) bledy.push(`okazje ${o.id}: brak przycisku „Udostępnij” obok „Ustaw przypomnienie”`);
+    if (o.ics !== 'Ustaw przypomnienie') bledy.push(`okazje ${o.id}: przycisk kalendarza „${o.ics}” zamiast „Ustaw przypomnienie” (N252)`);
     if (!o.zap) bledy.push(`okazje ${o.id}: brak linku „Zapisz obrazek w telefonie”`);
     if (/\s{2,}|\d[\s\u00a0]{2,}zł/.test(o.kwota)) bledy.push(`okazje ${o.id}: podwójna spacja w kwocie „${o.kwota}”`);
     const w = await p.evaluate(od => { const d = window.ILE_OBRAZ.zOkazji(od), u = window.ILE_OBRAZ.rysuj(d)._u; return { d, u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co, adres: !!l.adres })), blok: u.blok } }; }, od);
@@ -216,7 +223,10 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     const kw = w.u.linie.find(l => l.kwota), nb = t => String(t || '').replace(/[\s\u00a0]+/g, ' ').trim();
     if (!kw || nb(kw.t) !== nb(o.kwota)) bledy.push(`okazje ${o.id}: kwota na obrazku „${kw && kw.t}” ≠ na karcie „${o.kwota}”`);
     if (w.d.pyt.replace(/\u00a0/g, ' ') !== o.t) bledy.push(`okazje ${o.id}: nazwa oferty na obrazku „${w.d.pyt}”`);
-    if (w.d.b !== 'zostaje w kieszeni') bledy.push(`okazje ${o.id}: brak „zostaje w kieszeni”`);
+    // N252: zdanie wg rodzaju – na obrazku te same słowa co na karcie (a · kwota · b), bez dawnego „zostaje w kieszeni”
+    const zdObr = nb([w.d.a, w.d.k, w.d.b].filter(Boolean).join(' ')), zdKarta = nb(o.zd).replace(/, /g, ' ');
+    if (!od.zb || w.d.b !== od.zb || /zostaje w kieszeni/.test(w.d.b)) bledy.push(`okazje ${o.id}: na obrazku zdanie „${w.d.b}” zamiast zdania wg rodzaju`);
+    else if (zdObr !== zdKarta) bledy.push(`okazje ${o.id}: zdanie na obrazku „${zdObr}” ≠ na karcie „${zdKarta}”`);
     const dt = w.u.linie.find(l => l.co === 'T');
     if (!dt || nb(dt.t) !== nb(o.kiedy)) bledy.push(`okazje ${o.id}: termin na obrazku „${dt && dt.t}” ≠ na karcie „${o.kiedy}”`);
     if (od.do && !/^Do kiedy: \d{2}\.\d{2}\.\d{4}$/.test(dt ? dt.t : '')) bledy.push(`okazje ${o.id}: brak daty na obrazku`);
