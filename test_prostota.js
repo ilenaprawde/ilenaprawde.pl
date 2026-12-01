@@ -6,7 +6,8 @@
 //   3) zdanie wyniku: JEDNO zdanie, kwota najpóźniej po 4 słowach, najwyżej 20 słów,
 //   4) bez żargonu w tym, co widać od razu (tytuł, zdanie, etykiety widocznych pól): WLTP, SCOP, RRSO, BNPL, mediana, VAT, netto, akcyza;
 //      „brutto” i jednostka kWh tylko z wyjaśnieniem / wskazówką, skąd wziąć liczbę (etykieta, faktura, rachunek…),
-//   5) nazwany przykład (PRZYKLADY, N171) i poprawne id w ZAAW.
+//   5) nazwany przykład (PRZYKLADY, N171) i poprawne id w ZAAW,
+//   6) N241: kalkulator-koszyk (kosz:true) ma sekcję „Co jest w cenie?” (KOSZYK), a suma pozycji = kwota w kalkulatorze.
 // Użycie:  node test_prostota.js            – kontrola (kod wyjścia 1 przy błędzie); tę część uruchamia też node zbuduj.js (wypisuje UWAGA)
 //          node test_prostota.js --tabela   – tabela: pola widoczne/zwinięte, zdanie wyniku
 //          node test_prostota.js --ekran    – dodatkowo telefon 375 × 667 (Playwright): kwota wyniku widoczna bez przewijania, nic nie wystaje w bok
@@ -22,6 +23,8 @@ const WYJATKI_POLA = {
 const ZARGON = [/\bWLTP\b/, /\bSCOP\b/, /\bRRSO\b/, /\bBNPL\b/, /\bmedian/i, /\bVAT\b/, /\bnetto\b/i, /\bakcyz/i];
 const SKAD = /etykie|faktur|rachunk|instrukcj|pomiar|nie wiesz|przykład|test /i;   // „skąd wziąć liczbę”
 
+// N241: dzisiejsze ceny opakowań z automatu (silnik/ceny_strona.py → dane/koszyk_ceny.json) – te same, których używa budowa
+const KOSZ_CENY = () => { try { return JSON.parse(require('fs').readFileSync(path.join(__dirname, 'dane', 'koszyk_ceny.json'), 'utf8')); } catch (e) { return null; } };
 function sprawdz(I) {
   const bledy = [], wiersze = [];
   for (const c of I.KALK) {
@@ -51,6 +54,22 @@ function sprawdz(I) {
       if (/brutto/i.test(x.l) && !/przed potrąceniami|czyli|z decyzji/i.test(opis)) b(`pole „${x.l}”: „brutto” bez wyjaśnienia słowami`);
     });
     if (!c.prz) b('brak nazwanego przykładu (PRZYKLADY, N171)');
+    // N241: kwota z koszyka produktów = obowiązkowa sekcja „Co jest w cenie?” (KOSZYK w dane.js), a suma pozycji = kwota w kalkulatorze
+    const KO = (I.KOSZYK || {})[c.id];
+    if (c.kosz && !KO) b('kalkulator oznaczony jako koszyk (kosz:true) bez listy „Co jest w cenie?” (KOSZYK w dane.js, N241)');
+    if (KO && !c.kosz) b('lista „Co jest w cenie?” bez znacznika kosz:true w KALK');
+    if (KO) {
+      let K = null; try { K = I.koszyk(c, KOSZ_CENY()); } catch (e) { b('„Co jest w cenie?”: błąd – ' + e.message); }
+      if (K) {
+        if (!String(K.zal || '').trim()) b('„Co jest w cenie?”: brak zdania, co obejmuje kwota (zal)');
+        if (!String(K.zr || '').trim()) b('„Co jest w cenie?”: brak źródła cen (zr)');
+        if (!K.tab.length || K.tab.some(T => !T.poz.length)) b('„Co jest w cenie?”: pusta tabela produktów');
+        K.tab.forEach(T => {
+          T.poz.forEach(p => { if (!p.nm || /NaN|undefined|null/.test([p.il, p.nm, p.cena, p.dop].join(' ')) || (typeof p.cena === 'number' ? !(p.cena >= 0) : !String(p.cena).trim())) b(`„Co jest w cenie?”: zła pozycja „${p.nm}” (${p.il} / ${p.cena})`); });
+          if (T.razem != null && Math.abs(T.suma - T.razem) > 0.004) b(`„Co jest w cenie?” – ${T.t}: suma pozycji ${I.zl(T.suma)} ≠ kwota w kalkulatorze ${I.zl(T.razem)}`);
+        });
+      }
+    }
     wiersze.push({ id: c.id, pola: ile, zaaw: zaaw.size, wszystkie: c.in.length + (c.lista ? 3 : 0), pyt: (c.i || '').length, zd, przed, wyj: wyj ? wyj[1] : '' });
   }
   return { bledy, wiersze };

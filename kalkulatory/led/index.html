@@ -30,7 +30,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=818bb042">
+<link rel="stylesheet" href="/proba.css?v=6e3b8f98">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="led" data-baza="" class="dz-prad">
@@ -64,6 +64,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
   <div class="sum sr"><span class="k" id="sk">OSZCZĘDNOŚĆ/ROK</span><span class="v" id="sv">54,93 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
  <p class="przyk" id="przyk">Przykład: Osram Value Classic A60 8,5 W, 806 lm (odpowiednik 60 W) za 8,99 zł (MediaMarkt, 27.11.2026) zamiast tradycyjnej 60 W; 3 h dziennie – założenie. Prąd: Tauron G11 z dystrybucją, 0,9741 zł/kWh (selectra.pl, 25.11.2026). Wpisz swoje.</p>
+ 
  
  <div class="akcje"><span class="udo"><button type="button" class="obr" id="share"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg><span>Udostępnij</span></button><button type="button" class="zap-obr" id="share-zap">Zapisz obrazek w telefonie</button></span><a class="dorank" href="/oszczednosci/?dodaj=led#r-led">☆ Dodaj do mojej listy</a><div class="msg" id="msg" role="status"></div></div>
 </section>
@@ -116,9 +117,9 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=2f6ff90a"></script>
+<script src="/dane.js?v=a1cfb7d4"></script>
 <script src="/nowy.js?v=ecdd5283"></script>
-<script src="/obrazek.js?v=9ae9b7e9"></script>
+<script src="/obrazek.js?v=1ebbed25"></script>
 <script src="/app.js?v=cdbde402"></script>
 <!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}try{var q=location.search,ls=window.localStorage,cicho=/[?&]nieliczmnie=cicho(&|$)/.test(q),stop=/[?&]nieliczmnie(=|&|$)/.test(q),wroc=/[?&]liczmnie(=|&|$)/.test(q);function msg(t){if(cicho)return;var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;background:#0F1115;color:#F4EFE3;font:600 14px system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 4px 18px #0006;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}if(wroc){try{ls.removeItem('nie_licz')}catch(e){}msg('Ta przeglądarka jest znów liczona w statystykach.')}else if(stop){try{ls.setItem('nie_licz','1')}catch(e){}msg('Ta przeglądarka nie jest liczona w statystykach.');return}else if(ls.getItem('nie_licz')==='1')return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->
 </body>

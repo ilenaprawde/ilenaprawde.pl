@@ -81,7 +81,7 @@ const SEO = {
  choinka: { sd: x => { const z = x.wiersz(/^Żywa przez/); return [`Żywa choinka za ${zl(x.v.z)} co roku kosztuje ${z[1]} ${z[0].replace(/^Żywa /, '')}.`, `Sztuczna za ${zl(x.v.s)} zwraca się po ${x.w('Sztuczna zwraca się po')}.`, 'Wpisz swoje ceny.']; } },
  // ---------- Sezon: święta i Nowy Rok (rok w tytule – test_seo.js przypomni, gdy rok minie) ----------
  karp: { st: 'Karp 2026: cały czy filet – ile za kg mięsa?' },
- wigilia: { st: 'Ile kosztuje Wigilia 2026? Dom czy catering' },
+ wigilia: { st: 'Ile kosztuje kolacja wigilijna 2026?', h1: 'Kolacja wigilijna dla 4 osób: dom czy catering?' },   // N241: „kolacja wigilijna dla 4 osób” zamiast samego „Wigilia”
  sylwester: { st: 'Sylwester 2026: klub czy bal – ile na osobę?' },
 };
 // kategorie (id z KATEGORIE w dane.js): tylko to, co zmieniamy pod sezon

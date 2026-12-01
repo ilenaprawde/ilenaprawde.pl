@@ -607,6 +607,22 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
       ? `<a class="ytl" href="https://youtube.com/shorts/${o.yt}" target="_blank" rel="noopener" aria-label="Odcinek #${o.nr} na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #${o.nr}</span></a>`
       : `<span class="ytw">Odc. #${o.nr} wkrótce</span>`).join('')}</p>`;
   };
+  // N241: „Co jest w cenie?” – zwinięta lista produktów/dań pod wynikiem kalkulatorów-koszyków (KOSZYK w dane.js; ceny opakowań z automatu: dane/koszyk_ceny.json)
+  const KOSZ_C = (() => { try { return JSON.parse(fs.readFileSync('dane/koszyk_ceny.json', 'utf8')); } catch (e) { return null; } })();
+  const koszHtml = c => {
+    const K = window.ILE.koszyk(c, KOSZ_C); if (!K) return '';
+    const cena = x => typeof x === 'number' ? window.ILE.zl(x) : esc(x);
+    return `<details class="kosz" id="kosz">
+  <summary><span>Co jest w cenie?</span><i aria-hidden="true">▾</i></summary>
+  <div class="kosz-in">
+   <p class="kosz-zal">${esc(K.zal)}</p>${K.dania ? `
+   <p class="kosz-t">${esc(K.dania.t)}</p>
+   <ol class="kosz-dania">${K.dania.l.map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : ''}${K.tab.map(T => `
+   <table class="kosz-tab"><caption>${esc(T.t)}</caption><tbody>${T.poz.map(p => `<tr><td class="kq">${esc(p.il)}</td><td>${esc(p.nm)}${p.dop ? `<small>${esc(p.dop)}</small>` : ''}</td><td class="kc">${cena(p.cena)}</td></tr>`).join('')}</tbody>${T.razem != null ? `<tfoot><tr><td></td><th scope="row">${esc(T.rl)}</th><td class="kc">${window.ILE.zl(T.razem)}</td></tr></tfoot>` : ''}</table>`).join('')}
+   <p class="kosz-zr">${esc(K.zr)} Lista dotyczy przykładu – Twoje ceny wpisz niżej.</p>
+  </div>
+ </details>`;
+  };
   KALK.forEach(c => {
     const stary = fs.readFileSync(`kalkulatory/${c.id}/index.html`, 'utf8'), seo = seoKalk(c), PR = prerender(c, { I: window.ILE, opub: o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now()), baza: BAZA });   // N185
     const lk = c.lk ? `<a class="cta" href="${BAZA}${c.lk[0]}">${esc(c.lk[1])}</a>` : '';
@@ -623,6 +639,7 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
   <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
  <p class="przyk" id="przyk">${PR.przyk}</p>
+ ${koszHtml(c)}
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
  <div class="akcje">${udostepnij('class="obr" id="share"', 'class="zap-obr" id="share-zap"', c.ud && c.ud.l ? c.ud.l : 'Udostępnij')}${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
 </section>

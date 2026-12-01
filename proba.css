@@ -399,6 +399,25 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .przyk{margin:14px auto 0;max-width:720px;text-align:center;font-size:13.5px;line-height:1.45;color:var(--mut)}
 .przyk.twoje{font-weight:700;color:var(--tekst)}
 .przyk:empty{display:none}
+/* N241: „Co jest w cenie?” – zwinięta lista produktów pod wynikiem kalkulatorów-koszyków */
+.kosz{margin:12px auto 0;max-width:720px;border:1px solid var(--linia);border-radius:12px;background:var(--papier)}
+.kosz>summary{display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 14px;font-weight:800;font-size:15.5px;cursor:pointer;list-style:none;border-radius:12px}
+.kosz>summary::-webkit-details-marker{display:none}
+.kosz>summary i{font-style:normal;transition:transform .3s}
+.kosz[open]>summary i{transform:rotate(180deg)}
+.kosz>summary:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+.kosz-in{padding:0 14px 14px;font-size:14px;line-height:1.45}
+.kosz-zal{margin:0 0 10px;font-weight:700}
+.kosz-t{margin:0 0 4px;color:var(--mut)}
+.kosz-dania{margin:0 0 12px;padding-left:22px}
+.kosz-tab{width:100%;border-collapse:collapse;margin:0 0 12px;font-variant-numeric:tabular-nums}
+.kosz-tab caption{text-align:left;font-weight:800;padding:0 0 4px}
+.kosz-tab td,.kosz-tab th{padding:5px 4px;border-top:1px solid var(--linia);vertical-align:top;text-align:left;font-weight:400}
+.kosz-tab .kq{white-space:nowrap;color:var(--mut);width:1%}
+.kosz-tab .kc{white-space:nowrap;text-align:right;font-weight:700;width:1%}
+.kosz-tab small{display:block;color:var(--mut);font-size:12.5px}
+.kosz-tab tfoot th,.kosz-tab tfoot td{border-top:2px solid var(--tekst);font-weight:800}
+.kosz-zr{margin:0;color:var(--mut);font-size:12.5px}
 
 /* N180: blok filmu na stronie kalkulatora – miniaturka na środku, tytuł, przyciski YouTube / TikTok */
 .fblok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:#fff;border-radius:14px;padding:18px 16px 20px;box-shadow:var(--cien)}

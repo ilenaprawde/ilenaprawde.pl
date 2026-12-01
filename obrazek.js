@@ -127,7 +127,7 @@
     x.moveTo(cx - r * 0.45, cy + r * 0.02); x.lineTo(cx - r * 0.12, cy + r * 0.36); x.lineTo(cx + r * 0.48, cy - r * 0.32); x.stroke();
   }
 
-  // d = { pyt, a, k (tekst kwoty albo null), b, kol, zalozenie? (N235: „Wigilia dla 4 osób, 7 potraw.” – 1 linia pod kwotą), rada, adres (np. „ilenaprawde.pl/53”), termin? („Do kiedy: …”, okazje), pasek? (napis na czarnym pasku) } → canvas 1080 × 1350; canvas._u = układ (test)
+  // d = { pyt, a, k (tekst kwoty albo null), b, kol, zalozenie? (N235: „Kolacja wigilijna dla 4 osób, 7 potraw.” – 1 linia pod kwotą), rada, adres (np. „ilenaprawde.pl/53”), termin? („Do kiedy: …”, okazje), pasek? (napis na czarnym pasku) } → canvas 1080 × 1350; canvas._u = układ (test)
   function rysuj(d, cv) {
     cv = cv || document.createElement('canvas'); cv.width = W; cv.height = H;
     var x = ctx2d(cv), u = { linie: [], bledy: [] };

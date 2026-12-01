@@ -425,7 +425,7 @@ const KALK=[
   const r2=x=>Math.round(x*100)/100,dost=r2(v.n*v.k),dr=r2(v.r-dost),mie=r2(v.m*v.mm),dm=r2(mie-dost),pr=Math.ceil(v.r/v.k-1e-9),pm=Math.ceil(v.m/v.k-1e-9),zn=x=>(x<0?'−':x>0?'+':'')+zl(Math.abs(x));
   return{l:[['Dostawy bez Smart w roku',zl(dost)],['Smart roczny: koszt w roku',zl(v.r)],['Różnica: Smart roczny zamiast dostaw',zn(dr)],['Smart miesięczny przez '+f1(v.mm)+' mies.',zl(mie)],['Różnica: Smart miesięczny zamiast dostaw',zn(dm)],['Roczny zwraca się od paczki nr',String(pr)],['Miesięczny: paczek w miesiącu, by się zwrócił',String(pm)]],sk:'RÓŻNICA: SMART ROCZNY ZAMIAST DOSTAW',sv:dr,svt:zn(dr),kol:dr<0?'green':dr>0?'red':undefined,pod:dr<0?'Roczny Smart zwraca się już przy '+pr+'. paczce w roku.':dr>0?'Przy tej liczbie paczek roczny Smart się nie opłaca – próg to '+pr+' paczek.':'Koszt taki sam.'}},
  w:'dostawy = paczki × koszt dostawy; różnica rocznego = cena rocznego − dostawy; miesięczny = cena × miesiące; próg rocznego = cena rocznego ÷ koszt dostawy (w górę); próg miesięcznego = cena miesięcznego ÷ koszt dostawy (w górę)',s:'Ceny z 25.11.2026 (Allegro Pomoc, allegro.pl/smart): Smart! 59,90 zł rocznie i 14,99 zł miesięcznie, Paczkomat InPost bez Smart 10,95 zł, darmowa dostawa od 49,90 zł u jednego sprzedającego. Promocje roczne bywają tańsze. Ceny w polach domyślnych (stan na 29.11.2026): Smart! roczny 59,90 zł, miesięczny 14,99 zł, Paczkomat InPost bez Smart 10,95 zł (Allegro Pomoc). To nie jest porada.'},
-{id:'pizza',krot:'Pizza: Pyszne.pl, aplikacja czy dom',reset:true,st:"Pizza: Pyszne.pl, aplikacja sieci czy w domu?",lk:['/promocje-pizza/','Sprawdź promocje na pizzę dziś →'],faq:[["Czy w Pyszne.pl pizza jest droższa?","W przykładzie z listopada 2026 te same 2 duże margherity kosztowały w Pyszne.pl 93,94 zł, a w aplikacji sieci 89,96 zł. Pyszne.pl dolicza opłatę za usługę (w tym przykładzie 2,99 zł; w Pyszne.pl to 4,5% zamówienia, najwyżej 2,99 zł), aplikacja sieci – opakowanie 3,98 zł. Razem 96,93 zł wobec 93,94 zł, czyli w Pyszne.pl o 2,99 zł więcej za zamówienie. Ceny w Pyszne.pl i w aplikacji różnią się między lokalami – wpisz swoje z koszyka."],["Ile kosztuje pizza zrobiona w domu?","2 duże margherity: składniki 14,36 zł (mąka 500 g, drożdże 30 g, passata ok. 190 g, 2 mozzarelle po 125 g, oliwa ok. 35 ml; ceny regularne Frisco.pl) + prąd 1,10 zł (1,0 kWh × 1,10 zł/kWh – założenie, nie pomiar) = 15,46 zł, czyli ok. 7,73 zł za pizzę. Bez soli, cukru i oregano (koszt pomijalny) i bez Twojego czasu."],["Skąd ceny składników i jak często je sprawdzamy?","Z Frisco.pl – ceny regularne (bez promocji) pięciu produktów, z których liczymy użytą część opakowania. Sprawdzamy je automatycznie raz w tygodniu; jeśli cena się zmieni, zmienia się też wartość domyślna pola „składniki”. Ceny pizz w Pyszne.pl i w aplikacji wpisujemy ręcznie."],["Czy kalkulator uwzględnia promocje?","Nie – liczy ceny regularne z koszyka. Promocja (np. „2 pizze w cenie 1” w aplikacji) potrafi zmienić wynik: wpisz wtedy cenę po promocji. Aktualne promocje z regulaminów sieci są na stronie „Promocje na pizzę dziś”."]],sl:"rocznie$",t:'Pizza: Pyszne.pl, aplikacja sieci czy w domu',k:'pizza pyszne glovo uber eats aplikacja domino\'s dominos pizza hut t-pizza telepizza dostawa jedzenia zamówienie opłata za usługę pizza domowa margherita składniki frisco',
+{id:'pizza',kosz:true,krot:'Pizza: Pyszne.pl, aplikacja czy dom',reset:true,st:"Pizza: Pyszne.pl, aplikacja sieci czy w domu?",lk:['/promocje-pizza/','Sprawdź promocje na pizzę dziś →'],faq:[["Czy w Pyszne.pl pizza jest droższa?","W przykładzie z listopada 2026 te same 2 duże margherity kosztowały w Pyszne.pl 93,94 zł, a w aplikacji sieci 89,96 zł. Pyszne.pl dolicza opłatę za usługę (w tym przykładzie 2,99 zł; w Pyszne.pl to 4,5% zamówienia, najwyżej 2,99 zł), aplikacja sieci – opakowanie 3,98 zł. Razem 96,93 zł wobec 93,94 zł, czyli w Pyszne.pl o 2,99 zł więcej za zamówienie. Ceny w Pyszne.pl i w aplikacji różnią się między lokalami – wpisz swoje z koszyka."],["Ile kosztuje pizza zrobiona w domu?","2 duże margherity: składniki 14,36 zł (mąka 500 g, drożdże 30 g, passata ok. 190 g, 2 mozzarelle po 125 g, oliwa ok. 35 ml; ceny regularne Frisco.pl) + prąd 1,10 zł (1,0 kWh × 1,10 zł/kWh – założenie, nie pomiar) = 15,46 zł, czyli ok. 7,73 zł za pizzę. Bez soli, cukru i oregano (koszt pomijalny) i bez Twojego czasu."],["Skąd ceny składników i jak często je sprawdzamy?","Z Frisco.pl – ceny regularne (bez promocji) pięciu produktów, z których liczymy użytą część opakowania. Sprawdzamy je automatycznie raz w tygodniu; jeśli cena się zmieni, zmienia się też wartość domyślna pola „składniki”. Ceny pizz w Pyszne.pl i w aplikacji wpisujemy ręcznie."],["Czy kalkulator uwzględnia promocje?","Nie – liczy ceny regularne z koszyka. Promocja (np. „2 pizze w cenie 1” w aplikacji) potrafi zmienić wynik: wpisz wtedy cenę po promocji. Aktualne promocje z regulaminów sieci są na stronie „Promocje na pizzę dziś”."]],sl:"rocznie$",t:'Pizza: Pyszne.pl, aplikacja sieci czy w domu',k:'pizza pyszne glovo uber eats aplikacja domino\'s dominos pizza hut t-pizza telepizza dostawa jedzenia zamówienie opłata za usługę pizza domowa margherita składniki frisco',
  i:'Ta sama pizza: z Pyszne.pl albo Glovo, z aplikacji sieci czy zrobiona w domu – co wyjdzie taniej przez rok?',
  in:[{id:'pp',l:'Pyszne.pl / Glovo: cena pizz w koszyku',v:'93,94',u:'zł'},{id:'po',l:'Pyszne.pl / Glovo: opłata za usługę (z koszyka)',v:'2,99',u:'zł',h:'Przepisz z podsumowania koszyka w Pyszne.pl lub Glovo.'},{id:'pd',l:'Pyszne.pl / Glovo: dostawa',v:'0',u:'zł'},{id:'ap',l:'Aplikacja sieci: cena pizz',v:'89,96',u:'zł'},{id:'ao',l:'Aplikacja sieci: opakowanie',v:'3,98',u:'zł'},{id:'ad',l:'Aplikacja sieci: dostawa',v:'0',u:'zł'},{id:'ds',l:'W domu: składniki',v:'14,36',u:'zł'},{id:'de',l:'W domu: prąd',v:'1,10',u:'zł'},{id:'n',l:'Ile razy w miesiącu zamawiasz',v:'1',u:''}],
  f:v=>{const r2=x=>Math.round(x*100+1e-9)/100,zn=x=>(x<0?'−':x>0?'+':'')+zl(Math.abs(x)),
@@ -594,8 +594,8 @@ const KALK=[
   return{l,sk:'NAJTANIEJ: '+b.n.toUpperCase(),sv:b.c,svt:zl(b.c),kol:'green',z,pod:''}},
  w:'koszt strony = cena wkładu czarnego ÷ wydajność (ISO); razem = cena drukarki + 12 × lata × strony miesięcznie × koszt strony; zwrot tanku = (851 − 199,99 zł) ÷ (koszt strony zwykłej − koszt strony tanku)',
  s:'Ceny z MediaMarkt.pl, odczyt 29.11.2026: HP DeskJet 2910 199,99 zł, wkład HP 308 czarny 77,38 zł (ok. 160 stron – opis sklepu); Brother DCP-T430W 851 zł, butelka BTD100BK 39,99 zł (ok. 7500 stron – podręcznik Brother, metodologia zgodna z ISO/IEC 24712); Brother HL-L2460DN 729 zł, toner TN-2590 199,99 zł (1200 stron – karta sklepu, ISO/IEC 19752). Strony czarno-białe; bez wkładów startowych z pudełka i bez zamienników. Ceny w polach domyślnych (stan na 29.11.2026) – ceny drukarek i wkładów są w obliczeniu. To nie jest porada.'},
-{id:'wigilia',nowe:true,nazwaListy:'Wigilia: gotować czy zamówić?',og:'Wigilia',krot:'Wigilia: gotować czy zamówić',tk:'Wigilia z cateringu: ile drożej?',t:'Wigilia: gotować czy zamówić gotowe potrawy?',st:"Wigilia: gotować czy zamówić catering?",
- sd:"Wigilia dla 4 osób, 7 potraw: gotowy zestaw z dostawą 439 zł, ugotowana w domu ok. 135 zł. Wpisz swoje ceny i zobacz, ile zostaje w kieszeni.",
+{id:'wigilia',kosz:true,nowe:true,nazwaListy:'Wigilia: gotować czy zamówić?',og:'Wigilia',krot:'Wigilia: gotować czy zamówić',tk:'Wigilia z cateringu: ile drożej?',t:'Wigilia: gotować czy zamówić gotowe potrawy?',st:"Wigilia: gotować czy zamówić catering?",
+ sd:"Kolacja wigilijna dla 4 osób, 7 potraw: gotowy zestaw z dostawą 439 zł, ugotowana w domu ok. 135 zł. Wpisz swoje ceny i zobacz, ile zostaje.",
  k:'wigilia catering wigilijny zestaw wigilijny 12 potraw barszcz uszka pierogi karp kapusta makowiec kompot święta gotowanie koszt',
  faq:[["Skąd te liczby?","Zestaw „Wigilijny dla 4 osób” Flaming Catering (Warszawa): 389 zł z opakowaniami, dostawa 50 zł, minimum zamówienia 500 zł z dostawą (29.11.2026). Te same 7 potraw w domu: 18 składników z Frisco.pl i karp z gazetki Auchan – razem 135,09 zł (ilości dla 4 osób jak w zestawieniu tanszykoszyk.pl)."],["Czy można zamówić tylko część potraw?","Tak, wiele firm sprzedaje potrawy na sztuki. Przykład (Pankanapka): barszcz 3 l z pasztecikami 159 zł, 20 pierogów 79 zł, karp 500 g 99 zł, kapusta 1 kg 65 zł. Uważaj na minimalną kwotę zamówienia i terminy."],["Co jeszcze zmienia wynik?","Twój czas (gotowanie 7 potraw to zwykle 1–2 dni w kuchni), umiejętności i rodzinna tradycja wspólnego gotowania – tego kalkulator nie wyceni."]],
  sl:"^(Gotowy zestaw z dostawą|Składniki w domu)",rel:['pizza'],
@@ -657,7 +657,7 @@ const KALK=[
   return{l,sk:'NA OSOBĘ MIESIĘCZNIE',sv:pr,svt:zl(pr),kol:rk>0?'green':'red',z,pod:''}},
  w:'na osobę = cena planu ÷ liczba osób; rocznie = × 12; różnica rocznie = (cena planu dla jednej osoby − cena planu ÷ liczba osób) × 12',
  s:'Ceny ze spotify.com/pl/premium, odczyt 29.11.2026: Premium Individual 26,99 zł/mies., Duo 36,99 zł/mies. (2 konta), Family 45,99 zł/mies. (do 6 kont). Regulamin Spotify Premium dla rodziny (spotify.com/pl/legal/premium-family-terms): właściciel i członkowie planu „muszą należeć do tej samej rodziny i mieszkać pod tym samym adresem”; Spotify może prosić o ponowną weryfikację adresu. Inne usługi: wpisz cenę swojego planu i liczbę osób. Ceny w polach domyślnych (stan na 29.11.2026): Spotify Premium Family 45,99 zł/mies., Premium Individual 26,99 zł/mies. To nie jest porada.'},
-{id:'karp',nowe:true,nazwaListy:'Karp: cały czy filet?',og:'karp',krot:'Karp: cały czy filet',tk:'Karp: cały czy filet – co taniej?',t:'Karp: cały czy filet – ile płacisz za kilogram mięsa?',st:"Karp cały czy filet: ile za kg mięsa?",
+{id:'karp',kosz:true,nowe:true,nazwaListy:'Karp: cały czy filet?',og:'karp',krot:'Karp: cały czy filet',tk:'Karp: cały czy filet – co taniej?',t:'Karp: cały czy filet – ile płacisz za kilogram mięsa?',st:"Karp cały czy filet: ile za kg mięsa?",
  sd:"Z kilograma karpia zostaje ok. 43 dag filetu. Cały w promocji (16,90 zł/kg) to 39,30 zł za kg mięsa, filet bez ości 69,90 zł. Wpisz swoje ceny.",
  k:'karp filet z karpia tusza karp na wigilię cena karpia ile mięsa z karpia ryba wigilijna płaty żywy karp patroszony',
  faq:[["Ile mięsa jest w karpiu?","Z całego karpia zostaje ok. 43% filetu ze skórą (36% bez skóry), z tuszy bez głowy – ok. 66%. To dane z ręcznej obróbki kilku tysięcy karpi (Białowąs 2006, za: A. Dowgiałło, „Mechaniczna obróbka karpi”, MIR Gdynia) – orientacyjne, bo zależą od ryby."],["Kiedy cały karp się opłaca?","Gdy kilogram całej ryby kosztuje mniej niż ok. 43% ceny filetu. Przy filecie za 69,90 zł – gdy cały karp jest tańszy niż ok. 30 zł/kg. W zwykłej cenie (31,90 zł/kg) kilogram mięsa wychodzi 74,19 zł – drożej niż filet."],["A tusza?","Tusza (bez głowy i wnętrzności) za 46,90 zł/kg to ok. 70,90 zł za kilogram mięsa – prawie tyle co filet bez ości (Auchan, 30.11.2026)."]],
@@ -690,7 +690,7 @@ const KALK=[
   return{l,sk:'WIĘCEJ ZA PRĄD',sv:k,svt:zl(k),kol:'',z,pod:''}},
  w:'lampki = moc (kW) × godziny × dni; piekarnik = liczba pieczeń × 1 kWh; czajnik = liczba × 0,1867 kWh (1,7 l z 15°C do wrzenia, sprawność 90%); razem kWh × cena prądu',
  s:'Przykład z odc. #41: 14 dni od Wigilii do Trzech Króli; lampki LED 100 diod 6 W (MediaMarkt) + kurtyna 500 LED 21,7 W (Murator Dom), 8 h dziennie; piekarnik 1 kWh na pieczenie (Stiftung Warentest), 6 pieczeń; 10 pełnych czajników 1,7 l (0,1867 kWh) – liczby godzin, pieczeń i czajników to założenia. Cena prądu: Tauron G11 z dystrybucją (selectra.pl), aktualizowana co tydzień. To nie jest porada.'},
-{id:'sylwester',nowe:true,nazwaListy:'Sylwester: impreza miejska, klub czy bal?',og:'sylwester',krot:'Sylwester: scena, klub czy bal',tk:'Sylwester poza domem: ile na osobę?',t:'Sylwester poza domem: impreza miejska, klub czy bal?',st:"Sylwester: klub czy bal – ile na osobę?",
+{id:'sylwester',kosz:true,nowe:true,nazwaListy:'Sylwester: impreza miejska, klub czy bal?',og:'sylwester',krot:'Sylwester: scena, klub czy bal',tk:'Sylwester poza domem: ile na osobę?',t:'Sylwester poza domem: impreza miejska, klub czy bal?',st:"Sylwester: klub czy bal – ile na osobę?",
  sd:"Sylwester poza domem na osobę: impreza miejska pod sceną 0 zł, klub z biletem i 3 drinkami 186 zł, bal z kolacją i alkoholem ok. 499 zł. Wpisz swoje ceny.",
  k:'sylwester nowy rok impreza sylwestrowa bal sylwestrowy klub dyskoteka impreza miejska koncert sylwestrowy pod sceną plener restauracja 31 grudnia ile kosztuje sylwester drinki bilet',
  faq:[["Skąd cena balu 499 zł?","To środkowa cena (mediana) z 5 balów na sylwestra 2026/2027 z kolacją, alkoholem na parę i muzyką: PONTI 750 zł, Restauracja Letnia w ZOO 600 zł, PragaTu w Hit Hotel 499 zł, Restauracja Świt 490 zł, C.K. Browar 420 zł (strony organizatorów i sylwester.pl, 30.11.2026). Serwis sylwester.pl podaje medianę 450 zł z 49 ofert w restauracjach."],["Ile kosztuje sylwester w klubie?","Bilet do Energy 2000 na sylwestra 2026 kosztuje 99 zł (II pula; I pula 79 zł wyprzedana), do tego drinki: long drink w Klubie Masters 29 zł (cennik baru z 1.01.2026). Przy 3 drinkach to 186 zł na osobę. Bilety do klubów na sylwestra kosztują zwykle od ok. 40 do 200 zł."],["Czy impreza miejska jest za darmo?","Wstęp na plenerowe koncerty sylwestrowe w miastach jest bezpłatny. Płacisz za dojazd i to, co zjesz lub wypijesz na mieście – na balu jedzenie i alkohol są w cenie."]],
@@ -875,7 +875,7 @@ const KALK=[
   return{l,sk:'MINUTA POKAZU',sv:min,svt:zl(min),kol:'',z,pod:''}},
  w:'cena za sekundę = cena baterii ÷ czas pokazu w sekundach; cena za minutę = cena za sekundę × 60',
  s:'Przykład z odc. #51: bateria Surex Ultra Energy – 100 strzałów, kaliber 25 mm, czas trwania ok. 74 sekundy, 308,30 zł brutto (pyrotechshop.pl, karta produktu). W filmie także: Surex Midnight Reaper (25 strzałów, ok. 15 sekund, 124,80 zł) i Triplex Great Choice For Happy Time (100 strzałów, ok. 95 sekund, 291,90 zł) z tego samego sklepu. Czas trwania jest orientacyjny – z opisu sklepu. Ceny w polach domyślnych (stan na 30.11.2026): Surex Ultra Energy, 100 strzałów 308,30 zł (pyrotechshop.pl; czas trwania ok. 74 s wg opisu sklepu). To nie jest porada.'},
-{id:'frytki',nowe:true,nazwaListy:'Frytki: mrożone czy domowe z ziemniaków?',og:'frytki',krot:'Frytki: mrożone czy domowe',tk:'Frytki mrożone czy domowe: co taniej?',t:'Frytki mrożone czy domowe z ziemniaków: co taniej?',st:"Frytki mrożone czy domowe: co taniej?",
+{id:'frytki',kosz:true,nowe:true,nazwaListy:'Frytki: mrożone czy domowe z ziemniaków?',og:'frytki',krot:'Frytki: mrożone czy domowe',tk:'Frytki mrożone czy domowe: co taniej?',t:'Frytki mrożone czy domowe z ziemniaków: co taniej?',st:"Frytki mrożone czy domowe: co taniej?",
  sd:"Pół kilo gotowych frytek: mrożone z piekarnika 10,37 zł, z airfryera 9,68 zł, domowe z ziemniaków 4,48 zł. Wpisz swoje ceny i zobacz, ile zostaje rocznie.",
  k:'frytki frytki mrożone domowe frytki frytki z ziemniaków frytki z piekarnika frytki z airfryera ile kosztują frytki ziemniaki na frytki aviko mccain smażenie frytek kartofle',
  faq:[["Ile kosztuje porcja frytek?","Pół kilo gotowych frytek (ceny regularne Frisco.pl, 30.11.2026): mrożone z piekarnika 10,37 zł, mrożone z airfryera 9,68 zł, domowe z ziemniaków smażone w garnku 4,48 zł. Domowe są ponad 2 razy tańsze."],["Ile ziemniaków trzeba na pół kilo frytek?","Ok. 1,14 kg. Przy obieraniu odpada ok. 20% (USDA, Food Yields), a przy smażeniu frytki tracą ok. 45% wagi: 500 g ÷ (0,80 × 0,55) = 1136 g. Mrożone tracą w piekarniku ok. 22% – na pół kilo trzeba ok. 641 g z paczki."],["Ile oleju zużywają domowe frytki?","Liczymy olej, który wsiąka: ok. 13 g w 100 g frytek (USDA FoodData Central), czyli ok. 72 ml na pół kilo – 0,58 zł przy 8,09 zł za litr. Reszta oleju zostaje w garnku."]],
@@ -1123,7 +1123,7 @@ const PRZYKLADY={
  'silownia':{t:'Przykład z odc. #34: CityFit Atrium Reduta (Warszawa) – karnet z umową na 12 mies. 139,95 zł + 79,95 zł wpisowego, dostęp 24h 59,95 zł (cityfit.pl, {data}); 8 treningów w miesiącu – założenie.',d:'29.11.2026'},
  'drukarka':{t:'Przykład z odc. #35: HP DeskJet 2910 + HP 308, Brother DCP-T430W + BTD100BK, Brother HL-L2460DN + TN-2590 (MediaMarkt.pl, {data}); 50 stron miesięcznie przez 3 lata – założenie.',d:'29.11.2026'},
  'zappsy':{t:'Przykład z odc. #33: 50 zł tygodniowo w Żabce; hot dog w aplikacji Żappka 1390 żappsów, w kasie 6,99 zł (subiektywnieofinansach.pl, {data}).',d:'29.11.2026'},
- 'wigilia':{t:'Przykład z odc. #36: Wigilia dla 4 osób, 7 potraw – zestaw Flaming Catering 389 zł + 50 zł dostawy, składniki z Frisco.pl 135,09 zł ({data}).',d:'29.11.2026'},
+ 'wigilia':{t:'Przykład z odc. #36: kolacja wigilijna dla 4 osób, 7 potraw – zestaw Flaming Catering 389 zł + 50 zł dostawy, składniki z Frisco.pl 135,09 zł ({data}).',d:'29.11.2026'},
  'wyjazd':{t:'Przykład z odc. #38: dom 120 m² na gaz (4895 zł za sezon, jak w #7), 4 dni wyjazdu, z 21 na 16°C; 1°C ≈ 6% (KAPE, Viessmann).',d:''},
  'pokoj':{t:'Przykład z odc. #31: dom 120 m² na gaz (4895 zł rocznie, jak w #7), pokój 12 m² przykręcony z 20 do 16°C; 1°C ≈ 6% (KAPE, Viessmann).',d:''},
  'garaz':{t:'Przykład z odc. #32: ściana 6 × 2,6 m, mur z cegły bez ocieplenia i zwykłe drzwi, garaż 5°C – szacunek z fizyki (U wg CIBSE), gaz jak w #7.',d:''},
@@ -1146,11 +1146,77 @@ const PRZYKLADY={
  'abonament':{t:'Przykład z odc. #8: Play Oferta S i Virgin Mobile S – ceny po rabatach za e-fakturę i zgody ({data}).',d:'24.11.2026'}
 };
 KALK.forEach(c=>{if(PRZYKLADY[c.id])c.prz=PRZYKLADY[c.id]});
+// N241: „Co jest w cenie?” – kalkulatory, w których kwota to KOSZYK produktów/składników (znacznik kosz:true w KALK). Zwinięta sekcja pod wynikiem:
+// zal = jedno zdanie, co obejmuje kwota (i czego nie); dania = lista potraw (opcjonalnie); tab = tabele [ilość, produkt, cena, dopisek] z DANE.md odcinka;
+// cena: liczba (zł), funkcja (v = wartości domyślne pól) albo {fr:id produktu Frisco, ile:część opakowania, c:cena opakowania} – ceny pilnowane automatem
+// (silnik/ceny_strona.py zapisuje dzisiejsze ceny opakowań do dane/koszyk_ceny.json); razem = kwota z kalkulatora – suma pozycji MUSI się z nią zgadzać (test_prostota.js).
+// Kwot i wzorów kalkulatorów to nie zmienia. Bez listy w danych odcinka – nie zmyślamy (raport N241).
+const KOSZYK={
+ wigilia:{zal:'Tylko kolacja wigilijna: 7 potraw dla 4 osób – bez przypraw i bez reszty świąt.',
+  dania:{t:'7 dań – tyle obejmuje zestaw Flaming Catering:',l:['barszcz z uszkami','pierogi z kapustą i grzybami','karp smażony','sałatka jarzynowa','kapusta z grzybami','makowiec','kompot z suszu']},
+  tab:[{t:'Składniki dla 4 osób (19 produktów)',razem:v=>v.s,rl:'Razem składniki',poz:[
+   ['ok. 1 kg','Karp',16.90,'gazetka Auchan, 1,69 zł za 100 g – Frisco.pl nie miał karpia'],
+   ['ok. 1 kg','Buraki Frisco Fresh',2.29],
+   ['40 g','Grzyby suszone (2 × podgrzybek 20 g)',21.98],
+   ['1 kg','Kapusta kiszona STAN',4.99],
+   ['2 kg','Mąka pszenna Żabczyńscy (2 × 1 kg)',6.18],
+   ['400 g','Mak mielony Hebar (2 × 200 g)',11.18,'promocja'],
+   ['250 g','Susz kompotowy Hebar',8.99,'promocja'],
+   ['ok. 750 g','Marchew',2.49],
+   ['ok. 1 kg','Cebula',2.99],
+   ['ok. 2 kg','Ziemniaki',3.99,'promocja'],
+   ['10 szt.','Jaja M',10.99],
+   ['1 l','Olej rzepakowy Kujawski',8.09],
+   ['200 g','Masło Kanka',4.99],
+   ['1 kg','Cukier Diamant',2.99],
+   ['310 ml','Majonez kielecki Społem',5.79,'promocja'],
+   ['400 g','Groszek konserwowy Rolnik',3.79],
+   ['700 g','Ogórki kiszone STAN',6.19],
+   ['600 g','Włoszczyzna',7.99],
+   ['100 g','Drożdże świeże Lallemand',2.29]]}],
+  zr:'Ceny: Frisco.pl, 29.11.2026 (karp – gazetka Auchan 26.11–2.12.2026). Ilości dla 4 osób jak w zestawieniu tanszykoszyk.pl. Bez przypraw, mleka i dostawy zakupów.'},
+ pizza:{zal:'Tylko 2 duże pizze margherita upieczone w domu – bez soli, cukru, oregano i Twojego czasu.',
+  tab:[{t:'Składniki na 2 pizze',razem:v=>v.ds+v.de,rl:'Razem w domu',poz:[
+   ['500 g','Mąka SARITA wrocławska typ 500 (paczka 1 kg)',{fr:'132601',ile:0.5,c:3.19}],
+   ['30 g','Drożdże świeże LALLEMAND (kostka 100 g)',{fr:'10918',ile:0.3,c:2.29}],
+   ['ok. 190 g','Passata DAWTONA klasyczna (słoik 690 g)',{fr:'152169',ile:0.27536,c:7.29}],
+   ['2 × 125 g','Mozzarella BUONA',{fr:'136408',ile:2,c:4.19}],
+   ['ok. 35 ml','Oliwa MAKŁOWICZ I SYNOWIE extra vergine (butelka 0,5 l)',{fr:'144502',ile:0.07,c:23.99}],
+   ['ok. 30 min','Prąd: piekarnik (1,0 kWh – założenie)',v=>v.de]]}],
+  zr:'Przepis: imagazine.pl („Najlepsza pizza na świecie”). Ceny regularne Frisco.pl, liczona tylko zużyta część opakowania; ceny sprawdzane co tydzień.'},
+ frytki:{zal:'Porcja to pół kilo gotowych frytek na talerzu – bez soli i Twojego czasu.',
+  tab:[{t:'Domowe, smażone w garnku',poz:[
+   ['ok. 1,14 kg','Ziemniaki BIAŁUTY na placki i frytki (worek 2 kg)',v=>f2(v.z)+' zł/kg','tyle przed obraniem'],
+   ['ok. 72 ml','Olej rzepakowy KUJAWSKI (butelka 1 l)',v=>f2(v.o)+' zł/l','tylko olej, który wsiąka'],
+   ['ok. 24 min','Prąd: płyta elektryczna (szacunek)',v=>f2(v.p)+' zł za kWh']]},
+   {t:'Mrożone',poz:[
+   ['ok. 641 g','Frytki AVIKO Original (paczka 750 g)',v=>f2(v.m)+' zł/kg','w piekarniku tracą ok. 22% wagi'],
+   ['ok. 30 min','Prąd: piekarnik albo airfryer',v=>f2(v.p)+' zł za kWh']]}],
+  zr:'Ceny regularne Frisco.pl (sprawdzane co tydzień). Wydajność: USDA, Food Yields (Agriculture Handbook No. 102).'},
+ karp:{zal:'Kilogram samego mięsa – z całego karpia zostaje ok. 43%, reszta to głowa, ości, skóra i wnętrzności.',
+  tab:[{t:'Co porównujemy',poz:[
+   [v=>'ok. '+f2(v.m/0.43)+' kg','Karp cały świeży Pewni Dobrego',v=>f2(v.c)+' zł/kg','promocja; zwykle 31,90 zł/kg'],
+   [v=>f1(v.m)+' kg','Filet z karpia bez ości Pewni Dobrego',v=>f2(v.f)+' zł/kg']]}],
+  zr:'Ceny: sklep internetowy Auchan (zakupy.auchan.pl), 30.11.2026. Ile mięsa w karpiu: A. Dowgiałło, MIR Gdynia (za Białowąs 2006).'},
+ sylwester:{zal:'Koszt jednej osoby w sylwestrową noc – bez dojazdu, noclegu i stroju.',
+  tab:[{t:'Klub',razem:v=>v.k+v.d*Math.round(v.n),rl:'Razem klub',poz:[
+   ['1','Bilet Energy 2000, sylwester 2026 (II pula)',v=>v.k],
+   [v=>Math.round(v.n)+' ×','Long drink (Klub Masters, cennik baru)',v=>v.d*Math.round(v.n),v=>'po '+zk(v.d)]]},
+   {t:'Bal w restauracji',poz:[
+   ['1 miejsce','Kolacja, butelka wódki lub wina na parę, wino musujące o północy, DJ (PragaTu w Hit Hotel – środkowa cena z 5 balów)',v=>v.b]]},
+   {t:'Impreza miejska',poz:[['–','Wstęp pod scenę (jedzenie i dojazd osobno)',0]]}],
+  zr:'Ceny ze stron organizatorów i sylwester.pl, 30.11.2026.'}
+};
+// N241: pozycje koszyka z cenami dla wartości domyślnych (KC = dane/koszyk_ceny.json: {„ceny”: {id produktu Frisco: cena opakowania}} – dzisiejsze ceny z automatu)
+const koszyk=(c,KC)=>{const K=KOSZYK[c.id];if(!K)return null;const v=wartosciDomyslne(c),r2=x=>Math.round(x*100+1e-9)/100,fx=x=>typeof x==='function'?x(v):x,ceny=(KC&&KC.ceny)||{};
+ const tab=K.tab.map(T=>{const poz=T.poz.map(([il,nm,ce,dop])=>{let cena=fx(ce);if(cena&&typeof cena==='object'){const cp=ceny[cena.fr]!=null?ceny[cena.fr]:cena.c;cena=r2(cena.ile*cp)}return{il:String(fx(il)),nm,cena,dop:dop?String(fx(dop)):''}});
+  const suma=r2(poz.reduce((s,p)=>s+(typeof p.cena==='number'?p.cena:0),0));return{t:T.t,poz,suma,razem:T.razem?r2(T.razem(v)):null,rl:T.rl||'Razem'}});
+ return{zal:K.zal,dania:K.dania||null,tab,zr:K.zr}};
 // N214: RANKING OSZCZĘDNOŚCI (/oszczednosci/) – porady z odcinków/kalkulatorów, które może powtarzać każdy (co roku, bez dużego zakupu powyżej ok. 500 zł i bez jednorazowych przypadków).
 // Kwota ROCZNA liczona przy budowie strony TYM SAMYM wzorem co kalkulator (licz(c, zm)) na opisanym przykładzie – po cotygodniowej zmianie cen ranking sam się przelicza.
 // Pola: id, k (kalkulator), nr (odcinek z filmem), ik (ikona: nazwa Tabler z ikony_strona.json), t (porada: proste hasło zrozumiałe bez filmu, konkret, max ok. 8 słów – wzór N214c „Netflix, HBO Max, Disney+: jeden naraz”), zm (pola przykładu; brak = wartości domyślne kalkulatora),
 //   rok(r,v) → zł rocznie (domyślnie |r.sv|), zal (JEDNO zdanie „Zależy od…”), prz (przykład jednym zdaniem; „założenie” = liczba przyjęta przez nas), g (grupa wykluczająca: liczy się jedna pozycja z grupy),
-//   krotko (N235, OBOWIĄZKOWE: założenie przykładu „dla kogo / dla ilu” w ≤ 8 słowach, np. „Wigilia dla 4 osób, 7 potraw.” – linijka pod kwotą na obrazku „Udostępnij” i 2. linijka posta „Porada dnia” na FB; bez niego budowa się przerywa).
+//   krotko (N235, OBOWIĄZKOWE: założenie przykładu „dla kogo / dla ilu” w ≤ 8 słowach, np. „Kolacja wigilijna dla 4 osób, 7 potraw.” – linijka pod kwotą na obrazku „Udostępnij” i 2. linijka posta „Porada dnia” na FB; bez niego budowa się przerywa).
 // NOWY ODCINEK: dopisz 1 wiersz tu ALBO numer do RANKING_POMIN (z powodem) – inaczej `node zbuduj.js` wypisze UWAGA.
 const wrs=(r,re)=>{const x=r.l.find(([a])=>re.test(a));if(!x)return NaN;const m=/(-?[\d\s ]+(?:,\d+)?)\s*zł/.exec(String(x[1]).replace(/−/g,'-'));return m?Math.abs(num(m[1].replace(/[\s ]/g,''))):NaN};
 const RANKING=[
@@ -1160,7 +1226,7 @@ const RANKING=[
  {id:'opony',krotko:'10 tys. km rocznie, przez 5 lat.',k:'opony',nr:9,ik:'wheel',t:'Opony całoroczne zamiast zimowych i letnich',rok:(r,v)=>Math.abs(r.sv)/v.l,zal:'Zależy od przebiegu – opłaca się, gdy jeździsz mniej niż ok. 30 000 km rocznie.',prz:'Opony klasy średniej, 10 000 km rocznie, różnica za 5 lat podzielona na lata.'},
  {id:'abonament',krotko:'Jeden telefon, umowa na 24 miesiące.',k:'abonament',nr:8,ik:'device-mobile',t:'Tańszy abonament w tej samej sieci',rok:(r,v)=>Math.abs(r.sv)*12/v.am,zal:'Zależy od tego, ile płacisz teraz.',prz:'Virgin Mobile S zamiast Play Oferta S (ta sama sieć Play), umowa na 24 miesiące.'},
  {id:'stopien',krotko:'Dom na gaz, z 22 na 21°C.',k:'stopien',nr:15,ik:'temperature-minus',t:'Grzej o 1°C mniej',zm:{tn:'22',tp:'21'},zal:'Zależy od tego, ile płacisz za ogrzewanie.',prz:'Dom ogrzewany gazem, 4895 zł za sezon, 21°C zamiast 22°C.'},
- {id:'wigilia',krotko:'Wigilia dla 4 osób, 7 potraw.',k:'wigilia',nr:36,ik:'christmas-tree',t:'Wigilia gotowana w domu, nie z cateringu',zal:'Zależy od liczby osób i potraw.',prz:'7 potraw dla 4 osób: składniki zamiast gotowego zestawu z dostawą.'},
+ {id:'wigilia',krotko:'Kolacja wigilijna dla 4 osób, 7 potraw.',k:'wigilia',nr:36,ik:'christmas-tree',t:'Kolacja wigilijna w domu, nie z cateringu',zal:'Zależy od liczby osób i potraw.',prz:'7 potraw dla 4 osób: składniki zamiast gotowego zestawu z dostawą.'},
  {id:'czajnik',krotko:'Pół litra zamiast 1,7 l, 4 razy dziennie.',k:'czajnik',nr:2,ik:'coffee',t:'Gotuj tyle wody, ile wypijesz',ab:[{l:'1,7'},{l:'0,5'}],zal:'Zależy od tego, ile razy dziennie gotujesz wodę.',prz:'Pół litra zamiast pełnego czajnika (1,7 l), 4 razy dziennie.'},
  {id:'spotify-family',krotko:'6 osób w jednym planie rodzinnym.',k:'podzial-abonamentu',nr:29,ik:'users-group',rok:r=>wrs(r,/^Mniej rocznie na osobę/),t:'Spotify: jeden plan rodzinny na 6 osób',zal:'Zależy od tego, ile osób dzieli plan (do 6, pod jednym adresem).',prz:'Spotify Family na 6 osób zamiast własnego planu Individual.'},
  {id:'opakowanie',krotko:'1 kapsułka dziennie, przez cały rok.',k:'opakowanie',nr:24,ik:'shopping-cart',t:'Tabletki do zmywarki w większym opakowaniu',zal:'Zależy od tego, jak często włączasz zmywarkę.',prz:'Finish 55 szt. zamiast 39 szt., 1 kapsułka dziennie.'},
@@ -1225,7 +1291,7 @@ const ZALOZENIA=(()=>{
   papierosy:v=>+v.n===7?'Paczka dziennie':`${ile(v.n,'paczka','paczki','paczek')} w tygodniu`,
   frytki:v=>`${ile(v.n,'porcja','porcje','porcji')} (pół kilo) w tygodniu`,
   woda:v=>`${ile(v.os,'osoba','osoby','osób')}, po ${lz(v.l)} l dziennie`,
-  wigilia:'Wigilia dla 4 osób, 7 potraw'
+  wigilia:'Kolacja wigilijna dla 4 osób, 7 potraw'
  };
 })();
 // odcinki poza rankingiem (i dlaczego) – żeby build nie zgłaszał ich jako brakujących
@@ -1332,5 +1398,5 @@ const zdanie=(c,r,v)=>{let z=null;try{z=c.zd?c.zd(r,v):null}catch(e){z=null}if(!
 const RE_DATA_CEN=/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const przykladTekst=c=>{const dc=(RE_DATA_CEN.exec(c.s||'')||[])[1]||c.prz.d;const g12=KALK.find(k=>k.id==='g12'),dp=((g12&&RE_DATA_CEN.exec(g12.s||''))||[])[1]||'25.11.2026';
  return c.prz.t.replace('{data}',dc).replace('{prad}',(PRAD&&PRAD.v)||'').replace('{data_pradu}',dp)};
-window.ILE={ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst};
+window.ILE={ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,KOSZYK,koszyk};
 })();
