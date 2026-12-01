@@ -152,6 +152,9 @@ const FRAZY = [
  ['ile prądu zużywa koc elektryczny', '/kalkulatory/koc-elektryczny/'],   // N250 (#64)
  ['przedłużenie gwarancji czy się opłaca', '/kalkulatory/gwarancja/'],   // N250: fraza z Search Console (poz. 26,5)
  ['tańszy zamiennik leku', '/kalkulatory/zamiennik/'],   // N250: „ile kosztuje zamiennik” (poz. 3–11)
+ ['ile wynosi zasiłek pogrzebowy', '/kalkulatory/zasilek-pogrzebowy/'],   // N255 (#70)
+ ['komu należy się dodatek pielęgnacyjny', '/kalkulatory/dodatek-pielegnacyjny/'],   // N255 (#71)
+ ['13 i 14 emerytura na rękę', '/kalkulatory/trzynasta-emerytura/'],   // N255 (#72): sezon marzec–kwiecień, sierpień–wrzesień
 ];
 
 const api = { SEO, SEO_KAT, FRAZY, zl };

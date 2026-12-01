@@ -123,6 +123,13 @@ const PRZYPADKI = [
   ['ile prądu zużywa komputer', K('urzadzenie')],
   ['bilet 90-dniowy', K('bilet-okresowy'), 1],     // #69 (N247)
   ['bilet kwartalny', K('bilet-okresowy')],
+  ['zasiłek pogrzebowy', K('zasilek-pogrzebowy'), 1],   // #70 (N255)
+  ['ile zus daje na pogrzeb', K('zasilek-pogrzebowy')],
+  ['dodatek pielęgnacyjny', K('dodatek-pielegnacyjny'), 1],   // #71 (N255)
+  ['zasilek pielegnacyjny', K('dodatek-pielegnacyjny')],
+  ['trzynastka', K('trzynasta-emerytura'), 1],   // #72 (N255)
+  ['14 emerytura na reke', K('trzynasta-emerytura')],
+  ['czternastka', K('trzynasta-emerytura')],
   ['moje rachunki', '/moje-rachunki/', 1],          // N227
   ['ile przepłacam', '/moje-rachunki/', 1],
   ['rachunki', '/moje-rachunki/'],

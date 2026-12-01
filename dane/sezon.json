@@ -25,7 +25,9 @@
   "cena-jednostkowa": "Promocja 2+1",
   "promocja-start": "Promocja na start",
   "kara-oc": "Brak OC",
-  "ferie": "Ferie"
+  "ferie": "Ferie",
+  "trzynasta-emerytura": "13./14. emerytura",
+  "dodatek-pielegnacyjny": "Dodatek 75+"
  },
  "sezony": {
   "12": {
@@ -63,6 +65,26 @@
     "ulga-internet",
     "ogrzewanie",
     "stopien"
+   ]
+  },
+  "03": {
+   "tytul": "Na marzec",
+   "przed_okresem": true,
+   "kalkulatory": [
+    "trzynasta-emerytura",
+    "ulga-na-dziecko",
+    "wspolne-rozliczenie",
+    "ulga-internet"
+   ]
+  },
+  "04": {
+   "tytul": "Na kwiecień",
+   "przed_okresem": true,
+   "kalkulatory": [
+    "trzynasta-emerytura",
+    "ulga-na-dziecko",
+    "wspolne-rozliczenie",
+    "ulga-internet"
    ]
   },
   "11": {
@@ -103,6 +125,34 @@
     "ulga-na-dziecko",
     "wspolne-rozliczenie",
     "ulga-internet"
+   ]
+  },
+  {
+   "id": "trzynastka",
+   "od": "03-01",
+   "do": "04-30",
+   "pokaz_od": "02-01",
+   "kategoria": "pensja-i-podatki",
+   "tytul": "13. emerytura: ile na rękę w kwietniu?",
+   "zd": "ZUS wypłaci 13. emeryturę razem z kwietniową emeryturą, bez wniosku. Sprawdź, ile zostanie na rękę.",
+   "kalkulatory": [
+    "trzynasta-emerytura",
+    "dodatek-pielegnacyjny",
+    "renta-wdowia"
+   ]
+  },
+  {
+   "id": "czternastka",
+   "od": "08-01",
+   "do": "09-30",
+   "pokaz_od": "07-01",
+   "kategoria": "pensja-i-podatki",
+   "tytul": "14. emerytura: ile na rękę we wrześniu?",
+   "zd": "ZUS wypłaci 14. emeryturę razem z wrześniową emeryturą, bez wniosku. Pełna kwota do 2900 zł brutto emerytury.",
+   "kalkulatory": [
+    "trzynasta-emerytura",
+    "dodatek-pielegnacyjny",
+    "renta-wdowia"
    ]
   }
  ]
