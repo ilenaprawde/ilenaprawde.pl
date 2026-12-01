@@ -878,7 +878,7 @@ ${analityka}
 ${banerPremium({ staly: ['Wszystkie', 'kalkulatory'], baza: BAZA, menu: 'kalk' })}
 <main class="col nad szeroka">
 ${SZ_HTML}
-<section class="card rk-glowa" aria-labelledby="h1" data-poza-szukaniem>${okruszki([['Kalkulatory']], BAZA)}<h1 id="h1">Co chcesz <mark>sprawdzić</mark>?</h1><p class="kal-licz"><span><b>${n}</b> ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')}</span><span><b>${KATEGORIE.length}</b> ${odm(KATEGORIE.length, 'kategoria', 'kategorie', 'kategorii')}</span></p></section>
+<section class="card rk-glowa" aria-labelledby="h1" data-poza-szukaniem>${okruszki([['Kalkulatory']], BAZA)}<h1 id="h1">Co chcesz <mark>sprawdzić</mark>?</h1><p class="pyt">${ileKalk(n)} w ${KATEGORIE.length} kategoriach. Wpisz, czego szukasz, albo wybierz kategorię.</p></section>
 <div class="dzialy" data-poza-szukaniem>
 ${listaKategorii()}
 </div>
