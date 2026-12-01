@@ -104,6 +104,19 @@ const PRZYPADKI = [
   ['ile kosztują ferie w górach', K('ferie'), 1],
   ['karnet narciarski', K('ferie')],
   ['narty zakopane', K('ferie')],
+  ['kawa z kapsułek', K('kawa'), 1],                // #60 (N247)
+  ['kapsułki nespresso', K('kawa')],
+  ['kawa mielona', K('kawa')],
+  ['kapsułki do prania', K('kapsulki-czy-proszek'), 1],   // #65 (N247)
+  ['proszek do prania', K('kapsulki-czy-proszek'), 1],
+  ['brokuł mrożony', K('swieze-czy-mrozone'), 1],   // #67 (N247)
+  ['mrożonki', K('swieze-czy-mrozone')],
+  ['l4', K('zwolnienie-lekarskie'), 1],             // #66 (N247)
+  ['zwolnienie lekarskie', K('zwolnienie-lekarskie'), 1],
+  ['ile płacą za chorobowe', K('zwolnienie-lekarskie')],
+  ['koc elektryczny', K('urzadzenie')],             // #64 (N247)
+  ['bilet 90-dniowy', K('bilet-okresowy'), 1],     // #69 (N247)
+  ['bilet kwartalny', K('bilet-okresowy')],
   ['moje rachunki', '/moje-rachunki/', 1],          // N227
   ['ile przepłacam', '/moje-rachunki/', 1],
   ['rachunki', '/moje-rachunki/'],

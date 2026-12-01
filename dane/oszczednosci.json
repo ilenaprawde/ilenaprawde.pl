@@ -14,6 +14,17 @@
    "krotko": "Paczka papierosów dziennie."
   },
   {
+   "id": "komunikacja",
+   "porada": "Do pracy komunikacją zamiast autem",
+   "zl_rok": 3239.58,
+   "grupa": null,
+   "kalkulator": "auto-czy-bilet",
+   "odcinek": 56,
+   "zalezy": "Zależy od tego, czy płacisz za parking i ile jeździsz. Liczymy tylko paliwo i parking.",
+   "przyklad": "Warszawa: bilet 30-dniowy ZTM 110 zł zamiast 500 km autem w miesiącu i 2 godzin płatnego parkowania dziennie.",
+   "krotko": "500 km autem w miesiącu, płatny parking."
+  },
+  {
    "id": "pit-razem",
    "porada": "PIT razem z mężem lub żoną",
    "zl_rok": 2011.8,
@@ -66,6 +77,17 @@
    "zalezy": "Zależy od tego, jak często zamawiasz.",
    "przyklad": "2 duże margherity raz w miesiącu: aplikacja pizzerii zamiast Pyszne.pl.",
    "krotko": "2 duże pizze raz w miesiącu."
+  },
+  {
+   "id": "kawa-mielona",
+   "porada": "Kawa mielona zamiast kapsułek",
+   "zl_rok": 778.12,
+   "grupa": null,
+   "kalkulator": "kawa",
+   "odcinek": 60,
+   "zalezy": "Zależy od tego, ile kaw pijesz i jakie kapsułki kupujesz.",
+   "przyklad": "2 kawy dziennie: kawa mielona (5,7 g na filiżankę) zamiast kapsułek MK CAFE do ekspresów Nespresso.",
+   "krotko": "2 kawy dziennie, tyle samo kawy."
   },
   {
    "id": "opony",
@@ -132,6 +154,17 @@
    "zalezy": "Zależy od tego, ile osób dzieli plan (do 6, pod jednym adresem).",
    "przyklad": "Spotify Family na 6 osób zamiast własnego planu Individual.",
    "krotko": "6 osób w jednym planie rodzinnym."
+  },
+  {
+   "id": "bilet-90",
+   "porada": "Bilet 90-dniowy zamiast 30-dniowego",
+   "zl_rok": 200,
+   "grupa": null,
+   "kalkulator": "bilet-okresowy",
+   "odcinek": 69,
+   "zalezy": "Zależy od cen w twoim mieście i tego, czy jeździsz cały rok.",
+   "przyklad": "Warszawa, strefa 1: 4 bilety 90-dniowe po 280 zł zamiast 12 biletów 30-dniowych po 110 zł.",
+   "krotko": "Warszawa, strefa 1, bilet normalny."
   },
   {
    "id": "czajnik",
@@ -220,6 +253,17 @@
    "zalezy": "Tylko 2 lata z rzędu i tylko, jeśli wcześniej nie korzystałeś. Od 2027 r. ulga znika.",
    "przyklad": "760 zł wydatków na internet w roku, podatek 12%.",
    "krotko": "760 zł za internet, podatek 12%."
+  },
+  {
+   "id": "proszek-do-prania",
+   "porada": "Proszek do prania zamiast kapsułek",
+   "zl_rok": 90.99,
+   "grupa": null,
+   "kalkulator": "kapsulki-czy-proszek",
+   "odcinek": 65,
+   "zalezy": "Zależy od tego, ile pierzesz – i czy sypiesz tyle proszku, ile każe producent.",
+   "przyklad": "4 prania w tygodniu: proszek PERSIL (80 prań) zamiast kapsułek PERSIL Power (60 szt.).",
+   "krotko": "4 prania w tygodniu, ta sama marka."
   },
   {
    "id": "czuwanie",

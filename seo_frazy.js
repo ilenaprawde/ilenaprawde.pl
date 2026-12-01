@@ -79,6 +79,10 @@ const SEO = {
  abonament: { sd: x => { const w = x.r.l.filter(l => /^Koszt oferty /.test(l[0])); if (w.length < 2) throw new Error('brak dwóch ofert');
    return [`Abonament na telefon: ${w.map(l => `${l[0].replace(/^Koszt oferty /, '')} ${k00(l[1])}`).join(', ')}.`, 'Porównaj dwie oferty razem z opłatą za aktywację.']; } },
  choinka: { sd: x => { const z = x.wiersz(/^Żywa przez/); return [`Żywa choinka za ${zl(x.v.z)} co roku kosztuje ${z[1]} ${z[0].replace(/^Żywa /, '')}.`, `Sztuczna za ${zl(x.v.s)} zwraca się po ${x.w('Sztuczna zwraca się po')}.`, 'Wpisz swoje ceny.']; } },
+ // ---------- N247: zakupy z cenami śledzonymi automatem (Frisco) – opis z żywych liczb ----------
+ kawa: { sd: x => [`${pl(x.v.n)} ${x.v.n == 1 ? 'kawa' : 'kawy'} dziennie: z kapsułki ${x.w('Kapsułka: jedna kawa')}, z kawy mielonej ${x.w(/^Kawa mielona: jedna kawa/)} za filiżankę – ${zl(x.r.sv)} rocznie różnicy.`, 'Wpisz swoje ceny i sprawdź.'] },
+ 'kapsulki-czy-proszek': { sd: x => [`Środek do jednego prania: kapsułka ${x.w('Kapsułka: jedno pranie')}, proszek ${x.w('Proszek: jedno pranie')}.`, `Przy ${pl(x.v.t)} praniach w tygodniu to ${zl(x.r.sv)} rocznie różnicy.`, 'Wpisz swoje ceny.'] },
+ 'swieze-czy-mrozone': { sd: x => [`Brokuł zimą: świeży ${x.w('Świeże: kilogram na talerzu')}, mrożony ${x.w('Mrożone: kilogram na talerzu')} za kilogram na talerzu – po oczyszczeniu i gotowaniu.`, 'Wpisz ceny ze swojego sklepu.'] },
  // ---------- Sezon: święta i Nowy Rok (rok w tytule – test_seo.js przypomni, gdy rok minie) ----------
  karp: { st: 'Karp 2026: cały czy filet – ile za kg mięsa?' },
  wigilia: { st: 'Ile kosztuje kolacja wigilijna 2026?', h1: 'Kolacja wigilijna dla 4 osób: dom czy catering?' },   // N241: „kolacja wigilijna dla 4 osób” zamiast samego „Wigilia”
@@ -124,6 +128,11 @@ const FRAZY = [
  ['co zdrożeje od 1 stycznia 2027', '/ceny/zmiany-2027/'],   // N239: strona sezonowa (rok w tytule), opis z danymi – dane/zmiany_2027.json
  ['kara za brak OC 2027', '/kalkulatory/kara-oc/'],   // N245: sezon styczeń (nowe stawki od 1.01)
  ['ile kosztują ferie w górach', '/kalkulatory/ferie/'],   // N245: ferie 18.01–28.02.2027
+ ['kawa z kapsułek czy mielona', '/kalkulatory/kawa/'],   // N247 (#60)
+ ['kapsułki do prania czy proszek', '/kalkulatory/kapsulki-czy-proszek/'],   // N247 (#65)
+ ['brokuł świeży czy mrożony', '/kalkulatory/swieze-czy-mrozone/'],   // N247 (#67)
+ ['ile mniej dostanę na L4', '/kalkulatory/zwolnienie-lekarskie/'],   // N247 (#66)
+ ['bilet 90-dniowy czy 30-dniowy', '/kalkulatory/bilet-okresowy/'],   // N247 (#69)
 ];
 
 const api = { SEO, SEO_KAT, FRAZY, zl };
