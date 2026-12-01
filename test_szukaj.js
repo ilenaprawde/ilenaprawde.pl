@@ -97,6 +97,13 @@ const PRZYPADKI = [
   ['wspólne rozliczenie', K('wspolne-rozliczenie'), 1], // N230
   ['rozliczenie z żoną', K('wspolne-rozliczenie'), 1],
   ['pit z mężem', K('wspolne-rozliczenie')],
+  ['kara za brak oc', K('kara-oc'), 1],            // N245 (kalkulator sezonowy bez filmu)
+  ['brak oc', K('kara-oc'), 1],
+  ['wezwanie z ufg', K('kara-oc')],
+  ['ferie', K('ferie'), 1],                       // N245
+  ['ile kosztują ferie w górach', K('ferie'), 1],
+  ['karnet narciarski', K('ferie')],
+  ['narty zakopane', K('ferie')],
   ['moje rachunki', '/moje-rachunki/', 1],          // N227
   ['ile przepłacam', '/moje-rachunki/', 1],
   ['rachunki', '/moje-rachunki/'],

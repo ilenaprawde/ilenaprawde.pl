@@ -83,6 +83,8 @@ const SEO = {
  karp: { st: 'Karp 2026: cały czy filet – ile za kg mięsa?' },
  wigilia: { st: 'Ile kosztuje kolacja wigilijna 2026?', h1: 'Kolacja wigilijna dla 4 osób: dom czy catering?' },   // N241: „kolacja wigilijna dla 4 osób” zamiast samego „Wigilia”
  sylwester: { st: 'Sylwester 2026: klub czy bal – ile na osobę?' },
+ // N245: ferie – opis z żywych liczb przykładu (Hotel Tatra + Tatry Super Ski)
+ ferie: { sd: x => [`Ferie w górach: ${pl(x.v.n)} nocy ze śniadaniem i ${pl(x.v.dn)} dni nart dla ${pl(x.v.d)} dorosłych i ${pl(x.v.dz)} dzieci to ${zl(x.r.sv)}.`, `Nocleg ${x.w('Nocleg razem')}, karnety ${x.w(/^Karnety na narty/)}.`, 'Wpisz swoje liczby.'] },
 };
 // kategorie (id z KATEGORIE w dane.js): tylko to, co zmieniamy pod sezon
 const SEO_KAT = {
@@ -120,6 +122,8 @@ const FRAZY = [
  ['ulga na dziecko 2026', '/kalkulatory/ulga-na-dziecko/'],   // N230: sezon PIT
  ['czy opłaca się wspólne rozliczenie', '/kalkulatory/wspolne-rozliczenie/'],   // N230
  ['co zdrożeje od 1 stycznia 2027', '/ceny/zmiany-2027/'],   // N239: strona sezonowa (rok w tytule), opis z danymi – dane/zmiany_2027.json
+ ['kara za brak OC 2027', '/kalkulatory/kara-oc/'],   // N245: sezon styczeń (nowe stawki od 1.01)
+ ['ile kosztują ferie w górach', '/kalkulatory/ferie/'],   // N245: ferie 18.01–28.02.2027
 ];
 
 const api = { SEO, SEO_KAT, FRAZY, zl };

@@ -796,7 +796,8 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       const md = (process.env.SEZON_DZIS || dataPL(Date.now())), [rr, mm] = md.split('-');
       const mies = SEZ && ((SEZ.sezony || {})[`${rr}-${mm}`] || (SEZ.sezony || {})[mm]);
       const okres = okresTeraz.find(o => o.trwa);
-      const zr = okres || (mies && Array.isArray(mies.kalkulatory) ? mies : null);
+      // N245: miesiąc z „przed_okresem”: true wygrywa z trwającym okresem (np. „Na styczeń/luty” – kara za brak OC, ferie – w trakcie sezonu PIT)
+      const zr = (mies && mies.przed_okresem && Array.isArray(mies.kalkulatory) ? mies : null) || okres || (mies && Array.isArray(mies.kalkulatory) ? mies : null);
       if (!zr) return '';
       // N239: strony sezonowe (dane/sezon.json → strony: adres, krótka nazwa, ikona, od–do RRRR-MM-DD) – przycisk PRZED kalkulatorami w tym samym pasku
       // (np. „Co zdrożeje” 15.12–31.01 obok świątecznych kalkulatorów i PIT); razem najwyżej 4 przyciski

@@ -1,6 +1,25 @@
 {
-"_licencja": "Tabler Icons 3.53.0 (https://tabler.io/icons) – licencja MIT, tekst: img/LICENCJA_TABLER_ICONS.txt. Kształty skopiowane z fabryka/silnik/grafika/ikony_tabler.json (N214; N219: kategorie i wyszukiwarka). Nowa ikona: dopisz nazwę i ścieżki z tego pliku. N223: „wl-frytki” – ikona własna kanału w stylu Tabler (fabryka/silnik/grafika/ikony_wlasne.json), bez licencji zewnętrznej. N227: wifi, wallet, checklist (strona „Moje rachunki”). N230: horse-toy, heart-handshake (kalkulatory PIT).",
+"_licencja": "Tabler Icons 3.53.0 (https://tabler.io/icons) – licencja MIT, tekst: img/LICENCJA_TABLER_ICONS.txt. Kształty skopiowane z fabryka/silnik/grafika/ikony_tabler.json (N214; N219: kategorie i wyszukiwarka). Nowa ikona: dopisz nazwę i ścieżki z tego pliku. N223: „wl-frytki” – ikona własna kanału w stylu Tabler (fabryka/silnik/grafika/ikony_wlasne.json), bez licencji zewnętrznej. N227: wifi, wallet, checklist (strona „Moje rachunki”). N230: horse-toy, heart-handshake (kalkulatory PIT). N245: alert-triangle (kara za brak OC), snowflake (ferie).",
 "ikony": {
+"alert-triangle": [
+"M12 9v4",
+"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0",
+"M12 16h.01"
+],
+"snowflake": [
+"M10 4l2 1l2 -1",
+"M12 2v6.5l3 1.72",
+"M17.928 6.268l.134 2.232l1.866 1.232",
+"M20.66 7l-5.629 3.25l.01 3.458",
+"M19.928 14.268l-1.866 1.232l-.134 2.232",
+"M20.66 17l-5.629 -3.25l-2.99 1.738",
+"M14 20l-2 -1l-2 1",
+"M12 22v-6.5l-3 -1.72",
+"M6.072 17.732l-.134 -2.232l-1.866 -1.232",
+"M3.34 17l5.629 -3.25l-.01 -3.458",
+"M4.072 9.732l1.866 -1.232l.134 -2.232",
+"M3.34 7l5.629 3.25l2.99 -1.738"
+],
 "device-tv": [
 "M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9",
 "M16 3l-4 4l-4 -4"

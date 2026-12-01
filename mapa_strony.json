@@ -31,6 +31,7 @@
   { "zamiar": "Widziałem film, chcę kalkulator z filmu", "cel": "/odcinki/", "max": 1, "droga": "Nowe odcinki › Wszystkie odcinki (albo numer filmu w wyszukiwarce)" },
   { "zamiar": "PIT", "cel": "/kalkulatory/ulga-na-dziecko/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Pensja i podatki" },
   { "zamiar": "Co zdrożeje od stycznia?", "cel": "/ceny/zmiany-2027/", "max": 2, "droga": "menu › Ceny dziś › Co zdrożeje od 1 stycznia (od 15.12 też pasek sezonu)" },
-  { "zamiar": "Święta", "cel": "/kalkulatory/wigilia/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Święta i okazje" }
+  { "zamiar": "Święta", "cel": "/kalkulatory/wigilia/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Święta i okazje" },
+  { "zamiar": "Ferie, kara za brak OC (styczeń–luty)", "cel": "/kalkulatory/ferie/", "max": 2, "droga": "pasek sezonu „Na styczeń/luty” albo Kalkulatory › Auto i podróże (N245)" }
  ]
 }
