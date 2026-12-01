@@ -1,7 +1,7 @@
 {
- "_info": "N234: mapa strony dla automatu (node test_porzadek.js). Każda strona HTML należy do DOKŁADNIE jednego działu (wzór adresu); przekierowania (stare adresy) – lista „przekierowania”; „zamiary” = test „gdzie kliknę?” na stronie głównej (cel osiągalny w ≤ max kliknięć). Opis dla ludzi: fabryka docs/MAPA_STRONY.md. Nowa strona = najpierw wpis tutaj (dział) i w MAPA_STRONY.md, potem budowa.",
+ "_info": "N234: mapa strony dla automatu (node test_porzadek.js). Każda strona HTML należy do DOKŁADNIE jednego działu (wzór adresu); przekierowania (stare adresy) – lista „przekierowania”; „zamiary” = test „gdzie kliknę?” na stronie głównej (cel osiągalny w ≤ max kliknięć; N244: na głównej menu jak na podstronach, bez kafelków działów). Opis dla ludzi: fabryka docs/MAPA_STRONY.md. Nowa strona = najpierw wpis tutaj (dział) i w MAPA_STRONY.md, potem budowa.",
  "dzialy": [
-  { "id": "start", "nazwa": "Start", "po_co": "Strona główna: wyszukiwarka, sezon, 4 działy, kategorie, nowe odcinki.", "strony": ["^/$"] },
+  { "id": "start", "nazwa": "Start", "po_co": "Strona główna: menu (jak na podstronach), wyszukiwarka, pasek sezonu, kategorie kalkulatorów, nowe odcinki (N244: bez kafelków działów).", "strony": ["^/$"] },
   { "id": "sprawdz", "nazwa": "Sprawdź swoje", "po_co": "Policz swój koszt: kalkulatory w 9 kategoriach i Moje rachunki.", "menu": ["/kalkulatory/", "/moje-rachunki/"],
     "strony": ["^/kalkulatory/$", "^/kategoria/[a-z0-9-]+/$", "^/kalkulatory/[a-z0-9-]+/$", "^/abonamenty/$", "^/moje-rachunki/$"] },
   { "id": "oszczedzaj", "nazwa": "Oszczędzaj", "po_co": "Na czym zaoszczędzisz (ranking porad) i dobre okazje teraz.", "menu": ["/oszczednosci/", "/okazje/"],
@@ -24,13 +24,13 @@
   { "zamiar": "Ile płacę za prąd?", "cel": "/kalkulatory/czajnik/", "max": 2, "droga": "Kalkulatory › Prąd › kalkulator (albo wyszukiwarka)" },
   { "zamiar": "Ile płacę za ogrzewanie?", "cel": "/kalkulatory/ogrzewanie/", "max": 2, "droga": "Kalkulatory › Ogrzewanie i dom › kalkulator" },
   { "zamiar": "Ile płacę za telefon?", "cel": "/abonamenty/", "max": 2, "droga": "Kalkulatory › Abonamenty i serwisy › Porównywarka abonamentów" },
-  { "zamiar": "Gdzie przepłacam?", "cel": "/moje-rachunki/", "max": 1, "droga": "kafelek Moje rachunki" },
-  { "zamiar": "Na czym mogę zaoszczędzić?", "cel": "/oszczednosci/", "max": 1, "droga": "kafelek Oszczędności" },
-  { "zamiar": "Jakie są teraz promocje?", "cel": "/okazje/", "max": 1, "droga": "kafelek Okazje" },
-  { "zamiar": "Co podrożało, ile kosztuje paliwo?", "cel": "/ceny/", "max": 1, "droga": "kafelek Ceny dziś" },
+  { "zamiar": "Gdzie przepłacam?", "cel": "/moje-rachunki/", "max": 1, "droga": "menu › Moje rachunki" },
+  { "zamiar": "Na czym mogę zaoszczędzić?", "cel": "/oszczednosci/", "max": 1, "droga": "menu › Oszczędności" },
+  { "zamiar": "Jakie są teraz promocje?", "cel": "/okazje/", "max": 1, "droga": "menu › Okazje" },
+  { "zamiar": "Co podrożało, ile kosztuje paliwo?", "cel": "/ceny/", "max": 1, "droga": "menu › Ceny dziś" },
   { "zamiar": "Widziałem film, chcę kalkulator z filmu", "cel": "/odcinki/", "max": 1, "droga": "Nowe odcinki › Wszystkie odcinki (albo numer filmu w wyszukiwarce)" },
   { "zamiar": "PIT", "cel": "/kalkulatory/ulga-na-dziecko/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Pensja i podatki" },
-  { "zamiar": "Co zdrożeje od stycznia?", "cel": "/ceny/zmiany-2027/", "max": 2, "droga": "kafelek Ceny dziś › Co zdrożeje od 1 stycznia (od 15.12 też pasek sezonu)" },
+  { "zamiar": "Co zdrożeje od stycznia?", "cel": "/ceny/zmiany-2027/", "max": 2, "droga": "menu › Ceny dziś › Co zdrożeje od 1 stycznia (od 15.12 też pasek sezonu)" },
   { "zamiar": "Święta", "cel": "/kalkulatory/wigilia/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Święta i okazje" }
  ]
 }

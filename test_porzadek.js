@@ -1,17 +1,18 @@
 #!/usr/bin/env node
-// Ile Naprawdę – kontrola porządku strony (N234). Uruchom po budowie:  node test_porzadek.js [--cicho] [--tabela]
+// Ile Naprawdę – kontrola porządku strony (N234, N244). Uruchom po budowie:  node test_porzadek.js [--cicho] [--tabela]
 // Czyta WYNIK budowy (pliki HTML, sitemap.xml) i mapę działów mapa_strony.json – niczego nie zmienia, bez sieci.
 // BŁĄD (kod wyjścia 1):
 //  • strona bez działu w mapa_strony.json (albo w dwóch), przekierowanie spoza listy „przekierowania”, przekierowanie na nieistniejący adres;
 //  • martwy link wewnętrzny; strona z sitemap bez wejścia z nawigacji (główna, menu, strony działów, kategorie) albo dalej niż 3 kliknięcia od głównej;
 //  • strona-sierota (do indeksu, a żadna inna strona do niej nie linkuje);
-//  • menu: inne na którejś podstronie (pozycje, kolejność, nazwy), > 5 pozycji, brak menu na podstronie, menu na głównej;
+//  • menu: inne na którejś stronie (pozycje, kolejność, nazwy), > 5 pozycji, brak menu na stronie (N244: także na głównej),
+//    podświetlona pozycja na głównej, kafelki działów na głównej (N244: usunięte – menu jak wszędzie);
 //  • stopka: inna na którejś stronie (także na głównej);
 //  • okruszki: brak na podstronie, nie zaczynają się od „Start” (/), ostatnia pozycja nie jest bieżącą stroną;
 //  • tytuł strony dwa razy (baner = H1);
 //  • strona główna: ten sam link więcej niż raz, zamiar z mapa_strony.json → zamiary dalej niż „max” kliknięć;
 //  • N234b: pasek sezonu – więcej niż 4 przyciski, kwoty/opisy w pasku, nazwa przycisku > 3 słów;
-//    pierwszy ekran telefonu (375 × 667, Playwright): „Czego szukasz?”, pasek sezonu (gdy jest) i górny rząd 4 kafelków działów
+//    pierwszy ekran telefonu (375 × 667, Playwright): nagłówek z menu (N244), „Czego szukasz?” i pasek sezonu (gdy jest)
 //    muszą być widoczne bez przewijania (bez Playwrighta ten punkt jest pomijany z uwagą; w workflow Playwright jest).
 // Opis: fabryka docs/MAPA_STRONY.md, docs/OPERACJE.md → „Porządek strony”.
 'use strict';
@@ -78,7 +79,7 @@ for (const [u, s] of Object.entries(strony)) if (s.przekier) {
 // ---------- 2. martwe linki ----------
 for (const [u, s] of Object.entries(strony)) s.linki.forEach(l => { if (!istnieje(l)) blad(u, `martwy link: ${l}`); });
 
-// ---------- 3. menu: jedno, takie samo na każdej podstronie, ≤ 5 pozycji; na głównej nie ma ----------
+// ---------- 3. menu: jedno, takie samo na każdej stronie (N244: także na głównej, bez podświetlenia), ≤ 5 pozycji ----------
 const menuNorm = m => m.replace(/ aria-current="page"/g, '');
 const wzorMenu = strony['/kalkulatory/'] && strony['/kalkulatory/'].menu;
 if (!wzorMenu) blad('/kalkulatory/', 'brak menu (wzór do porównania)');
@@ -86,13 +87,14 @@ else {
   const poz = [...wzorMenu.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<span>([^<]+)<\/span><\/a>/g)].map(m => [m[1], odk(m[2])]);
   if (poz.length > 5) blad('menu', `${poz.length} pozycji (max 5 na telefonie)`);
   MENU = poz;
-  for (const u of podstrony) {
+  for (const u of tresc) {
     const s = strony[u];
-    if (!s.menu) { blad(u, 'brak menu na podstronie'); continue; }
+    if (!s.menu) { blad(u, u === '/' ? 'brak menu na stronie głównej (N244: menu jak na podstronach)' : 'brak menu na podstronie'); continue; }
     if (menuNorm(s.menu) !== menuNorm(wzorMenu)) blad(u, 'menu inne niż na pozostałych stronach (pozycje/kolejność/nazwy)');
     if ((s.menu.match(/aria-current="page"/g) || []).length > 1) blad(u, 'menu: więcej niż jedna aktywna pozycja');
   }
-  if (strony['/'] && strony['/'].menu) blad('/', 'menu na stronie głównej – tam są kafelki działów (link najwyżej raz)');
+  if (strony['/'] && strony['/'].menu && /aria-current/.test(strony['/'].menu)) blad('/', 'menu na głównej: podświetlona pozycja (na Start żadna)');
+  if (strony['/'] && /class="(wejscia|wej)[ "]/.test(strony['/'].body)) blad('/', 'kafelki działów na głównej – usunięte w N244 (menu jak wszędzie)');
 }
 var MENU;
 
@@ -177,13 +179,12 @@ async function pierwszyEkran() {
   const p = await ctx.newPage();
   await p.goto(B + '/?test=1', { waitUntil: 'load' }); await p.waitForTimeout(300);
   const m = await p.evaluate(() => { const d = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().bottom + scrollY) : null; };
-    const w = [...document.querySelectorAll('.wejscia .wej')].slice(0, 2).map(e => Math.round(e.getBoundingClientRect().bottom + scrollY));
-    return { szukaj: d('#szf'), pasek: d('.sezon-pasek'), rzad1: w.length ? Math.max(...w) : null, szer: document.documentElement.scrollWidth }; });
+    return { menu: d('.ban .pmenu'), szukaj: d('#szf'), pasek: d('.sezon-pasek'), szer: document.documentElement.scrollWidth }; });
   await b.close(); srv.close();
   const H = 667;
+  if (m.menu == null || m.menu > H) blad('/', `telefon 375 × 667: menu w nagłówku poza pierwszym ekranem (${m.menu} px)`);
   if (m.szukaj == null || m.szukaj > H) blad('/', `telefon 375 × 667: „Czego szukasz?” poza pierwszym ekranem (${m.szukaj} px)`);
   if (m.pasek != null && m.pasek > H) blad('/', `telefon 375 × 667: pasek sezonu kończy się na ${m.pasek} px (poza pierwszym ekranem)`);
-  if (m.rzad1 == null || m.rzad1 > H) blad('/', `telefon 375 × 667: górny rząd 4 kafelków działów kończy się na ${m.rzad1} px (max ${H}) – skróć pasek sezonu/nagłówek`);
   if (m.szer > 375) blad('/', `telefon: strona szersza niż ekran (${m.szer} px)`);
   EKRAN = m;
 }
@@ -193,7 +194,7 @@ var EKRAN = null;
 (async () => {
 await pierwszyEkran();
 if (TABELA) { console.log('Zamiar | Droga | Kliknięcia'); TAB.forEach(r => console.log(r.join(' | '))); }
-if (EKRAN) console.log(`Telefon 375 × 667: wyszukiwarka do ${EKRAN.szukaj} px, pasek sezonu ${EKRAN.pasek == null ? '– (brak sezonu)' : 'do ' + EKRAN.pasek + ' px'}, górny rząd kafelków działów do ${EKRAN.rzad1} px`);
+if (EKRAN) console.log(`Telefon 375 × 667: menu do ${EKRAN.menu} px, wyszukiwarka do ${EKRAN.szukaj} px, pasek sezonu ${EKRAN.pasek == null ? '– (brak sezonu)' : 'do ' + EKRAN.pasek + ' px'}`);
 if (!CICHO) uwagi.forEach(u => console.log('uwaga ' + u));
 bledy.forEach(b => console.log('BŁĄD  ' + b));
 const dz = {}; Object.values(dzialStrony).forEach(d => { dz[d] = (dz[d] || 0) + 1; });

@@ -490,17 +490,9 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .sz-k{display:flex;flex-direction:column;gap:4px;justify-content:space-between;min-height:84px;padding:12px 12px 10px;border-radius:14px;background:#FBF9F3;border:1px solid var(--linia);border-top:4px solid var(--akc);text-decoration:none;color:var(--tekst)}
 .sz-k b{font-size:15px;line-height:1.25}.sz-k small{font-size:12.5px;color:var(--mut)}
 .sz-k:hover{background:#fff;box-shadow:var(--cien)}.sz-k:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
-/* ---------- N214: wejścia na stronie głównej, ranking oszczędności, dobre okazje, wynik z filmu ---------- */
+/* ---------- N214: ranking oszczędności, dobre okazje, wynik z filmu ---------- */
 .tik{width:22px;height:22px;flex:none;vertical-align:middle}
 .tik.m{width:17px;height:17px;margin-right:5px;vertical-align:-3px}
-.wejscia{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:640px){.wejscia{grid-template-columns:1fr 1fr}}
-@media(min-width:900px){.wejscia{grid-template-columns:1fr 1fr 1fr}}
-.wej{display:flex;align-items:center;gap:14px;background:var(--karta);border-radius:var(--r);box-shadow:0 10px 30px #0F111522;padding:16px 18px;text-decoration:none;color:var(--tekst);border:2px solid transparent}
-.wej:hover,.wej:focus-visible{border-color:var(--akc)}
-.wej .wik{width:44px;height:44px;flex:none;padding:9px;border-radius:12px;background:#FFE04A;color:#0F1115;stroke-width:2}
-.wej b{display:block;font-size:19px;line-height:1.2}
-.wej small{display:block;font-size:14px;color:var(--mut);margin-top:2px}
 .rk-glowa h1{margin-top:0}
 .rk-glowa .pyt{text-align:center;margin:0}
 .moje{text-align:center}.moje h2{margin:0 0 10px;font-size:20px}
@@ -701,10 +693,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .rk-mr{margin:12px 0 0;text-align:center;font-size:15px;font-weight:700}
 .rk-mr a{color:var(--akc);text-decoration:none}
 .rk-mr a:hover,.rk-mr a:focus-visible{text-decoration:underline}
-/* N227: cztery wejścia na głównej – telefon: jedno pod drugim, od 640 px 2 × 2, od 1000 px cztery w rzędzie */
-@media(min-width:900px){.wejscia{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.wejscia{grid-template-columns:repeat(4,1fr)}.wej{padding:14px 12px;gap:10px}.wej b{font-size:17px}.wej small{font-size:13px}}
-/* ===== N234: porządek strony – menu w nagłówku (5 pozycji), okruszki, 4 kafelki działów 2 × 2, jeden wygląd przycisków ===== */
+/* ===== N234: porządek strony – menu w nagłówku (5 pozycji), okruszki (N244: menu także na głównej, bez kafelków działów), jeden wygląd przycisków ===== */
 .ban .pmenu{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;max-width:560px;margin:14px auto 0;padding:0;font-size:11.5px;font-weight:700;line-height:1.2}
 .ban .pmenu a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border:0;border-radius:10px;color:#D9D3C6;text-decoration:none;text-align:center}
 .ban .pmenu .mik{width:22px;height:22px;stroke-width:1.8;color:#FFE04A}
@@ -713,6 +702,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .ban .pmenu a:focus-visible{outline:2px solid #FFE04A;outline-offset:1px}
 @media(min-width:720px){.ban .pmenu{font-size:13px;margin-top:16px}.ban .pmenu .mik{width:24px;height:24px}}
 .js .ban .pmenu{opacity:0}.ban.go .pmenu{animation:bfi .5s .3s forwards}
+.ban:not(.k).go .pmenu{animation-delay:.8s}   /* N244: na głównej menu po „Codziennie liczę…” */
 @media(prefers-reduced-motion:reduce){.js .ban .pmenu{opacity:1}}
 .ban.k{padding-top:14px}
 @media(max-width:360px){.ban.k{padding-top:14px}}
@@ -720,10 +710,6 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .okr{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--akc);line-height:1.5}
 .card>.okr,.tresc>.okr{text-align:center;margin:0 0 10px}
 .okr span[aria-current]{color:var(--mut)}
-/* strona główna: 4 kafelki działów – telefon 2 × 2, od 1000 px w rzędzie; ikona + nazwa + jedno zdanie */
-.wejscia{grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:639px){.wej{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 12px}.wej b{font-size:17px}.wej small{font-size:13.5px;line-height:1.35}.wej .wik{width:40px;height:40px;padding:8px}}
-@media(min-width:640px) and (max-width:999px){.wejscia{grid-template-columns:1fr 1fr}}
 /* jeden wygląd przycisków akcji: Kalkulator, Film, Wyślij jako obrazek, ☆ Dodaj, Przypomnij mi, Zobacz zmiany cen */
 .rk-l a,.rk-obr,.obr,.rst2.obr,.mo.dod,.ok-ics,.ok-b .cta.ok-ics,.dorank{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;box-sizing:border-box;font:inherit;font-size:15px;font-weight:700;line-height:1.2;color:var(--tekst);background:#fff;border:2px solid var(--linia);border-radius:12px;padding:9px 14px;text-decoration:none;cursor:pointer;box-shadow:none}
 .rk-l a:hover,.rk-obr:hover,.obr:hover,.mo.dod:hover,.ok-ics:hover,.dorank:hover,.rk-l a:focus-visible,.rk-obr:focus-visible,.obr:focus-visible,.mo.dod:focus-visible,.ok-ics:focus-visible,.dorank:focus-visible{border-color:var(--akc);text-decoration:none}
@@ -759,14 +745,9 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .sz-c .tik{width:18px;height:18px;flex:none;color:var(--akc)}
 .sz-c:hover,.sz-c:focus-visible{border-color:var(--akc)}
 .sz-c:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
-/* N234b: telefon – pierwszy ekran 375 × 667: wyszukiwarka + pasek sezonu + górny rząd kafelków działów (test_porzadek.js) */
+/* N234b/N244: telefon – pierwszy ekran 375 × 667: nagłówek z menu + wyszukiwarka + pasek sezonu (test_porzadek.js) */
 @media(max-width:639px){
  .szeroka>.szukaj{padding-top:14px;padding-bottom:14px}
- .wejscia .wej{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:7px;row-gap:4px;padding:11px 11px 12px}
- .wejscia .wej>span{display:contents}
- .wejscia .wej .wik{width:30px;height:30px;padding:6px;border-radius:9px}
- .wejscia .wej b{font-size:15.5px;line-height:1.2}
- .wejscia .wej small{grid-column:1/-1;margin:0;font-size:13px;line-height:1.3}
  .sz-c{min-height:36px;padding:5px 9px}
 }
 @media(max-width:639px){

@@ -485,8 +485,8 @@ var t=setTimeout(koniec,2050);function pomin(){clearTimeout(t);el.classList.add(
 el.addEventListener('click',pomin);el.addEventListener('touchstart',pomin,{passive:true});addEventListener('keydown',pomin)})()</script>`;
 // N162 pkt 5: oryginalny awatar przycięty do koła (img/awatar/awatar-N.webp + .png), 1x i 2x
 const awatar = (n, alt = '') => `<picture><source type="image/webp" srcset="/img/awatar/awatar-${n}.webp?v=n175 1x, /img/awatar/awatar-${n * 2}.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-${n}.png?v=n175" srcset="/img/awatar/awatar-${n}.png?v=n175 1x, /img/awatar/awatar-${n * 2}.png?v=n175 2x" width="${n}" height="${n}" alt="${alt}"></picture>`;
-// N234: JEDNO menu – 5 pozycji, ta sama kolejność i nazwy na każdej podstronie (w nagłówku, pod tytułem). Na stronie głównej menu nie ma:
-// te same miejsca są tam dużymi kafelkami (Moje rachunki, Oszczędności, Okazje, Ceny dziś) i siatką kategorii (Kalkulatory) – każdy link raz.
+// N234: JEDNO menu – 5 pozycji, ta sama kolejność i nazwy na KAŻDEJ stronie (w nagłówku, pod tytułem).
+// N244 (decyzja Pawła 1.12.2026): także na głównej (pod „Codziennie liczę…”, żadna pozycja nie podświetlona) – zamiast 4 dużych kafelków działów.
 // Działy i ich strony: fabryka docs/MAPA_STRONY.md (kontrola: node test_porzadek.js). Tygodnik = część „Ceny dziś”, odcinki = blok na głównej.
 const MENU_POZ = [['kalk', '/kalkulatory/', 'Kalkulatory', 'calculator'], ['rach', '/moje-rachunki/', 'Moje rachunki', 'wallet'], ['osz', '/oszczednosci/', 'Oszczędności', 'pig-money'], ['oka', '/okazje/', 'Okazje', 'sparkles'], ['ceny', '/ceny/', 'Ceny dziś', 'trending-down']];
 const menuGora = (akt, baza = '') => `<nav class="pmenu" aria-label="Menu">${MENU_POZ.map(([k, u, n, ik]) => `<a href="${baza}${u}"${k === akt ? ' aria-current="page"' : ''}>${N214.ikona(ik, 'mik')}<span>${n}</span></a>`).join('')}</nav>`;
@@ -514,7 +514,7 @@ ${menuGora(menu, baza)}</div></header>
   return `<header class="ban${k ? ' k' : ''}" id="ban"><div class="bin">
 <a class="ey" href="${baza}/">${awatar(k ? 28 : 80)}<span>ILE NAPRAWDĘ</span></a>
 <${k ? 'p' : 'h1'} class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>${esc(stop || L[0])}</span></span></span></${k ? 'p' : 'h1'}>
-${k ? menuGora(menu, baza) : '<p class="bsub">Codziennie liczę. Ze wzorem i źródłem.</p>'}</div></header>
+${k ? '' : '<p class="bsub">Codziennie liczę. Ze wzorem i źródłem.</p>\n'}${menuGora(k ? menu : '', baza)}</div></header>
 <script>(function(){var D=${dane},box=document.getElementById('box'),w=document.getElementById('bw'),ban=document.getElementById('ban'),
 ruch=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 var L=D.stop?D.L.filter(function(x){return x!==D.stop}).slice(0,3).concat(D.stop):D.L.slice();
@@ -770,8 +770,8 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
     if (!ids.length) return '';
     return `<section class="card sezon sezon-wyr" aria-labelledby="${h}" data-poza-szukaniem><h2 id="${h}">${N214.ikona('calendar', 'tik')}${esc(o.tytul)}</h2>${o.zd ? `<p class="pyt">${esc(o.zd)}</p>` : ''}<div class="kt-grid">${ids.map(id => kafelek(KALK.find(k => k.id === id))).join('')}</div></section>`;
   };
-  // ---- B. strona główna (N234: wyszukiwarka → blok sezonu (gdy trwa) → 4 kafelki działów → Kalkulatory (9 kategorii) → Nowe odcinki → stopka;
-  //      bez menu u góry (kafelki = menu), każdy link najwyżej raz; mapa: fabryka docs/MAPA_STRONY.md, kontrola: node test_porzadek.js) ----
+  // ---- B. strona główna (N244: nagłówek z menu jak na podstronach → wyszukiwarka → pasek sezonu (gdy trwa) → Kalkulatory (9 kategorii)
+  //      → Nowe odcinki → stopka; bez kafelków działów, każdy link najwyżej raz; mapa: fabryka docs/MAPA_STRONY.md, kontrola: node test_porzadek.js) ----
   {
     const stary = fs.readFileSync('index.html', 'utf8');
     // N194: 3 ostatnie opublikowane odcinki w HTML (widoczne bez JS). N219: bez dane.js na głównej – kafelki gotowe w HTML,
@@ -789,7 +789,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
     // N234/N234b: blok sezonu na głównej = JEDEN NISKI PASEK, tylko gdy sezon trwa: tytuł (np. „Na grudzień”, „Sezon PIT”) + najwyżej 4 małe
     // przyciski (ikona + 1–2 słowa, bez opisów i kwot; telefon 2 × 2). Trwający okres (okresy, np. PIT 1.01–30.04) ma pierwszeństwo przed
     // „Na [miesiąc]” (sezony.MM). „Polecane teraz” (domyslny) i zapowiedź okresu (pokaz_od) na głównej się nie pokazują – zapowiedź jest
-    // na górze strony kategorii (N230). Cel: na 375 × 667 widać wyszukiwarkę, pasek i górny rząd 4 kafelków działów (test_porzadek.js).
+    // na górze strony kategorii (N230). Cel: na 375 × 667 widać nagłówek z menu, wyszukiwarkę i pasek (test_porzadek.js, N244).
     // Krótkie nazwy przycisków: dane/sezon.json → „nazwy” (id → 1–2 słowa), inaczej krot kalkulatora do dwukropka, bez roku.
     const SEZ = (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })();
     const sezonHtml = (() => {
@@ -809,9 +809,6 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       ids.forEach(id => { const n = nazwa(KALK.find(k => k.id === id)); if (n.split(/\s+/).length > 3 || n.length > 18) console.log(`UWAGA: pasek sezonu – za długa nazwa „${n}” (${id}); dopisz krótką w dane/sezon.json → nazwy`); });
       return `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}${esc(tytul)}</h2><div class="sz-g">${strS.map(x => `<a class="sz-c ${x.dz || 'dz-zakupy'}" href="${BAZA}${x.u}">${N214.ikona(x.ik || 'calendar', 'tik')}<span>${esc(x.n)}</span></a>`).join('')}${ids.map(id => { const c = KALK.find(k => k.id === id); return `<a class="sz-c ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${id}/">${N214.ikona(c.ik, 'tik')}<span>${esc(nazwa(c))}</span></a>`; }).join('')}</div></section>`;
     })();
-    // N234: 4 duże kafelki – dokładnie te miejsca, które na podstronach są w menu (oprócz „Kalkulatory” = siatka kategorii niżej)
-    const DZIALY4 = [['rach', 'Wpisz, ile płacisz – zobacz, gdzie przepłacasz.'], ['osz', 'Na czym zaoszczędzisz – w zł na rok.'], ['oka', 'Promocje teraz: dla kogo i do kiedy.'], ['ceny', 'Co podrożało? Ile kosztuje paliwo?']]
-      .map(([k, zd]) => { const [, u, n, ik] = MENU_POZ.find(m => m[0] === k); return `<a class="wej" href="${BAZA}${u}">${N214.ikona(ik, 'wik')}<span><b>${n}</b><small>${zd}</small></span></a>`; }).join('');
     zapisz(cel('index.html'), glowa(stary) + `
 <body data-strona="home2" data-baza="${BAZA}">
 ${INTRO}
@@ -819,8 +816,7 @@ ${banerPremium({ baza: BAZA })}
 <main class="col nad szeroka">
 ${SZ_HTML}
 ${sezonHtml}
-<nav class="wejscia" aria-label="Działy" data-poza-szukaniem>${DZIALY4}</nav>
-<section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kalkulatory</h2>${siatkaKategorii()}<a class="wszystkie" href="${BAZA}/kalkulatory/">Wszystkie kalkulatory (${KALK.filter(c => !c.bezListy).length}) →</a></section>
+<section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kalkulatory</h2>${siatkaKategorii()}</section>
 <section class="card" id="nowe" aria-labelledby="hn" data-poza-szukaniem><h2 id="hn">Nowe odcinki</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
 ${stopkaN}
 </main>
