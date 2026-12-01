@@ -71,14 +71,15 @@ ${wiersze.map(([l, w, n3]) => `<tr><th scope="row">${html(l)}</th><td>${html(w)}
   const dodatkowe = domenyP.length ? `<li>Źródła przykładu: ${domenyP.map(d => `<a href="https://${html(d)}/" target="_blank" rel="noopener nofollow">${html(d)}</a>`).join(', ')}.</li>` : '';
   const zrodla = (zdania.length || dodatkowe) ? `<ul class="zrodla">${zdania.map(x => `<li>${linkuj(x)}</li>`).join('')}${dodatkowe}</ul>` : '';
 
-  // podobne (N219): 3 kalkulatory, najpierw z tej samej kategorii (wśród nich najpierw rel), potem rel z innych; bez ukrytych z list (bezListy);
-  // numer odcinka tylko dla już opublikowanych
-  // N226: przy równej ocenie kolejność „po okręgu” – następne kalkulatory w kategorii po bieżącym (ostatni linkuje do pierwszych),
-  // żeby KAŻDY kalkulator dostał linki z sąsiadów, a nie tylko pierwsze trzy z kategorii (min. 3 linki wewnętrzne – test_seo.js)
-  const sc = x => (x.cat === c.cat ? 2 : 0) + (c.rel && c.rel.includes(x.id) ? 1 : 0);
+  // N250: „Zobacz też” wg ZAMIARU człowieka: najpierw `rel` z dane.js (ręcznie dobrane – co jeszcze sprawdza ktoś z tym pytaniem,
+  // np. przy „2+1”: opakowania, prawdziwy rabat, zamiennik – nie papierosy), potem dopełnienie z tej samej kategorii „po okręgu”
+  // (następne kalkulatory po bieżącym – każdy dostaje linki od sąsiadów). Razem ZOBACZ linków; bez ukrytych z list (bezListy).
+  // Numer odcinka tylko dla już opublikowanych.
+  const ZOBACZ = 4;
   const wKat = KALK.filter(x => x.cat === c.cat && !x.bezListy), tu = wKat.findIndex(x => x.id === c.id);
   const krag = x => { const j = wKat.findIndex(y => y.id === x.id); return j < 0 ? 1e6 + KALK.indexOf(x) : (j - tu + wKat.length) % wKat.length; };
-  const inne = KALK.filter(x => x.id !== c.id && !x.bezListy).sort((a, b) => sc(b) - sc(a) || krag(a) - krag(b)).slice(0, 3);
+  const zRel = (c.rel || []).map(id => KALK.find(x => x.id === id)).filter(x => x && x.id !== c.id && !x.bezListy);
+  const inne = [...zRel, ...wKat.filter(x => x.id !== c.id && !zRel.includes(x)).sort((a, b) => krag(a) - krag(b))].slice(0, ZOBACZ);
   const mini = inne.map(x => {
     const ee = ODCINKI.filter(o => o.id === x.id && opub(o)).map(o => o.nr).sort((p, q) => q - p)[0];
     const pod = [ee ? 'Film #' + ee : '', x.cat !== c.cat ? CATS[x.cat] : ''].filter(Boolean).join(' · ');   // kategorię podajemy tylko, gdy inna niż tej strony

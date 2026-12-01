@@ -114,7 +114,13 @@ const PRZYPADKI = [
   ['l4', K('zwolnienie-lekarskie'), 1],             // #66 (N247)
   ['zwolnienie lekarskie', K('zwolnienie-lekarskie'), 1],
   ['ile płacą za chorobowe', K('zwolnienie-lekarskie')],
-  ['koc elektryczny', K('urzadzenie')],             // #64 (N247)
+  ['koc elektryczny', K('koc-elektryczny'), 1],    // #64 (N247; N250: własna strona klastra prądu)
+  ['koc grzewczy', K('koc-elektryczny')],
+  ['farelka', K('farelka'), 1],                     // #57 (N250)
+  ['grzejnik olejowy', K('farelka'), 1],
+  ['termowentylator', K('farelka')],
+  ['kalkulator zużycia prądu', K('urzadzenie'), 1], // N250: hub klastra
+  ['ile prądu zużywa komputer', K('urzadzenie')],
   ['bilet 90-dniowy', K('bilet-okresowy'), 1],     // #69 (N247)
   ['bilet kwartalny', K('bilet-okresowy')],
   ['moje rachunki', '/moje-rachunki/', 1],          // N227

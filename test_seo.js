@@ -3,7 +3,7 @@
 // BŁĄD (kod wyjścia 1): strona do indeksu bez tytułu/opisu/canonical/H1, tytuł > 60 lub opis > 155 znaków, powtórzony tytuł/opis,
 //   canonical inny niż adres, strona do indeksu poza sitemap albo strona noindex/nieistniejąca w sitemap, zły lastmod,
 //   niepoprawny JSON-LD (FAQPage, BreadcrumbList), martwy link wewnętrzny, brak pliku og:image, kalkulator z < 3 linkami do niego,
-//   fraza z seo_frazy.js, której słów nie ma w tytule/H1/opisie jej strony.
+//   fraza z seo_frazy.js, której słów nie ma w tytule/H1/opisie jej strony; ta sama cena z dwiema różnymi datami na stronie kalkulatora (N250).
 // UWAGA (nie blokuje): obrazek bez wymiarów/alt, krótki opis, rok w tytule po sezonie, kwota w opisie, której nie ma na stronie.
 const fs = require('fs'), path = require('path');
 const ORIGIN = 'https://ilenaprawde.pl';
@@ -159,6 +159,14 @@ for (const [u, s] of doIndeksu) {
   s.linki.forEach(l => { const c = strony[l]; if (c && c.przekier && !/^\/\d+\/$/.test(l)) uwaga(u, `link do przekierowania: ${l}`); });
 }
 
+// N250: „Zobacz też” na stronie kalkulatora – min. 3 linki do INNYCH kalkulatorów (wg zamiaru: `rel` w dane.js + dopełnienie z kategorii)
+for (const [u, s] of doIndeksu) {
+  if (!/^\/kalkulatory\/[^/]+\/$/.test(u)) continue;
+  const h = fs.readFileSync(s.plik, 'utf8'), sek = (/<section class="card powiazane"[\s\S]*?<\/section>/.exec(h) || [''])[0];
+  const zob = new Set([...sek.matchAll(/href="([^"]*\/kalkulatory\/[^"/]+\/)"/g)].map(m => m[1].replace(/^https?:\/\/[^/]+/, '')).filter(l => l !== u && strony[l] && strony[l].indeks));
+  if (zob.size < MIN_LINKI) blad(u, `„Zobacz też”: ${zob.size} link(i) do innych kalkulatorów (min. ${MIN_LINKI})`);
+}
+
 // ---------- 5. frazy z Google (seo_frazy.js): słowa frazy w tytule / H1 / opisie właściwej strony ----------
 const F = require('./seo_frazy.js');
 const POMIJANE = new Set(['ile', 'kosztuje', 'kosztuja', 'czy', 'na', 'w', 'we', 'do', 'za', 'sie', 'i', 'a', 'z', 'o', 'to', 'jest']);
@@ -196,6 +204,27 @@ for (const [u, s] of doIndeksu) {
 // podglądy linków 1200×630 (nagłówek PNG)
 for (const [u, s] of doIndeksu) { if (!s.og || !s.og.startsWith(ORIGIN)) continue; const f = '.' + s.og.slice(ORIGIN.length).split('?')[0];
   try { const b = fs.readFileSync(f); if (f.endsWith('.png') && (b.readUInt32BE(16) !== 1200 || b.readUInt32BE(20) !== 630)) uwaga(u, `og:image ${b.readUInt32BE(16)}×${b.readUInt32BE(20)} zamiast 1200×630`); } catch (e) {} }
+
+// ---------- 7. N250: jedna data dla tej samej ceny ----------
+// Ta sama kwota z groszami (np. 79,99 zł) w zdaniach z JEDNĄ datą odczytu/sprawdzenia ceny na tej samej stronie – data musi być jedna
+// (np. „Ceny domyślne z 26.11.2026 …” obok „stan na 29.11.2026” – automat cen zmienia tylko drugą). Pomijamy daty aktów prawnych
+// (Dz.U., M.P., obwieszczenie, rozporządzenie, ustawa, komunikat) i terminy („od 1.01”, „do 31.12”).
+const PRAWO = /Dz\.U\.|M\.P\.|obwieszczen|rozporządzen|ustaw[aąy]|komunikat|uchwał|decyzj/i;
+const dataN = d => d.split('.').map((x, i) => i < 2 ? x.padStart(2, '0') : x).join('.');
+const datyCen = {};
+for (const [u, s] of doIndeksu) {
+  if (!/^\/kalkulatory\/[^/]+\/$/.test(u)) continue;
+  const m = {};
+  for (const z of s.tekst.split(/(?<=[.!?;])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ(„])/)) {
+    if (PRAWO.test(z)) continue;
+    const d = [...z.matchAll(/(^|[^\d.])(\d{1,2}\.\d{2}\.20\d\d)\b/g)].filter(x => !/\b(od|do|przed|po|dnia|termin\w*)\s*$/i.test(z.slice(0, x.index + x[1].length))).map(x => dataN(x[2]));
+    if (new Set(d).size !== 1) continue;
+    for (const c of z.matchAll(/(\d+,\d{2}) ?zł/g)) (m[c[1]] = m[c[1]] || new Set()).add(d[0]);
+  }
+  const zle = Object.entries(m).filter(([, d]) => d.size > 1);
+  datyCen[u] = zle.length;
+  zle.forEach(([c, d]) => blad(u, `ta sama cena ${c} zł z różnymi datami: ${[...d].join(' i ')} – jedna data dla tej samej ceny (N250)`));
+}
 
 // ---------- wynik ----------
 const podsum = { strony: Object.keys(strony).length, do_indeksu: doIndeksu.length, w_sitemap: mapa.length, bledy: bledy.length, uwagi: uwagi.length,

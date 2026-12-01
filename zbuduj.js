@@ -130,8 +130,9 @@ function seoKalk(c) {
   const zs = zdania(c.s).filter(z => !/^To nie jest porada/.test(z));
   if (zs.length) jak.push(...zs.slice(0, c.uw ? 1 : 2).map(kropka));
   if (c.uw) jak.push(kropka(c.uw));   // uw: uwaga o zmianie po filmie (dane.js)
-  const dm = DATA_RE.exec(c.s || '');
-  if (dm) jak.push(`Data cen: ${dm[0]}.`);
+  // N250: jedna data dla tych samych cen – „stan na …” (aktualizuje automat cen) wygrywa z pierwszą datą w opisie źródeł
+  const dsn = /Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(c.s || ''), dm = DATA_RE.exec(c.s || '');
+  if (dsn || dm) jak.push(`Data cen: ${dsn ? dsn[1] : dm[0]}.`);
   // „Pytania”: 3 pytania z odpowiedziami z danych odcinka/kalkulatora; mniej niż 3 = sekcja pominięta
   const faq = [];
   (c.faq || []).forEach(p => faq.push(p));   // faq: pytania charakterystyczne dla kalkulatora (dane.js)
@@ -339,6 +340,7 @@ ${BEACON}
 });
 
 // ---------- krótkie adresy odcinków: /1 … /N ----------
+// N250: bez rel=canonical – strona to samo przekierowanie z noindex; canonical + noindex to sprzeczne sygnały dla Google (noindex mógłby „przejść” na kalkulator)
 ODCINKI.filter(o => !o.plan).forEach(o => {   // zapowiedzi (plan:true) nie mają jeszcze adresu /N
   const q = o.params && Object.keys(o.params).length ? '?' + new URLSearchParams(o.params).toString() : '';
   const dest = o.href ? o.href : `/kalkulatory/${o.id}/${q}`;
@@ -346,7 +348,6 @@ ODCINKI.filter(o => !o.plan).forEach(o => {   // zapowiedzi (plan:true) nie maj�
 <html lang="pl"><head><meta charset="utf-8"><title>Ile Naprawdę – odcinek #${o.nr}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="${ORIGIN}${o.href || `/kalkulatory/${o.id}/`}">
 <noscript><meta http-equiv="refresh" content="0;url=${esc(dest + (dest.includes('?') ? '&' : '?') + 'z=film')}"></noscript>
 <script>window.__nb=1;(function(){var d=${JSON.stringify(dest)},m=/[?&]z=([a-z0-9]{1,12})(&|$)/i.exec(location.search);d+=(d.indexOf("?")<0?"?":"&")+"z="+(m?m[1]:"film");location.replace(d)})()</script>
 </head><body><p><a href="${esc(dest)}">Przejdź do kalkulatora odcinka #${o.nr}</a></p>${BEACON}</body></html>
@@ -623,6 +624,17 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
   </div>
  </details>`;
   };
+  // N250: klaster „kalkulator zużycia prądu” – pod kalkulatorem-hubem (pole `hub` w dane.js) lista stron konkretnych urządzeń
+  // z jednym zdaniem wyniku (to samo zdanie co na stronie urządzenia – ten sam wzór i te same liczby przykładu)
+  const hubHtml = c => {
+    if (!c.hub) return '';
+    const poz = c.hub.map(id => KALK.find(x => x.id === id)).filter(x => x && x.id !== c.id && !x.bezListy).map(x => {
+      let zd = ''; try { const { v, r } = window.ILE.licz(x), z = window.ILE.zdanie(x, r, v); if (z && z.k != null) zd = `${z.a} ${typeof z.k === 'number' ? window.ILE.zlc(z.k) : z.k}${z.b ? ' ' + z.b : ''}`.trim(); } catch (e) {}
+      return `<a class="kt ${DZ[x.cat]}" href="${BAZA}/kalkulatory/${x.id}/">${N214.ikona(x.ik, 'tik kt-i')}<span><b>${esc(x.haslo)}</b>${zd ? `<small>${esc(zd)}</small>` : ''}</span></a>`;
+    });
+    return poz.length ? `
+<section class="card hub" aria-labelledby="hu"><h2 id="hu">Koszt prądu konkretnych urządzeń</h2><p class="small">Ten sam wzór (moc × czas × cena prądu), ale z prawdziwym przykładem, typowym czasem pracy i pytaniami dla danego urządzenia.</p><div class="kt-grid">${poz.join('')}</div></section>` : '';
+  };
   KALK.forEach(c => {
     const stary = fs.readFileSync(`kalkulatory/${c.id}/index.html`, 'utf8'), seo = seoKalk(c), PR = prerender(c, { I: window.ILE, opub: o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now()), baza: BAZA });   // N185
     const lk = c.lk ? `<a class="cta" href="${BAZA}${c.lk[0]}">${esc(c.lk[1])}</a>` : '';
@@ -646,7 +658,7 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
  <div id="cf" class="pola2"></div>
-</section>
+</section>${hubHtml(c)}
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
  <div class="wyl-in">
@@ -665,7 +677,7 @@ ${seo.faq.length ? `<section class="card faq" aria-labelledby="hf">
  <h2 id="hf">Pytania</h2>
 ${seo.faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </section>` : ''}
-<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Podobne: ${esc(katDla(c).nazwa)}</h2><div class="mini" id="mini">${PR.mini}</div><a class="wszystkie" href="${BAZA}${katUrl(katDla(c))}">Wszystkie: ${esc(katDla(c).nazwa)} →</a></section>
+<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Zobacz też</h2><div class="mini" id="mini">${PR.mini}</div><a class="wszystkie" href="${BAZA}${katUrl(katDla(c))}">Wszystkie: ${esc(katDla(c).nazwa)} →</a></section>
 ${FORMULARZ}
 ${stopkaN}
 </main>

@@ -22,6 +22,7 @@
  "pomin": ["^/google[0-9a-f]+\\.html$"],
  "zamiary": [
   { "zamiar": "Ile płacę za prąd?", "cel": "/kalkulatory/czajnik/", "max": 2, "droga": "Kalkulatory › Prąd › kalkulator (albo wyszukiwarka)" },
+  { "zamiar": "Ile prądu zużywa moje urządzenie? (kalkulator zużycia prądu)", "cel": "/kalkulatory/urzadzenie/", "max": 2, "droga": "Kalkulatory › Prąd › Kalkulator zużycia prądu – pod nim lista stron urządzeń (N250)" },
   { "zamiar": "Ile płacę za ogrzewanie?", "cel": "/kalkulatory/ogrzewanie/", "max": 2, "droga": "Kalkulatory › Ogrzewanie i dom › kalkulator" },
   { "zamiar": "Ile płacę za telefon?", "cel": "/abonamenty/", "max": 2, "droga": "Kalkulatory › Abonamenty i serwisy › Porównywarka abonamentów" },
   { "zamiar": "Gdzie przepłacam?", "cel": "/moje-rachunki/", "max": 1, "droga": "menu › Moje rachunki" },

@@ -25,12 +25,20 @@ const SEO = {
   sd: x => [`Sprzęt w trybie czuwania (${pl(x.v.w)} W, np. nowy telewizor) zużywa ${x.w('Zużycie w roku')} prądu rocznie – ${zl(x.r.sv)}.`, `Starszy sprzęt (10 W): ok. ${zl(Math.round(10 * 8.76 * x.v.p * x.v.n))} rocznie.`, 'Wpisz moc z instrukcji.'] },
  czajnik: { st: 'Ile prądu zużywa czajnik? Koszt gotowania', h1: 'Ile prądu zużywa czajnik?',
   sd: x => [`Zagotowanie ${pl(x.v.l)} l wody w czajniku zużywa ${x.w('Energia na raz')} prądu – to ${gr(x.r.sv / 365 / x.v.d)}.`, `${razy(x.v.d).replace(/^r/, 'R')} dziennie to ${zl(x.r.sv)} rocznie.`, 'Wpisz, ile wody gotujesz.'] },
- urzadzenie: { sd: x => ['Kalkulator zużycia prądu: wpisz moc urządzenia w watach i czas pracy.', `Przykład: ${pl(x.v.w)} W przez ${x.v.h < 1 ? Math.round(x.v.h * 60) + ' minut' : pl(x.v.h) + ' godz.'} dziennie kosztuje ${zl(x.r.sv)} rocznie.`] },
+ // N250: hub klastra „kalkulator zużycia prądu” (pod nim lista urządzeń); opis z żywą ceną prądu
+ urzadzenie: { st: 'Kalkulator zużycia prądu – koszt godziny', h1: 'Kalkulator zużycia prądu: ile kosztuje godzina pracy?',
+  sd: x => [`Godzina pracy urządzenia 2000 W kosztuje ${zl(2 * x.v.p)}, a 100 W – ${gr(0.1 * x.v.p)}.`, 'Kalkulator zużycia prądu: wpisz moc z tabliczki i czas pracy.'] },
+ // N250: strony konkretnych urządzeń – tylko z prawdziwym przykładem (model, moc, źródło, data), wspólny wzór MOC_F z dane.js
+ farelka: { st: 'Ile prądu zużywa farelka? Koszt godziny', h1: 'Farelka i grzejnik olejowy: ile kosztuje godzina?',
+  sd: x => [`Godzina grzania farelką albo grzejnikiem olejowym ${pl(x.v.w)} W kosztuje ${x.w('Godzina grzania')}.`, `Przy ${pl(x.v.h)} godz. dziennie to ${x.w('Miesięcznie')} miesięcznie.`, 'Wpisz moc i czas grzania.'] },
+ 'koc-elektryczny': { st: 'Ile prądu zużywa koc elektryczny? Noc w zł', h1: 'Ile kosztuje noc z kocem elektrycznym?',
+  sd: x => [`Noc z kocem elektrycznym ${pl(x.v.w)} W (${pl(x.v.h)} godz.) kosztuje ${x.w('Jedna noc')}, miesiąc nocy – ${x.w('Miesiąc nocy')}.`, 'Farelka przez tę samą noc zużywa 12,5 razy więcej prądu.', 'Wpisz moc koca.'] },
  pralka: { st: 'Ile kosztuje jedno pranie? Prąd i woda', h1: 'Ile kosztuje jedno pranie?',
   sd: x => [`Jedno pranie w pralce kosztuje ${x.w('Jedno pranie')}: ${x.w('Prąd na pranie')} prąd i ${x.w('Woda na pranie')} woda.`, `Pranie ${razy(x.v.tyg)} w tygodniu to ${zl(x.r.sv)} rocznie.`, 'Wpisz zużycie z etykiety swojej pralki.'] },
- suszarka: { st: 'Ile prądu zużywa suszarka do ubrań? Koszt', h1: 'Ile prądu zużywa suszarka do ubrań?',
+ suszarka: { st: 'Suszarka z pompą ciepła: ile zużywa prądu?', h1: 'Ile prądu zużywa suszarka do ubrań?',   // N250: fraza z Search Console
   sd: x => [`Suszarka do ubrań z pompą ciepła zużywa ${pl(x.v.e)} kWh prądu na jedno suszenie – ${x.w('Suszarka: 1 suszenie')}.`, `Suszenie ${razy(x.v.tyg)} w tygodniu: ${zl(x.r.sv)} rocznie.`, 'Sprawdź, czy zakup się zwróci.'] },
- g12: { sd: x => [`G11 czy G12? Przy ${pl(x.v.k)} kWh rocznie i ${pl(x.v.pr)}% prądu w tańszych godzinach: G11 ${x.w('Koszt w G11')}, G12 ${x.w('Koszt w G12')}.`, `G12 opłaca się od ${x.w('G12 opłaca się od').replace(/\s+%/, '%')} zużycia w nocy i po południu.`] },
+ g12: { st: 'Taryfa nocna G12: czy tańszy prąd się opłaca?',   // N250: „taryfa nocna” z Search Console
+  sd: x => [`G11 czy G12? Przy ${pl(x.v.k)} kWh rocznie i ${pl(x.v.pr)}% prądu w tańszych godzinach: G11 ${x.w('Koszt w G11')}, G12 ${x.w('Koszt w G12')}.`, `G12 opłaca się od ${x.w('G12 opłaca się od').replace(/\s+%/, '%')} zużycia w nocy i po południu.`] },
  led: { sd: x => [`Żarówka LED ${pl(x.v.b)} W zamiast zwykłej ${pl(x.v.a)} W: ${x.w('LED rocznie')} zamiast ${x.w('Stara żarówka rocznie')} za prąd rocznie (${pl(x.v.h)} godz. dziennie).`, `Zakup za ${zl(x.v.c)} zwraca się po ${x.w('Zwrot zakupu LED')}`] },
  lodowka: { st: 'Ile prądu zużywa lodówka? Stara czy nowa', h1: 'Ile prądu zużywa lodówka?',
   sd: x => [`Nowa lodówka (${pl(x.v.b)} kWh rocznie) zużywa prądu za ${x.w('Nowa rocznie')}, stara (${pl(x.v.a)} kWh) – za ${x.w('Stara rocznie')} rocznie.`, `Wymiana zwraca się po ${x.w('Zwrot zakupu')}.`, 'Wpisz zużycie z etykiety.'] },
@@ -56,28 +64,35 @@ const SEO = {
  opony: { st: 'Opony całoroczne czy zimowe: co taniej?',
   sd: x => { const c = x.wiersz(/^Całoroczne \(/); return [`Opony przez ${(/\((.*)\)/.exec(c[0]) || [, ''])[1]} przy ${pl(x.v.km)} km rocznie: całoroczne ${c[1]}, dwa komplety (zimowe i letnie) z wymianami ${x.w(/^Dwa komplety razem/)}.`, 'Liczymy tylko koszty.']; } },
  'auto-czy-bilet': { sd: x => [`Auto w mieście (${pl(x.v.km)} km miesięcznie, paliwo i parkowanie): ${x.w('Auto miesięcznie')}. Bilet miesięczny: ${x.w('Bilet miesięcznie')}.`, `Różnica: ${zl(x.r.sv)} rocznie.`, 'Wpisz swoje koszty.'] },
- podroz: { sd: x => [`Podróż ${pl(x.v.km)} km${x.v.tz ? ' tam i z powrotem' : ''} dla ${pl(x.v.dd + x.v.dz)} osób: auto ${x.w('Auto: paliwo i opłaty')}, pociąg od ${x.w(/^Pociąg wolniejszy/)}, autobus ${x.w(/^Autobus/)}.`, 'Wpisz ceny swoich biletów.'] },
+ podroz: { st: 'Auto czy pociąg: co taniej w podróży?',
+  sd: x => [`Podróż ${pl(x.v.km)} km${x.v.tz ? ' tam i z powrotem' : ''} dla ${pl(x.v.dd + x.v.dz)} osób: auto ${x.w('Auto: paliwo i opłaty')}, pociąg od ${x.w(/^Pociąg wolniejszy/)}, autobus ${x.w(/^Autobus/)}.`, 'Wpisz ceny swoich biletów.'] },
  // ---------- Zakupy, paczki, apteka ----------
  paczki: { st: 'Ile kosztuje paczka? Paczkomat InPost, kurier',
   sd: x => { const w = x.r.l.filter(l => /zł$/.test(l[1]) && !/^Różnica/.test(l[0])); if (w.length < 4) throw new Error('za mało opcji');
    return [`Paczka ${pl(x.v.w)} kg: ${w.slice(0, 4).map(l => `${bezNawiasu(l[0])} ${k00(l[1])}`).join(', ')}.`, 'Wpisz wagę i wysokość kartonu.']; } },
  'allegro-smart': { st: 'Czy Allegro Smart! się opłaca? Od ilu paczek', h1: 'Czy Allegro Smart! się opłaca?',
   sd: x => [`Allegro Smart! na rok kosztuje ${zl(x.v.r)} i zwraca się od ${x.w('Roczny zwraca się od paczki nr')}. paczki w roku (dostawa bez Smart!: ${zl(x.v.k)})`, 'Wpisz, ile paczek zamawiasz, i sprawdź swój wynik.'] },
- dostawa: { sd: x => [`Brakuje ${x.w('Brakuje do progu')} do darmowej dostawy, a kurier kosztuje ${zl(x.v.d)}?`, `Dorzucając do koszyka, wydasz ${x.w('Z dorzuceniem (bez dostawy)')} zamiast ${x.w('Bez dorzucania (z dostawą)')}.`, 'Sprawdź swój koszyk.'] },
+ dostawa: { st: 'Dorzucić do darmowej dostawy czy zapłacić?',
+  sd: x => [`Brakuje ${x.w('Brakuje do progu')} do darmowej dostawy, a kurier kosztuje ${zl(x.v.d)}?`, `Dorzucając do koszyka, wydasz ${x.w('Z dorzuceniem (bez dostawy)')} zamiast ${x.w('Bez dorzucania (z dostawą)')}.`, 'Sprawdź swój koszyk.'] },
  obnizka: { sd: x => [`Sklep pisze −${Math.round((1 - x.v.pp / x.v.pr) * 100)}% (${zl(x.v.pr)} → ${zl(x.v.pp)}).`, `Ale najniższa cena z 30 dni to ${zl(x.v.pn)} – prawdziwy rabat to −${pl(Math.round((1 - x.v.pp / x.v.pn) * 1000) / 10)}%.`, 'Wpisz trzy ceny i sprawdź swoją promocję.'] },
- gwarancja: { sd: x => { const o = x.wiersz(/^Płacisz za:/)[0].split(': ')[1]; return [`Przedłużona gwarancja na sprzęt za ${zl(x.v.c)}: ${zl(x.v.kw || x.v.c * x.v.p / 100)} za ${o}, czyli ${x.w('Za rok dodatkowej ochrony')} za rok ochrony.`, 'Sprawdź, po ilu naprawach to się zwraca.']; } },
- bnpl: { sd: x => ['Allegro Pay, PayPo, BLIK Płacę Później: spłata w terminie zwykle nic nie kosztuje.', `${pl(x.v.dn)} dni spóźnienia przy ${zl(x.v.kw)}: ${x.r.svt} odsetek.`, 'Sprawdź też koszt rat.'] },
+ gwarancja: { st: 'Przedłużenie gwarancji: czy się opłaca?',   // N250: „przedłużenie gwarancji” z Search Console
+  sd: x => { const o = x.wiersz(/^Płacisz za:/)[0].split(': ')[1]; return [`Przedłużona gwarancja na sprzęt za ${zl(x.v.c)}: ${zl(x.v.kw || x.v.c * x.v.p / 100)} za ${o}, czyli ${x.w('Za rok dodatkowej ochrony')} za rok ochrony.`, 'Sprawdź, po ilu naprawach to się zwraca.']; } },
+ bnpl: { st: 'Allegro Pay i PayPo: ile to kosztuje?',
+  sd: x => ['Allegro Pay, PayPo, BLIK Płacę Później: spłata w terminie zwykle nic nie kosztuje.', `${pl(x.v.dn)} dni spóźnienia przy ${zl(x.v.kw)}: ${x.r.svt} odsetek.`, 'Sprawdź też koszt rat.'] },
  pizza: { sd: x => [`To samo zamówienie pizzy: Pyszne.pl ${x.w('Pyszne.pl / Glovo: jedno zamówienie')}, aplikacja sieci ${x.w('Aplikacja sieci: jedno zamówienie')}, zrobione w domu ${x.w('W domu: jedno zamówienie')}.`, 'Wpisz ceny ze swojego koszyka.'] },
  opakowanie: { sd: x => { const w = x.r.l.filter(l => /: cena za sztukę$/.test(l[0])); if (w.length < 2) throw new Error('brak cen za sztukę');
    return [`${w.slice(0, 2).map(l => `${l[0].split(':')[0]}: ${l[1]} za sztukę`).join(', ')}.`, 'Porównaj cenę za sztukę, kg lub litr i zobacz, ile zostaje rocznie.']; } },
  'lek-dawka': { sd: x => { const w = x.r.l.filter(l => /: za 1 szt\.$/.test(l[0])); if (w.length < 2) throw new Error('brak cen za sztukę');
    return [`Ten sam lek, różna cena za tabletkę: ${w.map(l => `${l[0].split(':')[0]} ${l[1]}`).join(', ')}.`, 'Wpisz ceny i liczbę sztuk ze swojej apteki.']; } },
- zamiennik: { sd: x => [`Zamiennik leku z tą samą substancją i dawką: ${zl(x.v.z)} zamiast ${zl(x.v.m)} – taniej o ${x.w('Taniej o')}.`, 'Wpisz ceny ze swojej apteki i zobacz, ile zostaje rocznie.'] },
+ zamiennik: { st: 'Tańszy zamiennik leku: ile oszczędzisz?', h1: 'Tańszy zamiennik leku: ile oszczędzisz?',   // N250: „ile kosztuje zamiennik” z Search Console
+  sd: x => [`Zamiennik leku z tą samą substancją i dawką: ${zl(x.v.z)} zamiast ${zl(x.v.m)} – taniej o ${x.w('Taniej o')}.`, 'Wpisz ceny ze swojej apteki i zobacz, ile zostaje rocznie.'] },
  // ---------- Abonamenty i serwisy ----------
- streaming: { sd: x => { const s = x.c.in.filter(p => p.id && x.v[p.id] > 0 && /zł\/mies/.test(p.u || '')).map(p => `${p.l} ${zl(x.v[p.id])}`); if (s.length < 2) throw new Error('za mało serwisów');
+ streaming: { st: 'Netflix, HBO Max, Disney+: ile kosztują?',
+  sd: x => { const s = x.c.in.filter(p => p.id && x.v[p.id] > 0 && /zł\/mies/.test(p.u || '')).map(p => `${p.l} ${zl(x.v[p.id])}`); if (s.length < 2) throw new Error('za mało serwisów');
    return [`${s.join(', ')} – wszystkie naraz to ${x.w('Wszystko naraz: rocznie')} rocznie.`, `Jeden serwis naraz, po kolei: ${x.w('Po kolei: rocznie')}.`, 'Wpisz swoje plany.']; } },
  abonament: { sd: x => { const w = x.r.l.filter(l => /^Koszt oferty /.test(l[0])); if (w.length < 2) throw new Error('brak dwóch ofert');
    return [`Abonament na telefon: ${w.map(l => `${l[0].replace(/^Koszt oferty /, '')} ${k00(l[1])}`).join(', ')}.`, 'Porównaj dwie oferty razem z opłatą za aktywację.']; } },
+ 'podzial-abonamentu': { st: 'Spotify Premium Family: ile za osobę?' },   // N250: opis zostaje z dane.js (zaczyna się od kwoty)
  choinka: { sd: x => { const z = x.wiersz(/^Żywa przez/); return [`Żywa choinka za ${zl(x.v.z)} co roku kosztuje ${z[1]} ${z[0].replace(/^Żywa /, '')}.`, `Sztuczna za ${zl(x.v.s)} zwraca się po ${x.w('Sztuczna zwraca się po')}.`, 'Wpisz swoje ceny.']; } },
  // ---------- N247: zakupy z cenami śledzonymi automatem (Frisco) – opis z żywych liczb ----------
  kawa: { sd: x => [`${pl(x.v.n)} ${x.v.n == 1 ? 'kawa' : 'kawy'} dziennie: z kapsułki ${x.w('Kapsułka: jedna kawa')}, z kawy mielonej ${x.w(/^Kawa mielona: jedna kawa/)} za filiżankę – ${zl(x.r.sv)} rocznie różnicy.`, 'Wpisz swoje ceny i sprawdź.'] },
@@ -133,6 +148,10 @@ const FRAZY = [
  ['brokuł świeży czy mrożony', '/kalkulatory/swieze-czy-mrozone/'],   // N247 (#67)
  ['ile mniej dostanę na L4', '/kalkulatory/zwolnienie-lekarskie/'],   // N247 (#66)
  ['bilet 90-dniowy czy 30-dniowy', '/kalkulatory/bilet-okresowy/'],   // N247 (#69)
+ ['ile prądu zużywa farelka', '/kalkulatory/farelka/'],   // N250: klaster „kalkulator zużycia prądu” (#57)
+ ['ile prądu zużywa koc elektryczny', '/kalkulatory/koc-elektryczny/'],   // N250 (#64)
+ ['przedłużenie gwarancji czy się opłaca', '/kalkulatory/gwarancja/'],   // N250: fraza z Search Console (poz. 26,5)
+ ['tańszy zamiennik leku', '/kalkulatory/zamiennik/'],   // N250: „ile kosztuje zamiennik” (poz. 3–11)
 ];
 
 const api = { SEO, SEO_KAT, FRAZY, zl };
