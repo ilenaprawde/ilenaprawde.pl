@@ -772,3 +772,8 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .zm-link{margin:10px 0 0}
 .zm-link a{display:inline-flex;align-items:center;gap:6px}
 .zm-dla{font-weight:400;color:var(--mut);font-size:14px}   /* N239b: dla kogo przy nazwie */
+
+/* /kalkulatory/: liczniki pod H1 zamiast zdania (uwaga Pawła 1.12.2026) */
+.kal-licz{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:4px 0 0}
+.kal-licz span{background:var(--tlo);border:1px solid var(--linia);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mut)}
+.kal-licz b{color:var(--tekst);font-weight:800}
