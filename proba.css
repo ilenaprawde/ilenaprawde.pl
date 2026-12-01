@@ -496,7 +496,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .tik{width:22px;height:22px;flex:none;vertical-align:middle}
 .tik.m{width:17px;height:17px;margin-right:5px;vertical-align:-3px}
 .rk-glowa h1{margin-top:0}
-.rk-glowa .pyt{text-align:center;margin:0}
+.rk-glowa .pyt{text-align:center;margin:0 auto}
 .moje{text-align:center}.moje h2{margin:0 0 10px;font-size:20px}
 .moje[hidden]{display:none}
 .mo-s{font-size:19px;margin:0}.mo-s b{font-size:28px;color:var(--zielony);display:block;font-family:var(--mono)}

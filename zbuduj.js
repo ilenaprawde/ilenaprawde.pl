@@ -878,7 +878,7 @@ ${analityka}
 ${banerPremium({ staly: ['Wszystkie', 'kalkulatory'], baza: BAZA, menu: 'kalk' })}
 <main class="col nad szeroka">
 ${SZ_HTML}
-<section class="card kat-sek" aria-labelledby="h1" data-poza-szukaniem>${okruszki([['Kalkulatory']], BAZA)}<h1 id="h1">${ileKalk(n)} w ${KATEGORIE.length} kategoriach</h1><p class="pyt">Wpisz wyżej, czego szukasz – szukamy we wszystkich ${n} kalkulatorach. Niżej po 3 z każdej kategorii, a pod nimi link do pełnej listy.</p></section>
+<section class="card rk-glowa" aria-labelledby="h1" data-poza-szukaniem>${okruszki([['Kalkulatory']], BAZA)}<h1 id="h1">Co chcesz <mark>sprawdzić</mark>?</h1><p class="pyt">${ileKalk(n)} w ${KATEGORIE.length} kategoriach. Wpisz, czego szukasz, albo wybierz kategorię.</p></section>
 <div class="dzialy" data-poza-szukaniem>
 ${listaKategorii()}
 </div>
