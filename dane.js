@@ -120,7 +120,7 @@ const OPONY_KLASY=[[268,225,252],[358,251,314],[420,338,397]];
 // N171: nazwy opakowań z przykładu (odc. #24, Rossmann.pl) – w etykietach pól i w rachunku
 const OPAK_NAZ=['Finish 39 szt.','Finish 55 szt.','Finish Plus 35 szt.'];
 // N196: kalkulator „Czy promocja 2+1 się opłaca?” – przyciski promocji i ich liczenie (N szt. za M × cena)
-// N200: oferty „na start” (kalkulator promocja-start): [id, etykieta przycisku, cena za cały okres promocji, miesięcy, cena potem zł/mies., opis „za co”, kiedy znów, źródło, data odczytu, data końca oferty (opcjonalnie)]
+// N200: oferty „na start” (kalkulator promocja-start): [id, etykieta przycisku, cena za cały okres promocji, ile trwa (liczba miesięcy albo „N dni” – N278c: nigdy ułamek miesiąca), cena potem zł/mies., opis „za co”, kiedy znów, źródło, data odczytu, data końca oferty (opcjonalnie)]
 // Tylko oferty faktycznie odczytane z oficjalnych stron (fabryka/raporty/N200…); ceny trafiają też do historii cen (stan/historia_cen, id start.*). Oferta „z reklamy” bez potwierdzenia na stronie – opisana wprost.
 const OFERTY_START=[
  ["spotify-nowi","Spotify – nowi (1 mies. za 0 zł)","0","1","26,99","","Tylko dla osób, które nie korzystały jeszcze z Premium.","https://www.spotify.com/pl/premium/","2026-12-02"],
@@ -128,17 +128,22 @@ const OFERTY_START=[
  ["spotify-student","Spotify – student (1 mies. za 0 zł)","0","1","14,49","","Tylko dla studentów zatwierdzonych uczelni; niedostępna dla osób, które korzystały już z Premium.","https://www.spotify.com/pl/premium/","2026-12-02"],
  ["apple-music","Apple Music – nowi (1 mies. za 0 zł)","0","1","26,99","","Tylko dla nowych subskrybentów. Odnawia się sama, dopóki nie anulujesz.","https://www.apple.com/pl/apple-music/","2026-12-02"],
  ["empik-go-flex","Empik Go Flex – 4 mies. po 14,99 zł","59,96","4","24,99","","Tylko dla nowych klientów Empik Go.","https://www.empik.com/go","2026-11-29","2026-11-30"],
- ["bookbeat","BookBeat – 14 dni za 0 zł","0","0,47","22,99","","Z darmowego okresu próbnego skorzystasz tylko raz. Obowiązuje też, gdy przez ostatnie 6 miesięcy nie miałeś aktywnej subskrypcji.","https://www.bookbeat.com/pl","2026-12-02"],
+ ["bookbeat","BookBeat – 14 dni za 0 zł","0","14 dni","22,99","","Z darmowego okresu próbnego skorzystasz tylko raz. Obowiązuje też, gdy przez ostatnie 6 miesięcy nie miałeś aktywnej subskrypcji.","https://www.bookbeat.com/pl","2026-12-02"],
  ["hbo-max","HBO Max – 12 mies. po 14,99 zł","179,88","12","29,99","","Tylko dla nowych subskrybentów, tylko na hbomax.com. Oferta do 30.11.2026 (Black Friday). Kończy się po anulowaniu, zmianie pakietu lub pauzie.","https://www.hbomax.com/pl/pl","2026-11-29","2026-11-30"],
  ["prime","Amazon Prime – 30 dni za 0 zł","0","1","15,50","","Strona nie podaje, komu przysługuje okres próbny – sprawdź w Amazon przed zapisem.","https://www.amazon.pl/prime","2026-12-02"],
  ["player","Player – 3 mies. w cenie 2","30","3","15","","Black Week. Strona oferty nie podaje, komu przysługuje ani do kiedy trwa – sprawdź na player.pl.","https://promocja.player.pl/black-week-3-miesiace-w-cenie-2-promocja","2026-11-29"]];
 // Data końca oferty (10. element, włącznie): po tej dacie oferta sama znika z przycisków i z „Kiedy znów” (strona przebudowuje się codziennie, a przeglądarka liczy datę przy otwarciu).
 const dzisPL=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date());   // RRRR-MM-DD, czas polski
 const ofertaAktualna=o=>!o[9]||o[9]>=dzisPL();
-const PROMO_PRE=OFERTY_START.filter(ofertaAktualna).map(o=>[o[1],{c:o[2],m:o[3],p:o[4]}]);
-const promoOferta=v=>OFERTY_START.filter(ofertaAktualna).find(o=>num(o[2])===v.c&&num(o[3])===v.m&&num(o[4])===v.p)||null;
+// N278c: „ile trwa” – „14 dni” → 14/30 (tylko do napisu „14 dni”; pieniądze liczy okazjaNormalna: promocja krótsza niż miesiąc = 1 miesiąc, nigdy cena za dni)
+const promoMies=s=>{const x=String(s).trim().match(/^(\d+) dni$/);return x?+x[1]/30:num(s)};
+const promoWart=s=>{const m=promoMies(s);return Math.round(m)===m?String(m):String(Math.round(m*1e4)/1e4)};   // wartość przycisku „Ile trwa promocja”
+const PROMO_PRE=OFERTY_START.filter(ofertaAktualna).map(o=>[o[1],{c:o[2],m:promoWart(o[3]),p:o[4]}]);
+const promoOferta=v=>OFERTY_START.filter(ofertaAktualna).find(o=>num(o[2])===v.c&&Math.abs(promoMies(o[3])-v.m)<.02&&num(o[4])===v.p)||null;
 const zk=x=>(Math.abs(x-Math.round(x))<.005?String(Math.round(x)):f2(x))+' zł';   // 13 zł, 26,99 zł
 const miesPL=n=>{if(n<1)return Math.round(n*30)+' dni';if(n!==Math.round(n))return f1(n)+' miesiąca';const i=Math.round(n);return i===1?'1 miesiąc':(i%10>=2&&i%10<=4&&(i%100<12||i%100>14))?i+' miesiące':i+' miesięcy'};
+// N278c: „Ile trwa promocja” – przyciski (bez ułamków miesiąca na ekranie): stała lista + każdy okres z OFERTY_START
+const PROMO_OKR=[...new Set(['14 dni','1','2','3','4','6','12',...OFERTY_START.map(o=>o[3])].map(promoWart))].sort((a,b)=>num(a)-num(b)).map(w=>[miesPL(num(w)).replace(/ mies\S*$/,' mies.'),w]);   // „14 dni”, „1 mies.”, „2 mies.”…
 const CJ_PROMO=[['2+1 (3 za 2)','1'],['1+1','4'],['druga sztuka −50%','3']];   // 2+1 i 3 za 2 to ta sama promocja (N196)
 const CJ_PR={1:{nm:'2+1 (3 za 2)',N:3,M:2},2:{nm:'3 za 2',N:3,M:2},3:{nm:'druga −50%',N:2,M:1.5},4:{nm:'1+1',N:2,M:1}};
 // N196: pola jednego opakowania w zwiniętym „Porównaj dwa różne opakowania” (widoczne po zaznaczeniu po)
@@ -431,17 +436,19 @@ const KALK=[
  sl:"^(Z promocją|Bez promocji)",op:"^Kiedy znów",rel:['streaming','podzial-abonamentu','silownia'],
  i:'Wpisz cenę promocji, ile trwa i ile płacisz potem. Wybierz, co zrobisz po promocji. Zobaczysz, ile naprawdę zapłacisz.',
  in:[{id:'c',l:'Cena promocyjna (za cały okres promocji)',v:'13',u:'zł'},
-  {id:'m',l:'Ile miesięcy trwa promocja',v:'2',u:'mies.'},
+  {id:'m',l:'Ile trwa promocja',v:'2',opt:PROMO_OKR},
   {id:'p',l:'Cena potem (za miesiąc)',v:'26,99',u:'zł/mies.'},
   {id:'t',l:'Co robisz po promocji',v:'0',opt:[['anuluję po promocji','0'],['zostanę 6 mies.','6'],['zostanę 12 mies.','12']],duze:true}],
  pre:PROMO_PRE,preSek:'Gotowe oferty (muzyka, audiobooki, wideo)',
  f:v=>{const r2=x=>Math.round(x*100)/100,bad=m=>({l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:m});
   if(!(v.c>=0&&v.m>0&&v.p>0))return bad('Wpisz cenę promocji (może być 0), liczbę miesięcy promocji i cenę po promocji.');
-  const o=promoOferta(v),za=o&&o[5]?' '+o[5]:'',N=v.t>0?Math.max(v.t,v.m):v.m,zp=r2(v.c+(N-v.m)*v.p),bez=r2(N*v.p),osz=r2(v.m*v.p-v.c),wz='Z promocją: '+miesPL(N),wb='Bez promocji: '+miesPL(N);
+  // N278c: ile miesięcy płatności zastępuje promocja – ta sama logika co „Normalna cena” na /okazje/ (okazjaNormalna, okres miesiąc): 14 dni = 1 miesiąc (22,99 zł), nigdy cena za dni
+  const PN=okazjaNormalna({okres_normalny:'miesiąc',mies:v.m,cena:v.c,cena_normalna:v.p}),mz=PN?PN.n:v.m,krotka=mz!==v.m;
+  const o=promoOferta(v),za=o&&o[5]?' '+o[5]:'',N=v.t>0?Math.max(v.t,mz):mz,zp=r2(v.c+(N-mz)*v.p),bez=r2(N*v.p),osz=r2(mz*v.p-v.c),wz='Z promocją: '+(krotka?miesPL(v.m)+(N>mz?' + '+miesPL(N-mz):''):miesPL(N)),wb='Bez promocji: '+miesPL(N);
   const l=[['Cena promocyjna za '+miesPL(v.m),zl(v.c)],['Cena potem (za miesiąc)',zl(v.p)],[wz,zl(zp)],[wb,zl(bez)],[osz>=0?'Promocja oszczędza':'Promocja kosztuje więcej',zl(Math.abs(osz))]];
   let z,pod,podKol='',kol=osz>0?'green':'red';
   if(!(v.t>0)){
-   z={a:'Płacisz',k:zk(v.c),b:'za '+miesPL(v.m)+za+(v.c>0?' – '+zk(r2(v.c/v.m))+' za miesiąc.':'.'),kol,p:'Anuluj przed końcem'+(v.c>0?' promocji':'')+', bo potem '+zk(v.p)+' co miesiąc.'};
+   z={a:'Płacisz',k:zk(v.c),b:'za '+miesPL(v.m)+za+(v.c>0&&!krotka?' – '+zk(r2(v.c/v.m))+' za miesiąc.':'.'),kol,p:'Anuluj przed końcem'+(v.c>0?' promocji':'')+', bo potem '+zk(v.p)+' co miesiąc.'};
    const rt=v.c>0?v.p/v.c:0;
    pod='Zapomnisz o 1 miesiąc? Zapłacisz '+zk(v.p)+(v.c<=0?' – a cała promocja kosztowała 0 zł.':rt>=1.9&&rt<=2.1?' – dwa razy więcej niż cała promocja.':rt>1.2?' – około '+f1(rt)+' razy więcej niż cała promocja.':'.');podKol='red';
   }else{
@@ -452,7 +459,7 @@ const KALK=[
   const r={l,sk:'RAZEM Z PROMOCJĄ',sv:zp,svt:zl(zp),kol,pod,podKol,z};
   if(o&&o[6])r.kiedy=o[6];
   return r},
- w:'anuluję po promocji: płacisz cenę promocyjną; kolejny miesiąc (gdy zapomnisz) = cena potem. Zostanę N mies. (łącznie, licząc promocję): cena promocyjna + (N − miesiące promocji) × cena potem; bez promocji: N × cena potem; oszczędność promocji = miesiące promocji × cena potem − cena promocyjna',
+ w:'promocja krótsza niż miesiąc (np. 14 dni) liczy się jak 1 miesiąc – nigdy nie przeliczamy ceny na dni; anuluję po promocji: płacisz cenę promocyjną; kolejny miesiąc (gdy zapomnisz) = cena potem. Zostanę N mies. (łącznie, licząc promocję): cena promocyjna + (N − miesiące promocji) × cena potem; bez promocji: N × cena potem; oszczędność promocji = miesiące promocji × cena potem − cena promocyjna',
  s:'Oferty „na start” sprawdzone 29.11.2026 na oficjalnych stronach: spotify.com/pl/premium/ (nowi: 0 zł za 3 mies., do 31.12.2026; student: 0 zł za 1 mies., potem 14,49 zł), oferta dla powracających: 13 zł za 2 mies., potem 26,99 zł – z banera Spotify z 29.11.2026, warunki z jego drobnego druku (nie widać jej na publicznej stronie Premium), apple.com/pl/apple-music/, empik.com/go (Go Flex, tylko nowi), bookbeat.com/pl (14 dni), hbomax.com/pl/pl (do 30.11.2026, tylko nowi), amazon.pl/prime (30 dni), promocja.player.pl (Black Week). Warunki ofert i ich terminy mogą się zmienić – przed zapisem sprawdź je w usłudze. Cena „potem” to cena katalogowa wybranego planu z dnia odczytu. Oferta Spotify „2 mies. za 13 zł” jest przykładem z reklamy, a nie ofertą dla każdego. To nie jest porada.'},
 {id:'bnpl',rel:['obnizka','dostawa','gwarancja'],h1:"Kup teraz, zapłać później: ile to kosztuje?",krot:'Kup teraz, zapłać później',st:"Kup teraz, zapłać później – koszt rat",faq:[["Jakie są maksymalne odsetki za opóźnienie w spłacie?","Maks. 18,5% (2 × odsetki ustawowe za opóźnienie, art. 481 §2¹ KC); ustawowe 9,25% (stopa referencyjna NBP 3,75% + 5,5 pkt proc.). Stawki z listopada 2026."]],nr:14,t:'Kup teraz, zapłać później (BNPL): ile kosztuje spóźnienie i raty',k:'bnpl kup teraz zapłać później allegro pay paypo blik płacę później pko odroczona płatność raty odsetki spóźnienie bik rrso zakupy',
  i:'Zakupy z odroczoną płatnością spłacone w terminie zwykle nic nie kosztują. Ile kosztuje spóźnienie, a ile raty?',
@@ -1765,7 +1772,7 @@ const OKAZJE=[
  {id:'empik-go',s:'empik-go-flex',okres_normalny:'miesiąc',t:'Empik Go Flex: 4 miesiące po 14,99 zł',ik:'headphones',rodzaj:'zakup',potem:'24,99 zł/mies.',dla:'Nowi użytkownicy.',k:'promocja-start',stan:'wygasla',stan_od:'2026-12-02',stan_powod:'minął termin 2026-11-30'},
  {id:'apple-music',s:'apple-music',okres_normalny:'miesiąc',t:'Apple Music: 1 miesiąc za 0 zł',ik:'music',rodzaj:'bezplatny',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.apple.com/pl-pl/118428',dla:'Nowi użytkownicy.',k:'promocja-start'},
  {id:'spotify-student',s:'spotify-student',okres_normalny:'miesiąc',t:'Spotify dla studentów: 1 miesiąc za 0 zł',ik:'school',rodzaj:'bezplatny',potem:'14,49 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Studenci bez Premium.',k:'promocja-start'},
- {id:'bookbeat',s:'bookbeat',okres_normalny:'miesiąc',t:'BookBeat: 14 dni za 0 zł',ik:'headphones',rodzaj:'bezplatny',potem:'od 22,99 zł/mies.',odnawia:true,dni:14,dla:'Nowi albo po 6 mies. przerwy.',k:'promocja-start'},
+ {id:'bookbeat',s:'bookbeat',okres_normalny:'miesiąc',t:'BookBeat: 14 dni za 0 zł',ik:'headphones',rodzaj:'bezplatny',potem:'od 22,99 zł/mies.',odnawia:true,dni:14,dla:'Nowi albo po 6 mies. przerwy.',war:'14 dni i do 20 godzin słuchania i czytania.',k:'promocja-start'},
  {id:'cinema-city-sroda',t:'Cinema City – Kinowa Środa: bilet 2D za 20,90 zł',ik:'ticket',rodzaj:'zakup',zysk:15,dla:'Każdy widz.',war:'Kino Warszawa Arkadia, bilet 2D: 20,90 zł w środę zamiast 35,90 zł – bez świąt, IMAX, 4DX i ScreenX, bez łączenia z innymi zniżkami.',kiedy:'co środę, bez terminu',tydz:3,zr:'cinema-city.pl/kinowa-sroda',zrd:'2026-12-02'},
  {id:'disney-rok',t:'Disney+ Standard na rok z góry: 349,90 zł',ik:'movie',rodzaj:'alternatywa',odnawia:true,rez:'https://www.disneyplus.com/pl-pl',zysk:69.98,dni:365,dla:'Nowi i obecni subskrybenci.',war:'Płacisz raz 349,90 zł za 12 miesięcy zamiast 12 × 34,99 zł miesięcznie.',kiedy:'bez terminu (stała opcja cennika)',okr:'roku subskrypcji',zr:'disneyplus.com/pl-pl',zrd:'2026-12-02'}
 ];
@@ -1787,8 +1794,8 @@ const okresNormalny=s=>{s=String(s||'').trim();if(OKRES_N[s])return{m:OKRES_N[s]
 const okazjaNormalna=o=>{const on=okresNormalny(o.okres_normalny);if(!on)return null;const c=Math.round((o.cena||0)*100)/100,pm=o.dni&&!(o.mies>=1)?o.dni/30:(o.mies||(o.dni?o.dni/30:0)),n=pm/on.m,ni=Math.round(n),cala=ni>=1&&Math.abs(n-ni)<.05;
  const od=/^od\s/.test(o.potem||'')?'od ':'',pn=o.cena_normalna!=null?o.cena_normalna:o.s?num((OFERTY_START.find(x=>x[0]===o.s)||[])[4]||'0'):(cala?((o.zysk||0)+c)/ni:null);
  if(!(pn>0))return null;
- if(cala&&ni>1)return{zw:Math.round(pn*ni*100)/100,okres:o.okres||(on.m>=1?miesPL(ni*on.m):Math.round(ni*on.m*30)+' dni'),od,jeden:false};
- return{zw:Math.round(pn*100)/100,okres:on.l,od,jeden:true}};
+ if(cala&&ni>1)return{zw:Math.round(pn*ni*100)/100,okres:o.okres||(on.m>=1?miesPL(ni*on.m):Math.round(ni*on.m*30)+' dni'),od,jeden:false,n:ni};
+ return{zw:Math.round(pn*100)/100,okres:on.l,od,jeden:true,n:1}};   // n = ile okresów płatności zastępuje promocja (N278c: kalkulator promocja-start)
 const okazjaZdanie=(o,fmt)=>{fmt=typeof fmt==='function'?fmt:zk;const kz=v=>v>0?fmt(v):'0 zł';
  if(okazjaStart(o)){const c=Math.round((o.cena||0)*100)/100,N=okazjaNormalna(o);if(!N)return{a:'W promocji:',k:kz(c),b:'',v:c,zw:0,start:true,tekst:'W promocji '+kz(c)+'.'};
   const k=kz(c),nc=N.od+(N.jeden?zk(N.zw):kz(N.zw))+' za '+N.okres;   // jeden okres = cena z cennika co do grosza („22,99 zł”)
@@ -1799,7 +1806,8 @@ const okazjaZdanie=(o,fmt)=>{fmt=typeof fmt==='function'?fmt:zk;const kz=v=>v>0?
 const okazjaPotem=o=>o.potem?'Później '+o.potem+(o.odnawia===true?', odnawia się samo.':o.odnawia===false?', nie odnawia się samo.':/\.$/.test(o.potem)?'':'.'):'';
 const okazja=o=>{if(o.stan)return null;   // N261: wygasla / usunieta_przez_pawla – karta znika, wpis zostaje jako historia
  const s=o.s?OFERTY_START.find(x=>x[0]===o.s):null;if(o.s&&!s)return null;
- const m=s?num(s[3]):null,zysk=o.zysk!=null?o.zysk:Math.round((m*num(s[4])-num(s[2]))*100)/100;
+ const m=s?promoMies(s[3]):null,PN=s&&o.zysk==null?okazjaNormalna(Object.assign({},o,{mies:m,cena:num(s[2]),cena_normalna:num(s[4])})):null,
+  zysk=o.zysk!=null?o.zysk:Math.round(((PN?PN.n:m)*num(s[4])-num(s[2]))*100)/100;   // N278c: 14 dni = 1 miesiąc (22,99 zł), nie 0,47 × cena
  const mm=!o.dni&&s&&m>=1&&Math.round(m)===m?m:0;   // pełne miesiące = przypomnienie wg kalendarza
  return Object.assign({},o,{zysk,mm,dni:o.dni||(s?Math.round(m*30.4):30),do:o.do||(s&&s[9])||'',zr:o.zr||(s&&s[7])||'',zrd:o.zrd||(s&&s[8])||'',cena:s?num(s[2]):0,mies:m})};
 // N227: MOJE RACHUNKI (/moje-rachunki/) – co człowiek płaci co miesiąc i z czym to porównujemy. JEDNA liczba na pozycję.
