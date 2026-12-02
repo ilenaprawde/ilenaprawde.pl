@@ -195,6 +195,8 @@ function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date(
   const tytul = 'Darmowy kalkulator kosztów na Twoją stronę';
   const opis = `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')} do wklejenia na bloga lub portal za darmo: prąd, paliwo, zakupy, PIT. Bez reklam i ciasteczek, większość cen aktualizuje się sama.`;
   const PM = przykladMedia(I, sezon, dzis), prz = PM.glowny;
+  // N268b: żywy przykład = ten sam kod co do skopiowania (ramka + skrypt wysokości), tylko podpis bez ?z=osadz – kliknięcie na naszej
+  // stronie to nie wejście z obcej strony; ramka sama zdejmuje ?z=osadz, gdy Referer = ilenaprawde.pl (WYSOKOSC_JS niżej).
   const tytK = c => c.h1 || c.st || c.t;
   const pasuje = [prz, ...PM.reszta].map(c => `<li>${PM.temat(c.id) ? `<b>${esc(PM.temat(c.id))}</b> → ` : ''}<a href="${baza}/osadz/${c.id}/">${esc(c.haslo || c.krot)}</a></li>`).join('\n');
   const grupy = I.KATEGORIE.map((k, i) => ({ k, l: L.filter(c => c.cat === i) })).filter(g => g.l.length);
@@ -207,7 +209,11 @@ function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date(
 <li>Wklej kod w edytorze strony w trybie HTML (WordPress: blok „Własny HTML”). Wysokość ramki dopasuje się sama.</li>
 </ol>
 <h2 id="przyklad">Przykład ${/^Na /.test(PM.sezon) ? esc(PM.sezon.replace(/^Na /, 'na ')) : 'na teraz'}: ${esc(tytK(prz))}</h2>
-<p><a href="${baza}/osadz/${prz.id}/">Zobacz, jak wygląda w ramce →</a></p>
+<p class="dm-ram-pod">Tak wygląda kalkulator na Twojej stronie:</p>
+<div class="dm-ramka">
+${kod(prz).replace('?z=osadz', '')}
+</div>
+<p class="small dm-osobno"><a href="${baza}/osadz/${prz.id}/">otwórz osobno</a></p>
 <textarea id="kod-prz" class="kod" rows="5" readonly aria-label="Przykładowy kod do wklejenia">${esc(kod(prz))}</textarea>
 <button type="button" class="kopiuj" data-kod="kod-prz">Kopiuj kod</button>
 <h3 class="dm-pas">Pasuje do tekstów o…</h3>
@@ -264,11 +270,15 @@ ${[[4, 7], [4, 12], [8, 7], [8, 12], [12, 7], [12, 12]].map(([o, p]) => wiersz(o
 // ---------- /osadz/<id>/ – lekka strona do ramki ----------
 // Te same elementy co strona kalkulatora (nowy.js + app.js liczą tym samym wzorem), bez nagłówka, menu, stopki i obrazka;
 // licznik odwiedzin jak na całej stronie (przekazywany w `skrypty`) – liczy wczytanie strony, nie to, co ktoś wpisuje.
+// N268b: otwarta z naszej własnej strony (Referer ilenaprawde.pl – ramka na /dla-mediow/, „Podgląd”) → linki bez ?z=osadz,
+// żeby przejścia nie liczyły się jako wejścia z obcych stron (wyświetlenia z naszej domeny pomija też fabryka silnik/ruch_cf.py).
 // <base target="_blank"> – każdy link otwiera się w nowej karcie (nie w ramce na cudzej stronie).
 // Elementy wymagane przez app.js/nowy.js, których tu nie pokazujemy (paragon, „Udostępnij”), są w ukrytym bloku.
 const WYSOKOSC_JS = `<script>(function(){var p=window.parent;if(!p||p===window)return;var id=document.body.getAttribute('data-id'),m=document.querySelector('main'),o=0;
 function s(){var h=Math.ceil(m.getBoundingClientRect().bottom+window.scrollY)+12;if(Math.abs(h-o)>2){o=h;p.postMessage({ilenaprawde:'wysokosc',id:id,h:h},'*')}}
-if('ResizeObserver' in window)new ResizeObserver(s).observe(m);addEventListener('load',s);setTimeout(s,400)})()</script>`;
+if('ResizeObserver' in window)new ResizeObserver(s).observe(m);addEventListener('load',s);setTimeout(s,400)})()</script>
+<script>(function(){var r='';try{r=new URL(document.referrer).hostname}catch(e){}if(!/(^|\\.)ilenaprawde\\.pl$/.test(r))return;
+document.querySelectorAll('a[href*="?z=osadz"]').forEach(function(a){a.href=a.href.replace('?z=osadz','')})})()</script>`;
 function osadz({ c, PR, css, skrypty, dz, zrl }) {
   const t = c.h1 || c.st || c.t, kalkUrl = `${ORIGIN}/kalkulatory/${c.id}/`;
   return `<!doctype html>

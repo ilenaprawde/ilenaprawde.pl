@@ -897,3 +897,8 @@ html{scroll-padding-top:calc(var(--pmh) + 12px)}   /* kotwice, focus przy Tab i 
 @media (max-width:480px){.ix-tab td{white-space:normal;padding:7px 2px}.ix-tab td b{white-space:nowrap}.ix-tab{font-size:13.5px}}   /* N268: telefon – cena i jednostka mogą się złamać, bez przewijania w bok */
 .ix-s0{margin:0 0 8px!important}
 .dm-pas{margin:18px 0 4px;font-size:16px}.dm-pasuje a{font-weight:600}
+/* N268b: /dla-mediow/ – żywy przykład w ramce (ten sam kod, który kopiuje redakcja) */
+.dm-ram-pod{margin:10px 0 6px;font-weight:700}
+.dm-ramka{border:1px dashed var(--linia);border-radius:12px;padding:2px;max-width:660px;box-sizing:border-box}
+.dm-ramka iframe{display:block}.dm-ramka p{margin:6px 8px 4px}
+.dm-osobno{margin:4px 0 12px}
