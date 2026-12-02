@@ -767,8 +767,11 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
     }
     return txt + (cut || n > ok.length ? '…' : '');
   };
-  const listaKatGlowna = (wr = Math.ceil(KATEGORIE.length / 2)) => `<ul class="kat-lista" style="--wr:${wr}">${KATEGORIE.map((k, i) => `<li${i === wr - 1 ? ' class="kol-k"' : ''}><a class="kat-w ${k.dz}" href="${BAZA}${katUrl(k)}">${N214.ikona(k.ik, 'ico')}<span class="kat-t"><span class="kat-n"><b>${esc(k.nazwa)}</b> <small>${naListe(i).length}<span class="kat-s"> ${odm(naListe(i).length, 'kalkulator', 'kalkulatory', 'kalkulatorów')}</span></small></span><span class="kat-p kp-d">${esc(przykladyKat(i))}</span><span class="kat-p kp-m">${esc(przykladyKat(i, PRZ_TEL))}</span></span></a></li>`).join('')}</ul>`;
-  const siatkaKategorii = (bez = -1) => `<div class="kat-grid">${KATEGORIE.map((k, i) => i === bez ? '' : `<a class="kat-k ${k.dz}" href="${BAZA}${katUrl(k)}">${N214.ikona(k.ik, 'ico')}<b>${esc(k.nazwa)}</b><small>${ileKalk(naListe(i).length)}</small></a>`).join('')}</div>`;
+  // N263b: liczba kalkulatorów = sama szara cyfra przy prawej krawędzi (aria-hidden, wyrównana w jednej linii); czytnik ekranu słyszy „Prąd, 14 kalkulatorów” (.kat-s).
+  // bez = indeks bieżącej kategorii (blok „Inne kategorie” na /kategoria/<id>/ – ta sama lista bez niej).
+  const listaKatGlowna = (bez = -1) => { const lista = KATEGORIE.map((k, i) => i).filter(i => i !== bez), wr = Math.ceil(lista.length / 2);
+    return `<ul class="kat-lista" style="--wr:${wr}">${lista.map((i, j) => { const k = KATEGORIE[i], n = naListe(i).length;
+      return `<li${j === wr - 1 ? ' class="kol-k"' : ''}><a class="kat-w ${k.dz}" href="${BAZA}${katUrl(k)}">${N214.ikona(k.ik, 'ico')}<span class="kat-t"><span class="kat-n"><b>${esc(k.nazwa)}</b><span class="kat-s">, ${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')}</span></span><span class="kat-p kp-d">${esc(przykladyKat(i))}</span><span class="kat-p kp-m">${esc(przykladyKat(i, PRZ_TEL))}</span></span><span class="kat-ile" aria-hidden="true">${n}</span></a></li>`; }).join('')}</ul>`; };
   // indeks wyszukiwarki → szukaj_indeks.js (generowany; logika: szukaj.js, test: node test_szukaj.js)
   const SZ_IK = new Set(), szE = [];
   KATEGORIE.forEach((k, i) => { SZ_IK.add(k.ik); szE.push({ typ: 'kat', u: katUrl(k), h: k.nazwa, w: ileKalk(naListe(i).length), ik: k.ik, dz: k.dz, s: [k.slowa, k.zd, k.h1].join(' ') }); });
@@ -973,7 +976,7 @@ ${radaHtml}
 <section class="card faq" aria-labelledby="hf"><h2 id="hf">Pytania</h2>
 ${faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </section>
-<section class="card kat-sek" aria-labelledby="hi"><h2 id="hi">Inne kategorie</h2>${siatkaKategorii(i)}</section>
+<section class="card kat-sek" aria-labelledby="hi"><h2 id="hi">Inne kategorie</h2>${listaKatGlowna(i)}</section>
 ${stopkaN}
 </main>
 ${analityka}
