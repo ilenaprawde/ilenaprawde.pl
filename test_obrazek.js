@@ -205,7 +205,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   }));
   const okD = await p.evaluate(() => { const s = [...document.scripts].map(x => x.textContent).find(t => /var D=\[/.test(t)); return JSON.parse(/var D=(\[.*?\]),dz=/.exec(s)[1]); });
   if (!ok.length) bledy.push('okazje: brak ofert na stronie');
-  // N252: limit aktywnych ofert – ostrzeżenie > 15, błąd > 25; „Najlepsze teraz” = 3 pierwsze karty
+  // N252: limit aktywnych ofert – ostrzeżenie > 20, błąd > 25; „Najlepsze teraz” = 3 pierwsze karty
   { const N214 = require(path.join(KOR, 'strony_n214.js'));
     if (ok.length > N214.LIMIT_BLAD) bledy.push(`okazje: ${ok.length} aktywnych ofert (> ${N214.LIMIT_BLAD}) – zostaw najlepsze`);
     else if (ok.length > N214.LIMIT_UWAGA) console.log(`  UWAGA: okazje: ${ok.length} aktywnych ofert (> ${N214.LIMIT_UWAGA})`);

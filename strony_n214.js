@@ -46,7 +46,7 @@ function okazje(I, dzis) {
   return I.OKAZJE.map(I.okazja).filter(o => o && (!o.do || o.do >= dzis) && o.zysk > 0).sort(poKwocie);
 }
 // N252: „Najlepsze teraz” – 3 wyróżnione: pole wyr:true (w kolejności kwot), wolne miejsca = najwyższa kwota (remis → najbliższy termin); reszta niżej
-const WYR_ILE = 3, LIMIT_UWAGA = 15, LIMIT_BLAD = 25;   // aktywne oferty: test ostrzega > 15, błąd > 25
+const WYR_ILE = 3, LIMIT_UWAGA = 20, LIMIT_BLAD = 25;   // aktywne oferty: test ostrzega > 20 (= limit automatu, decyzja Pawła 2.12.2026), błąd > 25
 function wyroznione(OK) {
   const wyr = OK.filter(o => o.wyr).slice(0, WYR_ILE);
   OK.forEach(o => { if (wyr.length < WYR_ILE && !wyr.includes(o)) wyr.push(o); });
