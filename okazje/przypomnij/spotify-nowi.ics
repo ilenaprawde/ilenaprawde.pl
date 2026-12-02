@@ -6,9 +6,9 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:okazja-spotify-nowi-20261202@ilenaprawde.pl
 DTSTAMP:20261202T050000Z
-DTSTART:20270227T170000Z
-DTEND:20270227T171500Z
-SUMMARY:Za 3 dni koniec promocji – Spotify Premium: 3 miesiące za 0 zł
+DTSTART:20261230T170000Z
+DTEND:20261230T171500Z
+SUMMARY:Za 3 dni koniec promocji – Spotify Premium: 1 miesiąc za 0 zł
 DESCRIPTION:Później 26\,99 zł/mies.\, odnawia się samo.\nJeśli nie chc
  esz płacić dalej – zrezygnuj przed tą datą.\nRezygnacja i zarządzan
  ie: https://support.spotify.com/pl/article/cancel-premium/\nSzczegóły: i
@@ -16,7 +16,7 @@ DESCRIPTION:Później 26\,99 zł/mies.\, odnawia się samo.\nJeśli nie chc
 URL:https://ilenaprawde.pl/okazje/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Spotify Premium: 3 miesiące za 0 zł
+DESCRIPTION:Spotify Premium: 1 miesiąc za 0 zł
 TRIGGER:-PT0M
 END:VALARM
 END:VEVENT
