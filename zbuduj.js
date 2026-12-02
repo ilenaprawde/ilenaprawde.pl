@@ -1175,25 +1175,26 @@ ${analityka}
     OK.forEach(o => { const f = `okazje/przypomnij/${o.id}.ics`, t = N214.ICS.icsTekst(icsO(o), dzisB, icsTeraz); zostaw.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
     fs.readdirSync('okazje/przypomnij').forEach(n => { const f = 'okazje/przypomnij/' + n; if (!zostaw.has(f)) fs.rmSync(f); });   // oferty po terminie – bez przypomnienia
     const zrodlo = o => { const u = /^https?:/.test(o.zr) ? o.zr : 'https://' + o.zr; const t = o.zr.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); return `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)}</a>`; };
+    const DNI_TYG = ['', 'najbliższy poniedziałek', 'najbliższy wtorek', 'najbliższa środa', 'najbliższy czwartek', 'najbliższy piątek', 'najbliższa sobota', 'najbliższa niedziela'];   // N261: oferta stała w dany dzień (tydz)
     const karta = (o, wyr) => {
       const op = ODCINKI.find(x => x.nr === o.nr), film = op && opubB(op) ? `<a class="rk-f" href="https://youtube.com/shorts/${op.yt}" target="_blank" rel="noopener">${N214.ikona('play', 'tik m')}Film #${o.nr}</a>` : '';
-      const przyp = N214.ICS.icsDzien(dzisB, o.dni, o.mm, o.termin && o.do);
+      const przyp = N214.ICS.icsDzien(dzisB, o.dni, o.mm, o.termin && o.do, o.tydz);
       const z = I.okazjaZdanie(o, N214.kwota), po = I.okazjaPotem(o);
-      return `<article class="card ok${wyr ? ' ok-wyr' : ''}" data-do="${o.do || ''}" data-id="${o.id}" data-dni="${o.dni}" data-mm="${o.mm || 0}" data-rodzaj="${o.rodzaj}"${o.termin ? ` data-termin="${o.do}"` : ''}>
+      return `<article class="card ok${wyr ? ' ok-wyr' : ''}" data-do="${o.do || ''}" data-id="${o.id}" data-dni="${o.dni}" data-mm="${o.mm || 0}" data-rodzaj="${o.rodzaj}"${o.termin ? ` data-termin="${o.do}"` : ''}${o.tydz ? ` data-tydz="${o.tydz}"` : ''}>
  <div class="rk-g">${N214.ikona(o.ik, 'tik rk-i')}<div class="rk-tt"><h2 class="rk-t">${esc(o.t)}</h2><p class="rk-kw ok-zd" data-zd="${esc(z.tekst)}">${z.a ? esc(z.a) + ' ' : ''}<b>${z.k}</b>${z.start ? ` <span class="ok-nc">${esc(z.b)}</span>` : z.b ? ' ' + esc(z.b) : '.'}</p>${po ? `<p class="rk-p ok-po">${esc(po)}</p>` : ''}</div></div>
  <p class="ok-w"><b>Dla kogo:</b> ${esc(o.dla)}</p>
- <p class="ok-w"><b>Do kiedy:</b> ${o.do ? N214.dataPL(o.do) : 'strona nie podaje terminu'}</p>
+ <p class="ok-w"><b>Do kiedy:</b> ${o.do ? N214.dataPL(o.do) : esc(o.kiedy || 'strona nie podaje terminu')}</p>
  ${o.war ? `<p class="ok-w"><b>Warunek:</b> ${esc(o.war)}</p>` : ''}
  <p class="rk-p">Źródło: ${zrodlo(o)}, sprawdzone ${N214.dataPL(o.zrd)}.</p>
  <div class="ok-b"><a class="cta ok-ics" href="/okazje/przypomnij/${o.id}.ics" download="${o.id}.ics" data-t="${esc(o.t)}">${N214.ikona('bell', 'tik m')}Ustaw przypomnienie</a>${udostepnij('class="obr ok-obr"', 'class="zap-obr ok-zap"')}<p class="msg ok-msg" role="status"></p></div>
- <p class="rk-p ok-pd" data-dzis="${dzisB}">${o.termin ? `Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, przed terminem wpłaty.` : `Zaczniesz dziś? Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, 3 dni przed końcem ${o.cena > 0 ? 'okresu promocyjnego' : 'darmowego okresu'}.`}</p>
+ <p class="rk-p ok-pd" data-dzis="${dzisB}">${o.tydz ? `Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)} (${DNI_TYG[o.tydz]}).` : o.termin ? `Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, przed terminem wpłaty.` : `Zaczniesz dziś? Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, 3 dni przed końcem ${o.okr || (o.cena > 0 ? 'okresu promocyjnego' : 'darmowego okresu')}.`}</p>
  <p class="rk-l">${o.k ? `<a href="${BAZA}/kalkulatory/${o.k}/">${N214.ikona('calculator', 'tik m')}Kalkulator</a>` : ''}${film}</p>
 </article>`;
     };
     const tytul = 'Dobre okazje teraz – sprawdzone oferty | Ile Naprawdę';
     const opis = 'Dobre okazje teraz: jak taniej mieć to, z czego korzystasz na co dzień, ile kosztuje potem i do kiedy. Sprawdzone u źródła, bez prowizji.';
     // N233: zysk, dla – obrazek; N252b: za · kk · zb – zdanie z kwotą na obrazku (kk = duża kwota tekstem jak na karcie; przy ofercie na start cena w promocji), po/odn/rez – opis wydarzenia w kalendarzu
-    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0, zysk: o.zysk, dla: o.dla || '', rodzaj: o.rodzaj, za: I.okazjaZdanie(o, N214.kwota).a, kk: I.okazjaZdanie(o, N214.kwota).k, zb: I.okazjaZdanie(o, N214.kwota).b, po: I.okazjaPotem(o), odn: o.odnawia === false ? false : (o.odnawia === true ? true : null), rez: o.rez || '' })));
+    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0, zysk: o.zysk, dla: o.dla || '', kiedy: o.do ? '' : (o.kiedy || ''), tydz: o.tydz || 0, okr: o.okr || '', war: o.war || '', rodzaj: o.rodzaj, za: I.okazjaZdanie(o, N214.kwota).a, kk: I.okazjaZdanie(o, N214.kwota).k, zb: I.okazjaZdanie(o, N214.kwota).b, po: I.okazjaPotem(o), odn: o.odnawia === false ? false : (o.odnawia === true ? true : null), rez: o.rez || '' })));
     const { wyr: WYR, reszta: RESZTA } = N214.wyroznione(OK);
     zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/' })) + `
 <body class="dz-abonamenty okpage" data-baza="${BAZA}">
@@ -1203,16 +1204,16 @@ ${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA, menu: 'oka' })}
 <p class="pyt ok-nota">Okazje wybieramy sami. Nie dostajemy prowizji. Każdą ofertę sprawdzamy u źródła.</p></section>
 ${WYR.length ? `<h2 class="ok-sek" id="ok-naj">Najlepsze teraz</h2>\n${WYR.map(o => karta(o, true)).join('\n')}` : ''}
 ${RESZTA.length ? `<h2 class="ok-sek" id="ok-inne">Pozostałe okazje</h2>\n${RESZTA.map(o => karta(o, false)).join('\n')}` : ''}
-<section class="card" id="ok-0"${OK.length ? ' hidden' : ''}><p class="pyt">Teraz nie mamy sprawdzonej okazji. Nowe dodajemy w piątki.</p></section>
+<section class="card" id="ok-0"${OK.length ? ' hidden' : ''}><p class="pyt">Teraz nie mamy sprawdzonej okazji. Nowe dodajemy, gdy tylko je sprawdzimy u źródła.</p></section>
 <section class="card" aria-labelledby="hcp"><h2 id="hcp">Promocje sprawdzane codziennie</h2><div class="kt-grid">${STR.filter(x => x.dzial === 'okazje').map(kafelekStrony).join('')}</div></section>
-<section class="card"><p class="pyt rk-st">Pokazujemy, jak taniej mieć to, czego ludzie potrzebują albo chcą na co dzień – i uczciwie mówimy, ile to będzie kosztować potem. Nowe okazje dodajemy po sprawdzeniu u źródła, najczęściej w piątki, razem z filmem z serii „Dobra okazja”. Oferta po terminie sama znika. Przy ofertach na start pokazujemy cenę w promocji i normalną cenę za ten sam okres, a pod nimi – ile zapłacisz później. Bez linków partnerskich. Warunki mogą się zmienić – przed zapisem sprawdź na stronie usługi. To nie jest porada.</p></section>
+<section class="card"><p class="pyt rk-st">Pokazujemy, jak taniej mieć to, czego ludzie potrzebują albo chcą na co dzień – i uczciwie mówimy, ile to będzie kosztować potem. Każdą ofertę codziennie sprawdzamy na stronie firmy: gdy się zmieni – poprawiamy kartę, gdy zniknie albo minie termin – usuwamy ją. Nowe okazje dodajemy po dwóch zgodnych sprawdzeniach u źródła. Przy ofertach na start pokazujemy cenę w promocji i normalną cenę za ten sam okres, a pod nimi – ile zapłacisz później. Bez linków partnerskich. Warunki mogą się zmienić – przed zapisem sprawdź na stronie usługi. To nie jest porada.</p></section>
 ${stopkaN}
 </main>
 <script>(function(){${N214.ICS_JS}
 var D=${DANE_ICS.replace(/</g, '\\u003c')},dz=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date()),n=0;
 var pd=function(s){return s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4)};
 document.querySelectorAll('.ok').forEach(function(a){var d=a.dataset.do;if(d&&d<dz){a.hidden=true;return}n++;
- var p=a.querySelector('.ok-pd');if(p&&p.dataset.dzis!==dz)p.textContent=p.textContent.replace(/\\d{2}\\.\\d{2}\\.\\d{4}/,pd(icsDzien(dz,+a.dataset.dni,+a.dataset.mm,a.dataset.termin)));
+ var p=a.querySelector('.ok-pd');if(p&&p.dataset.dzis!==dz)p.textContent=p.textContent.replace(/\\d{2}\\.\\d{2}\\.\\d{4}/,pd(icsDzien(dz,+a.dataset.dni,+a.dataset.mm,a.dataset.termin,+a.dataset.tydz||0)));
  var b=a.querySelector('.ok-ics');if(b)b.addEventListener('click',function(e){if(p&&p.dataset.dzis===dz)return;var o=D.filter(function(x){return x.id===a.dataset.id})[0];if(!o)return;e.preventDefault();
   var u=URL.createObjectURL(new Blob([icsTekst(o,dz,new Date())],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download=o.id+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)})});
 var z=document.getElementById('ok-0');if(z)z.hidden=n>0;

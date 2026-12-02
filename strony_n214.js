@@ -52,17 +52,17 @@ function wyroznione(OK) {
   OK.forEach(o => { if (wyr.length < WYR_ILE && !wyr.includes(o)) wyr.push(o); });
   return { wyr, reszta: OK.filter(o => !wyr.includes(o)) };
 }
-// data przypomnienia: dziś + długość okresu − 3 dni (RRRR-MM-DD); w JS strony ta sama funkcja (ICS_JS)
-const ICS_JS = `function icsDzien(dzis,dni,mm,termin){var t=new Date(dzis+'T12:00:00Z');if(termin){var x=new Date(termin+'T12:00:00Z');x.setUTCDate(x.getUTCDate()-3);t.setUTCDate(t.getUTCDate()+1);return(x>t?x:t).toISOString().slice(0,10)}if(mm>0){var d=t.getUTCDate();t.setUTCDate(1);t.setUTCMonth(t.getUTCMonth()+mm);t.setUTCDate(Math.min(d,new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate()));t.setUTCDate(t.getUTCDate()-3)}else t.setUTCDate(t.getUTCDate()+Math.max(1,dni-3));return t.toISOString().slice(0,10)}
-function icsTekst(o,dzis,teraz){var dz=icsDzien(dzis,o.dni,o.mm,o.termin&&o.do),y=+dz.slice(0,4),m=+dz.slice(5,7),d=+dz.slice(8,10);
+// data przypomnienia: dziś + długość okresu − 3 dni (RRRR-MM-DD); N261: tydz (1–7, dzień tygodnia) = oferta stała w ten dzień → najbliższy taki dzień po dziś; w JS strony ta sama funkcja (ICS_JS)
+const ICS_JS = `function icsDzien(dzis,dni,mm,termin,tydz){var t=new Date(dzis+'T12:00:00Z');if(tydz>0){do{t.setUTCDate(t.getUTCDate()+1)}while((t.getUTCDay()||7)!==tydz);return t.toISOString().slice(0,10)}if(termin){var x=new Date(termin+'T12:00:00Z');x.setUTCDate(x.getUTCDate()-3);t.setUTCDate(t.getUTCDate()+1);return(x>t?x:t).toISOString().slice(0,10)}if(mm>0){var d=t.getUTCDate();t.setUTCDate(1);t.setUTCMonth(t.getUTCMonth()+mm);t.setUTCDate(Math.min(d,new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate()));t.setUTCDate(t.getUTCDate()-3)}else t.setUTCDate(t.getUTCDate()+Math.max(1,dni-3));return t.toISOString().slice(0,10)}
+function icsTekst(o,dzis,teraz){var dz=icsDzien(dzis,o.dni,o.mm,o.termin&&o.do,o.tydz),y=+dz.slice(0,4),m=+dz.slice(5,7),d=+dz.slice(8,10);
 var h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',hour:'2-digit',hourCycle:'h23'}).format(new Date(Date.UTC(y,m-1,d,12)))-12;
 var p=function(n){return(n<10?'0':'')+n},st=new Date(Date.UTC(y,m-1,d,18-h,0,0)),en=new Date(st.getTime()+9e5),f=function(x){return x.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'};
 var e=function(s){return String(s).replace(/\\\\/g,'\\\\\\\\').replace(/;/g,'\\\\;').replace(/,/g,'\\\\,').replace(/\\n/g,'\\\\n')};
 var zw=function(l){var b=new TextEncoder(),w=[],cur='',n=0;for(var ch of l){var k=b.encode(ch).length;if(n+k>(w.length?74:75)){w.push(cur);cur='';n=0}cur+=ch;n+=k}w.push(cur);return w.join('\\r\\n ')};
 var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ile Naprawde//Dobre okazje//PL','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
 'UID:okazja-'+o.id+'-'+dzis.replace(/-/g,'')+'@ilenaprawde.pl','DTSTAMP:'+f(teraz),'DTSTART:'+f(st),'DTEND:'+f(en),
-'SUMMARY:'+e((o.termin?'Zbliża się termin – ':'Za 3 dni koniec promocji – ')+o.t),
-'DESCRIPTION:'+e((o.termin?['Ostatnie dni, żeby skorzystać.']:[o.po||'',o.odn===false?'':'Jeśli nie chcesz płacić dalej – zrezygnuj przed tą datą.',o.rez?'Rezygnacja i zarządzanie: '+o.rez:'']).filter(Boolean).concat('Szczegóły: ilenaprawde.pl/okazje/').join('\\n')),
+'SUMMARY:'+e((o.tydz?'Przypomnienie – ':o.termin?'Zbliża się termin – ':'Za 3 dni koniec '+(o.okr||'promocji')+' – ')+o.t),
+'DESCRIPTION:'+e((o.tydz?[o.war||'']:o.termin?['Ostatnie dni, żeby skorzystać.']:[o.po||'',o.odn===false?'':'Jeśli nie chcesz płacić dalej – zrezygnuj przed tą datą.',o.rez?'Rezygnacja i zarządzanie: '+o.rez:'']).filter(Boolean).concat('Szczegóły: ilenaprawde.pl/okazje/').join('\\n')),
 'URL:https://ilenaprawde.pl/okazje/','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(o.t),'TRIGGER:-PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
 return L.map(zw).join('\\r\\n')+'\\r\\n'}`;
 const ICS = new Function(ICS_JS + '; return { icsDzien, icsTekst };')();

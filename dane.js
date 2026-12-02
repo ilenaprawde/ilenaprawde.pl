@@ -1638,6 +1638,11 @@ const wynikDzis=o=>{const d=DZIS[o.nr],c=KALK.find(k=>k.id===o.id);if(!d||!c)ret
 //   okres (opcjonalnie, np. '1 miesiąc'; brak = z OFERTY_START albo z dni), potem (cena po promocji tekstem, np. '26,99 zł/mies.'; puste = nie pokazujemy),
 //   odnawia (true / false / brak = strona nie mówi), rez (oficjalna strona rezygnacji / zarządzania subskrypcją – do pliku .ics), wyr:true = „Najlepsze teraz” (max 3).
 //   Brak danych na oficjalnej stronie = pole puste (nie zmyślamy).
+// N261 (2.12.2026): okazje utrzymuje AUTOMAT (fabryka: silnik/okazje.py w workflow ceny_dzis, kontrola każdej karty w silnik/okazje.json) – codziennie sprawdza
+//   oficjalną stronę, poprawia zmienione kwoty (zrd = data sprawdzenia), usuwa wygasłe i dodaje nowe (max 2 dziennie; Paweł ma weto przyciskiem „❌ Usuń”).
+//   stan: 'wygasla' | 'usunieta_przez_pawla' + stan_od (data) + stan_powod – karta znika ze strony, wiersz zostaje jako historia; auto = data dodania przez automat.
+//   Oferty stałe (bez daty końca): kiedy = tekst „Do kiedy” na karcie i obrazku (np. 'co środę, bez terminu'); tydz = dzień tygodnia oferty (1–7) – przypomnienie na najbliższy taki dzień;
+//   okr = czego koniec przypomina kalendarz (dopełniacz, np. 'roku subskrypcji'; domyślnie okres promocyjny / darmowy).
 const OKAZJE=[
  {id:'spotify-nowi',s:'spotify-nowi',t:'Spotify Premium: 1 miesiąc za 0 zł',ik:'music',rodzaj:'bezplatny',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Nowi użytkownicy.',nr:28,k:'promocja-start'},
  {id:'tmobile-karta',t:'T-Mobile na kartę: pierwszy miesiąc za 0 zł',ik:'device-sim',rodzaj:'bezplatny',okres:'pierwszy miesiąc',potem:'35 zł co 30 dni',odnawia:true,rez:'https://www.t-mobile.pl/aplikacja',zysk:35,dni:30,dla:'Nowi użytkownicy.',war:'Starter 5 zł i doładowanie min. 10 zł w ciągu 30 dni (zostaje na koncie).',zr:'t-mobile.pl/na-karte',zrd:'2026-12-02',nr:39,k:'abonament'},
@@ -1646,7 +1651,8 @@ const OKAZJE=[
  {id:'empik-go',s:'empik-go-flex',t:'Empik Go Flex: 4 miesiące po 14,99 zł',ik:'headphones',rodzaj:'zakup',potem:'24,99 zł/mies.',dla:'Nowi użytkownicy.',k:'promocja-start'},
  {id:'apple-music',s:'apple-music',t:'Apple Music: 1 miesiąc za 0 zł',ik:'music',rodzaj:'bezplatny',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.apple.com/pl-pl/118428',dla:'Nowi użytkownicy.',k:'promocja-start'},
  {id:'spotify-student',s:'spotify-student',t:'Spotify dla studentów: 1 miesiąc za 0 zł',ik:'school',rodzaj:'bezplatny',potem:'14,49 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Studenci bez Premium.',k:'promocja-start'},
- {id:'bookbeat',s:'bookbeat',t:'BookBeat: 14 dni za 0 zł',ik:'headphones',rodzaj:'bezplatny',potem:'od 22,99 zł/mies.',odnawia:true,dni:14,dla:'Nowi albo po 6 mies. przerwy.',k:'promocja-start'}
+ {id:'bookbeat',s:'bookbeat',t:'BookBeat: 14 dni za 0 zł',ik:'headphones',rodzaj:'bezplatny',potem:'od 22,99 zł/mies.',odnawia:true,dni:14,dla:'Nowi albo po 6 mies. przerwy.',k:'promocja-start'},
+ {id:'cinema-city-sroda',t:'Cinema City – Kinowa Środa: bilet 2D za 20,90 zł',ik:'ticket',rodzaj:'zakup',zysk:15,dla:'Każdy widz.',war:'Kino Warszawa Arkadia, bilet 2D: 20,90 zł w środę zamiast 35,90 zł – bez świąt, IMAX, 4DX i ScreenX, bez łączenia z innymi zniżkami.',kiedy:'co środę, bez terminu',tydz:3,zr:'cinema-city.pl/kinowa-sroda',zrd:'2026-12-02'}
 ];
 // N252b: rodzaj → zdanie z kwotą (karta /okazje/, obrazek „Udostępnij”, tygodnik na stronie, piątkowy post FB, „Na stronie znajdziesz…”).
 //   Bezpłatny okres / tańszy zakup na start (oferta z okresem promocji) – dwie linijki: „W promocji: 0 zł” (duża kwota = cena promocyjna za cały okres)
@@ -1663,7 +1669,8 @@ const okazjaZdanie=(o,fmt)=>{fmt=typeof fmt==='function'?fmt:zk;const kz=v=>v>0?
  if(b){const k=fmt(o.zysk);return{a:'',k,b,v:o.zysk,start:false,tekst:k+' '+b}}return null};
 // N252: jedna spokojna linijka pod kwotą: „Później 26,99 zł/mies., odnawia się samo.” (bez straszenia; w filmach bez zmian – N207c)
 const okazjaPotem=o=>o.potem?'Później '+o.potem+(o.odnawia===true?', odnawia się samo.':o.odnawia===false?', nie odnawia się samo.':/\.$/.test(o.potem)?'':'.'):'';
-const okazja=o=>{const s=o.s?OFERTY_START.find(x=>x[0]===o.s):null;if(o.s&&!s)return null;
+const okazja=o=>{if(o.stan)return null;   // N261: wygasla / usunieta_przez_pawla – karta znika, wpis zostaje jako historia
+ const s=o.s?OFERTY_START.find(x=>x[0]===o.s):null;if(o.s&&!s)return null;
  const m=s?num(s[3]):null,zysk=o.zysk!=null?o.zysk:Math.round((m*num(s[4])-num(s[2]))*100)/100;
  const mm=!o.dni&&s&&m>=1&&Math.round(m)===m?m:0;   // pełne miesiące = przypomnienie wg kalendarza
  return Object.assign({},o,{zysk,mm,dni:o.dni||(s?Math.round(m*30.4):30),do:o.do||(s&&s[9])||'',zr:o.zr||(s&&s[7])||'',zrd:o.zrd||(s&&s[8])||'',cena:s?num(s[2]):0,mies:m})};
@@ -1736,7 +1743,7 @@ const RACHUNKI=[
   rada:'Karnet opłaca się od {n} w miesiącu.',war:'Jedno wejście bez karnetu kosztuje {e} ({gdzie}). Chodzisz rzadziej? Pojedyncze wejścia wyjdą taniej.'},
  {id:'rtv',ik:'device-tv',n:'Abonament RTV',pyt:'Ile płacisz za abonament RTV miesięcznie?',pod:'Telewizor: {tv}, samo radio: {radio}.',co:'płacenie co miesiąc czy za cały rok z góry',k:'abonament-rtv',
   prz:()=>({x:wrs(licz(kalk_('abonament-rtv')).r,/^Co miesiąc/)/12,t:'telewizor albo telewizor i radio'}),
-  m:C=>{const c=kalk_('abonament-rtv'),r=licz(c).r,m=wrs(r,/^Co miesiąc/),o=OKAZJE.find(x=>x.id==='rtv-rok');return m>0&&r.sv>0&&o&&{typ:'proc',p:r.sv/m,do:o.do,s:{pp:f1(r.sv/m*100),rok:o.do.slice(0,4),do:o.do.slice(8,10)+'.'+o.do.slice(5,7)+'.'+o.do.slice(0,4),tv:C.zl(m/12),radio:C.zl(wrs(licz(c,{o:'2'}).r,/^Co miesiąc/)/12)}}},
+  m:C=>{const c=kalk_('abonament-rtv'),r=licz(c).r,m=wrs(r,/^Co miesiąc/),o=OKAZJE.find(x=>x.id==='rtv-rok'&&!x.stan);return m>0&&r.sv>0&&o&&{typ:'proc',p:r.sv/m,do:o.do,s:{pp:f1(r.sv/m*100),rok:o.do.slice(0,4),do:o.do.slice(8,10)+'.'+o.do.slice(5,7)+'.'+o.do.slice(0,4),tv:C.zl(m/12),radio:C.zl(wrs(licz(c,{o:'2'}).r,/^Co miesiąc/)/12)}}},
   spr:()=>licz(kalk_('abonament-rtv')).r.sv,
   rada:'Zapłać za cały {rok} rok z góry – wychodzi {pp}% taniej.',war:'Wpłata do {do}. Później zniżka jest mniejsza.'}
 ];

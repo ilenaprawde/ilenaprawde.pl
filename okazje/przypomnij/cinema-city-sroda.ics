@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Dobre okazje//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:okazja-cinema-city-sroda-20261202@ilenaprawde.pl
+DTSTAMP:20261202T050000Z
+DTSTART:20261209T170000Z
+DTEND:20261209T171500Z
+SUMMARY:Przypomnienie – Cinema City – Kinowa Środa: bilet 2D za 20\,90
+  zł
+DESCRIPTION:Kino Warszawa Arkadia\, bilet 2D: 20\,90 zł w środę zamiast 
+ 35\,90 zł – bez świąt\, IMAX\, 4DX i ScreenX\, bez łączenia z innym
+ i zniżkami.\nSzczegóły: ilenaprawde.pl/okazje/
+URL:https://ilenaprawde.pl/okazje/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cinema City – Kinowa Środa: bilet 2D za 20\,90 zł
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
