@@ -144,6 +144,7 @@ const linijkaZrodla = (c, ctx, baza = '') => { const z = zrodloKalk(c, ctx);
   return `<p class="zrl" id="zrl">${z.tekst}${z.data ? ` · stan na ${z.data}` : ''} · <a href="${baza}/jak-liczymy/">Jak liczymy →</a></p>`; };
 
 // ---------- kod do wklejenia (ten sam na stronie kalkulatora i na /dla-mediow/) ----------
+const WYS_WYC = 360;   // N268c: wysokość wycinka-przykładu na /dla-mediow/ (kwota wyniku = ostatnia widoczna linia, 375 i 1280 px)
 const WYS = 640;   // wysokość startowa ramki – skrypt z kodu dopasowuje ją do treści
 const kod = c => `<iframe src="${ORIGIN}/osadz/${c.id}/" title="${esc(c.h1 || c.st || c.t)} – kalkulator ilenaprawde.pl" data-ile="${c.id}" style="width:100%;max-width:640px;height:${WYS}px;border:0" loading="lazy"></iframe>
 <p style="font-size:14px">Kalkulator: <a href="${ORIGIN}/kalkulatory/${c.id}/?z=osadz">${esc(c.h1 || c.st || c.t)} – ilenaprawde.pl</a></p>
@@ -195,8 +196,9 @@ function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date(
   const tytul = 'Darmowy kalkulator kosztów na Twoją stronę';
   const opis = `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')} do wklejenia na bloga lub portal za darmo: prąd, paliwo, zakupy, PIT. Bez reklam i ciasteczek, większość cen aktualizuje się sama.`;
   const PM = przykladMedia(I, sezon, dzis), prz = PM.glowny;
-  // N268b: żywy przykład = ten sam kod co do skopiowania (ramka + skrypt wysokości), tylko podpis bez ?z=osadz – kliknięcie na naszej
-  // stronie to nie wejście z obcej strony; ramka sama zdejmuje ?z=osadz, gdy Referer = ilenaprawde.pl (WYSOKOSC_JS niżej).
+  // N268b/N268c: żywy przykład = niski wycinek (stała wysokość WYS_WYC: pytanie, pola i kwota wyniku), bez data-ile i bez skryptu
+  // wysokości – ramka na NASZEJ stronie się nie rozciąga (kod do skopiowania dla redakcji bez zmian: u nich wysokość dopasowuje się sama).
+  // Na dole wygaszenie + „Zobacz cały kalkulator →” (/osadz/<id>/). Ramka sama zdejmuje ?z=osadz, gdy Referer = ilenaprawde.pl.
   const tytK = c => c.h1 || c.st || c.t;
   const pasuje = [prz, ...PM.reszta].map(c => `<li>${PM.temat(c.id) ? `<b>${esc(PM.temat(c.id))}</b> → ` : ''}<a href="${baza}/osadz/${c.id}/">${esc(c.haslo || c.krot)}</a></li>`).join('\n');
   const grupy = I.KATEGORIE.map((k, i) => ({ k, l: L.filter(c => c.cat === i) })).filter(g => g.l.length);
@@ -210,10 +212,10 @@ function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date(
 </ol>
 <h2 id="przyklad">Przykład ${/^Na /.test(PM.sezon) ? esc(PM.sezon.replace(/^Na /, 'na ')) : 'na teraz'}: ${esc(tytK(prz))}</h2>
 <p class="dm-ram-pod">Tak wygląda kalkulator na Twojej stronie:</p>
-<div class="dm-ramka">
-${kod(prz).replace('?z=osadz', '')}
+<div class="dm-ramka dm-wycinek">
+<div class="dm-okno"><iframe src="${ORIGIN}/osadz/${prz.id}/" title="${esc(tytK(prz))} – przykład kalkulatora" style="width:100%;height:${WYS_WYC}px;border:0" scrolling="no" loading="lazy"></iframe></div>
+<a class="dm-caly" href="${baza}/osadz/${prz.id}/">Zobacz cały kalkulator →</a>
 </div>
-<p class="small dm-osobno"><a href="${baza}/osadz/${prz.id}/">otwórz osobno</a></p>
 <textarea id="kod-prz" class="kod" rows="5" readonly aria-label="Przykładowy kod do wklejenia">${esc(kod(prz))}</textarea>
 <button type="button" class="kopiuj" data-kod="kod-prz">Kopiuj kod</button>
 <h3 class="dm-pas">Pasuje do tekstów o…</h3>

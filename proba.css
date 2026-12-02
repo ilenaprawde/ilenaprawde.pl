@@ -911,5 +911,4 @@ html{scroll-padding-top:calc(var(--pmh) + 12px)}   /* kotwice, focus przy Tab i 
 /* N268b: /dla-mediow/ – żywy przykład w ramce (ten sam kod, który kopiuje redakcja) */
 .dm-ram-pod{margin:10px 0 6px;font-weight:700}
 .dm-ramka{border:1px dashed var(--linia);border-radius:12px;padding:2px;max-width:660px;box-sizing:border-box}
-.dm-ramka iframe{display:block}.dm-ramka p{margin:6px 8px 4px}
-.dm-osobno{margin:4px 0 12px}
+.dm-ramka iframe{display:block}.dm-okno{position:relative;overflow:hidden}.dm-okno::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}.dm-caly{display:block;text-align:center;font-weight:600;margin:6px 8px 8px}
