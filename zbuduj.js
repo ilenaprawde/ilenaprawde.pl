@@ -1200,7 +1200,7 @@ ${analityka}
   {
     const I = window.ILE, dzisB = dataPL(Date.now()), OK = N214.okazje(I, dzisB);
     OK.forEach(o => { if (!I.OK_RODZAJE[o.rodzaj]) throw new Error(`okazje: ${o.id} – brak pola rodzaj (${Object.keys(I.OK_RODZAJE).join(' | ')}) w OKAZJE (dane.js)`);
-      const z = I.okazjaZdanie(o, N214.kwota); if (!z || !(z.start ? z.zw > 0 && z.v >= 0 : z.v > 0) || /\bNaN\b|undefined/.test(z.tekst)) throw new Error(`okazje: ${o.id} – nie da się ułożyć zdania z kwotą („${z && z.tekst}”) – sprawdź okres, cenę i zysk w OKAZJE / OFERTY_START`); });
+      const z = I.okazjaZdanie(o, N214.kwota); if (!z || !(z.start ? z.zw > 0 && z.v >= 0 : z.v > 0) || /\bNaN\b|undefined/.test(z.tekst)) throw new Error(`okazje: ${o.id} – nie da się ułożyć zdania z kwotą („${z && z.tekst}”) – sprawdź okres, cenę i zysk w OKAZJE / OFERTY_START${z && z.start && !z.zw ? '; oferta na start wymaga okres_normalny (najkrótszy okres do kupienia w normalnej cenie: miesiąc / 30 dni / rok – N278b), a przy promocji krótszej niż ten okres bez OFERTY_START także cena_normalna' : ''}`); });
     if (OK.length > N214.LIMIT_UWAGA) console.log(`UWAGA: okazje: ${OK.length} aktywnych ofert (> ${N214.LIMIT_UWAGA}) – zostaw najlepsze, test_obrazek przerywa powyżej ${N214.LIMIT_BLAD}`);
     const icsO = o => Object.assign({}, o, { po: I.okazjaPotem(o), odn: o.odnawia, rez: o.rez || '' });   // N252: opis wydarzenia – cena po promocji, rezygnacja
     fs.mkdirSync('okazje/przypomnij', { recursive: true });
@@ -1224,7 +1224,7 @@ ${analityka}
  <div class="rk-r"><h3 class="rk-h"><button type="button" class="rk-x" aria-expanded="false" aria-controls="od-${o.id}"><span class="ok-nm"><span class="rk-t">${esc(nm)}</span>${tk ? `<small class="ok-do">${tk}</small>` : ''}</span><span class="rk-kw"><b>${z.k}</b><small>${esc(krotkaK(z))}</small></span><span class="rk-sz" aria-hidden="true"></span></button></h3></div>
  <div class="rk-d" id="od-${o.id}">
  ${nm !== o.t ? `<p class="ok-pe">${esc(o.t)}</p>` : ''}
- <p class="ok-zd" data-zd="${esc(z.tekst)}">${z.a ? esc(z.a) + ' ' : ''}<b>${z.k}</b>${z.start ? ` <span class="ok-nc">${esc(z.b)}</span>` : z.b ? ' ' + esc(z.b) : '.'}</p>${po ? `<p class="rk-p ok-po">${esc(po)}</p>` : ''}
+ <p class="ok-zd" data-zd="${esc(z.tekst)}">${z.a ? esc(z.a) + ' ' : ''}<b>${z.k}</b>${z.start ? '' : z.b ? ' ' + esc(z.b) : '.'}</p>${z.start && z.b ? `<p class="ok-nc">${esc(z.b)}</p>` : ''}${po ? `<p class="rk-p ok-po">${esc(po)}</p>` : ''}
  <p class="ok-w"><b>Dla kogo:</b> ${esc(o.dla)}</p>
  <p class="ok-w"><b>Do kiedy:</b> ${o.do ? N214.dataPL(o.do) : esc(o.kiedy || 'strona nie podaje terminu')}</p>
  ${o.war ? `<p class="ok-w"><b>Warunek:</b> ${esc(o.war)}</p>` : ''}

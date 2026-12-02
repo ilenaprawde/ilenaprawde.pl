@@ -1750,20 +1750,22 @@ const wynikDzis=o=>{const d=DZIS[o.nr],c=KALK.find(k=>k.id===o.id);if(!d||!c)ret
 //   okres (opcjonalnie, np. '1 miesiąc'; brak = z OFERTY_START albo z dni), potem (cena po promocji tekstem, np. '26,99 zł/mies.'; puste = nie pokazujemy),
 //   odnawia (true / false / brak = strona nie mówi), rez (oficjalna strona rezygnacji / zarządzania subskrypcją – do pliku .ics), wyr:true = „Najlepsze teraz” (max 3).
 //   Brak danych na oficjalnej stronie = pole puste (nie zmyślamy).
+// N278b: okres_normalny (OBOWIĄZKOWE przy 'bezplatny' i 'zakup' z okresem) = najkrótszy okres do kupienia w normalnej cenie z oficjalnej strony ('miesiąc' | '30 dni' | 'rok' | …),
+//   cena_normalna (opcjonalnie, zł za ten okres – gdy nie ma OFERTY_START, a promocja jest krótsza niż ten okres) → „Normalna cena” (okazjaNormalna niżej).
 // N261 (2.12.2026): okazje utrzymuje AUTOMAT (fabryka: silnik/okazje.py w workflow ceny_dzis, kontrola każdej karty w silnik/okazje.json) – codziennie sprawdza
 //   oficjalną stronę, poprawia zmienione kwoty (zrd = data sprawdzenia), usuwa wygasłe i dodaje nowe (max 2 dziennie; Paweł ma weto przyciskiem „❌ Usuń”).
 //   stan: 'wygasla' | 'usunieta_przez_pawla' + stan_od (data) + stan_powod – karta znika ze strony, wiersz zostaje jako historia; auto = data dodania przez automat.
 //   Oferty stałe (bez daty końca): kiedy = tekst „Do kiedy” na karcie i obrazku (np. 'co środę, bez terminu'); tydz = dzień tygodnia oferty (1–7) – przypomnienie na najbliższy taki dzień;
 //   okr = czego koniec przypomina kalendarz (dopełniacz, np. 'roku subskrypcji'; domyślnie okres promocyjny / darmowy).
 const OKAZJE=[
- {id:'spotify-nowi',s:'spotify-nowi',t:'Spotify Premium: 1 miesiąc za 0 zł',ik:'music',rodzaj:'bezplatny',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Nowi użytkownicy.',nr:28,k:'promocja-start'},
- {id:'tmobile-karta',t:'T-Mobile na kartę: pierwszy miesiąc za 0 zł',ik:'device-sim',rodzaj:'bezplatny',okres:'pierwszy miesiąc',potem:'35 zł co 30 dni',odnawia:true,rez:'https://www.t-mobile.pl/aplikacja',zysk:35,dni:30,dla:'Nowi użytkownicy.',war:'Starter 5 zł i doładowanie min. 10 zł w ciągu 30 dni (zostaje na koncie).',zr:'t-mobile.pl/na-karte',zrd:'2026-12-02',nr:39,k:'abonament'},
+ {id:'spotify-nowi',s:'spotify-nowi',okres_normalny:'miesiąc',t:'Spotify Premium: 1 miesiąc za 0 zł',ik:'music',rodzaj:'bezplatny',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Nowi użytkownicy.',nr:28,k:'promocja-start'},
+ {id:'tmobile-karta',okres_normalny:'30 dni',t:'T-Mobile na kartę: pierwszy miesiąc za 0 zł',ik:'device-sim',rodzaj:'bezplatny',okres:'pierwszy miesiąc',potem:'35 zł co 30 dni',odnawia:true,rez:'https://www.t-mobile.pl/aplikacja',zysk:35,dni:30,dla:'Nowi użytkownicy.',war:'Starter 5 zł i doładowanie min. 10 zł w ciągu 30 dni (zostaje na koncie).',zr:'t-mobile.pl/na-karte',zrd:'2026-12-02',nr:39,k:'abonament'},
  {id:'rtv-rok',t:'Abonament RTV za cały rok z góry: 10% taniej',ik:'device-tv',rodzaj:'rachunek',odnawia:false,zysk:41.4,termin:true,dla:'Płacący abonament RTV.',war:'Wpłata za cały 2027 r. z góry: 372,60 zł zamiast 414 zł (samo radio 116,70 zł zamiast 129,60 zł).',do:'2027-01-25',zr:'rtv.poczta-polska.pl/?action=Wysokosc_oplat_2027',zrd:'2026-12-02',nr:52,k:'abonament-rtv'},
- {id:'hbo-max',s:'hbo-max',t:'HBO Max: 12 miesięcy po 14,99 zł',ik:'movie',rodzaj:'zakup',potem:'29,99 zł/mies.',dla:'Dla nowych subskrybentów, tylko na hbomax.com.',k:'promocja-start',stan:'wygasla',stan_od:'2026-12-02',stan_powod:'minął termin 2026-11-30'},
- {id:'empik-go',s:'empik-go-flex',t:'Empik Go Flex: 4 miesiące po 14,99 zł',ik:'headphones',rodzaj:'zakup',potem:'24,99 zł/mies.',dla:'Nowi użytkownicy.',k:'promocja-start',stan:'wygasla',stan_od:'2026-12-02',stan_powod:'minął termin 2026-11-30'},
- {id:'apple-music',s:'apple-music',t:'Apple Music: 1 miesiąc za 0 zł',ik:'music',rodzaj:'bezplatny',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.apple.com/pl-pl/118428',dla:'Nowi użytkownicy.',k:'promocja-start'},
- {id:'spotify-student',s:'spotify-student',t:'Spotify dla studentów: 1 miesiąc za 0 zł',ik:'school',rodzaj:'bezplatny',potem:'14,49 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Studenci bez Premium.',k:'promocja-start'},
- {id:'bookbeat',s:'bookbeat',t:'BookBeat: 14 dni za 0 zł',ik:'headphones',rodzaj:'bezplatny',potem:'od 22,99 zł/mies.',odnawia:true,dni:14,dla:'Nowi albo po 6 mies. przerwy.',k:'promocja-start'},
+ {id:'hbo-max',s:'hbo-max',okres_normalny:'miesiąc',t:'HBO Max: 12 miesięcy po 14,99 zł',ik:'movie',rodzaj:'zakup',potem:'29,99 zł/mies.',dla:'Dla nowych subskrybentów, tylko na hbomax.com.',k:'promocja-start',stan:'wygasla',stan_od:'2026-12-02',stan_powod:'minął termin 2026-11-30'},
+ {id:'empik-go',s:'empik-go-flex',okres_normalny:'miesiąc',t:'Empik Go Flex: 4 miesiące po 14,99 zł',ik:'headphones',rodzaj:'zakup',potem:'24,99 zł/mies.',dla:'Nowi użytkownicy.',k:'promocja-start',stan:'wygasla',stan_od:'2026-12-02',stan_powod:'minął termin 2026-11-30'},
+ {id:'apple-music',s:'apple-music',okres_normalny:'miesiąc',t:'Apple Music: 1 miesiąc za 0 zł',ik:'music',rodzaj:'bezplatny',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.apple.com/pl-pl/118428',dla:'Nowi użytkownicy.',k:'promocja-start'},
+ {id:'spotify-student',s:'spotify-student',okres_normalny:'miesiąc',t:'Spotify dla studentów: 1 miesiąc za 0 zł',ik:'school',rodzaj:'bezplatny',potem:'14,49 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Studenci bez Premium.',k:'promocja-start'},
+ {id:'bookbeat',s:'bookbeat',okres_normalny:'miesiąc',t:'BookBeat: 14 dni za 0 zł',ik:'headphones',rodzaj:'bezplatny',potem:'od 22,99 zł/mies.',odnawia:true,dni:14,dla:'Nowi albo po 6 mies. przerwy.',k:'promocja-start'},
  {id:'cinema-city-sroda',t:'Cinema City – Kinowa Środa: bilet 2D za 20,90 zł',ik:'ticket',rodzaj:'zakup',zysk:15,dla:'Każdy widz.',war:'Kino Warszawa Arkadia, bilet 2D: 20,90 zł w środę zamiast 35,90 zł – bez świąt, IMAX, 4DX i ScreenX, bez łączenia z innymi zniżkami.',kiedy:'co środę, bez terminu',tydz:3,zr:'cinema-city.pl/kinowa-sroda',zrd:'2026-12-02'},
  {id:'disney-rok',t:'Disney+ Standard na rok z góry: 349,90 zł',ik:'movie',rodzaj:'alternatywa',odnawia:true,rez:'https://www.disneyplus.com/pl-pl',zysk:69.98,dni:365,dla:'Nowi i obecni subskrybenci.',war:'Płacisz raz 349,90 zł za 12 miesięcy zamiast 12 × 34,99 zł miesięcznie.',kiedy:'bez terminu (stała opcja cennika)',okr:'roku subskrypcji',zr:'disneyplus.com/pl-pl',zrd:'2026-12-02'}
 ];
@@ -1774,10 +1776,23 @@ const OKAZJE=[
 //   fmt = funkcja kwoty (jak na karcie: N214.kwota); a = przed kwotą, k = kwota, b = po kwocie (przy start = linijka „Normalna cena…”), v = liczba kwoty, start, tekst = całe zdanie.
 const OK_RODZAJE={rachunek:'mniejszy rachunek',zakup:'tańszy zakup',bezplatny:'bezpłatny okres',alternatywa:'tańsza alternatywa'};
 const okazjaStart=o=>o.rodzaj==='bezplatny'||(o.rodzaj==='zakup'&&o.mies>0);
+// N278b: „Normalna cena” = kwota, którą człowiek REALNIE zapłaciłby za ten okres – nigdy cena przeliczona na dni. okres_normalny (OBOWIĄZKOWE przy ofercie na start) =
+//   najkrótszy okres, który da się kupić w normalnej cenie, z oficjalnej strony: 'miesiąc' | '30 dni' | 'rok' | 'tydzień' | 'N miesięcy'; cena_normalna (zł za ten okres;
+//   brak = cena potem z OFERTY_START, a bez niej – gdy okres promocji = okres_normalny – zysk + cena promocyjna).
+//   Promocja krótsza niż okres_normalny albo nie jest jego wielokrotnością (BookBeat 14 dni) → „Normalna cena: od 22,99 zł za miesiąc” (cena jednego okresu, z „od”, gdy źródło podaje „od”);
+//   promocja = 1 okres → „26,99 zł za miesiąc”; promocja = N okresów (Spotify 3 mies.) → „81 zł za 3 miesiące” (N normalnych płatności, kwota jak na karcie).
+const OKRES_N={'miesiąc':[1,'miesiąc'],'rok':[12,'rok'],'tydzień':[7/30,'tydzień']};
+const okresNormalny=s=>{s=String(s||'').trim();if(OKRES_N[s])return{m:OKRES_N[s][0],l:OKRES_N[s][1]};let x=s.match(/^(\d+) dni$/);if(x)return{m:+x[1]/30,l:s};
+ x=s.match(/^(\d+) miesi(ąc|ące|ęcy)$/);if(x)return{m:+x[1],l:+x[1]===1?'miesiąc':s};return null};
+const okazjaNormalna=o=>{const on=okresNormalny(o.okres_normalny);if(!on)return null;const c=Math.round((o.cena||0)*100)/100,pm=o.dni&&!(o.mies>=1)?o.dni/30:(o.mies||(o.dni?o.dni/30:0)),n=pm/on.m,ni=Math.round(n),cala=ni>=1&&Math.abs(n-ni)<.05;
+ const od=/^od\s/.test(o.potem||'')?'od ':'',pn=o.cena_normalna!=null?o.cena_normalna:o.s?num((OFERTY_START.find(x=>x[0]===o.s)||[])[4]||'0'):(cala?((o.zysk||0)+c)/ni:null);
+ if(!(pn>0))return null;
+ if(cala&&ni>1)return{zw:Math.round(pn*ni*100)/100,okres:o.okres||(on.m>=1?miesPL(ni*on.m):Math.round(ni*on.m*30)+' dni'),od,jeden:false};
+ return{zw:Math.round(pn*100)/100,okres:on.l,od,jeden:true}};
 const okazjaZdanie=(o,fmt)=>{fmt=typeof fmt==='function'?fmt:zk;const kz=v=>v>0?fmt(v):'0 zł';
- if(okazjaStart(o)){const c=Math.round((o.cena||0)*100)/100,m=o.mies||(o.dni?o.dni/30:0),zw=Math.round(((o.zysk||0)+c)*100)/100,okres=o.okres||miesPL(m);
-  const k=kz(c),nc=kz(zw)+' za '+okres;
-  return{a:'W promocji:',k,b:'Normalna cena: '+nc,v:c,zw,start:true,tekst:'W promocji '+k+', normalna cena '+nc+'.'}}
+ if(okazjaStart(o)){const c=Math.round((o.cena||0)*100)/100,N=okazjaNormalna(o);if(!N)return{a:'W promocji:',k:kz(c),b:'',v:c,zw:0,start:true,tekst:'W promocji '+kz(c)+'.'};
+  const k=kz(c),nc=N.od+(N.jeden?zk(N.zw):kz(N.zw))+' za '+N.okres;   // jeden okres = cena z cennika co do grosza („22,99 zł”)
+  return{a:'W promocji:',k,b:'Normalna cena: '+nc,v:c,zw:N.zw,start:true,tekst:'W promocji '+k+', normalna cena '+nc+'.'}}
  const b={rachunek:'mniej na rachunku.',zakup:'taniej niż zwykle.',alternatywa:'mniej rocznie.'}[o.rodzaj];
  if(b){const k=fmt(o.zysk);return{a:'',k,b,v:o.zysk,start:false,tekst:k+' '+b}}return null};
 // N252: jedna spokojna linijka pod kwotą: „Później 26,99 zł/mies., odnawia się samo.” (bez straszenia; w filmach bez zmian – N207c)
@@ -1897,5 +1912,5 @@ const zdanie=(c,r,v)=>{let z=null;try{z=c.zd?c.zd(r,v):null}catch(e){z=null}if(!
 const RE_DATA_CEN=/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const przykladTekst=c=>{const dc=(RE_DATA_CEN.exec(c.s||'')||[])[1]||c.prz.d;const g12=KALK.find(k=>k.id==='g12'),dp=((g12&&RE_DATA_CEN.exec(g12.s||''))||[])[1]||'25.11.2026';
  return c.prz.t.replace('{data}',dc).replace('{prad}',(PRAD&&PRAD.v)||'').replace('{data_pradu}',dp)};
-window.ILE={WIGILIA,WIGC,koszykHtml,GROSZE_ZOSTAJA,OCIEPLENIE,ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,OK_RODZAJE,okazjaStart,okazjaZdanie,okazjaPotem,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,KOSZYK,koszyk};
+window.ILE={okazjaNormalna,okresNormalny,WIGILIA,WIGC,koszykHtml,GROSZE_ZOSTAJA,OCIEPLENIE,ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,OK_RODZAJE,okazjaStart,okazjaZdanie,okazjaPotem,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,KOSZYK,koszyk};
 })();

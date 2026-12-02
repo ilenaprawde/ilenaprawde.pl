@@ -237,7 +237,7 @@ ${Z.zmiany.some(t => t.wyk) ? `<p class="cz-s">Wykresy: ostatnie ${WYKRES_DNI} d
 ${Z.bez_zmian ? `<p class="cz-s">Bez zmian: ${Z.bez_zmian} z ${Z.wszystkie} śledzonych cen.</p>` : ''}
 </section>
 ${ok ? `<section class="card cz-x" aria-labelledby="hok"><h2 id="hok">Dobra okazja</h2>
-<div class="rk-g">${ikona(ok.ik, 'tik rk-i')}<div class="rk-tt"><h3 class="rk-t">${esc(ok.t)}</h3><p class="rk-kw ok-zd">${ok.za || ok.zb ? `${ok.za ? esc(ok.za) + ' ' : ''}<b>${ok.kk || kwota(ok.zysk)}</b>${ok.start ? ` <span class="ok-nc">${esc(ok.zb)}</span>` : ok.zb ? ' ' + esc(ok.zb) : '.'}` : `<b>${kwota(ok.zysk)}</b> <small>zostaje w kieszeni</small>`}</p></div></div>
+<div class="rk-g">${ikona(ok.ik, 'tik rk-i')}<div class="rk-tt"><h3 class="rk-t">${esc(ok.t)}</h3><p class="rk-kw ok-zd">${ok.za || ok.zb ? `${ok.za ? esc(ok.za) + ' ' : ''}<b>${ok.kk || kwota(ok.zysk)}</b>${ok.start ? '' : ok.zb ? ' ' + esc(ok.zb) : '.'}` : `<b>${kwota(ok.zysk)}</b> <small>zostaje w kieszeni</small>`}</p>${ok.start && ok.zb && (ok.za || ok.zb) ? `<p class="ok-nc">${esc(ok.zb)}</p>` : ''}</div></div>
 <p class="ok-w"><b>Dla kogo:</b> ${esc(ok.dla)}</p>${ok.do ? `<p class="ok-w"><b>Do kiedy:</b> ${dataPL(ok.do)}</p>` : ''}
 <p class="rk-l"><a href="${baza}/okazje/${ok.id ? '#o-' + ok.id : ''}">${ikona('sparkles', 'tik m')}${ok.id ? 'Szczegóły i przypomnienie' : 'Wszystkie okazje'}</a></p></section>` : ''}
 ${por ? `<section class="card cz-x" aria-labelledby="hpo"><h2 id="hpo">Porada tygodnia</h2>

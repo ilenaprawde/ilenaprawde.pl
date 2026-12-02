@@ -201,7 +201,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       kwota: a.querySelector('.rk-kw b').textContent.trim(),
       kiedy: (([...a.querySelectorAll('.ok-w')].find(x => /Do kiedy/.test(x.textContent)) || {}).textContent || '').replace(/\s+/g, ' ').trim(),
       dla: (([...a.querySelectorAll('.ok-w')].find(x => /Dla kogo/.test(x.textContent)) || {}).textContent || '').replace(/^Dla kogo:\s*/, '').trim(),
-      przycisk: (a.querySelector('.ok-obr') || {}).textContent || '', ics: ((a.querySelector('.ok-ics') || {}).textContent || '').trim(), zd: ((a.querySelector('.ok-zd') || {}).textContent || '').replace(/\s+/g, ' ').trim(), zap: !!a.querySelector('.ok-b .ok-zap'), obokIcs: !!a.querySelector('.ok-b .ok-ics') && !!a.querySelector('.ok-b .ok-obr') };
+      przycisk: (a.querySelector('.ok-obr') || {}).textContent || '', ics: ((a.querySelector('.ok-ics') || {}).textContent || '').trim(), zd: [a.querySelector('.ok-zd'), a.querySelector('.ok-nc')].filter(Boolean).map(x => x.textContent).join(' ').replace(/\s+/g, ' ').trim(),   /* N278b: „Normalna cena” w osobnym akapicie */ zap: !!a.querySelector('.ok-b .ok-zap'), obokIcs: !!a.querySelector('.ok-b .ok-ics') && !!a.querySelector('.ok-b .ok-obr') };
     return D;
   }));
   const okD = await p.evaluate(() => { const s = [...document.scripts].map(x => x.textContent).find(t => /var D=\[/.test(t)); return JSON.parse(/var D=(\[.*?\]),dz=/.exec(s)[1]); });
