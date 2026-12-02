@@ -144,7 +144,7 @@ const linijkaZrodla = (c, ctx, baza = '') => { const z = zrodloKalk(c, ctx);
   return `<p class="zrl" id="zrl">${z.tekst}${z.data ? ` · stan na ${z.data}` : ''} · <a href="${baza}/jak-liczymy/">Jak liczymy →</a></p>`; };
 
 // ---------- kod do wklejenia (ten sam na stronie kalkulatora i na /dla-mediow/) ----------
-const WYS_WYC = 360;   // N268c: wysokość wycinka-przykładu na /dla-mediow/ (kwota wyniku = ostatnia widoczna linia, 375 i 1280 px)
+const WYS_WYC = 420;   // N268c: wysokość wycinka-przykładu na /dla-mediow/ (kwota wyniku = ostatnia widoczna linia, 375 i 1280 px); N279: +60 px na pasek z logo (było 360)
 const WYS = 640;   // wysokość startowa ramki – skrypt z kodu dopasowuje ją do treści
 const kod = c => `<iframe src="${ORIGIN}/osadz/${c.id}/" title="${esc(c.h1 || c.st || c.t)} – kalkulator ilenaprawde.pl" data-ile="${c.id}" style="width:100%;max-width:640px;height:${WYS}px;border:0" loading="lazy"></iframe>
 <p style="font-size:14px">Kalkulator: <a href="${ORIGIN}/kalkulatory/${c.id}/?z=osadz">${esc(c.h1 || c.st || c.t)} – ilenaprawde.pl</a></p>
@@ -275,6 +275,7 @@ ${[[4, 7], [4, 12], [8, 7], [8, 12], [12, 7], [12, 12]].map(([o, p]) => wiersz(o
 // N268b: otwarta z naszej własnej strony (Referer ilenaprawde.pl – ramka na /dla-mediow/, „Podgląd”) → linki bez ?z=osadz,
 // żeby przejścia nie liczyły się jako wejścia z obcych stron (wyświetlenia z naszej domeny pomija też fabryka silnik/ruch_cf.py).
 // <base target="_blank"> – każdy link otwiera się w nowej karcie (nie w ramce na cudzej stronie).
+// N279: na górze niski pasek z ORYGINALNYM logo (img/app/ikona-192.png – kwadrat z czarnym tłem, bez przeróbek) + „Ile Naprawdę” = link do pełnego kalkulatora (?z=osadz).
 // Elementy wymagane przez app.js/nowy.js, których tu nie pokazujemy (paragon, „Udostępnij”), są w ukrytym bloku.
 const WYSOKOSC_JS = `<script>(function(){var p=window.parent;if(!p||p===window)return;var id=document.body.getAttribute('data-id'),m=document.querySelector('main'),o=0;
 function s(){var h=Math.ceil(m.getBoundingClientRect().bottom+window.scrollY)+12;if(Math.abs(h-o)>2){o=h;p.postMessage({ilenaprawde:'wysokosc',id:id,h:h},'*')}}
@@ -299,6 +300,7 @@ function osadz({ c, PR, css, skrypty, dz, zrl }) {
 </head>
 <body data-strona="kalk" data-id="${c.id}" data-baza="" class="osadz ${dz}">
 <main class="os-in">
+<header class="os-pas"><a class="os-marka" href="${kalkUrl}?z=osadz" target="_blank" rel="noopener"><img src="/img/app/ikona-192.png" width="40" height="40" alt="Ile Naprawdę"><span>Ile Naprawdę</span></a></header>
 <section class="card hero" aria-labelledby="h1">
  <h1 id="h1">${esc(t)}</h1>
  <p class="pyt">${esc(c.i)}</p>
