@@ -125,10 +125,14 @@
     [
      "2026-12-01",
      5.65
+    ],
+    [
+     "2026-12-02",
+     5.63
     ]
    ],
-   "ostatnia_proba": "2026-12-01",
-   "ostatni_ok": "2026-12-01",
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
    "bledy": 0
   },
   {
@@ -164,10 +168,14 @@
     [
      "2026-12-01",
      7.04
+    ],
+    [
+     "2026-12-02",
+     7.02
     ]
    ],
-   "ostatnia_proba": "2026-12-01",
-   "ostatni_ok": "2026-12-01",
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
    "bledy": 0
   },
   {
@@ -203,10 +211,14 @@
     [
      "2026-12-01",
      3.87
+    ],
+    [
+     "2026-12-02",
+     3.86
     ]
    ],
-   "ostatnia_proba": "2026-12-01",
-   "ostatni_ok": "2026-12-01",
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
    "bledy": 0
   },
   {
@@ -1149,6 +1161,28 @@
     "t": "mrożony brokuł raz w tygodniu kosztuje rocznie"
    },
    "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "docieplenie-materialy",
+   "nazwa": "Materiały do ocieplenia ścian na 1 m² – Castorama (styropian Yetico Alfa 15 cm, klej Atlas Grawis U, siatka Kreisel, tynk Q-Cover)",
+   "krotko": "Materiały do ocieplenia ścian",
+   "r": "mn",
+   "ik": "wall",
+   "grupa": "Zakupy",
+   "j": "zł/m²",
+   "zrodlo": "castorama.pl",
+   "kalk": "docieplenie",
+   "pole": "ma",
+   "link": "docieplenie",
+   "skutek": {
+    "x": 172.5,
+    "t": "docieplenie domu 150 m² (172,5 m² ściany) kosztuje"
+   },
+   "url": "https://www.castorama.pl",
    "odczyty": [],
    "ostatnia_proba": null,
    "ostatni_ok": null,
