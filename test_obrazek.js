@@ -197,7 +197,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   await p.goto(`${B}/okazje/?test=1`, { waitUntil: 'load' });
   await p.evaluate(() => window.ILE_OBRAZ.fonty());
   const ok = await p.evaluate(() => [...document.querySelectorAll('.ok')].filter(a => !a.hidden).map(a => {
-    const D = { id: a.dataset.id, t: a.querySelector('.rk-t').textContent.trim(), kwota: a.querySelector('.rk-kw b').textContent.trim(),
+    const D = { id: a.dataset.id, t: a.dataset.t || a.querySelector('.rk-t').textContent.trim(),   // N278: w linii skrócona nazwa (marka), pełny tytuł w data-t
+      kwota: a.querySelector('.rk-kw b').textContent.trim(),
       kiedy: (([...a.querySelectorAll('.ok-w')].find(x => /Do kiedy/.test(x.textContent)) || {}).textContent || '').replace(/\s+/g, ' ').trim(),
       dla: (([...a.querySelectorAll('.ok-w')].find(x => /Dla kogo/.test(x.textContent)) || {}).textContent || '').replace(/^Dla kogo:\s*/, '').trim(),
       przycisk: (a.querySelector('.ok-obr') || {}).textContent || '', ics: ((a.querySelector('.ok-ics') || {}).textContent || '').trim(), zd: ((a.querySelector('.ok-zd') || {}).textContent || '').replace(/\s+/g, ' ').trim(), zap: !!a.querySelector('.ok-b .ok-zap'), obokIcs: !!a.querySelector('.ok-b .ok-ics') && !!a.querySelector('.ok-b .ok-obr') };
@@ -234,16 +235,18 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     if (od.do && !/^Do kiedy: \d{2}\.\d{2}\.\d{4}$/.test(dt ? dt.t : '')) bledy.push(`okazje ${o.id}: brak daty na obrazku`);
     if (w.u.linie.filter(l => l.co === 'R').length > 2) bledy.push(`okazje ${o.id}: „Dla kogo” w więcej niż 2 liniach`);
     if (w.d.adres !== 'ilenaprawde.pl/okazje' || !w.u.linie.some(l => l.adres && l.t === 'ilenaprawde.pl/okazje')) bledy.push(`okazje ${o.id}: zły krótki adres „${w.d.adres}”`);
-    if (w.d.link !== 'https://ilenaprawde.pl/okazje/?z=obraz') bledy.push(`okazje ${o.id}: link „${w.d.link}”`);
+    if (w.d.link !== 'https://ilenaprawde.pl/okazje/?z=obraz#o-' + o.id) bledy.push(`okazje ${o.id}: link „${w.d.link}”`);
     console.log(`  okazja ${o.id.padEnd(16)} ${(kw && kw.t || '').padEnd(8)} ${kw ? kw.px : '–'} px, skala ${w.u.blok.skala} | ${dt && dt.t}`);
     if (ZAP) await zapisz(`okazja-${o.id}.png`, w.d);
   }
   // klik na „telefonie” (pierwsza oferta)
   await p.evaluate(() => { window.__wyslane = []; });
+  const ok1 = await p.evaluate(() => document.querySelector('.ok:not([hidden])').dataset.id);
+  await p.click('.ok:not([hidden]) .rk-x');   // N278: szczegóły (z przyciskami) rozwijają się po dotknięciu linii
   await p.click('.ok:not([hidden]) .ok-obr'); await czekajShare();
   { const s = await p.evaluate(() => window.__wyslane);
     if (s.length !== 1 || s[0].pliki.length !== 1 || s[0].pliki[0].t !== 'image/png' || !(s[0].pliki[0].s > 20000)) bledy.push(`okazje: przycisk nie wysłał jednego obrazka PNG (${JSON.stringify(s)})`);
-    else if (s[0].text !== 'Dobra okazja: https://ilenaprawde.pl/okazje/?z=obraz' || s[0].url) bledy.push(`okazje: tekst wiadomości „${s[0].text}”`);
+    else if (s[0].text !== 'Dobra okazja: https://ilenaprawde.pl/okazje/?z=obraz#o-' + ok1 || s[0].url) bledy.push(`okazje: tekst wiadomości „${s[0].text}”`);
     else console.log(`  klik okazje: ${s[0].pliki[0].n} (${Math.round(s[0].pliki[0].s / 1024)} KB), „${s[0].text}”`); }
   await zapisDl('.ok:not([hidden]) .ok-zap', 'okazje');
   // N233: /oszczednosci/ – każda porada z rankingu

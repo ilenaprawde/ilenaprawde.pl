@@ -680,6 +680,22 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .rkpage .moje .msg{min-height:0;margin:0}.rkpage .moje .msg:not(:empty){margin-top:6px}
 .rkpage .rk-mr{margin:10px 0 0;font-size:14px}
 .rkpage .rk-bar a{color:#FFE04A}
+/* ---------- N278: /okazje/ – ta sama zwarta lista co /oszczednosci/ (N277): okazja = 1 linia (nazwa + „do 15.12”, kwota, strzałka) ---------- */
+.okpage .ok-sek{margin:14px 4px 6px}
+.okpage .ok-sek[hidden],.okpage .ok-lista[hidden]{display:none}
+.okpage .ok-dt{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.okpage .rk-x{grid-template-columns:1fr auto 10px;gap:8px;padding:7px 12px 7px 14px}
+.okpage .rk-r{padding-right:0}
+.ok-nm{min-width:0;display:block}
+.ok-nm .rk-t{display:block}
+.ok-do{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.okpage .rk-d{padding:0 14px 14px}
+.okpage .ok-pe{margin:0 0 4px;font-size:14.5px;font-weight:700}
+.okpage .ok-zd{margin:0;font-size:15px}.okpage .ok-zd b{font-size:20px;font-weight:900;color:var(--zielony)}
+.okpage .rk-d .ok-po{margin:3px 0 0;color:var(--mut)}
+.okpage .rk-d .ok-w{margin:6px 0 0;font-size:14.5px}
+.okpage .rk-d .rk-p{margin-top:6px}
+.okpage .rk-d .ok-b{margin-top:10px}
 /* ---------- N219: kategorie, wyszukiwarka „Czego szukasz?”, /kalkulatory/, okruszki ---------- */
 [data-poza-szukaniem][hidden]{display:none!important}
 .okr{font-size:12.5px;letter-spacing:.06em}

@@ -1,5 +1,5 @@
 // Ile Naprawdę – „Moja lista” w rankingu oszczędności (/oszczednosci/): N214c, N277.
-// N277: porada = JEDNA linia (numer, hasło, kwota/rok, ☆ Dodaj). Dotknięcie linii (przycisk .rk-x, aria-expanded) rozwija szczegóły
+// N277: porada = JEDNA linia (rozwijanie i kotwice: lista.js – ten sam mechanizm na /okazje/, N278) (numer, hasło, kwota/rok, ☆ Dodaj). Dotknięcie linii (przycisk .rk-x, aria-expanded) rozwija szczegóły
 // pod nią; otwarta najwyżej jedna porada. Adres z #r-<id> (linki z kalkulatorów, FB) przewija do porady i sam ją rozwija.
 // Jeden przycisk przy poradzie: „☆ Dodaj” → „★ Dodane”. Suma dodanych porad liczy się na bieżąco: „Moja lista” na górze strony
 // (Zaoszczędzisz ok. X zł rocznie + krótka lista) i pasek „Twoja lista” na dole ekranu. Z dwóch sposobów na to samo (data-g) liczy się
@@ -21,28 +21,8 @@
       window.ILE_OBRAZ[b.classList.contains('rk-zap') ? 'zapisz' : 'wyslij'](window.ILE_OBRAZ.zPorady(p), { msg: li.querySelector('.rk-omsg') });
     });
   });
-  // ---- rozwijanie: jedna otwarta porada ----
-  function otworz(li, on) {
-    if (!li) return;
-    if (on) document.querySelectorAll('.rk.otw').forEach(function (x) { if (x !== li) otworz(x, false); });
-    li.classList.toggle('otw', on);
-    var b = li.querySelector('.rk-x'); if (b) b.setAttribute('aria-expanded', String(on));
-  }
-  document.querySelectorAll('.rk .rk-x').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var li = b.closest('.rk'), on = !li.classList.contains('otw');
-      otworz(li, on);
-      if (on) { var r = li.getBoundingClientRect(); if (r.top < 64) window.scrollTo({ top: r.top + window.scrollY - 64 }); }   // otwarcie niższej porady zamyka wyższą – linia zostaje na ekranie
-    });
-  });
-  function zKotwicy(smooth) {
-    var m = /^#r-([a-z0-9-]+)$/.exec(location.hash), li = m && $('r-' + m[1]);
-    if (!li) return null;
-    otworz(li, true);
-    setTimeout(function () { li.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' }); }, 30);
-    return li;
-  }
-  window.addEventListener('hashchange', function () { zKotwicy(true); });
+  // ---- rozwijanie: jedna otwarta porada – wspólny mechanizm z /okazje/ (lista.js, N278) ----
+  var L = window.ILE_LISTA || { otworz: function () { }, zKotwicy: function () { } }, otworz = L.otworz;
   // ---- Moja lista ----
   var lista = {};   // id → true (dodane)
   var zl = function (v) { return (v < 9.995 && v > 0 ? v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString('pl-PL')).replace(/\s/g, ' ') + ' zł'; };
@@ -112,7 +92,7 @@
       rysuj();
     }
   } catch (e) { }
-  if (!zDodaj) zKotwicy(false);
+  if (!zDodaj) L.zKotwicy(false);
   $('mo-zap').addEventListener('click', function () {
     try { localStorage.setItem(KLUCZ, JSON.stringify({ l: Object.keys(lista), d: D.d })); try { localStorage.removeItem(STARY); } catch (e) { } msg('Zapisano na tym urządzeniu.'); }
     catch (e) { msg('Ta przeglądarka nie pozwala zapisać (np. tryb prywatny).'); }

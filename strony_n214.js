@@ -62,8 +62,8 @@ var zw=function(l){var b=new TextEncoder(),w=[],cur='',n=0;for(var ch of l){var 
 var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ile Naprawde//Dobre okazje//PL','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
 'UID:okazja-'+o.id+'-'+dzis.replace(/-/g,'')+'@ilenaprawde.pl','DTSTAMP:'+f(teraz),'DTSTART:'+f(st),'DTEND:'+f(en),
 'SUMMARY:'+e((o.tydz?'Przypomnienie – ':o.termin?'Zbliża się termin – ':'Za 3 dni koniec '+(o.okr||'promocji')+' – ')+o.t),
-'DESCRIPTION:'+e((o.tydz?[o.war||'']:o.termin?['Ostatnie dni, żeby skorzystać.']:[o.po||'',o.odn===false?'':'Jeśli nie chcesz płacić dalej – zrezygnuj przed tą datą.',o.rez?'Rezygnacja i zarządzanie: '+o.rez:'']).filter(Boolean).concat('Szczegóły: ilenaprawde.pl/okazje/').join('\\n')),
-'URL:https://ilenaprawde.pl/okazje/','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(o.t),'TRIGGER:-PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
+'DESCRIPTION:'+e((o.tydz?[o.war||'']:o.termin?['Ostatnie dni, żeby skorzystać.']:[o.po||'',o.odn===false?'':'Jeśli nie chcesz płacić dalej – zrezygnuj przed tą datą.',o.rez?'Rezygnacja i zarządzanie: '+o.rez:'']).filter(Boolean).concat('Szczegóły: ilenaprawde.pl/okazje/#o-'+o.id).join('\\n')),
+'URL:https://ilenaprawde.pl/okazje/#o-'+o.id,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(o.t),'TRIGGER:-PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
 return L.map(zw).join('\\r\\n')+'\\r\\n'}`;
 const ICS = new Function(ICS_JS + '; return { icsDzien, icsTekst };')();
 

@@ -13,7 +13,8 @@ SUMMARY:Za 3 dni koniec promocji – T-Mobile na kartę: pierwszy miesiąc
 DESCRIPTION:Później 35 zł co 30 dni\, odnawia się samo.\nJeśli nie chc
  esz płacić dalej – zrezygnuj przed tą datą.\nRezygnacja i zarządzan
  ie: https://www.t-mobile.pl/aplikacja\nSzczegóły: ilenaprawde.pl/okazje/
-URL:https://ilenaprawde.pl/okazje/
+ #o-tmobile-karta
+URL:https://ilenaprawde.pl/okazje/#o-tmobile-karta
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:T-Mobile na kartę: pierwszy miesiąc za 0 zł

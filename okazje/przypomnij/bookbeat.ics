@@ -11,8 +11,8 @@ DTEND:20261213T171500Z
 SUMMARY:Za 3 dni koniec promocji – BookBeat: 14 dni za 0 zł
 DESCRIPTION:Później od 22\,99 zł/mies.\, odnawia się samo.\nJeśli nie 
  chcesz płacić dalej – zrezygnuj przed tą datą.\nSzczegóły: ilenapr
- awde.pl/okazje/
-URL:https://ilenaprawde.pl/okazje/
+ awde.pl/okazje/#o-bookbeat
+URL:https://ilenaprawde.pl/okazje/#o-bookbeat
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:BookBeat: 14 dni za 0 zł

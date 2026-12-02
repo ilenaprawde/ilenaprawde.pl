@@ -299,7 +299,7 @@
       pyt: String(o.t || '').replace(/(\d) (?=\S)/g, '$1\u00a0'), a: o.za || '', k: o.kk ? String(o.kk).replace(/ /g, '\u00a0') : kwotaKarty(o.zysk), b: o.za || o.zb ? o.zb || '' : 'zostaje w kieszeni',   // pyt: „3 miesiące” nie rozdziela się na dwie linie
       kol: 'green', rada: o.dla ? 'Dla kogo: ' + o.dla.charAt(0).toLowerCase() + o.dla.slice(1).replace(/\.$/, '') : '',
       termin: 'Do kiedy: ' + (dz || o.kiedy || 'strona nie podaje terminu'), pasek: 'SPRAWDŹ',   // N261: oferta stała – o.kiedy („co środę, bez terminu”)
-      adres: DOMENA + '/okazje', link: pelny('/okazje/'), plik: 'ile-naprawde-okazja-' + o.id + '.png'
+      adres: DOMENA + '/okazje', link: pelny('/okazje/') + (o.id ? '#o-' + o.id : ''), plik: 'ile-naprawde-okazja-' + o.id + '.png'
     };
   }
   // ---------- N233: porada z /oszczednosci/ → obrazek jak z kalkulatora: pytanie kalkulatora, „Zaoszczędzisz ok. X zł rocznie.”,

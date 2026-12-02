@@ -11,8 +11,8 @@ DTEND:20270122T171500Z
 SUMMARY:Zbliża się termin – Abonament RTV za cały rok z góry: 10% tan
  iej
 DESCRIPTION:Ostatnie dni\, żeby skorzystać.\nSzczegóły: ilenaprawde.pl/
- okazje/
-URL:https://ilenaprawde.pl/okazje/
+ okazje/#o-rtv-rok
+URL:https://ilenaprawde.pl/okazje/#o-rtv-rok
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Abonament RTV za cały rok z góry: 10% taniej
