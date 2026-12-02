@@ -1236,7 +1236,8 @@ ${analityka}
 ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
 <section class="card rk-glowa">${okruszki([['Ceny dziś']], BAZA)}<h1>Co potaniało, co <mark>podrożało</mark>?</h1>
-<p class="pyt">Ceny, które sprawdzamy codziennie i co tydzień. Każda zmiana przeliczona na złotówki.</p>${ZM_NAJ ? `
+<p class="pyt">Ceny, które sprawdzamy codziennie i co tydzień. Każda zmiana przeliczona na złotówki.</p>${CENY.P.some(p => p.wyk.length >= 3) ? `
+<p class="cz-wy">Wykresy: ostatnie ${SC.WYKRES_DNI} dni.</p>` : ''}${ZM_NAJ ? `
 <p class="rk-mr zm-link"><a href="${BAZA}${ZM_NAJ.adres}">${N214.ikona('calendar', 'tik m')}Co zdrożeje od 1 stycznia ${ZM_NAJ.rok}? →</a></p>` : ''}</section>
 ${SC.trescCeny(CENY.P, CENY_D.grupy, DZIS_C, BAZA, tyg)}
 <section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p>

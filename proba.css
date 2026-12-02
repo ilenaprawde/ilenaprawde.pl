@@ -583,7 +583,10 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .cz-t h3{margin:0;font-size:15.5px;line-height:1.3;text-transform:none;letter-spacing:0;color:var(--tekst);font-weight:700}
 .cz-c{margin:2px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .cz-c b{font-family:var(--mono);font-size:19px;white-space:nowrap}
-.cz-w{color:var(--mut);flex:none}
+.cz-w{color:var(--mut);flex:none;display:block;width:80px;height:24px;overflow:visible}
+/* N262: kolor wykresu jak zmiana w wierszu (kontrast z tłem ≥ 3 : 1 – N256); bez zmian = szary (--mut, nie --szary: 2,9 : 1 za mało) */
+.cz-w.dn{color:var(--zielony)}.cz-w.up{color:var(--czerwony)}
+.cz-top p .cz-w{margin-top:6px}.cz-wy{margin:4px auto 0;text-align:center;font-size:13px;color:var(--mut)}
 .cz-z{margin:6px 0 0 46px;font-size:14.5px;color:var(--mut)}
 .cz-z.dn b{color:var(--zielony)}.cz-z.up b{color:var(--czerwony)}
 .cz-b{margin:4px 0 0 46px;font-size:13px;color:var(--czerwony)}

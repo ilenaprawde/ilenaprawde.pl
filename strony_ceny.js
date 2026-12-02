@@ -93,7 +93,7 @@ function pozycje(I, D, SPR, dzis) {
       else uwagi.push(`ceny: ${p.id} – nieznany kalkulator ${p.link}`);
     }
     if (p.skutek && p.skutek.k && !I.KALK.some(k => k.id === p.skutek.k)) uwagi.push(`ceny: ${p.id} – nieznany kalkulator skutku ${p.skutek.k}`);
-    return Object.assign({}, p, { teraz, data, zDanych, odc, prev, od, link,
+    return Object.assign({}, p, { teraz, data, zDanych, odc, prev, od, link, wyk: punkty30(odc, dzis),
       zmiana: prev != null ? mk(prev) : null, tydzien: tyg ? Object.assign(mk(tyg.stara), tyg) : null });
   }).filter(Boolean);
   return { P, uwagi };
@@ -105,7 +105,8 @@ const top = (P, n = 5) => P.filter(p => p.tydzien && p.tydzien.zl != null && Mat
   .map(p => ({ id: p.id, ik: p.ik, zd: zdanie(p, p.tydzien), link: p.link, zl: Math.round(p.tydzien.zl * 100) / 100, gora: p.tydzien.d > 0,
     // N215b: pola do automatu filmu „Tygodnik” (fabryka silnik/tygodnik_film.py) – te same liczby co w zdaniu
     krotko: p.krotko, r: p.r || 'm', pr: Math.round(p.tydzien.pr * 10) / 10, t: p.skutek && p.skutek.t, j: p.j,
-    stara: p.tydzien.stara, nowa: p.teraz, od: p.tydzien.od }));
+    stara: p.tydzien.stara, nowa: p.teraz, od: p.tydzien.od,
+    wyk: p.wyk && p.wyk.length >= 3 ? p.wyk : undefined }));   // N262: punkty wykresu (30 dni) do tygodnika – zrzut nie zmienia się później
 
 // kalkulatory, których cena zmieniła się w ostatnich 30 dniach: id kalkulatora → id pozycji na /ceny/
 function kalkZmiany(I, P, dzis) {
@@ -122,12 +123,27 @@ function kalkZmiany(I, P, dzis) {
   return out;
 }
 
-// mały wykres (sparkline) – tylko przy ≥ 3 odczytach
-function wykres(odc) {
-  if (odc.length < 3) return '';
-  const v = odc.map(o => o.c), mn = Math.min(...v), mx = Math.max(...v), W = 84, H = 26, n = v.length - 1;
-  const pt = v.map((c, i) => `${(i / n * (W - 4) + 2).toFixed(1)},${(mx === mn ? H / 2 : H - 3 - (c - mn) / (mx - mn) * (H - 6)).toFixed(1)}`);
-  return `<svg class="cz-w" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pt.join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pt[n].split(',')[0]}" cy="${pt[n].split(',')[1]}" r="2.6" fill="currentColor"/></svg>`;
+// N262: mały wykres (sparkline) – ostatnie 30 dni, dla WSZYSTKICH pozycji ten sam zakres. SVG przy budowie (bez JS i bibliotek).
+// Tylko przy ≥ 3 odczytach z różnych dni w tych 30 dniach (mniej → nic). Oś X = daty (odczyty co tydzień też rozłożone uczciwie),
+// oś Y = od najniższej do najwyższej ceny; bez osi, siatki i liczb; kropka na ostatnim punkcie. Kolor jak zmiana w wierszu:
+// potaniało = zielony (dn), podrożało = czerwony (up), cena bez zmian w 30 dniach = szara płaska linia.
+const WYKRES_DNI = 30, WYK_W = 80, WYK_H = 24;
+function punkty30(odc, dzis) {
+  const gr = dodajDni(dzis, -WYKRES_DNI), m = new Map();
+  (odc || []).forEach(o => { const c = Array.isArray(o) ? o[1] : o.c, d = Array.isArray(o) ? o[0] : o.d; if (d && d > gr && d <= dzis && typeof c === 'number' && isFinite(c)) m.set(d, c); });   // błędy odczytu (bez ceny) pomijamy; jeden odczyt na dzień
+  return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+}
+function wykres(pkt, kier, nazwa, j) {
+  if (!pkt || pkt.length < 3) return '';
+  const v = pkt.map(x => x[1]), mn = Math.min(...v), mx = Math.max(...v), plaska = mx - mn < 1e-9;
+  const t0 = Date.parse(pkt[0][0]), dt = Date.parse(pkt[pkt.length - 1][0]) - t0 || 1, P = 3;
+  const r1 = x => String(Math.round(x * 2) / 2);   // współrzędne co 0,5 px – mały plik
+  const xy = pkt.map(([d, c]) => [r1(P + (Date.parse(d) - t0) / dt * (WYK_W - 2 * P)), r1(plaska ? WYK_H / 2 : WYK_H - P - (c - mn) / (mx - mn) * (WYK_H - 2 * P))]);
+  const kl = plaska ? 'bz' : kier === 'dn' ? 'dn' : kier === 'up' ? 'up' : 'bz';
+  const teraz = v[v.length - 1];
+  const opis = nbsp(`${nazwa} w ostatnich ${WYKRES_DNI} dniach: ${plaska ? `bez zmian, ${cena(teraz, j)}` : `od ${cena(mn, j)} do ${cena(mx, j)}, teraz ${cena(teraz, j)}`}.`).replace(/\.\.$/, '.');   // „zł/mies.” – bez podwójnej kropki
+  const ost = xy[xy.length - 1];
+  return `<svg class="cz-w ${kl}" viewBox="0 0 ${WYK_W} ${WYK_H}" width="${WYK_W}" height="${WYK_H}" role="img" aria-label="${esc(opis)}"><title>${esc(opis)}</title><path d="M${xy.map(p => p.join(' ')).join('L')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${ost[0]}" cy="${ost[1]}" r="2.5" fill="currentColor"/></svg>`;
 }
 
 function wiersz(p, baza) {
@@ -137,13 +153,14 @@ function wiersz(p, baza) {
   const zr = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${esc(p.zrodlo || p.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : esc(p.zrodlo || '');
   const bl = p.bledy >= 2 ? `<p class="cz-b">Nie udało się sprawdzić ceny ostatnio (${p.bledy} razy z rzędu) – pokazujemy ostatnią potwierdzoną.</p>` : '';
   return `<li class="cz" id="c-${p.id}">
- <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.nazwa)}</h3><p class="cz-c"><b>${cena(p.teraz, p.j)}</b>${wykres(p.odc)}</p></div></div>
+ <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.nazwa)}</h3><p class="cz-c"><b>${cena(p.teraz, p.j)}</b>${wykres(p.wyk, kl, p.krotko || p.nazwa, p.j)}</p></div></div>
  ${zm}${bl}
  <p class="cz-s">Źródło: ${zr}${p.data ? `, sprawdzone ${dataPL(p.data)}` : ''}${p.zDanych ? ' (cena w kalkulatorze)' : ''}${p.link ? ` · <a href="${baza}${p.link}">${p.link.startsWith('/kalkulatory/') ? 'Kalkulator' : 'Porównaj'}</a>` : ''}</p>
 </li>`;
 }
 
-const zdTop = (t, baza) => `<li class="cz-top ${t.gora ? 'up' : 'dn'}">${ikona(t.gora ? 'trending-up' : 'trending-down', 'tik cz-ti')}<p>${esc(t.zd).replace(/(\d[\d \u00a0]*(?:,\d+)?[ \u00a0]zł) (mniej|więcej)/, '<b>$1 $2</b>')}${t.link ? ` <a href="${baza}${t.link}">Policz →</a>` : ''}</p></li>`;
+// zW = N262: wykres 30 dni pod zdaniem (tylko tygodnik – na /ceny/ wykres jest przy pozycji niżej)
+const zdTop = (t, baza, zW) => `<li class="cz-top ${t.gora ? 'up' : 'dn'}">${ikona(t.gora ? 'trending-up' : 'trending-down', 'tik cz-ti')}<p>${esc(t.zd).replace(/(\d[\d \u00a0]*(?:,\d+)?[ \u00a0]zł) (mniej|więcej)/, '<b>$1 $2</b>')}${t.link ? ` <a href="${baza}${t.link}">Policz →</a>` : ''}${zW && t.wyk ? wykres(t.wyk, t.gora ? 'up' : 'dn', t.krotko || '', t.j) : ''}</p></li>`;
 
 function trescCeny(P, grupy, dzis, baza, tygodniki) {
   const T = top(P);
@@ -198,7 +215,8 @@ function trescTydzien(Z, baza, okr = '') {   // N234: okr = okruszki (HTML) na g
   return `<section class="card rk-glowa">${okr}<p class="cz-data">${Z.probny ? '<span class="cz-pr">Wydanie próbne</span> ' : ''}Niedziela, ${dlugaData(Z.data)}</p><h1>Co <mark>potaniało</mark>, co podrożało?</h1>
 <p class="pyt">5 zmian cen z tego tygodnia, jedna dobra okazja i jedna porada. Każda zmiana przeliczona na złotówki.</p></section>
 <section class="card cz-tyg" aria-labelledby="h5"><h2 id="h5">${Z.zmiany.length ? (Z.zmiany.length === 1 ? 'Zmiana tygodnia' : `${Z.zmiany.length} zmian${Z.zmiany.length <= 4 ? 'y' : ''} tygodnia`) : 'Zmiany tygodnia'}</h2>
-${Z.zmiany.length ? `<ol class="cz-tl">\n${Z.zmiany.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
+${Z.zmiany.length ? `<ol class="cz-tl">\n${Z.zmiany.map(t => zdTop(t, baza, true)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
+${Z.zmiany.some(t => t.wyk) ? `<p class="cz-s">Wykresy: ostatnie ${WYKRES_DNI} dni.</p>` : ''}
 ${Z.bez_zmian ? `<p class="cz-s">Bez zmian: ${Z.bez_zmian} z ${Z.wszystkie} śledzonych cen.</p>` : ''}
 </section>
 ${ok ? `<section class="card cz-x" aria-labelledby="hok"><h2 id="hok">Dobra okazja</h2>
@@ -220,4 +238,4 @@ ${lista.length ? `<ol class="cz-arch">\n${lista.map(Z => `<li class="card"><a hr
     : `<section class="card"><p class="pyt">Pierwszy tygodnik: niedziela, ${dlugaData(TYDZIEN_START)}. Do tego czasu zobacz <a href="${baza}/ceny/">ceny dziś</a>.</p></section>`}`;
 }
 
-module.exports = { TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
+module.exports = { WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
