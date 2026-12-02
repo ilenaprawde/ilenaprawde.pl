@@ -133,6 +133,12 @@ const PRZYPADKI = [
   ['zasilek pielegnacyjny', K('dodatek-pielegnacyjny')],
   ['trzynastka', K('trzynasta-emerytura'), 1],   // #72 (N255)
   ['14 emerytura na reke', K('trzynasta-emerytura')],
+  ['cinema city unlimited', K('kino-unlimited'), 1],   // #74 (N260)
+  ['abonament kinowy', K('kino-unlimited'), 1],
+  ['bilet do kina', K('kino-unlimited'), 1],
+  ['kino', K('kino-unlimited'), 1],
+  ['kinowa środa', K('kino-unlimited')],
+  ['multikino', K('kino-unlimited')],
   ['czternastka', K('trzynasta-emerytura')],
   ['świadczenia', KAT('swiadczenia-i-emerytury')],   // N257: 10. kategoria
   ['emerytura', KAT('swiadczenia-i-emerytury')],

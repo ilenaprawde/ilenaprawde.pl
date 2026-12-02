@@ -105,6 +105,10 @@ const SEO = {
  // ---------- N247: zakupy z cenami śledzonymi automatem (Frisco) – opis z żywych liczb ----------
  kawa: { sd: x => [`${pl(x.v.n)} ${x.v.n == 1 ? 'kawa' : 'kawy'} dziennie: z kapsułki ${x.w('Kapsułka: jedna kawa')}, z kawy mielonej ${x.w(/^Kawa mielona: jedna kawa/)} za filiżankę – ${zl(x.r.sv)} rocznie różnicy.`, 'Wpisz swoje ceny i sprawdź.'] },
  'kapsulki-czy-proszek': { sd: x => [`Środek do jednego prania: kapsułka ${x.w('Kapsułka: jedno pranie')}, proszek ${x.w('Proszek: jedno pranie')}.`, `Przy ${pl(x.v.t)} praniach w tygodniu to ${zl(x.r.sv)} rocznie różnicy.`, 'Wpisz swoje ceny.'] },
+ // N260 (#74): kino – karta Cinema City Unlimited czy bilety (ceny karty ręcznie, z datą; opis z liczb kalkulatora)
+ 'kino-unlimited': { st: 'Cinema City Unlimited: czy się opłaca?', h1: 'Karta Unlimited czy zwykłe bilety – co się opłaca?',
+  sd: x => { const U = { 1: x.v.u1, 2: x.v.u2, 3: x.v.u3 }[x.v.g], t = x.r.z && x.r.z.kol === 'green';
+   return [`Karta Cinema City Unlimited (${zl(U)}/mies.) wychodzi ${zl(x.r.sv)} ${t ? 'taniej' : 'drożej'} rocznie niż bilety po ${zl(x.v.b)} przy ${pl(x.v.n)} ${x.v.n == 1 ? 'seansie' : 'seansach'} w miesiącu.`, `Karta zwraca się od ${x.w('Karta zwraca się od').replace(/ w miesiącu$/, '')} w miesiącu.`, 'Wpisz, ile razy chodzisz.']; } },
  'swieze-czy-mrozone': { sd: x => [`Brokuł zimą: świeży ${x.w('Świeże: kilogram na talerzu')}, mrożony ${x.w('Mrożone: kilogram na talerzu')} za kilogram na talerzu – po oczyszczeniu i gotowaniu.`, 'Wpisz ceny ze swojego sklepu.'] },
  // ---------- Sezon: święta i Nowy Rok (rok w tytule – test_seo.js przypomni, gdy rok minie) ----------
  karp: { st: 'Karp 2026: cały czy filet – ile za kg mięsa?' },
@@ -166,6 +170,7 @@ const FRAZY = [
  ['ile wynosi zasiłek pogrzebowy', '/kalkulatory/zasilek-pogrzebowy/'],   // N255 (#70)
  ['komu należy się dodatek pielęgnacyjny', '/kalkulatory/dodatek-pielegnacyjny/'],   // N255 (#71)
  ['13 i 14 emerytura na rękę', '/kalkulatory/trzynasta-emerytura/'],   // N255 (#72): sezon marzec–kwiecień, sierpień–wrzesień
+ ['cinema city unlimited czy się opłaca', '/kalkulatory/kino-unlimited/'],   // N260 (#74)
 ];
 
 const api = { SEO, SEO_KAT, FRAZY, zl };

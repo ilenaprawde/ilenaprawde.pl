@@ -46,7 +46,9 @@ const PRZYPADKI = [
   ['rtv', 34.5, 'rada', w => w.kw > 20 && w.kw < 60],
   // N256: Allegro Smart! – miesięczny zamiast rocznego (próg = cena roczna / 12, ceny z /ceny/), bilet 90-dniowy zamiast 30-dniowego (poza sumą – ceny ZTM Warszawa)
   ['smart', 4.99, 'dobrze'], ['smart', 14.99, 'rada', w => Math.abs(w.kw - (14.99 - M('smart').b) * 12) < 0.01 && w.kw > 100],
-  ['bilet', 110, 'sprawdz', w => Math.abs(w.kw - 200) < 0.01], ['bilet', 60, 'sprawdz', w => w.kw > 100 && w.kw < 60 * 12 * 0.2]
+  ['bilet', 110, 'sprawdz', w => Math.abs(w.kw - 200) < 0.01], ['bilet', 60, 'sprawdz', w => w.kw > 100 && w.kw < 60 * 12 * 0.2],
+  // N260: kino – bilety miesięcznie vs karta Cinema City Unlimited na wszystkie kina (poza sumą – zależy od tego, czy chodzisz do Cinema City)
+  ['kino', 71.8, 'sprawdz', w => Math.abs(w.kw - (71.8 - M('kino').b) * 12) < 0.01 && w.kw > 150], ['kino', 35.9, 'dobrze']
 ];
 let pominiete = 0;
 for (const [id, x, stan, spr] of PRZYPADKI) {

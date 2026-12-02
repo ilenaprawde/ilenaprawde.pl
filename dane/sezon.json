@@ -27,7 +27,8 @@
   "kara-oc": "Brak OC",
   "ferie": "Ferie",
   "trzynasta-emerytura": "13./14. emerytura",
-  "dodatek-pielegnacyjny": "Dodatek 75+"
+  "dodatek-pielegnacyjny": "Dodatek 75+",
+  "kino-unlimited": "Kino"
  },
  "sezony": {
   "12": {
@@ -52,7 +53,8 @@
     "oplata-mocowa",
     "renta-wdowia",
     "akcyza-alkohol",
-    "papierosy"
+    "papierosy",
+    "kino-unlimited"
    ]
   },
   "02": {
@@ -64,7 +66,8 @@
     "wspolne-rozliczenie",
     "ulga-internet",
     "ogrzewanie",
-    "stopien"
+    "stopien",
+    "kino-unlimited"
    ]
   },
   "03": {
