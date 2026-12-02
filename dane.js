@@ -1798,12 +1798,19 @@ const okazjaNormalna=o=>{const on=okresNormalny(o.okres_normalny);if(!on)return 
  return{zw:Math.round(pn*100)/100,okres:on.l,od,jeden:true,n:1}};   // n = ile okresów płatności zastępuje promocja (N278c: kalkulator promocja-start)
 const okazjaZdanie=(o,fmt)=>{fmt=typeof fmt==='function'?fmt:zk;const kz=v=>v>0?fmt(v):'0 zł';
  if(okazjaStart(o)){const c=Math.round((o.cena||0)*100)/100,N=okazjaNormalna(o);if(!N)return{a:'W promocji:',k:kz(c),b:'',v:c,zw:0,start:true,tekst:'W promocji '+kz(c)+'.'};
-  const k=kz(c),nc=N.od+(N.jeden?zk(N.zw):kz(N.zw))+' za '+N.okres;   // jeden okres = cena z cennika co do grosza („22,99 zł”)
-  return{a:'W promocji:',k,b:'Normalna cena: '+nc,v:c,zw:N.zw,start:true,tekst:'W promocji '+k+', normalna cena '+nc+'.'}}
+  const k=kz(c),nc=N.od+(N.jeden?zk(N.zw):kz(N.zw))+' za '+N.okres,sc=okazjaTaSama(o,N);   // jeden okres = cena z cennika co do grosza („22,99 zł”)
+  // N278d: „Później …” = ta sama cena za ten sam okres co „Normalna cena” → JEDNA linijka „Normalna cena: 26,99 zł za miesiąc, potem odnawia się samo.” (okazjaPotem wtedy pusta)
+  const b='Normalna cena: '+nc+(sc?(o.odnawia===true?', potem odnawia się samo.':o.odnawia===false?', nie odnawia się samo.':''):'');
+  return{a:'W promocji:',k,b,v:c,zw:N.zw,start:true,scal:sc,tekst:'W promocji '+k+', normalna cena '+nc+'.'}}
  const b={rachunek:'mniej na rachunku.',zakup:'taniej niż zwykle.',alternatywa:'mniej rocznie.'}[o.rodzaj];
  if(b){const k=fmt(o.zysk);return{a:'',k,b,v:o.zysk,start:false,tekst:k+' '+b}}return null};
 // N252: jedna spokojna linijka pod kwotą: „Później 26,99 zł/mies., odnawia się samo.” (bez straszenia; w filmach bez zmian – N207c)
-const okazjaPotem=o=>o.potem?'Później '+o.potem+(o.odnawia===true?', odnawia się samo.':o.odnawia===false?', nie odnawia się samo.':/\.$/.test(o.potem)?'':'.'):'';
+// N278d: czy „Później …” (o.potem: „26,99 zł/mies.”, „od 22,99 zł/mies.”, „35 zł co 30 dni”, „199 zł/rok”) to dokładnie „Normalna cena” jednego okresu (N.jeden, ta sama kwota i okres)
+const POTEM_OKRES={'/mies.':'miesiąc','/mies':'miesiąc',' za miesiąc':'miesiąc',' miesięcznie':'miesiąc','/rok':'rok',' za rok':'rok',' rocznie':'rok'};
+const okazjaTaSama=(o,N)=>{if(!N||!N.jeden||!o.potem)return false;const x=String(o.potem).trim().match(/^(od\s)?(\d+(?:,\d+)?) zł(.*?)\.?$/);if(!x)return false;
+ const r=x[3],ok=POTEM_OKRES[r]||((r.match(/^ (?:co|za|\/) ?(\d+ dni)$/)||[])[1])||'';return ok===N.okres&&(x[1]?'od ':'')===N.od&&Math.abs(num(x[2])-N.zw)<.005};
+// okazjaPotem(o, pelna): pelna = zawsze (opis wydarzenia w kalendarzu .ics – tam nie ma „Normalnej ceny”); bez pelna – pusta, gdy scalona z „Normalną ceną” (N278d)
+const okazjaPotem=(o,pelna)=>!pelna&&okazjaStart(o)&&(okazjaZdanie(o)||{}).scal?'':o.potem?'Później '+o.potem+(o.odnawia===true?', odnawia się samo.':o.odnawia===false?', nie odnawia się samo.':/\.$/.test(o.potem)?'':'.'):'';
 const okazja=o=>{if(o.stan)return null;   // N261: wygasla / usunieta_przez_pawla – karta znika, wpis zostaje jako historia
  const s=o.s?OFERTY_START.find(x=>x[0]===o.s):null;if(o.s&&!s)return null;
  const m=s?promoMies(s[3]):null,PN=s&&o.zysk==null?okazjaNormalna(Object.assign({},o,{mies:m,cena:num(s[2]),cena_normalna:num(s[4])})):null,
@@ -1920,5 +1927,5 @@ const zdanie=(c,r,v)=>{let z=null;try{z=c.zd?c.zd(r,v):null}catch(e){z=null}if(!
 const RE_DATA_CEN=/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const przykladTekst=c=>{const dc=(RE_DATA_CEN.exec(c.s||'')||[])[1]||c.prz.d;const g12=KALK.find(k=>k.id==='g12'),dp=((g12&&RE_DATA_CEN.exec(g12.s||''))||[])[1]||'25.11.2026';
  return c.prz.t.replace('{data}',dc).replace('{prad}',(PRAD&&PRAD.v)||'').replace('{data_pradu}',dp)};
-window.ILE={okazjaNormalna,okresNormalny,WIGILIA,WIGC,koszykHtml,GROSZE_ZOSTAJA,OCIEPLENIE,ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,OK_RODZAJE,okazjaStart,okazjaZdanie,okazjaPotem,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,KOSZYK,koszyk};
+window.ILE={okazjaNormalna,okresNormalny,WIGILIA,WIGC,koszykHtml,GROSZE_ZOSTAJA,OCIEPLENIE,ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,OK_RODZAJE,okazjaStart,okazjaZdanie,okazjaPotem,okazjaTaSama,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,KOSZYK,koszyk};
 })();

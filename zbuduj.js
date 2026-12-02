@@ -1202,7 +1202,7 @@ ${analityka}
     OK.forEach(o => { if (!I.OK_RODZAJE[o.rodzaj]) throw new Error(`okazje: ${o.id} – brak pola rodzaj (${Object.keys(I.OK_RODZAJE).join(' | ')}) w OKAZJE (dane.js)`);
       const z = I.okazjaZdanie(o, N214.kwota); if (!z || !(z.start ? z.zw > 0 && z.v >= 0 : z.v > 0) || /\bNaN\b|undefined/.test(z.tekst)) throw new Error(`okazje: ${o.id} – nie da się ułożyć zdania z kwotą („${z && z.tekst}”) – sprawdź okres, cenę i zysk w OKAZJE / OFERTY_START${z && z.start && !z.zw ? '; oferta na start wymaga okres_normalny (najkrótszy okres do kupienia w normalnej cenie: miesiąc / 30 dni / rok – N278b), a przy promocji krótszej niż ten okres bez OFERTY_START także cena_normalna' : ''}`); });
     if (OK.length > N214.LIMIT_UWAGA) console.log(`UWAGA: okazje: ${OK.length} aktywnych ofert (> ${N214.LIMIT_UWAGA}) – zostaw najlepsze, test_obrazek przerywa powyżej ${N214.LIMIT_BLAD}`);
-    const icsO = o => Object.assign({}, o, { po: I.okazjaPotem(o), odn: o.odnawia, rez: o.rez || '' });   // N252: opis wydarzenia – cena po promocji, rezygnacja
+    const icsO = o => Object.assign({}, o, { po: I.okazjaPotem(o, true), odn: o.odnawia, rez: o.rez || '' });   // N252: opis wydarzenia – cena po promocji, rezygnacja
     fs.mkdirSync('okazje/przypomnij', { recursive: true });
     const icsTeraz = new Date(Date.parse(dzisB + 'T05:00:00Z'));   // DTSTAMP stały w ciągu dnia (bez zmian pliku przy kolejnej budowie tego samego dnia)
     const zostaw = new Set();
@@ -1238,7 +1238,7 @@ ${analityka}
     const tytul = 'Dobre okazje teraz – sprawdzone oferty | Ile Naprawdę';
     const opis = 'Dobre okazje teraz: jak taniej mieć to, z czego korzystasz na co dzień, ile kosztuje potem i do kiedy. Sprawdzone u źródła, bez prowizji.';
     // N233: zysk, dla – obrazek; N252b: za · kk · zb – zdanie z kwotą na obrazku (kk = duża kwota tekstem jak na karcie; przy ofercie na start cena w promocji), po/odn/rez – opis wydarzenia w kalendarzu
-    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0, zysk: o.zysk, dla: o.dla || '', kiedy: o.do ? '' : (o.kiedy || ''), tydz: o.tydz || 0, okr: o.okr || '', war: o.war || '', rodzaj: o.rodzaj, za: I.okazjaZdanie(o, N214.kwota).a, kk: I.okazjaZdanie(o, N214.kwota).k, zb: I.okazjaZdanie(o, N214.kwota).b, po: I.okazjaPotem(o), odn: o.odnawia === false ? false : (o.odnawia === true ? true : null), rez: o.rez || '' })));
+    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0, zysk: o.zysk, dla: o.dla || '', kiedy: o.do ? '' : (o.kiedy || ''), tydz: o.tydz || 0, okr: o.okr || '', war: o.war || '', rodzaj: o.rodzaj, za: I.okazjaZdanie(o, N214.kwota).a, kk: I.okazjaZdanie(o, N214.kwota).k, zb: I.okazjaZdanie(o, N214.kwota).b, po: I.okazjaPotem(o, true), odn: o.odnawia === false ? false : (o.odnawia === true ? true : null), rez: o.rez || '' })));
     const { wyr: WYR, reszta: RESZTA } = N214.wyroznione(OK);
     zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/' })) + `
 <body class="dz-abonamenty rkpage okpage" data-baza="${BAZA}">
