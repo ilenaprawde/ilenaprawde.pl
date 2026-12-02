@@ -102,11 +102,12 @@ function wykresDuzy(W) {
 <ul class="ix-leg">${leg}</ul>`;
 }
 
+// N270: grupa z cenami ze sklepu internetowego – w podpisie tabeli uczciwie: jeden sklep, nie średnia dla Polski
 function tabela(W, baza) {
   const os = osDni(W);
   return W.grupy.map(g => {
     const P = W.pozycje.filter(x => x.grupa === g);
-    return `<table class="ix-tab"><caption>${esc(g)}</caption><thead><tr><th scope="col">Co</th><th scope="col">${dm(W.okres.od)}</th><th scope="col">${dm(W.okres.do)}</th><th scope="col">Zmiana</th></tr></thead><tbody>${P.map(x => {
+    return `<table class="ix-tab"><caption>${esc(g)}${P.some(x => x.zrodlo === 'frisco.pl') ? '<small class="ix-sk">Ceny z konkretnego sklepu (Frisco.pl), nie średnia dla Polski.</small>' : ''}</caption><thead><tr><th scope="col">Co</th><th scope="col">${dm(W.okres.od)}</th><th scope="col">${dm(W.okres.do)}</th><th scope="col">Zmiana</th></tr></thead><tbody>${P.map(x => {
       const kl = x.proc < 0 ? 'dn' : x.proc > 0 ? 'up' : '';
       const lnk = x.link ? (x.link.startsWith('/') ? baza + x.link : `${baza}/kalkulatory/${x.link}/`) : null;
       return `<tr><th scope="row">${lnk ? `<a href="${lnk}">${esc(x.krotko)}</a>` : esc(x.krotko)}<small>${esc(x.nazwa)}${x.zrodlo ? ' · ' + esc(x.zrodlo) : ''}</small>${maly(W, x, os)}</th><td>${cena(x.c0, x.j)}</td><td>${cena(x.c1, x.j)}</td><td class="${kl}"><b>${zmPr(x.proc)}</b><small>${zmZl(x.zl, x.j)}</small></td></tr>`;

@@ -179,23 +179,30 @@ function wiersz(p, baza) {
 // zW = N262: wykres 30 dni pod zdaniem (tylko tygodnik – na /ceny/ wykres jest przy pozycji niżej)
 const zdTop = (t, baza, zW) => `<li class="cz-top ${t.gora ? 'up' : 'dn'}">${ikona(t.gora ? 'trending-up' : 'trending-down', 'tik cz-ti')}<p>${esc(t.zd).replace(/(\d[\d \u00a0]*(?:,\d+)?[ \u00a0]zł) (mniej|więcej)/, '<b>$1 $2</b>')}${t.link ? ` <a href="${baza}${t.link}">Policz →</a>` : ''}${zW && t.wyk ? wykres(t.wyk, t.gora ? 'up' : 'dn', t.krotko || '', t.j) : ''}</p></li>`;
 
+// N270: przy 70+ cenach – na górze tylko zmiany („W tym tygodniu”), niżej „Wszystkie ceny”: każda grupa zwinięta (nagłówek + ile cen i zmian),
+// w środku najpierw ceny zmienione w ostatnich 30 dniach. Link „#c-<id>” (kalkulator → „Zobacz zmiany cen”) sam rozwija swoją grupę.
+const lCen = n => `${n} ${n === 1 ? 'cena' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'ceny' : 'cen'}`;
+const lZm = n => `${n} ${n === 1 ? 'zmiana' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'zmiany' : 'zmian'}`;
+const SKLEP = { 'frisco.pl': 'Frisco.pl' };   // N270: uczciwie – koszyk z jednego sklepu internetowego, nie średnia dla Polski
+const notaSklep = w => { const s = [...new Set(w.map(p => p.zrodlo).filter(z => SKLEP[z]))]; return s.length ? `<p class="cz-s cz-sk">Ceny z konkretnego sklepu (${s.map(z => SKLEP[z]).join(', ')}), nie średnia dla Polski. Cena regularna, bez promocji.</p>` : ''; };
 function trescCeny(P, grupy, dzis, baza, tygodniki) {
-  const T = top(P);
+  const T = top(P), gr30 = dodajDni(dzis, -30);
   const sekcje = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g))).map(g => {
     const w = P.filter(p => p.grupa === g);
     if (!w.length) return '';
-    const zm = w.filter(p => p.zmiana).sort((a, b) => (b.od || '').localeCompare(a.od || '')), bez = w.filter(p => !p.zmiana);
-    return `<section class="card cz-gr" aria-labelledby="g-${gid(g)}"><h2 id="g-${gid(g)}">${esc(g)}</h2>
-${zm.length ? `<ul class="cz-l">\n${zm.map(p => wiersz(p, baza)).join('\n')}\n</ul>` : ''}
-${bez.length ? `<details class="cz-bez"${zm.length ? '' : ' open'}><summary>Bez zmian: ${bez.length} ${bez.length === 1 ? 'cena' : bez.length % 10 >= 2 && bez.length % 10 <= 4 && (bez.length % 100 < 10 || bez.length % 100 >= 20) ? 'ceny' : 'cen'}</summary><ul class="cz-l">\n${bez.map(p => wiersz(p, baza)).join('\n')}\n</ul></details>` : ''}
-</section>`;
+    const zm = w.filter(p => p.zmiana && p.od >= gr30).sort((a, b) => (b.od || '').localeCompare(a.od || '')), bez = w.filter(p => !zm.includes(p));
+    return `<details class="card cz-gr" id="g-${gid(g)}"><summary><h2 class="cz-gt">${esc(g)}</h2><span class="cz-gs">${lCen(w.length)}${zm.length ? ` · <b>${lZm(zm.length)}</b> w 30 dni` : ''}</span></summary>
+${notaSklep(w)}<ul class="cz-l">\n${zm.concat(bez).map(p => wiersz(p, baza)).join('\n')}\n</ul>
+</details>`;
   }).join('\n');
   const ost = tygodniki.length ? tygodniki[0] : null;
   return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">W tym tygodniu</h2>
 ${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
 <p class="cz-tyd"><a href="${baza}/tydzien/${ost ? ost + '/' : ''}">${ikona('calendar', 'tik m')}${ost ? 'Tygodnik: co niedzielę 5 zmian' : `Tygodnik w każdą niedzielę – pierwszy ${dm(TYDZIEN_START)}`} →</a></p>
 </section>
-${sekcje}`;
+<section class="card cz-wsz" aria-labelledby="hwsz"><h2 id="hwsz">Wszystkie ceny: ${P.length}</h2><p class="cz-s">Dotknij grupy, żeby zobaczyć ceny.</p></section>
+${sekcje}
+<script>(function(){function o(){var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),d=e&&e.closest('details');if(d&&!d.open){d.open=true;e.scrollIntoView()}}o();addEventListener('hashchange',o)})()</script>`;
 }
 
 // ---------- tygodnik ----------

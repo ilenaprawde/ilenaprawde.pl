@@ -1260,7 +1260,7 @@ ${analityka}
   {
     const tyg = SC.tygodnikiNaDysku();
     const tytul = 'Ceny dziś: co potaniało, co podrożało? | Ile Naprawdę';
-    const opis = 'Ceny prądu, paliw, abonamentów i serwisów, które sprawdzamy codziennie i co tydzień: co potaniało, co podrożało i ile to zł dla Ciebie. Ze źródłem i datą.';
+    const opis = 'Ceny prądu, gazu, paliw, jedzenia i abonamentów sprawdzane codziennie i co tydzień: co potaniało, co podrożało i ile to zł dla Ciebie. Ze źródłem i datą.';
     zapisz(cel('ceny/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/ceny/' })) + `
 <body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
@@ -1271,7 +1271,7 @@ ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
 <p class="rk-mr zm-link"><a href="${BAZA}${ZM_NAJ.adres}">${N214.ikona('calendar', 'tik m')}Co zdrożeje od 1 stycznia ${ZM_NAJ.rok}? →</a></p>` : ''}${IX_NAJ ? `
 <p class="rk-mr zm-link"><a href="${BAZA}/indeks/">${N214.ikona('chart-bar', 'tik m')}Indeks miesiąca: co podrożało w ${esc(IX_NAJ.w_miesiacu.replace(/ \d{4}$/, ''))}? →</a></p>` : ''}</section>
 ${SC.trescCeny(CENY.P, CENY_D.grupy, DZIS_C, BAZA, tyg)}
-<section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p>
+<section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa i koszyk ze sklepu codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p>
 <p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Co te ceny znaczą dla Twoich rachunków? →</a></p></section>
 ${stopkaN}
 </main>
