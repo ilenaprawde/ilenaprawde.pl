@@ -54,6 +54,7 @@ for (const [u, s] of Object.entries(strony)) {
   s.body = body;
   s.linkiPelne = [...body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => odk(m[1]));
   s.linki = [...new Set(s.linkiPelne.filter(x => x.startsWith('/') && !x.startsWith('//')).map(x => x.split(/[?#]/)[0]))];
+  if (/<nav class="pmenu"/.test(body) && !/<div class="pmw"><nav class="pmenu"/.test(body)) blad(u, 'N265: menu poza lepkim blokiem .pmw');
   s.menu = (/<nav class="pmenu"[^>]*>([\s\S]*?)<\/nav>/.exec(body) || [])[1] || null;
   s.stopka = ((/<footer class="pstop">[\s\S]*?<\/footer>/.exec(body) || [''])[0] + ((/<p class="stopka">[\s\S]*?<\/p>/.exec(body) || [''])[0]));
   s.okr = (/<nav class="okr"[^>]*>([\s\S]*?)<\/nav>/.exec(body) || [])[1] || null;
@@ -190,7 +191,12 @@ async function pierwszyEkran() {
   const p = await ctx.newPage();
   await p.goto(B + '/?test=1', { waitUntil: 'load' }); await p.waitForTimeout(300);
   const m = await p.evaluate(() => { const d = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().bottom + scrollY) : null; };
-    return { menu: d('.ban .pmenu'), szukaj: d('#szf'), pasek: d('.sezon-pasek'), szer: document.documentElement.scrollWidth }; });
+    return { menu: d('.pmw .pmenu'), szukaj: d('#szf'), pasek: d('.sezon-pasek'), szer: document.documentElement.scrollWidth }; });
+  // N265: pasek menu przyklejony – po przewinięciu zostaje na górze ekranu, wysokość ≤ 56 px (komputer) / ≤ 52 px (telefon)
+  await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(150);
+  const lep = await p.evaluate(() => { const e = document.querySelector('.pmw'); if (!e) return null; const r = e.getBoundingClientRect(); return { top: Math.round(r.top), h: Math.round(r.height), poz: getComputedStyle(e).position }; });
+  if (!lep || lep.poz !== 'sticky' || lep.top !== 0) blad('/', `N265: pasek menu nie jest przyklejony po przewinięciu (${JSON.stringify(lep)})`);
+  else if (lep.h > 52) blad('/', `N265: przyklejony pasek na telefonie ma ${lep.h} px (ma być ≤ 52)`);
   await b.close(); srv.close();
   const H = 667;
   if (m.menu == null || m.menu > H) blad('/', `telefon 375 × 667: menu w nagłówku poza pierwszym ekranem (${m.menu} px)`);

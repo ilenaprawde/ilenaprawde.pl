@@ -491,7 +491,8 @@ const awatar = (n, alt = '') => `<picture><source type="image/webp" srcset="/img
 // N244 (decyzja Pawła 1.12.2026): także na głównej (pod „Codziennie liczę…”, żadna pozycja nie podświetlona) – zamiast 4 dużych kafelków działów.
 // Działy i ich strony: fabryka docs/MAPA_STRONY.md (kontrola: node test_porzadek.js). Tygodnik = część „Ceny dziś”, odcinki = blok na głównej.
 const MENU_POZ = [['kalk', '/kalkulatory/', 'Kalkulatory', 'calculator'], ['rach', '/moje-rachunki/', 'Moje rachunki', 'wallet'], ['osz', '/oszczednosci/', 'Oszczędności', 'pig-money'], ['oka', '/okazje/', 'Okazje', 'sparkles'], ['ceny', '/ceny/', 'Ceny dziś', 'trending-down']];
-const menuGora = (akt, baza = '') => `<nav class="pmenu" aria-label="Menu">${MENU_POZ.map(([k, u, n, ik]) => `<a href="${baza}${u}"${k === akt ? ' aria-current="page"' : ''}>${N214.ikona(ik, 'mik')}<span>${n}</span></a>`).join('')}</nav>`;
+// N265 (decyzja Pawła 2.12.2026): pasek menu poza nagłówkiem, w lepkim bloku .pmw (position: sticky, bez JS) – przy przewijaniu zostaje u góry, nagłówek odjeżdża; .pmz = ciemny odstęp pod paskiem (pod nim zachodzi pierwsza karta)
+const menuGora = (akt, baza = '') => `<div class="pmw"><nav class="pmenu" aria-label="Menu">${MENU_POZ.map(([k, u, n, ik]) => `<a href="${baza}${u}"${k === akt ? ' aria-current="page"' : ''}>${N214.ikona(ik, 'mik')}<span>${n}</span></a>`).join('')}</nav></div><div class="pmz" aria-hidden="true"></div>`;
 // N234: okruszki „Start › Dział › Strona” – ostatnia pozycja = bieżąca strona (bez linku). sc = [[nazwa, adres], …, [nazwa bieżącej]]
 const okruszki = (sc, baza = '') => `<nav class="okr" aria-label="Jesteś tutaj"><a href="${baza}/">Start</a>${sc.map(([n, u], i) => ` › ${u && i < sc.length - 1 ? `<a href="${baza}${u}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}`).join('')}</nav>`;
 // N234 (dopisek): „Udostępnij” (dawniej „Wyślij jako obrazek”) – wszędzie ten sam przycisk z ikoną udostępniania, a pod nim mały link
@@ -507,8 +508,8 @@ const banerPremium = ({ kalk = null, k = !!kalk, stop = null, baza = '', staly =
   // N214b: staly = [tekst, wyróżnione] – nagłówek dopasowany do strony, bez przewijanych haseł (np. /oszczednosci/, /okazje/)
   if (staly) return `<header class="ban k" id="ban"><div class="bin">
 <a class="ey" href="${baza}/">${awatar(28)}<span>ILE NAPRAWDĘ</span></a>
-<p class="bh1">${esc(staly[0])}<br><span class="box"><span class="w"><span>${esc(staly[1])}</span></span></span></p>
-${menuGora(menu, baza)}</div></header>
+<p class="bh1">${esc(staly[0])}<br><span class="box"><span class="w"><span>${esc(staly[1])}</span></span></span></p></div></header>
+${menuGora(menu, baza)}
 <script>document.getElementById('ban').classList.add('go')</script>`;
   const L = bwLista();
   stop = stop || (kalk && kalk.bw) || null;
@@ -516,7 +517,8 @@ ${menuGora(menu, baza)}</div></header>
   return `<header class="ban${k ? ' k' : ''}" id="ban"><div class="bin">
 <a class="ey" href="${baza}/">${awatar(k ? 28 : 80)}<span>ILE NAPRAWDĘ</span></a>
 <${k ? 'p' : 'h1'} class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>${esc(stop || L[0])}</span></span></span></${k ? 'p' : 'h1'}>
-${k ? '' : '<p class="bsub">Codziennie liczę. Ze wzorem i źródłem.</p>\n'}${menuGora(k ? menu : '', baza)}</div></header>
+${k ? '' : '<p class="bsub">Codziennie liczę. Ze wzorem i źródłem.</p>\n'}</div></header>
+${menuGora(k ? menu : '', baza)}
 <script>(function(){var D=${dane},box=document.getElementById('box'),w=document.getElementById('bw'),ban=document.getElementById('ban'),
 ruch=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 var L=D.stop?D.L.filter(function(x){return x!==D.stop}).slice(0,3).concat(D.stop):D.L.slice();

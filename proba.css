@@ -725,16 +725,16 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .rk-mr a{color:var(--akc);text-decoration:none}
 .rk-mr a:hover,.rk-mr a:focus-visible{text-decoration:underline}
 /* ===== N234: porządek strony – menu w nagłówku (5 pozycji), okruszki (N244: menu także na głównej, bez kafelków działów), jeden wygląd przycisków ===== */
-.ban .pmenu{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;max-width:560px;margin:14px auto 0;padding:0;font-size:11.5px;font-weight:700;line-height:1.2}
-.ban .pmenu a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border:0;border-radius:10px;color:#D9D3C6;text-decoration:none;text-align:center}
-.ban .pmenu .mik{width:22px;height:22px;stroke-width:1.8;color:#FFE04A}
-.ban .pmenu a:hover,.ban .pmenu a:focus-visible{background:#ffffff14;color:#fff}
-.ban .pmenu a[aria-current=page]{background:#FFE04A;color:#0F1115}.ban .pmenu a[aria-current=page] .mik{color:#0F1115}
-.ban .pmenu a:focus-visible{outline:2px solid #FFE04A;outline-offset:1px}
-@media(min-width:720px){.ban .pmenu{font-size:13px;margin-top:16px}.ban .pmenu .mik{width:24px;height:24px}}
-.js .ban .pmenu{opacity:0}.ban.go .pmenu{animation:bfi .5s .3s forwards}
-.ban:not(.k).go .pmenu{animation-delay:.8s}   /* N244: na głównej menu po „Codziennie liczę…” */
-@media(prefers-reduced-motion:reduce){.js .ban .pmenu{opacity:1}}
+.pmw .pmenu{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;max-width:560px;margin:0 auto;padding:0;font-size:11.5px;font-weight:700;line-height:1.2}
+.pmw .pmenu a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;border:0;border-radius:10px;color:#D9D3C6;text-decoration:none;text-align:center}
+.pmw .pmenu .mik{width:22px;height:22px;stroke-width:1.8;color:#FFE04A}
+.pmw .pmenu a:hover,.pmw .pmenu a:focus-visible{background:#ffffff14;color:#fff}
+.pmw .pmenu a[aria-current=page]{background:#FFE04A;color:#0F1115}.pmw .pmenu a[aria-current=page] .mik{color:#0F1115}
+.pmw .pmenu a:focus-visible{outline:2px solid #FFE04A;outline-offset:1px}
+@media(min-width:720px){.pmw .pmenu{font-size:13px}.pmw .pmenu .mik{width:24px;height:24px}}
+.js .pmw .pmenu{opacity:0}.ban.go~.pmw .pmenu{animation:bfi .5s .3s forwards}
+.ban:not(.k).go~.pmw .pmenu{animation-delay:.8s}   /* N244: na głównej menu po „Codziennie liczę…” */
+@media(prefers-reduced-motion:reduce){.js .pmw .pmenu{opacity:1}}
 .ban.k{padding-top:14px}
 @media(max-width:360px){.ban.k{padding-top:14px}}
 /* okruszki: na każdej podstronie na górze pierwszej karty (kalkulator i kategoria – pod ikoną) */
@@ -750,9 +750,9 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 /* N234: telefon – kwota wyniku kalkulatora dalej na pierwszym ekranie (N225, ≤ 640 px) mimo menu w nagłówku:
    niższe menu, a ikona kategorii w karcie tylko od 640 px (kategorię widać w okruszkach) */
 @media(max-width:639px){
- .ban .pmenu{margin-top:10px;font-size:11px}
- .ban .pmenu a{gap:2px;padding:5px 1px}
- .ban .pmenu .mik{width:20px;height:20px}
+ .pmw .pmenu{font-size:11px}
+ .pmw .pmenu a{gap:2px;padding:5px 1px}
+ .pmw .pmenu .mik{width:20px;height:20px}
  .hero .dzial>svg.ico{display:none}
  .hero .dzial{gap:0}
 }
@@ -848,3 +848,20 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .osadz #ktag{display:none!important}
 .os-link{margin:2px 0 0;text-align:center}.os-link a{display:block;background:var(--akc);color:#fff;font-weight:800;text-decoration:none;padding:13px 16px;border-radius:14px}
 .os-pod{margin:0;text-align:center;font-size:12px;color:var(--mut)}
+
+/* ===== N265 (decyzja Pawła 2.12.2026): pasek menu przyklejony u góry (position: sticky, bez JS); nagłówek z logo odjeżdża ===== */
+:root{--pmh:56px}
+@media(max-width:639px){:root{--pmh:52px}}
+html{scroll-padding-top:calc(var(--pmh) + 12px)}   /* kotwice, focus przy Tab i scrollIntoView nie chowają się pod paskiem */
+[id]{scroll-margin-top:calc(var(--pmh) + 12px)}
+.pmw{position:sticky;top:0;z-index:60;background:#0F1115;padding:0 8px;box-shadow:0 1px 0 #ffffff1f}
+.pmw .pmenu a{min-height:44px;justify-content:center;box-sizing:border-box}
+.ban{padding-bottom:12px}.ban.k{padding-bottom:12px}
+@media(min-width:720px){.ban,.ban.k{padding-bottom:14px}.pmw{padding-top:0}.pmw .pmenu a{padding:6px 2px;min-height:var(--pmh)}}
+@media(max-width:639px){.pmw .pmenu a{min-height:calc(var(--pmh) - 4px)}.pmw{padding-top:2px;padding-bottom:2px}}
+.pmz{height:44px;background:#0F1115}   /* ciemny odstęp pod paskiem – pod niego zachodzi pierwsza karta (.nad, -26 px), jak w dawnym nagłówku */
+.lepki,.rk-bar{z-index:70}
+@media print{.pmw{position:static;box-shadow:none}.pmz{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:639px){.pmw{padding-left:2px;padding-right:2px}.pmw .pmenu{font-size:clamp(9.5px,2.7vw,11px);letter-spacing:-.1px}.pmw .pmenu a{white-space:nowrap;min-height:calc(var(--pmh) - 6px)}}
+@media(max-width:339px){.pmw .pmenu a{white-space:normal}}
