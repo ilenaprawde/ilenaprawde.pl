@@ -77,29 +77,25 @@ function wniosek(W) {
   const n = zm[0], inne = zm.slice(1).map(x => malaLit(x.krotko)), bez = G.filter(x => x.proc === 0).map(x => malaLit(x.krotko));
   return `Największa zmiana w ${mies}: ${malaLit(n.krotko)} – z ${cena(n.c0, n.j)} do ${cena(n.c1, n.j)} (${zmPr(n.proc)})${inne.length ? `, ${lista(inne)} mniej` : ''}${bez.length ? `, ${lista(bez)} bez zmian` : ''}.`;
 }
+// N273: rysowanie = indeks_wykres.js (ten sam kod w budowie i w przeglądarce). Prerender: wszystkie linie (działa bez JS);
+// nad wykresem przyciski-legenda (nazwa + kolor + kwota, aria-pressed), w .ix-dw dane JSON dla przeglądarki (kropki, dymek, oś zł/%).
+const IXW = require('./indeks_wykres.js');
+function daneDuzy(W) {
+  const G = glowne(W), os = osDni(W); if (!G.length || !os) return null;
+  return { od: os.od, do: os.do, mies: 'w ' + W.w_miesiacu, S: G.map(x => ({ k: x.krotko, j: x.j, c0: x.c0, d0: x.d0, c1: x.c1, d1: x.d1, proc: x.proc, co: x.co_ile_dni || 1, pkt: x.dni })) };
+}
 function wykresDuzy(W) {
-  const G = glowne(W), os = osDni(W); if (!G.length || !os) return '';
-  const w = 340, h = 190, L = 44, R = 10, T = 10, B = 24, pw = w - L - R, ph = h - T - B;
-  const S = G.map(x => ({ x, pkt: x.dni.map(([d, c]) => [d, c == null ? null : (c - x.c0) / x.c0 * 100]) }));
-  const v = S.flatMap(s => s.pkt.filter(p => p[1] != null).map(p => p[1]));
-  let mn = Math.min(0, ...v), mx = Math.max(0, ...v); if (mx - mn < 1) { const sr = (mx + mn) / 2; mn = sr - 0.5; mx = sr + 0.5; }
-  const pad = (mx - mn) * 0.08; mn -= pad; mx += pad;
-  const t0 = Date.parse(os.od), dt = Date.parse(os.do) - t0 || 1;
-  const X = d => (L + (Date.parse(d) - t0) / dt * pw).toFixed(1), Y = y => (T + (mx - y) / (mx - mn) * ph).toFixed(1);
-  const pr = y => (y > 0.005 ? '+' : y < -0.005 ? '−' : '') + pl(Math.abs(y), 1, 1) + '%';
-  const siatka = [mx - pad, 0, mn + pad].filter((y, i, a) => a.findIndex(z => Math.abs(z - y) < (mx - mn) * 0.12) === i)
-    .map(y => `<line x1="${L}" x2="${w - R}" y1="${Y(y)}" y2="${Y(y)}" class="${Math.abs(y) < 1e-9 ? 'os' : 'sg'}"/><text x="${L - 6}" y="${(+Y(y) + 4).toFixed(1)}" text-anchor="end">${pr(y)}</text>`).join('');
-  const dniX = [os.od, os.do]; const sr = new Date(t0 + dt / 2).toISOString().slice(0, 10); if (dniMiedzy(os.od, os.do) >= 10) dniX.splice(1, 0, sr);
-  const osX = dniX.map((d, i) => `<text x="${X(d)}" y="${h - 6}" text-anchor="${i === 0 ? 'start' : i === dniX.length - 1 ? 'end' : 'middle'}">${dm(d)}</text>`).join('');
-  const linie = S.map((s, i) => {
-    const OD = SC.odcinki(s.pkt, 1.5 * (s.x.co_ile_dni || 1)), pelne = s.pkt.filter(p => p[1] != null), ost = pelne[pelne.length - 1];
-    const tyt = `${s.x.krotko}: ${cena(s.x.c0, s.x.j)} (${dm(s.x.d0)}) → ${cena(s.x.c1, s.x.j)} (${dm(s.x.d1)}), ${zmPr(s.x.proc)}`;
-    return `<g class="${KOL[i]}"><title>${esc(tyt)}</title>${OD.map(sg => sg.length > 1 ? `<path d="M${sg.map(p => X(p[0]) + ' ' + Y(p[1])).join('L')}"/>` : `<circle cx="${X(sg[0][0])}" cy="${Y(sg[0][1])}" r="3"/>`).join('')}<circle class="kon" cx="${X(ost[0])}" cy="${Y(ost[1])}" r="4.5"/></g>`;
-  }).join('');
-  const leg = G.map((x, i) => `<li class="${KOL[i]}"><span class="ix-k" aria-hidden="true"></span><b>${esc(x.krotko)} ${zmPr(x.proc)}</b> ${cena(x.c0, x.j)} (${dm(x.d0)}) → ${cena(x.c1, x.j)} (${dm(x.d1)})</li>`).join('');
-  const opis = `Zmiana cen w ${W.w_miesiacu} dzień po dniu, w procentach od początku miesiąca: ` + G.map(x => `${x.krotko} ${zmPr(x.proc)}`).join(', ');
-  return `<svg class="ix-d" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="ixd-t"><title id="ixd-t">${esc(opis)}</title>${siatka}${osX}${linie}</svg>
-<ul class="ix-leg">${leg}</ul>`;
+  const D = daneDuzy(W); if (!D) return '';
+  const R = IXW.rysuj(D, D.S.map(() => true));
+  const leg = D.S.map((x, i) => `<li><button type="button" class="ix-b ${KOL[i]}" data-i="${i}" aria-pressed="true" title="${esc(`${x.k}: ${cena(x.c0, x.j)} (${dm(x.d0)}) → ${cena(x.c1, x.j)} (${dm(x.d1)}), ${zmPr(x.proc)}`)}"><span class="ix-ch" aria-hidden="true"></span><span class="ix-bt"><b>${esc(x.k)}</b><span class="ix-bk">${cena(x.c1, x.j)} · ${zmPr(x.proc)}</span></span></button></li>`).join('');
+  return `<p class="ix-pok" id="ixd-pok">Pokaż na wykresie:</p>
+<ul class="ix-leg" aria-labelledby="ixd-pok">${leg}</ul>
+<div class="ix-dw" tabindex="0" role="group" aria-label="Wykres cen dzień po dniu. Strzałki: w lewo i w prawo – dzień, w górę i w dół – pozycja.">
+<script type="application/json" class="ix-dane">${JSON.stringify(D).replace(/</g, '\\u003c')}</script>
+<svg class="ix-d" viewBox="0 0 ${R.w} ${R.h}" role="img" aria-labelledby="ixd-t">${R.svg}</svg>
+<div class="ix-dym" role="status" aria-live="polite" hidden></div>
+</div>
+<p class="cz-s ix-s ix-dpod">${esc(R.podpis)}</p>`;
 }
 
 // N270: grupa z cenami ze sklepu internetowego – w podpisie tabeli uczciwie: jeden sklep, nie średnia dla Polski
@@ -131,8 +127,7 @@ function tresc(W, lista, baza, okr, staly = false) {   // staly: na /indeks/ –
 <p class="pyt">${esc(zdanie(W))}</p></section>
 ${pr}${glowne(W).length ? `<section class="card" aria-labelledby="ixh0"><h2 id="ixh0">Jak szły ceny w ${esc(W.w_miesiacu.replace(/ \d{4}$/, ''))}</h2>
 <p class="pyt ix-wn">${esc(wniosek(W))}</p>
-${wykresDuzy(W)}
-<p class="cz-s ix-s">Zmiana w % od ceny na początku miesiąca, dzień po dniu. Przerwa w linii = brak odczytu tego dnia.</p></section>
+${wykresDuzy(W)}</section>
 ` : ''}<section class="card" aria-labelledby="ixh1"><h2 id="ixh1">Zmiana cen w ${esc(W.w_miesiacu)}</h2>
 ${wykres(W)}
 <p class="cz-s ix-s">Zielone – potaniało, czerwone – podrożało. Ceny z ${dataD(W.okres.od)} i ${dataD(W.okres.do)}.</p></section>
@@ -149,4 +144,4 @@ ${staly ? `<p class="cz-s ix-s">Stały adres tego wydania (do cytowania): <a hre
 <ol class="cz-arch">${inne.map(Z => `<li><a href="${baza}/indeks/${Z.miesiac}/"><b>${esc(Z.nazwa)}</b>${Z.probny ? ' <span class="cz-pr">próbne</span>' : ''}<small>${esc(zdanie(Z))}</small></a></li>`).join('')}</ol></section>` : ''}`;
 }
 
-module.exports = { wydania, zdanie, wykres, wykresDuzy, wniosek, tresc, ld };
+module.exports = { wydania, zdanie, wykres, wykresDuzy, daneDuzy, wniosek, tresc, ld };

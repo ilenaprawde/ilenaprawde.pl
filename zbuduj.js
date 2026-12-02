@@ -1354,6 +1354,7 @@ ${analityka}
   // ---- N266: Indeks Ile Naprawdę – /indeks/ (najnowsze wydanie + archiwum) i /indeks/RRRR-MM/ (wydania; próbne = noindex, poza sitemap) ----
   {
     IX_LISTA = IX_W;
+    const IXW_SKRYPT = `<script src="/indeks_wykres.js?v=${V('indeks_wykres.js')}" defer></script>`;   // N273: przyciski-legenda i kropki z dymkiem na dużym wykresie
     const ldIx = (W, url, okr) => ({ '@context': 'https://schema.org', '@graph': [
       { '@type': 'BreadcrumbList', itemListElement: okr.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: ORIGIN + u })) },
       SIX.ld(W, url, ORIGIN)] });
@@ -1368,6 +1369,7 @@ ${banerPremium({ staly: ['Indeks', nm], baza: BAZA, menu: 'ceny' })}
 ${SIX.tresc(W, IX_W, BAZA, okruszki([['Ceny dziś', '/ceny/'], ['Indeks', '/indeks/'], [nm]], BAZA))}
 ${stopkaN}
 </main>
+${IXW_SKRYPT}
 ${analityka}
 </body>
 </html>
@@ -1383,6 +1385,7 @@ ${banerPremium({ staly: ['Indeks', 'co miesiąc'], baza: BAZA, menu: 'ceny' })}
 ${W ? SIX.tresc(W, IX_W, BAZA, okruszki([['Ceny dziś', '/ceny/'], ['Indeks']], BAZA), true) : `<section class="card rk-glowa">${okruszki([['Ceny dziś', '/ceny/'], ['Indeks']], BAZA)}<h1>Co podrożało, co <mark>potaniało</mark>?</h1><p class="pyt">Pierwsze wydanie indeksu powstanie 1. dnia miesiąca. Do tego czasu zobacz <a href="${BAZA}/ceny/">ceny dziś</a>.</p></section>`}
 ${stopkaN}
 </main>
+${W ? IXW_SKRYPT : ''}
 ${analityka}
 </body>
 </html>

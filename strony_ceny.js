@@ -137,14 +137,7 @@ function punkty30(odc, dzis) {
 //   od/do – wspólna oś X (RRRR-MM-DD) dla wszystkich pozycji; przerwa – najdłuższy odstęp w dniach, który łączymy linią (dłuższa luka
 //   albo dzień bez odczytu = przerwa w linii, NIGDY zero; pojedynczy punkt między przerwami = kropka); okres – tekst do opisu
 //   („w listopadzie 2026”); min – najmniej punktów (domyślnie 3). Punkty: [data, cena|null] – null = brak odczytu.
-const dniMiedzy = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
-function odcinki(pkt, przerwa = Infinity) {   // punkty z ceną → odcinki ciągłej linii (wspólne z dużym wykresem Indeksu)
-  const out = []; let biez = null, pop = null;
-  (pkt || []).forEach(p => { if (p[1] == null || !isFinite(p[1])) return;
-    if (!biez || dniMiedzy(pop[0], p[0]) > przerwa) { biez = []; out.push(biez); }
-    biez.push(p); pop = p; });
-  return out;
-}
+const { dniMiedzy, odcinki } = require('./indeks_wykres.js');   // N273: jeden kod dzielenia linii na odcinki (też duży wykres Indeksu – w przeglądarce)
 function wykres(pkt, kier, nazwa, j, o = {}) {
   const pelne = (pkt || []).filter(x => x[1] != null && isFinite(x[1]));
   if (pelne.length < (o.min || 3)) return '';
