@@ -54,7 +54,11 @@ const PRZYPADKI = [
   ['ceny dziś', '/ceny/', 1],
   ['co zdrożeje od stycznia', '/ceny/zmiany-2027/', 1],   // N239
   ['podwyżki 2027', '/ceny/zmiany-2027/'],
-  ['ogrzewanie gazem', K('ogrzewanie'), 1],   // odmiana krótkiego słowa (gaz → gazem)
+  ['ogrzewanie gazem', K('ogrzewanie'), 1],
+  ['ocieplenie domu koszt', K('docieplenie'), 1],   // N258
+  ['docieplenie opłaca się', K('docieplenie'), 1],
+  ['styropian ile kosztuje ocieplenie', K('docieplenie'), 1],
+  ['termomodernizacja', K('docieplenie'), 1],   // odmiana krótkiego słowa (gaz → gazem)
   ['leki na katar', K('zamiennik'), 1],
   ['herbata', K('czajnik'), 1],
   ['prąd w nocy', K('g12'), 1],

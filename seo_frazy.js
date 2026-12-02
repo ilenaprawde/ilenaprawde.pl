@@ -48,6 +48,9 @@ const SEO = {
  airfryer: { st: 'Airfryer czy piekarnik – zużycie prądu w zł', h1: 'Airfryer czy piekarnik: co zużywa mniej prądu?',   // N256: H1 = jedno pytanie
   sd: x => [`Porcja z airfryera to ${x.w('Porcja w airfryerze')} prądu, z piekarnika ${x.w('Porcja w piekarniku')}.`, `Pieczenie ${razy(x.v.n)} w tygodniu: airfryer ${x.w('Airfryer rocznie')} rocznie, piekarnik ${x.w('Piekarnik rocznie')}.`, 'Wpisz zużycie swojego sprzętu.'] },
  // ---------- Ogrzewanie i dom ----------
+ // N258: docieplenie – opis z żywymi liczbami (koszt, oszczędność, zwrot z przykładu kalkulatora)
+ docieplenie: { st: 'Docieplenie domu: koszt i kiedy się zwróci?', h1: 'Ile kosztuje docieplenie domu i kiedy się zwróci?',
+  sd: x => [`Docieplenie ścian domu 150 m² bez ocieplenia kosztuje ok. ${zl(x.r.sv)}, a ekogroszek wyjdzie taniej o ok. ${zl(x.r.osz)} rocznie.`, `Zwrot po ok. ${Math.round(x.r.zw)} latach.`, 'Wpisz swój dom.'] },
  ogrzewanie: { sd: x => { const w = x.r.l.filter(l => / rocznie$/.test(l[0])).map(l => [l[0].replace(/ rocznie$/, '').toLowerCase(), window.ILE.num(l[1])]).sort((a, b) => a[1] - b[1]);
    if (w.length < 3) throw new Error('brak wierszy „… rocznie”');
    return [`Dom ${pl(x.v.m)} m² z ociepleniem 10–15 cm, rocznie: ${w.map(l => `${l[0]} ${zl(l[1])}`).join(', ')}.`, 'Wpisz swój metraż.']; } },   // N257: metraż + ocieplenie zamiast kWh
@@ -133,6 +136,7 @@ const FRAZY = [
  ['airfryer czy piekarnik zużycie prądu', '/kalkulatory/airfryer/'],
  ['ile kosztuje ładowanie telefonu', '/kalkulatory/telefon/'],
  ['najtańsze ogrzewanie domu', '/kalkulatory/ogrzewanie/'],
+ ['ile kosztuje docieplenie domu', '/kalkulatory/docieplenie/'],
  ['ile oszczędza 1 stopień mniej ogrzewanie', '/kalkulatory/stopien/'],
  ['ile kosztuje 100 km benzyną', '/kalkulatory/sto-km/'],
  ['ile kosztuje tankowanie do pełna', '/kalkulatory/tankowanie/'],
