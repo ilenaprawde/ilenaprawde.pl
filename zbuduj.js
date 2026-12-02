@@ -53,7 +53,8 @@ const prerender = require('./prerender.js');   // N185
 const N214 = require('./strony_n214.js');   // N214: /oszczednosci/, /okazje/, „Wynik z filmu”, ikony
 const SC = require('./strony_ceny.js');   // N215: /ceny/ (co potaniało, co podrożało) i tygodnik /tydzien/
 const SR = require('./strony_rachunki.js');   // N227: /moje-rachunki/ (modele pozycji z RACHUNKI w dane.js)
-const SZM = require('./strony_zmiany.js');   // N239: /ceny/zmiany-RRRR/ – co zdrożeje od 1 stycznia (dane/zmiany_RRRR.json)
+const SZM = require('./strony_zmiany.js');
+const SI = require('./strony_info.js');   // N259: /jak-liczymy/, /dla-mediow/, /osadz/<id>/ (kalkulator do wklejenia)   // N239: /ceny/zmiany-RRRR/ – co zdrożeje od 1 stycznia (dane/zmiany_RRRR.json)
 const ZMIANY = SZM.wczytaj();
 const PY = process.platform === 'win32' ? 'python' : 'python3';   // N202: chmura/Actions (Linux) nie mają polecenia `python`
 try { const o = execFileSync(PY, ['ogobrazy.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/^og /m.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: ogobrazy.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
@@ -534,7 +535,8 @@ function start(){ban.classList.add('go');if(!ruch){if(D.stop){i=n;w.style.transf
 if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});else start()})()</script>`;
 };
 let TYG_LISTA = [];   // N215: wydania tygodnika (sitemap)
-let OD_LASTMOD = null;   // N181: data ostatniego opublikowanego odcinka (lastmod /odcinki/ w sitemap)
+let OD_LASTMOD = null;
+let JL_LASTMOD = null;   // N259: data ostatniego odczytu cen (lastmod /jak-liczymy/ w sitemap)   // N181: data ostatniego opublikowanego odcinka (lastmod /odcinki/ w sitemap)
 // ---------- N164: nowy wygląd całej strony – na razie pod /proba/ (noindex, poza sitemap); przełączenie: plik nowy_wyglad.json {"wlaczony": true} ----------
 // Silnik kalkulatorów bez zmian (dane.js + app.js); nowy.js dokłada zdanie wyniku, wykres i pasek. Nagłówki SEO (tytuł, opis, canonical, JSON-LD, og:)
 // biorę 1:1 z wygenerowanych wyżej starych stron – po przełączeniu adresy, tytuły, opisy, canonical, JSON-LD, FAQ i sitemap są te same.
@@ -558,7 +560,7 @@ let OD_LASTMOD = null;   // N181: data ostatniego opublikowanego odcinka (lastmo
   };
   const cel = p => (NA_ZYWO ? '' : 'proba/') + p;
   const stopkaN = `${STOPKA_PROBA}
-<p class="stopka">Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.<br>Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a> · <a href="${BAZA}/prywatnosc/">Prywatność</a> · <a href="${BAZA}/regulamin/">Regulamin</a><br>Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny (Cloudflare Web Analytics).</p>`;
+<p class="stopka">Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.<br>Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a> · <a href="${BAZA}/jak-liczymy/">Jak liczymy</a> · <a href="${BAZA}/dla-mediow/">Dla mediów</a> · <a href="${BAZA}/prywatnosc/">Prywatność</a> · <a href="${BAZA}/regulamin/">Regulamin</a><br>Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny (Cloudflare Web Analytics).</p>`;
   const analityka = NA_ZYWO ? BEACON : '';
   // N168: „Co mam sprawdzić?” (do N214b: „Co mam policzyć?”) – pomysł od widza → Worker bota (POST /pomysl) → Telegram. Bez e-maila i danych osobowych; nic nie jest publikowane.
   const FCFG = (() => { try { return JSON.parse(fs.readFileSync('dane/formularz.json', 'utf8')); } catch (e) { return {}; } })();
@@ -669,6 +671,8 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
   <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1">${PR.zrodla}</div>
   ${seo.jak.length ? `<h3>Jak liczymy</h3><p class="mono-s">${seo.jak.map(esc).join(' ')}</p>` : ''}
   <p class="spr" id="csd" hidden></p>
+  <p class="jakl"><a href="${BAZA}/jak-liczymy/">Jak liczymy i skąd ceny →</a></p>
+  ${SI.wklejBlok(c, BAZA)}
  </div>
 </details>
 ${PR.tabela}
@@ -688,10 +692,15 @@ ${stopkaN}
 <script src="/nowy.js?v=${VN.js}"></script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/app.js?v=${VER.app}"></script>
+${SI.KOPIUJ}
 ${analityka}
 </body>
 </html>
 `);
+    // N259: wersja do wklejenia (iframe) – te same pola i wynik, noindex, canonical do kalkulatora, bez analityki i skryptów z zewnątrz
+    zapisz(cel(`osadz/${c.id}/index.html`), SI.osadz({ c, PR, css: VN.css, dz: DZ[c.cat], skrypty: `<script src="/dane.js?v=${VER.dane}"></script>
+<script src="/nowy.js?v=${VN.js}"></script>
+<script src="/app.js?v=${VER.app}"></script>` }));
   });
 
   // ---- N219: kategorie, /kalkulatory/, wyszukiwarka „Czego szukasz?” ----
@@ -1017,6 +1026,29 @@ ${analityka}
 `);
   }
 
+  // ---- N259: dział Informacje – /jak-liczymy/ (źródła i częstotliwość z eksportu fabryki, ostatnio sprawdzone ceny, rejestr poprawek) i /dla-mediow/ ----
+  {
+    const strInfo = (plik, S, okr) => zapisz(cel(plik), glowa(head({ title: S.tytul + ' | Ile Naprawdę', desc: S.opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: S.ld })) + `
+<body class="dz-zakupy doc info" data-baza="${BAZA}">
+${banerPremium({ k: true, stop: 'codzienne życie?', baza: BAZA })}
+<main class="col nad">
+<section class="card tresc">
+${okruszki(okr, BAZA)}
+${S.html}
+</section>
+${stopkaN}
+</main>
+${SI.KOPIUJ}
+${analityka}
+</body>
+</html>
+`);
+    const JL = SI.jakLiczymy({ I: window.ILE, CD: CENY_D, poprawki: SI.wczytaj(fs), baza: BAZA });
+    JL_LASTMOD = JL.lastmod;
+    strInfo('jak-liczymy/index.html', JL, [['Jak liczymy']]);
+    strInfo('dla-mediow/index.html', SI.dlaMediow({ I: window.ILE, katUrl, ikona: ik => N214.ikona(ik, 'tik m'), baza: BAZA }), [['Dla mediów']]);
+  }
+
   // ---- N214: /oszczednosci/ – ranking oszczędności (prerender: cała lista w HTML; „Moje” = oszczednosci.js) ----
   {
     const R = RANK.pozycje, I = window.ILE, dzisB = dataPL(Date.now());
@@ -1320,6 +1352,7 @@ const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/prom
   .map(([p, f]) => { const u = ORIGIN + p; return [u, (PLYTKI ? null : plikData(f)) || staraMapa[u] || dzis]; });
 const katurls = KATEGORIE.map((k, i) => [ORIGIN + katUrl(k), kurls.filter((_, j) => KALK[j].cat === i).map(x => x[1]).sort().pop() || naj]);   // N219: data najnowszej zmiany kalkulatora w kategorii
 const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/moje-rachunki/', naj], [ORIGIN + '/okazje/', dzis], [ORIGIN + '/ceny/', dzis],   // N214, N215, N227
+  [ORIGIN + '/jak-liczymy/', JL_LASTMOD || dzis], [ORIGIN + '/dla-mediow/', naj],   // N259
   ...ZMIANY.map(Z => { const u = ORIGIN + Z.adres; return [u, (PLYTKI ? null : plikData(Z.plik)) || staraMapa[u] || dzis]; }),   // N239
   ...(TYG_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/tydzien/', TYG_LISTA.filter(Z => !Z.probny)[0].data]] : []), ...TYG_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/tydzien/${Z.data}/`, Z.data])];
 // N185: wpisy wideo (video sitemap) – tylko OPUBLIKOWANE odcinki (film + data publikacji minęła), przy stronie kalkulatora odcinka

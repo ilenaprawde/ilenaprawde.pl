@@ -41,6 +41,8 @@ const strony = {};
 const istnieje = u => { const p = decodeURI(u.split(/[?#]/)[0]); if (p.endsWith('/')) return !!strony[p] || fs.existsSync('.' + p + 'index.html'); return fs.existsSync('.' + p) || !!strony[p + '/']; };
 const pasuje = (u, wz) => wz.some(w => new RegExp(w).test(u));
 const pomin = u => pasuje(u, MAPA.pomin || []);
+// N259: strony techniczne (np. /osadz/<id>/ – kalkulator do wklejenia w ramce): bez menu, stopki i okruszków, ale noindex, poza sitemap, canonical na istniejącą stronę
+const tech = u => pasuje(u, (MAPA.techniczne || []).map(t => t.wzor));
 
 for (const [u, s] of Object.entries(strony)) {
   const h = fs.readFileSync(s.plik, 'utf8');
@@ -60,7 +62,16 @@ for (const [u, s] of Object.entries(strony)) {
 }
 let mapaSt = [];
 try { mapaSt = [...fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].slice(ORIGIN.length)); } catch (e) { blad('/sitemap.xml', 'brak pliku'); }
-const tresc = Object.keys(strony).filter(u => !strony[u].przekier && !pomin(u));   // strony z treścią
+const tresc = Object.keys(strony).filter(u => !strony[u].przekier && !pomin(u) && !tech(u));   // strony z treścią
+for (const u of Object.keys(strony).filter(tech)) {   // N259
+  const s = strony[u], can = (/<link rel="canonical" href="([^"]+)"/.exec(s.h) || [])[1] || '';
+  if (!s.noindex) blad(u, 'strona techniczna bez noindex');
+  if (mapaSt.includes(u)) blad(u, 'strona techniczna w sitemap');
+  if (!can.startsWith(ORIGIN + '/') || !istnieje(can.slice(ORIGIN.length))) blad(u, `strona techniczna: canonical na nieistniejący adres (${can || 'brak'})`);
+  if (/<script[^>]+src="(?:https?:)?\/\//.test(s.h)) blad(u, 'strona techniczna: skrypt spoza ilenaprawde.pl');
+  if (!s.linkiPelne.some(l => l.startsWith(ORIGIN + '/kalkulatory/') || l.startsWith('/kalkulatory/'))) blad(u, 'strona techniczna: brak linku do pełnego kalkulatora');
+  if (!Object.values(strony).some(x => x !== s && x.linki.includes(u))) blad(u, 'strona techniczna: żadna strona do niej nie linkuje');
+}
 const podstrony = tresc.filter(u => u !== '/');
 
 // ---------- 1. każda strona w jednym dziale; przekierowania tylko z listy, cel istnieje ----------

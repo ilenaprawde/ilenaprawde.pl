@@ -1,0 +1,196 @@
+// Ile Naprawdę – strony działu „Informacje” i kalkulatory do wklejenia (N259). Używa zbuduj.js.
+//  • /jak-liczymy/ – skąd ceny (lista źródeł automatów z dane/ceny_dzis.json – generowana, nie pisana ręcznie), jak często (pole `co`
+//    z eksportu fabryki), reguły (dane/ceny_dzis.json → reguly: zgodne odczyty, próg zmiany), „Ostatnio sprawdzone ceny” (ostatni
+//    potwierdzony odczyt z historii cen), „Poprawki” (dane/poprawki.json), kto stoi za stroną, kontakt (ten sam adres co w stopce).
+//  • /dla-mediow/ – „Wklej kalkulator u siebie”: po co, jak wkleić, zasady, lista kalkulatorów z kodem do skopiowania.
+//  • /osadz/<id>/ – lekka wersja kalkulatora do <iframe>: pola + wynik + „Sprawdź więcej na ilenaprawde.pl” (?z=osadz).
+//    noindex (nie dublujemy treści), canonical do kalkulatora, bez ciasteczek, bez analityki i skryptów spoza ilenaprawde.pl,
+//    wysokość ramki dopasowuje się sama (postMessage → skrypt w kodzie do wklejenia).
+// Opis: fabryka docs/ARCHITEKTURA.md §2j, docs/OPERACJE.md → „Jak liczymy, poprawki, kalkulator do wklejenia”.
+'use strict';
+const ORIGIN = 'https://ilenaprawde.pl';
+const KONTAKT = 'ilenaprawde@gmail.com';   // ten sam adres co w stopce, /prywatnosc/ i /regulamin/
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const dmy = iso => iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : '';
+const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+const dluga = iso => `${+iso.slice(8, 10)} ${MIES[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+const odm = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;
+// cena: prąd z 4 miejscami (0,9741 zł/kWh – tak jak na rachunku), reszta z groszami, duże kwoty z odstępem tysięcy
+const cena = (x, j) => {
+  const s = (x < 10 && Math.round(x * 100) !== x * 100 ? String(+x.toFixed(4)) : x.toFixed(2)).replace('.', ',');
+  const [a, d] = s.split(','); return (a.length > 4 ? a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : a) + (d ? ',' + d : '') + ' ' + (j || 'zł');
+};
+
+function wczytaj(fs) {
+  let P = { poprawki: [] };
+  try { P = JSON.parse(fs.readFileSync('dane/poprawki.json', 'utf8')); } catch (e) { console.log('UWAGA: brak dane/poprawki.json – /jak-liczymy/ bez rejestru poprawek'); }
+  const zle = (P.poprawki || []).filter(p => !/^\d{4}-\d{2}-\d{2}$/.test(p.data || '') || !p.kalk || !p.co || !p.dlaczego);
+  if (zle.length) throw new Error('dane/poprawki.json: wpis bez data/kalk/co/dlaczego: ' + JSON.stringify(zle[0]).slice(0, 120));
+  return (P.poprawki || []).slice().sort((a, b) => b.data.localeCompare(a.data));
+}
+
+// ---------- skąd ceny: źródła z eksportu fabryki (ceny_dzis.json), pogrupowane wg strony źródłowej ----------
+function zrodla(CD) {
+  const poz = (CD.pozycje || []).filter(p => p.zrodlo);
+  const m = new Map();
+  poz.forEach(p => { const k = p.zrodlo + '|' + (p.co || ''), z = m.get(k) || { zr: p.zrodlo, co: new Set(), czest: new Set(), url: null, n: 0 }; z.co.add(p.krotko || p.nazwa); if (p.co) z.czest.add(p.co); if (!z.url && p.url) z.url = p.url; z.n++; m.set(k, z); });   // źródło + częstotliwość (np. spotify.com: Premium co tydzień, Duo ręcznie)
+  const kol = ['codziennie', 'co tydzień (poniedziałek)', 'raz w miesiącu', 'ręcznie, przy zmianie oferty', 'ręcznie'];
+  return [...m.values()].sort((a, b) => kol.indexOf([...a.czest][0]) - kol.indexOf([...b.czest][0]) || b.n - a.n || a.zr.localeCompare(b.zr));
+}
+
+function jakLiczymy({ I, CD, poprawki, baza = '' }) {
+  const Z = zrodla(CD), R = CD.reguly || { zgodne_odczyty: 2, zmiana_max_proc: 30 };
+  const auto = (CD.pozycje || []).filter(p => p.co && !/^ręcznie/.test(p.co));
+  const spr = (CD.pozycje || []).filter(p => p.odczyty && p.odczyty.length && p.ostatni_ok)
+    .sort((a, b) => (CD.grupy || []).indexOf(a.grupa) - (CD.grupy || []).indexOf(b.grupa));
+  const ost = spr.map(p => p.ostatni_ok).sort().pop() || null;
+  const codz = new Set(auto.filter(p => p.co === 'codziennie').map(p => p.grupa));
+  const kalk = id => I.KALK.find(c => c.id === id);
+  const tytul = 'Jak liczymy i skąd bierzemy ceny?';
+  const opis = `${auto.length} cen z ${new Set(Z.filter(z => [...z.czest].some(c => !/^ręcznie/.test(c))).map(z => z.zr)).size} sklepów i serwisów sprawdza automat: ${[...codz].map(g => g.toLowerCase()).join(' i ') || 'część'} codziennie, reszta co tydzień. Zmiana dopiero po ${R.zgodne_odczyty} zgodnych odczytach.`;
+  // na telefonie lista zamiast tabeli: grupa = jak często, w niej „źródło – co sprawdzamy”
+  const grupy = [...new Set(Z.map(z => [...z.czest][0] || 'ręcznie'))];
+  const pozZr = z => `<li><b>${z.url ? `<a href="${esc(z.url)}" target="_blank" rel="noopener nofollow">${esc(z.zr)}</a>` : esc(z.zr)}</b> – ${esc([...z.co].join(', '))}</li>`;
+  const popr = poprawki.map(p => { const c = p.kalk === '*' ? null : kalk(p.kalk);
+    return `<li><time datetime="${p.data}">${dmy(p.data)}</time> · <b>${c ? `<a href="${baza}/kalkulatory/${c.id}/">${esc(c.krot)}</a>` : p.kalk === '*' ? 'Wszystkie kalkulatory' : esc(p.kalk)}</b><br>${esc(p.co)} <span class="jl-dl">Dlaczego: ${esc(p.dlaczego)}</span></li>`; }).join('\n');
+  const html = `<h1>${tytul}</h1>
+<p class="lead">Każdy kalkulator liczy prostym wzorem na prawdziwych cenach z nazwanych sklepów i serwisów. Ceny sprawdza automat, a każdą liczbę możesz zmienić na swoją.</p>
+<h2>W skrócie</h2>
+<ul class="jl-lista">
+<li>Ceny bierzemy z oficjalnych stron sklepów, serwisów i porównywarek – źródło jest pod każdym kalkulatorem.</li>
+<li>Automat zmienia cenę dopiero, gdy ${R.zgodne_odczyty} odczyty z rzędu pokażą to samo.</li>
+<li>Zmiana o więcej niż ${R.zmiana_max_proc}% nie wchodzi sama – najpierw sprawdzamy ją ręcznie.</li>
+<li>W każdym kalkulatorze jest nazwany przykład: produkt, sklep i data ceny. Wpisz swoje liczby, a wynik się przeliczy.</li>
+<li>Świadczenia i podatki liczymy z kwot z ustaw i komunikatów ZUS i Ministerstwa Finansów – z datą.</li>
+<li>Nie bierzemy prowizji, nie mamy linków partnerskich ani reklamodawców.</li>
+</ul>
+<h2>Skąd ceny i jak często je sprawdzamy</h2>
+${grupy.map(g => `<h3 class="jl-cz">${esc(g[0].toUpperCase() + g.slice(1))}</h3>
+<ul class="jl-zr">
+${Z.filter(z => ([...z.czest][0] || 'ręcznie') === g).map(pozZr).join('\n')}
+</ul>`).join('\n')}
+<p class="small">Lista powstaje sama z ustawień automatów (${auto.length} cen sprawdzanych automatem). Ceny paliw to średnia w Polsce, prąd – taryfa z opłatą za dystrybucję.</p>
+<h2 id="sprawdzone">Ostatnio sprawdzone ceny</h2>
+${ost ? `<p>Najnowszy odczyt: ${dluga(ost)}. Zmiany cen tydzień do tygodnia – <a href="${baza}/ceny/">Ceny dziś</a>.</p>` : ''}
+<div class="jl-tab"><table class="jl-ceny"><thead><tr><th scope="col">Co</th><th scope="col">Cena</th></tr></thead><tbody>
+${spr.map(p => `<tr><th scope="row">${esc(p.nazwa)}<small>sprawdzone <time datetime="${p.ostatni_ok}">${dmy(p.ostatni_ok)}</time></small></th><td>${esc(cena(p.odczyty[p.odczyty.length - 1][1], p.j))}</td></tr>`).join('\n')}
+</tbody></table></div>
+<h2 id="poprawki">Poprawki</h2>
+<p>Tu zapisujemy każdą zmianę w liczbach i wzorach kalkulatorów. Zmiany samych cen przez automat widać na stronie <a href="${baza}/ceny/">Ceny dziś</a>.</p>
+${popr ? `<ul class="jl-popr">\n${popr}\n</ul>` : '<p>Na razie bez poprawek.</p>'}
+<p>Znalazłeś błąd w liczbach? Napisz: <a href="mailto:${KONTAKT}">${KONTAKT}</a> – poprawimy i dopiszemy tutaj.</p>
+<h2>Kto to robi</h2>
+<p>Ile Naprawdę to niezależny projekt, bez reklamodawców i sponsorów. Filmy i strona powstają z pomocą AI, a każde obliczenie sprawdzamy wzorem i testem przed publikacją. To nie jest porada finansowa.</p>
+<p>Kontakt: <a href="mailto:${KONTAKT}">${KONTAKT}</a>. Masz bloga albo portal? <a href="${baza}/dla-mediow/">Wklej nasz kalkulator u siebie →</a></p>`;
+  const org = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Ile Naprawdę', url: ORIGIN + '/', logo: ORIGIN + '/img/app/ikona-512.png', email: KONTAKT,
+    description: 'Niezależny projekt: kalkulatory codziennych kosztów i krótkie filmy z rachunkiem. Bez reklamodawców i prowizji.',
+    sameAs: ['https://www.youtube.com/@ilenaprawde', 'https://www.tiktok.com/@ilenaprawde', 'https://www.facebook.com/ilenaprawde'] };
+  const ld = { '@context': 'https://schema.org', '@graph': [org,
+    { '@type': 'AboutPage', '@id': ORIGIN + '/jak-liczymy/', url: ORIGIN + '/jak-liczymy/', name: tytul, description: opis, inLanguage: 'pl-PL', about: { '@id': ORIGIN + '/#org' }, publisher: { '@id': ORIGIN + '/#org' }, ...(ost ? { dateModified: ost } : {}) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Start', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Jak liczymy', item: ORIGIN + '/jak-liczymy/' }] }] };
+  return { tytul, opis, html, ld, lastmod: ost };
+}
+
+// ---------- kod do wklejenia (ten sam na stronie kalkulatora i na /dla-mediow/) ----------
+const WYS = 640;   // wysokość startowa ramki – skrypt z kodu dopasowuje ją do treści
+const kod = c => `<iframe src="${ORIGIN}/osadz/${c.id}/" title="${esc(c.h1 || c.st || c.t)} – kalkulator ilenaprawde.pl" data-ile="${c.id}" style="width:100%;max-width:640px;height:${WYS}px;border:0" loading="lazy"></iframe>
+<p style="font-size:14px">Kalkulator: <a href="${ORIGIN}/kalkulatory/${c.id}/?z=osadz">${esc(c.h1 || c.st || c.t)} – ilenaprawde.pl</a></p>
+<script>addEventListener("message",function(e){var d=e.data;if(e.origin!=="${ORIGIN}"||!d||d.ilenaprawde!=="wysokosc"||!/^[a-z0-9-]+$/.test(d.id))return;document.querySelectorAll('iframe[data-ile="'+d.id+'"]').forEach(function(f){f.style.height=d.h+"px"})});</script>`;
+// przycisk „Kopiuj kod” – schowek; bez schowka zaznacza tekst (ręczne Ctrl+C)
+const KOPIUJ = `<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;
+function ok(){var s=b.textContent;b.textContent='Skopiowano ✓';setTimeout(function(){b.textContent=s},2500)}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,function(){t.select()});else{t.select();try{document.execCommand('copy');ok()}catch(x){}}})</script>`;
+const wklejBlok = (c, baza = '') => `<details class="wklej" id="wklej"><summary>Wklej u siebie</summary>
+   <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="${baza}/dla-mediow/">Jak to zrobić →</a></p>
+   <textarea id="kod-${c.id}" class="kod" rows="4" readonly aria-label="Kod do wklejenia">${esc(kod(c))}</textarea>
+   <button type="button" class="kopiuj" data-kod="kod-${c.id}">Kopiuj kod</button>
+  </details>`;
+
+function dlaMediow({ I, katUrl, ikona, baza = '' }) {
+  const L = I.KALK.filter(c => !c.bezListy), n = L.length;
+  const tytul = 'Darmowy kalkulator kosztów na Twoją stronę';
+  const opis = `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')} do wklejenia na bloga lub portal za darmo: prąd, paliwo, zakupy, PIT. Bez reklam i ciasteczek, ceny aktualizują się same.`;
+  const prz = I.KALK.find(c => c.id === 'czajnik') || L[0];
+  const grupy = I.KATEGORIE.map((k, i) => ({ k, l: L.filter(c => c.cat === i) })).filter(g => g.l.length);
+  const html = `<h1>${tytul}</h1>
+<p class="lead">Piszesz o cenach, rachunkach albo oszczędzaniu? Wklej u siebie nasz kalkulator – czytelnik od razu sprawdzi swoją kwotę.</p>
+<h2>Jak wkleić</h2>
+<ol class="jl-lista">
+<li>Wybierz kalkulator z listy niżej.</li>
+<li>Kliknij „Kopiuj kod”.</li>
+<li>Wklej kod w edytorze strony w trybie HTML (WordPress: blok „Własny HTML”). Wysokość ramki dopasuje się sama.</li>
+</ol>
+<p>Przykład – <a href="${baza}/osadz/${prz.id}/">podgląd</a>:</p>
+<textarea id="kod-prz" class="kod" rows="5" readonly aria-label="Przykładowy kod do wklejenia">${esc(kod(prz))}</textarea>
+<button type="button" class="kopiuj" data-kod="kod-prz">Kopiuj kod</button>
+<h2>Zasady</h2>
+<ul class="jl-lista">
+<li>Za darmo, także na stronach komercyjnych.</li>
+<li>Bez reklam, ciasteczek i śledzenia – kalkulator liczy w przeglądarce czytelnika.</li>
+<li>Zostaw link „Sprawdź więcej na ilenaprawde.pl” i podpis pod ramką.</li>
+<li>Ceny aktualizują się same – nie musisz nic poprawiać. <a href="${baza}/jak-liczymy/">Jak liczymy i skąd ceny →</a></li>
+</ul>
+<h2>Lista kalkulatorów (${n})</h2>
+${grupy.map(({ k, l }) => `<details class="dm-kat"><summary>${ikona(k.ik)}<span>${esc(k.nazwa)} (${l.length})</span></summary>
+<ul class="dm-lista">
+${l.map(c => `<li><a href="${baza}/kalkulatory/${c.id}/">${esc(c.haslo || c.krot)}</a><span class="dm-akcje"><a href="${baza}/osadz/${c.id}/">Podgląd</a><button type="button" class="kopiuj" data-kod="kod-${c.id}">Kopiuj kod</button></span><textarea id="kod-${c.id}" class="kod sr" readonly tabindex="-1" aria-hidden="true">${esc(kod(c))}</textarea></li>`).join('\n')}
+</ul></details>`).join('\n')}
+<h2>Kontakt dla mediów</h2>
+<p>Potrzebujesz innej wersji, liczby do artykułu albo źródła ceny? Napisz: <a href="mailto:${KONTAKT}">${KONTAKT}</a>.</p>`;
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': ORIGIN + '/dla-mediow/', url: ORIGIN + '/dla-mediow/', name: tytul, description: opis, inLanguage: 'pl-PL', publisher: { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Ile Naprawdę', url: ORIGIN + '/' } },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Start', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Dla mediów', item: ORIGIN + '/dla-mediow/' }] }] };
+  return { tytul, opis, html, ld };
+}
+
+// ---------- /osadz/<id>/ – lekka strona do ramki ----------
+// Te same elementy co strona kalkulatora (nowy.js + app.js liczą tym samym wzorem), bez nagłówka, menu, stopki, analityki i obrazka.
+// <base target="_blank"> – każdy link otwiera się w nowej karcie (nie w ramce na cudzej stronie).
+// Elementy wymagane przez app.js/nowy.js, których tu nie pokazujemy (paragon, „Udostępnij”), są w ukrytym bloku.
+const WYSOKOSC_JS = `<script>(function(){var p=window.parent;if(!p||p===window)return;var id=document.body.getAttribute('data-id'),m=document.querySelector('main'),o=0;
+function s(){var h=Math.ceil(m.getBoundingClientRect().bottom+window.scrollY)+12;if(Math.abs(h-o)>2){o=h;p.postMessage({ilenaprawde:'wysokosc',id:id,h:h},'*')}}
+if('ResizeObserver' in window)new ResizeObserver(s).observe(m);addEventListener('load',s);setTimeout(s,400)})()</script>`;
+function osadz({ c, PR, css, skrypty, dz }) {
+  const t = c.h1 || c.st || c.t, kalkUrl = `${ORIGIN}/kalkulatory/${c.id}/`;
+  return `<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(t)} – kalkulator | Ile Naprawdę</title>
+<meta name="description" content="${esc(c.i || t)}">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${kalkUrl}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<base target="_blank">
+<link rel="stylesheet" href="/proba.css?v=${css}">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-strona="kalk" data-id="${c.id}" data-baza="" class="osadz ${dz}">
+<main class="os-in">
+<section class="card hero" aria-labelledby="h1">
+ <h1 id="h1">${esc(t)}</h1>
+ <p class="pyt">${esc(c.i)}</p>
+ <p class="ktag" id="ktag" data-sig="" hidden></p>
+ <div class="wynik" id="wynik" aria-live="polite">${PR.zd}
+  <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
+ <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
+ <p class="przyk" id="przyk">${PR.przyk}</p>
+</section>
+<section class="card" aria-labelledby="hz">
+ <h2 id="hz">Zmień na swoje liczby</h2>
+ <div id="cf" class="pola2"></div>
+</section>
+<p class="os-link"><a href="${kalkUrl}?z=osadz">Sprawdź więcej na ilenaprawde.pl →</a></p>
+<p class="os-pod">Wzór, źródła cen i film: ilenaprawde.pl · bez reklam i ciasteczek</p>
+<div hidden><div id="cl"></div><div id="psuma"></div><button type="button" id="share"></button><div id="msg"></div></div>
+</main>
+<noscript><p class="os-pod">Kalkulator wymaga JavaScriptu. <a href="${kalkUrl}?z=osadz">Otwórz na ilenaprawde.pl</a></p></noscript>
+${skrypty}
+${WYSOKOSC_JS}
+</body>
+</html>
+`;
+}
+
+module.exports = { jakLiczymy, dlaMediow, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT };

@@ -803,3 +803,34 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .filtr{min-height:44px}
 /* N256: kontrast – „dziś” na różowym tle (4,1 : 1 → 6 : 1) */
 .zf-dz{color:#166534}
+/* N259: „Jak liczymy”, „Dla mediów”, „Wklej u siebie” pod źródłami kalkulatora, kalkulator do wklejenia (/osadz/<id>/) */
+.jakl{margin:14px 0 0;text-align:center;font-size:15px}.jakl a{color:var(--akc);font-weight:700}
+.wklej{margin:14px 0 0;border-top:1px solid var(--linia);padding-top:10px}
+.wklej>summary,.dm-kat>summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px}
+.wklej>summary::after,.dm-kat>summary::after{content:'▾';margin-left:auto;transition:transform .3s}
+.wklej[open]>summary::after,.dm-kat[open]>summary::after{transform:rotate(180deg)}
+.kod{display:block;width:100%;box-sizing:border-box;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--tekst);background:var(--tlo);border:1px solid var(--linia);border-radius:10px;padding:8px;resize:vertical;margin:8px 0}
+.kopiuj{min-height:44px;padding:10px 16px;border:0;border-radius:12px;background:var(--akc);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.kopiuj:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+.info .jl-lista{padding-left:20px}.info .jl-lista li{margin:0 0 6px}
+.jl-tab{overflow-x:auto;margin:8px 0}
+.jl-tab table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}
+.jl-tab th,.jl-tab td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid var(--linia)}
+.jl-tab thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.jl-tab tbody th{font-weight:600}.jl-tab a{color:inherit}
+.jl-ceny td{white-space:nowrap;text-align:right}.jl-ceny th small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.info h3.jl-cz{font-size:15px;margin:14px 0 4px;color:var(--akc)}.jl-zr{padding-left:20px;margin:0 0 6px}.jl-zr li{font-size:14.5px;line-height:1.5;margin:0 0 4px}.jl-zr a{color:inherit}
+.jl-popr{list-style:none;padding:0}.jl-popr li{padding:10px 0;border-bottom:1px solid var(--linia)}.jl-popr time{color:var(--mut)}
+.jl-dl{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.dm-kat{border-bottom:1px solid var(--linia)}.dm-kat>summary .tik{flex:none}
+.dm-lista{list-style:none;padding:0 0 10px;margin:0}
+.dm-lista li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:8px 0;border-top:1px dashed var(--linia)}
+.dm-lista li>a{font-weight:600;color:var(--tekst)}
+.dm-akcje{display:flex;align-items:center;gap:12px}.dm-akcje a{color:var(--akc);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.dm-akcje .kopiuj{padding:8px 12px;font-size:14px}
+.osadz{background:transparent}
+.os-in{max-width:640px;margin:0 auto;padding:4px;display:flex;flex-direction:column;gap:10px}
+.osadz .card{padding:18px 16px}.osadz h1{font-size:clamp(20px,5.5vw,26px);margin:0 0 6px}
+.osadz #ktag{display:none!important}
+.os-link{margin:2px 0 0;text-align:center}.os-link a{display:block;background:var(--akc);color:#fff;font-weight:800;text-decoration:none;padding:13px 16px;border-radius:14px}
+.os-pod{margin:0;text-align:center;font-size:12px;color:var(--mut)}

@@ -8,6 +8,10 @@
   "Zakupy",
   "Apteka"
  ],
+ "reguly": {
+  "zmiana_max_proc": 30,
+  "zgodne_odczyty": 2
+ },
  "pozycje": [
   {
    "id": "prad",
@@ -26,6 +30,7 @@
     "pole": "p",
     "t": "czajnik kosztuje Cię rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
    "odczyty": [
     [
@@ -53,6 +58,7 @@
     "x": 800,
     "t": "800 kWh w tańszych godzinach kosztuje rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
    "odczyty": [
     [
@@ -80,6 +86,7 @@
     "x": 1200,
     "t": "1200 kWh w droższych godzinach kosztuje rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
    "odczyty": [
     [
@@ -112,6 +119,7 @@
     },
     "t": "pełny bak (45 l) kosztuje"
    },
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -155,6 +163,7 @@
     },
     "t": "pełny bak (45 l) kosztuje"
    },
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -198,6 +207,7 @@
     },
     "t": "45 l gazu kosztuje"
    },
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -235,6 +245,7 @@
     "x": 24,
     "t": "umowa na 2 lata kosztuje"
    },
+   "co": "codziennie",
    "url": "https://www.play.pl/oferta/play-abonament/nowy-numer",
    "odczyty": [
     [
@@ -272,6 +283,7 @@
     "x": 24,
     "t": "umowa na 2 lata kosztuje"
    },
+   "co": "codziennie",
    "url": "https://virginmobile.pl/abonament",
    "odczyty": [
     [
@@ -309,6 +321,7 @@
     "x": 24,
     "t": "2 lata abonamentu kosztują"
    },
+   "co": "codziennie",
    "url": "https://www.njumobile.pl/oferta/abonament-mono",
    "odczyty": [
     [
@@ -346,6 +359,7 @@
     "x": 24,
     "t": "umowa na 2 lata kosztuje"
    },
+   "co": "codziennie",
    "url": "https://www.plus.pl/abonament?process=acq",
    "odczyty": [
     [
@@ -383,6 +397,7 @@
     "x": 24,
     "t": "umowa na 2 lata kosztuje"
    },
+   "co": "codziennie",
    "url": "https://www.t-mobile.pl/abonament-komorkowy",
    "odczyty": [
     [
@@ -416,6 +431,7 @@
     "x": 24,
     "t": "2 lata kosztują"
    },
+   "co": "codziennie",
    "url": "https://www.redbullmobile.pl/",
    "odczyty": [
     [
@@ -455,6 +471,7 @@
     "x": 12,
     "t": "rok Netflixa kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://help.netflix.com/pl/node/24926/pl",
    "odczyty": [
     [
@@ -482,6 +499,7 @@
     "x": 12,
     "t": "rok HBO Max kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.hbomax.com/pl/pl",
    "odczyty": [
     [
@@ -509,6 +527,7 @@
     "x": 12,
     "t": "rok Disney+ kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.disneyplus.com/pl-pl",
    "odczyty": [
     [
@@ -536,6 +555,7 @@
     "x": 12,
     "t": "rok Amazon Prime kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.amazon.pl/prime",
    "odczyty": [
     [
@@ -563,6 +583,7 @@
     "x": 12,
     "t": "rok Spotify kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.spotify.com/pl/premium/",
    "odczyty": [
     [
@@ -590,6 +611,7 @@
     "x": 12,
     "t": "rok planu rodzinnego kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.spotify.com/pl/premium/",
    "odczyty": [
     [
@@ -618,6 +640,7 @@
     "x": 12,
     "t": "rok kosztuje"
    },
+   "co": "ręcznie, przy zmianie oferty",
    "url": "https://www.spotify.com/pl/premium/",
    "odczyty": [
     [
@@ -643,6 +666,7 @@
     "x": 12,
     "t": "rok Apple Music kosztuje"
    },
+   "co": "ręcznie, przy zmianie oferty",
    "url": "https://www.apple.com/pl/apple-music/",
    "odczyty": [
     [
@@ -668,6 +692,7 @@
     "x": 12,
     "t": "rok Empik Go kosztuje"
    },
+   "co": "ręcznie, przy zmianie oferty",
    "url": "https://www.empik.com/go",
    "odczyty": [
     [
@@ -693,6 +718,7 @@
     "x": 12,
     "t": "rok BookBeat kosztuje"
    },
+   "co": "ręcznie, przy zmianie oferty",
    "url": "https://www.bookbeat.com/pl",
    "odczyty": [
     [
@@ -718,6 +744,7 @@
     "x": 12,
     "t": "rok Playera kosztuje"
    },
+   "co": "ręcznie, przy zmianie oferty",
    "url": "https://promocja.player.pl/black-week-3-miesiace-w-cenie-2-promocja",
    "odczyty": [
     [
@@ -745,6 +772,7 @@
     "x": 1,
     "t": "rok Smart! kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://allegro.pl/pomoc/dla-kupujacych/korzysci-i-aktywacja-allegro-smart/jak-kupic-usluge-allegro-smart-B8205YeWOID",
    "odczyty": [
     [
@@ -772,6 +800,7 @@
     "x": 12,
     "t": "rok płacony co miesiąc kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://allegro.pl/pomoc/dla-kupujacych/korzysci-i-aktywacja-allegro-smart/jak-kupic-usluge-allegro-smart-B8205YeWOID",
    "odczyty": [
     [
@@ -799,6 +828,7 @@
     "x": 12,
     "t": "12 paczek w roku kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://allegro.pl/pomoc/dla-kupujacych/zakupy-i-zwroty-z-allegro-smart-/metody-dostawy-i-zwrotu-przesylek-w-ramach-allegro-smart-a1WrzwbOXf6",
    "odczyty": [
     [
@@ -826,6 +856,7 @@
     "x": 4,
     "t": "4 dostawy w roku kosztują"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://mediamarkt.pl/dostawa",
    "odczyty": [
     [
@@ -849,6 +880,7 @@
    "kalk": "dostawa",
    "pole": "p",
    "link": "dostawa",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://mediamarkt.pl/dostawa",
    "odczyty": [
     [
@@ -876,6 +908,7 @@
     "x": 1,
     "t": "opakowanie kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.rossmann.pl/kategoria/x,19211",
    "odczyty": [
     [
@@ -903,6 +936,7 @@
     "x": 1,
     "t": "opakowanie kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.rossmann.pl/kategoria/x,19211",
    "odczyty": [
     [
@@ -930,6 +964,7 @@
     "x": 1,
     "t": "opakowanie kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.rossmann.pl/kategoria/x,19211",
    "odczyty": [
     [
@@ -957,6 +992,7 @@
     "x": 12,
     "t": "pizza w domu raz w miesiącu kosztuje rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -984,6 +1020,7 @@
     "x": 33.33,
     "t": "pół kilo mrożonych frytek raz w tygodniu kosztuje rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [],
    "ostatnia_proba": null,
@@ -1006,6 +1043,7 @@
     "x": 59.09,
     "t": "domowe frytki raz w tygodniu kosztują rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [],
    "ostatnia_proba": null,
@@ -1028,6 +1066,7 @@
     "x": 121.67,
     "t": "woda z butelek dla 2 osób kosztuje rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [],
    "ostatnia_proba": null,
@@ -1050,6 +1089,7 @@
     "x": 73,
     "t": "2 kawy dziennie z kapsułek kosztują rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [],
    "ostatnia_proba": null,
@@ -1072,6 +1112,7 @@
     "x": 8.32,
     "t": "2 kawy dziennie z kawy mielonej kosztują rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [],
    "ostatnia_proba": null,
@@ -1094,6 +1135,7 @@
     "x": 3.47,
     "t": "4 prania w tygodniu z kapsułkami kosztują rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [],
    "ostatnia_proba": null,
@@ -1116,6 +1158,7 @@
     "x": 2.6,
     "t": "4 prania w tygodniu z proszkiem kosztują rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [],
    "ostatnia_proba": null,
@@ -1138,6 +1181,7 @@
     "x": 52,
     "t": "brokuł raz w tygodniu kosztuje rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [],
    "ostatnia_proba": null,
@@ -1160,6 +1204,7 @@
     "x": 52,
     "t": "mrożony brokuł raz w tygodniu kosztuje rocznie"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [],
    "ostatnia_proba": null,
@@ -1182,6 +1227,7 @@
     "x": 172.5,
     "t": "docieplenie domu 150 m² (172,5 m² ściany) kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.castorama.pl",
    "odczyty": [],
    "ostatnia_proba": null,
@@ -1204,6 +1250,7 @@
     "x": 1,
     "t": "opakowanie kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.doz.pl/apteka/p165072-Paracetamol_Zentiva_500_mg_tabletki_20_szt.",
    "odczyty": [
     [
@@ -1235,6 +1282,7 @@
     "x": 1,
     "t": "opakowanie kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.gdziepolek.pl/produkty/5684/apap-tabletki-powlekane/apteki",
    "odczyty": [
     [
@@ -1266,6 +1314,7 @@
     "x": 1,
     "t": "opakowanie kosztuje"
    },
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.gdziepolek.pl/produkty/26254/efferalgan-tabletki-musujace/apteki",
    "odczyty": [
     [

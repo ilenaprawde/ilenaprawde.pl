@@ -87,12 +87,17 @@ const SEO = {
    return [`${w.slice(0, 2).map(l => `${l[0].split(':')[0]}: ${l[1]} za sztukę`).join(', ')}.`, 'Porównaj cenę za sztukę, kg lub litr i zobacz, ile zostaje rocznie.']; } },
  'lek-dawka': { sd: x => { const w = x.r.l.filter(l => /: za 1 szt\.$/.test(l[0])); if (w.length < 2) throw new Error('brak cen za sztukę');
    return [`Ten sam lek, różna cena za tabletkę: ${w.map(l => `${l[0].split(':')[0]} ${l[1]}`).join(', ')}.`, 'Wpisz ceny i liczbę sztuk ze swojej apteki.']; } },
- zamiennik: { st: 'Tańszy zamiennik leku: ile oszczędzisz?', h1: 'Tańszy zamiennik leku: ile oszczędzisz?',   // N250: „ile kosztuje zamiennik” z Search Console
-  sd: x => [`Zamiennik leku z tą samą substancją i dawką: ${zl(x.v.z)} zamiast ${zl(x.v.m)} – taniej o ${x.w('Taniej o')}.`, 'Wpisz ceny ze swojej apteki i zobacz, ile zostaje rocznie.'] },
+ // N259 (Search Console 2.12.2026: „ile kosztuje zamiennik”, poz. 5,4, 5 wyświetleń, 0 kliknięć) – tytuł = pytanie z Google, opis od kwoty; było: „Tańszy zamiennik leku: ile oszczędzisz?”
+ zamiennik: { st: 'Ile kosztuje zamiennik leku?', h1: 'Ile kosztuje tańszy zamiennik leku?',
+  sd: x => [`${zl(x.v.z)} zamiast ${zl(x.v.m)} – tyle kosztuje tańszy zamiennik leku z tą samą substancją i dawką (taniej o ${x.w('Taniej o')}).`, 'Wpisz ceny ze swojej apteki i zobacz, ile zostaje rocznie.'] },
  // ---------- Abonamenty i serwisy ----------
- streaming: { st: 'Netflix, HBO Max, Disney+: ile kosztują?',
+ // N259 (Search Console 2.12.2026: poz. 6,3, 10 wyświetleń, 0 kliknięć) – tytuł jak pytanie w Google, opis od kwoty rocznej; było: „Netflix, HBO Max, Disney+: ile kosztują?”
+ streaming: { st: 'Ile kosztuje Netflix, HBO Max i Disney+?',
   sd: x => { const s = x.c.in.filter(p => p.id && x.v[p.id] > 0 && /zł\/mies/.test(p.u || '')).map(p => `${p.l} ${zl(x.v[p.id])}`); if (s.length < 2) throw new Error('za mało serwisów');
-   return [`${s.join(', ')} – wszystkie naraz to ${x.w('Wszystko naraz: rocznie')} rocznie.`, `Jeden serwis naraz, po kolei: ${x.w('Po kolei: rocznie')}.`, 'Wpisz swoje plany.']; } },
+   return [`${x.w('Wszystko naraz: rocznie')} rocznie za wszystkie naraz: ${s.join(', ')} miesięcznie.`, `Jeden serwis naraz, po kolei: ${x.w('Po kolei: rocznie')}.`, 'Wpisz swoje plany.']; } },
+ // N259 (Search Console 2.12.2026: poz. 2,5, 0 kliknięć; fraza „spotify 2 miesiące za 13 zł”) – opis od kwoty z przykładu; było: tytuł i opis z dane.js („Promocja na start: ile naprawdę zapłacisz?”)
+ 'promocja-start': { st: 'Promocja na start: ile zapłacisz potem?',
+  sd: x => [`${x.v.c === 13 && x.v.m === 2 ? 'Spotify Premium: ' : ''}${zl(x.v.c)} za ${pl(x.v.m)} ${x.v.m === 1 ? 'miesiąc' : x.v.m < 5 ? 'miesiące' : 'miesięcy'} promocji, potem ${zl(x.v.p)} miesięcznie.`, 'Sprawdź, ile zapłacisz, jeśli zostaniesz dłużej: Spotify, Apple Music, Empik Go, BookBeat.'] },
  abonament: { sd: x => { const w = x.r.l.filter(l => /^Koszt oferty /.test(l[0])); if (w.length < 2) throw new Error('brak dwóch ofert');
    return [`Abonament na telefon: ${w.map(l => `${l[0].replace(/^Koszt oferty /, '')} ${k00(l[1])}`).join(', ')}.`, 'Porównaj dwie oferty razem z opłatą za aktywację.']; } },
  'podzial-abonamentu': { st: 'Spotify Premium Family: ile za osobę?' },   // N250: opis zostaje z dane.js (zaczyna się od kwoty)
