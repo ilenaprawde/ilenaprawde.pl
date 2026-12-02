@@ -407,6 +407,8 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .przyk{margin:14px auto 0;max-width:720px;text-align:center;font-size:13.5px;line-height:1.45;color:var(--mut)}
 .przyk.twoje{font-weight:700;color:var(--tekst)}
 .przyk:empty{display:none}
+.pw{margin:8px auto 0;max-width:720px;text-align:center;font-size:13.5px;line-height:1.45;color:var(--mut)}   /* N258: linijka z linkiem pod wynikiem (c.pw) */
+.pw a{color:inherit;font-weight:700;text-decoration:underline}
 /* N241: „Co jest w cenie?” – zwinięta lista produktów pod wynikiem kalkulatorów-koszyków */
 .kosz{margin:12px auto 0;max-width:720px;border:1px solid var(--linia);border-radius:12px;background:var(--papier)}
 .kosz>summary{display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 14px;font-weight:800;font-size:15.5px;cursor:pointer;list-style:none;border-radius:12px}
