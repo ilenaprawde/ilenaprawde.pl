@@ -174,6 +174,18 @@ const FRAZY = [
  ['cinema city unlimited czy się opłaca', '/kalkulatory/kino-unlimited/'],   // N260 (#74)
 ];
 
-const api = { SEO, SEO_KAT, FRAZY, zl };
+// N264: automat „3 tytuły do poprawy” (fabryka: silnik/seo_tytuly.py, co poniedziałek) zapisuje swoje tytuły w dane/seo_auto.json –
+// wygrywają z SEO/SEO_KAT powyżej (TYLKO tytuł `st` i ewentualnie `h1`; opis-funkcja z żywymi liczbami zostaje). Po 21 dniach automat
+// porównuje CTR z Google i sam wraca do starego tytułu, gdy jest gorzej. Ręcznie: popraw tytuł TU (wpis w SEO) i usuń wiersz z seo_auto.json.
+const AUTO = (() => { try { return JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'dane', 'seo_auto.json'), 'utf8')); }
+  catch (e) { if (e.code !== 'ENOENT' && typeof console !== 'undefined') console.log('UWAGA dane/seo_auto.json: ' + e.message); return {}; } })();
+for (const [gdzie, cel] of [['kalk', SEO], ['kat', SEO_KAT]]) {
+  for (const [id, s] of Object.entries((AUTO && AUTO[gdzie]) || {})) {
+    if (id.startsWith('_') || !s || !s.st) continue;
+    cel[id] = Object.assign({}, cel[id] || {}, { st: s.st }, s.h1 ? { h1: s.h1 } : {});
+  }
+}
+
+const api = { SEO, SEO_KAT, FRAZY, zl, AUTO };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

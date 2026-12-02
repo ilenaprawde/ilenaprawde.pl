@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json"]
+    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json", "dane/seo_auto.json"]
 
 permissions:
   contents: read
