@@ -136,8 +136,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     }
     if (!p.url().endsWith(`/kalkulatory/${id}/?test=1`)) bledy.push(`${id}: adres strony zmienił się po kliknięciu: ${p.url()}`);
   }
-  // N235: założenie z BIEŻĄCYCH pól użytkownika (woda: 3 osoby) i bez napisu domyślnego po zmianie liczb (Wigilia)
-  for (const [id, pole, wart, ocz] of [['woda', 'f_os', '3', '3 osoby, po 1,5 l dziennie.'], ['wigilia', 'f_z', '500', '']]) {
+  // N235: założenie z BIEŻĄCYCH pól użytkownika (woda: 3 osoby; N266: Wigilia – 8 osób)
+  for (const [id, pole, wart, ocz] of [['woda', 'f_os', '3', '3 osoby, po 1,5 l dziennie.'], ['wigilia', 'f_o', '8', 'Kolacja wigilijna dla 8 osób, 7 potraw.']]) {   // N266: Wigilia – liczba osób z pola
     await p.goto(`${B}/kalkulatory/${id}/?test=1`, { waitUntil: 'load' });
     await p.fill('#' + pole, wart);
     const z = await p.evaluate(([id, pole, wart]) => { const c = window.ILE.KALK.find(k => k.id === id), zm = {}; zm[pole.slice(2)] = wart; const { v, r } = window.ILE.licz(c, zm);

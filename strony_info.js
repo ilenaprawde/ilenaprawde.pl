@@ -136,12 +136,37 @@ ${grupy.map(({ k, l }) => `<details class="dm-kat"><summary>${ikona(k.ik)}<span>
 <ul class="dm-lista">
 ${l.map(c => `<li><a href="${baza}/kalkulatory/${c.id}/">${esc(c.haslo || c.krot)}</a><span class="dm-akcje"><a href="${baza}/osadz/${c.id}/">Podgląd</a><button type="button" class="kopiuj" data-kod="kod-${c.id}">Kopiuj kod</button></span><textarea id="kod-${c.id}" class="kod sr" readonly tabindex="-1" aria-hidden="true">${esc(kod(c))}</textarea></li>`).join('\n')}
 </ul></details>`).join('\n')}
-<h2>Kontakt dla mediów</h2>
+${wigiliaMedia(I, baza)}<h2>Kontakt dla mediów</h2>
 <p>Potrzebujesz innej wersji, liczby do artykułu albo źródła ceny? Napisz: <a href="mailto:${KONTAKT}">${KONTAKT}</a>.</p>`;
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', '@id': ORIGIN + '/dla-mediow/', url: ORIGIN + '/dla-mediow/', name: tytul, description: opis, inLanguage: 'pl-PL', publisher: { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Ile Naprawdę', url: ORIGIN + '/' } },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Start', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Dla mediów', item: ORIGIN + '/dla-mediow/' }] }] };
   return { tytul, opis, html, ld };
+}
+
+// N266: „Wigilia 2026 w liczbach” – gotowe liczby do cytowania (tym samym modelem co kalkulator /kalkulatory/wigilia/: I.WIGILIA).
+// Sekcja sezonowa: od 15 listopada do 26 grudnia (data budowy strony); poza sezonem pusta.
+function wigiliaMedia(I, baza = '') {
+  const W = I.WIGILIA, d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+  if (!W || md < 1115 || md > 1226) return '';
+  const rok = d.getFullYear(), zk = x => Math.round(x).toLocaleString('pl-PL').replace(/\s/g, ' ') + ' zł';
+  const dzis = `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${rok}`;
+  const wiersz = (o, p) => { const R = W.licz({ o, p }), C = R.C;
+    return `<tr><th scope="row">${o} ${odm(o, 'osoba', 'osoby', 'osób')}, ${p} potraw</th><td>${zk(R.suma)}</td><td>${zk(R.suma / o)}</td><td>${C ? zk(C.suma) + (C.bez.length ? `*<small>w domu te same ${C.sp.length} potraw: ${zk(R.domSp)}</small>` : '') : '–'}</td></tr>`; };
+  const R4 = W.licz({ o: 4, p: 7 });
+  return `<section class="dm-wig" aria-labelledby="dmw"><h2 id="dmw">Wigilia ${rok} w liczbach</h2>
+<p>Ile kosztuje kolacja wigilijna ugotowana w domu, a ile ten sam stół z cateringu? Liczby z naszego kalkulatora – <b>można cytować z podaniem źródła: ilenaprawde.pl</b>.</p>
+<div class="dm-tw"><table class="ix-tab"><caption>Kolacja wigilijna: składniki w domu i catering z dostawą</caption><thead><tr><th scope="col">Stół</th><th scope="col">W domu</th><th scope="col">Na osobę</th><th scope="col">Catering</th></tr></thead><tbody>
+${[[4, 7], [4, 12], [8, 7], [8, 12], [12, 7], [12, 12]].map(([o, p]) => wiersz(o, p)).join('\n')}
+</tbody></table></div>
+<ul class="jl-lista">
+<li>Najważniejsze: 7 potraw dla 4 osób ugotowanych w domu to ok. ${zk(R4.suma)} (ok. ${zk(R4.suma / 4)} na osobę), ten sam zestaw z cateringu z dostawą – ${zk(R4.C.suma)}. W domu taniej o ok. ${zk(R4.C.suma - R4.suma)}.</li>
+<li>* Przy 12 potrawach catering bez kutii i kapusty z grochem (firma ich nie sprzedaje) – dla uczciwego porównania pod kwotą koszt tych samych 10 potraw ugotowanych w domu.</li>
+<li>Ceny: składniki 7 potraw – Frisco.pl i gazetka Auchan (karp), 29.11.${rok}; składniki 9 i 12 potraw (ryba po grecku, śledzie, kutia, kapusta z grochem) – Frisco.pl, ceny regularne sprawdzane co tydzień, stan na ${dzis}. Catering: Flaming Catering (Warszawa i okolice), cennik świąteczny ${rok}.</li>
+<li>Ilości dla 4 osób jak w zestawieniu tanszykoszyk.pl; na więcej osób proporcjonalnie, zaokrąglone w górę do całych opakowań. Bez przypraw, mleka, dostawy zakupów i czasu pracy.</li>
+</ul>
+<p><a href="${baza}/kalkulatory/wigilia/">Kalkulator: wpisz liczbę osób i potraw →</a> · <a href="${baza}/osadz/wigilia/">Wklej ten kalkulator u siebie</a> · <a href="${baza}/jak-liczymy/">Jak liczymy</a></p></section>
+`;
 }
 
 // ---------- /osadz/<id>/ – lekka strona do ramki ----------

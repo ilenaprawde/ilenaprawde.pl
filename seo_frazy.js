@@ -113,7 +113,9 @@ const SEO = {
  'swieze-czy-mrozone': { sd: x => [`Brokuł zimą: świeży ${x.w('Świeże: kilogram na talerzu')}, mrożony ${x.w('Mrożone: kilogram na talerzu')} za kilogram na talerzu – po oczyszczeniu i gotowaniu.`, 'Wpisz ceny ze swojego sklepu.'] },
  // ---------- Sezon: święta i Nowy Rok (rok w tytule – test_seo.js przypomni, gdy rok minie) ----------
  karp: { st: 'Karp 2026: cały czy filet – ile za kg mięsa?' },
- wigilia: { st: 'Ile kosztuje kolacja wigilijna 2026?', h1: 'Kolacja wigilijna dla 4 osób: dom czy catering?' },   // N241: „kolacja wigilijna dla 4 osób” zamiast samego „Wigilia”
+ wigilia: { st: 'Ile kosztuje kolacja wigilijna 2026?', h1: 'Ile kosztuje kolacja wigilijna?',   // N266: wybór osób i potraw (7 / 9 / 12); opis z żywymi liczbami (ceny dodatkowych potraw sprawdza automat)
+  sd: x => { const W = window.ILE.WIGILIA, a = W.licz({ o: 4, p: 12 }), b = W.licz({ o: 10, p: 7 });
+   return [`Wigilia w domu: ok. ${zl(x.r.sv)} za 7 potraw dla 4 osób, z cateringu ${k00(x.w('Catering z dostawą'))}.`, `12 potraw dla 4 osób: ok. ${zl(a.suma)}, 7 potraw dla 10 osób: ok. ${zl(b.suma)}.`, 'Wybierz liczbę osób i potraw.']; } },
  sylwester: { st: 'Sylwester 2026: klub czy bal – ile na osobę?' },
  fajerwerki: { h1: 'Ile kosztuje minuta pokazu fajerwerków?' },   // N256: H1 = jedno pytanie (tytuł Google z dane.js bez zmian)
  papierosy: { h1: 'Palenie: ile kosztuje paczka dziennie?' },   // N256: jw. („paczka dziennie” zostaje w pytaniu – obrazek bez powtórki założenia, N237b)

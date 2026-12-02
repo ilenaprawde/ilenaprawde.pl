@@ -30,14 +30,14 @@ function cena(v, j) {
 const roznica = (d, j) => { const kwh = /kWh/.test(j || ''); return (kwh ? Math.abs(d).toLocaleString('pl-PL', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) : Math.abs(d).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })).replace(/\s/g, ' ') + ' zł'; };
 
 const gid = g => g.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-');
-const WSPOLNE = { '@PRAD': ['PRAD', 'g12'], '@PALIWO': ['PALIWO', 'tankowanie'] };   // wspólna stała dane.js → kalkulator, z którego bierzemy datę cen
+const WSPOLNE = { '@PRAD': ['PRAD', 'g12'], '@PALIWO': ['PALIWO', 'tankowanie'], '@WIGC': ['WIGC', 'wigilia'] };   // N266: WIGC = ceny dodatkowych potraw wigilijnych (pole = klucz)   // wspólna stała dane.js → kalkulator, z którego bierzemy datę cen
 const RE_DATA = /Ceny w polach domyślnych \(stan na (\d{2})\.(\d{2})\.(\d{4})\)/;
 
 // wartość i data z dane.js (gdy w historii nie ma jeszcze odczytu)
 function zDane(I, p, SPR) {
   if (!p.kalk) return null;
   let x = null, idDaty = p.kalk;
-  if (WSPOLNE[p.kalk]) { x = I[WSPOLNE[p.kalk][0]]; idDaty = WSPOLNE[p.kalk][1]; }
+  if (WSPOLNE[p.kalk]) { x = I[WSPOLNE[p.kalk][0]]; idDaty = WSPOLNE[p.kalk][1]; if (x && p.pole && x[p.pole] && x[p.pole].v != null) x = x[p.pole]; }
   else { const c = I.KALK.find(k => k.id === p.kalk); x = c && c.in.find(f => f.id === p.pole); }
   if (!x) return null;
   const v = I.num(x.v), c = I.KALK.find(k => k.id === idDaty), m = c && RE_DATA.exec(c.s || '');

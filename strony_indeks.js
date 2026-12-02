@@ -1,0 +1,94 @@
+// Ile Naprawdę – N266: „Indeks Ile Naprawdę” (/indeks/ i archiwum /indeks/RRRR-MM/). Używa zbuduj.js.
+// Dane: dane/indeks/RRRR-MM.json (+ .csv do pobrania) – ZAMROŻONE wydanie miesiąca, które zapisuje fabryka/silnik/indeks.py
+// (workflow ceny_dzis, 1. dnia miesiąca) z historii cen: tylko potwierdzone odczyty, początek i koniec miesiąca, zmiana w zł i %.
+// Tu tylko wygląd: zdanie podsumowania, wykres SVG (bez bibliotek), tabela, pobieranie, licencja CC BY 4.0, metoda, archiwum.
+// Wydanie próbne (historia cen nie obejmuje całego miesiąca) = noindex i poza sitemap – jak próbny tygodnik.
+'use strict';
+const fs = require('fs');
+const N214 = require('./strony_n214.js');
+const { ikona } = N214;
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+const MIANOWNIK = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+const dataD = iso => `${+iso.slice(8, 10)} ${MIES[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+const dm = iso => `${+iso.slice(8, 10)}.${iso.slice(5, 7)}`;
+const pl = (x, min = 2, max = 2) => x.toLocaleString('pl-PL', { minimumFractionDigits: min, maximumFractionDigits: max }).replace(/\s/g, ' ');
+const cena = (v, j) => (/kWh/.test(j || '') ? pl(v, 4, 4) : pl(v)) + ' ' + (j || 'zł');
+const zmZl = (d, j) => (d > 0 ? '+' : d < 0 ? '−' : '') + (/kWh/.test(j || '') ? pl(Math.abs(d), 4, 4) : pl(Math.abs(d))) + ' zł';
+const zmPr = p => (p > 0 ? '+' : p < 0 ? '−' : '') + pl(Math.abs(p), 1, 1) + '%';
+const odm = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;
+
+// wszystkie wydania z dysku (najnowsze pierwsze)
+function wydania() {
+  let pl_ = [];
+  try { pl_ = fs.readdirSync('dane/indeks').filter(f => /^\d{4}-\d{2}\.json$/.test(f)).sort().reverse(); } catch (e) { return []; }
+  return pl_.map(f => { try { return JSON.parse(fs.readFileSync('dane/indeks/' + f, 'utf8')); } catch (e) { console.log('UWAGA: zły plik indeksu ' + f); return null; } }).filter(Boolean);
+}
+
+// jedno zdanie podsumowania (też opis SEO): „W listopadzie 2026 potaniały 3 z 13 sprawdzanych cen, nic nie podrożało – najbardziej benzyna 95 (−1,0%).”
+function zdanie(W) {
+  const L = W.liczby, P = W.pozycje.filter(x => x.proc !== 0).sort((a, b) => Math.abs(b.proc) - Math.abs(a.proc));
+  const dol = L.potanialo, gora = L.podrozalo, n = L.pozycje;
+  const cz = [];
+  cz.push(dol ? `${odm(dol, 'potaniała', 'potaniały', 'potaniało')} ${dol} z ${n} ${odm(n, 'sprawdzanej ceny', 'sprawdzanych cen', 'sprawdzanych cen')}` : `nic nie potaniało (${n} ${odm(n, 'sprawdzana cena', 'sprawdzane ceny', 'sprawdzanych cen')})`);
+  cz.push(gora ? `${odm(gora, 'podrożała', 'podrożały', 'podrożało')} ${gora}` : 'nic nie podrożało');
+  const naj = P[0] ? ` – najbardziej ${P[0].krotko.charAt(0).toLowerCase() + P[0].krotko.slice(1)} (${zmPr(P[0].proc)})` : '';
+  return `W ${W.w_miesiacu} ${cz.join(', ')}${naj}.`.replace(/W (\S+) (\d{4}) nic/, 'W $1 $2 nic');
+}
+
+// wykres: zmiana % każdej pozycji – poziome słupki od zera (zielony = potaniało, czerwony = podrożało, szary = bez zmian)
+function wykres(W) {
+  const P = W.pozycje, w = 340, lw = 150, rowH = 26, h = P.length * rowH + 8, half = (w - lw - 62) / 2 - 4, mid = lw + 4 + half;
+  const mx = Math.max(1, ...P.map(x => Math.abs(x.proc)));
+  const rows = P.map((x, i) => {
+    const y = 4 + i * rowH, len = Math.max(x.proc ? 2 : 0, Math.abs(x.proc) / mx * half), kl = x.proc < 0 ? 'dn' : x.proc > 0 ? 'up' : 'eq';
+    const bx = x.proc < 0 ? mid - len : mid;
+    return `<text x="${lw - 6}" y="${y + 17}" text-anchor="end">${esc(x.krotko.length > 22 ? x.krotko.slice(0, 21) + '…' : x.krotko)}</text>`
+      + (len ? `<rect class="${kl}" x="${bx.toFixed(1)}" y="${y + 6}" width="${len.toFixed(1)}" height="14" rx="3"/>` : `<circle class="eq" cx="${mid}" cy="${y + 13}" r="3"/>`)
+      + `<text class="${kl}" x="${w - 2}" y="${y + 17}" text-anchor="end">${zmPr(x.proc)}</text>`;   // wartość zawsze w prawej kolumnie – nie nachodzi na nazwy
+  }).join('');
+  return `<svg class="ix-w" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="ixw-t"><title id="ixw-t">Zmiana cen w ${esc(W.w_miesiacu)} w procentach: ${esc(P.map(x => `${x.krotko} ${zmPr(x.proc)}`).join(', '))}</title>`
+    + `<line x1="${mid}" y1="0" x2="${mid}" y2="${h}" class="os"/>${rows}</svg>`;
+}
+
+function tabela(W, baza) {
+  return W.grupy.map(g => {
+    const P = W.pozycje.filter(x => x.grupa === g);
+    return `<table class="ix-tab"><caption>${esc(g)}</caption><thead><tr><th scope="col">Co</th><th scope="col">${dm(W.okres.od)}</th><th scope="col">${dm(W.okres.do)}</th><th scope="col">Zmiana</th></tr></thead><tbody>${P.map(x => {
+      const kl = x.proc < 0 ? 'dn' : x.proc > 0 ? 'up' : '';
+      const lnk = x.link ? (x.link.startsWith('/') ? baza + x.link : `${baza}/kalkulatory/${x.link}/`) : null;
+      return `<tr><th scope="row">${lnk ? `<a href="${lnk}">${esc(x.krotko)}</a>` : esc(x.krotko)}<small>${esc(x.nazwa)}${x.zrodlo ? ' · ' + esc(x.zrodlo) : ''}</small></th><td>${cena(x.c0, x.j)}</td><td>${cena(x.c1, x.j)}</td><td class="${kl}"><b>${zmPr(x.proc)}</b><small>${zmZl(x.zl, x.j)}</small></td></tr>`;
+    }).join('')}</tbody></table>`;
+  }).join('\n');
+}
+
+function ld(W, url, ORIGIN) {
+  return { '@context': 'https://schema.org', '@type': 'Dataset', name: `Indeks Ile Naprawdę – ${W.nazwa}`, description: zdanie(W) + ' Ceny prądu, paliw, abonamentów, serwisów, zakupów i leków na początku i na końcu miesiąca.',
+    url, inLanguage: 'pl', isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/deed.pl',
+    creator: { '@type': 'Organization', name: 'Ile Naprawdę', url: ORIGIN + '/' }, temporalCoverage: `${W.okres.od}/${W.okres.do}`, spatialCoverage: 'Polska', dateModified: W.zbudowano,
+    variableMeasured: ['cena na początku okresu', 'cena na końcu okresu', 'zmiana w zł', 'zmiana w %'],
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}.csv` }, { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}.json` }] };
+}
+
+function tresc(W, lista, baza, okr, staly = false) {   // staly: na /indeks/ – link do stałego adresu tego wydania
+  const pr = W.probny ? `<section class="card ix-pr"><p><span class="cz-pr">Wydanie próbne</span> Historia cen zaczyna się ${dataD(W.start_historii || W.okres.od)}, więc porównujemy ceny z ${dm(W.okres.od)}–${dm(W.okres.do)}, a nie z całego miesiąca. Pierwsze pełne wydanie: za ${MIANOWNIK[+W.miesiac.slice(5) % 12]} ${+W.miesiac.slice(5) === 12 ? +W.miesiac.slice(0, 4) + 1 : W.miesiac.slice(0, 4)}, 1. dnia kolejnego miesiąca.</p></section>` : '';
+  const inne = lista.filter(Z => Z.miesiac !== W.miesiac);
+  return `<section class="card rk-glowa">${okr}<p class="cz-data">Indeks Ile Naprawdę · ${esc(W.nazwa)}</p><h1>Co podrożało, co <mark>potaniało</mark> w ${esc(W.w_miesiacu.replace(/ \d{4}$/, ''))}?</h1>
+<p class="pyt">${esc(zdanie(W))}</p></section>
+${pr}<section class="card" aria-labelledby="ixh1"><h2 id="ixh1">Zmiana cen w ${esc(W.w_miesiacu)}</h2>
+${wykres(W)}
+<p class="cz-s ix-s">Zielone – potaniało, czerwone – podrożało. Ceny z ${dataD(W.okres.od)} i ${dataD(W.okres.do)}.</p></section>
+<section class="card" aria-labelledby="ixh2"><h2 id="ixh2">Ceny na początku i na końcu</h2>
+${tabela(W, baza)}</section>
+<section class="card" aria-labelledby="ixh3"><h2 id="ixh3">Pobierz dane</h2>
+${staly ? `<p class="cz-s ix-s">Stały adres tego wydania (do cytowania): <a href="${baza}/indeks/${W.miesiac}/">ilenaprawde.pl/indeks/${W.miesiac}/</a></p>\n` : ''}<p class="rk-l ix-dl"><a href="/dane/indeks/${W.miesiac}.csv" download>${ikona('download', 'tik m')}Plik CSV (Excel)</a><a href="/dane/indeks/${W.miesiac}.json" download>${ikona('download', 'tik m')}Plik JSON</a></p>
+<p class="pyt rk-st"><b>Wolno używać z podaniem źródła: ilenaprawde.pl.</b> Licencja <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="license noopener" target="_blank">CC BY 4.0</a> – możesz kopiować, cytować, przerabiać i publikować te liczby (także w mediach i komercyjnie), jeśli podasz źródło, np. „Indeks Ile Naprawdę, ${esc(W.nazwa)}, ilenaprawde.pl”.</p></section>
+<section class="card" aria-labelledby="ixh4"><h2 id="ixh4">Jak liczymy</h2>
+<p class="pyt rk-st">${esc(W.metoda)} Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem – co i jak często: <a href="${baza}/jak-liczymy/">jak liczymy</a>. Wydanie z ${dataD(W.zbudowano)}; archiwalnych wydań nie zmieniamy. To nie jest porada.</p>
+<p class="rk-l cz-nav"><a href="${baza}/ceny/">${ikona('receipt', 'tik m')}Ceny dziś</a><a href="${baza}/tydzien/">${ikona('calendar', 'tik m')}Tygodnik</a></p></section>${inne.length ? `
+<section class="card" aria-labelledby="ixh5"><h2 id="ixh5">Poprzednie wydania</h2>
+<ol class="cz-arch">${inne.map(Z => `<li><a href="${baza}/indeks/${Z.miesiac}/"><b>${esc(Z.nazwa)}</b>${Z.probny ? ' <span class="cz-pr">próbne</span>' : ''}<small>${esc(zdanie(Z))}</small></a></li>`).join('')}</ol></section>` : ''}`;
+}
+
+module.exports = { wydania, zdanie, wykres, tresc, ld };

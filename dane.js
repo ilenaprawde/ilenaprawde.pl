@@ -165,6 +165,76 @@ const ROBOCIZNA={"od":79,"do":163,"sr":119,"data":"2026-12-02","zrodla":[{"id":"
 const robData=()=>ROBOCIZNA.data.split('-').reverse().join('.');   // 02.12.2026
 const robZrodla=()=>ROBOCIZNA.zrodla.map(z=>z.n).filter((x,i,a)=>a.indexOf(x)===i);   // skrócone nazwy źródeł bez powtórek
 const robLinia=()=>{const n=robZrodla();return `Robocizna: ${ROBOCIZNA.od}–${ROBOCIZNA.do} zł/m² (średnio ${ROBOCIZNA.sr} zł) wg ${n.slice(0,3).join(', ')}${n.length>3?' i in.':''} – sprawdzone ${robData()}. Zapytaj 2–3 firmy o swoją cenę.`};
+// N266: Wigilia – wybór liczby osób (1–20) i potraw (7 / 9 / 12 albo własna lista). Decyzja Pawła 2.12.2026: „użytkownik ma mieć wybór, żeby dopasować do siebie”.
+// Ceny dodatkowych składników (ryba po grecku, śledzie, kutia, kapusta z grochem) – Frisco.pl, cena regularna z API sklepu; JEDNA linia, aktualizuje ją automat
+// co tydzień (fabryka: silnik/ceny_strona.json, pozycje wigilia-*, kalk „@WIGC”; reguły N117). Składniki 7 potraw z #36 – ceny z filmu (29.11.2026), bez zmian.
+const WIGC={mi:{id:'mi',v:'19,99'},ko:{id:'ko',v:'3,89'},sl:{id:'sl',v:'8,49'},sm:{id:'sm',v:'2,39'},ps:{id:'ps',v:'6,99'},mo:{id:'mo',v:'14,99'},or:{id:'or',v:'7,99'},ro:{id:'ro',v:'4,99'},gr:{id:'gr',v:'3,89'}};
+const WIGILIA=(()=>{
+ const r2=x=>Math.round(x*100+1e-9)/100;
+ // potrawy: id, nazwa, w zestawie (7 = #36 / zestaw Flaming Catering, 9, 12), catering Flaming Catering na sztuki: [opakowanie, cena, ile opakowań na 4 osoby] (null = firma nie sprzedaje)
+ const D=[
+  ['bar','barszcz z uszkami',7,[['Barszcz czerwony na zakwasie, 1 l',36,1],['Uszka z kapustą i grzybami, 20 szt.',34,1]]],
+  ['pie','pierogi z kapustą i grzybami',7,[['Pierogi z kapustą i grzybami, 10 szt.',39,2]]],
+  ['kar','karp smażony',7,[['Karp smażony, 2 porcje',64,2]]],
+  ['sal','sałatka jarzynowa',7,[['Sałatka jarzynowa, 500 g',29,1]]],
+  ['kap','kapusta z grzybami',7,[['Kapusta wigilijna z grzybami, 500 g',29,1]]],
+  ['mak','makowiec',7,[['Makowiec z bakaliami, 500 g',45,1]]],
+  ['kom','kompot z suszu',7,[['Kompot z suszu, 1 l',24,1]]],
+  ['gre','ryba po grecku',9,[['Ryba po grecku, 500 g',49,1]]],
+  ['ssm','śledzie w śmietanie',9,[['Śledź w śmietanie, 500 g',45,1]]],
+  ['sol','śledzie w oleju',12,[['Śledź po kaszubsku (w oleju), 500 g',45,1]]],
+  ['kgr','kapusta z grochem',12,null],
+  ['kut','kutia',12,null]].map(([id,n,z,c])=>({id,n,z,c}));
+ // składniki: id, opakowanie, nazwa, cena opakowania (liczba = cena z #36; tekst = klucz WIGC – cena z automatu), dopisek, {potrawa: część opakowania na 4 osoby}
+ // 7 potraw dla 4 osób = DOKŁADNIE koszyk z odc. #36 (19 produktów, 135,09 zł). Podział między potrawy i ilości dodatkowych potraw – założenie (opis w „Jak liczymy”).
+ const P=[
+  ['kar','ok. 1 kg','Karp (cała ryba)',16.90,'gazetka Auchan, 1,69 zł za 100 g – Frisco.pl nie miał karpia',{kar:1}],
+  ['bur','ok. 1 kg','Buraki Frisco Fresh',2.29,'',{bar:1}],
+  ['grz','20 g','Grzyby suszone – podgrzybek',10.99,'',{bar:1,pie:.5,kap:.5}],
+  ['kks','1 kg','Kapusta kiszona STAN',4.99,'',{pie:.5,kap:.5,kgr:.5}],
+  ['mka','1 kg','Mąka pszenna Żabczyńscy',3.09,'',{bar:.5,pie:.8,mak:.5}],
+  ['mkm','200 g','Mak mielony Hebar',5.59,'promocja',{mak:1.5,kut:.5}],
+  ['sus','250 g','Susz kompotowy Hebar',8.99,'promocja',{kom:1}],
+  ['mar','ok. 750 g','Marchew',2.49,'',{sal:.6,gre:.6}],
+  ['ceb','ok. 1 kg','Cebula',2.99,'',{bar:.15,pie:.2,kap:.2,gre:.15,ssm:.1,sol:.1,kgr:.1}],
+  ['zie','ok. 2 kg','Ziemniaki',3.99,'promocja',{sal:.4}],
+  ['jaj','10 szt.','Jaja M',10.99,'',{pie:.2,sal:.4,mak:.2}],
+  ['ole','1 l','Olej rzepakowy Kujawski',8.09,'',{kar:.25,pie:.05,kap:.05,gre:.15,sol:.15,kgr:.05}],
+  ['mas','200 g','Masło Kanka',4.99,'',{pie:.25,mak:.5}],
+  ['cuk','1 kg','Cukier Diamant',2.99,'',{mak:.2,kom:.1,kut:.05}],
+  ['maj','310 ml','Majonez kielecki Społem',5.79,'promocja',{sal:.8}],
+  ['gro','400 g','Groszek konserwowy Rolnik',3.79,'',{sal:1}],
+  ['ogo','700 g','Ogórki kiszone STAN',6.19,'',{sal:.5}],
+  ['wlo','600 g','Włoszczyzna',7.99,'',{bar:.4,sal:.3,gre:.3}],
+  ['dro','100 g','Drożdże świeże Lallemand',2.29,'',{mak:.5}],
+  ['mi','475 g','Mintaj, filety bez skóry FAMILY FISH (mrożone)','mi','ok. 650 g ryby na 4 osoby',{gre:1.37}],
+  ['ko','190 ml','Koncentrat pomidorowy 30% ROLNIK','ko','',{gre:1}],
+  ['sl','250 g','Filety śledziowe a’la matjas w oleju SEKO','sl','200 g na 4 osoby do każdej potrawy',{ssm:.8,sol:.8}],
+  ['sm','200 g','Śmietana 18% KANKA','sm','',{ssm:1}],
+  ['ps','500 g','Pszenica na kutię BIO RAJ','ps','',{kut:.4}],
+  ['mo','400 g','Miód wielokwiatowy MIODY POLSKIE','mo','',{kut:.625}],
+  ['or','100 g','Orzechy włoskie łuskane KRESTO','or','',{kut:1}],
+  ['ro','200 g','Rodzynki sułtańskie HELIO','ro','',{kut:.5}],
+  ['gr','400 g','Groch łuskany połówki MELVIT','gr','',{kgr:.5}]].map(([id,op,n,c,d,q])=>({id,op,n,c,d,q}));
+ const ZESTAW={cena:389,os:4,dostawa:50,min:500};   // Flaming Catering „Wigilijny dla 4 osób” (7 potraw z #36), dostawa w strefie, minimum sklepu z dostawą
+ const cenaP=p=>typeof p.c==='number'?p.c:num(WIGC[p.c].v);
+ const opak=(k,n)=>Math.max(k>0?1:0,Math.ceil(k*n/4-1e-9));   // proporcjonalnie do liczby osób, w górę do całych opakowań
+ const wybor=v=>{const p=+v.p;if(p===7||p===9||p===12)return D.filter(d=>d.z<=p).map(d=>d.id);return D.filter(d=>+v['k_'+d.id]===1).map(d=>d.id)};
+ const dom=(ids,n)=>P.map(p=>{const k=ids.reduce((s,i)=>s+(p.q[i]||0),0);const ile=opak(k,n);return ile?{p,ile,c:cenaP(p),kw:r2(ile*cenaP(p))}:null}).filter(Boolean);
+ const alaCarte=(ids,n)=>{const o=[];ids.forEach(i=>{const d=D.find(x=>x.id===i);(d.c||[]).forEach(([nm,c,k])=>{const ile=opak(k,n);o.push({nm,c,ile,kw:r2(ile*c)})})});return o};
+ // catering dla potraw, które firma sprzedaje: pełne zestawy dla 4 osób (gdy wybrane są wszystkie 7 potraw zestawu) + reszta na sztuki + dostawa
+ const catering=(ids,n)=>{const sp=ids.filter(i=>D.find(d=>d.id===i).c);if(!sp.length)return null;
+  const baza=D.filter(d=>d.z===7).map(d=>d.id),zest=baza.every(i=>sp.includes(i));const poz=[];
+  let reszta=sp,ileZ=0;
+  if(zest){ileZ=Math.floor(n/ZESTAW.os);const r=n-ileZ*ZESTAW.os;if(r>0){const ac=alaCarte(baza,r),s=r2(ac.reduce((a,x)=>a+x.kw,0));if(s>=ZESTAW.cena)ileZ++;else poz.push(...ac)}
+   reszta=sp.filter(i=>!baza.includes(i));if(ileZ)poz.unshift({nm:'Zestaw „Wigilijny dla 4 osób” (7 potraw)',c:ZESTAW.cena,ile:ileZ,kw:r2(ileZ*ZESTAW.cena)})}
+  poz.push(...alaCarte(reszta,n));poz.push({nm:'Dostawa',c:ZESTAW.dostawa,ile:1,kw:ZESTAW.dostawa});
+  return{poz,suma:r2(poz.reduce((a,x)=>a+x.kw,0)),bez:ids.filter(i=>!sp.includes(i)),sp}};
+ const licz=v=>{const n=Math.round(+v.o),ids=wybor(v);const S=dom(ids,n),suma=r2(S.reduce((a,x)=>a+x.kw,0));const C=catering(ids,n);
+  const domSp=C&&C.bez.length?r2(dom(C.sp,n).reduce((a,x)=>a+x.kw,0)):suma;
+  return{n,ids,S,suma,C,domSp}};
+ return{D,P,ZESTAW,wybor,dom,catering,licz,nazwy:ids=>ids.map(i=>D.find(d=>d.id===i).n)};
+})();
 const KALK=[
 {id:'czuwanie',rel:['urzadzenie','led','g12'],krot:'Tryb czuwania',st:"Ile prądu zjada tryb czuwania – koszt w zł",faq:[["Jaki jest limit mocy w trybie czuwania?","Unijne przepisy o ekoprojekcie ograniczają tryb czuwania do 0,5 W. Starszy sprzęt może pobierać więcej, a roczny koszt liczymy wzorem: moc [W] × 8 760 h ÷ 1000 × cena kWh."]],t:'Tryb czuwania: ile kosztuje „czerwona dioda”',k:'czuwanie standby telewizor tv dekoder konsola dioda',
  i:'Ile kosztuje urządzenie, które tylko czeka na włączenie? Nowy sprzęt bierze najwyżej 0,5 W – tak mówi przepis UE.',
@@ -676,22 +746,36 @@ const KALK=[
   return{l,sk:'NAJTANIEJ: '+b.n.toUpperCase(),sv:b.c,svt:zl(b.c),kol:'green',z,pod:''}},
  w:'koszt strony = cena wkładu czarnego ÷ wydajność (ISO); razem = cena drukarki + 12 × lata × strony miesięcznie × koszt strony; zwrot tanku = (851 − 199,99 zł) ÷ (koszt strony zwykłej − koszt strony tanku)',
  s:'Ceny z MediaMarkt.pl, odczyt 29.11.2026: HP DeskJet 2910 199,99 zł, wkład HP 308 czarny 77,38 zł (ok. 160 stron – opis sklepu); Brother DCP-T430W 851 zł, butelka BTD100BK 39,99 zł (ok. 7500 stron – podręcznik Brother, metodologia zgodna z ISO/IEC 24712); Brother HL-L2460DN 729 zł, toner TN-2590 199,99 zł (1200 stron – karta sklepu, ISO/IEC 19752). Strony czarno-białe; bez wkładów startowych z pudełka i bez zamienników. Ceny w polach domyślnych (stan na 29.11.2026) – ceny drukarek i wkładów są w obliczeniu. To nie jest porada.'},
-{id:'wigilia',kosz:true,nowe:true,nazwaListy:'Wigilia: gotować czy zamówić?',og:'Wigilia',krot:'Wigilia: gotować czy zamówić',tk:'Wigilia z cateringu: ile drożej?',t:'Wigilia: gotować czy zamówić gotowe potrawy?',st:"Wigilia: gotować czy zamówić catering?",
- sd:"Kolacja wigilijna dla 4 osób, 7 potraw: gotowy zestaw z dostawą 439 zł, ugotowana w domu ok. 135 zł. Wpisz swoje ceny i zobacz, ile zostaje.",
- k:'wigilia catering wigilijny zestaw wigilijny 12 potraw barszcz uszka pierogi karp kapusta makowiec kompot święta gotowanie koszt',
- faq:[["Skąd te liczby?","Zestaw „Wigilijny dla 4 osób” Flaming Catering (Warszawa): 389 zł z opakowaniami, dostawa 50 zł, minimum zamówienia 500 zł z dostawą (29.11.2026). Te same 7 potraw w domu: 18 składników z Frisco.pl i karp z gazetki Auchan – razem 135,09 zł (ilości dla 4 osób jak w zestawieniu tanszykoszyk.pl)."],["Czy można zamówić tylko część potraw?","Tak, wiele firm sprzedaje potrawy na sztuki. Przykład (Pankanapka): barszcz 3 l z pasztecikami 159 zł, 20 pierogów 79 zł, karp 500 g 99 zł, kapusta 1 kg 65 zł. Uważaj na minimalną kwotę zamówienia i terminy."],["Co jeszcze zmienia wynik?","Twój czas (gotowanie 7 potraw to zwykle 1–2 dni w kuchni), umiejętności i rodzinna tradycja wspólnego gotowania – tego kalkulator nie wyceni."]],
- sl:"^(Gotowy zestaw z dostawą|Składniki w domu)",rel:['karp','choinka','pizza'],
- i:'Wpisz cenę gotowego zestawu z dostawą i koszt składników. Zobaczysz, ile zostanie Ci w kieszeni.',
- in:[{id:'z',l:'Gotowy zestaw z dostawą (Flaming Catering, 4 osoby)',v:'439',u:'zł'},{id:'s',l:'Składniki do ugotowania w domu (Frisco.pl, 7 potraw)',v:'135,09',u:'zł'}],
+{id:'wigilia',kosz:true,nowe:true,nazwaListy:'Wigilia: ile kosztuje w domu?',og:'Wigilia',krot:'Wigilia: gotować czy zamówić',tk:'Wigilia z cateringu: ile drożej?',t:'Ile kosztuje kolacja wigilijna – w domu i z cateringu?',st:"Ile kosztuje kolacja wigilijna?",
+ sd:"Wigilia w domu: ok. 135 zł za 7 potraw dla 4 osób, z cateringu 439 zł z dostawą. Wybierz liczbę osób i 7, 9 albo 12 potraw.",
+ k:'wigilia catering wigilijny zestaw wigilijny 12 potraw 9 potraw 7 potraw barszcz uszka pierogi karp kapusta makowiec kompot ryba po grecku śledzie kutia kapusta z grochem święta gotowanie koszt ile osób 10 osób 8 osób',
+ faq:[["Ile kosztuje Wigilia na 10 osób?",(()=>{const R=WIGILIA.licz({o:10,p:7}),R12=WIGILIA.licz({o:10,p:12});return `Ugotowana w domu: ok. ${zk(Math.round(R.suma))} za 7 potraw (ok. ${zk(Math.round(R.suma/10))} na osobę) i ok. ${zk(Math.round(R12.suma))} za 12 potraw. Ten sam stół 7 potraw z cateringu Flaming Catering: ${zk(R.C.suma)} z dostawą. Liczymy całe opakowania ze sklepu, więc część mąki czy oleju zostanie.`})()],
+  ["Ile kosztuje 12 potraw wigilijnych?",(()=>{const R=WIGILIA.licz({o:4,p:12});return `Dla 4 osób ok. ${zk(Math.round(R.suma))} za składniki ze sklepu (Frisco.pl). Do 7 potraw z filmu dochodzą: ryba po grecku, śledzie w śmietanie i w oleju, kapusta z grochem i kutia. Kutii i kapusty z grochem catering Flaming Catering nie sprzedaje.`})()],
+  ["Skąd te liczby?","7 potraw dla 4 osób to koszyk z odc. #36: 18 składników z Frisco.pl i karp z gazetki Auchan – razem 135,09 zł (29.11.2026; ilości jak w zestawieniu tanszykoszyk.pl). Dodatkowe potrawy: składniki z Frisco.pl, ceny sprawdza automat co tydzień. Catering: Flaming Catering (Warszawa) – zestaw dla 4 osób 389 zł, potrawy na sztuki, dostawa 50 zł."],
+  ["Co jeszcze zmienia wynik?","Twój czas (gotowanie 7 potraw to zwykle 1–2 dni w kuchni), umiejętności i rodzinna tradycja wspólnego gotowania – tego kalkulator nie wyceni. Catering ma też minimalną kwotę zamówienia (Flaming Catering: 500 zł z dostawą)."]],
+ sl:"^(Catering z dostawą|Składniki w domu)",rel:['karp','choinka','pizza'],
+ i:'Ile osób i ile potraw? Zobacz, ile kosztuje Wigilia ugotowana w domu, a ile ten sam stół z cateringu.',
+ in:[{id:'o',l:'Ile osób przy stole?',v:'4',u:'osób',h:'Od 1 do 20 osób.'},{id:'p',l:'Ile potraw?',v:'7',opt:[['7','7'],['9','9'],['12','12']],h:'7 – jak w filmie #36; 9 – plus ryba po grecku i śledzie; 12 – plus kapusta z grochem i kutia.'},
+  ...WIGILIA.D.map(d=>({id:'k_'+d.id,l:d.n.charAt(0).toUpperCase()+d.n.slice(1),v:d.z===7?'1':'0',chk:true}))],
+ start:ustaw=>{const p=+document.getElementById('f_p').value;if(p===7||p===9||p===12)WIGILIA.D.forEach(d=>ustaw('k_'+d.id,d.z<=p?'1':'0'))},
+ zmiana:(id,ustaw)=>{const e=document.getElementById('f_p');if(id==='p'){const p=+e.value;WIGILIA.D.forEach(d=>ustaw('k_'+d.id,d.z<=p?'1':'0'))}else if(/^k_/.test(id))ustaw('p','0')},
  f:v=>{const r2=x=>Math.round(x*100+1e-9)/100;
-  if(!(v.z>0&&v.s>=0))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wpisz cenę zestawu (większą od zera) i koszt składników.'};
-  const roz=r2(v.z-v.s);   // N230c: bez pola godzin – gotowanie 7 potraw to 1–2 dni, nie godziny
-  const l=[['Gotowy zestaw z dostawą',zl(v.z)],['Składniki w domu',zl(v.s)],[roz>=0?'W domu taniej o':'Zestaw taniej o',zl(Math.abs(roz))]];
-  const z=roz>0?{a:'Zostaje Ci ok.',k:zlc(roz)+',',b:'jeśli ugotujesz wszystko sam.',kol:'green',p:'Gotowanie 7 potraw to zwykle 1–2 dni w kuchni.'}
-   :{a:'Gotowy zestaw wyjdzie',k:zk(-roz),b:'taniej niż gotowanie.',kol:'red',p:'Sprawdź jeszcze minimalną kwotę zamówienia.'};
-  return{l,sk:roz>=0?'W DOMU TANIEJ O':'ZESTAW TANIEJ O',sv:Math.abs(roz),svt:zl(Math.abs(roz)),kol:roz>=0?'green':'red',z,pod:''}},
- w:'różnica = zestaw z dostawą − składniki',
- s:'Przykład z odc. #36 (odczyt 29.11.2026): zestaw „Wigilijny dla 4 osób” Flaming Catering (Warszawa i okolice) – barszcz z uszkami, pierogi, karp, sałatka jarzynowa, kapusta, makowiec, kompot – 389 zł brutto z opakowaniami, dostawa 50 zł, minimum sklepu 500 zł łącznie z dostawą. Składniki tych potraw dla 4 osób z Frisco.pl: 18 pozycji (m.in. buraki, grzyby suszone 40 g, kapusta kiszona 1 kg, mąka 2 kg, mak 400 g, susz kompotowy, warzywa, jaja, olej, masło, majonez, groszek, ogórki, drożdże) 118,19 zł + karp ok. 1 kg 16,90 zł z gazetki Auchan (Frisco nie miał karpia) = 135,09 zł; bez przypraw i dostawy zakupów. Ilości dla 4 osób jak w zestawieniu tanszykoszyk.pl (28.11.2026). Ceny w polach domyślnych (stan na 29.11.2026). To nie jest porada.'},
+  if(!(v.o>=1&&v.o<=20&&Math.abs(v.o-Math.round(v.o))<1e-9))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wpisz liczbę osób od 1 do 20.'};
+  const R=WIGILIA.licz(v),n=R.n,m=R.ids.length;
+  if(!m)return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Zaznacz co najmniej jedną potrawę.'};
+  const os=n===1?'osoby':'osób',pot=m===1?'potrawa':m<5?'potrawy':'potraw',C=R.C;
+  const l=[['Osoby przy stole',String(n)],['Potrawy',String(m)],[C&&C.bez.length?'Wszystkie potrawy w domu':'Składniki w domu',zl(R.suma)],['Na osobę',zl(r2(R.suma/n))]];
+  let p='';
+  if(C){const roz=r2(C.suma-R.domSp),bez=C.bez.length?'bez: '+WIGILIA.nazwy(C.bez).join(', '):'';
+   if(C.bez.length)l.push(['Składniki w domu – te same potrawy co z cateringu',zl(R.domSp),bez]);
+   l.push(['Catering z dostawą'+(C.bez.length?' – te same potrawy':''),zl(C.suma),[C.bez.length?bez+' (nie ma ich w menu)':'',C.suma<WIGILIA.ZESTAW.min?'minimum zamówienia: '+zk(WIGILIA.ZESTAW.min)+' z dostawą':''].filter(Boolean).join('; ')]);
+   l.push([roz>=0?'W domu taniej o':'Catering taniej o',zl(Math.abs(roz))]);
+   p=(C.bez.length?'Te same potrawy z cateringu ('+bez+'): ':'Z cateringu z dostawą: ')+zk(C.suma)+(roz>=0?' – w domu taniej o '+zk(roz)+'.':' – catering taniej o '+zk(-roz)+'.')}
+  else p='Tych potraw catering Flaming Catering nie sprzedaje.';
+  const z={a:'Wigilia w domu kosztuje',k:R.suma,b:`– ${m} ${pot} dla ${n} ${os}, ok. ${zk(Math.round(R.suma/n))} na osobę.`,kol:'green',p};
+  return{l,sk:'WIGILIA W DOMU',sv:R.suma,svt:zl(R.suma),kol:'green',z,pod:''}},
+ w:'koszt w domu = Σ (opakowania × cena opakowania); opakowania = część opakowania na 4 osoby × osoby ÷ 4, w górę do całych; catering = zestawy dla 4 osób (7 potraw) + potrawy na sztuki (opakowania tak samo w górę) + dostawa 50 zł',
+ s:'7 potraw dla 4 osób – przykład z odc. #36 (odczyt 29.11.2026): składniki z Frisco.pl – 18 pozycji (m.in. buraki, grzyby suszone 40 g, kapusta kiszona 1 kg, mąka 2 kg, mak 400 g, susz kompotowy, warzywa, jaja, olej, masło, majonez, groszek, ogórki, drożdże) 118,19 zł + karp ok. 1 kg 16,90 zł z gazetki Auchan (Frisco nie miał karpia) = 135,09 zł; ilości dla 4 osób jak w zestawieniu tanszykoszyk.pl (28.11.2026). Dodatkowe potrawy (ryba po grecku, śledzie w śmietanie i w oleju, kapusta z grochem, kutia): składniki z Frisco.pl, ceny regularne z 2.12.2026 – sprawdza je automat co tydzień; ilości ryby, śledzi, miodu, orzechów i rodzynek jak u tanszykoszyk.pl, pszenicy i grochu – nasze założenie. Na więcej osób składniki rosną proporcjonalnie i są zaokrąglane w górę do całych opakowań (część mąki, oleju czy cukru zostanie). Catering: Flaming Catering (Warszawa i okolice), cennik świąteczny 2026 (29.11.2026) – zestaw „Wigilijny dla 4 osób” 389 zł z opakowaniami, potrawy na sztuki (barszcz 1 l 36 zł, uszka 20 szt. 34 zł, pierogi 10 szt. 39 zł, karp 2 porcje 64 zł, sałatka, kapusta 500 g po 29 zł, makowiec 500 g 45 zł, kompot 1 l 24 zł, ryba po grecku 500 g 49 zł, śledź w śmietanie i po kaszubsku 500 g po 45 zł), dostawa 50 zł, minimum 500 zł z dostawą; kutii i kapusty z grochem w menu nie ma. Bez przypraw, mleka i dostawy zakupów. To nie jest porada.'},
 {id:'zappsy',nowe:true,nazwaListy:'Żappsy: ile zł rocznie?',og:'żappsy',krot:'Żappsy: ile zł rocznie',tk:'Żappka: ile dają żappsy?',t:'Żappka: ile naprawdę dają żappsy?',st:"Żappka: ile zł rocznie dają żappsy w Żabce?",
  sd:"Wydajesz w Żabce 50 zł tygodniowo? Po roku masz w żappsach 7 darmowych hot dogów – prawie 50 zł. Wpisz swoje zakupy.",
  k:'żappka żappsy zappsy żabka zabka aplikacja punkty program lojalnościowy hot dog nagrody kupony skoki ile dają rocznie',
@@ -1207,11 +1291,12 @@ const ZAAW={
  ogrzewanie:['dr','g','pr','sc','q'],docieplenie:['ek','g','pr','sc','pe','dr','ma','rb','sm'],lampki:['p','x'],airfryer:['p'],obnizka:['sz','n'],stopien:['pr'],gwarancja:['kw','g'],dostawa:['x','pz'],streaming:['sk','ap','in'],bnpl:['st','sw'],
  dojazd:['dn','pb'],opony:['zc','cz','cl','cc','wy','fe','wk','wi','ts','tc'],lpg:['pb','pg'],'auto-czy-bilet':['pb'],
  podroz:['km','tz','sp','pb','op','wd','wk','bd','bk','ad','ak','ar'],'allegro-smart':['r','m','mm'],pizza:['po','pd','ao','ad','de'],opakowanie:['c3','q3'],'lek-dawka':['bc','bs'],
- abonament:['am','bm'],booking:['pk','pr'],'prad-swieta':['w','d','p'],frytki:['s','o','e','p'],woda:['dz','wk','t'],'ulga-na-dziecko':['s'],ferie:['zn','dn','kd','kj'],kawa:['ks','w','g'],'kapsulki-czy-proszek':['ks','pp'],'swieze-czy-mrozone':['ys','ym'],'kino-unlimited':['u3','u2','u1','s']
+ abonament:['am','bm'],booking:['pk','pr'],'prad-swieta':['w','d','p'],frytki:['s','o','e','p'],woda:['dz','wk','t'],'ulga-na-dziecko':['s'],ferie:['zn','dn','kd','kj'],kawa:['ks','w','g'],'kapsulki-czy-proszek':['ks','pp'],'swieze-czy-mrozone':['ys','ym'],'kino-unlimited':['u3','u2','u1','s'],
+ wigilia:WIGILIA.D.map(d=>'k_'+d.id)   // N266: lista potraw z ptaszkami – zwinięta pod przyciskami 7 / 9 / 12
 };
 const ZAAW_T={g12:'Ceny prądu w G11 i G12 (z faktury)',ogrzewanie:'Drewno, gaz, prąd, pompa ciepła, dokładne kWh',docieplenie:'Cena opału, materiałów i robocizny, powierzchnia ścian',streaming:'Więcej serwisów: SkyShowtime, Apple TV, inny',lpg:'Ceny benzyny i LPG',
  podroz:'Inna trasa? Zmień dystans, auto i ceny biletów',pizza:'Opłaty, dostawa i prąd',opakowanie:'Trzecie opakowanie',
- 'lek-dawka':'Trzeci lek do porównania (Apap)',abonament:'Długość umowy','kino-unlimited':'Ceny karty Unlimited i Kinowej Środy'};
+ 'lek-dawka':'Trzeci lek do porównania (Apap)',abonament:'Długość umowy','kino-unlimited':'Ceny karty Unlimited i Kinowej Środy',wigilia:'Wybierz potrawy sam'};
 KALK.forEach(c=>{if(ZAAW[c.id]){c.zaaw=ZAAW[c.id];if(ZAAW_T[c.id])c.zaawT=ZAAW_T[c.id]}});
 // N219: KATALOG – dla KAŻDEGO kalkulatora (id z KALK) w jednym miejscu: [kategoria główna, ikona, hasło na kafelek, słowa do wyszukiwarki].
 // 5. pole: opis kafelka (w, o, kw, z, wf) i p = krótka nazwa do przykładów przy kategorii na głównej (N263; bez p: dane/sezon.json → nazwy albo krot do dwukropka).
@@ -1263,7 +1348,7 @@ const KATALOG={
  booking:['auto-i-podroze','bed','Nocleg bezpośrednio czy przez Booking.com: co taniej?','nocleg hotel apartament rezerwacja wakacje ferie',{w:'r',wf:'p',o:'tydzień'}],
  podroz:['swieta-i-okazje','train','Dojazd na święta: auto, pociąg, FlixBus','pociąg pkp intercity autobus flixbus podróż na święta',{w:'k',o:'podróż'}],
  choinka:['swieta-i-okazje','christmas-tree','Sztuczna czy żywa choinka: co taniej?','drzewko świąteczne jodła świerk',{w:'r',wf:'p',o:'10 lat'}],
- wigilia:['swieta-i-okazje','fish','Wigilia w domu czy catering: co taniej?','catering wigilijny 12 potraw karp barszcz pierogi kolacja wigilijna',{w:'r',wf:'p',o:'Wigilia'}],
+ wigilia:['swieta-i-okazje','fish','Wigilia w domu czy catering: co taniej?','catering wigilijny 12 potraw 9 potraw ile osób kolacja wigilijna na 10 osób karp barszcz pierogi ryba po grecku śledzie kutia',{w:'r',wf:'p',o:'Wigilia',kw:r=>wrs(r,/^W domu taniej o/)}],
  lampki:['swieta-i-okazje','sparkles','Lampki choinkowe: koszt prądu','oświetlenie świąteczne dekoracje',{w:'k',o:'sezon',z:'kalk'}],
  karp:['swieta-i-okazje','fish','Karp cały czy filet: co taniej?','ryba na wigilię filet z karpia tusza cena karpia za kilogram karp żywy',{w:'r',wf:'p',o:'kg mięsa'}],
  'prad-swieta':['prad','bolt','Prąd w święta: ile więcej','rachunek za prąd w święta lampki piekarnik pieczenie czajnik goście boże narodzenie',{w:'k',o:'święta'}],
@@ -1492,29 +1577,16 @@ const KOSZYK={
     [v=>f1(v.sm>0?v.sm:Math.round(v.m*DOCIEPL.sciany*100+1e-9)/100)+' m²','Materiały (zestaw jak wyżej)',v=>{const r2=x=>Math.round(x*100+1e-9)/100;return r2((v.sm>0?v.sm:r2(v.m*DOCIEPL.sciany))*v.ma)}],
     [v=>f1(v.sm>0?v.sm:Math.round(v.m*DOCIEPL.sciany*100+1e-9)/100)+' m²','Robocizna – średnia z portali budowlanych ('+ROBOCIZNA.od+'–'+ROBOCIZNA.do+' zł/m²)',v=>{const r2=x=>Math.round(x*100+1e-9)/100;return r2((v.sm>0?v.sm:r2(v.m*DOCIEPL.sciany))*v.rb)}]]}],
   zr:'castorama.pl – karty produktów, ceny sprawdza automat co tydzień (cena regularna); zużycie kleju i siatki – muratordom.pl; robocizna – średnia z portali budowlanych, sprawdzana raz w miesiącu (lista w źródłach kalkulatora).'},
- wigilia:{zal:'Tylko kolacja wigilijna: 7 potraw dla 4 osób – bez przypraw i bez reszty świąt.',
-  dania:{t:'7 dań – tyle obejmuje zestaw Flaming Catering:',l:['barszcz z uszkami','pierogi z kapustą i grzybami','karp smażony','sałatka jarzynowa','kapusta z grzybami','makowiec','kompot z suszu']},
-  tab:[{t:'Składniki dla 4 osób (19 produktów)',razem:v=>v.s,rl:'Razem składniki',poz:[
-   ['ok. 1 kg','Karp',16.90,'gazetka Auchan, 1,69 zł za 100 g – Frisco.pl nie miał karpia'],
-   ['ok. 1 kg','Buraki Frisco Fresh',2.29],
-   ['40 g','Grzyby suszone (2 × podgrzybek 20 g)',21.98],
-   ['1 kg','Kapusta kiszona STAN',4.99],
-   ['2 kg','Mąka pszenna Żabczyńscy (2 × 1 kg)',6.18],
-   ['400 g','Mak mielony Hebar (2 × 200 g)',11.18,'promocja'],
-   ['250 g','Susz kompotowy Hebar',8.99,'promocja'],
-   ['ok. 750 g','Marchew',2.49],
-   ['ok. 1 kg','Cebula',2.99],
-   ['ok. 2 kg','Ziemniaki',3.99,'promocja'],
-   ['10 szt.','Jaja M',10.99],
-   ['1 l','Olej rzepakowy Kujawski',8.09],
-   ['200 g','Masło Kanka',4.99],
-   ['1 kg','Cukier Diamant',2.99],
-   ['310 ml','Majonez kielecki Społem',5.79,'promocja'],
-   ['400 g','Groszek konserwowy Rolnik',3.79],
-   ['700 g','Ogórki kiszone STAN',6.19],
-   ['600 g','Włoszczyzna',7.99],
-   ['100 g','Drożdże świeże Lallemand',2.29]]}],
-  zr:'Ceny: Frisco.pl, 29.11.2026 (karp – gazetka Auchan 26.11–2.12.2026). Ilości dla 4 osób jak w zestawieniu tanszykoszyk.pl. Bez przypraw, mleka i dostawy zakupów.'},
+ // N266: Wigilia – lista liczona z wyboru człowieka (dyn:true: app.js przerysowuje ją po każdej zmianie osób/potraw); domyślnie = koszyk z odc. #36 (135,09 zł)
+ wigilia:{dyn:true,
+  zal:v=>{const R=WIGILIA.licz(v),m=R.ids.length;return `Tylko kolacja wigilijna: ${m} ${m===1?'potrawa':m<5?'potrawy':'potraw'} dla ${R.n} ${R.n===1?'osoby':'osób'} – bez przypraw i bez reszty świąt. Kupujesz całe opakowania, więc część mąki, oleju czy cukru zostanie.`},
+  dania:v=>{const R=WIGILIA.licz(v),z7=R.ids.length===7&&R.ids.every(i=>WIGILIA.D.find(d=>d.id===i).z===7);return{t:z7?'7 dań – tyle obejmuje zestaw Flaming Catering:':R.ids.length+' dań:',l:WIGILIA.nazwy(R.ids)}},
+  tab:v=>{const R=WIGILIA.licz(v),T=[{t:`Składniki dla ${R.n} ${R.n===1?'osoby':'osób'} (${R.S.length} ${R.S.length===1?'produkt':R.S.length%10>=2&&R.S.length%10<=4&&(R.S.length%100<10||R.S.length%100>=20)?'produkty':'produktów'})`,razem:()=>R.suma,rl:'Razem składniki',
+    poz:R.S.map(x=>[x.ile>1?x.ile+' × '+x.p.op:x.p.op,x.p.n,x.kw,[x.ile>1?'po '+zk(x.c):'',x.p.d,typeof x.p.c==='string'?'Frisco.pl, cena sprawdzana co tydzień':''].filter(Boolean).join(' · ')])}];
+   if(R.C)T.push({t:'Catering Flaming Catering'+(R.C.bez.length?' (bez: '+WIGILIA.nazwy(R.C.bez).join(', ')+')':''),razem:()=>R.C.suma,rl:'Razem catering',
+    poz:R.C.poz.map(x=>[x.ile>1?x.ile+' ×':'1',x.nm,x.kw,x.ile>1?'po '+zk(x.c):''])});
+   return T},
+  zr:'Ceny 7 potraw z odc. #36: Frisco.pl, 29.11.2026 (karp – gazetka Auchan 26.11–2.12.2026). Dodatkowe potrawy: Frisco.pl, ceny regularne sprawdzane co tydzień. Ilości dla 4 osób jak w zestawieniu tanszykoszyk.pl (28.11.2026), na inną liczbę osób proporcjonalnie, w górę do całych opakowań; podział składników między potrawy oraz ilość pszenicy i grochu – nasze założenie. Catering: Flaming Catering (Warszawa), cennik świąteczny 2026. Bez przypraw, mleka i dostawy zakupów. Lista zmienia się razem z liczbą osób i potraw.'},
  pizza:{zal:'Tylko 2 duże pizze margherita upieczone w domu – bez soli, cukru, oregano i Twojego czasu.',
   tab:[{t:'Składniki na 2 pizze',razem:v=>v.ds+v.de,rl:'Razem w domu',poz:[
    ['500 g','Mąka SARITA wrocławska typ 500 (paczka 1 kg)',{fr:'132601',ile:0.5,c:3.19}],
@@ -1555,10 +1627,13 @@ const KOSZYK={
   zr:'Ceny ze stron organizatorów i sylwester.pl, 30.11.2026.'}
 };
 // N241: pozycje koszyka z cenami dla wartości domyślnych (KC = dane/koszyk_ceny.json: {„ceny”: {id produktu Frisco: cena opakowania}} – dzisiejsze ceny z automatu)
-const koszyk=(c,KC)=>{const K=KOSZYK[c.id];if(!K)return null;const v=wartosciDomyslne(c),r2=x=>Math.round(x*100+1e-9)/100,fx=x=>typeof x==='function'?x(v):x,ceny=(KC&&KC.ceny)||{};
- const tab=K.tab.map(T=>{const poz=T.poz.map(([il,nm,ce,dop])=>{let cena=fx(ce);if(cena&&typeof cena==='object'){const cp=ceny[cena.fr]!=null?ceny[cena.fr]:cena.c;cena=r2(cena.ile*cp)}return{il:String(fx(il)),nm,cena,dop:dop?String(fx(dop)):''}});
+const koszyk=(c,KC,v0)=>{const K=KOSZYK[c.id];if(!K)return null;const v=v0||wartosciDomyslne(c),r2=x=>Math.round(x*100+1e-9)/100,fx=x=>typeof x==='function'?x(v):x,ceny=(KC&&KC.ceny)||{};
+ const tab=fx(K.tab).map(T=>{const poz=T.poz.map(([il,nm,ce,dop])=>{let cena=fx(ce);if(cena&&typeof cena==='object'){const cp=ceny[cena.fr]!=null?ceny[cena.fr]:cena.c;cena=r2(cena.ile*cp)}return{il:String(fx(il)),nm,cena,dop:dop?String(fx(dop)):''}});
   const suma=r2(poz.reduce((s,p)=>s+(typeof p.cena==='number'?p.cena:0),0));return{t:T.t,poz,suma,razem:T.razem?r2(T.razem(v)):null,rl:T.rl||'Razem'}});
- return{zal:K.zal,dania:K.dania||null,tab,zr:K.zr}};
+ return{zal:fx(K.zal),dania:fx(K.dania)||null,tab,zr:K.zr,dyn:!!K.dyn}};
+// N266: wnętrze sekcji „Co jest w cenie?” (to samo HTML przy budowie strony i w przeglądarce – lista „dyn” zmienia się z polami kalkulatora)
+const koszykHtml=K=>{const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),cn=x=>typeof x==='number'?zl(x):e(x);
+ return `\n   <p class="kosz-zal">${e(K.zal)}</p>${K.dania?`\n   <p class="kosz-t">${e(K.dania.t)}</p>\n   <ol class="kosz-dania">${K.dania.l.map(d=>`<li>${e(d)}</li>`).join('')}</ol>`:''}${K.tab.map(T=>`\n   <table class="kosz-tab"><caption>${e(T.t)}</caption><tbody>${T.poz.map(p=>`<tr><td class="kq">${e(p.il)}</td><td>${e(p.nm)}${p.dop?`<small>${e(p.dop)}</small>`:''}</td><td class="kc">${cn(p.cena)}</td></tr>`).join('')}</tbody>${T.razem!=null?`<tfoot><tr><td></td><th scope="row">${e(T.rl)}</th><td class="kc">${zl(T.razem)}</td></tr></tfoot>`:''}</table>`).join('')}\n   <p class="kosz-zr">${e(K.zr)}${K.dyn?'':' Lista dotyczy przykładu – Twoje ceny wpisz niżej.'}</p>\n  `};
 // N214: RANKING OSZCZĘDNOŚCI (/oszczednosci/) – porady z odcinków/kalkulatorów, które może powtarzać każdy (co roku, bez dużego zakupu powyżej ok. 500 zł i bez jednorazowych przypadków).
 // Kwota ROCZNA liczona przy budowie strony TYM SAMYM wzorem co kalkulator (licz(c, zm)) na opisanym przykładzie – po cotygodniowej zmianie cen ranking sam się przelicza.
 // Pola: id, k (kalkulator), nr (odcinek z filmem), ik (ikona: nazwa Tabler z ikony_strona.json), t (porada: proste hasło zrozumiałe bez filmu, konkret, max ok. 8 słów – wzór N214c „Netflix, HBO Max, Disney+: jeden naraz”), zm (pola przykładu; brak = wartości domyślne kalkulatora),
@@ -1573,7 +1648,7 @@ const RANKING=[
  {id:'opony',krotko:'10 tys. km rocznie, przez 5 lat.',k:'opony',nr:9,ik:'wheel',t:'Opony całoroczne zamiast zimowych i letnich',rok:(r,v)=>Math.abs(r.sv)/v.l,zal:'Zależy od przebiegu – opłaca się, gdy jeździsz mniej niż ok. 30 000 km rocznie.',prz:'Opony klasy średniej, 10 000 km rocznie, różnica za 5 lat podzielona na lata.'},
  {id:'abonament',krotko:'Jeden telefon, umowa na 24 miesiące.',k:'abonament',nr:8,ik:'device-mobile',t:'Tańszy abonament w tej samej sieci',rok:(r,v)=>Math.abs(r.sv)*12/v.am,zal:'Zależy od tego, ile płacisz teraz.',prz:'Virgin Mobile S zamiast Play Oferta S (ta sama sieć Play), umowa na 24 miesiące.'},
  {id:'stopien',krotko:'Dom na gaz, z 22 na 21°C.',k:'stopien',nr:15,ik:'temperature-minus',t:'Grzej o 1°C mniej',zm:{tn:'22',tp:'21'},zal:'Zależy od tego, ile płacisz za ogrzewanie.',prz:'Dom ogrzewany gazem, 4895 zł za sezon, 21°C zamiast 22°C.'},
- {id:'wigilia',krotko:'Kolacja wigilijna dla 4 osób, 7 potraw.',k:'wigilia',nr:36,ik:'christmas-tree',t:'Kolacja wigilijna w domu, nie z cateringu',zal:'Zależy od liczby osób i potraw.',prz:'7 potraw dla 4 osób: składniki zamiast gotowego zestawu z dostawą.'},
+ {id:'wigilia',krotko:'Kolacja wigilijna dla 4 osób, 7 potraw.',k:'wigilia',nr:36,ik:'christmas-tree',t:'Kolacja wigilijna w domu, nie z cateringu',rok:r=>wrs(r,/^W domu taniej o/),zal:'Zależy od liczby osób i potraw.',prz:'7 potraw dla 4 osób: składniki zamiast gotowego zestawu z dostawą.'},
  {id:'czajnik',krotko:'Pół litra zamiast 1,7 l, 4 razy dziennie.',k:'czajnik',nr:2,ik:'coffee',t:'Gotuj tyle wody, ile wypijesz',ab:[{l:'1,7'},{l:'0,5'}],zal:'Zależy od tego, ile razy dziennie gotujesz wodę.',prz:'Pół litra zamiast pełnego czajnika (1,7 l), 4 razy dziennie.'},
  {id:'spotify-family',krotko:'6 osób w jednym planie rodzinnym.',k:'podzial-abonamentu',nr:29,ik:'users-group',rok:r=>wrs(r,/^Mniej rocznie na osobę/),t:'Spotify: jeden plan rodzinny na 6 osób',zal:'Zależy od tego, ile osób dzieli plan (do 6, pod jednym adresem).',prz:'Spotify Family na 6 osób zamiast własnego planu Individual.'},
  {id:'opakowanie',krotko:'1 kapsułka dziennie, przez cały rok.',k:'opakowanie',nr:24,ik:'shopping-cart',t:'Tabletki do zmywarki w większym opakowaniu',zal:'Zależy od tego, jak często włączasz zmywarkę.',prz:'Finish 55 szt. zamiast 39 szt., 1 kapsułka dziennie.'},
@@ -1655,7 +1730,7 @@ const ZALOZENIA=(()=>{
   'zasilek-pogrzebowy':v=>+v.kto===1?'Pogrzeb opłaciła rodzina':`Pogrzeb opłacił ktoś spoza rodziny, rachunki ${lz(v.c)} zł`,
   'dodatek-pielegnacyjny':v=>`${ile(v.w,'rok','lata','lat')}, ${+v.e===1?'z emeryturą lub rentą':'bez emerytury i renty'}`,
   'trzynasta-emerytura':v=>`Emerytura ${lz(v.p)} zł brutto, kwoty 2026 r.`,
-  wigilia:'Kolacja wigilijna dla 4 osób, 7 potraw',
+  wigilia:v=>{const m=WIGILIA.wybor(v).length,n=Math.round(+v.o);return `Kolacja wigilijna dla ${n} ${n===1?'osoby':'osób'}, ${m} ${m===1?'potrawa':m<5?'potrawy':'potraw'}`},   // N266
   ferie:v=>`${ile(v.d,'dorosły','dorosłych','dorosłych')} i ${ile(v.dz,'dziecko','dzieci','dzieci')}, ${ile(v.n,'noc','noce','nocy')}`
  };
 })();
@@ -1663,7 +1738,7 @@ const ZALOZENIA=(()=>{
 const RANKING_POMIN={73:'docieplenie ścian: duża inwestycja (kilkadziesiąt tysięcy zł), nie nawyk – jak ogrzewanie (#7)',70:'świadczenie z ustawy (zasiłek pogrzebowy), nie oszczędność',71:'świadczenie z ustawy (dodatek/zasiłek pielęgnacyjny), nie oszczędność',72:'świadczenie z ustawy (13. i 14. emerytura), nie oszczędność',tankowanie:'koszt tankowania, nie oszczędność (kalkulator N215 bez odcinka)','ulga-na-dziecko':'prawo rodzica z ustawy, nie zmiana nawyku – urząd liczy ulgę sam w zeznaniu (kalkulator N230 bez odcinka)',4:'ten sam zamiennik leku co #3',5:'koszt, nie oszczędność',6:'LPG: zakup instalacji ok. 3500 zł',7:'zmiana ogrzewania: duża inwestycja',13:'jednorazowy zakup',14:'jednorazowy zakup na raty',16:'jednorazowa decyzja przy zakupie',20:'koszt i zakup suszarki ok. 2000 zł',22:'jednorazowa podróż',26:'jednorazowy przypadek (Booking)',28:'okazja czasowa – na /okazje/',32:'ocieplenie garażu: inwestycja, szacunek',34:'koszt karnetu, nie oszczędność',37:'jednorazowy zakup',39:'okazja czasowa – na /okazje/',42:'raz w roku – wybór stylu sylwestra, nie oszczędność (N220b)',41:'koszt prądu w święta, nie oszczędność (porada o lampkach: #10)',43:'podsumowanie rankingu (5 porad z #1, #2, #3, #8, #15)',44:'ciekawostka wigilijna – liczby z #36',45:'okazja czasowa – na /okazje/',46:'jednorazowa sytuacja (zwrot prezentu)',47:'wyższa pensja z przepisów, nie oszczędność',48:'wyższe świadczenie z przepisów, nie oszczędność',49:'opłata urzędowa; niższy próg tylko przy zużyciu tuż nad progiem',51:'raz w roku – koszt pokazu fajerwerków, nie oszczędność (N221b)','akcyza-alkohol':'kalkulator bez odcinka (N221b) – podatek w cenie, nie oszczędność',52:'okazja czasowa – na /okazje/','kara-oc':'kara urzędowa, nie oszczędność (kalkulator N245 bez odcinka)',ferie:'koszt wyjazdu, nie oszczędność (kalkulator N245 bez odcinka)',57:'mit – farelka i grzejnik olejowy o tej samej mocy kosztują tyle samo',61:'koszt wyjazdu, nie oszczędność',63:'prawo rodzica z ustawy – urząd liczy ulgę w zeznaniu',64:'koszt urządzenia – mit, że koc zjada dużo prądu',67:'zależy od sezonu i tego, czy zjadasz świeże na czas (różnica za kg, nie za rok)',58:'koszt jazdy zimą, nie oszczędność',62:'koszt prania (prąd i woda), nie zmiana nawyku – porada o środku do prania: #65',59:'zakup sprzętu – wymiana dla prądu zwraca się po ok. 17 latach (nie opłaca się)',66:'choroba – nie zmiana nawyku',68:'decyzja w zeznaniu zależna od zarobków obojga – urząd liczy sam'};
 // N214: „Według dzisiejszych cen” na stronie kalkulatora – odcinki, których wynik z filmu kalkulator odtwarza tymi samymi polami (params odcinka + poniższe):
 // {} = |wynik| kalkulatora; zm = dodatkowe pola; ab = różnica dwóch zestawów pól; w = kwota z wiersza rachunku (regex). Pokazujemy tylko, gdy ceny się zmieniły (0,5–30%).
-const DZIS={73:{},74:{},70:{},71:{},72:{},56:{},57:{w:/^Miesięcznie/},58:{w:/^Na 100 km/},59:{},62:{},69:{},60:{},66:{},61:{},63:{},64:{w:/^Jedna noc/},65:{},67:{},68:{},54:{},55:{},47:{},48:{},49:{},50:{},51:{},52:{},53:{},40:{},41:{},42:{},1:{},2:{ab:[{l:'1,7'},{l:'0,5'}]},5:{},10:{w:/^Różnica za sezon/},12:{},17:{},18:{},21:{},23:{},24:{},29:{w:/^Mniej rocznie na osobę/},30:{},31:{},33:{},36:{},38:{}};
+const DZIS={73:{},74:{},70:{},71:{},72:{},56:{},57:{w:/^Miesięcznie/},58:{w:/^Na 100 km/},59:{},62:{},69:{},60:{},66:{},61:{},63:{},64:{w:/^Jedna noc/},65:{},67:{},68:{},54:{},55:{},47:{},48:{},49:{},50:{},51:{},52:{},53:{},40:{},41:{},42:{},1:{},2:{ab:[{l:'1,7'},{l:'0,5'}]},5:{},10:{w:/^Różnica za sezon/},12:{},17:{},18:{},21:{},23:{},24:{},29:{w:/^Mniej rocznie na osobę/},30:{},31:{},33:{},36:{w:/^W domu taniej o/},38:{}};
 const wynikDzis=o=>{const d=DZIS[o.nr],c=KALK.find(k=>k.id===o.id);if(!d||!c)return null;const zm=Object.assign({},o.params,d.zm);
  try{if(d.ab)return Math.abs(licz(c,Object.assign({},zm,d.ab[0])).r.sv-licz(c,Object.assign({},zm,d.ab[1])).r.sv);const r=licz(c,zm).r;return d.w?wrs(r,d.w):Math.abs(r.sv)}catch(e){return null}};
 // N214: DOBRE OKAZJE (/okazje/) – sprawdzone oferty z kalkulatora promocja-start (OFERTY_START, s = id) i z serii „Dobra okazja” (#39…).
@@ -1822,5 +1897,5 @@ const zdanie=(c,r,v)=>{let z=null;try{z=c.zd?c.zd(r,v):null}catch(e){z=null}if(!
 const RE_DATA_CEN=/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const przykladTekst=c=>{const dc=(RE_DATA_CEN.exec(c.s||'')||[])[1]||c.prz.d;const g12=KALK.find(k=>k.id==='g12'),dp=((g12&&RE_DATA_CEN.exec(g12.s||''))||[])[1]||'25.11.2026';
  return c.prz.t.replace('{data}',dc).replace('{prad}',(PRAD&&PRAD.v)||'').replace('{data_pradu}',dp)};
-window.ILE={GROSZE_ZOSTAJA,OCIEPLENIE,ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,OK_RODZAJE,okazjaStart,okazjaZdanie,okazjaPotem,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,KOSZYK,koszyk};
+window.ILE={WIGILIA,WIGC,koszykHtml,GROSZE_ZOSTAJA,OCIEPLENIE,ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,OK_RODZAJE,okazjaStart,okazjaZdanie,okazjaPotem,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,KOSZYK,koszyk};
 })();

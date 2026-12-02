@@ -147,7 +147,7 @@ function kalk(c){
   const wr=el('div','lwrap');wr.appendChild(lw);wr.appendChild(lb);wr.appendChild(el('p','small','Gotowe zestawy (dodają nową pozycję):'));wr.appendChild(tc);
   box.insertBefore(wr,box.firstChild);rys();
  }
- function ustaw(id,val){const e=$('f_'+id);if(e)e.value=val}
+ function ustaw(id,val){const e=$('f_'+id);if(!e)return;if(e.type==='checkbox'){e.checked=String(val)==='1';return}e.value=val;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(val))))}   // N266: ptaszki i przyciski też
  function wartosci(){const v={};let bad=false;c.in.forEach(x=>{const e=$('f_'+x.id);v[x.id]=x.chk?(e.checked?1:0):x.txt?e.value.trim():num(e.value)});
   c.in.forEach(x=>{const wid=widoczne(x,v),d=$('f_'+x.id).closest('.f');if(d)d.hidden=!wid;if(!wid)v[x.id]=x.txt?x.v:num(x.v);else if(x.txt){}else if(!(v[x.id]>=0)){if(x.opc&&!$('f_'+x.id).value.trim())v[x.id]=0;else bad=true}});   // opc: puste pole = 0 (źródło „brak”)
   if(zaawD)zaawD.hidden=![...zaawD.querySelectorAll('.f')].some(d=>!d.hidden);
@@ -156,6 +156,7 @@ function kalk(c){
  function run(){const {v,bad}=wartosci();$('cerr').hidden=!bad;if(bad)return;
   if(c.lista){try{localStorage.setItem(LK,c.zS(items))}catch(e){}}
   const r=c.f(v);const cl=$('cl');cl.innerHTML='';
+  {const IK=window.ILE,KD=IK.KOSZYK&&IK.KOSZYK[c.id],kin=document.querySelector('#kosz .kosz-in');if(KD&&KD.dyn&&kin){try{kin.innerHTML=IK.koszykHtml(IK.koszyk(c,null,v))}catch(e){}}}   // N266: „Co jest w cenie?” liczone z wyboru (Wigilia: osoby i potrawy)
   r.l.forEach(([a,b,m])=>{const d=el('div','line');d.appendChild(el('span','l',a));d.appendChild(el('span','fill'));const rr=el('span','r',b);if(m)rr.appendChild(el('small','sub',m));d.appendChild(rr);cl.appendChild(d)});
   const bx=$('bars');if(bx){bx.innerHTML='';const re=c.sl?new RegExp(c.sl):null;
    const B=re?r.l.filter(([a])=>re.test(a)).map(([a,b])=>{const m=/(-?[\d\s\u00a0]+(?:,\d+)?)\s*zł/.exec(String(b));return m?{a,b,v:num(m[1].replace(/[\s\u00a0]/g,''))}:null}).filter(x=>x&&x.v>=0):[];
@@ -196,6 +197,7 @@ function kalk(c){
  const sc=x=>(c.rel&&c.rel.includes(x.id)?2:0)+(x.cat===c.cat?1:0),inne=KALK.filter(x=>x.id!==c.id).sort((a,b)=>sc(b)-sc(a)).slice(0,3),mini=$('mini');
  if(mini&&!mini.children.length)inne.forEach(x=>{const a=el('a');a.href=url(x.id);const ee=ODCINKI.filter(o=>o.id===x.id).map(o=>o.nr).sort((p,q)=>q-p)[0];
   a.appendChild(el('small',null,(ee?'#'+ee+' · ':'')+CATS[x.cat]));a.appendChild(el('p',null,x.krot));mini.appendChild(a)});
+ if(c.start)c.start(ustaw,P);   // N266: zgodność pól na starcie (Wigilia: ?p=12 z adresu → ptaszki 12 potraw)
  run();
 }
 

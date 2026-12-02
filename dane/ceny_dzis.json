@@ -263,10 +263,14 @@
     [
      "2026-12-01",
      45.0
+    ],
+    [
+     "2026-12-02",
+     45.0
     ]
    ],
-   "ostatnia_proba": "2026-12-01",
-   "ostatni_ok": "2026-12-01",
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
    "bledy": 0
   },
   {
@@ -301,10 +305,14 @@
     [
      "2026-12-01",
      20.0
+    ],
+    [
+     "2026-12-02",
+     20.0
     ]
    ],
-   "ostatnia_proba": "2026-12-01",
-   "ostatni_ok": "2026-12-01",
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
    "bledy": 0
   },
   {
@@ -339,10 +347,14 @@
     [
      "2026-12-01",
      31.0
+    ],
+    [
+     "2026-12-02",
+     31.0
     ]
    ],
-   "ostatnia_proba": "2026-12-01",
-   "ostatni_ok": "2026-12-01",
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
    "bledy": 0
   },
   {
@@ -377,10 +389,14 @@
     [
      "2026-12-01",
      40.0
+    ],
+    [
+     "2026-12-02",
+     40.0
     ]
    ],
-   "ostatnia_proba": "2026-12-01",
-   "ostatni_ok": "2026-12-01",
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
    "bledy": 0
   },
   {
@@ -411,10 +427,14 @@
     [
      "2026-12-01",
      75.0
+    ],
+    [
+     "2026-12-02",
+     75.0
     ]
    ],
-   "ostatnia_proba": "2026-12-01",
-   "ostatni_ok": "2026-12-01",
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
    "bledy": 0
   },
   {
@@ -449,10 +469,14 @@
     [
      "2026-12-01",
      30.0
+    ],
+    [
+     "2026-12-02",
+     30.0
     ]
    ],
-   "ostatnia_proba": "2026-12-01",
-   "ostatni_ok": "2026-12-01",
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
    "bledy": 0
   },
   {
@@ -1203,6 +1227,213 @@
    "skutek": {
     "x": 52,
     "t": "mrożony brokuł raz w tygodniu kosztuje rocznie"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "wigilia-mi",
+   "nazwa": "Mintaj, filety bez skóry FAMILY FISH 475 g (Frisco.pl)",
+   "krotko": "Mintaj mrożony",
+   "r": "m",
+   "ik": "christmas-tree",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "@WIGC",
+   "pole": "mi",
+   "link": "wigilia",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "wigilia-ko",
+   "nazwa": "Koncentrat pomidorowy 30% ROLNIK 190 ml (Frisco.pl)",
+   "krotko": "Koncentrat pomidorowy",
+   "r": "m",
+   "ik": "christmas-tree",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "@WIGC",
+   "pole": "ko",
+   "link": "wigilia",
+   "skutek": {
+    "x": 1,
+    "t": "słoik kosztuje"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "wigilia-sl",
+   "nazwa": "Filety śledziowe a'la matjas w oleju SEKO 250 g (Frisco.pl)",
+   "krotko": "Śledzie a’la matjas",
+   "r": "mn",
+   "ik": "christmas-tree",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "@WIGC",
+   "pole": "sl",
+   "link": "wigilia",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "wigilia-sm",
+   "nazwa": "Śmietana 18% KANKA 200 g (Frisco.pl)",
+   "krotko": "Śmietana 18%",
+   "r": "z",
+   "ik": "christmas-tree",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "@WIGC",
+   "pole": "sm",
+   "link": "wigilia",
+   "skutek": {
+    "x": 1,
+    "t": "kubek kosztuje"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "wigilia-ps",
+   "nazwa": "Pszenica na kutię BIO RAJ 500 g (Frisco.pl)",
+   "krotko": "Pszenica na kutię",
+   "r": "z",
+   "ik": "christmas-tree",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "@WIGC",
+   "pole": "ps",
+   "link": "wigilia",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "wigilia-mo",
+   "nazwa": "Miód wielokwiatowy MIODY POLSKIE 400 g (Frisco.pl)",
+   "krotko": "Miód",
+   "r": "m",
+   "ik": "christmas-tree",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "@WIGC",
+   "pole": "mo",
+   "link": "wigilia",
+   "skutek": {
+    "x": 1,
+    "t": "słoik kosztuje"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "wigilia-or",
+   "nazwa": "Orzechy włoskie łuskane KRESTO 100 g (Frisco.pl)",
+   "krotko": "Orzechy włoskie",
+   "r": "mn",
+   "ik": "christmas-tree",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "@WIGC",
+   "pole": "or",
+   "link": "wigilia",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "wigilia-ro",
+   "nazwa": "Rodzynki sułtańskie HELIO 200 g (Frisco.pl)",
+   "krotko": "Rodzynki",
+   "r": "mn",
+   "ik": "christmas-tree",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "@WIGC",
+   "pole": "ro",
+   "link": "wigilia",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "wigilia-gr",
+   "nazwa": "Groch łuskany połówki MELVIT 400 g (Frisco.pl)",
+   "krotko": "Groch łuskany",
+   "r": "m",
+   "ik": "christmas-tree",
+   "grupa": "Zakupy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "kalk": "@WIGC",
+   "pole": "gr",
+   "link": "wigilia",
+   "skutek": {
+    "x": 1,
+    "t": "opakowanie kosztuje"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",

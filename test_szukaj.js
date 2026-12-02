@@ -39,6 +39,9 @@ const PRZYPADKI = [
   ['abonament play', K('abonament')],
   ['siłownia', K('silownia'), 1],
   ['wigilia', K('wigilia'), 1],
+  ['wigilia na 10 osób', K('wigilia'), 1],   // N266
+  ['ile kosztuje 12 potraw', K('wigilia'), 3],   // N266
+  ['ryba po grecku', K('wigilia'), 3],   // N266
   ['choinka', K('choinka'), 1],
   ['black friday', K('obnizka'), 1],
   ['allegro smart', K('allegro-smart'), 1],
@@ -52,6 +55,8 @@ const PRZYPADKI = [
   ['pralka', K('pralka'), 1],
   ['telewizor', K('czuwanie'), 1],
   ['ceny dziś', '/ceny/', 1],
+  ['indeks cen', '/indeks/', 1],   // N266
+  ['co podrożało w listopadzie', '/indeks/', 3],   // N266
   ['co zdrożeje od stycznia', '/ceny/zmiany-2027/', 1],   // N239
   ['podwyżki 2027', '/ceny/zmiany-2027/'],
   ['ogrzewanie gazem', K('ogrzewanie'), 1],
