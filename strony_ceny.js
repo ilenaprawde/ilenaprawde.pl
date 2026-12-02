@@ -133,17 +133,34 @@ function punkty30(odc, dzis) {
   (odc || []).forEach(o => { const c = Array.isArray(o) ? o[1] : o.c, d = Array.isArray(o) ? o[0] : o.d; if (d && d > gr && d <= dzis && typeof c === 'number' && isFinite(c)) m.set(d, c); });   // błędy odczytu (bez ceny) pomijamy; jeden odczyt na dzień
   return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 }
-function wykres(pkt, kier, nazwa, j) {
-  if (!pkt || pkt.length < 3) return '';
-  const v = pkt.map(x => x[1]), mn = Math.min(...v), mx = Math.max(...v), plaska = mx - mn < 1e-9;
-  const t0 = Date.parse(pkt[0][0]), dt = Date.parse(pkt[pkt.length - 1][0]) - t0 || 1, P = 3;
+// N268: ten sam wykres w Indeksie (/indeks/ – ceny dzień po dniu w miesiącu). Opcje `o` (bez nich – jak na /ceny/ od N262):
+//   od/do – wspólna oś X (RRRR-MM-DD) dla wszystkich pozycji; przerwa – najdłuższy odstęp w dniach, który łączymy linią (dłuższa luka
+//   albo dzień bez odczytu = przerwa w linii, NIGDY zero; pojedynczy punkt między przerwami = kropka); okres – tekst do opisu
+//   („w listopadzie 2026”); min – najmniej punktów (domyślnie 3). Punkty: [data, cena|null] – null = brak odczytu.
+const dniMiedzy = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+function odcinki(pkt, przerwa = Infinity) {   // punkty z ceną → odcinki ciągłej linii (wspólne z dużym wykresem Indeksu)
+  const out = []; let biez = null, pop = null;
+  (pkt || []).forEach(p => { if (p[1] == null || !isFinite(p[1])) return;
+    if (!biez || dniMiedzy(pop[0], p[0]) > przerwa) { biez = []; out.push(biez); }
+    biez.push(p); pop = p; });
+  return out;
+}
+function wykres(pkt, kier, nazwa, j, o = {}) {
+  const pelne = (pkt || []).filter(x => x[1] != null && isFinite(x[1]));
+  if (pelne.length < (o.min || 3)) return '';
+  const v = pelne.map(x => x[1]), mn = Math.min(...v), mx = Math.max(...v), plaska = mx - mn < 1e-9;
+  const t0 = Date.parse(o.od || pelne[0][0]), dt = Date.parse(o.do || pelne[pelne.length - 1][0]) - t0 || 1, P = 3;
   const r1 = x => String(Math.round(x * 2) / 2);   // współrzędne co 0,5 px – mały plik
-  const xy = pkt.map(([d, c]) => [r1(P + (Date.parse(d) - t0) / dt * (WYK_W - 2 * P)), r1(plaska ? WYK_H / 2 : WYK_H - P - (c - mn) / (mx - mn) * (WYK_H - 2 * P))]);
+  const xy = ([d, c]) => [r1(P + (Date.parse(d) - t0) / dt * (WYK_W - 2 * P)), r1(plaska ? WYK_H / 2 : WYK_H - P - (c - mn) / (mx - mn) * (WYK_H - 2 * P))];
   const kl = plaska ? 'bz' : kier === 'dn' ? 'dn' : kier === 'up' ? 'up' : 'bz';
   const teraz = v[v.length - 1];
-  const opis = nbsp(`${nazwa} w ostatnich ${WYKRES_DNI} dniach: ${plaska ? `bez zmian, ${cena(teraz, j)}` : `od ${cena(mn, j)} do ${cena(mx, j)}, teraz ${cena(teraz, j)}`}.`).replace(/\.\.$/, '.');   // „zł/mies.” – bez podwójnej kropki
-  const ost = xy[xy.length - 1];
-  return `<svg class="cz-w ${kl}" viewBox="0 0 ${WYK_W} ${WYK_H}" width="${WYK_W}" height="${WYK_H}" role="img" aria-label="${esc(opis)}"><title>${esc(opis)}</title><path d="M${xy.map(p => p.join(' ')).join('L')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${ost[0]}" cy="${ost[1]}" r="2.5" fill="currentColor"/></svg>`;
+  const okres = o.okres || `w ostatnich ${WYKRES_DNI} dniach`, kon = o.okres ? `na koniec ${cena(teraz, j)} (${dm(pelne[pelne.length - 1][0])})` : `teraz ${cena(teraz, j)}`;
+  const OD = odcinki(pkt, o.przerwa == null ? Infinity : o.przerwa), luki = OD.length - 1;
+  const opis = nbsp(`${nazwa} ${okres}: ${plaska ? `bez zmian, ${cena(teraz, j)}` : `od ${cena(mn, j)} do ${cena(mx, j)}, ${kon}`}${luki ? `; ${luki === 1 ? 'jedna przerwa' : luki + ' przerwy'} w odczytach` : ''}.`).replace(/\.\.$/, '.');   // „zł/mies.” – bez podwójnej kropki
+  const ost = xy(pelne[pelne.length - 1]);
+  const linie = OD.map(sg => sg.length > 1 ? `<path d="M${sg.map(p => xy(p).join(' ')).join('L')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+    : sg[0] !== pelne[pelne.length - 1] ? `<circle cx="${xy(sg[0])[0]}" cy="${xy(sg[0])[1]}" r="1.5" fill="currentColor"/>` : '').join('');
+  return `<svg class="cz-w ${kl}" viewBox="0 0 ${WYK_W} ${WYK_H}" width="${WYK_W}" height="${WYK_H}" role="img" aria-label="${esc(opis)}"><title>${esc(opis)}</title>${linie}<circle cx="${ost[0]}" cy="${ost[1]}" r="2.5" fill="currentColor"/></svg>`;
 }
 
 function wiersz(p, baza) {
@@ -238,4 +255,4 @@ ${lista.length ? `<ol class="cz-arch">\n${lista.map(Z => `<li class="card"><a hr
     : `<section class="card"><p class="pyt">Pierwszy tygodnik: niedziela, ${dlugaData(TYDZIEN_START)}. Do tego czasu zobacz <a href="${baza}/ceny/">ceny dziś</a>.</p></section>`}`;
 }
 
-module.exports = { WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
+module.exports = { wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };

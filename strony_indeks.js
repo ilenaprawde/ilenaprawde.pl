@@ -3,10 +3,15 @@
 // (workflow ceny_dzis, 1. dnia miesiąca) z historii cen: tylko potwierdzone odczyty, początek i koniec miesiąca, zmiana w zł i %.
 // Tu tylko wygląd: zdanie podsumowania, wykres SVG (bez bibliotek), tabela, pobieranie, licencja CC BY 4.0, metoda, archiwum.
 // Wydanie próbne (historia cen nie obejmuje całego miesiąca) = noindex i poza sitemap – jak próbny tygodnik.
+// N268: wykresy w czasie z punktów dziennych wydania (`dni` pozycji, `glowne`, `co_ile_dni` – fabryka indeks.py): duży wykres na górze
+// (najważniejsze pozycje, zmiana w % od początku miesiąca – jedna oś) + zdanie z wnioskiem + legenda z kwotą i datą, mały wykres przy
+// każdej pozycji w tabeli = TEN SAM kod co sparkline na /ceny/ (strony_ceny.js → wykres, odcinki). Brak odczytu = przerwa w linii.
+// Wydanie bez `dni` (format sprzed N268) – strona bez wykresów w czasie, reszta jak dawniej.
 'use strict';
 const fs = require('fs');
 const N214 = require('./strony_n214.js');
 const { ikona } = N214;
+const SC = require('./strony_ceny.js');   // N268: wspólny wykres (sparkline) i dzielenie linii na odcinki przy brakach danych
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
@@ -17,6 +22,7 @@ const pl = (x, min = 2, max = 2) => x.toLocaleString('pl-PL', { minimumFractionD
 const cena = (v, j) => (/kWh/.test(j || '') ? pl(v, 4, 4) : pl(v)) + ' ' + (j || 'zł');
 const zmZl = (d, j) => (d > 0 ? '+' : d < 0 ? '−' : '') + (/kWh/.test(j || '') ? pl(Math.abs(d), 4, 4) : pl(Math.abs(d))) + ' zł';
 const zmPr = p => (p > 0 ? '+' : p < 0 ? '−' : '') + pl(Math.abs(p), 1, 1) + '%';
+const dniMiedzy = SC.dniMiedzy;
 const odm = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;
 
 // wszystkie wydania z dysku (najnowsze pierwsze)
@@ -52,13 +58,58 @@ function wykres(W) {
     + `<line x1="${mid}" y1="0" x2="${mid}" y2="${h}" class="os"/>${rows}</svg>`;
 }
 
+// N268: wspólna oś X małych wykresów = wszystkie dni wydania; przerwa w linii, gdy odstęp > 1,5 × typowy odstęp odczytów
+const osDni = W => { const d = W.pozycje.flatMap(x => (x.dni || []).map(p => p[0])).sort(); return d.length ? { od: d[0], do: d[d.length - 1] } : null; };
+const maly = (W, x, os) => x.dni && os ? SC.wykres(x.dni, x.proc < 0 ? 'dn' : x.proc > 0 ? 'up' : 'bz', x.krotko, x.j,
+  { od: os.od, do: os.do, przerwa: 1.5 * (x.co_ile_dni || 1), okres: 'w ' + W.w_miesiacu, min: 2 }) : '';
+
+// N268: duży wykres – najważniejsze pozycje (W.glowne) linią przez cały miesiąc; jedna oś: zmiana w % od ceny na początku (c0),
+// bo litr benzyny i kWh prądu mają różne skale. Kolory kategorii w stałej kolejności (sprawdzone walidatorem palety: CVD, kontrast –
+// dlatego obok zawsze legenda z nazwą, kwotą i datą + tabela). Brak odczytu = przerwa w linii (odcinki), nie zero.
+const KOL = ['ix-s1', 'ix-s2', 'ix-s3', 'ix-s4'];
+const glowne = W => (W.glowne || []).map(id => W.pozycje.find(x => x.id === id)).filter(x => x && x.dni && x.dni.some(p => p[1] != null)).slice(0, 4);
+const malaLit = t => /^.[a-ząćęłńóśźż]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;   // „LPG” zostaje wielkimi
+function wniosek(W) {
+  const G = glowne(W); if (!G.length) return '';
+  const zm = G.filter(x => x.proc !== 0).sort((a, b) => Math.abs(b.proc) - Math.abs(a.proc)), mies = W.w_miesiacu.replace(/ \d{4}$/, '');
+  const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' i ' + a[a.length - 1] : a[0];
+  if (!zm.length) return `W ${mies} ${lista(G.map(x => malaLit(x.krotko)))}: ceny bez zmian.`;
+  const n = zm[0], inne = zm.slice(1).map(x => malaLit(x.krotko)), bez = G.filter(x => x.proc === 0).map(x => malaLit(x.krotko));
+  return `Największa zmiana w ${mies}: ${malaLit(n.krotko)} – z ${cena(n.c0, n.j)} do ${cena(n.c1, n.j)} (${zmPr(n.proc)})${inne.length ? `, ${lista(inne)} mniej` : ''}${bez.length ? `, ${lista(bez)} bez zmian` : ''}.`;
+}
+function wykresDuzy(W) {
+  const G = glowne(W), os = osDni(W); if (!G.length || !os) return '';
+  const w = 340, h = 190, L = 44, R = 10, T = 10, B = 24, pw = w - L - R, ph = h - T - B;
+  const S = G.map(x => ({ x, pkt: x.dni.map(([d, c]) => [d, c == null ? null : (c - x.c0) / x.c0 * 100]) }));
+  const v = S.flatMap(s => s.pkt.filter(p => p[1] != null).map(p => p[1]));
+  let mn = Math.min(0, ...v), mx = Math.max(0, ...v); if (mx - mn < 1) { const sr = (mx + mn) / 2; mn = sr - 0.5; mx = sr + 0.5; }
+  const pad = (mx - mn) * 0.08; mn -= pad; mx += pad;
+  const t0 = Date.parse(os.od), dt = Date.parse(os.do) - t0 || 1;
+  const X = d => (L + (Date.parse(d) - t0) / dt * pw).toFixed(1), Y = y => (T + (mx - y) / (mx - mn) * ph).toFixed(1);
+  const pr = y => (y > 0.005 ? '+' : y < -0.005 ? '−' : '') + pl(Math.abs(y), 1, 1) + '%';
+  const siatka = [mx - pad, 0, mn + pad].filter((y, i, a) => a.findIndex(z => Math.abs(z - y) < (mx - mn) * 0.12) === i)
+    .map(y => `<line x1="${L}" x2="${w - R}" y1="${Y(y)}" y2="${Y(y)}" class="${Math.abs(y) < 1e-9 ? 'os' : 'sg'}"/><text x="${L - 6}" y="${(+Y(y) + 4).toFixed(1)}" text-anchor="end">${pr(y)}</text>`).join('');
+  const dniX = [os.od, os.do]; const sr = new Date(t0 + dt / 2).toISOString().slice(0, 10); if (dniMiedzy(os.od, os.do) >= 10) dniX.splice(1, 0, sr);
+  const osX = dniX.map((d, i) => `<text x="${X(d)}" y="${h - 6}" text-anchor="${i === 0 ? 'start' : i === dniX.length - 1 ? 'end' : 'middle'}">${dm(d)}</text>`).join('');
+  const linie = S.map((s, i) => {
+    const OD = SC.odcinki(s.pkt, 1.5 * (s.x.co_ile_dni || 1)), pelne = s.pkt.filter(p => p[1] != null), ost = pelne[pelne.length - 1];
+    const tyt = `${s.x.krotko}: ${cena(s.x.c0, s.x.j)} (${dm(s.x.d0)}) → ${cena(s.x.c1, s.x.j)} (${dm(s.x.d1)}), ${zmPr(s.x.proc)}`;
+    return `<g class="${KOL[i]}"><title>${esc(tyt)}</title>${OD.map(sg => sg.length > 1 ? `<path d="M${sg.map(p => X(p[0]) + ' ' + Y(p[1])).join('L')}"/>` : `<circle cx="${X(sg[0][0])}" cy="${Y(sg[0][1])}" r="3"/>`).join('')}<circle class="kon" cx="${X(ost[0])}" cy="${Y(ost[1])}" r="4.5"/></g>`;
+  }).join('');
+  const leg = G.map((x, i) => `<li class="${KOL[i]}"><span class="ix-k" aria-hidden="true"></span><b>${esc(x.krotko)} ${zmPr(x.proc)}</b> ${cena(x.c0, x.j)} (${dm(x.d0)}) → ${cena(x.c1, x.j)} (${dm(x.d1)})</li>`).join('');
+  const opis = `Zmiana cen w ${W.w_miesiacu} dzień po dniu, w procentach od początku miesiąca: ` + G.map(x => `${x.krotko} ${zmPr(x.proc)}`).join(', ');
+  return `<svg class="ix-d" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="ixd-t"><title id="ixd-t">${esc(opis)}</title>${siatka}${osX}${linie}</svg>
+<ul class="ix-leg">${leg}</ul>`;
+}
+
 function tabela(W, baza) {
+  const os = osDni(W);
   return W.grupy.map(g => {
     const P = W.pozycje.filter(x => x.grupa === g);
     return `<table class="ix-tab"><caption>${esc(g)}</caption><thead><tr><th scope="col">Co</th><th scope="col">${dm(W.okres.od)}</th><th scope="col">${dm(W.okres.do)}</th><th scope="col">Zmiana</th></tr></thead><tbody>${P.map(x => {
       const kl = x.proc < 0 ? 'dn' : x.proc > 0 ? 'up' : '';
       const lnk = x.link ? (x.link.startsWith('/') ? baza + x.link : `${baza}/kalkulatory/${x.link}/`) : null;
-      return `<tr><th scope="row">${lnk ? `<a href="${lnk}">${esc(x.krotko)}</a>` : esc(x.krotko)}<small>${esc(x.nazwa)}${x.zrodlo ? ' · ' + esc(x.zrodlo) : ''}</small></th><td>${cena(x.c0, x.j)}</td><td>${cena(x.c1, x.j)}</td><td class="${kl}"><b>${zmPr(x.proc)}</b><small>${zmZl(x.zl, x.j)}</small></td></tr>`;
+      return `<tr><th scope="row">${lnk ? `<a href="${lnk}">${esc(x.krotko)}</a>` : esc(x.krotko)}<small>${esc(x.nazwa)}${x.zrodlo ? ' · ' + esc(x.zrodlo) : ''}</small>${maly(W, x, os)}</th><td>${cena(x.c0, x.j)}</td><td>${cena(x.c1, x.j)}</td><td class="${kl}"><b>${zmPr(x.proc)}</b><small>${zmZl(x.zl, x.j)}</small></td></tr>`;
     }).join('')}</tbody></table>`;
   }).join('\n');
 }
@@ -68,7 +119,8 @@ function ld(W, url, ORIGIN) {
     url, inLanguage: 'pl', isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/deed.pl',
     creator: { '@type': 'Organization', name: 'Ile Naprawdę', url: ORIGIN + '/' }, temporalCoverage: `${W.okres.od}/${W.okres.do}`, spatialCoverage: 'Polska', dateModified: W.zbudowano,
     variableMeasured: ['cena na początku okresu', 'cena na końcu okresu', 'zmiana w zł', 'zmiana w %'],
-    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}.csv` }, { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}.json` }] };
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}.csv` }, { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}.json` },
+      ...(osDni(W) ? [{ '@type': 'DataDownload', encodingFormat: 'text/csv', name: 'Ceny dzień po dniu', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}-dni.csv` }] : [])] };
 }
 
 function tresc(W, lista, baza, okr, staly = false) {   // staly: na /indeks/ – link do stałego adresu tego wydania
@@ -76,13 +128,18 @@ function tresc(W, lista, baza, okr, staly = false) {   // staly: na /indeks/ –
   const inne = lista.filter(Z => Z.miesiac !== W.miesiac);
   return `<section class="card rk-glowa">${okr}<p class="cz-data">Indeks Ile Naprawdę · ${esc(W.nazwa)}</p><h1>Co podrożało, co <mark>potaniało</mark> w ${esc(W.w_miesiacu.replace(/ \d{4}$/, ''))}?</h1>
 <p class="pyt">${esc(zdanie(W))}</p></section>
-${pr}<section class="card" aria-labelledby="ixh1"><h2 id="ixh1">Zmiana cen w ${esc(W.w_miesiacu)}</h2>
+${pr}${glowne(W).length ? `<section class="card" aria-labelledby="ixh0"><h2 id="ixh0">Jak szły ceny w ${esc(W.w_miesiacu.replace(/ \d{4}$/, ''))}</h2>
+<p class="pyt ix-wn">${esc(wniosek(W))}</p>
+${wykresDuzy(W)}
+<p class="cz-s ix-s">Zmiana w % od ceny na początku miesiąca, dzień po dniu. Przerwa w linii = brak odczytu tego dnia.</p></section>
+` : ''}<section class="card" aria-labelledby="ixh1"><h2 id="ixh1">Zmiana cen w ${esc(W.w_miesiacu)}</h2>
 ${wykres(W)}
 <p class="cz-s ix-s">Zielone – potaniało, czerwone – podrożało. Ceny z ${dataD(W.okres.od)} i ${dataD(W.okres.do)}.</p></section>
-<section class="card" aria-labelledby="ixh2"><h2 id="ixh2">Ceny na początku i na końcu</h2>
+<section class="card" aria-labelledby="ixh2"><h2 id="ixh2">Ceny na początku i na końcu</h2>${osDni(W) ? `
+<p class="cz-s ix-s ix-s0">Pod nazwą – cena dzień po dniu w ${esc(W.w_miesiacu)}.</p>` : ''}
 ${tabela(W, baza)}</section>
 <section class="card" aria-labelledby="ixh3"><h2 id="ixh3">Pobierz dane</h2>
-${staly ? `<p class="cz-s ix-s">Stały adres tego wydania (do cytowania): <a href="${baza}/indeks/${W.miesiac}/">ilenaprawde.pl/indeks/${W.miesiac}/</a></p>\n` : ''}<p class="rk-l ix-dl"><a href="/dane/indeks/${W.miesiac}.csv" download>${ikona('download', 'tik m')}Plik CSV (Excel)</a><a href="/dane/indeks/${W.miesiac}.json" download>${ikona('download', 'tik m')}Plik JSON</a></p>
+${staly ? `<p class="cz-s ix-s">Stały adres tego wydania (do cytowania): <a href="${baza}/indeks/${W.miesiac}/">ilenaprawde.pl/indeks/${W.miesiac}/</a></p>\n` : ''}<p class="rk-l ix-dl"><a href="/dane/indeks/${W.miesiac}.csv" download>${ikona('download', 'tik m')}Plik CSV (Excel)</a><a href="/dane/indeks/${W.miesiac}.json" download>${ikona('download', 'tik m')}Plik JSON</a>${osDni(W) ? `<a href="/dane/indeks/${W.miesiac}-dni.csv" download>${ikona('download', 'tik m')}Ceny dzień po dniu (CSV)</a>` : ''}</p>
 <p class="pyt rk-st"><b>Wolno używać z podaniem źródła: ilenaprawde.pl.</b> Licencja <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="license noopener" target="_blank">CC BY 4.0</a> – możesz kopiować, cytować, przerabiać i publikować te liczby (także w mediach i komercyjnie), jeśli podasz źródło, np. „Indeks Ile Naprawdę, ${esc(W.nazwa)}, ilenaprawde.pl”.</p></section>
 <section class="card" aria-labelledby="ixh4"><h2 id="ixh4">Jak liczymy</h2>
 <p class="pyt rk-st">${esc(W.metoda)} Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem – co i jak często: <a href="${baza}/jak-liczymy/">jak liczymy</a>. Wydanie z ${dataD(W.zbudowano)}; archiwalnych wydań nie zmieniamy. To nie jest porada.</p>
@@ -91,4 +148,4 @@ ${staly ? `<p class="cz-s ix-s">Stały adres tego wydania (do cytowania): <a hre
 <ol class="cz-arch">${inne.map(Z => `<li><a href="${baza}/indeks/${Z.miesiac}/"><b>${esc(Z.nazwa)}</b>${Z.probny ? ' <span class="cz-pr">próbne</span>' : ''}<small>${esc(zdanie(Z))}</small></a></li>`).join('')}</ol></section>` : ''}`;
 }
 
-module.exports = { wydania, zdanie, wykres, tresc, ld };
+module.exports = { wydania, zdanie, wykres, wykresDuzy, wniosek, tresc, ld };

@@ -1075,7 +1075,7 @@ ${analityka}
     const JL = SI.jakLiczymy({ I: window.ILE, CD: CENY_D, poprawki: SI.wczytaj(fs), baza: BAZA });
     JL_LASTMOD = JL.lastmod;
     strInfo('jak-liczymy/index.html', JL, [['Jak liczymy']]);
-    strInfo('dla-mediow/index.html', SI.dlaMediow({ I: window.ILE, katUrl, ikona: ik => N214.ikona(ik, 'tik m'), baza: BAZA }), [['Dla mediów']]);
+    strInfo('dla-mediow/index.html', SI.dlaMediow({ I: window.ILE, katUrl, ikona: ik => N214.ikona(ik, 'tik m'), baza: BAZA, sezon: (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })(), dzis: process.env.SEZON_DZIS || dataPL(Date.now()) }), [['Dla mediów']]);   // N268: przykład z sezonu
   }
 
   // ---- N214: /oszczednosci/ – ranking oszczędności (prerender: cała lista w HTML; „Moje” = oszczednosci.js) ----

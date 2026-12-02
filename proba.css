@@ -881,3 +881,17 @@ html{scroll-padding-top:calc(var(--pmh) + 12px)}   /* kotwice, focus przy Tab i 
 .ix-pr p{margin:0;font-size:15px;line-height:1.45}
 .ix-dl a{min-height:44px}
 .dm-wig .dm-tw{overflow-x:auto}.dm-wig .ix-tab td{font-weight:700}
+/* N268: Indeks – duży wykres (zmiana % dzień po dniu, najważniejsze pozycje) i małe wykresy przy pozycjach (ten sam .cz-w co /ceny/) */
+.ix-s1{--ixk:#257de0}.ix-s2{--ixk:#f47230}.ix-s3{--ixk:#00b894}.ix-s4{--ixk:#f2a600}
+.ix-wn{margin:0 0 10px}
+.ix-d{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-size:11px;font-variant-numeric:tabular-nums}
+.ix-d text{fill:var(--mut)}.ix-d .sg{stroke:var(--linia);stroke-width:1}.ix-d .os{stroke:var(--szary);stroke-width:1.2}
+.ix-d g path{fill:none;stroke:var(--ixk);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ix-d g circle{fill:var(--ixk)}.ix-d g circle.kon{stroke:var(--karta);stroke-width:2}
+.ix-leg{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font-size:14px;font-variant-numeric:tabular-nums}
+.ix-leg li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;color:var(--tekst)}
+.ix-leg .ix-k{flex:none;width:14px;height:4px;border-radius:2px;background:var(--ixk);align-self:center}
+.ix-tab th .cz-w{margin-top:4px}
+@media (max-width:480px){.ix-tab td{white-space:normal;padding:7px 2px}.ix-tab td b{white-space:nowrap}.ix-tab{font-size:13.5px}}   /* N268: telefon – cena i jednostka mogą się złamać, bez przewijania w bok */
+.ix-s0{margin:0 0 8px!important}
+.dm-pas{margin:18px 0 4px;font-size:16px}.dm-pasuje a{font-weight:600}

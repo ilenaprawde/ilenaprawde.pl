@@ -107,11 +107,45 @@ const wklejBlok = (c, baza = '') => `<details class="wklej" id="wklej"><summary>
    <button type="button" class="kopiuj" data-kod="kod-${c.id}">Kopiuj kod</button>
   </details>`;
 
-function dlaMediow({ I, katUrl, ikona, baza = '' }) {
+// ---------- N268: przykład na /dla-mediow/ – zmienia się SAM z sezonem (reguła w kodzie, bez Pawła) ----------
+// Sezon = ten sam, który pokazuje pasek sezonu na głównej (dane/sezon.json): miesiąc z „przed_okresem” → trwający okres (od–do) →
+// miesiąc (sezony.<RRRR-MM|MM>). W sezonie przykład = pierwszy kalkulator z listy „media” tego wpisu (opcjonalna, gdy kolejność dla
+// redakcji ma być inna niż na głównej), inaczej z „kalkulatory”; propozycje „Pasuje do tekstów o…” = kolejne z tej listy + stały
+// kalkulator rachunkowy. Poza sezonem (domyslny) – stały zestaw rachunkowy STALY_MEDIA (prąd, ogrzewanie, paliwo, telefon, pensja).
+// Dlaczego: portale o pieniądzach, poradniki i strony lokalne piszą w sezonie o świętach / PIT / emeryturach, a przez resztę roku
+// o rachunkach – przykład ma pasować do tekstu, który redakcja właśnie pisze. Test innego dnia: SEZON_DZIS=RRRR-MM-DD node zbuduj.js
+const STALY_MEDIA = ['urzadzenie', 'ogrzewanie', 'tankowanie', 'abonament', 'pensja-netto'];
+// „Pasuje do tekstów o …” – temat w miejscowniku (krótko, jak redakcja nazywa dział); brak wpisu = hasło kalkulatora
+const TEMAT_MEDIA = {
+  urzadzenie: 'rachunkach za prąd', ogrzewanie: 'ogrzewaniu domu', tankowanie: 'cenach paliw', abonament: 'abonamentach komórkowych',
+  'pensja-netto': 'płacy minimalnej i pensjach', wigilia: 'kosztach świąt', karp: 'zakupach na Wigilię', paczki: 'paczkach i prezentach',
+  'prad-swieta': 'prądzie w święta', choinka: 'choinkach', sylwester: 'Sylwestrze', 'abonament-rtv': 'abonamencie RTV',
+  'kara-oc': 'ubezpieczeniu OC', ferie: 'feriach zimowych', 'oplata-mocowa': 'opłacie mocowej', 'renta-wdowia': 'rencie wdowiej',
+  'akcyza-alkohol': 'cenach alkoholu', papierosy: 'cenach papierosów', 'kino-unlimited': 'kinie i rozrywce',
+  'ulga-na-dziecko': 'uldze na dziecko w PIT', 'wspolne-rozliczenie': 'wspólnym rozliczeniu PIT', 'ulga-internet': 'uldze na internet w PIT',
+  'trzynasta-emerytura': '13. i 14. emeryturze', 'dodatek-pielegnacyjny': 'dodatku pielęgnacyjnym', stopien: 'oszczędzaniu na ogrzewaniu',
+  czajnik: 'oszczędzaniu prądu', pralka: 'praniu i rachunkach za prąd', led: 'oszczędzaniu prądu', 'cena-jednostkowa': 'promocjach w sklepach',
+  'promocja-start': 'promocjach na start'
+};
+function przykladMedia(I, SEZ, dzis) {
+  const ok = id => I.KALK.find(c => c.id === id && !c.bezListy);
+  const [rr, mm] = dzis.split('-'), md = dzis.slice(5, 10), w = (a, b) => (a <= b ? md >= a && md <= b : md >= a || md <= b);
+  const S = SEZ || {}, mies = (S.sezony || {})[`${rr}-${mm}`] || (S.sezony || {})[mm];
+  const okres = (S.okresy || []).find(o => o && Array.isArray(o.kalkulatory) && w(o.od, o.do));
+  const zr = (mies && mies.przed_okresem && Array.isArray(mies.kalkulatory) ? mies : null) || okres || (mies && Array.isArray(mies.kalkulatory) ? mies : null);
+  const sez = zr ? (zr.media || zr.kalkulatory).filter(ok) : [];
+  const ids = [...new Set(sez.length ? [...sez.slice(0, 4), STALY_MEDIA[0]] : STALY_MEDIA)].filter(ok);
+  const glowny = ok(ids[0]) || ok('urzadzenie') || I.KALK.find(c => !c.bezListy);
+  return { glowny, reszta: ids.slice(1, 5).map(ok), sezon: sez.length ? String(zr.tytul_pasek || zr.tytul || '').split(':')[0].trim() : '', temat: id => TEMAT_MEDIA[id] || null };
+}
+
+function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date().toISOString().slice(0, 10) }) {
   const L = I.KALK.filter(c => !c.bezListy), n = L.length;
   const tytul = 'Darmowy kalkulator kosztów na Twoją stronę';
   const opis = `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')} do wklejenia na bloga lub portal za darmo: prąd, paliwo, zakupy, PIT. Bez reklam i ciasteczek, ceny aktualizują się same.`;
-  const prz = I.KALK.find(c => c.id === 'czajnik') || L[0];
+  const PM = przykladMedia(I, sezon, dzis), prz = PM.glowny;
+  const tytK = c => c.h1 || c.st || c.t;
+  const pasuje = [prz, ...PM.reszta].map(c => `<li>${PM.temat(c.id) ? `<b>${esc(PM.temat(c.id))}</b> → ` : ''}<a href="${baza}/osadz/${c.id}/">${esc(c.haslo || c.krot)}</a></li>`).join('\n');
   const grupy = I.KATEGORIE.map((k, i) => ({ k, l: L.filter(c => c.cat === i) })).filter(g => g.l.length);
   const html = `<h1>${tytul}</h1>
 <p class="lead">Piszesz o cenach, rachunkach albo oszczędzaniu? Wklej u siebie nasz kalkulator – czytelnik od razu sprawdzi swoją kwotę.</p>
@@ -121,9 +155,15 @@ function dlaMediow({ I, katUrl, ikona, baza = '' }) {
 <li>Kliknij „Kopiuj kod”.</li>
 <li>Wklej kod w edytorze strony w trybie HTML (WordPress: blok „Własny HTML”). Wysokość ramki dopasuje się sama.</li>
 </ol>
-<p>Przykład – <a href="${baza}/osadz/${prz.id}/">podgląd</a>:</p>
+<h2 id="przyklad">Przykład ${/^Na /.test(PM.sezon) ? esc(PM.sezon.replace(/^Na /, 'na ')) : 'na teraz'}: ${esc(tytK(prz))}</h2>
+<p><a href="${baza}/osadz/${prz.id}/">Zobacz, jak wygląda w ramce →</a></p>
 <textarea id="kod-prz" class="kod" rows="5" readonly aria-label="Przykładowy kod do wklejenia">${esc(kod(prz))}</textarea>
 <button type="button" class="kopiuj" data-kod="kod-prz">Kopiuj kod</button>
+<h3 class="dm-pas">Pasuje do tekstów o…</h3>
+<ul class="jl-lista dm-pasuje">
+${pasuje}
+</ul>
+<p class="small">Przykład zmienia się sam z sezonem: święta, PIT, emerytury, a poza sezonem rachunek za prąd. Wszystkie kalkulatory są niżej.</p>
 <h2>Zasady</h2>
 <ul class="jl-lista">
 <li>Za darmo, także na stronach komercyjnych.</li>
@@ -220,4 +260,4 @@ ${WYSOKOSC_JS}
 `;
 }
 
-module.exports = { jakLiczymy, dlaMediow, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT };
+module.exports = { jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT };
