@@ -55,16 +55,8 @@ function jakLiczymy({ I, CD, poprawki, baza = '' }) {
   const popr = poprawki.map(p => { const c = p.kalk === '*' ? null : kalk(p.kalk);
     return `<li><time datetime="${p.data}">${dmy(p.data)}</time> · <b>${c ? `<a href="${baza}/kalkulatory/${c.id}/">${esc(c.krot)}</a>` : p.kalk === '*' ? 'Wszystkie kalkulatory' : esc(p.kalk)}</b><br>${esc(p.co)} <span class="jl-dl">Dlaczego: ${esc(p.dlaczego)}</span></li>`; }).join('\n');
   const html = `<h1>${tytul}</h1>
-<p class="lead">Każdy kalkulator liczy prostym wzorem na prawdziwych cenach z nazwanych sklepów i serwisów. Ceny sprawdza automat, a każdą liczbę możesz zmienić na swoją.</p>
-<h2>W skrócie</h2>
-<ul class="jl-lista">
-<li>Ceny bierzemy z oficjalnych stron sklepów, serwisów i porównywarek – źródło jest pod każdym kalkulatorem.</li>
-<li>Automat zmienia cenę dopiero, gdy ${R.zgodne_odczyty} odczyty z rzędu pokażą to samo.</li>
-<li>Zmiana o więcej niż ${R.zmiana_max_proc}% nie wchodzi sama – najpierw sprawdzamy ją ręcznie.</li>
-<li>W każdym kalkulatorze jest nazwany przykład: produkt, sklep i data ceny. Wpisz swoje liczby, a wynik się przeliczy.</li>
-<li>Świadczenia i podatki liczymy z kwot z ustaw i komunikatów ZUS i Ministerstwa Finansów – z datą.</li>
-<li>Nie bierzemy prowizji, nie mamy linków partnerskich ani reklamodawców.</li>
-</ul>
+<p class="lead">Każdy kalkulator liczy prostym wzorem na prawdziwych cenach z nazwanych sklepów i serwisów. Większość cen sprawdza automat, a każdą liczbę możesz zmienić na swoją.</p>
+${skadLiczby(baza, R)}
 <h2>Skąd ceny i jak często je sprawdzamy</h2>
 ${grupy.map(g => `<h3 class="jl-cz">${esc(g[0].toUpperCase() + g.slice(1))}</h3>
 <ul class="jl-zr">
@@ -91,6 +83,61 @@ ${popr ? `<ul class="jl-popr">\n${popr}\n</ul>` : '<p>Na razie bez poprawek.</p>
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Start', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Jak liczymy', item: ORIGIN + '/jak-liczymy/' }] }] };
   return { tytul, opis, html, ld, lastmod: ost };
 }
+
+// ---------- N269: „Skąd mamy liczby?” – sekcja na /jak-liczymy/ i /dla-mediow/ (tekst zatwierdzony przez Pawła, zdania sprawdzone z kodem automatów) ----------
+// Zmiany względem tekstu z zlecenia (raport fabryka/raporty/N269.md): porównywarki cen jako źródło (paliwa – autocentrum.pl, prąd – selectra.pl),
+// „w kalkulatorach” (okazje i porównywarka abonamentów mają inne reguły), „raz w miesiącu” (robocizna), „część cen” ręcznie,
+// film z cenami z dnia nagrania, „co obejmuje kwota” tylko przy kwotach z koszyka.
+function skadLiczby(baza = '', R) {
+  R = R || { zgodne_odczyty: 2, zmiana_max_proc: 30 };
+  const dwa = R.zgodne_odczyty === 2 ? 'dwa odczyty' : `${R.zgodne_odczyty} odczyty`;
+  return `<section class="skad" id="skad" aria-labelledby="hskad">
+<h2 id="hskad">Skąd mamy liczby?</h2>
+<p>Każda kwota na ilenaprawde.pl ma źródło i datę. Ceny bierzemy ze stron sklepów, firm i urzędów oraz z porównywarek cen, a nie z ogłoszeń czy forów.</p>
+<ul class="jl-lista">
+<li><b>Większość cen sprawdza automat</b> – codziennie, co tydzień albo raz w miesiącu. Nową cenę w kalkulatorze wpisuje dopiero wtedy, gdy ${dwa} dadzą ten sam wynik. Jeśli cena zmieni się o ponad ${R.zmiana_max_proc}%, automat jej nie wpisze, dopóki jej nie sprawdzimy. Pozostałe ceny sprawdzamy ręcznie – pod wynikiem każdego kalkulatora jest napisane, jak.</li>
+<li><b>Liczymy jednym wzorem.</b> Kalkulator, film i obrazek do udostępnienia liczą tak samo, więc przy tych samych liczbach kwota wszędzie się zgadza. Film pokazuje ceny z dnia nagrania.</li>
+<li><b>Pokazujemy założenia.</b> Pod każdym wynikiem jest napisane, na jakim przykładzie liczymy, a przy zakupach z listy – co obejmuje kwota, a czego nie.</li>
+<li><b>Poprawki są jawne.</b> Każdą zmianę wzoru albo stałej liczby zapisujemy na stronie „Jak liczymy” z datą i powodem – <a href="${baza}/jak-liczymy/#poprawki">poprawki</a>.</li>
+<li><b>Nie bierzemy prowizji.</b> Nie mamy linków partnerskich i nikt nam nie płaci za pokazanie oferty.</li>
+</ul>
+<p>Masz uwagę do liczby? Napisz: <a href="mailto:${KONTAKT}">${KONTAKT}</a></p>
+</section>`;
+}
+
+// ---------- N269: linijka pod wynikiem kalkulatora: „Ceny sprawdza automat u źródła · stan na … · Jak liczymy →” ----------
+// Rodzaj z danych (nie ręcznie): automat = kalkulator w `kalk_auto` eksportu fabryki (dane/ceny_dzis.json; ceny_strona.json) albo
+// korzysta ze wspólnej ceny prądu / paliwa / cen Wigilii (@PRAD, @PALIWO, @WIGC); urzędowe = kategorie „Pensja i podatki” i
+// „Świadczenia i emerytury” + URZEDOWE; CZESC = tylko część cen z automatu (reszta to ręczny odczyt z datą).
+// Data = „Ceny w polach domyślnych (stan na …)” z opisu źródeł (ta sama co w linijce „Przykład…”; aktualizuje ją automat cen),
+// dla wspólnej ceny prądu/paliwa – data z kalkulatora g12/tankowanie, inaczej pierwsza data w opisie źródeł.
+const URZ_KAT = new Set(['pensja-i-podatki', 'swiadczenia-i-emerytury']);
+const URZEDOWE = new Set(['akcyza-alkohol', 'abonament-rtv', 'papierosy', 'oplata-mocowa', 'kara-oc', 'bnpl']);
+const CZESC = new Set(['pizza', 'wigilia', 'podroz', 'auto-czy-bilet', 'promocja-start']);   // promocja-start: oferty z OFERTY_START sprawdza automat okazji (fabryka okazje.json), jedną ręcznie
+const RE_STAN = /Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
+const RE_D1 = /(?:odczyt\w*(?:\s+[a-ząćęłńóśźż]+){0,2}|sprawdzon\w*|ceny z|z|stan na)\s+(\d{1,2})\.(\d{1,2})\.(20\d\d)\b/i;   // data odczytu („odczyt 29.11.2026”, „z 15.11.2026”) – nie daty przepisów („od 1.01.2023”)
+const MIES_M = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+const RE_M = /\b(stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|październik|listopad|grud)[a-ząćęłńóśźż]*\s+(20\d\d)\b/i;
+const MIES_P = ['stycz', 'lut', 'mar', 'kwie', 'maj', 'czerw', 'lip', 'sierp', 'wrze', 'październik', 'listopad', 'grud'];
+const stanNa = c => (RE_STAN.exec(c.s || '') || [])[1] || null;
+function zrodloKalk(c, { I, CD, sprawdzone = {} }) {
+  const lista = CD && Array.isArray(CD.kalk_auto) ? CD.kalk_auto
+    : [...new Set([...(CD && CD.pozycje || []).flatMap(p => [p.kalk, p.wspolne]), ...Object.keys(sprawdzone)].filter(Boolean))];   // stary eksport bez kalk_auto
+  const A = new Set(lista), kat = (I.KATEGORIE[c.cat] || {}).id;
+  const jak = P => x => x === P || (P && x.id === P.id && x.l === P.l && x.u === P.u);   // także kopia stałej (Object.assign({}, PRAD))
+  const prad = c.in.some(jak(I.PRAD)), paliwo = c.in.some(jak(I.PALIWO));
+  const auto = A.has(c.id) || (prad && A.has('@PRAD')) || (paliwo && A.has('@PALIWO')) || (c.id === 'wigilia' && A.has('@WIGC')) || c.id === 'promocja-start';
+  const urz = URZ_KAT.has(kat) || URZEDOWE.has(c.id);
+  const zKalk = id => { const k = I.KALK.find(x => x.id === id); return k ? stanNa(k) : null; };
+  let data = stanNa(c) || (auto && prad ? zKalk('g12') : null) || (auto && paliwo ? zKalk('tankowanie') : null);
+  if (!data) { const m = RE_D1.exec(c.s || ''); if (m) data = `${m[1].padStart(2, '0')}.${m[2].padStart(2, '0')}.${m[3]}`; }
+  if (!data) { const m = RE_M.exec(c.s || ''); if (m) data = `${MIES_M[MIES_P.indexOf(m[1].toLowerCase())]} ${m[2]}`; }   // „ceny z listopada 2026” → „listopad 2026”
+  const rodz = urz ? 'urz' : auto ? (CZESC.has(c.id) ? 'czesc' : 'auto') : 'reczne';
+  const tekst = { urz: 'Kwoty z oficjalnych źródeł', auto: 'Ceny sprawdza automat u źródła', czesc: 'Część cen sprawdza automat u źródła', reczne: 'Ceny ze źródła, sprawdzone ręcznie' }[rodz];
+  return { rodz, tekst, data };
+}
+const linijkaZrodla = (c, ctx, baza = '') => { const z = zrodloKalk(c, ctx);
+  return `<p class="zrl" id="zrl">${z.tekst}${z.data ? ` · stan na ${z.data}` : ''} · <a href="${baza}/jak-liczymy/">Jak liczymy →</a></p>`; };
 
 // ---------- kod do wklejenia (ten sam na stronie kalkulatora i na /dla-mediow/) ----------
 const WYS = 640;   // wysokość startowa ramki – skrypt z kodu dopasowuje ją do treści
@@ -139,10 +186,10 @@ function przykladMedia(I, SEZ, dzis) {
   return { glowny, reszta: ids.slice(1, 5).map(ok), sezon: sez.length ? String(zr.tytul_pasek || zr.tytul || '').split(':')[0].trim() : '', temat: id => TEMAT_MEDIA[id] || null };
 }
 
-function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date().toISOString().slice(0, 10) }) {
+function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date().toISOString().slice(0, 10), CD }) {
   const L = I.KALK.filter(c => !c.bezListy), n = L.length;
   const tytul = 'Darmowy kalkulator kosztów na Twoją stronę';
-  const opis = `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')} do wklejenia na bloga lub portal za darmo: prąd, paliwo, zakupy, PIT. Bez reklam i ciasteczek, ceny aktualizują się same.`;
+  const opis = `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')} do wklejenia na bloga lub portal za darmo: prąd, paliwo, zakupy, PIT. Bez reklam i ciasteczek, większość cen aktualizuje się sama.`;
   const PM = przykladMedia(I, sezon, dzis), prz = PM.glowny;
   const tytK = c => c.h1 || c.st || c.t;
   const pasuje = [prz, ...PM.reszta].map(c => `<li>${PM.temat(c.id) ? `<b>${esc(PM.temat(c.id))}</b> → ` : ''}<a href="${baza}/osadz/${c.id}/">${esc(c.haslo || c.krot)}</a></li>`).join('\n');
@@ -169,8 +216,9 @@ ${pasuje}
 <li>Za darmo, także na stronach komercyjnych.</li>
 <li>Bez reklam i ciasteczek – kalkulator liczy w przeglądarce czytelnika. Liczymy tylko anonimowo, ile razy kalkulator się wyświetlił i na jakiej stronie (sama nazwa strony) – nie to, co ktoś wpisuje.</li>
 <li>Zostaw link „Sprawdź więcej na ilenaprawde.pl” i podpis pod ramką.</li>
-<li>Ceny aktualizują się same – nie musisz nic poprawiać. <a href="${baza}/jak-liczymy/">Jak liczymy i skąd ceny →</a></li>
+<li>Większość cen aktualizuje się sama – nie musisz nic poprawiać. <a href="${baza}/jak-liczymy/">Jak liczymy i skąd ceny →</a></li>
 </ul>
+${skadLiczby(baza, CD && CD.reguly)}
 <h2>Lista kalkulatorów (${n})</h2>
 ${grupy.map(({ k, l }) => `<details class="dm-kat"><summary>${ikona(k.ik)}<span>${esc(k.nazwa)} (${l.length})</span></summary>
 <ul class="dm-lista">
@@ -217,7 +265,7 @@ ${[[4, 7], [4, 12], [8, 7], [8, 12], [12, 7], [12, 12]].map(([o, p]) => wiersz(o
 const WYSOKOSC_JS = `<script>(function(){var p=window.parent;if(!p||p===window)return;var id=document.body.getAttribute('data-id'),m=document.querySelector('main'),o=0;
 function s(){var h=Math.ceil(m.getBoundingClientRect().bottom+window.scrollY)+12;if(Math.abs(h-o)>2){o=h;p.postMessage({ilenaprawde:'wysokosc',id:id,h:h},'*')}}
 if('ResizeObserver' in window)new ResizeObserver(s).observe(m);addEventListener('load',s);setTimeout(s,400)})()</script>`;
-function osadz({ c, PR, css, skrypty, dz }) {
+function osadz({ c, PR, css, skrypty, dz, zrl }) {
   const t = c.h1 || c.st || c.t, kalkUrl = `${ORIGIN}/kalkulatory/${c.id}/`;
   return `<!doctype html>
 <html lang="pl">
@@ -243,6 +291,7 @@ function osadz({ c, PR, css, skrypty, dz }) {
   <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
  <p class="przyk" id="przyk">${PR.przyk}</p>
+ ${zrl || ''}
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -260,4 +309,4 @@ ${WYSOKOSC_JS}
 `;
 }
 
-module.exports = { jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT };
+module.exports = { jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla };

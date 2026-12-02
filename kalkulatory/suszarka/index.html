@@ -30,7 +30,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=3c2c7eea">
+<link rel="stylesheet" href="/proba.css?v=968ba8da">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="suszarka" data-baza="" class="dz-prad">
@@ -67,6 +67,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <p class="przyk" id="przyk">Przykład z odc. #20: suszarka 8 kg z pompą ciepła ok. 2000 zł, 1,28 kWh na cykl (Electrolux 600 GentleCare, 2026). Prąd: Tauron G11 z dystrybucją, 0,9741 zł/kWh (selectra.pl, 25.11.2026). Wpisz swoje.</p>
  
  <p class="zfilmu"><span class="zf-f">Wynik z filmu #20 (30.11.2026): <b>293 zł / rok</b></span></p>
+ <p class="zrl" id="zrl">Ceny sprawdza automat u źródła · stan na 25.11.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
  <div class="akcje"><span class="udo"><button type="button" class="obr" id="share"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg><span>Udostępnij</span></button><button type="button" class="zap-obr" id="share-zap">Zapisz obrazek w telefonie</button></span><div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
@@ -82,7 +83,6 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
   <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1"><ul class="zrodla"><li>Odparowanie 1 l wody zabiera ok.</li><li>0,68 kWh ciepła.</li><li>Wilgotność po wirowaniu zależy od obrotów pralki (ok.</li><li>45–55%).</li><li>Suszysz w domu – wietrz.</li><li>Koszt ciepła: gaz ok.</li><li>0,31÷0,95 = 0,33 zł/kWh, pompa ciepła ok.</li><li>0,97÷3, grzejnik elektryczny ok.</li><li>0,97 zł/kWh (Tauron G11).</li><li>Źródła przykładu: <a href="https://selectra.pl/" target="_blank" rel="noopener nofollow">selectra.pl</a>.</li></ul></div>
   <h3>Jak liczymy</h3><p class="mono-s">Liczymy wzorem: kWh × cena prądu × prania × 52 tygodnie; kaloryfer: litry × 0,68 kWh × koszt ciepła. Wartości domyślne (przykład do podmiany): cena suszarki (electrolux 600 gentlecare, 8 kg) 2000 zł, prąd na 1 suszenie – z etykiety 1,28 kWh, cena prądu za 1 kwh (kilowatogodzinę) – z rachunku, razem z dystrybucją 0,9741 zł/kWh, ile prań w tygodniu 4. Odparowanie 1 l wody zabiera ok. 0,68 kWh ciepła. Wilgotność po wirowaniu zależy od obrotów pralki (ok. 45–55%).</p>
   <p class="spr" id="csd" hidden></p>
-  <p class="jakl"><a href="/jak-liczymy/">Jak liczymy i skąd ceny →</a></p>
   <details class="wklej" id="wklej"><summary>Wklej u siebie</summary>
    <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="/dla-mediow/">Jak to zrobić →</a></p>
    <textarea id="kod-suszarka" class="kod" rows="4" readonly aria-label="Kod do wklejenia">&lt;iframe src=&quot;https://ilenaprawde.pl/osadz/suszarka/&quot; title=&quot;Ile prądu zużywa suszarka do ubrań? – kalkulator ilenaprawde.pl&quot; data-ile=&quot;suszarka&quot; style=&quot;width:100%;max-width:640px;height:640px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
@@ -123,7 +123,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 .then(function(r){return r.json().catch(function(){return{ok:false,tekst:'Nie udało się wysłać. Spróbuj jeszcze raz.'}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Najciekawsze tematy liczę w filmach.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok){t.value='';l.textContent='0'}b.disabled=false;if(window.turnstile)try{turnstile.reset()}catch(e){}})
 .catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>
 <footer class="pstop"><picture><source type="image/webp" srcset="/img/awatar/awatar-56.webp?v=n175 1x, /img/awatar/awatar-112.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-56.png?v=n175" srcset="/img/awatar/awatar-56.png?v=n175 1x, /img/awatar/awatar-112.png?v=n175 2x" width="56" height="56" alt=""></picture><p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> / <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebooku</a></p></footer>
-<p class="stopka">Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.<br>Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a> · <a href="/jak-liczymy/">Jak liczymy</a> · <a href="/indeks/">Indeks cen</a> · <a href="/dla-mediow/">Dla mediów</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="/regulamin/">Regulamin</a><br>Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny (Cloudflare Web Analytics).</p>
+<p class="stopka">Ceny ze źródła, w większości sprawdzane automatycznie. Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.<br>Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a> · <a href="/jak-liczymy/">Jak liczymy</a> · <a href="/indeks/">Indeks cen</a> · <a href="/dla-mediow/">Dla mediów</a> · <a href="/prywatnosc/">Prywatność</a> · <a href="/regulamin/">Regulamin</a><br>Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny (Cloudflare Web Analytics).</p>
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>

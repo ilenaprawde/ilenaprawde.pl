@@ -564,7 +564,7 @@ let JL_LASTMOD = null;   // N259: data ostatniego odczytu cen (lastmod /jak-licz
   };
   const cel = p => (NA_ZYWO ? '' : 'proba/') + p;
   const stopkaN = `${STOPKA_PROBA}
-<p class="stopka">Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.<br>Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a> · <a href="${BAZA}/jak-liczymy/">Jak liczymy</a> · <a href="${BAZA}/indeks/">Indeks cen</a> · <a href="${BAZA}/dla-mediow/">Dla mediów</a> · <a href="${BAZA}/prywatnosc/">Prywatność</a> · <a href="${BAZA}/regulamin/">Regulamin</a><br>Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny (Cloudflare Web Analytics).</p>`;
+<p class="stopka">Ceny ze źródła, w większości sprawdzane automatycznie. Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.<br>Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a> · <a href="${BAZA}/jak-liczymy/">Jak liczymy</a> · <a href="${BAZA}/indeks/">Indeks cen</a> · <a href="${BAZA}/dla-mediow/">Dla mediów</a> · <a href="${BAZA}/prywatnosc/">Prywatność</a> · <a href="${BAZA}/regulamin/">Regulamin</a><br>Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny (Cloudflare Web Analytics).</p>`;
   const analityka = NA_ZYWO ? BEACON : '';
   // N168: „Co mam sprawdzić?” (do N214b: „Co mam policzyć?”) – pomysł od widza → Worker bota (POST /pomysl) → Telegram. Bez e-maila i danych osobowych; nic nie jest publikowane.
   const FCFG = (() => { try { return JSON.parse(fs.readFileSync('dane/formularz.json', 'utf8')); } catch (e) { return {}; } })();
@@ -595,6 +595,7 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
   const opubB = o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now());
   // N215: ceny dziś (dane/ceny_dzis.json z fabryki) – lista pozycji, zmiany, kalkulatory ze zmianą ceny (link „Zobacz zmiany cen”)
   const CENY_D = (() => { try { return JSON.parse(fs.readFileSync('dane/ceny_dzis.json', 'utf8')); } catch (e) { console.log('UWAGA: brak dane/ceny_dzis.json – /ceny/ tylko z wartości w dane.js'); return { pozycje: [] }; } })();
+  const ZRL_CTX = { I: window.ILE, CD: CENY_D, sprawdzone: SPRAWDZONE };   // N269: linijka „Ceny sprawdza automat u źródła · stan na …” pod wynikiem
   const DZIS_C = process.env.TYDZIEN_DZIS || dataPL(Date.now());   // TYDZIEN_DZIS – tylko test/podgląd (udaje inny dzień dla /ceny/ i tygodnika)
   const CENY = SC.pozycje(window.ILE, CENY_D, SPRAWDZONE, DZIS_C);
   CENY.uwagi.forEach(u => console.log('UWAGA: ' + u));
@@ -654,6 +655,7 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
  <p class="pw">${esc(x[0])}${x[1] ? ` <a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[2])}</a>` : ''}</p>`).join('')}
  ${koszHtml(c)}
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
+ ${SI.linijkaZrodla(c, ZRL_CTX, BAZA)}
  <div class="akcje">${udostepnij('class="obr" id="share"', 'class="zap-obr" id="share-zap"', c.ud && c.ud.l ? c.ud.l : 'Udostępnij')}${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
@@ -669,7 +671,6 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
   <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1">${PR.zrodla}</div>
   ${seo.jak.length ? `<h3>Jak liczymy</h3><p class="mono-s">${seo.jak.map(esc).join(' ')}</p>` : ''}
   <p class="spr" id="csd" hidden></p>
-  <p class="jakl"><a href="${BAZA}/jak-liczymy/">Jak liczymy i skąd ceny →</a></p>
   ${SI.wklejBlok(c, BAZA)}
  </div>
 </details>
@@ -696,7 +697,7 @@ ${analityka}
 </html>
 `);
     // N259: wersja do wklejenia (iframe) – te same pola i wynik, noindex, canonical do kalkulatora; z zewnątrz tylko licznik Cloudflare (jak wszędzie)
-    zapisz(cel(`osadz/${c.id}/index.html`), SI.osadz({ c, PR, css: VN.css, dz: DZ[c.cat], skrypty: `<script src="/dane.js?v=${VER.dane}"></script>
+    zapisz(cel(`osadz/${c.id}/index.html`), SI.osadz({ c, PR, css: VN.css, dz: DZ[c.cat], zrl: SI.linijkaZrodla(c, ZRL_CTX, ''), skrypty: `<script src="/dane.js?v=${VER.dane}"></script>
 <script src="/nowy.js?v=${VN.js}"></script>
 <script src="/app.js?v=${VER.app}"></script>
 ${analityka}` }));   // N259 (dopisek Pawła): licznik Cloudflare Web Analytics jak na całej stronie – wyświetlenia ramek per kalkulator + domena z Referer; bez cookies
@@ -1075,7 +1076,7 @@ ${analityka}
     const JL = SI.jakLiczymy({ I: window.ILE, CD: CENY_D, poprawki: SI.wczytaj(fs), baza: BAZA });
     JL_LASTMOD = JL.lastmod;
     strInfo('jak-liczymy/index.html', JL, [['Jak liczymy']]);
-    strInfo('dla-mediow/index.html', SI.dlaMediow({ I: window.ILE, katUrl, ikona: ik => N214.ikona(ik, 'tik m'), baza: BAZA, sezon: (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })(), dzis: process.env.SEZON_DZIS || dataPL(Date.now()) }), [['Dla mediów']]);   // N268: przykład z sezonu
+    strInfo('dla-mediow/index.html', SI.dlaMediow({ I: window.ILE, katUrl, ikona: ik => N214.ikona(ik, 'tik m'), baza: BAZA, CD: CENY_D, sezon: (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })(), dzis: process.env.SEZON_DZIS || dataPL(Date.now()) }), [['Dla mediów']]);   // N268: przykład z sezonu
   }
 
   // ---- N214: /oszczednosci/ – ranking oszczędności (prerender: cała lista w HTML; „Moje” = oszczednosci.js) ----

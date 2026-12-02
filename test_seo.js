@@ -53,6 +53,7 @@ for (const [u, s] of Object.entries(strony)) {
   s.linkiPelne = [...h.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => odk(m[1]));
   s.obrazki = [...h.matchAll(/<img\b[^>]*>/g)].map(m => m[0]);
   s.tekst = tekst((/<body[^>]*>([\s\S]*)<\/body>/.exec(h) || [, ''])[1]);
+  s.tekstCen = tekst((/<body[^>]*>([\s\S]*)<\/body>/.exec(h) || [, ''])[1].replace(/<p class="zrl"[\s\S]*?<\/p>/, ' '));   // N269: bez linijki „… · stan na … · Jak liczymy →” (data stanu cen, nie zdanie z ceną)
   s.pyt = tekst((/<p class="pyt">([\s\S]*?)<\/p>/.exec(h) || [, ''])[1]);   // pierwsze zdanie pod H1
   s.indeks = !s.noindex && !s.przekier && s.plik !== '404.html' && !/^google[0-9a-f]+\.html$/.test(s.plik);
 }
@@ -215,7 +216,7 @@ const datyCen = {};
 for (const [u, s] of doIndeksu) {
   if (!/^\/kalkulatory\/[^/]+\/$/.test(u)) continue;
   const m = {};
-  for (const z of s.tekst.split(/(?<=[.!?;])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ(„])/)) {
+  for (const z of s.tekstCen.split(/(?<=[.!?;])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ(„])/)) {
     if (PRAWO.test(z)) continue;
     const d = [...z.matchAll(/(^|[^\d.])(\d{1,2}\.\d{2}\.20\d\d)\b/g)].filter(x => !/\b(od|do|przed|po|dnia|termin\w*)\s*$/i.test(z.slice(0, x.index + x[1].length))).map(x => dataN(x[2]));
     if (new Set(d).size !== 1) continue;

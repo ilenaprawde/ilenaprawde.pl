@@ -818,7 +818,9 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 /* N256: kontrast – „dziś” na różowym tle (4,1 : 1 → 6 : 1) */
 .zf-dz{color:#166534}
 /* N259: „Jak liczymy”, „Dla mediów”, „Wklej u siebie” pod źródłami kalkulatora, kalkulator do wklejenia (/osadz/<id>/) */
-.jakl{margin:14px 0 0;text-align:center;font-size:15px}.jakl a{color:var(--akc);font-weight:700}
+/* N269: linijka źródła pod wynikiem (zamiast „Jak liczymy i skąd ceny →” pod źródłami) i sekcja „Skąd mamy liczby?” (/jak-liczymy/, /dla-mediow/) */
+.zrl{margin:8px auto 0;max-width:720px;text-align:center;font-size:13px;line-height:1.45;color:var(--mut)}.zrl a{color:var(--akc);font-weight:700;white-space:nowrap}
+.skad{margin:18px 0 6px;padding:2px 16px 6px;border-left:4px solid var(--akc);border-radius:4px}.skad h2{margin-top:12px}
 .wklej{margin:14px 0 0;border-top:1px solid var(--linia);padding-top:10px}
 .wklej>summary,.dm-kat>summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px}
 .wklej>summary::after,.dm-kat>summary::after{content:'▾';margin-left:auto;transition:transform .3s}
