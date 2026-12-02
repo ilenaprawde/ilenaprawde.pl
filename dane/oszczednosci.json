@@ -101,6 +101,17 @@
    "krotko": "10 tys. km rocznie, przez 5 lat."
   },
   {
+   "id": "kino-sroda",
+   "porada": "Do kina w środę: bilet 15 zł taniej",
+   "zl_rok": 360,
+   "grupa": null,
+   "kalkulator": "kino-unlimited",
+   "odcinek": 74,
+   "zalezy": "Zależy od tego, czy możesz chodzić w środy i ile razy w miesiącu.",
+   "przyklad": "2 seanse w miesiącu w Cinema City Arkadia: bilety 2D w Kinową Środę (20,90 zł) zamiast zwykłych (35,90 zł).",
+   "krotko": "2 seanse w miesiącu, Cinema City."
+  },
+  {
    "id": "abonament",
    "porada": "Tańszy abonament w tej samej sieci",
    "zl_rok": 310,
@@ -165,17 +176,6 @@
    "zalezy": "Zależy od cen w twoim mieście i tego, czy jeździsz cały rok.",
    "przyklad": "Warszawa, strefa 1: 4 bilety 90-dniowe po 280 zł zamiast 12 biletów 30-dniowych po 110 zł.",
    "krotko": "Warszawa, strefa 1, bilet normalny."
-  },
-  {
-   "id": "kino-unlimited",
-   "porada": "Kino 2 razy w miesiącu: karta Unlimited",
-   "zl_rok": 189.72,
-   "grupa": null,
-   "kalkulator": "kino-unlimited",
-   "odcinek": 74,
-   "zalezy": "Zależy od tego, jak często chodzisz – i czy możesz chodzić w środy, gdy bilety są tańsze.",
-   "przyklad": "2 seanse w miesiącu w Cinema City Arkadia: karta Unlimited (55,99 zł/mies.) zamiast biletów 2D po 35,90 zł.",
-   "krotko": "2 seanse w miesiącu, Cinema City."
   },
   {
    "id": "czajnik",

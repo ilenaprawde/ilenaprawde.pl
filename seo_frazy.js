@@ -107,8 +107,9 @@ const SEO = {
  'kapsulki-czy-proszek': { sd: x => [`Środek do jednego prania: kapsułka ${x.w('Kapsułka: jedno pranie')}, proszek ${x.w('Proszek: jedno pranie')}.`, `Przy ${pl(x.v.t)} praniach w tygodniu to ${zl(x.r.sv)} rocznie różnicy.`, 'Wpisz swoje ceny.'] },
  // N260 (#74): kino – karta Cinema City Unlimited czy bilety (ceny karty ręcznie, z datą; opis z liczb kalkulatora)
  'kino-unlimited': { st: 'Cinema City Unlimited: czy się opłaca?', h1: 'Karta Unlimited czy zwykłe bilety – co się opłaca?',
-  sd: x => { const U = { 1: x.v.u1, 2: x.v.u2, 3: x.v.u3 }[x.v.g], t = x.r.z && x.r.z.kol === 'green';
-   return [`Karta Cinema City Unlimited (${zl(U)}/mies.) wychodzi ${zl(x.r.sv)} ${t ? 'taniej' : 'drożej'} rocznie niż bilety po ${zl(x.v.b)} przy ${pl(x.v.n)} ${x.v.n == 1 ? 'seansie' : 'seansach'} w miesiącu.`, `Karta zwraca się od ${x.w('Karta zwraca się od').replace(/ w miesiącu$/, '')} w miesiącu.`, 'Wpisz, ile razy chodzisz.']; } },
+  sd: x => { const z = x.r.z || {}, n = `${pl(x.v.n)} ${x.v.n == 1 ? 'seansie' : 'seansach'} w miesiącu`, prog = x.w('Karta opłaca się od').replace(/ w miesiącu$/, '');
+   const co = /środę/.test(z.a) ? `Kino w środę (Cinema City, ${zl(x.v.s)}) wychodzi ${zl(x.r.sv)} taniej rocznie niż zwykłe bilety przy ${n}.` : /karta/.test(z.a) ? `Karta Cinema City Unlimited wychodzi ${zl(x.r.sv)} taniej rocznie niż zwykłe bilety przy ${n}.` : `Zwykłe bilety wychodzą najtaniej przy ${n}.`;
+   return [co, `Karta Unlimited opłaca się od ${prog}.`, 'Wpisz, ile razy chodzisz.']; } },
  'swieze-czy-mrozone': { sd: x => [`Brokuł zimą: świeży ${x.w('Świeże: kilogram na talerzu')}, mrożony ${x.w('Mrożone: kilogram na talerzu')} za kilogram na talerzu – po oczyszczeniu i gotowaniu.`, 'Wpisz ceny ze swojego sklepu.'] },
  // ---------- Sezon: święta i Nowy Rok (rok w tytule – test_seo.js przypomni, gdy rok minie) ----------
  karp: { st: 'Karp 2026: cały czy filet – ile za kg mięsa?' },
