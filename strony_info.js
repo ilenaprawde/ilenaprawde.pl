@@ -48,7 +48,11 @@ function jakLiczymy({ I, CD, poprawki, baza = '' }) {
   const codz = new Set(auto.filter(p => p.co === 'codziennie').map(p => p.grupa));
   const kalk = id => I.KALK.find(c => c.id === id);
   const tytul = 'Jak liczymy i skąd bierzemy ceny?';
-  const opis = `${auto.length} cen z ${new Set(Z.filter(z => [...z.czest].some(c => !/^ręcznie/.test(c))).map(z => z.zr)).size} sklepów i serwisów sprawdza automat: ${[...codz].map(g => g.toLowerCase()).join(' i ') || 'część'} codziennie, reszta co tydzień. Zmiana dopiero po ${R.zgodne_odczyty} zgodnych odczytach.`;
+  // opis ≤ 155 znaków (N226) – lista grup „codziennie” rośnie z automatem (N270: jedzenie, dom), więc skracamy stopniowo
+  const lst = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' i ' + a[a.length - 1] : (a[0] || 'część');
+  const nZr = new Set(Z.filter(z => [...z.czest].some(c => !/^ręcznie/.test(c))).map(z => z.zr)).size, gr = [...codz].map(g => g.toLowerCase());
+  const opisy = [lst(gr), lst(gr.map(g => g.split(' ')[0])), 'część'].map(g => `${auto.length} cen z ${nZr} sklepów i serwisów sprawdza automat: ${g} codziennie, reszta co tydzień. Zmiana dopiero po ${R.zgodne_odczyty} zgodnych odczytach.`);
+  const opis = opisy.find(o => o.length <= 155) || opisy[opisy.length - 1];
   // na telefonie lista zamiast tabeli: grupa = jak często, w niej „źródło – co sprawdzamy”
   const grupy = [...new Set(Z.map(z => [...z.czest][0] || 'ręcznie'))];
   const pozZr = z => `<li><b>${z.url ? `<a href="${esc(z.url)}" target="_blank" rel="noopener nofollow">${esc(z.zr)}</a>` : esc(z.zr)}</b> – ${esc([...z.co].join(', '))}</li>`;
