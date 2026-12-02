@@ -2,7 +2,11 @@
  "_info": "N215: generowany przez fabryka/silnik/ceny_dzis.py z historii cen (nie edytuj ręcznie). odczyty = [data, cena] – tylko potwierdzone odczyty (ostatni w dniu); bledy = nieudane odczyty z rzędu.",
  "grupy": [
   "Prąd",
+  "Gaz",
   "Paliwa",
+  "Jedzenie",
+  "Dom",
+  "Komunikacja miejska",
   "Abonamenty na telefon",
   "Serwisy i subskrypcje",
   "Zakupy",
@@ -922,7 +926,7 @@
    "krotko": "Finish Ultimate 39 szt.",
    "r": "m",
    "ik": "shopping-cart",
-   "grupa": "Zakupy",
+   "grupa": "Dom",
    "j": "zł/opak.",
    "zrodlo": "rossmann.pl",
    "kalk": "opakowanie",
@@ -950,7 +954,7 @@
    "krotko": "Finish Ultimate 55 szt.",
    "r": "m",
    "ik": "shopping-cart",
-   "grupa": "Zakupy",
+   "grupa": "Dom",
    "j": "zł/opak.",
    "zrodlo": "rossmann.pl",
    "kalk": "opakowanie",
@@ -978,7 +982,7 @@
    "krotko": "Finish Ultimate Plus 35 szt.",
    "r": "m",
    "ik": "shopping-cart",
-   "grupa": "Zakupy",
+   "grupa": "Dom",
    "j": "zł/opak.",
    "zrodlo": "rossmann.pl",
    "kalk": "opakowanie",
@@ -1006,7 +1010,7 @@
    "krotko": "Składniki na domową pizzę",
    "r": "mn",
    "ik": "pizza",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/koszyk",
    "zrodlo": "frisco.pl",
    "kalk": "pizza",
@@ -1034,7 +1038,7 @@
    "krotko": "Mrożone frytki",
    "r": "mn",
    "ik": "wl-frytki",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/kg",
    "zrodlo": "frisco.pl",
    "kalk": "frytki",
@@ -1057,7 +1061,7 @@
    "krotko": "Ziemniaki",
    "r": "mn",
    "ik": "wl-frytki",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/kg",
    "zrodlo": "frisco.pl",
    "kalk": "frytki",
@@ -1080,7 +1084,7 @@
    "krotko": "Woda w butelkach",
    "r": "z",
    "ik": "bottle",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/zgrzewka",
    "zrodlo": "frisco.pl",
    "kalk": "woda",
@@ -1103,7 +1107,7 @@
    "krotko": "Kawa w kapsułkach",
    "r": "z",
    "ik": "coffee",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "kawa",
@@ -1126,7 +1130,7 @@
    "krotko": "Kawa mielona",
    "r": "z",
    "ik": "coffee",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "kawa",
@@ -1149,7 +1153,7 @@
    "krotko": "Kapsułki do prania",
    "r": "mn",
    "ik": "wash-machine",
-   "grupa": "Zakupy",
+   "grupa": "Dom",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "kapsulki-czy-proszek",
@@ -1172,7 +1176,7 @@
    "krotko": "Proszek do prania",
    "r": "m",
    "ik": "wash-machine",
-   "grupa": "Zakupy",
+   "grupa": "Dom",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "kapsulki-czy-proszek",
@@ -1195,7 +1199,7 @@
    "krotko": "Świeży brokuł",
    "r": "m",
    "ik": "salad",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/szt.",
    "zrodlo": "frisco.pl",
    "kalk": "swieze-czy-mrozone",
@@ -1218,7 +1222,7 @@
    "krotko": "Mrożone brokuły",
    "r": "mn",
    "ik": "salad",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "swieze-czy-mrozone",
@@ -1241,7 +1245,7 @@
    "krotko": "Mintaj mrożony",
    "r": "m",
    "ik": "christmas-tree",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "@WIGC",
@@ -1264,7 +1268,7 @@
    "krotko": "Koncentrat pomidorowy",
    "r": "m",
    "ik": "christmas-tree",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "@WIGC",
@@ -1287,7 +1291,7 @@
    "krotko": "Śledzie a’la matjas",
    "r": "mn",
    "ik": "christmas-tree",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "@WIGC",
@@ -1310,7 +1314,7 @@
    "krotko": "Śmietana 18%",
    "r": "z",
    "ik": "christmas-tree",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "@WIGC",
@@ -1333,7 +1337,7 @@
    "krotko": "Pszenica na kutię",
    "r": "z",
    "ik": "christmas-tree",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "@WIGC",
@@ -1356,7 +1360,7 @@
    "krotko": "Miód",
    "r": "m",
    "ik": "christmas-tree",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "@WIGC",
@@ -1379,7 +1383,7 @@
    "krotko": "Orzechy włoskie",
    "r": "mn",
    "ik": "christmas-tree",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "@WIGC",
@@ -1402,7 +1406,7 @@
    "krotko": "Rodzynki",
    "r": "mn",
    "ik": "christmas-tree",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "@WIGC",
@@ -1425,7 +1429,7 @@
    "krotko": "Groch łuskany",
    "r": "m",
    "ik": "christmas-tree",
-   "grupa": "Zakupy",
+   "grupa": "Jedzenie",
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "kalk": "@WIGC",
@@ -1559,6 +1563,697 @@
    ],
    "ostatnia_proba": "2026-11-30",
    "ostatni_ok": "2026-11-30",
+   "bledy": 0
+  },
+  {
+   "id": "chleb",
+   "nazwa": "Chleb zwykły PUTKA 500 g (Frisco.pl)",
+   "krotko": "Chleb",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Jedzenie",
+   "j": "zł/szt.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 104,
+    "t": "2 bochenki tygodniowo kosztują rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     4.69
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "maslo",
+   "nazwa": "Masło extra ŁACIATE 200 g (Frisco.pl)",
+   "krotko": "Masło",
+   "r": "n",
+   "ik": "shopping-cart",
+   "grupa": "Jedzenie",
+   "j": "zł/kostka",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "t": "kostka masła co tydzień kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     6.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "mleko",
+   "nazwa": "Mleko UHT 2% ŁACIATE 1 l (Frisco.pl)",
+   "krotko": "Mleko",
+   "r": "n",
+   "ik": "bottle",
+   "grupa": "Jedzenie",
+   "j": "zł/l",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 156,
+    "t": "3 litry mleka tygodniowo kosztują rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     4.39
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "jajka",
+   "nazwa": "Jaja z chowu ściółkowego, rozmiar M, 10 szt. WYBIEGANE KURY (Frisco.pl)",
+   "krotko": "Jajka",
+   "r": "mn",
+   "ik": "shopping-cart",
+   "grupa": "Jedzenie",
+   "j": "zł/10 szt.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "t": "10 jajek co tydzień kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     10.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "cukier",
+   "nazwa": "Cukier biały DIAMANT 1 kg (Frisco.pl)",
+   "krotko": "Cukier",
+   "r": "m",
+   "ik": "tools-kitchen-2",
+   "grupa": "Jedzenie",
+   "j": "zł/kg",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 12,
+    "t": "kilogram cukru co miesiąc kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     2.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "maka",
+   "nazwa": "Mąka pszenna wrocławska typ 500 SARITA 1 kg (Frisco.pl)",
+   "krotko": "Mąka",
+   "r": "z",
+   "ik": "tools-kitchen-2",
+   "grupa": "Jedzenie",
+   "j": "zł/kg",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 12,
+    "t": "kilogram mąki co miesiąc kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     3.19
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "ryz",
+   "nazwa": "Ryż biały KUPIEC 1 kg (Frisco.pl)",
+   "krotko": "Ryż",
+   "r": "m",
+   "ik": "tools-kitchen-2",
+   "grupa": "Jedzenie",
+   "j": "zł/kg",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 12,
+    "t": "kilogram ryżu co miesiąc kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     8.39
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "makaron",
+   "nazwa": "Makaron spaghetti LUBELLA 400 g (Frisco.pl)",
+   "krotko": "Makaron",
+   "r": "m",
+   "ik": "tools-kitchen-2",
+   "grupa": "Jedzenie",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "t": "paczka makaronu co tydzień kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     4.69
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "herbata",
+   "nazwa": "Herbata czarna LIPTON Yellow Label, 92 torebki (Frisco.pl)",
+   "krotko": "Herbata",
+   "r": "z",
+   "ik": "coffee",
+   "grupa": "Jedzenie",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 12,
+    "t": "paczka herbaty co miesiąc kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     19.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "kurczak",
+   "nazwa": "Filet z piersi kurczaka FRISCO FRESH, ok. 500 g (Frisco.pl)",
+   "krotko": "Filet z kurczaka",
+   "r": "m",
+   "ik": "tools-kitchen-2",
+   "grupa": "Jedzenie",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "t": "pół kilo filetu co tydzień kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     14.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "ser-gouda",
+   "nazwa": "Ser żółty Gouda w plastrach MLEKPOL 400 g (Frisco.pl)",
+   "krotko": "Ser żółty",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Jedzenie",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 26,
+    "t": "opakowanie sera co dwa tygodnie kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     19.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "jogurt",
+   "nazwa": "Jogurt naturalny PIĄTNICA 330 g (Frisco.pl)",
+   "krotko": "Jogurt naturalny",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Jedzenie",
+   "j": "zł/szt.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 104,
+    "t": "2 jogurty tygodniowo kosztują rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     3.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "twarog",
+   "nazwa": "Twaróg półtłusty KANKA 250 g (Frisco.pl)",
+   "krotko": "Twaróg",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Jedzenie",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "t": "kostka twarogu co tydzień kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     4.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "parowki",
+   "nazwa": "Parówki z szynki KRAKUS 200 g (Frisco.pl)",
+   "krotko": "Parówki",
+   "r": "mn",
+   "ik": "shopping-cart",
+   "grupa": "Jedzenie",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "t": "paczka parówek co tydzień kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     7.39
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "szynka",
+   "nazwa": "Szynka konserwowa w plastrach SOKOŁÓW 120 g (Frisco.pl)",
+   "krotko": "Szynka",
+   "r": "z",
+   "ik": "tools-kitchen-2",
+   "grupa": "Jedzenie",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 104,
+    "t": "2 opakowania szynki tygodniowo kosztują rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     8.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "jablka",
+   "nazwa": "Jabłka słodkie Jonaprince FRISCO FRESH, ok. 1 kg (Frisco.pl)",
+   "krotko": "Jabłka",
+   "r": "mn",
+   "ik": "salad",
+   "grupa": "Jedzenie",
+   "j": "zł/kg",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "t": "kilogram jabłek co tydzień kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     5.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "banany",
+   "nazwa": "Banany, kiść ok. 1 kg FRISCO FRESH (Frisco.pl)",
+   "krotko": "Banany",
+   "r": "mn",
+   "ik": "salad",
+   "grupa": "Jedzenie",
+   "j": "zł/kg",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "t": "kilogram bananów co tydzień kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     6.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "pomidory",
+   "nazwa": "Pomidory, tacka ok. 600 g FRISCO FRESH (Frisco.pl)",
+   "krotko": "Pomidory",
+   "r": "mn",
+   "ik": "salad",
+   "grupa": "Jedzenie",
+   "j": "zł/tacka",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "t": "tacka pomidorów co tydzień kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     9.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "cebula",
+   "nazwa": "Cebula, siatka 1 kg BIAŁUTY (Frisco.pl)",
+   "krotko": "Cebula",
+   "r": "z",
+   "ik": "salad",
+   "grupa": "Jedzenie",
+   "j": "zł/kg",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 24,
+    "t": "kilogram cebuli co dwa tygodnie kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     4.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "marchew",
+   "nazwa": "Marchew, ok. 750 g FRISCO FRESH (Frisco.pl)",
+   "krotko": "Marchew",
+   "r": "z",
+   "ik": "salad",
+   "grupa": "Jedzenie",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 26,
+    "t": "marchew co dwa tygodnie kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     2.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "platki",
+   "nazwa": "Płatki owsiane górskie KUPIEC 400 g (Frisco.pl)",
+   "krotko": "Płatki owsiane",
+   "r": "mn",
+   "ik": "tools-kitchen-2",
+   "grupa": "Jedzenie",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "t": "paczka płatków co tydzień kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     4.35
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "kasza",
+   "nazwa": "Kasza gryczana prażona KUPIEC 400 g (Frisco.pl)",
+   "krotko": "Kasza gryczana",
+   "r": "z",
+   "ik": "tools-kitchen-2",
+   "grupa": "Jedzenie",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 24,
+    "t": "paczka kaszy co dwa tygodnie kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     8.39
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "plyn-naczynia",
+   "nazwa": "Płyn do mycia naczyń LUDWIK Cytryna 900 ml (Frisco.pl)",
+   "krotko": "Płyn do naczyń",
+   "r": "m",
+   "ik": "home",
+   "grupa": "Dom",
+   "j": "zł/butelka",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 12,
+    "t": "butelka płynu co miesiąc kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     8.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "papier",
+   "nazwa": "Papier toaletowy VELVET, 8 rolek (Frisco.pl)",
+   "krotko": "Papier toaletowy",
+   "r": "m",
+   "ik": "home",
+   "grupa": "Dom",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 26,
+    "t": "8 rolek co dwa tygodnie kosztuje rocznie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-02",
+     13.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "gaz",
+   "nazwa": "Gaz ziemny – myORLEN, taryfa dla domów (paliwo gazowe z VAT, bez opłat za dystrybucję)",
+   "krotko": "Gaz",
+   "r": "m",
+   "ik": "flame",
+   "grupa": "Gaz",
+   "j": "zł/kWh",
+   "zrodlo": "myorlen.pl",
+   "skutek": {
+    "x": 12000,
+    "t": "12000 kWh gazu na ogrzewanie mieszkania kosztuje rocznie"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://myorlen.pl/dla-domu/taryfa-gazu",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "ztm-20",
+   "nazwa": "Bilet ZTM Warszawa 20-minutowy, normalny",
+   "krotko": "Bilet na 20 minut w Warszawie",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "warszawa19115.pl",
+   "skutek": {
+    "x": 480,
+    "t": "2 przejazdy dziennie w dni robocze kosztują rocznie"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://warszawa19115.pl/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
+   "odczyty": [
+    [
+     "2026-12-02",
+     3.4
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "ztm-75",
+   "nazwa": "Bilet ZTM Warszawa 75-minutowy, normalny",
+   "krotko": "Bilet na 75 minut w Warszawie",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "warszawa19115.pl",
+   "skutek": {
+    "x": 480,
+    "t": "2 przejazdy dziennie w dni robocze kosztują rocznie"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://warszawa19115.pl/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
+   "odczyty": [
+    [
+     "2026-12-02",
+     4.4
+    ]
+   ],
+   "ostatnia_proba": "2026-12-02",
+   "ostatni_ok": "2026-12-02",
+   "bledy": 0
+  },
+  {
+   "id": "olej",
+   "nazwa": "Olej rzepakowy KUJAWSKI z pierwszego tłoczenia 1 l (Frisco.pl)",
+   "krotko": "Olej rzepakowy",
+   "r": "m",
+   "ik": "bottle",
+   "grupa": "Jedzenie",
+   "j": "zł/l",
+   "zrodlo": "frisco.pl",
+   "link": "frytki",
+   "skutek": {
+    "x": 12,
+    "t": "litr oleju co miesiąc kosztuje rocznie"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.frisco.pl",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
    "bledy": 0
   }
  ]
