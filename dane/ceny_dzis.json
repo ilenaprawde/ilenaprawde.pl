@@ -16,6 +16,28 @@
   "zmiana_max_proc": 30,
   "zgodne_odczyty": 2
  },
+ "kalk_auto": [
+  "@PALIWO",
+  "@PRAD",
+  "@WIGC",
+  "abonament",
+  "allegro-smart",
+  "docieplenie",
+  "dostawa",
+  "fajerwerki",
+  "frytki",
+  "g12",
+  "kapsulki-czy-proszek",
+  "kawa",
+  "lek-dawka",
+  "opakowanie",
+  "pizza",
+  "podzial-abonamentu",
+  "streaming",
+  "swieze-czy-mrozone",
+  "tankowanie",
+  "woda"
+ ],
  "pozycje": [
   {
    "id": "prad",
