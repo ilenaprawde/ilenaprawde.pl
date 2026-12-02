@@ -697,10 +697,11 @@ ${analityka}
 </body>
 </html>
 `);
-    // N259: wersja do wklejenia (iframe) – te same pola i wynik, noindex, canonical do kalkulatora, bez analityki i skryptów z zewnątrz
+    // N259: wersja do wklejenia (iframe) – te same pola i wynik, noindex, canonical do kalkulatora; z zewnątrz tylko licznik Cloudflare (jak wszędzie)
     zapisz(cel(`osadz/${c.id}/index.html`), SI.osadz({ c, PR, css: VN.css, dz: DZ[c.cat], skrypty: `<script src="/dane.js?v=${VER.dane}"></script>
 <script src="/nowy.js?v=${VN.js}"></script>
-<script src="/app.js?v=${VER.app}"></script>` }));
+<script src="/app.js?v=${VER.app}"></script>
+${analityka}` }));   // N259 (dopisek Pawła): licznik Cloudflare Web Analytics jak na całej stronie – wyświetlenia ramek per kalkulator + domena z Referer; bez cookies
   });
 
   // ---- N219: kategorie, /kalkulatory/, wyszukiwarka „Czego szukasz?” ----

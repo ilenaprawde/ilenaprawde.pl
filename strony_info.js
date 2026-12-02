@@ -4,7 +4,8 @@
 //    potwierdzony odczyt z historii cen), „Poprawki” (dane/poprawki.json), kto stoi za stroną, kontakt (ten sam adres co w stopce).
 //  • /dla-mediow/ – „Wklej kalkulator u siebie”: po co, jak wkleić, zasady, lista kalkulatorów z kodem do skopiowania.
 //  • /osadz/<id>/ – lekka wersja kalkulatora do <iframe>: pola + wynik + „Sprawdź więcej na ilenaprawde.pl” (?z=osadz).
-//    noindex (nie dublujemy treści), canonical do kalkulatora, bez ciasteczek, bez analityki i skryptów spoza ilenaprawde.pl,
+//    noindex (nie dublujemy treści), canonical do kalkulatora, bez ciasteczek; z zewnątrz TYLKO licznik Cloudflare Web Analytics
+//    (ten sam co na całej stronie – wyświetlenia ramki i domena strony z Referer; N259 dopisek), żadnych innych skryptów;
 //    wysokość ramki dopasowuje się sama (postMessage → skrypt w kodzie do wklejenia).
 // Opis: fabryka docs/ARCHITEKTURA.md §2j, docs/OPERACJE.md → „Jak liczymy, poprawki, kalkulator do wklejenia”.
 'use strict';
@@ -126,7 +127,7 @@ function dlaMediow({ I, katUrl, ikona, baza = '' }) {
 <h2>Zasady</h2>
 <ul class="jl-lista">
 <li>Za darmo, także na stronach komercyjnych.</li>
-<li>Bez reklam, ciasteczek i śledzenia – kalkulator liczy w przeglądarce czytelnika.</li>
+<li>Bez reklam i ciasteczek – kalkulator liczy w przeglądarce czytelnika. Liczymy tylko anonimowo, ile razy kalkulator się wyświetlił i na jakiej stronie (sama nazwa strony) – nie to, co ktoś wpisuje.</li>
 <li>Zostaw link „Sprawdź więcej na ilenaprawde.pl” i podpis pod ramką.</li>
 <li>Ceny aktualizują się same – nie musisz nic poprawiać. <a href="${baza}/jak-liczymy/">Jak liczymy i skąd ceny →</a></li>
 </ul>
@@ -144,7 +145,8 @@ ${l.map(c => `<li><a href="${baza}/kalkulatory/${c.id}/">${esc(c.haslo || c.krot
 }
 
 // ---------- /osadz/<id>/ – lekka strona do ramki ----------
-// Te same elementy co strona kalkulatora (nowy.js + app.js liczą tym samym wzorem), bez nagłówka, menu, stopki, analityki i obrazka.
+// Te same elementy co strona kalkulatora (nowy.js + app.js liczą tym samym wzorem), bez nagłówka, menu, stopki i obrazka;
+// licznik odwiedzin jak na całej stronie (przekazywany w `skrypty`) – liczy wczytanie strony, nie to, co ktoś wpisuje.
 // <base target="_blank"> – każdy link otwiera się w nowej karcie (nie w ramce na cudzej stronie).
 // Elementy wymagane przez app.js/nowy.js, których tu nie pokazujemy (paragon, „Udostępnij”), są w ukrytym bloku.
 const WYSOKOSC_JS = `<script>(function(){var p=window.parent;if(!p||p===window)return;var id=document.body.getAttribute('data-id'),m=document.querySelector('main'),o=0;
