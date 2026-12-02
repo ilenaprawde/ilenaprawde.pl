@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Dobre okazje//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:okazja-disney-rok-20261202@ilenaprawde.pl
+DTSTAMP:20261202T050000Z
+DTSTART:20271129T170000Z
+DTEND:20271129T171500Z
+SUMMARY:Za 3 dni koniec roku subskrypcji – Disney+ Standard na rok z gór
+ y: 349\,90 zł
+DESCRIPTION:Jeśli nie chcesz płacić dalej – zrezygnuj przed tą datą.
+ \nRezygnacja i zarządzanie: https://www.disneyplus.com/pl-pl\nSzczegóły
+ : ilenaprawde.pl/okazje/
+URL:https://ilenaprawde.pl/okazje/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Disney+ Standard na rok z góry: 349\,90 zł
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
