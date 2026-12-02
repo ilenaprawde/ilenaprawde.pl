@@ -675,6 +675,8 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .rkpage .mo-b{justify-content:flex-start;gap:8px}.rkpage .mo-b .cta,.rkpage .mo-b .rst2{font-size:14.5px;padding:8px 12px;min-height:44px}
 .rkpage .rk-bar b{font-family:inherit;font-weight:900}
 .rkpage .mo-i{margin:8px 0 0;font-size:12.5px}
+.mo-wy{font:inherit;font-size:14.5px;font-weight:700;min-height:44px;padding:8px 12px;background:transparent;color:var(--czerwony);border:2px solid transparent;border-radius:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.mo-wy:hover{border-color:var(--czerwony);text-decoration:none}   /* N277b: „Wyczyść” – czerwony tekst bez ramki, nie myli się z „Udostępnij” */
+.mo-cof{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;margin-left:2px;background:#fff;color:var(--tekst);border:2px solid var(--tekst);border-radius:12px;cursor:pointer}   /* N277b: „Cofnij” po „Wyczyść” */
 .rkpage .moje .msg{min-height:0;margin:0}.rkpage .moje .msg:not(:empty){margin-top:6px}
 .rkpage .rk-mr{margin:10px 0 0;font-size:14px}
 .rkpage .rk-bar a{color:#FFE04A}

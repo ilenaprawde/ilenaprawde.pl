@@ -1123,8 +1123,8 @@ ${banerPremium({ staly: ['Ranking', 'oszczędności'], baza: BAZA, menu: 'osz' }
  <p class="mo-pu" id="mo-pu">Dotknij ☆ przy poradzie – policzymy, ile zaoszczędzisz rocznie.</p>
  <div id="mo-pe" hidden><p class="mo-s">Zaoszczędzisz ok. <b id="mo-d">0&nbsp;zł</b> rocznie</p>
  <ul class="mo-l" id="mo-l"></ul>
- <div class="mo-b"><button type="button" class="cta" id="mo-zap">Zapisz moją listę</button><button type="button" class="rst2" id="mo-ud">Udostępnij</button></div>
- <p class="mo-i">Zapis zostaje tylko w tej przeglądarce. <button type="button" class="mo-us" id="mo-us" hidden>Usuń zapisane</button></p></div>
+ <div class="mo-b"><button type="button" class="cta" id="mo-zap">Zapisz moją listę</button><button type="button" class="rst2" id="mo-ud">Udostępnij</button><button type="button" class="mo-wy" id="mo-wy" aria-label="Wyczyść listę – odznacz wszystkie porady">✕ Wyczyść</button></div>
+ <p class="mo-i">Zapis zostaje tylko w tej przeglądarce.</p></div>
  <p class="msg" id="mo-msg" role="status" aria-live="polite"></p>
 </div>
 <p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Wpisz swoje rachunki – sprawdzimy, gdzie przepłacasz →</a></p></section>

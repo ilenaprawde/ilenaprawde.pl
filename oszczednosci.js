@@ -5,7 +5,7 @@
 // (Zaoszczędzisz ok. X zł rocznie + krótka lista) i pasek „Twoja lista” na dole ekranu. Z dwóch sposobów na to samo (data-g) liczy się
 // jeden – dodanie drugiego zdejmuje pierwszy.
 // W pamięci przeglądarki (localStorage) zapisujemy listę WYŁĄCZNIE po kliknięciu „Zapisz moją listę” (zapis na żądanie użytkownika –
-// art. 399 PKE); „Usuń zapisane” kasuje zapis. Nic nie jest wysyłane na serwer. Dawny zapis z N214 (ile_moje_v1, „Dotyczy mnie”)
+// art. 399 PKE); „Wyczyść” (N277b) odznacza wszystko i kasuje zapis – przez 5 s „Cofnij” przywraca listę i zapis. Nic nie jest wysyłane na serwer. Dawny zapis z N214 (ile_moje_v1, „Dotyczy mnie”)
 // jest tylko odczytywany (pozycje „Dotyczy mnie” = dodane); przy „Zapisz” zastępuje go nowy, przy „Usuń” znikają oba.
 (function () {
   var el = document.getElementById('rk-dane'), box = document.getElementById('moje');
@@ -46,7 +46,15 @@
   // ---- Moja lista ----
   var lista = {};   // id → true (dodane)
   var zl = function (v) { return (v < 9.995 && v > 0 ? v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString('pl-PL')).replace(/\s/g, ' ') + ' zł'; };
-  var msg = function (t) { var m = $('mo-msg'); m.textContent = t; clearTimeout(msg.t); msg.t = setTimeout(function () { m.textContent = ''; }, 5000); };
+  var msg = function (t, cofnij) {
+    var m = $('mo-msg'); m.textContent = t; clearTimeout(msg.t);
+    if (cofnij) {   // N277b: „Wyczyszczono · Cofnij” zamiast okna potwierdzenia
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'mo-cof'; b.textContent = 'Cofnij';
+      b.addEventListener('click', function () { clearTimeout(msg.t); m.textContent = ''; cofnij(); });
+      m.appendChild(document.createTextNode(' · ')); m.appendChild(b); b.focus();
+    }
+    msg.t = setTimeout(function () { m.textContent = ''; }, 5000);
+  };
   var czytaj = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   var suma = function () { var s = 0; Object.keys(lista).forEach(function (id) { if (KW[id]) s += KW[id]; }); return Math.round(s * 100) / 100; };
   var ile = function () { return Object.keys(lista).length; };
@@ -83,7 +91,6 @@
   var zap = czytaj(KLUCZ), st = czytaj(STARY);
   if (zap && Array.isArray(zap.l)) zap.l.forEach(function (id) { if (KW[id]) lista[id] = true; });
   else if (st && st.s) Object.keys(st.s).forEach(function (id) { if (KW[id] && st.s[id] === 'd') lista[id] = true; });
-  if ((zap && zap.l) || (st && st.s)) $('mo-us').hidden = false;
   box.hidden = false; rysuj();
   // pasek „Twoja lista” chowa się, gdy „Moja lista” jest na ekranie (nie dubluje sumy)
   try { new IntersectionObserver(function (e) { var bar = $('rk-bar'); if (bar) bar.classList.toggle('rk-bar-nad', e[0].isIntersecting); }).observe(box); } catch (e) { }
@@ -107,12 +114,19 @@
   } catch (e) { }
   if (!zDodaj) zKotwicy(false);
   $('mo-zap').addEventListener('click', function () {
-    try { localStorage.setItem(KLUCZ, JSON.stringify({ l: Object.keys(lista), d: D.d })); try { localStorage.removeItem(STARY); } catch (e) { } $('mo-us').hidden = false; msg('Zapisano na tym urządzeniu.'); }
+    try { localStorage.setItem(KLUCZ, JSON.stringify({ l: Object.keys(lista), d: D.d })); try { localStorage.removeItem(STARY); } catch (e) { } msg('Zapisano na tym urządzeniu.'); }
     catch (e) { msg('Ta przeglądarka nie pozwala zapisać (np. tryb prywatny).'); }
   });
-  $('mo-us').addEventListener('click', function () {
-    try { localStorage.removeItem(KLUCZ); localStorage.removeItem(STARY); } catch (e) { }
-    lista = {}; rysuj(); $('mo-us').hidden = true; msg('Usunięto zapisaną listę z tego urządzenia.');
+  // „Wyczyść” (N277b; zastępuje „Usuń zapisane”): wszystkie ★ → ☆, suma i pasek znikają, zapis w przeglądarce kasowany
+  $('mo-wy').addEventListener('click', function () {
+    var bylo = lista, z = {};
+    try { z[KLUCZ] = localStorage.getItem(KLUCZ); z[STARY] = localStorage.getItem(STARY); localStorage.removeItem(KLUCZ); localStorage.removeItem(STARY); } catch (e) { }
+    lista = {}; rysuj();
+    msg('Wyczyszczono', function () {
+      lista = bylo;
+      try { Object.keys(z).forEach(function (k) { if (z[k] != null) localStorage.setItem(k, z[k]); }); } catch (e) { }
+      rysuj(); $('mo-wy').focus();
+    });
   });
   $('mo-ud').addEventListener('click', function () {
     var s = suma(), u = location.origin + location.pathname;
