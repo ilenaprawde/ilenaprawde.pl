@@ -638,6 +638,26 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .kat-k small{font-size:12.5px;color:var(--mut)}
 .kat-k:hover,.kt:hover{background:#fff;box-shadow:var(--cien)}
 .kat-k:focus-visible,.kt:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+/* N263: główna – kategorie jako lista wierszy (cały wiersz = link, ≥ 44 px), cienkie linie między wierszami; od 900 px 2 kolumny (kolejność w dół kolumn) */
+.kat-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr}
+.kat-lista li{border-top:1px solid var(--linia);min-width:0}
+.kat-lista li:last-child{border-bottom:1px solid var(--linia)}
+@media(min-width:900px){.kat-lista{grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--wr,5),auto);grid-auto-flow:column;column-gap:28px}
+ .kat-lista li.kol-k{border-bottom:1px solid var(--linia)}}
+.kat-w{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 6px;text-decoration:none;color:var(--tekst);border-radius:10px}
+.kat-w .ico{width:40px;height:40px;padding:8px;flex:none}
+.kat-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.kat-n{font-size:16px;line-height:1.25}
+.kat-n small{font-size:13px;color:var(--mut);font-weight:400;white-space:nowrap}
+.kat-p{font-size:14px;line-height:1.3;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kat-p.kp-m{display:none}
+@media(max-width:519px){.kat-p.kp-d{display:none}.kat-p.kp-m{display:block}
+ .kat-n{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+ .kat-n small{font-size:13px}
+ .kat-s{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:379px){.kat-w{gap:10px}.kat-w .ico{width:34px;height:34px;padding:7px}.kat-n{font-size:15px}.kat-p{font-size:13px}}
+.kat-w:hover{background:var(--akc-tlo)}
+.kat-w:focus-visible{outline:3px solid var(--akc);outline-offset:1px}
 .kt-grid{display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:640px){.kt-grid{grid-template-columns:1fr 1fr}}
 .kt{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#FBF9F3;border:1px solid var(--linia);border-left:4px solid var(--akc);text-decoration:none;color:var(--tekst)}

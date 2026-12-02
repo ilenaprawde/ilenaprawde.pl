@@ -16,7 +16,7 @@ const PALIWO={id:'pb',l:'Cena paliwa (benzyna 95 – średnia w Polsce)',v:'5,63
 //   h1 (nagłówek strony kategorii), st (tytuł SEO ≤ 45 znaków – fraza z Google; + „ | Ile Naprawdę”), sd (opis SEO ≤ 155 znaków), slowa (synonimy kategorii do wyszukiwarki).
 // N251: top = stała kolejność 3 kafelków kategorii na /kalkulatory/ (po kalkulatorach sezonowych i – jeśli są – po wejściach z 30 dni; dane/wejscia_30d.json)
 const KATEGORIE=[
- {id:'prad',top:['urzadzenie','czajnik','g12'],nazwa:'Prąd',ik:'bolt',dz:'dz-prad',zd:'Ile kosztuje prąd dla czajnika, lodówki czy telewizora – w zł.',h1:'Ile kosztuje prąd w domu?',st:'Ile kosztuje prąd: czajnik, lodówka, TV',sd:'Ile prądu zużywa czajnik, lodówka, telewizor w czuwaniu, pralka i ładowarka? Proste kalkulatory: wynik w zł na rok, wzór i źródło ceny prądu.',slowa:'prąd energia elektryczność kwh rachunek za prąd licznik gniazdko'},
+ {id:'prad',top:['urzadzenie','czajnik','g12'],przyklady:['czajnik','pralka','taryfa G12','lodówka'],nazwa:'Prąd',ik:'bolt',dz:'dz-prad',zd:'Ile kosztuje prąd dla czajnika, lodówki czy telewizora – w zł.',h1:'Ile kosztuje prąd w domu?',st:'Ile kosztuje prąd: czajnik, lodówka, TV',sd:'Ile prądu zużywa czajnik, lodówka, telewizor w czuwaniu, pralka i ładowarka? Proste kalkulatory: wynik w zł na rok, wzór i źródło ceny prądu.',slowa:'prąd energia elektryczność kwh rachunek za prąd licznik gniazdko'},
  {id:'ogrzewanie-i-dom',top:['ogrzewanie','stopien','pokoj'],nazwa:'Ogrzewanie i dom',ik:'home',dz:'dz-dom',zd:'Ile kosztuje ogrzewanie i ile da się na nim oszczędzić.',h1:'Ogrzewanie i dom: ile to kosztuje?',st:'Ile kosztuje ogrzewanie domu? Kalkulatory',sd:'Ile kosztuje ogrzewanie domu gazem, pelletem albo pompą ciepła? Ile daje 1°C mniej i przykręcony kaloryfer? Proste kalkulatory z wynikiem w zł.',slowa:'dom mieszkanie ogrzewanie grzanie ciepło kaloryfer grzejnik piec gaz'},
  {id:'zakupy-i-jedzenie',top:['cena-jednostkowa','pizza','opakowanie'],nazwa:'Zakupy i jedzenie',ik:'shopping-cart',dz:'dz-zakupy',zd:'Czy promocja naprawdę się opłaca i gdzie przepłacasz.',h1:'Zakupy i jedzenie: gdzie przepłacasz?',st:'Zakupy: czy promocja naprawdę się opłaca?',sd:'Czy promocja 2+1 się opłaca, czy duże opakowanie jest tańsze, pizza z dowozu czy z domu? Proste kalkulatory zakupów z wynikiem w zł.',slowa:'zakupy sklep jedzenie spożywcze promocja rabat market'},
  {id:'apteka',top:['zamiennik','lek-dawka'],nazwa:'Apteka',ik:'pill',dz:'dz-apteka',zd:'Ile płacisz za tabletkę i ile zostaje przy zamienniku.',h1:'Apteka: ile płacisz za lek?',st:'Tańszy lek: cena za tabletkę i zamiennik',sd:'Ile kosztuje jedna tabletka leku i ile oszczędzasz na zamienniku z tą samą substancją? Proste kalkulatory z cenami z aptek internetowych.',slowa:'apteka lek leki lekarstwo tabletki tabletka pigułki'},
@@ -1209,15 +1209,16 @@ const ZAAW_T={g12:'Ceny prądu w G11 i G12 (z faktury)',ogrzewanie:'Drewno, gaz,
  'lek-dawka':'Trzeci lek do porównania (Apap)',abonament:'Długość umowy','kino-unlimited':'Ceny karty Unlimited i Kinowej Środy'};
 KALK.forEach(c=>{if(ZAAW[c.id]){c.zaaw=ZAAW[c.id];if(ZAAW_T[c.id])c.zaawT=ZAAW_T[c.id]}});
 // N219: KATALOG – dla KAŻDEGO kalkulatora (id z KALK) w jednym miejscu: [kategoria główna, ikona, hasło na kafelek, słowa do wyszukiwarki].
+// 5. pole: opis kafelka (w, o, kw, z, wf) i p = krótka nazwa do przykładów przy kategorii na głównej (N263; bez p: dane/sezon.json → nazwy albo krot do dwukropka).
 // Hasło: proste i krótkie (wzór N214c, max ok. 6 słów, oficjalne nazwy marek). Słowa: synonimy, marki, potoczne nazwy (pole k kalkulatora też się liczy).
 // Nowy kalkulator bez wpisu = błąd budowy (node zbuduj.js).
 const KATALOG={
  czuwanie:['prad','device-tv','Tryb czuwania: ile kosztuje dioda','standby stand-by pilot wyłączanie listwa pobór',{w:'k',o:'rok'}],
  czajnik:['prad','coffee','Czajnik: koszt gotowania wody','czajnik elektryczny wrzątek zagotować ile prądu zużywa czajnik',{w:'k',o:'rok',z:'kalk'}],
- urzadzenie:['prad','plug','Kalkulator zużycia prądu','kalkulator zużycia prądu kalkulator prądu pobór mocy waty wat moc urządzenia zużycie prądu ile prądu zużywa koszt godziny pracy komputer konsola telewizor router bojler zmywarka',{w:'k',o:'rok'}],
+ urzadzenie:['prad','plug','Kalkulator zużycia prądu','kalkulator zużycia prądu kalkulator prądu pobór mocy waty wat moc urządzenia zużycie prądu ile prądu zużywa koszt godziny pracy komputer konsola telewizor router bojler zmywarka',{w:'k',o:'rok',p:'każde urządzenie'}],
  farelka:['prad','flame','Farelka: koszt godziny grzania','farelka termowentylator grzejnik olejowy olejak grzejnik elektryczny dmuchawa 2000 W 2 kW ile prądu bierze farelka grzanie prądem',{w:'k',o:'miesiąc',kw:r=>wrs(r,/^Miesięcznie/),z:'kalk'}],
  'koc-elektryczny':['prad','bed','Koc elektryczny: koszt grzania','koc elektryczny koc grzewczy podgrzewany koc mata grzewcza poduszka elektryczna ile prądu bierze koc',{w:'k',o:'noc',kw:r=>wrs(r,/^Jedna noc/),z:'kalk'}],
- g12:['prad','clock','Taryfa nocna G12: czy tańszy prąd się opłaca?','taryfa dwustrefowa nocny prąd tańszy w nocy g11',{w:'r',wf:'p',o:'rok'}],
+ g12:['prad','clock','Taryfa nocna G12: czy tańszy prąd się opłaca?','taryfa dwustrefowa nocny prąd tańszy w nocy g11',{w:'r',wf:'p',o:'rok',p:'taryfa G12'}],
  led:['prad','bulb','Żarówka LED zamiast zwykłej','żarówki oświetlenie światło ledowe',{w:'o',o:'rok'}],
  lodowka:['prad','fridge','Nowa lodówka: ile prądu mniej?','klasa energetyczna nowa lodówka',{w:'r',wf:'p',o:'rok'}],
  telefon:['prad','battery-charging','Ładowanie telefonu przez rok','komórka ładowarka iphone samsung',{w:'k',o:'rok'}],
@@ -1235,18 +1236,18 @@ const KATALOG={
  gwarancja:['zakupy-i-jedzenie','shield-check','Przedłużona gwarancja: czy warto','ubezpieczenie sprzętu rtv agd',{w:'k',o:'3 lata'}],
  'cena-jednostkowa':['zakupy-i-jedzenie','discount','Promocja 2+1: czy się opłaca','3 za 2 druga sztuka gratis cena za sztukę',{w:'r',wf:'p',o:'szt.',kw:r=>wrs(r,/^Cena jednej sztuki/)-wrs(r,/^Jedna sztuka z promocją/)}],
  pizza:['zakupy-i-jedzenie','pizza','Pizza w domu czy z Pyszne.pl: co taniej?','jedzenie z dowozem dowóz pyszne.pl glovo uber eats domino\'s jedzenie na wynos',{w:'r',wf:'p',o:'rok'}],
- opakowanie:['zakupy-i-jedzenie','shopping-cart','Tabletki do zmywarki: małe czy duże opakowanie','tabletki do zmywarki kapsułki zmywarka finish cena za kilogram litr',{w:'o',o:'rok'}],
+ opakowanie:['zakupy-i-jedzenie','shopping-cart','Tabletki do zmywarki: małe czy duże opakowanie','tabletki do zmywarki kapsułki zmywarka finish cena za kilogram litr',{w:'o',o:'rok',p:'duże opakowanie'}],
  zappsy:['zakupy-i-jedzenie','coin','Żappsy w Żabce: ile dają','żabka żappka punkty aplikacja',{w:'o',o:'rok'}],
  bnpl:['zakupy-i-jedzenie','credit-card','Zapłać później: ile kosztują raty','raty kredyt odroczona płatność allegro pay paypo blik płacę później',{w:'k',o:'zakup'}],
- 'lek-dawka':['apteka','pill','Lek w tabletkach zamiast musującego','tabletki musujące paracetamol apap efferalgan przeciwbólowy ból głowy gorączka',{w:'o',o:'kuracja'}],
+ 'lek-dawka':['apteka','pill','Lek w tabletkach zamiast musującego','tabletki musujące paracetamol apap efferalgan przeciwbólowy ból głowy gorączka',{w:'o',o:'kuracja',p:'cena za tabletkę'}],
  zamiennik:['apteka','pill','Tańszy zamiennik leku','generyk ibuprofen nurofen ibuprom krople do nosa katar przeziębienie',{w:'o',o:'rok'}],
  streaming:['abonamenty-i-serwisy','movie','Netflix, HBO Max, Disney+: jeden naraz','seriale filmy vod telewizja tv subskrypcje',{w:'o',o:'rok'}],
  'promocja-start':['abonamenty-i-serwisy','gift','Promocja na start: ile zapłacisz','za darmo za 0 zł okres próbny spotify youtube premium apple music',{w:'k',o:'2 mies.'}],
  'podzial-abonamentu':['abonamenty-i-serwisy','users-group','Plan rodzinny: ile płaci każdy','spotify family duo rodzina dzielenie',{w:'k',o:'mies.'}],
- abonament:['abonamenty-i-serwisy','device-sim','Tańszy abonament komórkowy','telefon komórka sieć operator play orange t-mobile plus nju virgin internet w telefonie',{w:'o',o:'2 lata'}],
+ abonament:['abonamenty-i-serwisy','device-sim','Tańszy abonament komórkowy','telefon komórka sieć operator play orange t-mobile plus nju virgin internet w telefonie',{w:'o',o:'2 lata',p:'abonament na telefon'}],
  silownia:['abonamenty-i-serwisy','barbell','Karnet na siłownię czy wejściówki: co taniej?','fitness karnet trening multisport zdrofit cityfit',{w:'r',wf:'p',o:'rok'}],
  paczki:['paczki-i-dostawy','package','Paczka: automat, punkt czy kurier','paczkomat inpost orlen paczka poczta polska dpd dhl wysłać paczkę nadać',{w:'k',o:'paczka'}],
- dostawa:['paczki-i-dostawy','truck-delivery','Darmowa dostawa: nie dorzucaj na siłę','koszyk sklep internetowy zamówienie kurier',{w:'o',o:'zakup',wf:'o'}],
+ dostawa:['paczki-i-dostawy','truck-delivery','Darmowa dostawa: nie dorzucaj na siłę','koszyk sklep internetowy zamówienie kurier',{w:'o',o:'zakup',wf:'o',p:'darmowa dostawa'}],
  'allegro-smart':['paczki-i-dostawy','ticket','Allegro Smart!: kiedy się zwraca','allegro darmowa dostawa paczkomat',{w:'r',wf:'p',o:'rok'}],
  dojazd:['auto-i-podroze','car','Dojazd autem: koszt paliwa','do pracy dojazdy trasa benzyna paliwo',{w:'k',o:'rok'}],
  'sto-km':['auto-i-podroze','ruler-measure','100 km autem: ile kosztuje','spalanie na 100 km koszt kilometra',{w:'k',o:'100 km',kw:r=>wrs(r,/^Na 100 km/)}],
@@ -1261,7 +1262,7 @@ const KATALOG={
  lampki:['swieta-i-okazje','sparkles','Lampki choinkowe: koszt prądu','oświetlenie świąteczne dekoracje',{w:'k',o:'sezon',z:'kalk'}],
  karp:['swieta-i-okazje','fish','Karp cały czy filet: co taniej?','ryba na wigilię filet z karpia tusza cena karpia za kilogram karp żywy',{w:'r',wf:'p',o:'kg mięsa'}],
  'prad-swieta':['prad','bolt','Prąd w święta: ile więcej','rachunek za prąd w święta lampki piekarnik pieczenie czajnik goście boże narodzenie',{w:'k',o:'święta'}],
- 'pensja-netto':['pensja-i-podatki','coins','Płaca minimalna 2027: ile na rękę','najniższa krajowa minimalna krajowa brutto netto 4950 brutto wynagrodzenie wypłata pensja zarobki kalkulator wynagrodzeń stawka godzinowa',{w:'na rękę',wf:'na rękę',o:'miesiąc'}],
+ 'pensja-netto':['pensja-i-podatki','coins','Płaca minimalna 2027: ile na rękę','najniższa krajowa minimalna krajowa brutto netto 4950 brutto wynagrodzenie wypłata pensja zarobki kalkulator wynagrodzeń stawka godzinowa',{w:'na rękę',wf:'na rękę',o:'miesiąc',p:'pensja na rękę'}],
  'renta-wdowia':['swiadczenia-i-emerytury','old','Renta wdowia 2027: ile więcej','wdowa wdowiec renta rodzinna po mężu po żonie emerytura zus świadczenie 25 procent',{w:'więcej o',wf:'więcej o',o:'miesiąc'}],
  'oplata-mocowa':['prad','bolt','Opłata mocowa 2027: ile płacisz','progi opłaty mocowej rachunek za prąd 2027 ceny prądu 2027 ure stała opłata faktura za prąd',{w:'k',o:'rok'}],
  'ulga-internet':['pensja-i-podatki','receipt-tax','Ulga na internet: ile odzyskasz','ulga internetowa pit odliczenie internetu zwrot podatku zeznanie roczne rozliczenie pit-37',{w:'o',o:'rok'}],
@@ -1281,7 +1282,7 @@ const KATALOG={
  'zwolnienie-lekarskie':['pensja-i-podatki','stethoscope','L4: ile mniej na rękę','l4 zwolnienie lekarskie chorobowe wynagrodzenie chorobowe zasiłek chorobowy 80% ciąża ile płacą za l4 choroba',{w:'k',o:'7 dni zwolnienia'}],
  'zasilek-pogrzebowy':['swiadczenia-i-emerytury','heart-handshake','Zasiłek pogrzebowy: ile wypłaci ZUS','zasiłek pogrzebowy pogrzeb koszty pogrzebu zwrot za pogrzeb ile daje zus na pogrzeb 7000 zł wniosek z-12 zakład pogrzebowy śmierć zgon pochówek',{w:'zasiłek',wf:'zasiłek'}],
  'dodatek-pielegnacyjny':['swiadczenia-i-emerytury','old','Dodatek pielęgnacyjny: komu i ile','zasiłek pielęgnacyjny dodatek pielęgnacyjny 75 lat senior emeryt opieka niezdolność do samodzielnej egzystencji orzeczenie niepełnosprawność gmina mops ośrodek pomocy społecznej wniosek edp',{w:'należy się',wf:'należy się',o:'miesiąc'}],
- 'trzynasta-emerytura':['swiadczenia-i-emerytury','cash','13. i 14. emerytura: ile na rękę','trzynastka czternastka 13 emerytura 14 emerytura trzynasta czternasta netto na rękę dodatkowe świadczenie emeryt rencista kwiecień wrzesień',{w:'na rękę',wf:'na rękę',o:'rok'}],
+ 'trzynasta-emerytura':['swiadczenia-i-emerytury','cash','13. i 14. emerytura: ile na rękę','trzynastka czternastka 13 emerytura 14 emerytura trzynasta czternasta netto na rękę dodatkowe świadczenie emeryt rencista kwiecień wrzesień',{w:'na rękę',wf:'na rękę',o:'rok',p:'13. emerytura'}],
  'kara-oc':['auto-i-podroze','alert-triangle','Kara za brak OC 2027: ile zapłacisz','opłata za brak oc ufg wezwanie z ufg ubezpieczenie oc samochodu przerwa w oc nieopłacone oc polisa oc motocykl przyczepa ciężarówka ile kara za brak oc',{w:'kara',o:'ponad 14 dni'}],
  ferie:['auto-i-podroze','snowflake','Ferie w górach: ile kosztują','ferie zimowe wyjazd w góry zakopane białka tatrzańska kotelnica szczyrk narty karnet narciarski skipass tatry super ski nocleg na ferie hotel pensjonat',{w:'k',o:'5 nocy, 4 osoby'}],
  sylwester:['swieta-i-okazje','ticket','Sylwester: scena, klub czy bal','nowy rok impreza bal sylwestrowy klub dyskoteka koncert sylwestrowy pod sceną restauracja party 31 grudnia',{w:'k',o:'osoba'}],

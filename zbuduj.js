@@ -742,6 +742,32 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
   const wynikHtml = w => w ? `<small><em class="${w.zielone ? 'osz' : 'kos'}">${esc(w.tekst)}</em> · ${esc(w.pod)}</small>` : '';
   const kafelek = c => `<a class="kt ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${c.id}/">${N214.ikona(c.ik, 'tik kt-i')}<span><b>${esc(c.haslo)}${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</b>${wynikHtml(wynikKafelka(c))}</span></a>`;
   const kafelekStrony = x => `<a class="kt ${DZ[x.cat]}" href="${BAZA}${x.href}">${N214.ikona(x.ik || 'calculator', 'tik kt-i')}<span><b>${esc(x.nazwa)}</b><small>${esc(x.tag)}${x.am ? ' · ' + esc(x.am) : ''}</small></span></a>`;
+  // N263: na głównej kategorie jako LISTA wierszy (ikona w kółku w kolorze kategorii · nazwa · liczba kalkulatorów · 3–4 przykłady zwykłymi słowami + „…”),
+  // cały wiersz = jeden link do /kategoria/<id>/. Przykłady: KATEGORIE[].przyklady (ręcznie) albo krótkie nazwy kalkulatorów kategorii
+  // (KATALOG → 5. pole p, inaczej dane/sezon.json → nazwy, inaczej krot do dwukropka) w kolejności: wejścia z 30 dni (dane/wejscia_30d.json,
+  // jak /kalkulatory/ – N251), stała kolejność KATEGORIE[].top, reszta wg KATALOG. Max 45 znaków (jedna linijka na telefonie) – ucięte do pełnego słowa + „…”.
+  const PRZ_MAX = 45, PRZ_TEL = 30, KOL_KATALOG = Object.keys(window.ILE.KATALOG);
+  const PRZ_NAZWY = (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')).nazwy || {}; } catch (e) { return {}; } })();
+  const PRZ_WEJ = (() => { try { return JSON.parse(fs.readFileSync('dane/wejscia_30d.json', 'utf8')); } catch (e) { return {}; } })();
+  const malaLitera = t => /^[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+(\s|$)/.test(t) && !/[.!]/.test(t.split(/\s/)[0]) && !/^(Allegro|Booking|Żappsy|Netflix|Spotify|InPost|ORLEN|Pyszne|Biedronka|Lidl|Wigilia|Sylwester)\b/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
+  const przykladyKat = (i, MAX = PRZ_MAX) => {
+    const k = KATEGORIE[i], kk = naListe(i), n = kk.length + strDla(i).length;
+    let nazwy = Array.isArray(k.przyklady) && k.przyklady.length ? k.przyklady.slice() : (() => {
+      const pkt = c => { const t = (k.top || []).indexOf(c.id); return [-(+PRZ_WEJ[c.id] || 0), t >= 0 ? t : 99, KOL_KATALOG.indexOf(c.id)]; };
+      return kk.slice().sort((a, b) => { const x = pkt(a), y = pkt(b); for (let j = 0; j < x.length; j++) if (x[j] !== y[j]) return x[j] - y[j]; return 0; })
+        .map(c => (c.kafel && c.kafel.p) || PRZ_NAZWY[c.id] || c.krot.split(':')[0].replace(/\s*\b20\d\d\b/, '').trim());
+    })();
+    nazwy = nazwy.slice(0, 4).map((t, j) => j ? malaLitera(t) : t[0].toUpperCase() + t.slice(1));
+    // całe przykłady, dopóki z „…” mieszczą się w MAX (PRZ_MAX; telefon < 520 px: PRZ_TEL – druga, krótsza wersja); gdy całych jest < 3 – następny ucięty do pełnego słowa (bez wiszącego „na”, „czy”…)
+    const ok = []; for (const t of nazwy) { if ([...ok, t].join(', ').length + 1 > MAX) break; ok.push(t); }
+    let txt = ok.join(', '), cut = false;
+    if (ok.length < 3 && ok.length < nazwy.length) {
+      txt = [...ok, nazwy[ok.length]].join(', ').slice(0, MAX - 1);
+      txt = txt.slice(0, txt.lastIndexOf(' ')).replace(/(\s+[a-ząćęłńóśźż]{1,3})+$/, '').replace(/[\s,;:–-]+$/, ''); cut = true;
+    }
+    return txt + (cut || n > ok.length ? '…' : '');
+  };
+  const listaKatGlowna = (wr = Math.ceil(KATEGORIE.length / 2)) => `<ul class="kat-lista" style="--wr:${wr}">${KATEGORIE.map((k, i) => `<li${i === wr - 1 ? ' class="kol-k"' : ''}><a class="kat-w ${k.dz}" href="${BAZA}${katUrl(k)}">${N214.ikona(k.ik, 'ico')}<span class="kat-t"><span class="kat-n"><b>${esc(k.nazwa)}</b> <small>${naListe(i).length}<span class="kat-s"> ${odm(naListe(i).length, 'kalkulator', 'kalkulatory', 'kalkulatorów')}</span></small></span><span class="kat-p kp-d">${esc(przykladyKat(i))}</span><span class="kat-p kp-m">${esc(przykladyKat(i, PRZ_TEL))}</span></span></a></li>`).join('')}</ul>`;
   const siatkaKategorii = (bez = -1) => `<div class="kat-grid">${KATEGORIE.map((k, i) => i === bez ? '' : `<a class="kat-k ${k.dz}" href="${BAZA}${katUrl(k)}">${N214.ikona(k.ik, 'ico')}<b>${esc(k.nazwa)}</b><small>${ileKalk(naListe(i).length)}</small></a>`).join('')}</div>`;
   // indeks wyszukiwarki → szukaj_indeks.js (generowany; logika: szukaj.js, test: node test_szukaj.js)
   const SZ_IK = new Set(), szE = [];
@@ -862,7 +888,7 @@ ${banerPremium({ baza: BAZA })}
 <main class="col nad szeroka">
 ${SZ_HTML}
 ${sezonHtml}
-<section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kalkulatory</h2>${siatkaKategorii()}</section>
+<section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kalkulatory</h2>${listaKatGlowna()}</section>
 <section class="card" id="nowe" aria-labelledby="hn" data-poza-szukaniem><h2 id="hn">Nowe odcinki</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
 ${stopkaN}
 </main>
