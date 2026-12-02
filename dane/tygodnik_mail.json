@@ -1,0 +1,5 @@
+{
+ "_info": "N259 (SZKIC): Tygodnik mailem – formularz zapisu (strony_mail_zapis.js) pokazuje się tylko przy wlaczony=true i podanym url (POST /zapis w Workerze bota). Włącza wyłącznie Paweł po wyborze usługi i ustawieniu sekretu BREVO_API_KEY w Workerze.",
+ "wlaczony": false,
+ "url": ""
+}
