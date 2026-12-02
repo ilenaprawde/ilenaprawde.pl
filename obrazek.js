@@ -46,7 +46,7 @@
   function zaokr(k, a) {
     a = String(a || '').trim();
     var zl = function (n) { return Math.round(n).toLocaleString('pl-PL', { maximumFractionDigits: 0 }).replace(/\s/g, '\u00a0') + '\u00a0zł'; };
-    var okA = /\bok\.$/.test(a), bezOk = a.replace(/\s*\bok\.$/, '');
+    var okA = /\bok\.$/i.test(a), bezOk = a.replace(/\s*\bok\.$/i, '');   // N257: zdanie strony samo dopisuje „ok.” (też „Ok.” na początku zdania)
     if (k == null || String(k) === '') return { k: null, ok: false, a: a };
     var v, grosze;
     if (typeof k === 'number') {   // liczba z kalkulatora (I.zdanie) – dokładna

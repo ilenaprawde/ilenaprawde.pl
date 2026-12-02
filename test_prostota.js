@@ -40,8 +40,10 @@ function sprawdz(I) {
     // zdanie wyniku
     const kw = typeof z.k === 'number' ? I.zlc(z.k) : (z.k != null ? String(z.k) : '');
     const zd = [z.a, kw, z.b].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
-    const przed = String(z.a || '').trim().split(/\s+/).filter(Boolean).length;
+    const przed = String(z.a || '').trim().replace(/\s*\b(ok\.|około)$/i, '').split(/\s+/).filter(Boolean).length;   // N257: „ok.” przed kwotą = część kwoty, nie słowo
     if (kw && przed > MAX_SLOW_PRZED) b(`zdanie wyniku: ${przed} słów przed kwotą (max ${MAX_SLOW_PRZED}) – „${zd}”`);
+    // N257: w zdaniu wyniku kwoty od 100 zł bez groszy (wyjątki – kwoty urzędowe: GROSZE_ZOSTAJA w dane.js)
+    if (!(I.GROSZE_ZOSTAJA || {})[c.id]) { const mg = /(?:^|[^\d,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+),(\d{2})\s?zł/.exec(zd); if (mg && +(mg[1].replace(/\D/g, '') + '.' + mg[2]) >= 100 && +mg[2] > 0) b(`zdanie wyniku: kwota od 100 zł z groszami (N257: pełne złote z „ok.”) – „${zd}”`); }
     if (/[.!?]\s+[A-ZĄĆĘŁŃÓŚŹŻ]/.test(zd.replace(/\b(np|ok|tzw|godz|mies|szt|r)\.\s/g, '$1 '))) b(`zdanie wyniku to więcej niż jedno zdanie – „${zd}”`);
     if (zd.split(/\s+/).length > MAX_SLOW) b(`zdanie wyniku ma ${zd.split(/\s+/).length} słów (max ${MAX_SLOW}) – „${zd}”`);
     // żargon w tym, co widać od razu

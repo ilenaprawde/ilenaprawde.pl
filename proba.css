@@ -22,6 +22,7 @@
 .dz-paczki{--akc:#15803D;--akc-tlo:#DCFCE7}
 .dz-swieta{--akc:#B91C1C;--akc-tlo:#FEE2E2}
 .dz-pensja{--akc:#475569;--akc-tlo:#E2E8F0}
+.dz-swiadczenia{--akc:#4338CA;--akc-tlo:#E0E7FF}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--tlo);color:var(--tekst);font:16px/1.5 var(--sans)}
@@ -226,6 +227,11 @@ h1.bh1{text-align:inherit}   /* N226: na głównej hasło banera to H1 – wygl�
 .chip:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
 .kchips.duze{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 .kchips.duze .chip{font-size:17px;font-weight:700;padding:12px 6px;border-radius:12px;text-align:center}
+/* N257: przyciski z drugą linijką (ogrzewanie: grubość ocieplenia) – siatka 2×2 na telefonie, 4 w rzędzie na komputerze */
+.kchips.k2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kchips.k2 .chip{font-size:15px;font-weight:700;padding:9px 8px;border-radius:12px;text-align:center;line-height:1.25}
+.kchips.k2 .chip small{display:block;font-size:12.5px;font-weight:400;margin-top:3px;opacity:.85}
+@media(min-width:640px){.pola2>.fszer{grid-column:1/-1}.kchips.k2{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .llist{display:flex;flex-direction:column;gap:12px}
 .litem{border:1.5px solid var(--linia);border-radius:14px;padding:12px}
 .ltop{display:flex;gap:8px;margin-bottom:8px}.lnm{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1.5px solid var(--linia);border-radius:10px}

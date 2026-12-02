@@ -804,7 +804,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
     if (!ids.length) return '';
     return `<section class="card sezon sezon-wyr" aria-labelledby="${h}" data-poza-szukaniem><h2 id="${h}">${N214.ikona('calendar', 'tik')}${esc(o.tytul)}</h2>${o.zd ? `<p class="pyt">${esc(o.zd)}</p>` : ''}<div class="kt-grid">${ids.map(id => kafelek(KALK.find(k => k.id === id))).join('')}</div></section>`;
   };
-  // ---- B. strona główna (N244: nagłówek z menu jak na podstronach → wyszukiwarka → pasek sezonu (gdy trwa) → Kalkulatory (9 kategorii)
+  // ---- B. strona główna (N244: nagłówek z menu jak na podstronach → wyszukiwarka → pasek sezonu (gdy trwa) → Kalkulatory (kategorie z KATEGORIE w dane.js – dziś 10)
   //      → Nowe odcinki → stopka; bez kafelków działów, każdy link najwyżej raz; mapa: fabryka docs/MAPA_STRONY.md, kontrola: node test_porzadek.js) ----
   {
     const stary = fs.readFileSync('index.html', 'utf8');

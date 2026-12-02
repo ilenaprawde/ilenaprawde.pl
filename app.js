@@ -103,10 +103,10 @@ function kalk(c){
  const box=$('cf');box.innerHTML='';
  c.in.forEach(x=>{const d=el('div','f');const id='f_'+x.id;const lb=el('label');lb.htmlFor=id;lb.appendChild(el('span',null,x.l));d.appendChild(lb);
   if(x.gdy)d.dataset.gdy=x.gdy;if(x.sek)d.classList.add('fsek');
-  if(x.opt){const inp=document.createElement('input');inp.type='hidden';inp.id=id;inp.value=hasP(x.id)?P.get(x.id):x.v;const ch=el('div','kchips'+(x.duze?' duze':''));ch.setAttribute('role','group');ch.setAttribute('aria-label',x.l);
-   x.opt.forEach(([lab,val])=>{const b=el('button','chip',lab);b.type='button';b.dataset.v=val;b.setAttribute('aria-pressed',String(String(val)===inp.value));
+  if(x.opt){const inp=document.createElement('input');inp.type='hidden';inp.id=id;inp.value=hasP(x.id)?P.get(x.id):x.v;const ch=el('div','kchips'+(x.duze?' duze':'')+(x.k2?' k2':''));if(x.k2)d.classList.add('fszer');ch.setAttribute('role','group');ch.setAttribute('aria-label',x.l);
+   x.opt.forEach(([lab,val,pod])=>{const b=el('button','chip',lab);if(pod)b.appendChild(el('small',null,pod));b.type='button';b.dataset.v=val;b.setAttribute('aria-pressed',String(String(val)===inp.value));
     b.onclick=()=>{inp.value=String(val);ch.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));if(c.zmiana)c.zmiana(x.id,ustaw);run()};ch.appendChild(b)});
-   d.appendChild(inp);d.appendChild(ch);d.classList.add('fopt');box.appendChild(d);return}
+   d.appendChild(inp);d.appendChild(ch);if(x.h)d.appendChild(el('p','small fh',x.h));d.classList.add('fopt');box.appendChild(d);return}   // N257: x.h pod przyciskami, opt[2] = druga linijka przycisku, k2 = siatka 2×2
   const w=el('div','fw');const inp=document.createElement('input');inp.id=id;
   if(x.chk){inp.type='checkbox';inp.checked=(hasP(x.id)?P.get(x.id):x.v)==='1';inp.addEventListener('change',()=>{if(c.zmiana)c.zmiana(x.id,ustaw);run()});d.classList.add('fchk')}else{inp.setAttribute('inputmode',x.txt?'text':'decimal');if(x.txt)inp.maxLength=40;inp.autocomplete='off';inp.value=hasP(x.id)?P.get(x.id):x.v;inp.addEventListener('input',run)}w.appendChild(inp);if(x.u)w.appendChild(el('span',null,x.u));d.appendChild(w);if(x.h)d.appendChild(el('p','small fh',x.h));box.appendChild(d)});
  if(c.pre&&!c.lista){const ch=el('div','kchips');ch.setAttribute('aria-label',c.preSek||'Przykładowe wartości');

@@ -10,7 +10,7 @@ const WARIANTY = {   // 2–4 warianty dobrane do kalkulatora (nadpisują pola; 
   led: [['1 godzina dziennie', { h: '1' }], ['3 godziny dziennie (przykład)', {}], ['6 godzin dziennie', { h: '6' }]],
   lodowka: [['nowa lodówka za 2 000 zł', { c: '2000' }], ['za 3 099 zł (przykład)', {}], ['za 4 500 zł', { c: '4500' }]],
   telefon: [['ładowanie co 2 dni', { d: '0,5' }], ['1 ładowanie dziennie (przykład)', {}], ['2 ładowania dziennie', { d: '2' }]],
-  ogrzewanie: [['dom 10 000 kWh ciepła rocznie', { q: '10000' }], ['15 000 kWh (przykład)', {}], ['20 000 kWh ciepła rocznie', { q: '20000' }]],
+  ogrzewanie: [['dom 150 m² bez ocieplenia', { o: '250' }], ['ocieplenie ok. 5 cm', { o: '160' }], ['ocieplenie 10–15 cm (przykład)', {}], ['ocieplenie 20 cm i więcej', { o: '60' }]],
   lampki: [['6 godzin dziennie', { x: '6' }], ['12 godzin dziennie', { x: '12' }], ['całą dobę (24 h)', { x: '24' }]],
   airfryer: [['2 razy w tygodniu', { n: '2' }], ['4 razy w tygodniu (przykład)', {}], ['7 razy w tygodniu', { n: '7' }]],
   stopien: [['21°C zamiast 22°C', { tp: '21' }], ['20°C (przykład)', {}], ['19°C', { tp: '19' }]],

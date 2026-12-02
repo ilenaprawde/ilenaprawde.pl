@@ -130,6 +130,10 @@ const PRZYPADKI = [
   ['trzynastka', K('trzynasta-emerytura'), 1],   // #72 (N255)
   ['14 emerytura na reke', K('trzynasta-emerytura')],
   ['czternastka', K('trzynasta-emerytura')],
+  ['świadczenia', KAT('swiadczenia-i-emerytury')],   // N257: 10. kategoria
+  ['emerytura', KAT('swiadczenia-i-emerytury')],
+  ['zus emerytura renta', KAT('swiadczenia-i-emerytury')],
+  ['senior 75 lat', K('dodatek-pielegnacyjny')],
   ['moje rachunki', '/moje-rachunki/', 1],          // N227
   ['ile przepłacam', '/moje-rachunki/', 1],
   ['rachunki', '/moje-rachunki/'],

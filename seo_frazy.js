@@ -50,7 +50,7 @@ const SEO = {
  // ---------- Ogrzewanie i dom ----------
  ogrzewanie: { sd: x => { const w = x.r.l.filter(l => / rocznie$/.test(l[0])).map(l => [l[0].replace(/ rocznie$/, '').toLowerCase(), window.ILE.num(l[1])]).sort((a, b) => a[1] - b[1]);
    if (w.length < 3) throw new Error('brak wierszy „… rocznie”');
-   return [`Ogrzewanie domu (${pl(x.v.q)} kWh ciepła rocznie): ${w.map(l => `${l[0]} ${zl(l[1])}`).join(', ')}.`, 'Wpisz swoje ceny.']; } },
+   return [`Dom ${pl(x.v.m)} m² z ociepleniem 10–15 cm, rocznie: ${w.map(l => `${l[0]} ${zl(l[1])}`).join(', ')}.`, 'Wpisz swój metraż.']; } },   // N257: metraż + ocieplenie zamiast kWh
  stopien: { st: '1 stopień mniej: ile taniej za ogrzewanie?',
   sd: x => [`Każdy 1°C mniej w domu to ok. ${pl(x.v.pr)}% niższy rachunek za ogrzewanie: ${x.w('Zmiana kosztu za 1°C')} przy ${zl(x.v.k)} rocznie.`, `Z ${pl(x.v.tn)} na ${pl(x.v.tp)}°C: ${minus(x.r.svt)} za sezon.`, 'Wpisz swój rachunek.'] },
  // ---------- Auto i podróże ----------
