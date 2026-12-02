@@ -1086,12 +1086,16 @@ ${analityka}
     const grupy = {}; R.forEach(p => { if (p.g) (grupy[p.g] = grupy[p.g] || []).push(p); });
     const filmL = p => { const o = ODCINKI.find(x => x.nr === p.nr); return o && opubB(o) ? `<a class="rk-f" href="https://youtube.com/shorts/${o.yt}" target="_blank" rel="noopener">${N214.ikona('play', 'tik m')}Film #${p.nr}</a>` : ''; };
     let nr = 0;
+    // N277: zwarta lista – porada = JEDNA linia (numer, hasło, kwota/rok, ☆ Dodaj); szczegóły (dawna karta) pod linią po dotknięciu.
+    // Bez JS szczegóły są widoczne pod linią (pełna treść w HTML – SEO); z JS zwinięte (klasa .js na <html>), otwarta najwyżej jedna (oszczednosci.js).
     const poz = (p, wGrupie) => `<li class="rk" id="r-${p.id}" data-id="${p.id}" data-kw="${p.kw}"${p.g ? ` data-g="${p.g}"` : ''}>
- <div class="rk-g">${N214.ikona(p.ik, 'tik rk-i')}<div class="rk-tt"><h2 class="rk-t">${wGrupie ? '' : `<span class="rk-n">${++nr}.</span> `}${esc(p.t)}</h2><p class="rk-kw"><b>${N214.kwota(p.kw)}</b> <small>na rok</small></p><p class="rk-p">Przykład: ${esc(p.prz)}</p></div></div>
+ <div class="rk-r"><h2 class="rk-h"><button type="button" class="rk-x" aria-expanded="false" aria-controls="rd-${p.id}">${wGrupie ? '<span class="rk-n rk-n2"></span>' : `<span class="rk-n">${++nr}.</span>`}<span class="rk-t">${esc(p.t)}</span><span class="rk-kw"><b>${N214.kwota(p.kw)}</b><small>/rok</small></span><span class="rk-sz" aria-hidden="true"></span></button></h2><button type="button" class="dod" aria-pressed="false" aria-label="Dodaj do mojej listy: ${esc(p.t)}"><span class="mo-off">☆<small>Dodaj</small></span><span class="mo-on">★<small>Dodane</small></span></button></div>
+ <div class="rk-d" id="rd-${p.id}">
+ <p class="rk-p">Przykład: ${esc(p.prz)}</p>
  <p class="rk-z">${esc(p.zal)}</p>
  <p class="rk-l"><a href="${BAZA}${p.url}">${N214.ikona('calculator', 'tik m')}Kalkulator</a>${filmL(p)}${udostepnij('class="rk-obr"', 'class="zap-obr rk-zap"')}</p>
  <p class="msg rk-omsg" role="status"></p>
- <div class="rk-m"><button type="button" class="mo dod" aria-pressed="false" aria-label="Dodaj do mojej listy: ${esc(p.t)}"><span class="mo-off">☆ Dodaj</span><span class="mo-on">★ Dodane</span></button></div>
+ </div>
 </li>`;
     const byly = new Set();
     const lista = R.map(p => {
@@ -1114,20 +1118,20 @@ ${analityka}
 ${banerPremium({ staly: ['Ranking', 'oszczędności'], baza: BAZA, menu: 'osz' })}
 <main class="col nad">
 <section class="card rk-glowa">${okruszki([['Oszczędności']], BAZA)}<h1>Ile możesz <mark>zaoszczędzić</mark> w rok?</h1>
-<p class="pyt">Dodaj porady dla siebie – pokażemy, ile zaoszczędzisz w rok.</p>
-<p class="rk-fw"><button type="button" class="filtr" id="rk-filtr" aria-pressed="false" hidden>★ Moja lista</button></p>
+<p class="pyt">Porady od największej kwoty. Dotknij poradę – zobaczysz przykład i kalkulator.</p>
+<div class="moje" id="moje" hidden aria-labelledby="hmo"><h2 id="hmo" class="mo-h">Moja lista</h2>
+ <p class="mo-pu" id="mo-pu">Dotknij ☆ przy poradzie – policzymy, ile zaoszczędzisz rocznie.</p>
+ <div id="mo-pe" hidden><p class="mo-s">Zaoszczędzisz ok. <b id="mo-d">0&nbsp;zł</b> rocznie</p>
+ <ul class="mo-l" id="mo-l"></ul>
+ <div class="mo-b"><button type="button" class="cta" id="mo-zap">Zapisz moją listę</button><button type="button" class="rst2" id="mo-ud">Udostępnij</button></div>
+ <p class="mo-i">Zapis zostaje tylko w tej przeglądarce. <button type="button" class="mo-us" id="mo-us" hidden>Usuń zapisane</button></p></div>
+ <p class="msg" id="mo-msg" role="status" aria-live="polite"></p>
+</div>
 <p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Wpisz swoje rachunki – sprawdzimy, gdzie przepłacasz →</a></p></section>
-<p class="card rk-pusto" id="rk-pusto" hidden>Twoja lista jest pusta. Dodaj porady przyciskiem „☆ Dodaj”.</p>
 <ol class="rk-lista">
 ${lista}
 </ol>
-<div class="rk-bar" id="rk-bar" hidden><span>Twoja lista: <b id="rk-bd">0&nbsp;zł</b> rocznie do zaoszczędzenia</span> <a href="#moje">Zapisz ↓</a></div>
-<section class="card moje" id="moje" hidden aria-labelledby="hmo"><h2 id="hmo">Moja lista</h2>
- <p class="mo-s">Możesz zaoszczędzić <b id="mo-d">0&nbsp;zł</b> rocznie</p>
- <div class="mo-b"><button type="button" class="cta" id="mo-zap">Zapisz moją listę</button><button type="button" class="rst2" id="mo-ud">Udostępnij</button></div>
- <p class="mo-i">Zapis zostaje tylko w tej przeglądarce, na tym urządzeniu – nie przenosi się na inne. <button type="button" class="mo-us" id="mo-us" hidden>Usuń zapisane</button></p>
- <p class="msg" id="mo-msg" role="status" aria-live="polite"></p>
-</section>
+<div class="rk-bar" id="rk-bar" hidden><span>Twoja lista: <b id="rk-bd">0&nbsp;zł</b> rocznie</span> <a href="#moje">↑ Zobacz</a></div>
 <section class="card"><p class="pyt rk-st">Kwoty liczymy wzorami z kalkulatorów, na przykładach z filmów i dzisiejszych cenach (${dataPL(Date.now()).split('-').reverse().join('.')}). Twoja kwota zależy od Twoich liczb – sprawdź w kalkulatorze. Z dwóch sposobów na to samo liczy się jeden. To nie jest porada finansowa.</p></section>
 ${stopkaN}
 </main>

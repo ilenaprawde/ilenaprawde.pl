@@ -251,7 +251,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   await p.evaluate(() => window.ILE_OBRAZ.fonty());
   const rk = await p.evaluate(() => { const D = JSON.parse(document.getElementById('rk-dane').textContent);
     return D.p.map(x => { const li = document.getElementById('r-' + x.id); const d = window.ILE_OBRAZ.zPorady(x), u = window.ILE_OBRAZ.rysuj(d)._u;
-      const kp = li && li.querySelector('.rk-tt .rk-kw + .rk-p');
+      const kp = li && (li.querySelector('.rk-d > .rk-p:first-child') || li.querySelector('.rk-tt .rk-kw + .rk-p'));   // N277: „Przykład: …” = pierwsza linijka szczegółów pod linią z kwotą
       return { x, d, zEf: u.zalozenie, kartaP: kp ? kp.textContent.trim() : '', przycisk: !!(li && li.querySelector('.rk-obr') && li.querySelector('.rk-obr').textContent.trim() === 'Udostępnij' && li.querySelector('.rk-zap')), u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co })), blok: u.blok } }; }); });
   for (const w of rk) {
     const id = 'oszczednosci ' + w.x.id;
@@ -274,6 +274,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   }
   console.log(`  oszczednosci: ${rk.length} porad, np. ${rk[0] && rk[0].d.adres} | ${rk[0] && (rk[0].u.linie.find(l => l.kwota) || {}).t}`);
   await p.evaluate(() => { window.__wyslane = []; });
+  if (await p.$('.rk-x')) await p.click('.rk-x');   // N277: szczegóły porady (z „Udostępnij”) rozwijają się po dotknięciu linii
   await p.click('.rk-obr'); await czekajShare();
   { const s = await p.evaluate(() => window.__wyslane);
     if (s.length !== 1 || s[0].pliki[0].t !== 'image/png') bledy.push('oszczednosci: przycisk nie wysłał obrazka');

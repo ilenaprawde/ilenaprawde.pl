@@ -628,6 +628,56 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .filtr[hidden]{display:none}
 .rk-pusto{text-align:center;font-size:15px;color:var(--mut)}
 .rk-pusto[hidden]{display:none}
+/* ---------- N277: /oszczednosci/ – zwarta lista (porada = 1 linia), szczegóły po dotknięciu, „Moja lista” na górze ---------- */
+.rkpage .rk-lista{margin:0 -8px;gap:0;background:var(--karta);border-radius:var(--r);box-shadow:var(--cien);padding:2px 0;overflow:hidden}
+.rkpage .rk-lista .rk{background:none;box-shadow:none;border:0;border-radius:0;padding:0;border-top:1px solid var(--linia)}
+.rkpage .rk-lista>li:first-child,.rkpage .rk-l2>.rk:first-child{border-top:0}
+.rkpage .rk.on-d{box-shadow:inset 4px 0 0 #E0A800}
+.rkpage .rk.otw{background:#FFFBEA}
+.rk-r{display:flex;align-items:center;gap:4px;padding-right:6px}
+.rk-h{flex:1;min-width:0;margin:0;font-size:inherit;text-align:left}
+.rk-x{display:grid;grid-template-columns:auto 1fr auto 10px;align-items:center;gap:6px;width:100%;min-height:52px;padding:6px 2px 6px 10px;background:none;border:0;font:inherit;color:var(--tekst);text-align:left;cursor:pointer}
+.rk-x:focus-visible{outline:3px solid var(--akc);outline-offset:-3px;border-radius:10px}
+.rk-x .rk-n{min-width:1.35em;font-size:13.5px}
+.rk-x .rk-t{font-size:15px;line-height:1.22;font-weight:700;margin:0}
+.rk-x .rk-kw{margin:0;text-align:right;white-space:nowrap;line-height:1.1}
+.rk-x .rk-kw b{font-size:17px;font-weight:900;color:var(--zielony);font-variant-numeric:tabular-nums}
+.rk-x .rk-kw small{display:block;font-size:11.5px;color:var(--mut);font-weight:700}
+.rk-sz{width:7px;height:7px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.rk.otw .rk-sz{transform:rotate(-135deg) translate(-2px,-2px)}
+.rkpage .dod{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;min-height:46px;padding:2px 0;font:inherit;font-size:20px;line-height:1;font-weight:700;background:#fff;color:var(--tekst);border:2px solid var(--linia);border-radius:12px;cursor:pointer}
+.rkpage .dod small{display:block;font-size:10px;margin-top:2px;letter-spacing:-.01em}
+.rkpage .dod .mo-off,.rkpage .dod .mo-on{display:flex;flex-direction:column;align-items:center}
+.rkpage .dod .mo-on,.rkpage .dod[aria-pressed=true] .mo-off{display:none}.rkpage .dod[aria-pressed=true] .mo-on{display:flex}
+.rkpage .dod[aria-pressed=true]{background:#FFE04A;border-color:#E0A800;color:#0F1115}
+.rkpage .dod:hover,.rkpage .dod:focus-visible{border-color:var(--akc)}
+.rkpage .dod{display:none}.js .rkpage .dod{display:flex}
+.rk-d{padding:0 12px 14px 34px}
+.js .rk:not(.otw) .rk-d{display:none}
+.rk-d .rk-p{margin:0;color:var(--tekst);font-size:14.5px}
+.rk-d .rk-z{margin:6px 0 0;font-size:14.5px;color:var(--mut)}
+.rk-d .rk-l{margin-top:10px}
+.rkpage .rk-grp{background:none;border-radius:0;padding:0;border-top:1px solid var(--linia)}
+.rkpage .rk-gh{margin:0;padding:10px 10px 2px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.rkpage .rk-gh .rk-n{display:inline-block;min-width:1.5em;font-size:14px}
+.rkpage .rk-l2{gap:0;margin:0 0 4px 14px;border-left:3px solid var(--akc-tlo)}
+.rk-x .rk-n2{min-width:0;width:0}
+/* „Moja lista” w karcie tytułu */
+.rkpage .moje{margin:12px 0 0;padding:10px 12px;border:2px dashed #E0A800;border-radius:12px;text-align:left;background:#FFFDF2}
+.rkpage .mo-h{margin:0 0 2px;font-size:15px}
+.mo-pu{margin:0;font-size:14.5px}.mo-pu[hidden],#mo-pe[hidden]{display:none}
+.rkpage .mo-s{font-size:15.5px;margin:0}.rkpage .mo-s b{display:inline;font-size:22px;font-family:inherit;font-weight:900;white-space:nowrap}
+.rkpage .mo-h{text-align:left}
+.rk-bar.rk-bar-nad{display:none}
+.mo-l{list-style:none;margin:6px 0 8px;padding:0;font-size:14px}
+.mo-l li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px dotted var(--linia)}
+.mo-l a{color:var(--tekst)}.mo-l b{white-space:nowrap;color:var(--zielony)}
+.rkpage .mo-b{justify-content:flex-start;gap:8px}.rkpage .mo-b .cta,.rkpage .mo-b .rst2{font-size:14.5px;padding:8px 12px;min-height:44px}
+.rkpage .rk-bar b{font-family:inherit;font-weight:900}
+.rkpage .mo-i{margin:8px 0 0;font-size:12.5px}
+.rkpage .moje .msg{min-height:0;margin:0}.rkpage .moje .msg:not(:empty){margin-top:6px}
+.rkpage .rk-mr{margin:10px 0 0;font-size:14px}
+.rkpage .rk-bar a{color:#FFE04A}
 /* ---------- N219: kategorie, wyszukiwarka „Czego szukasz?”, /kalkulatory/, okruszki ---------- */
 [data-poza-szukaniem][hidden]{display:none!important}
 .okr{font-size:12.5px;letter-spacing:.06em}

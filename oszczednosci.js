@@ -1,6 +1,9 @@
-// Ile Naprawdę – N214c: „Moja lista” w rankingu oszczędności (/oszczednosci/).
-// Jeden przycisk przy poradzie: „☆ Dodaj” → „★ Dodane”. Suma dodanych porad liczy się na bieżąco (pasek na dole i karta „Moja lista”),
-// filtr „★ Moja lista” pokazuje tylko dodane. Z dwóch sposobów na to samo (data-g) liczy się jeden – dodanie drugiego zdejmuje pierwszy.
+// Ile Naprawdę – „Moja lista” w rankingu oszczędności (/oszczednosci/): N214c, N277.
+// N277: porada = JEDNA linia (numer, hasło, kwota/rok, ☆ Dodaj). Dotknięcie linii (przycisk .rk-x, aria-expanded) rozwija szczegóły
+// pod nią; otwarta najwyżej jedna porada. Adres z #r-<id> (linki z kalkulatorów, FB) przewija do porady i sam ją rozwija.
+// Jeden przycisk przy poradzie: „☆ Dodaj” → „★ Dodane”. Suma dodanych porad liczy się na bieżąco: „Moja lista” na górze strony
+// (Zaoszczędzisz ok. X zł rocznie + krótka lista) i pasek „Twoja lista” na dole ekranu. Z dwóch sposobów na to samo (data-g) liczy się
+// jeden – dodanie drugiego zdejmuje pierwszy.
 // W pamięci przeglądarki (localStorage) zapisujemy listę WYŁĄCZNIE po kliknięciu „Zapisz moją listę” (zapis na żądanie użytkownika –
 // art. 399 PKE); „Usuń zapisane” kasuje zapis. Nic nie jest wysyłane na serwer. Dawny zapis z N214 (ile_moje_v1, „Dotyczy mnie”)
 // jest tylko odczytywany (pozycje „Dotyczy mnie” = dodane); przy „Zapisz” zastępuje go nowy, przy „Usuń” znikają oba.
@@ -9,17 +12,39 @@
   if (!el || !box) return;
   var D; try { D = JSON.parse(el.textContent); } catch (e) { return; }
   var KLUCZ = 'ile_lista_v1', STARY = 'ile_moje_v1', $ = function (id) { return document.getElementById(id); };
-  var KW = {}, G = {}; D.p.forEach(function (p) { KW[p.id] = p.kw; G[p.id] = p.g; });
+  var KW = {}, G = {}, P = {}; D.p.forEach(function (p) { KW[p.id] = p.kw; G[p.id] = p.g; P[p.id] = p; });
   // N233/N234: „Udostępnij” przy poradzie – obrazek jak z kalkulatora (obrazek.js, zPorady); nic nie wysyłamy, w wiadomości tylko krótki adres z ?z=obraz;
   // „Zapisz obrazek w telefonie” (.rk-zap) = sam plik PNG
-  var P = {}; D.p.forEach(function (p) { P[p.id] = p; });
   document.querySelectorAll('.rk-obr,.rk-zap').forEach(function (b) {
     b.addEventListener('click', function () {
       var li = b.closest('.rk'), p = li && P[li.dataset.id]; if (!p || !window.ILE_OBRAZ) return;
       window.ILE_OBRAZ[b.classList.contains('rk-zap') ? 'zapisz' : 'wyslij'](window.ILE_OBRAZ.zPorady(p), { msg: li.querySelector('.rk-omsg') });
     });
   });
-  var lista = {}, filtr = false;   // id → true (dodane)
+  // ---- rozwijanie: jedna otwarta porada ----
+  function otworz(li, on) {
+    if (!li) return;
+    if (on) document.querySelectorAll('.rk.otw').forEach(function (x) { if (x !== li) otworz(x, false); });
+    li.classList.toggle('otw', on);
+    var b = li.querySelector('.rk-x'); if (b) b.setAttribute('aria-expanded', String(on));
+  }
+  document.querySelectorAll('.rk .rk-x').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var li = b.closest('.rk'), on = !li.classList.contains('otw');
+      otworz(li, on);
+      if (on) { var r = li.getBoundingClientRect(); if (r.top < 64) window.scrollTo({ top: r.top + window.scrollY - 64 }); }   // otwarcie niższej porady zamyka wyższą – linia zostaje na ekranie
+    });
+  });
+  function zKotwicy(smooth) {
+    var m = /^#r-([a-z0-9-]+)$/.exec(location.hash), li = m && $('r-' + m[1]);
+    if (!li) return null;
+    otworz(li, true);
+    setTimeout(function () { li.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' }); }, 30);
+    return li;
+  }
+  window.addEventListener('hashchange', function () { zKotwicy(true); });
+  // ---- Moja lista ----
+  var lista = {};   // id → true (dodane)
   var zl = function (v) { return (v < 9.995 && v > 0 ? v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString('pl-PL')).replace(/\s/g, ' ') + ' zł'; };
   var msg = function (t) { var m = $('mo-msg'); m.textContent = t; clearTimeout(msg.t); msg.t = setTimeout(function () { m.textContent = ''; }, 5000); };
   var czytaj = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
@@ -30,13 +55,18 @@
       var on = !!lista[li.dataset.id];
       li.classList.toggle('on-d', on);
       var b = li.querySelector('.dod'); if (b) b.setAttribute('aria-pressed', String(on));
-      li.hidden = filtr && !on;
     });
-    document.querySelectorAll('.rk-grp').forEach(function (g) { g.hidden = filtr && !g.querySelector('.rk.on-d'); });
-    var f = $('rk-filtr'); if (f) { f.hidden = false; f.setAttribute('aria-pressed', String(filtr)); f.textContent = filtr ? '★ Moja lista (' + ile() + ') – pokaż wszystkie' : '★ Moja lista' + (ile() ? ' (' + ile() + ')' : ''); }
-    var pu = $('rk-pusto'); if (pu) pu.hidden = !(filtr && !ile());
+    var n = ile();
+    $('mo-pu').hidden = !!n; $('mo-pe').hidden = !n;
     $('mo-d').textContent = zl(suma());
-    var bar = $('rk-bar'); if (bar) { bar.hidden = !ile(); $('rk-bd').textContent = zl(suma()); }
+    var ul = $('mo-l'); ul.textContent = '';
+    D.p.forEach(function (p) {   // kolejność jak w rankingu (od największej kwoty)
+      if (!lista[p.id]) return;
+      var a = document.createElement('a'); a.href = '#r-' + p.id; a.textContent = p.t;
+      var b = document.createElement('b'); b.textContent = zl(p.kw);
+      var li = document.createElement('li'); li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+    var bar = $('rk-bar'); if (bar) { bar.hidden = !n; $('rk-bd').textContent = zl(suma()); }
   }
   function przelacz(id) {
     if (lista[id]) delete lista[id];
@@ -49,30 +79,40 @@
   document.querySelectorAll('.rk .dod').forEach(function (b) {
     b.addEventListener('click', function () { przelacz(b.closest('.rk').dataset.id); });
   });
-  var f = $('rk-filtr');
-  if (f) f.addEventListener('click', function () { filtr = !filtr; rysuj(); window.scrollTo({ top: f.getBoundingClientRect().top + window.scrollY - 80 }); });
   // wczytanie zapisanego (tylko odczyt – nic nie zapisujemy bez kliknięcia)
   var zap = czytaj(KLUCZ), st = czytaj(STARY);
   if (zap && Array.isArray(zap.l)) zap.l.forEach(function (id) { if (KW[id]) lista[id] = true; });
   else if (st && st.s) Object.keys(st.s).forEach(function (id) { if (KW[id] && st.s[id] === 'd') lista[id] = true; });
   if ((zap && zap.l) || (st && st.s)) $('mo-us').hidden = false;
-  // „☆ Dodaj do mojej listy” z kalkulatora: ?dodaj=<id> dodaje (bez zapisu)
+  box.hidden = false; rysuj();
+  // pasek „Twoja lista” chowa się, gdy „Moja lista” jest na ekranie (nie dubluje sumy)
+  try { new IntersectionObserver(function (e) { var bar = $('rk-bar'); if (bar) bar.classList.toggle('rk-bar-nad', e[0].isIntersecting); }).observe(box); } catch (e) { }
+  // „☆ Dodaj do mojej listy” z kalkulatora: ?dodaj=<id>#r-<id> dodaje (bez zapisu), rozwija poradę i przewija do niej
+  var zDodaj = false;
   try {
     var q = new URLSearchParams(location.search), dod = q.get('dodaj');
     if (dod && KW[dod]) {
+      zDodaj = true;
       lista[dod] = true; if (G[dod]) Object.keys(lista).forEach(function (x) { if (x !== dod && G[x] === G[dod]) delete lista[x]; });
       q.delete('dodaj'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
-      var li = $('r-' + dod); if (li) { li.classList.add('nowa'); var pm = document.createElement('p'); pm.className = 'msg'; pm.setAttribute('role', 'status'); pm.textContent = 'Dodano do Twojej listy. Zapisz na dole strony, żeby została na tym urządzeniu.'; li.appendChild(pm); setTimeout(function () { li.scrollIntoView({ block: 'center' }); }, 50); }
+      var li = $('r-' + dod);
+      if (li) {
+        otworz(li, true); li.classList.add('nowa');
+        var pm = document.createElement('p'); pm.className = 'msg'; pm.setAttribute('role', 'status'); pm.textContent = 'Dodano do Twojej listy. Zapisz ją na górze strony, żeby została na tym urządzeniu.';
+        li.querySelector('.rk-d').appendChild(pm);
+        setTimeout(function () { li.scrollIntoView({ block: 'start' }); }, 50);
+      }
+      rysuj();
     }
   } catch (e) { }
-  box.hidden = false; rysuj();
+  if (!zDodaj) zKotwicy(false);
   $('mo-zap').addEventListener('click', function () {
     try { localStorage.setItem(KLUCZ, JSON.stringify({ l: Object.keys(lista), d: D.d })); try { localStorage.removeItem(STARY); } catch (e) { } $('mo-us').hidden = false; msg('Zapisano na tym urządzeniu.'); }
     catch (e) { msg('Ta przeglądarka nie pozwala zapisać (np. tryb prywatny).'); }
   });
   $('mo-us').addEventListener('click', function () {
     try { localStorage.removeItem(KLUCZ); localStorage.removeItem(STARY); } catch (e) { }
-    lista = {}; filtr = false; rysuj(); $('mo-us').hidden = true; msg('Usunięto zapisaną listę z tego urządzenia.');
+    lista = {}; rysuj(); $('mo-us').hidden = true; msg('Usunięto zapisaną listę z tego urządzenia.');
   });
   $('mo-ud').addEventListener('click', function () {
     var s = suma(), u = location.origin + location.pathname;
