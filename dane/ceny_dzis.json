@@ -9,6 +9,7 @@
   "Serwisy i subskrypcje",
   "Zakupy",
   "Apteka",
+  "Atrakcje dla rodzin",
   "Pieczywo",
   "Nabiał i jajka",
   "Mięso i wędliny",
@@ -160,7 +161,7 @@
     },
     "t": "pełny bak (45 l) kosztuje"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -208,7 +209,7 @@
     },
     "t": "pełny bak (45 l) kosztuje"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -256,7 +257,7 @@
     },
     "t": "45 l gazu kosztuje"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -278,6 +279,1435 @@
     [
      "2026-12-03",
      3.86
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "pb95-dolnoslaskie",
+   "nazwa": "Benzyna 95 – województwo dolnośląskie",
+   "krotko": "Benzyna 95 w Dolnośląskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "dolnośląskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "pb95-kujawsko-pomorskie",
+   "nazwa": "Benzyna 95 – województwo kujawsko-pomorskie",
+   "krotko": "Benzyna 95 w Kujawsko-Pomorskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "kujawsko-pomorskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "pb95-lubelskie",
+   "nazwa": "Benzyna 95 – województwo lubelskie",
+   "krotko": "Benzyna 95 w Lubelskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "lubelskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "pb95-lubuskie",
+   "nazwa": "Benzyna 95 – województwo lubuskie",
+   "krotko": "Benzyna 95 w Lubuskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "lubuskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.6
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "pb95-lodzkie",
+   "nazwa": "Benzyna 95 – województwo łódzkie",
+   "krotko": "Benzyna 95 w Łódzkiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "łódzkie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "pb95-malopolskie",
+   "nazwa": "Benzyna 95 – województwo małopolskie",
+   "krotko": "Benzyna 95 w Małopolskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "małopolskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "pb95-mazowieckie",
+   "nazwa": "Benzyna 95 – województwo mazowieckie",
+   "krotko": "Benzyna 95 w Mazowieckiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "mazowieckie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.59
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "pb95-opolskie",
+   "nazwa": "Benzyna 95 – województwo opolskie",
+   "krotko": "Benzyna 95 w Opolskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "opolskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "pb95-podkarpackie",
+   "nazwa": "Benzyna 95 – województwo podkarpackie",
+   "krotko": "Benzyna 95 w Podkarpackiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "podkarpackie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.8
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "pb95-podlaskie",
+   "nazwa": "Benzyna 95 – województwo podlaskie",
+   "krotko": "Benzyna 95 w Podlaskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "podlaskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.59
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "pb95-pomorskie",
+   "nazwa": "Benzyna 95 – województwo pomorskie",
+   "krotko": "Benzyna 95 w Pomorskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "pomorskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "pb95-slaskie",
+   "nazwa": "Benzyna 95 – województwo śląskie",
+   "krotko": "Benzyna 95 w Śląskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "śląskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "pb95-swietokrzyskie",
+   "nazwa": "Benzyna 95 – województwo świętokrzyskie",
+   "krotko": "Benzyna 95 w Świętokrzyskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "świętokrzyskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.82
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "pb95-warminsko-mazurskie",
+   "nazwa": "Benzyna 95 – województwo warmińsko-mazurskie",
+   "krotko": "Benzyna 95 w Warmińsko-Mazurskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "warmińsko-mazurskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "pb95-wielkopolskie",
+   "nazwa": "Benzyna 95 – województwo wielkopolskie",
+   "krotko": "Benzyna 95 w Wielkopolskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "wielkopolskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.57
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "pb95-zachodniopomorskie",
+   "nazwa": "Benzyna 95 – województwo zachodniopomorskie",
+   "krotko": "Benzyna 95 w Zachodniopomorskiem",
+   "r": "z",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "pb",
+    "zm": {
+     "r": "1"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "zachodniopomorskie",
+   "krajowa": "pb95",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.54
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "on-dolnoslaskie",
+   "nazwa": "Diesel (ON) – województwo dolnośląskie",
+   "krotko": "Diesel w Dolnośląskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "dolnośląskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "on-kujawsko-pomorskie",
+   "nazwa": "Diesel (ON) – województwo kujawsko-pomorskie",
+   "krotko": "Diesel w Kujawsko-Pomorskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "kujawsko-pomorskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "on-lubelskie",
+   "nazwa": "Diesel (ON) – województwo lubelskie",
+   "krotko": "Diesel w Lubelskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "lubelskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "on-lubuskie",
+   "nazwa": "Diesel (ON) – województwo lubuskie",
+   "krotko": "Diesel w Lubuskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "lubuskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "on-lodzkie",
+   "nazwa": "Diesel (ON) – województwo łódzkie",
+   "krotko": "Diesel w Łódzkiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "łódzkie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.09
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "on-malopolskie",
+   "nazwa": "Diesel (ON) – województwo małopolskie",
+   "krotko": "Diesel w Małopolskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "małopolskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "on-mazowieckie",
+   "nazwa": "Diesel (ON) – województwo mazowieckie",
+   "krotko": "Diesel w Mazowieckiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "mazowieckie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     6.98
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "on-opolskie",
+   "nazwa": "Diesel (ON) – województwo opolskie",
+   "krotko": "Diesel w Opolskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "opolskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "on-podkarpackie",
+   "nazwa": "Diesel (ON) – województwo podkarpackie",
+   "krotko": "Diesel w Podkarpackiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "podkarpackie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "on-podlaskie",
+   "nazwa": "Diesel (ON) – województwo podlaskie",
+   "krotko": "Diesel w Podlaskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "podlaskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "on-pomorskie",
+   "nazwa": "Diesel (ON) – województwo pomorskie",
+   "krotko": "Diesel w Pomorskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "pomorskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "on-slaskie",
+   "nazwa": "Diesel (ON) – województwo śląskie",
+   "krotko": "Diesel w Śląskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "śląskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "on-swietokrzyskie",
+   "nazwa": "Diesel (ON) – województwo świętokrzyskie",
+   "krotko": "Diesel w Świętokrzyskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "świętokrzyskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.16
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "on-warminsko-mazurskie",
+   "nazwa": "Diesel (ON) – województwo warmińsko-mazurskie",
+   "krotko": "Diesel w Warmińsko-Mazurskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "warmińsko-mazurskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "on-wielkopolskie",
+   "nazwa": "Diesel (ON) – województwo wielkopolskie",
+   "krotko": "Diesel w Wielkopolskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "wielkopolskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "on-zachodniopomorskie",
+   "nazwa": "Diesel (ON) – województwo zachodniopomorskie",
+   "krotko": "Diesel w Zachodniopomorskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "on",
+    "zm": {
+     "r": "2"
+    },
+    "t": "pełny bak (45 l) kosztuje"
+   },
+   "woj": "zachodniopomorskie",
+   "krajowa": "on",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     6.97
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "lpg-dolnoslaskie",
+   "nazwa": "LPG (autogaz) – województwo dolnośląskie",
+   "krotko": "LPG w Dolnośląskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "dolnośląskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "lpg-kujawsko-pomorskie",
+   "nazwa": "LPG (autogaz) – województwo kujawsko-pomorskie",
+   "krotko": "LPG w Kujawsko-Pomorskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "kujawsko-pomorskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "lpg-lubelskie",
+   "nazwa": "LPG (autogaz) – województwo lubelskie",
+   "krotko": "LPG w Lubelskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "lubelskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "lpg-lubuskie",
+   "nazwa": "LPG (autogaz) – województwo lubuskie",
+   "krotko": "LPG w Lubuskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "lubuskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "lpg-lodzkie",
+   "nazwa": "LPG (autogaz) – województwo łódzkie",
+   "krotko": "LPG w Łódzkiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "łódzkie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.85
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "lpg-malopolskie",
+   "nazwa": "LPG (autogaz) – województwo małopolskie",
+   "krotko": "LPG w Małopolskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "małopolskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "lpg-mazowieckie",
+   "nazwa": "LPG (autogaz) – województwo mazowieckie",
+   "krotko": "LPG w Mazowieckiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "mazowieckie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "lpg-opolskie",
+   "nazwa": "LPG (autogaz) – województwo opolskie",
+   "krotko": "LPG w Opolskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "opolskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "lpg-podkarpackie",
+   "nazwa": "LPG (autogaz) – województwo podkarpackie",
+   "krotko": "LPG w Podkarpackiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "podkarpackie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.95
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "lpg-podlaskie",
+   "nazwa": "LPG (autogaz) – województwo podlaskie",
+   "krotko": "LPG w Podlaskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "podlaskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "lpg-pomorskie",
+   "nazwa": "LPG (autogaz) – województwo pomorskie",
+   "krotko": "LPG w Pomorskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "pomorskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "lpg-slaskie",
+   "nazwa": "LPG (autogaz) – województwo śląskie",
+   "krotko": "LPG w Śląskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "śląskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "lpg-swietokrzyskie",
+   "nazwa": "LPG (autogaz) – województwo świętokrzyskie",
+   "krotko": "LPG w Świętokrzyskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "świętokrzyskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "lpg-warminsko-mazurskie",
+   "nazwa": "LPG (autogaz) – województwo warmińsko-mazurskie",
+   "krotko": "LPG w Warmińsko-Mazurskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "warmińsko-mazurskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "lpg-wielkopolskie",
+   "nazwa": "LPG (autogaz) – województwo wielkopolskie",
+   "krotko": "LPG w Wielkopolskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "wielkopolskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "lpg-zachodniopomorskie",
+   "nazwa": "LPG (autogaz) – województwo zachodniopomorskie",
+   "krotko": "LPG w Zachodniopomorskiem",
+   "r": "m",
+   "ik": "gas-station",
+   "grupa": "Paliwa",
+   "j": "zł/l",
+   "zrodlo": "autocentrum.pl",
+   "link": "tankowanie",
+   "skutek": {
+    "k": "tankowanie",
+    "pole": "lpg",
+    "zm": {
+     "r": "3"
+    },
+    "t": "45 l gazu kosztuje"
+   },
+   "woj": "zachodniopomorskie",
+   "krajowa": "lpg",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.78
     ]
    ],
    "ostatnia_proba": "2026-12-03",
@@ -1627,7 +3057,7 @@
     "x": 104,
     "t": "2 bochenki tygodniowo kosztują rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -1662,7 +3092,7 @@
     "x": 52,
     "t": "kostka masła co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -1697,7 +3127,7 @@
     "x": 156,
     "t": "3 litry mleka tygodniowo kosztują rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -1732,7 +3162,7 @@
     "x": 52,
     "t": "10 jajek co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -1767,7 +3197,7 @@
     "x": 12,
     "t": "kilogram cukru co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -1802,7 +3232,7 @@
     "x": 12,
     "t": "kilogram mąki co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -1837,7 +3267,7 @@
     "x": 12,
     "t": "kilogram ryżu co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -1872,7 +3302,7 @@
     "x": 52,
     "t": "paczka makaronu co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -1907,7 +3337,7 @@
     "x": 12,
     "t": "paczka herbaty co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -1942,7 +3372,7 @@
     "x": 52,
     "t": "pół kilo filetu co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -1977,7 +3407,7 @@
     "x": 26,
     "t": "opakowanie sera co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2012,7 +3442,7 @@
     "x": 104,
     "t": "2 jogurty tygodniowo kosztują rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2047,7 +3477,7 @@
     "x": 52,
     "t": "kostka twarogu co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2082,7 +3512,7 @@
     "x": 52,
     "t": "paczka parówek co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2117,7 +3547,7 @@
     "x": 104,
     "t": "2 opakowania szynki tygodniowo kosztują rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2152,7 +3582,7 @@
     "x": 52,
     "t": "kilogram jabłek co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2187,7 +3617,7 @@
     "x": 52,
     "t": "kilogram bananów co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2222,7 +3652,7 @@
     "x": 52,
     "t": "tacka pomidorów co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2257,7 +3687,7 @@
     "x": 24,
     "t": "kilogram cebuli co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2292,7 +3722,7 @@
     "x": 26,
     "t": "marchew co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2327,7 +3757,7 @@
     "x": 52,
     "t": "paczka płatków co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2362,7 +3792,7 @@
     "x": 24,
     "t": "paczka kaszy co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2397,7 +3827,7 @@
     "x": 12,
     "t": "butelka płynu co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2432,7 +3862,7 @@
     "x": 26,
     "t": "8 rolek co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2565,7 +3995,7 @@
     "x": 52,
     "t": "bochenek tygodniowo kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2596,7 +4026,7 @@
     "x": 26,
     "t": "chleb tostowy co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2627,7 +4057,7 @@
     "x": 26,
     "t": "bagietka co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2658,7 +4088,7 @@
     "x": 52,
     "t": "bułka wrocławska co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2689,7 +4119,7 @@
     "x": 104,
     "t": "2 litry mleka tygodniowo kosztują rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2720,7 +4150,7 @@
     "x": 104,
     "t": "2 litry mleka tygodniowo kosztują rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2751,7 +4181,7 @@
     "x": 104,
     "t": "2 litry mleka tygodniowo kosztują rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2782,7 +4212,7 @@
     "x": 52,
     "t": "kubek śmietany co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2813,7 +4243,7 @@
     "x": 52,
     "t": "kefir co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2844,7 +4274,7 @@
     "x": 26,
     "t": "litr maślanki co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2875,7 +4305,7 @@
     "x": 52,
     "t": "serek wiejski co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2906,7 +4336,7 @@
     "x": 52,
     "t": "serek co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2937,7 +4367,7 @@
     "x": 12,
     "t": "kostka mozzarelli co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2968,7 +4398,7 @@
     "x": 52,
     "t": "jogurt pitny co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -2999,7 +4429,7 @@
     "x": 26,
     "t": "opakowanie mielonego co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3030,7 +4460,7 @@
     "x": 26,
     "t": "opakowanie mielonego co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3061,7 +4491,7 @@
     "x": 26,
     "t": "opakowanie mielonego co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3092,7 +4522,7 @@
     "x": 12,
     "t": "kawałek schabu co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3123,7 +4553,7 @@
     "x": 12,
     "t": "kawałek karkówki co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3154,7 +4584,7 @@
     "x": 26,
     "t": "opakowanie podudzi co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3185,7 +4615,7 @@
     "x": 26,
     "t": "opakowanie ud co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3216,7 +4646,7 @@
     "x": 26,
     "t": "opakowanie boczku co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3247,7 +4677,7 @@
     "x": 26,
     "t": "kiełbasa co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3278,7 +4708,7 @@
     "x": 26,
     "t": "paczka kabanosów co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3309,7 +4739,7 @@
     "x": 26,
     "t": "pasztet co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3340,7 +4770,7 @@
     "x": 52,
     "t": "opakowanie polędwicy co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3371,7 +4801,7 @@
     "x": 26,
     "t": "opakowanie salami co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3402,7 +4832,7 @@
     "x": 26,
     "t": "puszka tuńczyka co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3433,7 +4863,7 @@
     "x": 12,
     "t": "opakowanie łososia co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3464,7 +4894,7 @@
     "x": 26,
     "t": "puszka makreli co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3495,7 +4925,7 @@
     "x": 12,
     "t": "puszka sardynek co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3526,7 +4956,7 @@
     "x": 52,
     "t": "kilogram pomarańczy co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3557,7 +4987,7 @@
     "x": 26,
     "t": "opakowanie mandarynek co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3588,7 +5018,7 @@
     "x": 26,
     "t": "siatka cytryn co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3619,7 +5049,7 @@
     "x": 26,
     "t": "kilogram gruszek co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3650,7 +5080,7 @@
     "x": 26,
     "t": "opakowanie winogron co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3681,7 +5111,7 @@
     "x": 26,
     "t": "opakowanie kiwi co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3712,7 +5142,7 @@
     "x": 52,
     "t": "opakowanie ogórków co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3743,7 +5173,7 @@
     "x": 52,
     "t": "opakowanie papryki co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3774,7 +5204,7 @@
     "x": 12,
     "t": "główka kapusty co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3805,7 +5235,7 @@
     "x": 52,
     "t": "główka czosnku co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3836,7 +5266,7 @@
     "x": 52,
     "t": "sałata co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3867,7 +5297,7 @@
     "x": 26,
     "t": "opakowanie pieczarek co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3898,7 +5328,7 @@
     "x": 12,
     "t": "kilogram kapusty kiszonej co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3929,7 +5359,7 @@
     "x": 26,
     "t": "ogórki kiszone co dwa tygodnie kosztują rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3960,7 +5390,7 @@
     "x": 12,
     "t": "paczka kaszy co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -3991,7 +5421,7 @@
     "x": 12,
     "t": "paczka kaszy manny co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4022,7 +5452,7 @@
     "x": 26,
     "t": "paczka płatków co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4053,7 +5483,7 @@
     "x": 6,
     "t": "bułka tarta co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4084,7 +5514,7 @@
     "x": 6,
     "t": "kilogram soli co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4115,7 +5545,7 @@
     "x": 52,
     "t": "paczka makaronu co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4146,7 +5576,7 @@
     "x": 6,
     "t": "paczka fasoli co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4177,7 +5607,7 @@
     "x": 12,
     "t": "puszka fasoli co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4208,7 +5638,7 @@
     "x": 6,
     "t": "butelka oliwy co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4239,7 +5669,7 @@
     "x": 26,
     "t": "kostka margaryny co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4270,7 +5700,7 @@
     "x": 26,
     "t": "kubek margaryny co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4301,7 +5731,7 @@
     "x": 12,
     "t": "smalec co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4332,7 +5762,7 @@
     "x": 6,
     "t": "słoik masła klarowanego co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4363,7 +5793,7 @@
     "x": 12,
     "t": "torebka pieprzu co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4394,7 +5824,7 @@
     "x": 12,
     "t": "butelka ketchupu co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4425,7 +5855,7 @@
     "x": 12,
     "t": "słoik majonezu co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4456,7 +5886,7 @@
     "x": 12,
     "t": "słoik musztardy co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4487,7 +5917,7 @@
     "x": 4,
     "t": "butelka octu co kwartał kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4518,7 +5948,7 @@
     "x": 12,
     "t": "paczka kostek co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4549,7 +5979,7 @@
     "x": 12,
     "t": "torebka drożdży co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4580,7 +6010,7 @@
     "x": 52,
     "t": "tabliczka czekolady co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4611,7 +6041,7 @@
     "x": 52,
     "t": "tabliczka czekolady co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4642,7 +6072,7 @@
     "x": 26,
     "t": "paczka wafli co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4673,7 +6103,7 @@
     "x": 26,
     "t": "paczka ciastek co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4704,7 +6134,7 @@
     "x": 26,
     "t": "paczka herbatników co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4735,7 +6165,7 @@
     "x": 52,
     "t": "baton co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4766,7 +6196,7 @@
     "x": 26,
     "t": "paczka żelek co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4797,7 +6227,7 @@
     "x": 52,
     "t": "batonik co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4828,7 +6258,7 @@
     "x": 52,
     "t": "butelka coli co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4859,7 +6289,7 @@
     "x": 52,
     "t": "litr soku co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4890,7 +6320,7 @@
     "x": 52,
     "t": "litr soku co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4921,7 +6351,7 @@
     "x": 26,
     "t": "zgrzewka wody co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4952,7 +6382,7 @@
     "x": 52,
     "t": "litr napoju owsianego co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4983,7 +6413,7 @@
     "x": 12,
     "t": "słoik kawy co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5014,7 +6444,7 @@
     "x": 12,
     "t": "słoik kawy co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5045,7 +6475,7 @@
     "x": 12,
     "t": "paczka kawy co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5076,7 +6506,7 @@
     "x": 6,
     "t": "kilogram kawy co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5107,7 +6537,7 @@
     "x": 12,
     "t": "paczka herbaty co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5138,7 +6568,7 @@
     "x": 6,
     "t": "kakao co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5169,7 +6599,7 @@
     "x": 26,
     "t": "paczka pierogów co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5200,7 +6630,7 @@
     "x": 26,
     "t": "paczka pierogów co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5231,7 +6661,7 @@
     "x": 26,
     "t": "paczka warzyw co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5262,7 +6692,7 @@
     "x": 26,
     "t": "paczka warzyw co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5293,7 +6723,7 @@
     "x": 12,
     "t": "pizza mrożona co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5324,7 +6754,7 @@
     "x": 12,
     "t": "paczka paluszków co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5355,7 +6785,7 @@
     "x": 12,
     "t": "paczka zupy co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5386,7 +6816,7 @@
     "x": 6,
     "t": "opakowanie proszku co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5417,7 +6847,7 @@
     "x": 3,
     "t": "duże opakowanie proszku co 4 miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5448,7 +6878,7 @@
     "x": 6,
     "t": "butelka płynu co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5479,7 +6909,7 @@
     "x": 4,
     "t": "opakowanie tabletek co kwartał kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5510,7 +6940,7 @@
     "x": 12,
     "t": "butelka płynu co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5541,7 +6971,7 @@
     "x": 6,
     "t": "butelka płynu co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5572,7 +7002,7 @@
     "x": 6,
     "t": "butelka płynu co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5603,7 +7033,7 @@
     "x": 12,
     "t": "rolka worków co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5634,7 +7064,7 @@
     "x": 26,
     "t": "ręcznik papierowy co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5665,7 +7095,7 @@
     "x": 12,
     "t": "tubka pasty co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5696,7 +7126,7 @@
     "x": 12,
     "t": "tubka pasty co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5727,7 +7157,7 @@
     "x": 6,
     "t": "zapas mydła co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5758,7 +7188,7 @@
     "x": 6,
     "t": "butelka szamponu co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5789,7 +7219,7 @@
     "x": 6,
     "t": "butelka żelu co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5820,7 +7250,7 @@
     "x": 6,
     "t": "antyperspirant co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5851,7 +7281,7 @@
     "x": 12,
     "t": "opakowanie podpasek co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5882,7 +7312,7 @@
     "x": 12,
     "t": "pudełko chusteczek co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5913,7 +7343,7 @@
     "x": 26,
     "t": "paczka pieluch co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5944,7 +7374,7 @@
     "x": 26,
     "t": "paczka pieluch co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5975,7 +7405,7 @@
     "x": 26,
     "t": "paczka chusteczek co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6006,7 +7436,7 @@
     "x": 26,
     "t": "puszka mleka co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6037,7 +7467,7 @@
     "x": 26,
     "t": "puszka mleka co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6068,7 +7498,7 @@
     "x": 26,
     "t": "kaszka co dwa tygodnie kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6099,7 +7529,7 @@
     "x": 6,
     "t": "worek karmy co dwa miesiące kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6130,7 +7560,7 @@
     "x": 12,
     "t": "opakowanie karmy co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6161,7 +7591,7 @@
     "x": 52,
     "t": "opakowanie karmy co tydzień kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6192,7 +7622,7 @@
     "x": 104,
     "t": "2 puszki karmy tygodniowo kosztują rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6223,7 +7653,7 @@
     "x": 12,
     "t": "worek żwirku co miesiąc kosztuje rocznie"
    },
-   "co": "codziennie",
+   "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6240,6 +7670,1900 @@
     "cena_za": 3.66,
     "j_za": "zł/l"
    }
+  },
+  {
+   "id": "suntago-wodny-swiat-dorosly",
+   "nazwa": "Suntago Wodny Świat (Wręcza k. Mszczonowa) – bilet normalny dorosły, strefa Jungle FUN, 2 h, dzień powszedni, zakup w dniu wizyty",
+   "krotko": "Bilet do Suntago Wodny Świat (Wręcza k. Mszczonowa)",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "suntago.com",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://suntago.com/en/pricing",
+   "odczyty": [
+    [
+     "2026-12-03",
+     114.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "suntago-wodny-swiat-rodzina",
+   "nazwa": "Suntago Wodny Świat (Wręcza k. Mszczonowa) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet dziecięcy (do 16 lat, ponad 120 cm), strefa Jungle FUN, 2 h, dzień powszedni, zakup w dniu wizyty",
+   "krotko": "Wejście dla rodziny 2+2 do Suntago Wodny Świat (Wręcza k. Mszczonowa)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "suntago.com",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://suntago.com/en/pricing",
+   "odczyty": [
+    [
+     "2026-12-03",
+     426.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "termy-maltanskie-dorosly",
+   "nazwa": "Termy Maltańskie (Poznań) – bilet normalny dorosły, Aquapark, 2 h, codziennie",
+   "krotko": "Bilet do Termy Maltańskie (Poznań)",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "termymaltanskie.com.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://termymaltanskie.com.pl/cenniki/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     61.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "termy-maltanskie-rodzina",
+   "nazwa": "Termy Maltańskie (Poznań) – rodzina 2+2 – liczone: bilet rodzinny 2+1 + dopłata za kolejne dziecko (oficjalny cennik), Aquapark, 2 h, codziennie",
+   "krotko": "Wejście dla rodziny 2+2 do Termy Maltańskie (Poznań)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "termymaltanskie.com.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://termymaltanskie.com.pl/cenniki/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     143.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "aquapark-wroclaw-dorosly",
+   "nazwa": "Aquapark Wrocław (Wrocław) – bilet normalny dorosły, wszystkie strefy, 2 h",
+   "krotko": "Bilet do Aquapark Wrocław (Wrocław)",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "aquapark.wroc.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://aquapark.wroc.pl/en/aquapark-tickets-price-list",
+   "odczyty": [
+    [
+     "2026-12-03",
+     90.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "aquapark-wroclaw-rodzina",
+   "nazwa": "Aquapark Wrocław (Wrocław) – bilet rodzinny 2+2, wszystkie strefy, 2 h",
+   "krotko": "Wejście dla rodziny 2+2 do Aquapark Wrocław (Wrocław)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "aquapark.wroc.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://aquapark.wroc.pl/en/aquapark-tickets-price-list",
+   "odczyty": [
+    [
+     "2026-12-03",
+     283.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "terma-bania-dorosly",
+   "nazwa": "Terma Bania (Białka Tatrzańska) – bilet normalny dorosły, Strefa Zabawy, 2,5 h, w kasie, pn–czw",
+   "krotko": "Bilet do Terma Bania (Białka Tatrzańska)",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "termabania.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.termabania.pl/cennik",
+   "odczyty": [
+    [
+     "2026-12-03",
+     89.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "terma-bania-rodzina",
+   "nazwa": "Terma Bania (Białka Tatrzańska) – bilet rodzinny 2+2 (Rodzinny wypoczynek), Strefa Zabawy, 3,5 h, w kasie, pn–czw",
+   "krotko": "Wejście dla rodziny 2+2 do Terma Bania (Białka Tatrzańska)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "termabania.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.termabania.pl/cennik",
+   "odczyty": [
+    [
+     "2026-12-03",
+     278.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "termy-uniejow-dorosly",
+   "nazwa": "Termy Uniejów (Uniejów) – bilet normalny dorosły, strefa basenowa, 2 h, poniedziałek–piątek",
+   "krotko": "Bilet do Termy Uniejów (Uniejów)",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "termyuniejow.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://termyuniejow.pl/cennik/cennik-strefa-basenowa/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     69.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "termy-uniejow-rodzina",
+   "nazwa": "Termy Uniejów (Uniejów) – bilet rodzinny 2+2, strefa basenowa, 2 h, poniedziałek–piątek",
+   "krotko": "Wejście dla rodziny 2+2 do Termy Uniejów (Uniejów)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "termyuniejow.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://termyuniejow.pl/cennik/cennik-strefa-basenowa/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     245.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "park-wodny-w-krakowie-dorosly",
+   "nazwa": "Park Wodny w Krakowie (Kraków) – bilet normalny dorosły, hala basenowa, 2 h",
+   "krotko": "Bilet do Park Wodny w Krakowie (Kraków)",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "parkwodny.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.parkwodny.pl/cennik/klienci-indywidualni/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     78.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "park-wodny-w-krakowie-rodzina",
+   "nazwa": "Park Wodny w Krakowie (Kraków) – rodzina 2+2 – liczone: bilet rodzinny 3 osoby (max. 2 dorosłe) + dopłata za dziecko (oficjalny cennik), hala basenowa, 2 h",
+   "krotko": "Wejście dla rodziny 2+2 do Park Wodny w Krakowie (Kraków)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "parkwodny.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.parkwodny.pl/cennik/klienci-indywidualni/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     292.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "aqua-park-sopot-dorosly",
+   "nazwa": "Aqua Park Sopot (Sopot) – bilet normalny dorosły, basen 3 h",
+   "krotko": "Bilet do Aqua Park Sopot (Sopot)",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "aquaparksopot.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://aquaparksopot.pl/en/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     135.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "aqua-park-sopot-rodzina",
+   "nazwa": "Aqua Park Sopot (Sopot) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy/rodzinny (cena za osobę), basen 3 h",
+   "krotko": "Wejście dla rodziny 2+2 do Aqua Park Sopot (Sopot)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "aquaparksopot.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://aquaparksopot.pl/en/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     500.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "termy-rzymskie-dorosly",
+   "nazwa": "Termy Rzymskie (Czeladź) – bilet normalny dorosły (Standard), 3 h, wtorek–piątek",
+   "krotko": "Bilet do Termy Rzymskie (Czeladź)",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "termyrzymskie.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://termyrzymskie.pl/pl/termy/cennik",
+   "odczyty": [
+    [
+     "2026-12-03",
+     130.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "termy-cieplickie-dorosly",
+   "nazwa": "Termy Cieplickie (Jelenia Góra (Cieplice)) – bilet normalny dorosły, baseny 2 h, wejście 9:00–19:00",
+   "krotko": "Bilet do Termy Cieplickie (Jelenia Góra (Cieplice))",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "termycieplickie.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.termycieplickie.pl/cennik-indywidualny",
+   "odczyty": [
+    [
+     "2026-12-03",
+     52.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "termy-cieplickie-rodzina",
+   "nazwa": "Termy Cieplickie (Jelenia Góra (Cieplice)) – bilet rodzinny 2+2, baseny 2 h, wejście 9:00–19:00",
+   "krotko": "Wejście dla rodziny 2+2 do Termy Cieplickie (Jelenia Góra (Cieplice))",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "termycieplickie.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.termycieplickie.pl/cennik-indywidualny",
+   "odczyty": [
+    [
+     "2026-12-03",
+     139.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "termy-mszczonow-dorosly",
+   "nazwa": "Termy Mszczonów (Mszczonów) – bilet normalny dorosły, 2 h, dni robocze (cennik 1 września – 31 maja)",
+   "krotko": "Bilet do Termy Mszczonów (Mszczonów)",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "termy-mszczonow.eu",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.termy-mszczonow.eu/300,cennik",
+   "odczyty": [
+    [
+     "2026-12-03",
+     32.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "termy-mszczonow-rodzina",
+   "nazwa": "Termy Mszczonów (Mszczonów) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dzieci uczące się), 2 h, dni robocze (cennik 1 września – 31 maja)",
+   "krotko": "Wejście dla rodziny 2+2 do Termy Mszczonów (Mszczonów)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "termy-mszczonow.eu",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.termy-mszczonow.eu/300,cennik",
+   "odczyty": [
+    [
+     "2026-12-03",
+     116.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "tarnowskie-termy-dorosly",
+   "nazwa": "Tarnowskie Termy (Tarnowo Podgórne) – bilet normalny dorosły, basen 2 h, 9:00–21:10",
+   "krotko": "Bilet do Tarnowskie Termy (Tarnowo Podgórne)",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "tarnowskie-termy.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://tarnowskie-termy.pl/pl/aquapark-tarnowskie-termy/cennik",
+   "odczyty": [
+    [
+     "2026-12-03",
+     53.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "tarnowskie-termy-rodzina",
+   "nazwa": "Tarnowskie Termy (Tarnowo Podgórne) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (młodzież do 19 lat), basen 2 h, 9:00–21:00",
+   "krotko": "Wejście dla rodziny 2+2 do Tarnowskie Termy (Tarnowo Podgórne)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "tarnowskie-termy.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://tarnowskie-termy.pl/pl/aquapark-tarnowskie-termy/cennik",
+   "odczyty": [
+    [
+     "2026-12-03",
+     190.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "park-wodny-tropikana-hotel-golebiewski-dorosly",
+   "nazwa": "Park Wodny Tropikana (Hotel Gołębiewski) (Wisła) – bilet normalny dorosły, 1,5 h (goście spoza hotelu)",
+   "krotko": "Bilet do Park Wodny Tropikana (Hotel Gołębiewski) (Wisła)",
+   "r": "m",
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "golebiewski.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.golebiewski.pl/en/wisla/local-offer-without-accommodation",
+   "odczyty": [
+    [
+     "2026-12-03",
+     70.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "park-wodny-tropikana-hotel-golebiewski-rodzina",
+   "nazwa": "Park Wodny Tropikana (Hotel Gołębiewski) (Wisła) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet dziecięcy (do 14 lat), 1,5 h (goście spoza hotelu)",
+   "krotko": "Wejście dla rodziny 2+2 do Park Wodny Tropikana (Hotel Gołębiewski) (Wisła)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "swimming",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "golebiewski.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.golebiewski.pl/en/wisla/local-offer-without-accommodation",
+   "odczyty": [
+    [
+     "2026-12-03",
+     210.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "legendia-slaskie-wesole-miasteczko-dorosly",
+   "nazwa": "Legendia Śląskie Wesołe Miasteczko (Chorzów) – bilet normalny dorosły, bilet jednodniowy Winter Legendia, w kasie",
+   "krotko": "Bilet do Legendia Śląskie Wesołe Miasteczko (Chorzów)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "legendia.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.legendia.pl/cennik/bilet-jednodniowy-winter-legendia-2026/2027",
+   "odczyty": [
+    [
+     "2026-12-03",
+     55.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "legendia-slaskie-wesole-miasteczko-rodzina",
+   "nazwa": "Legendia Śląskie Wesołe Miasteczko (Chorzów) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dziecko 3–11 lat), bilet jednodniowy Winter Legendia, w kasie",
+   "krotko": "Wejście dla rodziny 2+2 do Legendia Śląskie Wesołe Miasteczko (Chorzów)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "legendia.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.legendia.pl/cennik/bilet-jednodniowy-winter-legendia-2026/2027",
+   "odczyty": [
+    [
+     "2026-12-03",
+     200.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "zatorland-dorosly",
+   "nazwa": "Zatorland (Zator) – bilet normalny dorosły, bilet jednodniowy (od 91 cm), w kasie",
+   "krotko": "Bilet do Zatorland (Zator)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "zatorland.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zatorland.pl/en/tickets/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     129.9
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "zatorland-rodzina",
+   "nazwa": "Zatorland (Zator) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet dla dziecka 7–12 lat (od 91 cm wzrostu ten sam bilet normalny), bilet jednodniowy, w kasie",
+   "krotko": "Wejście dla rodziny 2+2 do Zatorland (Zator)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "zatorland.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zatorland.pl/en/tickets/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     519.6
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "mandoria-miasto-przygod-dorosly",
+   "nazwa": "Mandoria – Miasto Przygód (Rzgów) – bilet normalny dorosły, całodniowy, zakup w kasie",
+   "krotko": "Bilet do Mandoria – Miasto Przygód (Rzgów)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "mandoria.com",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://mandoria.com/bilety",
+   "odczyty": [
+    [
+     "2026-12-03",
+     174.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "mandoria-miasto-przygod-rodzina",
+   "nazwa": "Mandoria – Miasto Przygód (Rzgów) – bilet rodzinny 2+2, całodniowy, zakup online (rodzinny tylko online)",
+   "krotko": "Wejście dla rodziny 2+2 do Mandoria – Miasto Przygód (Rzgów)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "mandoria.com",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://mandoria.com/bilety",
+   "odczyty": [
+    [
+     "2026-12-03",
+     636.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "dinolandia-dorosly",
+   "nazwa": "Dinolandia (Inwałd) – bilet normalny dorosły, bilet jednodniowy",
+   "krotko": "Bilet do Dinolandia (Inwałd)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "dinolandia.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.dinolandia.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     85.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "dinolandia-rodzina",
+   "nazwa": "Dinolandia (Inwałd) – rodzina 2+2 – liczone: 2 × bilet dla dorosłych + 2 × bilet dla dzieci (od 90 cm do 18 lat), bilet jednodniowy",
+   "krotko": "Wejście dla rodziny 2+2 do Dinolandia (Inwałd)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "dinolandia.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.dinolandia.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     320.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "jurapark-krasiejow-dorosly",
+   "nazwa": "JuraPark Krasiejów (Krasiejów) – bilet normalny dorosły, bilet Kompleksowy, w kasie",
+   "krotko": "Bilet do JuraPark Krasiejów (Krasiejów)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "juraparkkrasiejow.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://juraparkkrasiejow.pl/bilety-i-oferta/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     135.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "jurapark-krasiejow-rodzina",
+   "nazwa": "JuraPark Krasiejów (Krasiejów) – bilet rodzinny 2+2, bilet Kompleksowy, w kasie",
+   "krotko": "Wejście dla rodziny 2+2 do JuraPark Krasiejów (Krasiejów)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "juraparkkrasiejow.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://juraparkkrasiejow.pl/bilety-i-oferta/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     494.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "dream-park-ochaby-dorosly",
+   "nazwa": "Dream Park Ochaby (Ochaby Wielkie) – bilet normalny dorosły, MAX DREAM (wszystkie atrakcje)",
+   "krotko": "Bilet do Dream Park Ochaby (Ochaby Wielkie)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "dream-park.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://dream-park.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     95.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "dream-park-ochaby-rodzina",
+   "nazwa": "Dream Park Ochaby (Ochaby Wielkie) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet od 3 do 16 lat, MAX DREAM",
+   "krotko": "Wejście dla rodziny 2+2 do Dream Park Ochaby (Ochaby Wielkie)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "dream-park.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://dream-park.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     360.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "zoo-wroclaw-z-afrykarium-dorosly",
+   "nazwa": "ZOO Wrocław (z Afrykarium) (Wrocław) – bilet normalny dorosły, jednorazowe wejście, cena standardowa w kasie",
+   "krotko": "Bilet do ZOO Wrocław (z Afrykarium) (Wrocław)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "zoo.wroclaw.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zoo.wroclaw.pl/en/prices/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     99.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "zoo-wroclaw-z-afrykarium-rodzina",
+   "nazwa": "ZOO Wrocław (z Afrykarium) (Wrocław) – bilet rodzinny 2+2, jednorazowe wejście, cena standardowa w kasie",
+   "krotko": "Wejście dla rodziny 2+2 do ZOO Wrocław (z Afrykarium) (Wrocław)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "zoo.wroclaw.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zoo.wroclaw.pl/en/prices/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     329.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "zoo-poznan-dorosly",
+   "nazwa": "Zoo Poznań (Poznań) – bilet normalny dorosły, dzień powszedni, sezon marzec–październik",
+   "krotko": "Bilet do Zoo Poznań (Poznań)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "zoo.poznan.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zoo.poznan.pl/ceny-biletow-wstepu-do-ogrodu-zoologicznego/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     45.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "miejski-ogrod-zoologiczny-w-warszawie-dorosly",
+   "nazwa": "Miejski Ogród Zoologiczny w Warszawie (Warszawa) – bilet normalny dorosły, sezon wiosenno-letni (kwiecień–wrzesień)",
+   "krotko": "Bilet do Miejski Ogród Zoologiczny w Warszawie (Warszawa)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "zoo.waw.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zoo.waw.pl/wizyta-w-zoo/bilety",
+   "odczyty": [
+    [
+     "2026-12-03",
+     45.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "miejski-ogrod-zoologiczny-w-warszawie-rodzina",
+   "nazwa": "Miejski Ogród Zoologiczny w Warszawie (Warszawa) – rodzina 2+2 – liczone: 4 × bilet rodzinny za osobę (2 dorosłych + 2 dzieci do 16 lat), sezon wiosenno-letni",
+   "krotko": "Wejście dla rodziny 2+2 do Miejski Ogród Zoologiczny w Warszawie (Warszawa)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "zoo.waw.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zoo.waw.pl/wizyta-w-zoo/bilety",
+   "odczyty": [
+    [
+     "2026-12-03",
+     140.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "ogrod-zoologiczny-w-opolu-dorosly",
+   "nazwa": "Ogród Zoologiczny w Opolu (Opole) – bilet normalny dorosły, jednorazowy wstęp",
+   "krotko": "Bilet do Ogród Zoologiczny w Opolu (Opole)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "zoo.opole.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zoo.opole.pl/bilety/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     46.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "ogrod-zoologiczny-w-opolu-rodzina",
+   "nazwa": "Ogród Zoologiczny w Opolu (Opole) – rodzina 2+2 – liczone: 4 × bilet grupowy/rodzinny za osobę (2 dorosłych + 2 dzieci), jednorazowy wstęp",
+   "krotko": "Wejście dla rodziny 2+2 do Ogród Zoologiczny w Opolu (Opole)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "zoo.opole.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zoo.opole.pl/bilety/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     152.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "zoo-plock-dorosly",
+   "nazwa": "ZOO Płock (Płock) – bilet podstawowy (normalny) dorosły, jednorazowy",
+   "krotko": "Bilet do ZOO Płock (Płock)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "zoo.plock.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zoo.plock.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     45.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "zoo-plock-rodzina",
+   "nazwa": "ZOO Płock (Płock) – rodzina 2+2 – liczone: 2 × bilet podstawowy + 2 × bilet ulgowy (dziecko w wieku szkolnym), jednorazowy",
+   "krotko": "Wejście dla rodziny 2+2 do ZOO Płock (Płock)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "zoo.plock.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zoo.plock.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     160.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "zoo-zamosc-dorosly",
+   "nazwa": "Zoo Zamość (Zamość) – bilet normalny dorosły, wstęp do ogrodu",
+   "krotko": "Bilet do Zoo Zamość (Zamość)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "zoo.zamosc.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.zoo.zamosc.pl/page/134-cennik-i-godziny-otwarcia",
+   "odczyty": [
+    [
+     "2026-12-03",
+     50.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "zoo-zamosc-rodzina",
+   "nazwa": "Zoo Zamość (Zamość) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (uczniowie), wstęp do ogrodu",
+   "krotko": "Wejście dla rodziny 2+2 do Zoo Zamość (Zamość)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "zoo.zamosc.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.zoo.zamosc.pl/page/134-cennik-i-godziny-otwarcia",
+   "odczyty": [
+    [
+     "2026-12-03",
+     180.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "ogrod-zoobotaniczny-w-toruniu-dorosly",
+   "nazwa": "Ogród Zoobotaniczny w Toruniu (Toruń) – bilet normalny dorosły, sezon 1 kwietnia – 31 października",
+   "krotko": "Bilet do Ogród Zoobotaniczny w Toruniu (Toruń)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "zoo.torun.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.zoo.torun.pl/ceny-biletow",
+   "odczyty": [
+    [
+     "2026-12-03",
+     27.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "ogrod-zoobotaniczny-w-toruniu-rodzina",
+   "nazwa": "Ogród Zoobotaniczny w Toruniu (Toruń) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dzieci po 3. roku życia, uczniowie), sezon 1 kwietnia – 31 października",
+   "krotko": "Wejście dla rodziny 2+2 do Ogród Zoobotaniczny w Toruniu (Toruń)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "zoo.torun.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.zoo.torun.pl/ceny-biletow",
+   "odczyty": [
+    [
+     "2026-12-03",
+     94.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "akwarium-gdynskie-dorosly",
+   "nazwa": "Akwarium Gdyńskie (Gdynia) – bilet normalny dorosły, sezon 1.05–31.08",
+   "krotko": "Bilet do Akwarium Gdyńskie (Gdynia)",
+   "r": "m",
+   "ik": "fish",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "akwarium.gdynia.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://akwarium.gdynia.pl/en/tickets/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     48.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "akwarium-gdynskie-rodzina",
+   "nazwa": "Akwarium Gdyńskie (Gdynia) – bilet rodzinny 2+2, sezon 1.05–31.08",
+   "krotko": "Wejście dla rodziny 2+2 do Akwarium Gdyńskie (Gdynia)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "fish",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "akwarium.gdynia.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://akwarium.gdynia.pl/en/tickets/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     142.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "centrum-nauki-kopernik-dorosly",
+   "nazwa": "Centrum Nauki Kopernik (Warszawa) – bilet normalny dorosły, wystawy, dzień powszedni",
+   "krotko": "Bilet do Centrum Nauki Kopernik (Warszawa)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "kopernik.org.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.kopernik.org.pl/en/visit/ticket-price",
+   "odczyty": [
+    [
+     "2026-12-03",
+     48.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "centrum-nauki-kopernik-rodzina",
+   "nazwa": "Centrum Nauki Kopernik (Warszawa) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dziecko w wieku szkolnym), wystawy, dzień powszedni",
+   "krotko": "Wejście dla rodziny 2+2 do Centrum Nauki Kopernik (Warszawa)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "kopernik.org.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.kopernik.org.pl/en/visit/ticket-price",
+   "odczyty": [
+    [
+     "2026-12-03",
+     164.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "hydropolis-dorosly",
+   "nazwa": "Hydropolis (Wrocław) – bilet normalny dorosły, bilet indywidualny, dzień powszedni",
+   "krotko": "Bilet do Hydropolis (Wrocław)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "bilety.hydropolis.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://bilety.hydropolis.pl/index/cennik.html",
+   "odczyty": [
+    [
+     "2026-12-03",
+     45.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "hydropolis-rodzina",
+   "nazwa": "Hydropolis (Wrocław) – bilet rodzinny 2+2, bilet indywidualny, dzień powszedni",
+   "krotko": "Wejście dla rodziny 2+2 do Hydropolis (Wrocław)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "bilety.hydropolis.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://bilety.hydropolis.pl/index/cennik.html",
+   "odczyty": [
+    [
+     "2026-12-03",
+     130.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "centrum-nauki-experyment-dorosly",
+   "nazwa": "Centrum Nauki Experyment (Gdynia) – bilet normalny dorosły, wystawy",
+   "krotko": "Bilet do Centrum Nauki Experyment (Gdynia)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "experyment.gdynia.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://experyment.gdynia.pl/cennik-szczegolowy/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     35.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "centrum-nauki-experyment-rodzina",
+   "nazwa": "Centrum Nauki Experyment (Gdynia) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dziecko), wystawy",
+   "krotko": "Wejście dla rodziny 2+2 do Centrum Nauki Experyment (Gdynia)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "experyment.gdynia.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://experyment.gdynia.pl/cennik-szczegolowy/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     120.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "planetarium-slaski-park-nauki-dorosly",
+   "nazwa": "Planetarium – Śląski Park Nauki (Chorzów) – bilet normalny dorosły, seans popularnonaukowy ok. 45 min",
+   "krotko": "Bilet do Planetarium – Śląski Park Nauki (Chorzów)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "planetarium.edu.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.planetarium.edu.pl/index/cennik.html",
+   "odczyty": [
+    [
+     "2026-12-03",
+     20.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "planetarium-slaski-park-nauki-rodzina",
+   "nazwa": "Planetarium – Śląski Park Nauki (Chorzów) – bilet rodzinny 2+2, seans popularnonaukowy ok. 45 min (bilet rodzinny 4 osoby)",
+   "krotko": "Wejście dla rodziny 2+2 do Planetarium – Śląski Park Nauki (Chorzów)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "planetarium.edu.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.planetarium.edu.pl/index/cennik.html",
+   "odczyty": [
+    [
+     "2026-12-03",
+     50.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "mlyn-wiedzy-dorosly",
+   "nazwa": "Młyn Wiedzy (Toruń) – bilet normalny dorosły, zwiedzanie wystaw (MW1)",
+   "krotko": "Bilet do Młyn Wiedzy (Toruń)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "mlynwiedzy.org.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://mlynwiedzy.org.pl/zaplanuj-wizyte-w-mlynie-wiedzy/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     33.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "mlyn-wiedzy-rodzina",
+   "nazwa": "Młyn Wiedzy (Toruń) – bilet rodzinny 2+2, zwiedzanie wystaw (MW1) (bilet rodzinny maks. 4 os.)",
+   "krotko": "Wejście dla rodziny 2+2 do Młyn Wiedzy (Toruń)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "mlynwiedzy.org.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://mlynwiedzy.org.pl/zaplanuj-wizyte-w-mlynie-wiedzy/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     90.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "gojump-megapark-dlugosza-dorosly",
+   "nazwa": "GOjump MEGApark Długosza (Wrocław) – bilet normalny dorosły, bilet łączony 2 h GOjump + GOtrix, pon.–czw., na miejscu",
+   "krotko": "Bilet do GOjump MEGApark Długosza (Wrocław)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "wroclaw.dlugosza.gojump.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://wroclaw.dlugosza.gojump.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     69.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "gojump-megapark-dlugosza-rodzina",
+   "nazwa": "GOjump MEGApark Długosza (Wrocław) – rodzina 2+2 – liczone: 4 × ten sam bilet (dziecko płaci jak dorosły), bilet łączony 2 h GOjump + GOtrix, pon.–czw., na miejscu",
+   "krotko": "Wejście dla rodziny 2+2 do GOjump MEGApark Długosza (Wrocław)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "wroclaw.dlugosza.gojump.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://wroclaw.dlugosza.gojump.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     276.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "gojump-bielsko-biala-dorosly",
+   "nazwa": "GOjump Bielsko-Biała (Bielsko-Biała) – bilet normalny dorosły, 2 h, pon.–czw., na miejscu",
+   "krotko": "Bilet do GOjump Bielsko-Biała (Bielsko-Biała)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "bielsko.gojump.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://bielsko.gojump.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     69.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "gojump-bielsko-biala-rodzina",
+   "nazwa": "GOjump Bielsko-Biała (Bielsko-Biała) – rodzina 2+2 – liczone: 4 × ten sam bilet (dziecko płaci jak dorosły), 2 h, pon.–czw., na miejscu",
+   "krotko": "Wejście dla rodziny 2+2 do GOjump Bielsko-Biała (Bielsko-Biała)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "bielsko.gojump.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://bielsko.gojump.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     276.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "jumpworld-wroclaw-dorosly",
+   "nazwa": "JumpWorld Wrocław (Wrocław) – bilet normalny dorosły, 60 minut, cena w parku",
+   "krotko": "Bilet do JumpWorld Wrocław (Wrocław)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "jumpworld.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.jumpworld.pl/en/wroclaw/price-list",
+   "odczyty": [
+    [
+     "2026-12-03",
+     38.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "jumpworld-wroclaw-rodzina",
+   "nazwa": "JumpWorld Wrocław (Wrocław) – rodzina 2+2 – liczone: 4 × bilet normalny (ulgowy tylko pon.–czw. do 15:00), 60 minut, cena w parku",
+   "krotko": "Wejście dla rodziny 2+2 do JumpWorld Wrocław (Wrocław)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "jumpworld.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.jumpworld.pl/en/wroclaw/price-list",
+   "odczyty": [
+    [
+     "2026-12-03",
+     152.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "jumpworld-rzeszow-dorosly",
+   "nazwa": "JumpWorld Rzeszów (Rzeszów) – bilet normalny dorosły, 60 minut, cena w parku",
+   "krotko": "Bilet do JumpWorld Rzeszów (Rzeszów)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "jumpworld.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.jumpworld.pl/pl/rzeszow/cennik",
+   "odczyty": [
+    [
+     "2026-12-03",
+     32.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "jumpworld-rzeszow-rodzina",
+   "nazwa": "JumpWorld Rzeszów (Rzeszów) – bilet rodzinny 2+2, 60 minut, cena w parku",
+   "krotko": "Wejście dla rodziny 2+2 do JumpWorld Rzeszów (Rzeszów)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "jumpworld.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.jumpworld.pl/pl/rzeszow/cennik",
+   "odczyty": [
+    [
+     "2026-12-03",
+     100.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "flypark-poznan-dorosly",
+   "nazwa": "FlyPark Poznań (Poznań) – bilet normalny dorosły, 2 h, pon.–czw., na miejscu",
+   "krotko": "Bilet do FlyPark Poznań (Poznań)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "fly-park.eu",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://fly-park.eu/poznan/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     68.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "flypark-poznan-rodzina",
+   "nazwa": "FlyPark Poznań (Poznań) – rodzina 2+2 – liczone: 4 × ten sam bilet (dziecko płaci jak dorosły), 2 h, pon.–czw., na miejscu",
+   "krotko": "Wejście dla rodziny 2+2 do FlyPark Poznań (Poznań)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "fly-park.eu",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://fly-park.eu/poznan/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     272.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "jumpcity-gdansk-dorosly",
+   "nazwa": "JUMPCITY Gdańsk (Gdańsk) – bilet normalny dorosły, 1 h, pon.–pt., na miejscu",
+   "krotko": "Bilet do JUMPCITY Gdańsk (Gdańsk)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "gdansk.jumpcity.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://gdansk.jumpcity.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     49.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "jumpcity-gdansk-rodzina",
+   "nazwa": "JUMPCITY Gdańsk (Gdańsk) – rodzina 2+2 – liczone: 4 × ten sam bilet (dziecko płaci jak dorosły), 1 h, pon.–pt., na miejscu",
+   "krotko": "Wejście dla rodziny 2+2 do JUMPCITY Gdańsk (Gdańsk)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "gdansk.jumpcity.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://gdansk.jumpcity.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     196.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "cos-torwar-slizgawki-dorosly",
+   "nazwa": "COS Torwar – ślizgawki (Warszawa) – bilet normalny dorosły, ślizgawka 1,5 h (bez wypożyczenia łyżew)",
+   "krotko": "Bilet do COS Torwar – ślizgawki (Warszawa)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "torwar.cos.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://torwar.cos.pl/2702/slizgawki-w-cos-torwar-lodowisko",
+   "odczyty": [
+    [
+     "2026-12-03",
+     28.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "cos-torwar-slizgawki-rodzina",
+   "nazwa": "COS Torwar – ślizgawki (Warszawa) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dziecko), ślizgawka 1,5 h (bez wypożyczenia łyżew)",
+   "krotko": "Wejście dla rodziny 2+2 do COS Torwar – ślizgawki (Warszawa)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "torwar.cos.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://torwar.cos.pl/2702/slizgawki-w-cos-torwar-lodowisko",
+   "odczyty": [
+    [
+     "2026-12-03",
+     96.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "lodowisko-przed-nck-dorosly",
+   "nazwa": "Lodowisko przed NCK (Kraków) – bilet normalny dorosły, ślizgawka 45 min (bez wypożyczenia łyżew)",
+   "krotko": "Bilet do Lodowisko przed NCK (Kraków)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "nck.krakow.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://nck.krakow.pl/lodowisko-przez-nck-2026/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     14.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "lodowisko-przed-nck-rodzina",
+   "nazwa": "Lodowisko przed NCK (Kraków) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (uczeń), ślizgawka 45 min (bez wypożyczenia łyżew)",
+   "krotko": "Wejście dla rodziny 2+2 do Lodowisko przed NCK (Kraków)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "nck.krakow.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://nck.krakow.pl/lodowisko-przez-nck-2026/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     52.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "lodowa-arena-ksos-dorosly",
+   "nazwa": "Lodowa Arena KSOS (Kraków) – bilet normalny dorosły, 60 minut (bez wypożyczenia łyżew)",
+   "krotko": "Bilet do Lodowa Arena KSOS (Kraków)",
+   "r": "m",
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł/bilet",
+   "zrodlo": "centrum.ksos.pl",
+   "film": false,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://centrum.ksos.pl/stm-sidebar/lodowa-arena-cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     16.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
+  },
+  {
+   "id": "lodowa-arena-ksos-rodzina",
+   "nazwa": "Lodowa Arena KSOS (Kraków) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dziecko), 60 minut (bez wypożyczenia łyżew)",
+   "krotko": "Wejście dla rodziny 2+2 do Lodowa Arena KSOS (Kraków)",
+   "r": "n",
+   "skutek": {
+    "x": 1,
+    "t": "jedna wizyta rodziny kosztuje"
+   },
+   "ik": "ticket",
+   "grupa": "Atrakcje dla rodzin",
+   "j": "zł za rodzinę 2+2",
+   "zrodlo": "centrum.ksos.pl",
+   "film": false,
+   "liczone": true,
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://centrum.ksos.pl/stm-sidebar/lodowa-arena-cennik/",
+   "odczyty": [
+    [
+     "2026-12-03",
+     56.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0
   }
  ]
 }
