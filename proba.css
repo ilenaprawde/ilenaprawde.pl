@@ -607,10 +607,9 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .czpage .cz-gr summary h2{margin:0}
 .cz-gs{font-size:14px;color:var(--mut)}.cz-gs b{color:var(--tekst)}
 .cz-gr[open] summary{margin-bottom:8px}
-.cz-wsz h2{margin-bottom:2px}.cz-wsz .cz-s{margin:0}
 .cz-sk{margin:0 0 6px;font-style:italic}
 /* N284: dwa działy na /ceny/, gramatura przy cenie, „Mniej w opakowaniu” */
-.cz-dz{margin-top:18px}.cz-op1{display:inline-block;margin-left:8px;font-size:13px;color:var(--mut);font-weight:400}
+.cz-op1{display:inline-block;margin-left:8px;font-size:13px;color:var(--mut);font-weight:400}
 .cz-op .cz-s{margin:0 0 6px}
 .ix-gr{border-top:1.5px solid var(--linia);padding:4px 0}.ix-gr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}.ix-gr[open] summary{margin-bottom:6px}
 .ix-sk{display:block;font-weight:400;font-size:12.5px;color:var(--mut);font-style:italic;text-transform:none;letter-spacing:0}
@@ -1041,3 +1040,14 @@ html:not(.js) .ix-b{cursor:default}
 .okpage .ok-sort button .tik{width:15px;height:15px;flex:none}
 .okpage .ok-sort button[aria-pressed="true"]{background:var(--akc);border-color:var(--akc);color:#fff}
 .okpage .ok-sort button:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+/* N296: /ceny/ – działy (nagłówek na tle strony, bez karty) i grupy jako niskie wiersze w jednej ramce działu */
+.cz-dz{margin-top:14px}
+.czpage .cz-dz>h2{font-size:clamp(22px,5.5vw,26px);margin:0 0 2px;padding:0 4px;text-align:left}
+.cz-dn{font-size:14px;font-weight:500;color:var(--mut);margin-left:4px}
+.cz-do{margin:0 0 10px;padding:0 4px;font-size:13.5px;color:var(--mut);line-height:1.45}
+.czpage .cz-dl{padding:0 16px}
+.cz-gr+.cz-gr{border-top:1px solid var(--linia)}
+.cz-gr summary{min-height:52px;padding:4px 28px 4px 0}
+.czpage .cz-gr .cz-gt{margin:0;font-size:17px;text-align:left;text-transform:none;letter-spacing:0;color:var(--tekst)}
+.cz-gr[open]{padding-bottom:14px}
+@media(min-width:720px){.czpage .cz-dl{padding:0 28px}}

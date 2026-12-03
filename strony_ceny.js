@@ -216,6 +216,9 @@ const lZm = n => `${n} ${n === 1 ? 'zmiana' : n % 10 >= 2 && n % 10 <= 4 && (n %
 const SKLEP = { 'frisco.pl': 'Frisco.pl', 'rossmann.pl': 'Rossmann' };   // N284: + Rossmann (tabletki Finish w „Chemii gospodarczej”)   // N270: uczciwie – koszyk z jednego sklepu internetowego, nie średnia dla Polski
 const notaSklep = w => { const s = [...new Set(w.map(p => p.zrodlo).filter(z => SKLEP[z]))]; return s.length ? `<p class="cz-s cz-sk">Ceny z ${s.length > 1 ? 'konkretnych sklepów' : 'konkretnego sklepu'} (${s.map(z => SKLEP[z]).join(', ')}), nie średnia dla Polski.${s.every(z => z === 'frisco.pl') ? ' Cena regularna, bez promocji.' : ''}</p>` : ''; };
 // N284: przy ~200 cenach dwa działy: „Rachunki i usługi” (prąd, paliwa, abonamenty…) i „Zakupy w sklepie” (grupy z cenami Frisco.pl – 17 kategorii)
+const GRUPA_ATR = 'Atrakcje dla rodzin';
+// N296: tylko napis na /ceny/ (id grupy i dane bez zmian) – „Zakupy” (Allegro Smart!, dostawa, Castorama) myliło się z działem „Zakupy w sklepie”
+const NAPIS_GR = { 'Zakupy': 'Dostawa i inne zakupy' };   // N296: osobny dział na końcu /ceny/
 const sklepowa = (P, g) => P.some(p => p.grupa === g && SKLEP[p.zrodlo]);
 // ---------- N285: paliwa według województw ----------
 // Pozycje z „woj” (16 województw × Pb95, ON, LPG; autocentrum.pl – średnia ze zgłoszeń kierowców z 24 h) są w grupie „Paliwa”, ale bez wyboru
@@ -250,25 +253,29 @@ const WOJ_JS = "(function(){var s=document.getElementById('cz-woj');if(!s)return
 
 function trescCeny(P, grupy, dzis, baza, tygodniki) {
   const T = top(P), gr30 = dodajDni(dzis, -30), OP = mniejWOpak(P, dzis);
-  const nWsz = P.filter(p => !p.woj).length;
   const wszG = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g)));
-  const dzial = (G, tytul, opis) => { const w = P.filter(p => !p.woj && G.includes(p.grupa)); return G.length && w.length ? `<section class="card cz-wsz cz-dz" aria-labelledby="hdz-${gid(tytul)}"><h2 id="hdz-${gid(tytul)}">${esc(tytul)}: ${w.length}</h2><p class="cz-s">${opis}</p></section>
-` + G.map(sekcja).join('\n') : ''; };
-  const sekcja = g => {
+  // N296: dział = nagłówek na tle strony (bez białej karty) + JEDNA ramka z grupami jako niskie wiersze oddzielone cienką linią
+  const dzial = (G, tytul, opis) => { const w = P.filter(p => !p.woj && G.includes(p.grupa)); return G.length && w.length ? `<section class="cz-dz" aria-labelledby="hdz-${gid(tytul)}"><h2 id="hdz-${gid(tytul)}">${esc(tytul)} <span class="cz-dn">${lCen(w.length)}</span></h2><p class="cz-do">${opis}</p>
+<div class="card cz-dl">
+${G.map(g => sekcja(g, G.length === 1 && g === tytul ? 'Zobacz wszystkie ceny' : '')).join('\n')}
+</div></section>` : ''; };
+  const sekcja = (g, etyk) => {
     const w = P.filter(p => p.grupa === g && !p.woj), W = wojWiersze(P, g, dzis);
     if (!w.length) return '';
     const zm = w.filter(p => p.zmiana && p.od >= gr30).sort((a, b) => (b.od || '').localeCompare(a.od || '')), bez = w.filter(p => !zm.includes(p));
-    return `<details class="card cz-gr" id="g-${gid(g)}"><summary><h2 class="cz-gt">${esc(g)}</h2><span class="cz-gs">${lCen(w.length)}${zm.length ? ` · <b>${lZm(zm.length)}</b> w 30 dni` : ''}</span></summary>
+    return `<details class="cz-gr" id="g-${gid(g)}"><summary><h3 class="cz-gt">${esc(etyk || NAPIS_GR[g] || g)}</h3><span class="cz-gs">${lCen(w.length)}${zm.length ? ` · <b>${lZm(zm.length)}</b> w 30 dni` : ''}</span></summary>
 ${notaSklep(w)}${W.length ? wojWybor(W) : ''}<ul class="cz-l">\n${zm.concat(bez).map(p => { const ww = W.filter(x => x.krajowa === p.id);   // N285: wiersze województwa zaraz pod średnią krajową, którą zastępują
   return (ww.length ? wiersz(p, baza).replace('<li class="cz"', `<li class="cz" data-kraj="${p.id}"`) : wiersz(p, baza))
     + ww.map(x => '\n' + wiersz(x, baza).replace('<li class="cz"', `<li class="cz cz-woj" data-woj="${esc(x.woj)}" data-krajowa="${x.krajowa}" hidden`).replace('<div class="cz-g">', `<p class="cz-wz">${esc(x.wzd)}</p>\n <div class="cz-g">`)).join(''); }).join('\n')}\n</ul>
 </details>`;
   };
-  const gS = wszG.filter(g => sklepowa(P, g)), gR = wszG.filter(g => !gS.includes(g));
-  const sekcje = gS.length && gS.length < wszG.length
-    ? dzial(gR, 'Rachunki i usługi', 'Prąd, gaz, paliwa, abonamenty, serwisy. Dotknij grupy, żeby zobaczyć ceny.') + '\n'
-      + dzial(gS, 'Zakupy w sklepie', 'Jedzenie, chemia, higiena – ceny regularne z konkretnego sklepu internetowego (prawie wszystkie z Frisco.pl), nie średnia dla Polski. Dotknij grupy.')
-    : `<section class="card cz-wsz" aria-labelledby="hwsz"><h2 id="hwsz">Wszystkie ceny: ${nWsz}</h2><p class="cz-s">Dotknij grupy, żeby zobaczyć ceny.</p></section>\n` + wszG.map(sekcja).join('\n');
+  // N296: trzy działy, od najważniejszego dla zwykłego człowieka: rachunki i paliwo → zakupy w sklepie → atrakcje dla rodzin
+  const gA = wszG.filter(g => g === GRUPA_ATR), gS = wszG.filter(g => !gA.includes(g) && sklepowa(P, g)), gR = wszG.filter(g => !gS.includes(g) && !gA.includes(g));
+  const sekcje = gS.length || gA.length
+    ? dzial(gR, 'Rachunki i paliwo', 'Prąd, gaz, paliwo, bilety, abonamenty, apteka. Dotknij grupy, żeby zobaczyć ceny.') + '\n'
+      + dzial(gS, 'Zakupy w sklepie', 'Jedzenie, chemia, higiena – ceny regularne z konkretnego sklepu internetowego (prawie wszystkie z Frisco.pl), nie średnia dla Polski.') + '\n'
+      + dzial(gA, 'Atrakcje dla rodzin', 'Bilety do parków wodnych, zoo, wesołych miasteczek, parków trampolin – z oficjalnych cenników.')
+    : dzial(wszG, 'Wszystkie ceny', 'Dotknij grupy, żeby zobaczyć ceny.');
   const ost = tygodniki.length ? tygodniki[0] : null;
   return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">W tym tygodniu</h2>
 ${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
