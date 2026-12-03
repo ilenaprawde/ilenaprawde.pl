@@ -178,10 +178,14 @@
     [
      "2026-12-02",
      5.63
+    ],
+    [
+     "2026-12-03",
+     5.66
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
    "bledy": 0
   },
   {
@@ -222,10 +226,14 @@
     [
      "2026-12-02",
      7.02
+    ],
+    [
+     "2026-12-03",
+     7.05
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
    "bledy": 0
   },
   {
@@ -266,10 +274,14 @@
     [
      "2026-12-02",
      3.86
+    ],
+    [
+     "2026-12-03",
+     3.86
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
    "bledy": 0
   },
   {
@@ -1621,11 +1633,21 @@
     [
      "2026-12-02",
      4.69
+    ],
+    [
+     "2026-12-03",
+     4.69
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 9.38,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "maslo",
@@ -1646,11 +1668,21 @@
     [
      "2026-12-02",
      6.29
+    ],
+    [
+     "2026-12-03",
+     6.29
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.2,
+    "j": "kg",
+    "cena_za": 31.45,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "mleko",
@@ -1671,11 +1703,21 @@
     [
      "2026-12-02",
      4.39
+    ],
+    [
+     "2026-12-03",
+     4.39
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 4.39,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "jajka",
@@ -1696,11 +1738,21 @@
     [
      "2026-12-02",
      10.99
+    ],
+    [
+     "2026-12-03",
+     10.99
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "szt.",
+    "cena_za": 10.99,
+    "j_za": "zł/szt."
+   }
   },
   {
    "id": "cukier",
@@ -1721,11 +1773,21 @@
     [
      "2026-12-02",
      2.99
+    ],
+    [
+     "2026-12-03",
+     2.99
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 2.99,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "maka",
@@ -1746,11 +1808,21 @@
     [
      "2026-12-02",
      3.19
+    ],
+    [
+     "2026-12-03",
+     3.19
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 3.19,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "ryz",
@@ -1771,11 +1843,21 @@
     [
      "2026-12-02",
      8.39
+    ],
+    [
+     "2026-12-03",
+     8.39
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 8.39,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "makaron",
@@ -1796,11 +1878,21 @@
     [
      "2026-12-02",
      4.69
+    ],
+    [
+     "2026-12-03",
+     4.69
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 11.72,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "herbata",
@@ -1821,11 +1913,21 @@
     [
      "2026-12-02",
      19.99
+    ],
+    [
+     "2026-12-03",
+     19.99
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.184,
+    "j": "kg",
+    "cena_za": 108.64,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kurczak",
@@ -1846,11 +1948,21 @@
     [
      "2026-12-02",
      14.99
+    ],
+    [
+     "2026-12-03",
+     14.99
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 29.98,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "ser-gouda",
@@ -1871,11 +1983,21 @@
     [
      "2026-12-02",
      19.89
+    ],
+    [
+     "2026-12-03",
+     19.89
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 49.73,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "jogurt",
@@ -1896,11 +2018,21 @@
     [
      "2026-12-02",
      3.99
+    ],
+    [
+     "2026-12-03",
+     3.99
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.33,
+    "j": "kg",
+    "cena_za": 12.09,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "twarog",
@@ -1921,11 +2053,21 @@
     [
      "2026-12-02",
      4.49
+    ],
+    [
+     "2026-12-03",
+     4.49
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.25,
+    "j": "kg",
+    "cena_za": 17.96,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "parowki",
@@ -1946,11 +2088,21 @@
     [
      "2026-12-02",
      7.39
+    ],
+    [
+     "2026-12-03",
+     7.39
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.2,
+    "j": "kg",
+    "cena_za": 36.95,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "szynka",
@@ -1971,11 +2123,21 @@
     [
      "2026-12-02",
      8.89
+    ],
+    [
+     "2026-12-03",
+     8.89
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.12,
+    "j": "kg",
+    "cena_za": 74.08,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "jablka",
@@ -1996,11 +2158,21 @@
     [
      "2026-12-02",
      5.89
+    ],
+    [
+     "2026-12-03",
+     5.89
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 5.89,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "banany",
@@ -2021,11 +2193,21 @@
     [
      "2026-12-02",
      6.99
+    ],
+    [
+     "2026-12-03",
+     6.99
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 6.99,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "pomidory",
@@ -2046,11 +2228,21 @@
     [
      "2026-12-02",
      9.99
+    ],
+    [
+     "2026-12-03",
+     9.99
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.6,
+    "j": "kg",
+    "cena_za": 16.65,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "cebula",
@@ -2071,11 +2263,21 @@
     [
      "2026-12-02",
      4.49
+    ],
+    [
+     "2026-12-03",
+     4.49
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 4.49,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "marchew",
@@ -2096,11 +2298,21 @@
     [
      "2026-12-02",
      2.49
+    ],
+    [
+     "2026-12-03",
+     2.49
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.75,
+    "j": "kg",
+    "cena_za": 3.32,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "platki",
@@ -2121,11 +2333,21 @@
     [
      "2026-12-02",
      4.35
+    ],
+    [
+     "2026-12-03",
+     4.35
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 10.87,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kasza",
@@ -2146,11 +2368,21 @@
     [
      "2026-12-02",
      8.39
+    ],
+    [
+     "2026-12-03",
+     8.39
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 20.98,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "plyn-naczynia",
@@ -2171,11 +2403,21 @@
     [
      "2026-12-02",
      8.99
+    ],
+    [
+     "2026-12-03",
+     8.59
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.9,
+    "j": "l",
+    "cena_za": 9.54,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "papier",
@@ -2196,11 +2438,21 @@
     [
      "2026-12-02",
      13.99
+    ],
+    [
+     "2026-12-03",
+     13.99
     ]
    ],
-   "ostatnia_proba": "2026-12-02",
-   "ostatni_ok": "2026-12-02",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "szt.",
+    "cena_za": 13.99,
+    "j_za": "zł/szt."
+   }
   },
   {
    "id": "gaz",
@@ -2315,10 +2567,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     6.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 16.22,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "chleb-tostowy",
@@ -2335,10 +2598,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.39
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 14.78,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "bagietka",
@@ -2355,10 +2629,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.25,
+    "j": "kg",
+    "cena_za": 23.56,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "bulka-wroclawska",
@@ -2375,10 +2660,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.3,
+    "j": "kg",
+    "cena_za": 17.63,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "mleko-32",
@@ -2395,10 +2691,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 4.49,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "mleko-swieze",
@@ -2415,10 +2722,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 4.29,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "mleko-kanka",
@@ -2435,10 +2753,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 3.49,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "smietana",
@@ -2455,10 +2784,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     2.79
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.2,
+    "j": "kg",
+    "cena_za": 13.95,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kefir",
@@ -2475,10 +2815,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.69
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 9.22,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "maslanka",
@@ -2495,10 +2846,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 5.99,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "serek-wiejski",
@@ -2515,10 +2877,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     2.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.2,
+    "j": "kg",
+    "cena_za": 14.95,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "serek-homogenizowany",
@@ -2535,10 +2908,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.19
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.2,
+    "j": "kg",
+    "cena_za": 15.95,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "mozzarella",
@@ -2555,10 +2939,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     11.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.3,
+    "j": "kg",
+    "cena_za": 39.97,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "jogurt-pitny",
@@ -2575,10 +2970,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.33,
+    "j": "l",
+    "cena_za": 13.0,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "mielone-wieprzowe",
@@ -2595,10 +3001,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     13.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 34.98,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "mielone-wieprzowo-wolowe",
@@ -2615,10 +3032,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     11.39
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 28.48,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "mielone-indyk",
@@ -2635,10 +3063,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     13.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 27.98,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "schab",
@@ -2655,10 +3094,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     24.69
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.63,
+    "j": "kg",
+    "cena_za": 39.19,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "karkowka",
@@ -2675,10 +3125,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     23.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.6,
+    "j": "kg",
+    "cena_za": 39.82,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "podudzie",
@@ -2695,10 +3156,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     13.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.55,
+    "j": "kg",
+    "cena_za": 25.44,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "udo-kurczaka",
@@ -2715,10 +3187,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     16.59
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.6,
+    "j": "kg",
+    "cena_za": 27.65,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "boczek",
@@ -2735,10 +3218,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.1,
+    "j": "kg",
+    "cena_za": 74.9,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kielbasa-slaska",
@@ -2755,10 +3249,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     14.79
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 29.58,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kabanosy",
@@ -2775,10 +3280,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     6.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.095,
+    "j": "kg",
+    "cena_za": 68.32,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "pasztet",
@@ -2795,10 +3311,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.09
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.155,
+    "j": "kg",
+    "cena_za": 19.94,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "poledwica",
@@ -2815,10 +3342,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.1,
+    "j": "kg",
+    "cena_za": 79.9,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "salami",
@@ -2835,10 +3373,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     9.59
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.1,
+    "j": "kg",
+    "cena_za": 95.9,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "tunczyk",
@@ -2855,10 +3404,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.59
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.17,
+    "j": "kg",
+    "cena_za": 44.65,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "losos-wedzony",
@@ -2875,10 +3435,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     13.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.1,
+    "j": "kg",
+    "cena_za": 139.9,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "makrela-puszka",
@@ -2895,10 +3466,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     9.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.17,
+    "j": "kg",
+    "cena_za": 54.65,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "sardynki",
@@ -2915,10 +3497,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     6.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.11,
+    "j": "kg",
+    "cena_za": 62.64,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "pomarancze",
@@ -2935,10 +3528,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     6.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 6.29,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "mandarynki",
@@ -2955,10 +3559,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.8,
+    "j": "kg",
+    "cena_za": 9.99,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "cytryny",
@@ -2975,10 +3590,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 11.78,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "gruszki",
@@ -2995,10 +3621,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 7.89,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "winogrona",
@@ -3015,10 +3652,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     13.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.6,
+    "j": "kg",
+    "cena_za": 23.32,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kiwi",
@@ -3035,10 +3683,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     9.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 18.98,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "ogorki",
@@ -3055,10 +3714,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.6,
+    "j": "kg",
+    "cena_za": 12.48,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "papryka",
@@ -3075,10 +3745,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     11.19
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.6,
+    "j": "kg",
+    "cena_za": 18.65,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kapusta",
@@ -3095,10 +3776,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 2.4,
+    "j": "kg",
+    "cena_za": 2.5,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "czosnek",
@@ -3115,10 +3807,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     1.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "szt.",
+    "cena_za": 1.99,
+    "j_za": "zł/szt."
+   }
   },
   {
    "id": "salata",
@@ -3135,10 +3838,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.3,
+    "j": "kg",
+    "cena_za": 19.97,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "pieczarki",
@@ -3155,10 +3869,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 15.98,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kapusta-kiszona",
@@ -3175,10 +3900,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 4.99,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "ogorki-kiszone",
@@ -3195,10 +3931,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     6.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 16.22,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kasza-peczak",
@@ -3215,10 +3962,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.79
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 9.47,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kasza-manna",
@@ -3235,10 +3993,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 10.72,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "corn-flakes",
@@ -3255,10 +4024,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     11.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 23.98,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "bulka-tarta",
@@ -3275,10 +4055,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.79
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 11.97,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "sol",
@@ -3295,10 +4086,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     2.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 2.99,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "makaron-swiderki",
@@ -3315,10 +4117,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.19
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 12.97,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "fasola-jas",
@@ -3335,10 +4148,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.79
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 19.47,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "fasola-czerwona",
@@ -3355,10 +4179,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 9.97,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "oliwa",
@@ -3375,10 +4210,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     31.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.5,
+    "j": "l",
+    "cena_za": 63.98,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "margaryna-kasia",
@@ -3395,10 +4241,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.39
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.25,
+    "j": "kg",
+    "cena_za": 17.56,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "margaryna-flora",
@@ -3415,10 +4272,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     9.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 24.97,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "smalec",
@@ -3435,10 +4303,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     2.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.2,
+    "j": "kg",
+    "cena_za": 14.95,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "maslo-klarowane",
@@ -3455,10 +4334,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     24.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 49.98,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "pieprz",
@@ -3475,10 +4365,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     1.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.02,
+    "j": "kg",
+    "cena_za": 64.5,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "ketchup",
@@ -3495,10 +4396,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     6.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.48,
+    "j": "kg",
+    "cena_za": 14.56,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "majonez",
@@ -3515,10 +4427,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "l",
+    "cena_za": 18.72,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "musztarda",
@@ -3535,10 +4458,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     3.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.185,
+    "j": "kg",
+    "cena_za": 21.57,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "ocet",
@@ -3555,10 +4489,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 4.99,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "kostki-rosolowe",
@@ -3575,10 +4520,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.09
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.06,
+    "j": "kg",
+    "cena_za": 68.17,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "drozdze-instant",
@@ -3595,10 +4551,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     1.79
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.007,
+    "j": "kg",
+    "cena_za": 255.71,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "czekolada-wedel",
@@ -3615,10 +4582,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.09,
+    "j": "kg",
+    "cena_za": 66.56,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "czekolada-milka",
@@ -3635,10 +4613,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     6.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.09,
+    "j": "kg",
+    "cena_za": 77.67,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "wafle",
@@ -3655,10 +4644,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.09
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.18,
+    "j": "kg",
+    "cena_za": 28.28,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "pieguski",
@@ -3675,10 +4675,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.59
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.135,
+    "j": "kg",
+    "cena_za": 41.41,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "herbatniki",
@@ -3695,10 +4706,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.59
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.15,
+    "j": "kg",
+    "cena_za": 37.27,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "baton-zbozowy",
@@ -3715,10 +4737,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     2.19
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.04,
+    "j": "kg",
+    "cena_za": 54.75,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "zelki",
@@ -3735,10 +4768,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.79
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.09,
+    "j": "kg",
+    "cena_za": 53.22,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kinder-bueno",
@@ -3755,10 +4799,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.79
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.039,
+    "j": "kg",
+    "cena_za": 122.82,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "coca-cola",
@@ -3775,10 +4830,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     8.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.5,
+    "j": "l",
+    "cena_za": 5.99,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "sok-hortex",
@@ -3795,10 +4861,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 7.99,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "sok-tymbark",
@@ -3815,10 +4892,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     8.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 8.99,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "woda-cisowianka",
@@ -3835,10 +4923,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     17.94
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 9.0,
+    "j": "l",
+    "cena_za": 1.99,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "napoj-owsiany",
@@ -3855,10 +4954,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 7.99,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "kawa-rozpuszczalna",
@@ -3875,10 +4985,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     34.19
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.2,
+    "j": "kg",
+    "cena_za": 170.95,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kawa-cronat",
@@ -3895,10 +5016,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     37.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.2,
+    "j": "kg",
+    "cena_za": 189.95,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kawa-eduscho",
@@ -3915,10 +5047,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     24.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.25,
+    "j": "kg",
+    "cena_za": 99.96,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kawa-ziarnista",
@@ -3935,10 +5078,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     76.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 76.49,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "herbata-zielona",
@@ -3955,10 +5109,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.035,
+    "j": "kg",
+    "cena_za": 171.14,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kakao",
@@ -3975,10 +5140,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     15.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.15,
+    "j": "kg",
+    "cena_za": 106.6,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "pierogi-ruskie",
@@ -3995,10 +5171,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     9.69
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.45,
+    "j": "kg",
+    "cena_za": 21.53,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "pierogi-mieso",
@@ -4015,10 +5202,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     12.69
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.45,
+    "j": "kg",
+    "cena_za": 28.2,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "warzywa-patelnia",
@@ -4035,10 +5233,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     8.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.45,
+    "j": "kg",
+    "cena_za": 19.98,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "bukiet-warzyw",
@@ -4055,10 +5264,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     8.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.45,
+    "j": "kg",
+    "cena_za": 18.87,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "pizza-mrozona",
@@ -4075,10 +5295,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     12.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.41,
+    "j": "kg",
+    "cena_za": 31.68,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "paluszki-rybne",
@@ -4095,10 +5326,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     14.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.3,
+    "j": "kg",
+    "cena_za": 47.63,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "zupa-mrozona",
@@ -4115,10 +5357,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     8.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.45,
+    "j": "kg",
+    "cena_za": 18.87,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "ariel-proszek",
@@ -4135,10 +5388,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     34.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.1,
+    "j": "kg",
+    "cena_za": 31.81,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "bryza-proszek",
@@ -4155,10 +5419,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     69.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 4.55,
+    "j": "kg",
+    "cena_za": 15.38,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "silan",
@@ -4175,10 +5450,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     22.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.1,
+    "j": "l",
+    "cena_za": 20.81,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "somat",
@@ -4195,10 +5481,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     74.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "szt.",
+    "cena_za": 74.49,
+    "j_za": "zł/szt."
+   }
   },
   {
    "id": "domestos",
@@ -4215,10 +5512,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     12.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 12.99,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "ajax",
@@ -4235,10 +5543,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     13.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 13.49,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "sidolux",
@@ -4255,10 +5574,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.39
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 7.39,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "worki-smieci",
@@ -4275,10 +5605,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     8.69
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "szt.",
+    "cena_za": 8.69,
+    "j_za": "zł/szt."
+   }
   },
   {
    "id": "recznik-papierowy",
@@ -4295,10 +5636,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     9.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "szt.",
+    "cena_za": 9.99,
+    "j_za": "zł/szt."
+   }
   },
   {
    "id": "pasta-colgate",
@@ -4315,10 +5667,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     8.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.075,
+    "j": "l",
+    "cena_za": 119.87,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "pasta-blend-a-med",
@@ -4335,10 +5698,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     9.79
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.075,
+    "j": "l",
+    "cena_za": 130.53,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "mydlo-luksja",
@@ -4355,10 +5729,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     6.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.9,
+    "j": "l",
+    "cena_za": 7.77,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "szampon-schauma",
@@ -4375,10 +5760,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     15.79
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.4,
+    "j": "l",
+    "cena_za": 39.47,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "zel-palmolive",
@@ -4395,10 +5791,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     21.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.75,
+    "j": "l",
+    "cena_za": 29.32,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "rexona",
@@ -4415,10 +5822,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     18.59
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.15,
+    "j": "l",
+    "cena_za": 123.93,
+    "j_za": "zł/l"
+   }
   },
   {
    "id": "podpaski-bella",
@@ -4435,10 +5853,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     5.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "szt.",
+    "cena_za": 5.29,
+    "j_za": "zł/szt."
+   }
   },
   {
    "id": "chusteczki-foxy",
@@ -4455,10 +5884,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     7.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "szt.",
+    "cena_za": 7.99,
+    "j_za": "zł/szt."
+   }
   },
   {
    "id": "pieluchy-pampers",
@@ -4475,10 +5915,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     107.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 1.0,
+    "j": "szt.",
+    "cena_za": 107.99,
+    "j_za": "zł/szt."
+   }
   },
   {
    "id": "pieluchy-huggies",
@@ -4495,10 +5946,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     57.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 28.0,
+    "j": "szt.",
+    "cena_za": 2.07,
+    "j_za": "zł/szt."
+   }
   },
   {
    "id": "chusteczki-pampers",
@@ -4515,10 +5977,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     15.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 60.0,
+    "j": "szt.",
+    "cena_za": 0.27,
+    "j_za": "zł/szt."
+   }
   },
   {
    "id": "bebilon-2",
@@ -4535,10 +6008,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     77.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.8,
+    "j": "kg",
+    "cena_za": 96.86,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "nan-2",
@@ -4555,10 +6039,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     49.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.65,
+    "j": "kg",
+    "cena_za": 76.91,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "kaszka-bobovita",
@@ -4575,10 +6070,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     13.79
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.23,
+    "j": "kg",
+    "cena_za": 59.96,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "chappi",
@@ -4595,10 +6101,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     47.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 2.7,
+    "j": "kg",
+    "cena_za": 17.77,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "purina-one",
@@ -4615,10 +6132,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     24.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.8,
+    "j": "kg",
+    "cena_za": 31.24,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "felix",
@@ -4635,10 +6163,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     11.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.34,
+    "j": "kg",
+    "cena_za": 35.26,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "gourmet",
@@ -4655,10 +6194,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     4.69
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 0.085,
+    "j": "kg",
+    "cena_za": 55.18,
+    "j_za": "zł/kg"
+   }
   },
   {
    "id": "zwirek",
@@ -4675,10 +6225,21 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
-   "bledy": 0
+   "odczyty": [
+    [
+     "2026-12-03",
+     18.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-03",
+   "ostatni_ok": "2026-12-03",
+   "bledy": 0,
+   "opak": {
+    "ilosc": 5.0,
+    "j": "l",
+    "cena_za": 3.66,
+    "j_za": "zł/l"
+   }
   }
  ]
 }
