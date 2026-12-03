@@ -24,6 +24,7 @@
 'use strict';
 const path = require('path'), fs = require('fs'), http = require('http');
 const KOR = __dirname;
+const N214W = require(path.join(KOR, 'strony_n214.js')).WYR_ILE;   // N282: „Najlepsze teraz” po filtrze województwa
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 
 (async () => {
@@ -207,9 +208,12 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   const okD = await p.evaluate(() => { const s = [...document.scripts].map(x => x.textContent).find(t => /var D=\[/.test(t)); return JSON.parse(/var D=(\[.*?\]),dz=/.exec(s)[1]); });
   if (!ok.length) bledy.push('okazje: brak ofert na stronie');
   // N252: limit aktywnych ofert – ostrzeżenie > 20, błąd > 25; „Najlepsze teraz” = 3 pierwsze karty
+  // N282 (decyzja Pawła 3.12.2026): atrakcje dla rodzin (data-kat="atrakcje") bez limitu – liczymy tylko pozostałe okazje
   { const N214 = require(path.join(KOR, 'strony_n214.js'));
-    if (ok.length > N214.LIMIT_BLAD) bledy.push(`okazje: ${ok.length} aktywnych ofert (> ${N214.LIMIT_BLAD}) – zostaw najlepsze`);
-    else if (ok.length > N214.LIMIT_UWAGA) console.log(`  UWAGA: okazje: ${ok.length} aktywnych ofert (> ${N214.LIMIT_UWAGA})`);
+    const nAtr = await p.evaluate(() => [...document.querySelectorAll('.ok[data-kat="atrakcje"]')].filter(a => !a.hidden).length), nLim = ok.length - nAtr;
+    if (nLim > N214.LIMIT_BLAD) bledy.push(`okazje: ${nLim} aktywnych ofert bez atrakcji (> ${N214.LIMIT_BLAD}) – zostaw najlepsze`);
+    else if (nLim > N214.LIMIT_UWAGA) console.log(`  UWAGA: okazje: ${nLim} aktywnych ofert bez atrakcji (> ${N214.LIMIT_UWAGA})`);
+    if (nAtr) console.log(`  okazje: ${nAtr} atrakcji dla rodzin (bez limitu – N282)`);
     const wyr = await p.evaluate(() => [...document.querySelectorAll('.ok.ok-wyr')].length);
     if (wyr !== Math.min(N214.WYR_ILE, ok.length)) bledy.push(`okazje: „Najlepsze teraz” ma ${wyr} ofert zamiast ${Math.min(N214.WYR_ILE, ok.length)}`); }
   for (const o of ok) {
@@ -249,6 +253,37 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     else if (s[0].text !== 'Dobra okazja: https://ilenaprawde.pl/okazje/?z=obraz#o-' + ok1 || s[0].url) bledy.push(`okazje: tekst wiadomości „${s[0].text}”`);
     else console.log(`  klik okazje: ${s[0].pliki[0].n} (${Math.round(s[0].pliki[0].s / 1024)} KB), „${s[0].text}”`); }
   await zapisDl('.ok:not([hidden]) .ok-zap', 'okazje');
+  // N282: „Twoje województwo” – jest tylko przy ≥ 1 atrakcji; filtruje TYLKO atrakcje; „Najlepsze teraz” = 3 z widocznych; brak atrakcji → jedna linijka; wybór w localStorage
+  { const st = await p.evaluate(() => { const s = document.getElementById('ok-woj'), f = document.getElementById('ok-wf');
+      const atr = [...document.querySelectorAll('.ok[data-kat="atrakcje"]')].filter(a => !a.hidden);
+      return { jest: !!(s && f && !f.hidden), atr: atr.length, bezWoj: atr.filter(a => !a.dataset.woj).map(a => a.dataset.id), opcje: s ? [...s.options].map(o => o.value) : [],
+        wojKart: [...new Set(atr.map(a => a.dataset.woj))].sort(), znak: atr.filter(a => !(a.querySelector('.ok-do') || {}).textContent || !a.querySelector('.ok-do').textContent.includes(a.dataset.woj)).map(a => a.dataset.id) }; });
+    if (!!st.atr !== st.jest) bledy.push(`okazje: pole „Twoje województwo” ${st.jest ? 'jest' : 'nie ma go'}, a atrakcji jest ${st.atr} (ma być od 1 atrakcji – N282)`);
+    if (st.bezWoj.length) bledy.push(`okazje: atrakcje bez województwa: ${st.bezWoj.join(', ')}`);
+    if (st.znak.length) bledy.push(`okazje: w linii listy brak województwa: ${st.znak.join(', ')}`);
+    if (st.jest) {
+      if (st.opcje[0] !== '' || JSON.stringify(st.opcje.slice(1).sort()) !== JSON.stringify(st.wojKart)) bledy.push(`okazje: lista województw ${JSON.stringify(st.opcje)} ≠ „Cała Polska” + województwa z atrakcjami ${JSON.stringify(st.wojKart)}`);
+      for (const w of st.opcje.slice(1).concat('podlaskie-test')) {
+        const r = await p.evaluate(w => { const s = document.getElementById('ok-woj');
+          if (![...s.options].some(o => o.value === w)) { const o = document.createElement('option'); o.value = w; s.appendChild(o); }
+          s.value = w; s.dispatchEvent(new Event('change'));
+          const wid = [...document.querySelectorAll('.ok')].filter(a => !a.hidden && getComputedStyle(a).display !== 'none');
+          let ls = null; try { ls = localStorage.getItem('ile_okazje_woj_v1'); } catch (e) {}
+          return { inne: wid.filter(a => a.dataset.kat === 'atrakcje' && a.dataset.woj !== w).length, ogolne: wid.filter(a => a.dataset.kat !== 'atrakcje').length,
+            wszOg: [...document.querySelectorAll('.ok')].filter(a => !a.hidden && a.dataset.kat !== 'atrakcje').length, wyr: wid.filter(a => a.classList.contains('ok-wyr')).length,
+            wyrWLiscie: [...document.querySelectorAll('#ok-l-naj > .ok')].filter(a => getComputedStyle(a).display !== 'none').length, zero: !document.getElementById('ok-woj-0').hidden,
+            jest: wid.some(a => a.dataset.kat === 'atrakcje'), ls, ile: wid.length }; }, w);
+        if (r.inne) bledy.push(`okazje: po wyborze „${w}” widać ${r.inne} atrakcji z innych województw`);
+        if (r.ogolne !== r.wszOg) bledy.push(`okazje: po wyborze „${w}” zniknęły okazje ogólnopolskie (${r.ogolne}/${r.wszOg})`);
+        if (r.wyr !== Math.min(N214W, r.ile) || r.wyrWLiscie !== r.wyr) bledy.push(`okazje: po wyborze „${w}” „Najlepsze teraz” ma ${r.wyr} (w liście ${r.wyrWLiscie}) zamiast ${Math.min(N214W, r.ile)}`);
+        if (r.zero === r.jest) bledy.push(`okazje: po wyborze „${w}” linijka „W tym województwie nie mamy jeszcze atrakcji.” ${r.zero ? 'jest, choć atrakcje są' : 'nie pokazała się'}`);
+        if (r.ls !== w) bledy.push(`okazje: wybór „${w}” nie zapamiętany w przeglądarce (${r.ls})`);
+      }
+      const r0 = await p.evaluate(() => { const s = document.getElementById('ok-woj'); s.value = ''; s.dispatchEvent(new Event('change')); let ls = 'x'; try { ls = localStorage.getItem('ile_okazje_woj_v1'); } catch (e) {}
+        return { ls, ile: [...document.querySelectorAll('.ok')].filter(a => !a.hidden && getComputedStyle(a).display !== 'none').length, wsz: [...document.querySelectorAll('.ok')].filter(a => !a.hidden).length }; });
+      if (r0.ls !== null || r0.ile !== r0.wsz) bledy.push(`okazje: „Cała Polska” nie kasuje zapisu albo nie pokazuje wszystkich (${JSON.stringify(r0)})`);
+      console.log(`  okazje: filtr „Twoje województwo” – ${st.opcje.length - 1} województw, ${st.atr} atrakcji: OK`);
+    } }
   // N233: /oszczednosci/ – każda porada z rankingu
   await p.goto(`${B}/oszczednosci/?test=1`, { waitUntil: 'load' });
   await p.evaluate(() => window.ILE_OBRAZ.fonty());

@@ -1,6 +1,10 @@
 {
-"_licencja": "Tabler Icons 3.53.0 (https://tabler.io/icons) – licencja MIT, tekst: img/LICENCJA_TABLER_ICONS.txt. Kształty skopiowane z fabryka/silnik/grafika/ikony_tabler.json (N214; N219: kategorie i wyszukiwarka). Nowa ikona: dopisz nazwę i ścieżki z tego pliku. N223: „wl-frytki” – ikona własna kanału w stylu Tabler (fabryka/silnik/grafika/ikony_wlasne.json), bez licencji zewnętrznej. N227: wifi, wallet, checklist (strona „Moje rachunki”). N230: horse-toy, heart-handshake (kalkulatory PIT). N245: alert-triangle (kara za brak OC), snowflake (ferie). N247: salad (świeże czy mrożone warzywa), stethoscope (zwolnienie lekarskie). N258: wall (docieplenie ścian). N281: swimming (okazje – atrakcje dla rodzin: parki wodne i termy).",
+"_licencja": "Tabler Icons 3.53.0 (https://tabler.io/icons) – licencja MIT, tekst: img/LICENCJA_TABLER_ICONS.txt. Kształty skopiowane z fabryka/silnik/grafika/ikony_tabler.json (N214; N219: kategorie i wyszukiwarka). Nowa ikona: dopisz nazwę i ścieżki z tego pliku. N223: „wl-frytki” – ikona własna kanału w stylu Tabler (fabryka/silnik/grafika/ikony_wlasne.json), bez licencji zewnętrznej. N227: wifi, wallet, checklist (strona „Moje rachunki”). N230: horse-toy, heart-handshake (kalkulatory PIT). N245: alert-triangle (kara za brak OC), snowflake (ferie). N247: salad (świeże czy mrożone warzywa), stethoscope (zwolnienie lekarskie). N258: wall (docieplenie ścian). N281: swimming (okazje – atrakcje dla rodzin: parki wodne i termy). N282: map-pin (filtr „Twoje województwo” na /okazje/).",
 "ikony": {
+"map-pin": [
+"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0",
+"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"
+],
 "alert-triangle": [
 "M12 9v4",
 "M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0",

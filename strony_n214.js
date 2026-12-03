@@ -47,6 +47,9 @@ function okazje(I, dzis) {
 }
 // N252: „Najlepsze teraz” – 3 wyróżnione: pole wyr:true (w kolejności kwot), wolne miejsca = najwyższa kwota (remis → najbliższy termin); reszta niżej
 const WYR_ILE = 3, LIMIT_UWAGA = 20, LIMIT_BLAD = 25;   // aktywne oferty: test ostrzega > 20 (= limit automatu, decyzja Pawła 2.12.2026), błąd > 25
+// N282 (decyzja Pawła 3.12.2026): atrakcje dla rodzin (kat:'atrakcje') bez limitu – do limitu liczą się tylko pozostałe okazje
+const jestAtrakcja = o => o.kat === 'atrakcje';
+const doLimitu = OK => OK.filter(o => !jestAtrakcja(o));
 function wyroznione(OK) {
   const wyr = OK.filter(o => o.wyr).slice(0, WYR_ILE);
   OK.forEach(o => { if (wyr.length < WYR_ILE && !wyr.includes(o)) wyr.push(o); });
@@ -88,4 +91,4 @@ function filmWynik(c, I, { opub, sprawdzone, dataPradu }) {
   return wiersze.join('');
 }
 
-module.exports = { ikona, kwota, dataPL, ranking, bezDecyzji, okazje, wyroznione, WYR_ILE, LIMIT_UWAGA, LIMIT_BLAD, ICS_JS, ICS, filmWynik };
+module.exports = { ikona, kwota, dataPL, ranking, bezDecyzji, okazje, wyroznione, WYR_ILE, LIMIT_UWAGA, LIMIT_BLAD, jestAtrakcja, doLimitu, ICS_JS, ICS, filmWynik };

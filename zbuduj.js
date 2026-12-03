@@ -1201,7 +1201,9 @@ ${analityka}
     const I = window.ILE, dzisB = dataPL(Date.now()), OK = N214.okazje(I, dzisB);
     OK.forEach(o => { if (!I.OK_RODZAJE[o.rodzaj]) throw new Error(`okazje: ${o.id} – brak pola rodzaj (${Object.keys(I.OK_RODZAJE).join(' | ')}) w OKAZJE (dane.js)`);
       const z = I.okazjaZdanie(o, N214.kwota); if (!z || !(z.start ? z.zw > 0 && z.v >= 0 : z.v > 0) || /\bNaN\b|undefined/.test(z.tekst)) throw new Error(`okazje: ${o.id} – nie da się ułożyć zdania z kwotą („${z && z.tekst}”) – sprawdź okres, cenę i zysk w OKAZJE / OFERTY_START${z && z.start && !z.zw ? '; oferta na start wymaga okres_normalny (najkrótszy okres do kupienia w normalnej cenie: miesiąc / 30 dni / rok – N278b), a przy promocji krótszej niż ten okres bez OFERTY_START także cena_normalna' : ''}`); });
-    if (OK.length > N214.LIMIT_UWAGA) console.log(`UWAGA: okazje: ${OK.length} aktywnych ofert (> ${N214.LIMIT_UWAGA}) – zostaw najlepsze, test_obrazek przerywa powyżej ${N214.LIMIT_BLAD}`);
+    const OKL = N214.doLimitu(OK);   // N282: atrakcje dla rodzin bez limitu
+    if (OKL.length > N214.LIMIT_UWAGA) console.log(`UWAGA: okazje: ${OKL.length} aktywnych ofert (bez atrakcji; > ${N214.LIMIT_UWAGA}) – zostaw najlepsze, test_obrazek przerywa powyżej ${N214.LIMIT_BLAD}`);
+    OK.filter(N214.jestAtrakcja).forEach(o => { if (!o.woj) throw new Error(`okazje: ${o.id} – atrakcja bez województwa (pole woj w OKAZJE, dane.js; automat bierze je z fabryka/silnik/atrakcje.json) – N282`); });
     const icsO = o => Object.assign({}, o, { po: I.okazjaPotem(o, true), odn: o.odnawia, rez: o.rez || '' });   // N252: opis wydarzenia – cena po promocji, rezygnacja
     fs.mkdirSync('okazje/przypomnij', { recursive: true });
     const icsTeraz = new Date(Date.parse(dzisB + 'T05:00:00Z'));   // DTSTAMP stały w ciągu dnia (bez zmian pliku przy kolejnej budowie tego samego dnia)
@@ -1216,15 +1218,18 @@ ${analityka}
     const nazwaK = t => { const i = t.indexOf(': '); return i > 2 ? t.slice(0, i) : t; };
     const krotkaK = z => z.start ? 'w promocji' : String(z.b || '').replace(/\.$/, '');
     const terminK = o => o.do ? 'do ' + o.do.slice(8, 10) + '.' + o.do.slice(5, 7) : '';
+    const rangaK = new Map(OK.map((o, i) => [o.id, i]));   // N282: kolejność kwot (data-r) – filtr województwa układa „Najlepsze teraz” w przeglądarce tak samo jak N214.wyroznione
     const karta = (o, wyr) => {
       const op = ODCINKI.find(x => x.nr === o.nr), film = op && opubB(op) ? `<a class="rk-f" href="https://youtube.com/shorts/${op.yt}" target="_blank" rel="noopener">${N214.ikona('play', 'tik m')}Film #${o.nr}</a>` : '';
       const przyp = N214.ICS.icsDzien(dzisB, o.dni, o.mm, o.termin && o.do, o.tydz);
       const z = I.okazjaZdanie(o, N214.kwota), po = I.okazjaPotem(o), nm = nazwaK(o.t), tk = terminK(o);
-      return `<li class="rk ok${wyr ? ' ok-wyr' : ''}" id="o-${o.id}" data-do="${o.do || ''}" data-id="${o.id}" data-dni="${o.dni}" data-mm="${o.mm || 0}" data-rodzaj="${o.rodzaj}" data-t="${esc(o.t)}"${o.termin ? ` data-termin="${o.do}"` : ''}${o.tydz ? ` data-tydz="${o.tydz}"` : ''}>
- <div class="rk-r"><h3 class="rk-h"><button type="button" class="rk-x" aria-expanded="false" aria-controls="od-${o.id}"><span class="ok-nm"><span class="rk-t">${esc(nm)}</span>${tk ? `<small class="ok-do">${tk}</small>` : ''}</span><span class="rk-kw"><b>${z.k}</b><small>${esc(krotkaK(z))}</small></span><span class="rk-sz" aria-hidden="true"></span></button></h3></div>
+      const atr = N214.jestAtrakcja(o), pod = [atr ? o.woj : '', tk].filter(Boolean).join(' · ');   // N282: województwo atrakcji w linii listy
+      return `<li class="rk ok${wyr ? ' ok-wyr' : ''}" id="o-${o.id}" data-do="${o.do || ''}" data-id="${o.id}" data-dni="${o.dni}" data-mm="${o.mm || 0}" data-rodzaj="${o.rodzaj}" data-t="${esc(o.t)}" data-r="${rangaK.get(o.id)}" data-w="${o.wyr ? 1 : 0}"${atr ? ` data-kat="atrakcje" data-woj="${esc(o.woj)}"` : ''}${o.termin ? ` data-termin="${o.do}"` : ''}${o.tydz ? ` data-tydz="${o.tydz}"` : ''}>
+ <div class="rk-r"><h3 class="rk-h"><button type="button" class="rk-x" aria-expanded="false" aria-controls="od-${o.id}"><span class="ok-nm"><span class="rk-t">${esc(nm)}</span>${pod ? `<small class="ok-do">${esc(pod)}</small>` : ''}</span><span class="rk-kw"><b>${z.k}</b><small>${esc(krotkaK(z))}</small></span><span class="rk-sz" aria-hidden="true"></span></button></h3></div>
  <div class="rk-d" id="od-${o.id}">
  ${nm !== o.t ? `<p class="ok-pe">${esc(o.t)}</p>` : ''}
  <p class="ok-zd" data-zd="${esc(z.tekst)}">${z.a ? esc(z.a) + ' ' : ''}<b>${z.k}</b>${z.start ? '' : z.b ? ' ' + esc(z.b) : '.'}</p>${z.start && z.b ? `<p class="ok-nc">${esc(z.b)}</p>` : ''}${po ? `<p class="rk-p ok-po">${esc(po)}</p>` : ''}
+ ${atr ? `<p class="ok-w"><b>Województwo:</b> ${esc(o.woj)}</p>` : ''}
  <p class="ok-w"><b>Dla kogo:</b> ${esc(o.dla)}</p>
  <p class="ok-w"><b>Do kiedy:</b> ${o.do ? N214.dataPL(o.do) : esc(o.kiedy || 'strona nie podaje terminu')}</p>
  ${o.war ? `<p class="ok-w"><b>Warunek:</b> ${esc(o.war)}</p>` : ''}
@@ -1240,15 +1245,22 @@ ${analityka}
     // N233: zysk, dla – obrazek; N252b: za · kk · zb – zdanie z kwotą na obrazku (kk = duża kwota tekstem jak na karcie; przy ofercie na start cena w promocji), po/odn/rez – opis wydarzenia w kalendarzu
     const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0, zysk: o.zysk, dla: o.dla || '', kiedy: o.do ? '' : (o.kiedy || ''), tydz: o.tydz || 0, okr: o.okr || '', war: o.war || '', rodzaj: o.rodzaj, za: I.okazjaZdanie(o, N214.kwota).a, kk: I.okazjaZdanie(o, N214.kwota).k, zb: I.okazjaZdanie(o, N214.kwota).b, po: I.okazjaPotem(o, true), odn: o.odnawia === false ? false : (o.odnawia === true ? true : null), rez: o.rez || '' })));
     const { wyr: WYR, reszta: RESZTA } = N214.wyroznione(OK);
+    // N282 (decyzja Pawła 3.12.2026): „Twoje województwo” – pokazuje się od 1 atrakcji; filtruje TYLKO atrakcje (okazje ogólnopolskie zawsze widać);
+    //   lista = województwa z co najmniej 1 aktywną atrakcją; wybór zapamiętany w przeglądarce (localStorage ile_okazje_woj_v1, tylko po wyborze; „Cała Polska” kasuje).
+    const WOJ = [...new Set(OK.filter(N214.jestAtrakcja).map(o => o.woj))].sort((a, b) => a.localeCompare(b, 'pl'));
+    const ileW = w => OK.filter(o => N214.jestAtrakcja(o) && o.woj === w).length;
+    const filtrW = WOJ.length ? `<div class="ok-wf" id="ok-wf"><label for="ok-woj">${N214.ikona('map-pin', 'tik m')}Twoje województwo</label><select id="ok-woj"><option value="">Cała Polska</option>${WOJ.map(w => `<option value="${esc(w)}">${esc(w)} (${ileW(w)})</option>`).join('')}</select></div>
+<p class="pyt ok-wf-p">Wybór dotyczy atrakcji dla rodzin – pozostałe okazje widać zawsze.</p>
+<p class="pyt ok-wf-0" id="ok-woj-0" hidden>W tym województwie nie mamy jeszcze atrakcji.</p>` : '';
     zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/' })) + `
 <body class="dz-abonamenty rkpage okpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA, menu: 'oka' })}
 <main class="col nad">
 <section class="card rk-glowa">${okruszki([['Okazje']], BAZA)}<h1>Dobre okazje <mark>teraz</mark></h1>
 <p class="pyt ok-nota">Okazje wybieramy sami. Nie dostajemy prowizji. Każdą ofertę sprawdzamy u źródła.</p>
-<p class="pyt ok-dt">Dotknij okazję – zobaczysz warunki, cenę później i przypomnienie.</p></section>
-${WYR.length ? `<h2 class="ok-sek" id="ok-naj">Najlepsze teraz</h2>\n<ol class="rk-lista ok-lista" aria-labelledby="ok-naj">\n${WYR.map(o => karta(o, true)).join('\n')}\n</ol>` : ''}
-${RESZTA.length ? `<h2 class="ok-sek" id="ok-inne">Pozostałe okazje</h2>\n<ol class="rk-lista ok-lista" aria-labelledby="ok-inne">\n${RESZTA.map(o => karta(o, false)).join('\n')}\n</ol>` : ''}
+<p class="pyt ok-dt">Dotknij okazję – zobaczysz warunki, cenę później i przypomnienie.</p>${filtrW}</section>
+${WYR.length ? `<h2 class="ok-sek" id="ok-naj">Najlepsze teraz</h2>\n<ol class="rk-lista ok-lista" id="ok-l-naj" aria-labelledby="ok-naj">\n${WYR.map(o => karta(o, true)).join('\n')}\n</ol>` : ''}
+${RESZTA.length || WOJ.length ? `<h2 class="ok-sek" id="ok-inne"${RESZTA.length ? '' : ' hidden'}>Pozostałe okazje</h2>\n<ol class="rk-lista ok-lista" id="ok-l-inne" aria-labelledby="ok-inne"${RESZTA.length ? '' : ' hidden'}>\n${RESZTA.map(o => karta(o, false)).join('\n')}\n</ol>` : ''}
 <section class="card" id="ok-0"${OK.length ? ' hidden' : ''}><p class="pyt">Teraz nie mamy sprawdzonej okazji. Nowe dodajemy, gdy tylko je sprawdzimy u źródła.</p></section>
 <section class="card" aria-labelledby="hcp"><h2 id="hcp">Promocje sprawdzane codziennie</h2><div class="kt-grid">${STR.filter(x => x.dzial === 'okazje').map(kafelekStrony).join('')}</div></section>
 <section class="card"><p class="pyt rk-st">Pokazujemy, jak taniej mieć to, czego ludzie potrzebują albo chcą na co dzień – i uczciwie mówimy, ile to będzie kosztować potem. Każdą ofertę codziennie sprawdzamy na stronie firmy: gdy się zmieni – poprawiamy kartę, gdy zniknie albo minie termin – usuwamy ją. Nowe okazje dodajemy po dwóch zgodnych sprawdzeniach u źródła. Przy ofertach na start pokazujemy cenę w promocji i normalną cenę za ten sam okres, a pod nimi – ile zapłacisz później. Bez linków partnerskich. Warunki mogą się zmienić – przed zapisem sprawdź na stronie usługi. To nie jest porada.</p></section>
@@ -1263,6 +1275,22 @@ document.querySelectorAll('.ok').forEach(function(a){var d=a.dataset.do;if(d&&d<
   var u=URL.createObjectURL(new Blob([icsTekst(o,dz,new Date())],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download=o.id+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)})});
 var z=document.getElementById('ok-0');if(z)z.hidden=n>0;
 document.querySelectorAll('.ok-lista').forEach(function(l){if(l.querySelector('.ok:not([hidden])'))return;l.hidden=true;var h=l.previousElementSibling;if(h&&h.classList.contains('ok-sek'))h.hidden=true});   // N278: lista bez aktywnych ofert – bez pustego nagłówka
+// N282: „Twoje województwo” – filtruje tylko atrakcje (data-kat="atrakcje"), „Najlepsze teraz” układa się na nowo (3: wyr, potem najwyższa kwota – jak przy budowie)
+(function(){var s=document.getElementById('ok-woj');if(!s)return;var K='ile_okazje_woj_v1',f=document.getElementById('ok-wf'),zero=document.getElementById('ok-woj-0'),L1=document.getElementById('ok-l-naj'),L2=document.getElementById('ok-l-inne'),
+ all=[].slice.call(document.querySelectorAll('.ok')).sort(function(a,b){return a.dataset.r-b.dataset.r});
+ if(!all.some(function(a){return a.dataset.kat==='atrakcje'&&!a.hidden})){f.hidden=true;[].forEach.call(document.querySelectorAll('.ok-wf-p'),function(x){x.hidden=true});return}
+ function lista(l,ma){if(!l)return;l.hidden=!ma;var h=l.previousElementSibling;if(h&&h.classList.contains('ok-sek'))h.hidden=!ma}
+ function pokaz(w){var jest=false;all.forEach(function(a){var poza=!!w&&a.dataset.kat==='atrakcje'&&a.dataset.woj!==w;a.classList.toggle('ok-poza',poza);if(poza&&a.classList.contains('otw')&&window.ILE_LISTA)window.ILE_LISTA.otworz(a,false);if(w&&a.dataset.kat==='atrakcje'&&a.dataset.woj===w&&!a.hidden)jest=true});
+  zero.hidden=!w||jest;var vis=all.filter(function(a){return!a.hidden&&!a.classList.contains('ok-poza')}),wyr=vis.filter(function(a){return a.dataset.w==='1'}).slice(0,3);
+  vis.forEach(function(a){if(wyr.length<3&&wyr.indexOf(a)<0)wyr.push(a)});
+  if(L1){wyr.forEach(function(a){a.classList.add('ok-wyr');L1.appendChild(a)});all.forEach(function(a){if(wyr.indexOf(a)<0){a.classList.remove('ok-wyr');(L2||L1).appendChild(a)}})}
+  lista(L1,wyr.length>0);lista(L2,vis.length>wyr.length)}
+ var w='';try{w=localStorage.getItem(K)||''}catch(e){}
+ if(w&&![].some.call(s.options,function(o){return o.value===w})&&/^[a-ząćęłńóśźż-]{4,25}$/.test(w)){var o=document.createElement('option');o.value=w;o.textContent=w+' (0)';s.appendChild(o)}
+ var hs='';try{hs=decodeURIComponent(location.hash.slice(1))}catch(e){}var cel=hs&&document.getElementById(hs);
+ if(w&&cel&&cel.dataset&&cel.dataset.kat==='atrakcje'&&cel.dataset.woj!==w)w='';   // link do atrakcji z innego województwa (FB, tygodnik) – pokazujemy ją, wybór zostaje zapisany
+ s.value=w;if(w)pokaz(w);
+ s.addEventListener('change',function(){var v=s.value;try{if(v)localStorage.setItem(K,v);else localStorage.removeItem(K)}catch(e){}pokaz(v)})})();
 // N233/N234: „Udostępnij” – obrazek rysuje przeglądarka (obrazek.js), nic nie wysyłamy; w wiadomości tylko adres /okazje/?z=obraz; „Zapisz obrazek w telefonie” = sam PNG
 document.querySelectorAll('.ok-obr,.ok-zap').forEach(function(b){b.addEventListener('click',function(){var a=b.closest('.ok'),o=D.filter(function(x){return x.id===a.dataset.id})[0];if(!o||!window.ILE_OBRAZ)return;
  var d=window.ILE_OBRAZ.zOkazji(o),m={msg:a.querySelector('.ok-msg'),tekst:'Dobra okazja:'};if(b.classList.contains('ok-zap'))window.ILE_OBRAZ.zapisz(d,m);else window.ILE_OBRAZ.wyslij(d,m)})})})()</script>

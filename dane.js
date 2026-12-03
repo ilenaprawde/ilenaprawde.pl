@@ -1764,6 +1764,8 @@ const wynikDzis=o=>{const d=DZIS[o.nr],c=KALK.find(k=>k.id===o.id);if(!d||!c)ret
 //   stan: 'wygasla' | 'usunieta_przez_pawla' + stan_od (data) + stan_powod – karta znika ze strony, wiersz zostaje jako historia; auto = data dodania przez automat.
 //   Oferty stałe (bez daty końca): kiedy = tekst „Do kiedy” na karcie i obrazku (np. 'co środę, bez terminu'); tydz = dzień tygodnia oferty (1–7) – przypomnienie na najbliższy taki dzień;
 //   okr = czego koniec przypomina kalendarz (dopełniacz, np. 'roku subskrypcji'; domyślnie okres promocyjny / darmowy).
+// N282 (3.12.2026): kat = kategoria z automatu ('atrakcje' = atrakcje dla rodzin); woj = województwo atrakcji małą literą ('mazowieckie') – wpisuje je automat
+//   z fabryka/silnik/atrakcje.json; filtr „Twoje województwo” na /okazje/ (od 1 atrakcji) filtruje tylko karty kat:'atrakcje'; atrakcje nie liczą się do limitu aktywnych.
 const OKAZJE=[
  {id:'spotify-nowi',s:'spotify-nowi',okres_normalny:'miesiąc',t:'Spotify Premium: 1 miesiąc za 0 zł',ik:'music',rodzaj:'bezplatny',potem:'26,99 zł/mies.',odnawia:true,rez:'https://support.spotify.com/pl/article/cancel-premium/',dla:'Nowi użytkownicy.',nr:28,k:'promocja-start'},
  {id:'tmobile-karta',okres_normalny:'30 dni',t:'T-Mobile na kartę: pierwszy miesiąc za 0 zł',ik:'device-sim',rodzaj:'bezplatny',okres:'pierwszy miesiąc',potem:'35 zł co 30 dni',odnawia:true,rez:'https://www.t-mobile.pl/aplikacja',zysk:35,dni:30,dla:'Nowi użytkownicy.',war:'Starter 5 zł i doładowanie min. 10 zł w ciągu 30 dni (zostaje na koncie).',zr:'t-mobile.pl/na-karte',zrd:'2026-12-02',nr:39,k:'abonament'},
