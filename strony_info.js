@@ -44,6 +44,16 @@ function zrodla(CD) {
   return [...m.values()].sort((a, b) => kol.indexOf([...a.czest][0]) - kol.indexOf([...b.czest][0]) || b.n - a.n || a.zr.localeCompare(b.zr));
 }
 
+// N288: kolejne sklepy w koszyku (te same produkty co we Frisco.pl) – na razie tylko historia cen; jedna linijka na /jak-liczymy/
+function sklepyHist(CD) {
+  const S = (CD.sklepy_historia || []).filter(s => s.produkty > 0);
+  if (!S.length) return '';
+  const lst = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' i ' + a[a.length - 1] : a[0];
+  const od = S.map(s => s.od).sort()[0];
+  const prod = n => n + ' ' + (n === 1 ? 'produkt' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'produkty' : 'produktów');
+  return `<p class="small">Od ${dmy(od)} automat zapisuje codziennie także ceny tych samych produktów ${S.length > 1 ? 'w sklepach' : 'w sklepie'} ${lst(S.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.nazwa)}</a> (${prod(s.produkty)})`))}. Na razie tylko do historii – porównanie sklepów pokażemy po kilku miesiącach.</p>`;
+}
+
 function jakLiczymy({ I, CD, poprawki, baza = '' }) {
   const Z = zrodla(CD), R = CD.reguly || { zgodne_odczyty: 2, zmiana_max_proc: 30 };
   const auto = (CD.pozycje || []).filter(p => p.co && !/^ręcznie/.test(p.co));
@@ -72,6 +82,7 @@ ${grupy.map(g => `<h3 class="jl-cz">${esc(g[0].toUpperCase() + g.slice(1))}</h3>
 ${Z.filter(z => ([...z.czest][0] || 'ręcznie') === g).map(pozZr).join('\n')}
 </ul>`).join('\n')}
 <p class="small">Lista powstaje sama z ustawień automatów (${auto.length} cen sprawdzanych automatem). Ceny paliw to średnia w Polsce, prąd – taryfa z opłatą za dystrybucję.</p>
+${sklepyHist(CD)}
 <h2 id="sprawdzone">Ostatnio sprawdzone ceny</h2>
 ${ost ? `<p>Najnowszy odczyt: ${dluga(ost)}. Zmiany cen tydzień do tygodnia – <a href="${baza}/ceny/">Ceny dziś</a>.</p>` : ''}
 <div class="jl-tab"><table class="jl-ceny"><thead><tr><th scope="col">Co</th><th scope="col">Cena</th></tr></thead><tbody>
