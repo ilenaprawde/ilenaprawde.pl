@@ -20,7 +20,8 @@ const path = require('path'), fs = require('fs');
 
 const MAX_SLOW = 30;
 // Strony, których zdania poprawia właśnie inne zlecenie: do podanej daty błąd jest tylko UWAGĄ (nie przerywa testu), potem znów BŁĘDEM – samo, bez ręcznej zmiany.
-const W_TOKU = [{ re: /^\/(ceny|tydzien)\//, do: '2026-12-07', co: 'N286 – zdania skutku zmian cen (skala miesięczna)' }];
+// Wzór wpisu: { re: /^\/ceny\//, do: 'RRRR-MM-DD', co: 'N… – co poprawia' }. N286 (zdania skutku na /ceny/) wdrożone 3.12.2026 – lista pusta.
+const W_TOKU = [];
 const wToku = b => { const a = (/^(\S+)/.exec(b) || [])[1] || '', d = new Date().toISOString().slice(0, 10); return W_TOKU.find(w => w.re.test(a) && d <= w.do); };
 const PRZYIMKI_DOP = /^(do|od|ponad|sprzed|z|ze|dla|około|powyżej|poniżej|przed|bez|zamiast|wobec|spośród|u|niż|ok\.|ostatnich|kolejnych|pierwszych|najbliższych|koszt|kosztu|koszty|cena|ceny|wartość|suma)$/i;   // po nich dopełniacz („od 2 lat”, „koszt 24 miesięcy”, „ostatnich 24 miesięcy”)
 const MARKI_POWTORZENIA = /^(ole)$/i;   // nazwy z powtórzeniem („Ole Ole!”)
