@@ -1013,3 +1013,10 @@ html:not(.js) .ix-b{cursor:default}
 .ix-dym::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ixk);margin-right:6px;vertical-align:0}
 .ix-dym.ix-info::before{display:none}
 .ix-leg:has(.ix-b){grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+/* N282b: /okazje/ – przełącznik kolejności „Najlepsze” / „Najnowsze” (dwa małe przyciski, aria-pressed) */
+.okpage .ok-sort{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.okpage .ok-sort>span{font-weight:700;font-size:14px}
+.okpage .ok-sort button{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:5px 10px;font:inherit;font-size:14px;font-weight:600;color:var(--tekst);background:#fff;border:2px solid var(--linia);border-radius:999px;cursor:pointer}
+.okpage .ok-sort button .tik{width:15px;height:15px;flex:none}
+.okpage .ok-sort button[aria-pressed="true"]{background:var(--akc);border-color:var(--akc);color:#fff}
+.okpage .ok-sort button:focus-visible{outline:3px solid var(--akc);outline-offset:2px}

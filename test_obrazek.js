@@ -207,13 +207,10 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   }));
   const okD = await p.evaluate(() => { const s = [...document.scripts].map(x => x.textContent).find(t => /var D=\[/.test(t)); return JSON.parse(/var D=(\[.*?\]),dz=/.exec(s)[1]); });
   if (!ok.length) bledy.push('okazje: brak ofert na stronie');
-  // N252: limit aktywnych ofert – ostrzeżenie > 20, błąd > 25; „Najlepsze teraz” = 3 pierwsze karty
-  // N282 (decyzja Pawła 3.12.2026): atrakcje dla rodzin (data-kat="atrakcje") bez limitu – liczymy tylko pozostałe okazje
+  // N252: „Najlepsze teraz” = 3 pierwsze karty; N282b (decyzja Pawła 3.12.2026): bez limitu liczby aktywnych ofert (dawniej ostrzeżenie > 20, błąd > 25)
   { const N214 = require(path.join(KOR, 'strony_n214.js'));
-    const nAtr = await p.evaluate(() => [...document.querySelectorAll('.ok[data-kat="atrakcje"]')].filter(a => !a.hidden).length), nLim = ok.length - nAtr;
-    if (nLim > N214.LIMIT_BLAD) bledy.push(`okazje: ${nLim} aktywnych ofert bez atrakcji (> ${N214.LIMIT_BLAD}) – zostaw najlepsze`);
-    else if (nLim > N214.LIMIT_UWAGA) console.log(`  UWAGA: okazje: ${nLim} aktywnych ofert bez atrakcji (> ${N214.LIMIT_UWAGA})`);
-    if (nAtr) console.log(`  okazje: ${nAtr} atrakcji dla rodzin (bez limitu – N282)`);
+    const nAtr = await p.evaluate(() => [...document.querySelectorAll('.ok[data-kat="atrakcje"]')].filter(a => !a.hidden).length);
+    console.log(`  okazje: ${ok.length} aktywnych${nAtr ? `, w tym ${nAtr} atrakcji dla rodzin` : ''} (bez limitu – N282b)`);
     const wyr = await p.evaluate(() => [...document.querySelectorAll('.ok.ok-wyr')].length);
     if (wyr !== Math.min(N214.WYR_ILE, ok.length)) bledy.push(`okazje: „Najlepsze teraz” ma ${wyr} ofert zamiast ${Math.min(N214.WYR_ILE, ok.length)}`); }
   for (const o of ok) {
@@ -283,6 +280,41 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
         return { ls, ile: [...document.querySelectorAll('.ok')].filter(a => !a.hidden && getComputedStyle(a).display !== 'none').length, wsz: [...document.querySelectorAll('.ok')].filter(a => !a.hidden).length }; });
       if (r0.ls !== null || r0.ile !== r0.wsz) bledy.push(`okazje: „Cała Polska” nie kasuje zapisu albo nie pokazuje wszystkich (${JSON.stringify(r0)})`);
       console.log(`  okazje: filtr „Twoje województwo” – ${st.opcje.length - 1} województw, ${st.atr} atrakcji: OK`);
+    } }
+  // N282b: „Najlepsze” / „Najnowsze” – od 2 ofert; „Najnowsze” = jedna lista „Najnowsze okazje” wg data-dod (bez daty na końcu), „Najlepsze teraz” schowane;
+  //   powrót „Najlepsze” = układ jak przy budowie; wybór w localStorage tylko po kliknięciu („Najlepsze” kasuje); działa razem z filtrem województwa
+  { const N214 = require(path.join(KOR, 'strony_n214.js'));
+    const s0 = await p.evaluate(() => { const b = [...document.querySelectorAll('#ok-sort button')]; let ls = 'x'; try { ls = localStorage.getItem('ile_okazje_sort_v1'); } catch (e) {}
+      return { ile: b.length, nap: b.map(x => x.textContent.trim()), wcis: b.map(x => x.getAttribute('aria-pressed')), ls, bez: [...document.querySelectorAll('.ok')].filter(a => !a.hidden && !a.dataset.dod).map(a => a.dataset.id),
+        naj: [...document.querySelectorAll('.ok')].filter(a => !a.hidden && getComputedStyle(a).display !== 'none').map(a => a.dataset.id) }; });
+    if (ok.length > 1 && (s0.ile !== 2 || s0.nap.join('|') !== 'Najlepsze|Najnowsze' || s0.wcis.join('|') !== 'true|false')) bledy.push(`okazje: przełącznik kolejności ${JSON.stringify(s0)} – mają być 2 przyciski „Najlepsze” (wciśnięty) i „Najnowsze” (N282b)`);
+    if (ok.length < 2 && s0.ile) bledy.push('okazje: przełącznik kolejności przy 1 ofercie (ma być od 2)');
+    if (s0.ls !== null) bledy.push(`okazje: kolejność zapisana w przeglądarce bez kliknięcia (${s0.ls})`);
+    if (s0.bez.length) console.log(`  UWAGA: okazje bez daty dodania (dod/auto – przy „Najnowsze” na końcu): ${s0.bez.join(', ')}`);
+    if (s0.ile) {
+      const r = await p.evaluate(() => { document.querySelector('#ok-sort button[data-s="now"]').click();
+        const wid = [...document.querySelectorAll('.ok')].filter(a => !a.hidden && getComputedStyle(a).display !== 'none'); let ls = null; try { ls = localStorage.getItem('ile_okazje_sort_v1'); } catch (e) {}
+        const L1 = document.getElementById('ok-l-naj'), H2 = document.getElementById('ok-inne');
+        return { ids: wid.map(a => a.dataset.id), dod: wid.map(a => a.dataset.dod || ''), r: wid.map(a => +a.dataset.r), wyr: wid.filter(a => a.classList.contains('ok-wyr')).length, l1: !!(L1 && !L1.hidden),
+          h2: H2 ? H2.textContent : '', h2w: !!(H2 && !H2.hidden), ls, wcis: [...document.querySelectorAll('#ok-sort button')].map(x => x.getAttribute('aria-pressed')).join('|') }; });
+      const zle = r.dod.some((d, i) => i && ((r.dod[i - 1] || '0') < (d || '0') || ((r.dod[i - 1] || '0') === (d || '0') && r.r[i - 1] > r.r[i])));
+      if (zle) bledy.push(`okazje: „Najnowsze” – zła kolejność ${JSON.stringify(r.ids.map((x, i) => x + ':' + r.dod[i]))}`);
+      if (r.ids.length !== s0.naj.length) bledy.push(`okazje: „Najnowsze” pokazuje ${r.ids.length} ofert zamiast ${s0.naj.length}`);
+      if (r.l1 || r.wyr || r.h2 !== 'Najnowsze okazje' || !r.h2w) bledy.push(`okazje: „Najnowsze” – ma być jedna lista „Najnowsze okazje” bez „Najlepsze teraz” (${JSON.stringify({ l1: r.l1, wyr: r.wyr, h2: r.h2 })})`);
+      if (r.ls !== 'now' || r.wcis !== 'false|true') bledy.push(`okazje: „Najnowsze” nie zapamiętane / nie wciśnięte (${r.ls}, ${r.wcis})`);
+      // razem z filtrem województwa: wybór województwa przy „Najnowsze” chowa obce atrakcje, lista zostaje jedna
+      const rw = await p.evaluate(() => { const s = document.getElementById('ok-woj'); if (!s || document.getElementById('ok-wf').hidden) return null;
+        const w = [...s.options].map(o => o.value).filter(Boolean)[0]; s.value = w; s.dispatchEvent(new Event('change'));
+        const wid = [...document.querySelectorAll('.ok')].filter(a => !a.hidden && getComputedStyle(a).display !== 'none');
+        const res = { inne: wid.filter(a => a.dataset.kat === 'atrakcje' && a.dataset.woj !== w).length, l1: !document.getElementById('ok-l-naj').hidden };
+        s.value = ''; s.dispatchEvent(new Event('change')); return res; });
+      if (rw && (rw.inne || rw.l1)) bledy.push(`okazje: „Najnowsze” + województwo – ${JSON.stringify(rw)}`);
+      const r2 = await p.evaluate(() => { document.querySelector('#ok-sort button[data-s="naj"]').click();
+        const wid = [...document.querySelectorAll('.ok')].filter(a => !a.hidden && getComputedStyle(a).display !== 'none'); let ls = 'x'; try { ls = localStorage.getItem('ile_okazje_sort_v1'); } catch (e) {}
+        return { ids: wid.map(a => a.dataset.id), wyr: wid.filter(a => a.classList.contains('ok-wyr')).length, h2: (document.getElementById('ok-inne') || {}).textContent, ls }; });
+      if (JSON.stringify(r2.ids) !== JSON.stringify(s0.naj) || r2.wyr !== Math.min(N214.WYR_ILE, s0.naj.length) || r2.ls !== null || r2.h2 !== 'Pozostałe okazje')
+        bledy.push(`okazje: powrót do „Najlepsze” – układ inny niż przy budowie albo zapis nie skasowany (${JSON.stringify({ r2, naj: s0.naj })})`);
+      console.log(`  okazje: przełącznik „Najlepsze / Najnowsze” – ${r.ids.length} ofert, najnowsza: ${r.ids[0]} (${r.dod[0] || 'bez daty'}): OK`);
     } }
   // N233: /oszczednosci/ – każda porada z rankingu
   await p.goto(`${B}/oszczednosci/?test=1`, { waitUntil: 'load' });

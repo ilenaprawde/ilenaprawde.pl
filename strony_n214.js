@@ -46,10 +46,12 @@ function okazje(I, dzis) {
   return I.OKAZJE.map(I.okazja).filter(o => o && (!o.do || o.do >= dzis) && o.zysk > 0).sort(poKwocie);
 }
 // N252: „Najlepsze teraz” – 3 wyróżnione: pole wyr:true (w kolejności kwot), wolne miejsca = najwyższa kwota (remis → najbliższy termin); reszta niżej
-const WYR_ILE = 3, LIMIT_UWAGA = 20, LIMIT_BLAD = 25;   // aktywne oferty: test ostrzega > 20 (= limit automatu, decyzja Pawła 2.12.2026), błąd > 25
-// N282 (decyzja Pawła 3.12.2026): atrakcje dla rodzin (kat:'atrakcje') bez limitu – do limitu liczą się tylko pozostałe okazje
-const jestAtrakcja = o => o.kat === 'atrakcje';
-const doLimitu = OK => OK.filter(o => !jestAtrakcja(o));
+const WYR_ILE = 3;   // N282b (decyzja Pawła 3.12.2026 – „Okazje też bez limitu”): bez limitu aktywnych ofert (wcześniej ostrzeżenie > 20, błąd > 25)
+const jestAtrakcja = o => o.kat === 'atrakcje';   // N282: atrakcje dla rodzin – filtr „Twoje województwo”
+// N282b: data dodania karty – przełącznik „Najnowsze” na /okazje/ (dod = karta ręczna, auto = dodana przez automat; brak → '' = na końcu)
+const dataDodania = o => o.dod || o.auto || '';
+// kolejność „Najnowsze”: najnowsza data dodania, przy remisie kolejność „Najlepsze” (indeks w OK), bez daty – na końcu
+const najnowsze = OK => OK.map((o, i) => [o, i]).sort((a, b) => (dataDodania(b[0]) || '0').localeCompare(dataDodania(a[0]) || '0') || a[1] - b[1]).map(x => x[0]);
 function wyroznione(OK) {
   const wyr = OK.filter(o => o.wyr).slice(0, WYR_ILE);
   OK.forEach(o => { if (wyr.length < WYR_ILE && !wyr.includes(o)) wyr.push(o); });
@@ -91,4 +93,4 @@ function filmWynik(c, I, { opub, sprawdzone, dataPradu }) {
   return wiersze.join('');
 }
 
-module.exports = { ikona, kwota, dataPL, ranking, bezDecyzji, okazje, wyroznione, WYR_ILE, LIMIT_UWAGA, LIMIT_BLAD, jestAtrakcja, doLimitu, ICS_JS, ICS, filmWynik };
+module.exports = { ikona, kwota, dataPL, ranking, bezDecyzji, okazje, wyroznione, WYR_ILE, jestAtrakcja, dataDodania, najnowsze, ICS_JS, ICS, filmWynik };
