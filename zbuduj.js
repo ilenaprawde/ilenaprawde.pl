@@ -521,6 +521,10 @@ const okruszki = (sc, baza = '') => `<nav class="okr" aria-label="Jesteś tutaj"
 // N234 (dopisek): „Udostępnij” (dawniej „Wyślij jako obrazek”) – wszędzie ten sam przycisk z ikoną udostępniania, a pod nim mały link
 // „Zapisz obrazek w telefonie” (sam plik PNG). Telefon: systemowe okno udostępniania (człowiek sam wybiera aplikację); komputer: pobranie + link w schowku.
 // a = atrybuty przycisku (id/klasa), z = atrybuty linku „Zapisz…”
+// N290: link tekstowy z ikoną (karta nagłówka /ceny/) – ikona w linii tekstu (nie osobna kolumna flex), sklejona z pierwszym słowem,
+// strzałka sklejona z ostatnim; przy łamaniu ikona zostaje przy pierwszym słowie, całość wyśrodkowana (styl .zm-link w proba.css)
+const linkIk = (href, ik, tekst) => { const sl = String(tekst).split(' '), pierwsze = sl.shift();
+  return `<p class="rk-mr zm-link"><a href="${href}"><span class="zm-nw">${N214.ikona(ik, 'tik m')}${esc(pierwsze)}</span>${sl.length ? ' ' + esc(sl.join(' ')) : ''}&nbsp;→</a></p>`; };
 const udostepnij = (a, z, napis = 'Udostępnij') => `<span class="udo"><button type="button" ${a}>${N214.ikona('share', 'tik m')}<span>${esc(napis)}</span></button><button type="button" ${z}>Zapisz obrazek w telefonie</button></span>`;
 // N234: stopka identyczna na każdej stronie (także na głównej) – bez powtórki menu: profile kanału, kontakt, prywatność, regulamin
 const STOPKA_PROBA = `<footer class="pstop">${awatar(56)}<p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> / <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebooku</a></p></footer>`;
@@ -1351,8 +1355,8 @@ ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
 <section class="card rk-glowa">${okruszki([['Ceny dziś']], BAZA)}<h1>Co potaniało, co <mark>podrożało</mark>?</h1>
 <p class="pyt">Ceny, które sprawdzamy codziennie i co tydzień. Każda zmiana przeliczona na złotówki.</p>${CENY.P.some(p => p.wyk.length >= 3) ? `
 <p class="cz-wy">Wykresy: ostatnie ${SC.WYKRES_DNI} dni.</p>` : ''}${ZM_NAJ ? `
-<p class="rk-mr zm-link"><a href="${BAZA}${ZM_NAJ.adres}">${N214.ikona('calendar', 'tik m')}Co zdrożeje od 1 stycznia ${ZM_NAJ.rok}? →</a></p>` : ''}${IX_NAJ ? `
-<p class="rk-mr zm-link"><a href="${BAZA}/indeks/">${N214.ikona('chart-bar', 'tik m')}Indeks miesiąca: co podrożało w ${esc(IX_NAJ.w_miesiacu.replace(/ \d{4}$/, ''))}? →</a></p>` : ''}</section>
+${linkIk(BAZA + ZM_NAJ.adres, 'calendar', `Co zdrożeje od 1 stycznia ${ZM_NAJ.rok}?`)}` : ''}${IX_NAJ ? `
+${linkIk(BAZA + '/indeks/', 'chart-bar', `Indeks: co zdrożało w ${IX_NAJ.w_miesiacu.replace(/ \d{4}$/, '')}?`)}` : ''}</section>
 ${SC.trescCeny(CENY.P, CENY_D.grupy, DZIS_C, BAZA, tyg)}
 <section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa i koszyk ze sklepu codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p>
 <p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Co te ceny znaczą dla Twoich rachunków? →</a></p></section>
