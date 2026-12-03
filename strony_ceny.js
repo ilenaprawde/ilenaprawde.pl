@@ -45,28 +45,44 @@ function zDane(I, p, SPR) {
   return isFinite(v) ? { v, data } : null;
 }
 
-// skutek zmiany ceny w zł (ten sam kalkulator z ceną starą i nową; albo różnica × x)
+// N286: skutek zmiany ceny w zł – w skali MIESIĄCA albo na JEDNYM opakowaniu (nigdy rocznie: ceny w ciągu roku się wahają – decyzja Pawła 3.12.2026).
+//  • wzór M (miesiąc): {x, zal}      – x = ilość w roku (jak dotąd), kwota = różnica ceny × x ÷ 12; zal = założenie ilości („przy 2 litrach tygodniowo”, może być "")
+//  • wzór J (jedna sztuka): {za, x?} – kwota = różnica ceny × (x || 1); za = biernik („butelkę”, „pełny bak (45 l)”)
+//                           {k, pole, zm, za} – ten sam kalkulator z ceną starą i nową (różnica wyniku, np. pełny bak)
+const wzor = s => s && (s.za != null ? 'j' : s.zal != null ? 'm' : null);
 function skutek(I, p, stara, nowa) {
-  const s = p.skutek;
-  if (!s || stara == null || nowa == null) return null;
-  if (s.x) return (nowa - stara) * s.x;
+  const s = p.skutek, w = wzor(s);
+  if (!w || stara == null || nowa == null) return null;
+  if (!s.k) return (nowa - stara) * (s.x || 1) / (w === 'm' ? 12 : 1);
   const c = I.KALK.find(k => k.id === s.k);
   if (!c) return null;
   try {
     const zm = Object.assign({}, s.zm || {});
     zm[s.pole] = String(stara); const a = I.licz(c, zm).r.sv;
     zm[s.pole] = String(nowa); const b = I.licz(c, zm).r.sv;
-    return isFinite(a) && isFinite(b) ? b - a : null;
+    return isFinite(a) && isFinite(b) ? (b - a) / (w === 'm' ? 12 : 1) : null;
   } catch (e) { return null; }
 }
 
 const CZAS = { m: ['potaniał', 'podrożał'], z: ['potaniała', 'podrożała'], n: ['potaniało', 'podrożało'], mn: ['potaniały', 'podrożały'] };
-// „Prąd potaniał o 11% – czajnik kosztuje Cię rocznie 24 zł mniej.”
+// kwota skutku: poniżej 1 zł w groszach („40 gr”), do 10 zł z groszami („4,80 zł”), wyżej pełne złote; < 1 gr = brak skutku (null)
+const kwotaSk = v => { const a = Math.abs(v); if (a < 0.995) { const g = Math.round(a * 100); return g ? `${g} gr` : null; } return kwota(a); };
+// „ok.” przy kwocie miesięcznej z założonej ilości (tygodnie, ogrzewanie, przeciętny rachunek); bez „ok.” tylko 1 sztuka co miesiąc (abonament, serwis)
+const okSk = s => wzor(s) === 'm' && s.x !== 12;
+// fragment po myślniku: „przy 2 litrach tygodniowo to ok. 0,87 zł więcej w miesiącu” / „40 gr taniej za butelkę”
+function frazaSk(s, zl) {
+  const k = zl == null ? null : kwotaSk(zl);
+  if (!k) return '';
+  return wzor(s) === 'm' ? `${s.zal ? s.zal + ' ' : ''}to ${okSk(s) ? 'ok. ' : ''}${k} ${zl < 0 ? 'mniej' : 'więcej'} w miesiącu`
+    : `${k} ${zl < 0 ? 'taniej' : 'drożej'} za ${s.za}`;
+}
+// „Mleko podrożało o 5% – przy 2 litrach tygodniowo to ok. 0,87 zł więcej w miesiącu.” / „Płyn do naczyń potaniał o 4,4% – 40 gr taniej za butelkę.”
 function zdanie(p, z) {
   const cz = (CZAS[p.r] || CZAS.m)[z.d > 0 ? 1 : 0];
-  const sk = z.zl != null && Math.abs(z.zl) >= 0.005 ? ` – ${p.skutek.t} ${kwota(Math.abs(z.zl))} ${z.zl < 0 ? 'mniej' : 'więcej'}` : '';
-  return nbsp(`${p.krotko} ${cz} o ${procent(z.pr)}${sk}.`);
+  const f = p.skutek ? frazaSk(p.skutek, z.zl) : '';
+  return nbsp(`${p.krotko} ${cz} o ${procent(z.pr)}${f ? ' – ' + f : ''}.`);
 }
+const maSkutek = z => z && z.zl != null && !!kwotaSk(z.zl);
 
 function pozycje(I, D, SPR, dzis) {
   const uwagi = [];
@@ -99,13 +115,13 @@ function pozycje(I, D, SPR, dzis) {
   return { P, uwagi };
 }
 
-// 3–5 największych zmian tygodnia (tylko ze skutkiem w zł), od największego skutku
+// 3–5 największych zmian tygodnia (tylko ze skutkiem w zł), od największego skutku (N286: skutek miesięczny albo na jednym opakowaniu)
 // N285: ceny w województwach nie idą do „W tym tygodniu” ani do Tygodnika (tylko średnie krajowe); „film”: false (atrakcje) → bf (nie do filmu)
-const top = (P, n = 5) => P.filter(p => !p.woj && p.tydzien && p.tydzien.zl != null && Math.abs(p.tydzien.zl) >= 0.005)
+const top = (P, n = 5) => P.filter(p => !p.woj && p.skutek && maSkutek(p.tydzien))
   .sort((a, b) => Math.abs(b.tydzien.zl) - Math.abs(a.tydzien.zl)).slice(0, n)
   .map(p => ({ id: p.id, ik: p.ik, zd: zdanie(p, p.tydzien), link: p.link, zl: Math.round(p.tydzien.zl * 100) / 100, gora: p.tydzien.d > 0,
     // N215b: pola do automatu filmu „Tygodnik” (fabryka silnik/tygodnik_film.py) – te same liczby co w zdaniu
-    krotko: p.krotko, r: p.r || 'm', ...(p.film === false ? { bf: true } : {}), pr: Math.round(p.tydzien.pr * 10) / 10, t: p.skutek && p.skutek.t, j: p.j,
+    krotko: p.krotko, r: p.r || 'm', ...(p.film === false ? { bf: true } : {}), pr: Math.round(p.tydzien.pr * 10) / 10, t: p.skutek.zal != null ? p.skutek.zal : p.skutek.za, w: wzor(p.skutek), ...(okSk(p.skutek) ? { ok: true } : {}), j: p.j,   // N286: w = 'm' (miesiąc) | 'j' (jedna sztuka)
     stara: p.tydzien.stara, nowa: p.teraz, od: p.tydzien.od,
     wyk: p.wyk && p.wyk.length >= 3 ? p.wyk : undefined }));   // N262: punkty wykresu (30 dni) do tygodnika – zrzut nie zmienia się później
 
@@ -191,7 +207,7 @@ ${L.map(g => `<li class="cz-top up">${ikona('package', 'tik cz-ti')}<p>${esc(zdO
 </ul></section>` : '';
 
 // zW = N262: wykres 30 dni pod zdaniem (tylko tygodnik – na /ceny/ wykres jest przy pozycji niżej)
-const zdTop = (t, baza, zW) => `<li class="cz-top ${t.gora ? 'up' : 'dn'}">${ikona(t.gora ? 'trending-up' : 'trending-down', 'tik cz-ti')}<p>${esc(t.zd).replace(/(\d[\d \u00a0]*(?:,\d+)?[ \u00a0]zł) (mniej|więcej)/, '<b>$1 $2</b>')}${t.link ? ` <a href="${baza}${t.link}">Policz →</a>` : ''}${zW && t.wyk ? wykres(t.wyk, t.gora ? 'up' : 'dn', t.krotko || '', t.j) : ''}</p></li>`;
+const zdTop = (t, baza, zW) => `<li class="cz-top ${t.gora ? 'up' : 'dn'}">${ikona(t.gora ? 'trending-up' : 'trending-down', 'tik cz-ti')}<p>${esc(t.zd).replace(/(\d[\d \u00a0]*(?:,\d+)?[ \u00a0](?:zł|gr)) (mniej|więcej|taniej|drożej)/, '<b>$1 $2</b>')}${t.link ? ` <a href="${baza}${t.link}">Policz →</a>` : ''}${zW && t.wyk ? wykres(t.wyk, t.gora ? 'up' : 'dn', t.krotko || '', t.j) : ''}</p></li>`;
 
 // N270: przy 70+ cenach – na górze tylko zmiany („W tym tygodniu”), niżej „Wszystkie ceny”: każda grupa zwinięta (nagłówek + ile cen i zmian),
 // w środku najpierw ceny zmienione w ostatnich 30 dniach. Link „#c-<id>” (kalkulator → „Zobacz zmiany cen”) sam rozwija swoją grupę.
@@ -322,4 +338,4 @@ ${lista.length ? `<ol class="cz-arch">\n${lista.map(Z => `<li class="card"><a hr
     : `<section class="card"><p class="pyt">Pierwszy tygodnik: niedziela, ${dlugaData(TYDZIEN_START)}. Do tego czasu zobacz <a href="${baza}/ceny/">ceny dziś</a>.</p></section>`}`;
 }
 
-module.exports = { mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
+module.exports = { wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };

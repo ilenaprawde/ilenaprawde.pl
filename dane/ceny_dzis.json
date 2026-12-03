@@ -68,9 +68,8 @@
    "pole": "p",
    "link": "czajnik",
    "skutek": {
-    "k": "czajnik",
-    "pole": "p",
-    "t": "czajnik kosztuje Cię rocznie"
+    "x": 2000,
+    "zal": "przy rachunku przeciętnego mieszkania"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
@@ -98,7 +97,7 @@
    "link": "g12",
    "skutek": {
     "x": 800,
-    "t": "800 kWh w tańszych godzinach kosztuje rocznie"
+    "zal": "przy rachunku przeciętnego mieszkania"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
@@ -126,7 +125,7 @@
    "link": "g12",
    "skutek": {
     "x": 1200,
-    "t": "1200 kWh w droższych godzinach kosztuje rocznie"
+    "zal": "przy rachunku przeciętnego mieszkania"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://selectra.pl/dostawcy-energii/tauron/taryfy",
@@ -159,7 +158,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
@@ -207,7 +206,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
@@ -255,7 +254,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
@@ -301,7 +300,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "dolnośląskie",
    "krajowa": "pb95",
@@ -329,7 +328,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "kujawsko-pomorskie",
    "krajowa": "pb95",
@@ -357,7 +356,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "lubelskie",
    "krajowa": "pb95",
@@ -385,7 +384,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "lubuskie",
    "krajowa": "pb95",
@@ -418,7 +417,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "łódzkie",
    "krajowa": "pb95",
@@ -446,7 +445,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "małopolskie",
    "krajowa": "pb95",
@@ -474,7 +473,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "mazowieckie",
    "krajowa": "pb95",
@@ -507,7 +506,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "opolskie",
    "krajowa": "pb95",
@@ -535,7 +534,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "podkarpackie",
    "krajowa": "pb95",
@@ -568,7 +567,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "podlaskie",
    "krajowa": "pb95",
@@ -601,7 +600,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "pomorskie",
    "krajowa": "pb95",
@@ -629,7 +628,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "śląskie",
    "krajowa": "pb95",
@@ -657,7 +656,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "świętokrzyskie",
    "krajowa": "pb95",
@@ -690,7 +689,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "warmińsko-mazurskie",
    "krajowa": "pb95",
@@ -718,7 +717,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "wielkopolskie",
    "krajowa": "pb95",
@@ -751,7 +750,7 @@
     "zm": {
      "r": "1"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "zachodniopomorskie",
    "krajowa": "pb95",
@@ -784,7 +783,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "dolnośląskie",
    "krajowa": "on",
@@ -812,7 +811,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "kujawsko-pomorskie",
    "krajowa": "on",
@@ -840,7 +839,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "lubelskie",
    "krajowa": "on",
@@ -868,7 +867,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "lubuskie",
    "krajowa": "on",
@@ -896,7 +895,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "łódzkie",
    "krajowa": "on",
@@ -929,7 +928,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "małopolskie",
    "krajowa": "on",
@@ -957,7 +956,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "mazowieckie",
    "krajowa": "on",
@@ -990,7 +989,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "opolskie",
    "krajowa": "on",
@@ -1018,7 +1017,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "podkarpackie",
    "krajowa": "on",
@@ -1046,7 +1045,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "podlaskie",
    "krajowa": "on",
@@ -1074,7 +1073,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "pomorskie",
    "krajowa": "on",
@@ -1102,7 +1101,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "śląskie",
    "krajowa": "on",
@@ -1130,7 +1129,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "świętokrzyskie",
    "krajowa": "on",
@@ -1163,7 +1162,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "warmińsko-mazurskie",
    "krajowa": "on",
@@ -1191,7 +1190,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "wielkopolskie",
    "krajowa": "on",
@@ -1224,7 +1223,7 @@
     "zm": {
      "r": "2"
     },
-    "t": "pełny bak (45 l) kosztuje"
+    "za": "pełny bak (45 l)"
    },
    "woj": "zachodniopomorskie",
    "krajowa": "on",
@@ -1257,7 +1256,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "dolnośląskie",
    "krajowa": "lpg",
@@ -1285,7 +1284,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "kujawsko-pomorskie",
    "krajowa": "lpg",
@@ -1313,7 +1312,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "lubelskie",
    "krajowa": "lpg",
@@ -1341,7 +1340,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "lubuskie",
    "krajowa": "lpg",
@@ -1369,7 +1368,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "łódzkie",
    "krajowa": "lpg",
@@ -1402,7 +1401,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "małopolskie",
    "krajowa": "lpg",
@@ -1430,7 +1429,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "mazowieckie",
    "krajowa": "lpg",
@@ -1463,7 +1462,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "opolskie",
    "krajowa": "lpg",
@@ -1491,7 +1490,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "podkarpackie",
    "krajowa": "lpg",
@@ -1524,7 +1523,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "podlaskie",
    "krajowa": "lpg",
@@ -1552,7 +1551,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "pomorskie",
    "krajowa": "lpg",
@@ -1580,7 +1579,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "śląskie",
    "krajowa": "lpg",
@@ -1608,7 +1607,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "świętokrzyskie",
    "krajowa": "lpg",
@@ -1641,7 +1640,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "warmińsko-mazurskie",
    "krajowa": "lpg",
@@ -1669,7 +1668,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "wielkopolskie",
    "krajowa": "lpg",
@@ -1697,7 +1696,7 @@
     "zm": {
      "r": "3"
     },
-    "t": "45 l gazu kosztuje"
+    "za": "45 l gazu"
    },
    "woj": "zachodniopomorskie",
    "krajowa": "lpg",
@@ -1725,8 +1724,8 @@
    "zrodlo": "play.pl",
    "link": "/abonamenty/",
    "skutek": {
-    "x": 24,
-    "t": "umowa na 2 lata kosztuje"
+    "x": 12,
+    "zal": ""
    },
    "co": "codziennie",
    "url": "https://www.play.pl/oferta/play-abonament/nowy-numer",
@@ -1767,8 +1766,8 @@
    "zrodlo": "virginmobile.pl",
    "link": "/abonamenty/",
    "skutek": {
-    "x": 24,
-    "t": "umowa na 2 lata kosztuje"
+    "x": 12,
+    "zal": ""
    },
    "co": "codziennie",
    "url": "https://virginmobile.pl/abonament",
@@ -1809,8 +1808,8 @@
    "zrodlo": "njumobile.pl",
    "link": "/abonamenty/",
    "skutek": {
-    "x": 24,
-    "t": "2 lata abonamentu kosztują"
+    "x": 12,
+    "zal": ""
    },
    "co": "codziennie",
    "url": "https://www.njumobile.pl/oferta/abonament-mono",
@@ -1851,8 +1850,8 @@
    "zrodlo": "plus.pl",
    "link": "/abonamenty/",
    "skutek": {
-    "x": 24,
-    "t": "umowa na 2 lata kosztuje"
+    "x": 12,
+    "zal": ""
    },
    "co": "codziennie",
    "url": "https://www.plus.pl/abonament?process=acq",
@@ -1893,8 +1892,8 @@
    "zrodlo": "t-mobile.pl",
    "link": "/abonamenty/",
    "skutek": {
-    "x": 24,
-    "t": "umowa na 2 lata kosztuje"
+    "x": 12,
+    "zal": ""
    },
    "co": "codziennie",
    "url": "https://www.t-mobile.pl/abonament-komorkowy",
@@ -1931,8 +1930,8 @@
    "zrodlo": "redbullmobile.pl",
    "link": "/abonamenty/",
    "skutek": {
-    "x": 24,
-    "t": "2 lata kosztują"
+    "x": 12,
+    "zal": ""
    },
    "co": "codziennie",
    "url": "https://www.redbullmobile.pl/",
@@ -1976,7 +1975,7 @@
    "link": "streaming",
    "skutek": {
     "x": 12,
-    "t": "rok Netflixa kosztuje"
+    "zal": ""
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://help.netflix.com/pl/node/24926/pl",
@@ -2004,7 +2003,7 @@
    "link": "streaming",
    "skutek": {
     "x": 12,
-    "t": "rok HBO Max kosztuje"
+    "zal": ""
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.hbomax.com/pl/pl",
@@ -2032,7 +2031,7 @@
    "link": "streaming",
    "skutek": {
     "x": 12,
-    "t": "rok Disney+ kosztuje"
+    "zal": ""
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.disneyplus.com/pl-pl",
@@ -2060,7 +2059,7 @@
    "link": "streaming",
    "skutek": {
     "x": 12,
-    "t": "rok Amazon Prime kosztuje"
+    "zal": ""
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.amazon.pl/prime",
@@ -2088,7 +2087,7 @@
    "link": "podzial-abonamentu",
    "skutek": {
     "x": 12,
-    "t": "rok Spotify kosztuje"
+    "zal": ""
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.spotify.com/pl/premium/",
@@ -2116,7 +2115,7 @@
    "link": "podzial-abonamentu",
    "skutek": {
     "x": 12,
-    "t": "rok planu rodzinnego kosztuje"
+    "zal": ""
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.spotify.com/pl/premium/",
@@ -2145,7 +2144,7 @@
    "zrodlo": "spotify.com",
    "skutek": {
     "x": 12,
-    "t": "rok kosztuje"
+    "zal": ""
    },
    "co": "ręcznie, przy zmianie oferty",
    "url": "https://www.spotify.com/pl/premium/",
@@ -2171,7 +2170,7 @@
    "link": "promocja-start",
    "skutek": {
     "x": 12,
-    "t": "rok Apple Music kosztuje"
+    "zal": ""
    },
    "co": "ręcznie, przy zmianie oferty",
    "url": "https://www.apple.com/pl/apple-music/",
@@ -2197,7 +2196,7 @@
    "link": "promocja-start",
    "skutek": {
     "x": 12,
-    "t": "rok Empik Go kosztuje"
+    "zal": ""
    },
    "co": "ręcznie, przy zmianie oferty",
    "url": "https://www.empik.com/go",
@@ -2223,7 +2222,7 @@
    "link": "promocja-start",
    "skutek": {
     "x": 12,
-    "t": "rok BookBeat kosztuje"
+    "zal": ""
    },
    "co": "ręcznie, przy zmianie oferty",
    "url": "https://www.bookbeat.com/pl",
@@ -2249,7 +2248,7 @@
    "link": "promocja-start",
    "skutek": {
     "x": 12,
-    "t": "rok Playera kosztuje"
+    "zal": ""
    },
    "co": "ręcznie, przy zmianie oferty",
    "url": "https://promocja.player.pl/black-week-3-miesiace-w-cenie-2-promocja",
@@ -2277,7 +2276,7 @@
    "link": "allegro-smart",
    "skutek": {
     "x": 1,
-    "t": "rok Smart! kosztuje"
+    "zal": "przy opłacie z góry"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://allegro.pl/pomoc/dla-kupujacych/korzysci-i-aktywacja-allegro-smart/jak-kupic-usluge-allegro-smart-B8205YeWOID",
@@ -2305,7 +2304,7 @@
    "link": "allegro-smart",
    "skutek": {
     "x": 12,
-    "t": "rok płacony co miesiąc kosztuje"
+    "zal": ""
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://allegro.pl/pomoc/dla-kupujacych/korzysci-i-aktywacja-allegro-smart/jak-kupic-usluge-allegro-smart-B8205YeWOID",
@@ -2332,8 +2331,7 @@
    "pole": "k",
    "link": "allegro-smart",
    "skutek": {
-    "x": 12,
-    "t": "12 paczek w roku kosztuje"
+    "za": "paczkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://allegro.pl/pomoc/dla-kupujacych/zakupy-i-zwroty-z-allegro-smart-/metody-dostawy-i-zwrotu-przesylek-w-ramach-allegro-smart-a1WrzwbOXf6",
@@ -2360,8 +2358,7 @@
    "pole": "d",
    "link": "dostawa",
    "skutek": {
-    "x": 4,
-    "t": "4 dostawy w roku kosztują"
+    "za": "dostawę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://mediamarkt.pl/dostawa",
@@ -2412,8 +2409,7 @@
    "pole": "c1",
    "link": "opakowanie",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.rossmann.pl/kategoria/x,19211",
@@ -2440,8 +2436,7 @@
    "pole": "c2",
    "link": "opakowanie",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.rossmann.pl/kategoria/x,19211",
@@ -2468,8 +2463,7 @@
    "pole": "c3",
    "link": "opakowanie",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.rossmann.pl/kategoria/x,19211",
@@ -2496,8 +2490,7 @@
    "pole": "ds",
    "link": "pizza",
    "skutek": {
-    "x": 12,
-    "t": "pizza w domu raz w miesiącu kosztuje rocznie"
+    "za": "jedną pizzę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2525,7 +2518,7 @@
    "link": "frytki",
    "skutek": {
     "x": 33.33,
-    "t": "pół kilo mrożonych frytek raz w tygodniu kosztuje rocznie"
+    "zal": "przy frytkach raz w tygodniu"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2548,7 +2541,7 @@
    "link": "frytki",
    "skutek": {
     "x": 59.09,
-    "t": "domowe frytki raz w tygodniu kosztują rocznie"
+    "zal": "przy domowych frytkach raz w tygodniu"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2571,7 +2564,7 @@
    "link": "woda",
    "skutek": {
     "x": 121.67,
-    "t": "woda z butelek dla 2 osób kosztuje rocznie"
+    "zal": "przy wodzie z butelek dla 2 osób"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2594,7 +2587,7 @@
    "link": "kawa",
    "skutek": {
     "x": 73,
-    "t": "2 kawy dziennie z kapsułek kosztują rocznie"
+    "zal": "przy 2 kawach dziennie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2617,7 +2610,7 @@
    "link": "kawa",
    "skutek": {
     "x": 8.32,
-    "t": "2 kawy dziennie z kawy mielonej kosztują rocznie"
+    "zal": "przy 2 kawach dziennie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2640,7 +2633,7 @@
    "link": "kapsulki-czy-proszek",
    "skutek": {
     "x": 3.47,
-    "t": "4 prania w tygodniu z kapsułkami kosztują rocznie"
+    "zal": "przy 4 praniach w tygodniu"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2663,7 +2656,7 @@
    "link": "kapsulki-czy-proszek",
    "skutek": {
     "x": 2.6,
-    "t": "4 prania w tygodniu z proszkiem kosztują rocznie"
+    "zal": "przy 4 praniach w tygodniu"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2686,7 +2679,7 @@
    "link": "swieze-czy-mrozone",
    "skutek": {
     "x": 52,
-    "t": "brokuł raz w tygodniu kosztuje rocznie"
+    "zal": "przy jednym brokule raz w tygodniu"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2709,7 +2702,7 @@
    "link": "swieze-czy-mrozone",
    "skutek": {
     "x": 52,
-    "t": "mrożony brokuł raz w tygodniu kosztuje rocznie"
+    "zal": "przy jednym opakowaniu raz w tygodniu"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2731,8 +2724,7 @@
    "pole": "mi",
    "link": "wigilia",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2754,8 +2746,7 @@
    "pole": "ko",
    "link": "wigilia",
    "skutek": {
-    "x": 1,
-    "t": "słoik kosztuje"
+    "za": "słoik"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2777,8 +2768,7 @@
    "pole": "sl",
    "link": "wigilia",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2800,8 +2790,7 @@
    "pole": "sm",
    "link": "wigilia",
    "skutek": {
-    "x": 1,
-    "t": "kubek kosztuje"
+    "za": "kubek"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2823,8 +2812,7 @@
    "pole": "ps",
    "link": "wigilia",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2846,8 +2834,7 @@
    "pole": "mo",
    "link": "wigilia",
    "skutek": {
-    "x": 1,
-    "t": "słoik kosztuje"
+    "za": "słoik"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2869,8 +2856,7 @@
    "pole": "or",
    "link": "wigilia",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2892,8 +2878,7 @@
    "pole": "ro",
    "link": "wigilia",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2915,8 +2900,7 @@
    "pole": "gr",
    "link": "wigilia",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -2939,7 +2923,7 @@
    "link": "docieplenie",
    "skutek": {
     "x": 172.5,
-    "t": "docieplenie domu 150 m² (172,5 m² ściany) kosztuje"
+    "za": "docieplenie domu 150 m²"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.castorama.pl",
@@ -2961,8 +2945,7 @@
    "pole": "ac",
    "link": "lek-dawka",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.doz.pl/apteka/p165072-Paracetamol_Zentiva_500_mg_tabletki_20_szt.",
@@ -2993,8 +2976,7 @@
    "pole": "bc",
    "link": "lek-dawka",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.gdziepolek.pl/produkty/5684/apap-tabletki-powlekane/apteki",
@@ -3025,8 +3007,7 @@
    "pole": "cc",
    "link": "lek-dawka",
    "skutek": {
-    "x": 1,
-    "t": "opakowanie kosztuje"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.gdziepolek.pl/produkty/26254/efferalgan-tabletki-musujace/apteki",
@@ -3055,7 +3036,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 104,
-    "t": "2 bochenki tygodniowo kosztują rocznie"
+    "zal": "przy 2 bochenkach tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3090,7 +3071,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "kostka masła co tydzień kosztuje rocznie"
+    "zal": "przy jednej kostce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3125,7 +3106,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 156,
-    "t": "3 litry mleka tygodniowo kosztują rocznie"
+    "zal": "przy 3 litrach tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3160,7 +3141,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "10 jajek co tydzień kosztuje rocznie"
+    "zal": "przy 10 jajkach tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3194,8 +3175,7 @@
    "j": "zł/kg",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "kilogram cukru co miesiąc kosztuje rocznie"
+    "za": "kilogram"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3229,8 +3209,7 @@
    "j": "zł/kg",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "kilogram mąki co miesiąc kosztuje rocznie"
+    "za": "kilogram"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3264,8 +3243,7 @@
    "j": "zł/kg",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "kilogram ryżu co miesiąc kosztuje rocznie"
+    "za": "kilogram"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3300,7 +3278,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "paczka makaronu co tydzień kosztuje rocznie"
+    "zal": "przy jednej paczce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3334,8 +3312,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "paczka herbaty co miesiąc kosztuje rocznie"
+    "za": "paczkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3370,7 +3347,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "pół kilo filetu co tydzień kosztuje rocznie"
+    "zal": "przy pół kilo tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3405,7 +3382,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie sera co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3440,7 +3417,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 104,
-    "t": "2 jogurty tygodniowo kosztują rocznie"
+    "zal": "przy 2 jogurtach tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3475,7 +3452,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "kostka twarogu co tydzień kosztuje rocznie"
+    "zal": "przy jednej kostce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3510,7 +3487,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "paczka parówek co tydzień kosztuje rocznie"
+    "zal": "przy jednej paczce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3545,7 +3522,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 104,
-    "t": "2 opakowania szynki tygodniowo kosztują rocznie"
+    "zal": "przy 2 opakowaniach tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3580,7 +3557,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "kilogram jabłek co tydzień kosztuje rocznie"
+    "zal": "przy kilogramie tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3615,7 +3592,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "kilogram bananów co tydzień kosztuje rocznie"
+    "zal": "przy kilogramie tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3650,7 +3627,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "tacka pomidorów co tydzień kosztuje rocznie"
+    "zal": "przy jednej tacce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3685,7 +3662,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 24,
-    "t": "kilogram cebuli co dwa tygodnie kosztuje rocznie"
+    "zal": "przy kilogramie co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3720,7 +3697,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "marchew co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3755,7 +3732,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "paczka płatków co tydzień kosztuje rocznie"
+    "zal": "przy jednej paczce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3790,7 +3767,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 24,
-    "t": "paczka kaszy co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3824,8 +3801,7 @@
    "j": "zł/butelka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "butelka płynu co miesiąc kosztuje rocznie"
+    "za": "butelkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3860,7 +3836,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "8 rolek co dwa tygodnie kosztuje rocznie"
+    "zal": "przy 8 rolkach co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3895,7 +3871,7 @@
    "zrodlo": "myorlen.pl",
    "skutek": {
     "x": 12000,
-    "t": "12000 kWh gazu na ogrzewanie mieszkania kosztuje rocznie"
+    "zal": "przy ogrzewaniu mieszkania gazem"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://myorlen.pl/dla-domu/taryfa-gazu",
@@ -3920,7 +3896,7 @@
    "zrodlo": "warszawa19115.pl",
    "skutek": {
     "x": 480,
-    "t": "2 przejazdy dziennie w dni robocze kosztują rocznie"
+    "zal": "przy 2 przejazdach w dni robocze"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://warszawa19115.pl/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
@@ -3945,7 +3921,7 @@
    "zrodlo": "warszawa19115.pl",
    "skutek": {
     "x": 480,
-    "t": "2 przejazdy dziennie w dni robocze kosztują rocznie"
+    "zal": "przy 2 przejazdach w dni robocze"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://warszawa19115.pl/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
@@ -3972,8 +3948,7 @@
    "pole": "o",
    "link": "frytki",
    "skutek": {
-    "x": 12,
-    "t": "litr oleju co miesiąc kosztuje rocznie"
+    "za": "litr"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -3993,7 +3968,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "bochenek tygodniowo kosztuje rocznie"
+    "zal": "przy jednym bochenku tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4024,7 +3999,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "chleb tostowy co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4055,7 +4030,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "bagietka co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej bagietce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4086,7 +4061,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "bułka wrocławska co tydzień kosztuje rocznie"
+    "zal": "przy jednej bułce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4117,7 +4092,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 104,
-    "t": "2 litry mleka tygodniowo kosztują rocznie"
+    "zal": "przy 2 litrach tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4148,7 +4123,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 104,
-    "t": "2 litry mleka tygodniowo kosztują rocznie"
+    "zal": "przy 2 litrach tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4179,7 +4154,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 104,
-    "t": "2 litry mleka tygodniowo kosztują rocznie"
+    "zal": "przy 2 litrach tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4210,7 +4185,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "kubek śmietany co tydzień kosztuje rocznie"
+    "zal": "przy jednym kubku tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4241,7 +4216,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "kefir co tydzień kosztuje rocznie"
+    "zal": "przy jednym kefirze tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4272,7 +4247,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "litr maślanki co dwa tygodnie kosztuje rocznie"
+    "zal": "przy litrze co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4303,7 +4278,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "serek wiejski co tydzień kosztuje rocznie"
+    "zal": "przy jednym serku tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4334,7 +4309,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "serek co tydzień kosztuje rocznie"
+    "zal": "przy jednym serku tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4364,8 +4339,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "kostka mozzarelli co miesiąc kosztuje rocznie"
+    "za": "kostkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4396,7 +4370,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "jogurt pitny co tydzień kosztuje rocznie"
+    "zal": "przy jednym jogurcie tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4427,7 +4401,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie mielonego co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4458,7 +4432,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie mielonego co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4489,7 +4463,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie mielonego co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4519,8 +4493,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "kawałek schabu co miesiąc kosztuje rocznie"
+    "za": "kawałek"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4550,8 +4523,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "kawałek karkówki co miesiąc kosztuje rocznie"
+    "za": "kawałek"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4582,7 +4554,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie podudzi co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4613,7 +4585,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie ud co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4644,7 +4616,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie boczku co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4675,7 +4647,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "kiełbasa co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4706,7 +4678,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka kabanosów co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4737,7 +4709,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "pasztet co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym pasztecie co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4768,7 +4740,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "opakowanie polędwicy co tydzień kosztuje rocznie"
+    "zal": "przy jednym opakowaniu tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4799,7 +4771,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie salami co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4830,7 +4802,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "puszka tuńczyka co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej puszce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4860,8 +4832,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "opakowanie łososia co miesiąc kosztuje rocznie"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4892,7 +4863,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "puszka makreli co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej puszce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4922,8 +4893,7 @@
    "j": "zł/puszka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "puszka sardynek co miesiąc kosztuje rocznie"
+    "za": "puszkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4954,7 +4924,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "kilogram pomarańczy co tydzień kosztuje rocznie"
+    "zal": "przy kilogramie tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -4985,7 +4955,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie mandarynek co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5016,7 +4986,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "siatka cytryn co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej siatce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5047,7 +5017,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "kilogram gruszek co dwa tygodnie kosztuje rocznie"
+    "zal": "przy kilogramie co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5078,7 +5048,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie winogron co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5109,7 +5079,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie kiwi co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5140,7 +5110,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "opakowanie ogórków co tydzień kosztuje rocznie"
+    "zal": "przy jednym opakowaniu tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5171,7 +5141,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "opakowanie papryki co tydzień kosztuje rocznie"
+    "zal": "przy jednym opakowaniu tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5201,8 +5171,7 @@
    "j": "zł/szt.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "główka kapusty co miesiąc kosztuje rocznie"
+    "za": "główkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5233,7 +5202,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "główka czosnku co tydzień kosztuje rocznie"
+    "zal": "przy jednej główce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5264,7 +5233,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "sałata co tydzień kosztuje rocznie"
+    "zal": "przy jednej sałacie tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5295,7 +5264,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "opakowanie pieczarek co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5325,8 +5294,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "kilogram kapusty kiszonej co miesiąc kosztuje rocznie"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5357,7 +5325,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "ogórki kiszone co dwa tygodnie kosztują rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5387,8 +5355,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "paczka kaszy co miesiąc kosztuje rocznie"
+    "za": "paczkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5418,8 +5385,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "paczka kaszy manny co miesiąc kosztuje rocznie"
+    "za": "paczkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5450,7 +5416,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka płatków co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5480,8 +5446,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "bułka tarta co dwa miesiące kosztuje rocznie"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5511,8 +5476,7 @@
    "j": "zł/kg",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "kilogram soli co dwa miesiące kosztuje rocznie"
+    "za": "kilogram"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5543,7 +5507,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "paczka makaronu co tydzień kosztuje rocznie"
+    "zal": "przy jednej paczce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5573,8 +5537,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "paczka fasoli co dwa miesiące kosztuje rocznie"
+    "za": "paczkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5604,8 +5567,7 @@
    "j": "zł/puszka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "puszka fasoli co miesiąc kosztuje rocznie"
+    "za": "puszkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5635,8 +5597,7 @@
    "j": "zł/butelka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "butelka oliwy co dwa miesiące kosztuje rocznie"
+    "za": "butelkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5667,7 +5628,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "kostka margaryny co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej kostce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5698,7 +5659,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "kubek margaryny co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym kubku co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5728,8 +5689,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "smalec co miesiąc kosztuje rocznie"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5759,8 +5719,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "słoik masła klarowanego co dwa miesiące kosztuje rocznie"
+    "za": "słoik"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5790,8 +5749,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "torebka pieprzu co miesiąc kosztuje rocznie"
+    "za": "torebkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5821,8 +5779,7 @@
    "j": "zł/butelka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "butelka ketchupu co miesiąc kosztuje rocznie"
+    "za": "butelkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5852,8 +5809,7 @@
    "j": "zł/słoik",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "słoik majonezu co miesiąc kosztuje rocznie"
+    "za": "słoik"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5883,8 +5839,7 @@
    "j": "zł/słoik",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "słoik musztardy co miesiąc kosztuje rocznie"
+    "za": "słoik"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5914,8 +5869,7 @@
    "j": "zł/butelka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 4,
-    "t": "butelka octu co kwartał kosztuje rocznie"
+    "za": "butelkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5945,8 +5899,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "paczka kostek co miesiąc kosztuje rocznie"
+    "za": "paczkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -5976,8 +5929,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "torebka drożdży co miesiąc kosztuje rocznie"
+    "za": "torebkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6008,7 +5960,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "tabliczka czekolady co tydzień kosztuje rocznie"
+    "zal": "przy jednej tabliczce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6039,7 +5991,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "tabliczka czekolady co tydzień kosztuje rocznie"
+    "zal": "przy jednej tabliczce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6070,7 +6022,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka wafli co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6101,7 +6053,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka ciastek co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6132,7 +6084,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka herbatników co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6163,7 +6115,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "baton co tydzień kosztuje rocznie"
+    "zal": "przy jednym batonie tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6194,7 +6146,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka żelek co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6225,7 +6177,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "batonik co tydzień kosztuje rocznie"
+    "zal": "przy jednym batoniku tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6256,7 +6208,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "butelka coli co tydzień kosztuje rocznie"
+    "zal": "przy jednej butelce tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6287,7 +6239,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "litr soku co tydzień kosztuje rocznie"
+    "zal": "przy litrze tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6318,7 +6270,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "litr soku co tydzień kosztuje rocznie"
+    "zal": "przy litrze tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6349,7 +6301,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "zgrzewka wody co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej zgrzewce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6380,7 +6332,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "litr napoju owsianego co tydzień kosztuje rocznie"
+    "zal": "przy litrze tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6410,8 +6362,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "słoik kawy co miesiąc kosztuje rocznie"
+    "za": "słoik"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6441,8 +6392,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "słoik kawy co miesiąc kosztuje rocznie"
+    "za": "słoik"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6472,8 +6422,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "paczka kawy co miesiąc kosztuje rocznie"
+    "za": "paczkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6503,8 +6452,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "kilogram kawy co dwa miesiące kosztuje rocznie"
+    "za": "kilogram"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6534,8 +6482,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "paczka herbaty co miesiąc kosztuje rocznie"
+    "za": "paczkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6565,8 +6512,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "kakao co dwa miesiące kosztuje rocznie"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6597,7 +6543,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka pierogów co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6628,7 +6574,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka pierogów co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6659,7 +6605,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka warzyw co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6690,7 +6636,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka warzyw co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6720,8 +6666,7 @@
    "j": "zł/szt.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "pizza mrożona co miesiąc kosztuje rocznie"
+    "za": "pizzę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6751,8 +6696,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "paczka paluszków co miesiąc kosztuje rocznie"
+    "za": "paczkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6782,8 +6726,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "paczka zupy co miesiąc kosztuje rocznie"
+    "za": "paczkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6813,8 +6756,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "opakowanie proszku co dwa miesiące kosztuje rocznie"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6844,8 +6786,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 3,
-    "t": "duże opakowanie proszku co 4 miesiące kosztuje rocznie"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6875,8 +6816,7 @@
    "j": "zł/butelka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "butelka płynu co dwa miesiące kosztuje rocznie"
+    "za": "butelkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6906,8 +6846,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 4,
-    "t": "opakowanie tabletek co kwartał kosztuje rocznie"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6937,8 +6876,7 @@
    "j": "zł/butelka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "butelka płynu co miesiąc kosztuje rocznie"
+    "za": "butelkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6968,8 +6906,7 @@
    "j": "zł/butelka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "butelka płynu co dwa miesiące kosztuje rocznie"
+    "za": "butelkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -6999,8 +6936,7 @@
    "j": "zł/butelka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "butelka płynu co dwa miesiące kosztuje rocznie"
+    "za": "butelkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7030,8 +6966,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "rolka worków co miesiąc kosztuje rocznie"
+    "za": "rolkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7062,7 +6997,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "ręcznik papierowy co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7092,8 +7027,7 @@
    "j": "zł/tubka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "tubka pasty co miesiąc kosztuje rocznie"
+    "za": "tubkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7123,8 +7057,7 @@
    "j": "zł/tubka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "tubka pasty co miesiąc kosztuje rocznie"
+    "za": "tubkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7154,8 +7087,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "zapas mydła co dwa miesiące kosztuje rocznie"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7185,8 +7117,7 @@
    "j": "zł/butelka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "butelka szamponu co dwa miesiące kosztuje rocznie"
+    "za": "butelkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7216,8 +7147,7 @@
    "j": "zł/butelka",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "butelka żelu co dwa miesiące kosztuje rocznie"
+    "za": "butelkę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7247,8 +7177,7 @@
    "j": "zł/szt.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "antyperspirant co dwa miesiące kosztuje rocznie"
+    "za": "sztukę"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7278,8 +7207,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "opakowanie podpasek co miesiąc kosztuje rocznie"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7309,8 +7237,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "pudełko chusteczek co miesiąc kosztuje rocznie"
+    "za": "pudełko"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7341,7 +7268,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka pieluch co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7372,7 +7299,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka pieluch co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7403,7 +7330,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "paczka chusteczek co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej paczce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7434,7 +7361,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "puszka mleka co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej puszce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7465,7 +7392,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "puszka mleka co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednej puszce co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7496,7 +7423,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 26,
-    "t": "kaszka co dwa tygodnie kosztuje rocznie"
+    "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7526,8 +7453,7 @@
    "j": "zł/worek",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 6,
-    "t": "worek karmy co dwa miesiące kosztuje rocznie"
+    "za": "worek"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7557,8 +7483,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "opakowanie karmy co miesiąc kosztuje rocznie"
+    "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7589,7 +7514,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 52,
-    "t": "opakowanie karmy co tydzień kosztuje rocznie"
+    "zal": "przy jednym opakowaniu tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7620,7 +7545,7 @@
    "zrodlo": "frisco.pl",
    "skutek": {
     "x": 104,
-    "t": "2 puszki karmy tygodniowo kosztują rocznie"
+    "zal": "przy 2 puszkach tygodniowo"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7650,8 +7575,7 @@
    "j": "zł/opak.",
    "zrodlo": "frisco.pl",
    "skutek": {
-    "x": 12,
-    "t": "worek żwirku co miesiąc kosztuje rocznie"
+    "za": "worek"
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
@@ -7699,8 +7623,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Suntago Wodny Świat (Wręcza k. Mszczonowa)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "swimming",
    "grupa": "Atrakcje dla rodzin",
@@ -7748,8 +7671,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Termy Maltańskie (Poznań)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "swimming",
    "grupa": "Atrakcje dla rodzin",
@@ -7797,8 +7719,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Aquapark Wrocław (Wrocław)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "swimming",
    "grupa": "Atrakcje dla rodzin",
@@ -7845,8 +7766,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Terma Bania (Białka Tatrzańska)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "swimming",
    "grupa": "Atrakcje dla rodzin",
@@ -7893,8 +7813,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Termy Uniejów (Uniejów)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "swimming",
    "grupa": "Atrakcje dla rodzin",
@@ -7941,8 +7860,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Park Wodny w Krakowie (Kraków)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "swimming",
    "grupa": "Atrakcje dla rodzin",
@@ -7990,8 +7908,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Aqua Park Sopot (Sopot)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "swimming",
    "grupa": "Atrakcje dla rodzin",
@@ -8061,8 +7978,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Termy Cieplickie (Jelenia Góra (Cieplice))",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "swimming",
    "grupa": "Atrakcje dla rodzin",
@@ -8109,8 +8025,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Termy Mszczonów (Mszczonów)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "swimming",
    "grupa": "Atrakcje dla rodzin",
@@ -8158,8 +8073,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Tarnowskie Termy (Tarnowo Podgórne)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "swimming",
    "grupa": "Atrakcje dla rodzin",
@@ -8207,8 +8121,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Park Wodny Tropikana (Hotel Gołębiewski) (Wisła)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "swimming",
    "grupa": "Atrakcje dla rodzin",
@@ -8256,8 +8169,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Legendia Śląskie Wesołe Miasteczko (Chorzów)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8305,8 +8217,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Zatorland (Zator)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8354,8 +8265,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Mandoria – Miasto Przygód (Rzgów)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8402,8 +8312,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Dinolandia (Inwałd)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8451,8 +8360,7 @@
    "krotko": "Wejście dla rodziny 2+2 do JuraPark Krasiejów (Krasiejów)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8499,8 +8407,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Dream Park Ochaby (Ochaby Wielkie)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8548,8 +8455,7 @@
    "krotko": "Wejście dla rodziny 2+2 do ZOO Wrocław (z Afrykarium) (Wrocław)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8618,8 +8524,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Miejski Ogród Zoologiczny w Warszawie (Warszawa)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8667,8 +8572,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Ogród Zoologiczny w Opolu (Opole)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8716,8 +8620,7 @@
    "krotko": "Wejście dla rodziny 2+2 do ZOO Płock (Płock)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8765,8 +8668,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Zoo Zamość (Zamość)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8814,8 +8716,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Ogród Zoobotaniczny w Toruniu (Toruń)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8863,8 +8764,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Akwarium Gdyńskie (Gdynia)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "fish",
    "grupa": "Atrakcje dla rodzin",
@@ -8911,8 +8811,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Centrum Nauki Kopernik (Warszawa)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -8960,8 +8859,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Hydropolis (Wrocław)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9008,8 +8906,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Centrum Nauki Experyment (Gdynia)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9057,8 +8954,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Planetarium – Śląski Park Nauki (Chorzów)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9105,8 +9001,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Młyn Wiedzy (Toruń)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9153,8 +9048,7 @@
    "krotko": "Wejście dla rodziny 2+2 do GOjump MEGApark Długosza (Wrocław)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9202,8 +9096,7 @@
    "krotko": "Wejście dla rodziny 2+2 do GOjump Bielsko-Biała (Bielsko-Biała)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9251,8 +9144,7 @@
    "krotko": "Wejście dla rodziny 2+2 do JumpWorld Wrocław (Wrocław)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9300,8 +9192,7 @@
    "krotko": "Wejście dla rodziny 2+2 do JumpWorld Rzeszów (Rzeszów)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9348,8 +9239,7 @@
    "krotko": "Wejście dla rodziny 2+2 do FlyPark Poznań (Poznań)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9397,8 +9287,7 @@
    "krotko": "Wejście dla rodziny 2+2 do JUMPCITY Gdańsk (Gdańsk)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9446,8 +9335,7 @@
    "krotko": "Wejście dla rodziny 2+2 do COS Torwar – ślizgawki (Warszawa)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9495,8 +9383,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Lodowisko przed NCK (Kraków)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
@@ -9544,8 +9431,7 @@
    "krotko": "Wejście dla rodziny 2+2 do Lodowa Arena KSOS (Kraków)",
    "r": "n",
    "skutek": {
-    "x": 1,
-    "t": "jedna wizyta rodziny kosztuje"
+    "za": "jedną wizytę"
    },
    "ik": "ticket",
    "grupa": "Atrakcje dla rodzin",
