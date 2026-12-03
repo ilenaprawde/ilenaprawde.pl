@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Dobre okazje//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:okazja-termy-cieplickie-rodzinny-bez-limitu-20261203@ilenaprawde.pl
+DTSTAMP:20261203T050000Z
+DTSTART:20261230T170000Z
+DTEND:20261230T171500Z
+SUMMARY:Za 3 dni koniec promocji – Termy Cieplickie (Jelenia Góra): 2+2 
+ bez limitu za 219 zł
+DESCRIPTION:Jeśli nie chcesz płacić dalej – zrezygnuj przed tą datą.
+ \nSzczegóły: ilenaprawde.pl/okazje/#o-termy-cieplickie-rodzinny-bez-limi
+ tu
+URL:https://ilenaprawde.pl/okazje/#o-termy-cieplickie-rodzinny-bez-limitu
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Termy Cieplickie (Jelenia Góra): 2+2 bez limitu za 219 zł
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
