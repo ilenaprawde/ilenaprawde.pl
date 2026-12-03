@@ -2679,7 +2679,7 @@
   {
    "id": "mleko-32",
    "nazwa": "Mleko UHT 3,2% ŁACIATE 1 l (Frisco.pl)",
-   "krotko": "Mleko Łaciate 3,2%",
+   "krotko": "Mleko pełne Łaciate",
    "r": "n",
    "ik": "bottle",
    "grupa": "Nabiał i jajka",
@@ -2741,7 +2741,7 @@
   {
    "id": "mleko-kanka",
    "nazwa": "MLEKO UHT (3,2% tł.) KANKA 1 l (Frisco.pl)",
-   "krotko": "Mleko UHT Kanka",
+   "krotko": "Mleko Kanka",
    "r": "n",
    "ik": "bottle",
    "grupa": "Nabiał i jajka",
@@ -4818,7 +4818,7 @@
   {
    "id": "coca-cola",
    "nazwa": "Napój gazowany COCA-COLA 1,5 l (Frisco.pl)",
-   "krotko": "Coca-Cola 1,5 l",
+   "krotko": "Coca-Cola",
    "r": "z",
    "ik": "bottle",
    "grupa": "Napoje",
