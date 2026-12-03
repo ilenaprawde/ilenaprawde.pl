@@ -75,7 +75,7 @@ function pozycje(I, D, SPR, dzis) {
     let teraz = null, data = null, zDanych = false;
     if (odc.length) { teraz = odc[odc.length - 1].c; data = odc[odc.length - 1].d; }
     else { const w = zDane(I, p, SPR); if (w) { teraz = w.v; data = w.data; zDanych = true; } }
-    if (teraz == null) { uwagi.push(`ceny: ${p.id} – brak ceny (ani w historii, ani w dane.js)`); return null; }
+    if (teraz == null) { if (!p.woj) uwagi.push(`ceny: ${p.id} – brak ceny (ani w historii, ani w dane.js)`); return null; }   // N285: województwo bez zgłoszeń – po prostu brak wiersza
     // ostatnia zmiana: od kiedy obecna cena i jaka była poprzednia
     let prev = null, od = odc.length ? odc[0].d : data;
     for (let k = odc.length - 2; k >= 0; k--) if (Math.abs(odc[k].c - teraz) > 1e-9) { prev = odc[k].c; od = odc[k + 1].d; break; }
@@ -100,18 +100,19 @@ function pozycje(I, D, SPR, dzis) {
 }
 
 // 3–5 największych zmian tygodnia (tylko ze skutkiem w zł), od największego skutku
-const top = (P, n = 5) => P.filter(p => p.tydzien && p.tydzien.zl != null && Math.abs(p.tydzien.zl) >= 0.005)
+// N285: ceny w województwach nie idą do „W tym tygodniu” ani do Tygodnika (tylko średnie krajowe); „film”: false (atrakcje) → bf (nie do filmu)
+const top = (P, n = 5) => P.filter(p => !p.woj && p.tydzien && p.tydzien.zl != null && Math.abs(p.tydzien.zl) >= 0.005)
   .sort((a, b) => Math.abs(b.tydzien.zl) - Math.abs(a.tydzien.zl)).slice(0, n)
   .map(p => ({ id: p.id, ik: p.ik, zd: zdanie(p, p.tydzien), link: p.link, zl: Math.round(p.tydzien.zl * 100) / 100, gora: p.tydzien.d > 0,
     // N215b: pola do automatu filmu „Tygodnik” (fabryka silnik/tygodnik_film.py) – te same liczby co w zdaniu
-    krotko: p.krotko, r: p.r || 'm', pr: Math.round(p.tydzien.pr * 10) / 10, t: p.skutek && p.skutek.t, j: p.j,
+    krotko: p.krotko, r: p.r || 'm', ...(p.film === false ? { bf: true } : {}), pr: Math.round(p.tydzien.pr * 10) / 10, t: p.skutek && p.skutek.t, j: p.j,
     stara: p.tydzien.stara, nowa: p.teraz, od: p.tydzien.od,
     wyk: p.wyk && p.wyk.length >= 3 ? p.wyk : undefined }));   // N262: punkty wykresu (30 dni) do tygodnika – zrzut nie zmienia się później
 
 // kalkulatory, których cena zmieniła się w ostatnich 30 dniach: id kalkulatora → id pozycji na /ceny/
 function kalkZmiany(I, P, dzis) {
   const out = {}, gr = dodajDni(dzis, -30);
-  P.filter(p => p.zmiana && p.od >= gr).forEach(p => {
+  P.filter(p => !p.woj && p.zmiana && p.od >= gr).forEach(p => {   // N285: link z kalkulatora prowadzi do średniej krajowej
     const ids = new Set();
     const w = WSPOLNE[p.wspolne] || WSPOLNE[p.kalk];   // wspólna stała (prąd, paliwo) – wszystkie kalkulatory, które jej używają
     if (w) { const st = I[w[0]]; I.KALK.filter(c => c.in.includes(st)).forEach(c => ids.add(c.id)); }
@@ -200,30 +201,61 @@ const SKLEP = { 'frisco.pl': 'Frisco.pl', 'rossmann.pl': 'Rossmann' };   // N284
 const notaSklep = w => { const s = [...new Set(w.map(p => p.zrodlo).filter(z => SKLEP[z]))]; return s.length ? `<p class="cz-s cz-sk">Ceny z ${s.length > 1 ? 'konkretnych sklepów' : 'konkretnego sklepu'} (${s.map(z => SKLEP[z]).join(', ')}), nie średnia dla Polski.${s.every(z => z === 'frisco.pl') ? ' Cena regularna, bez promocji.' : ''}</p>` : ''; };
 // N284: przy ~200 cenach dwa działy: „Rachunki i usługi” (prąd, paliwa, abonamenty…) i „Zakupy w sklepie” (grupy z cenami Frisco.pl – 17 kategorii)
 const sklepowa = (P, g) => P.some(p => p.grupa === g && SKLEP[p.zrodlo]);
+// ---------- N285: paliwa według województw ----------
+// Pozycje z „woj” (16 województw × Pb95, ON, LPG; autocentrum.pl – średnia ze zgłoszeń kierowców z 24 h) są w grupie „Paliwa”, ale bez wyboru
+// NIE widać ich (pierwszy ekran i liczby na /ceny/ bez zmian). Wybór „Twoje województwo” (wygląd jak na /okazje/, N282) w grupie Paliwa:
+// zamiast średniej krajowej pokazuje cenę w województwie + jedno zdanie z różnicą do średniej w Polsce. Cena starsza niż WOJ_DNI dni
+// (brak zgłoszeń) – nie pokazujemy jej, zostaje średnia krajowa. localStorage tylko po wyborze; nic nie wysyłamy.
+const WOJ_DNI = 3;
+const wojMsc = w => w.split('-').map(x => x[0].toUpperCase() + x.slice(1)).join('-').replace(/e$/, 'em');   // podlaskie → Podlaskiem
+// „Benzyna 95 w Podlaskiem 6,12 zł – 9 gr taniej niż średnio w Polsce.”
+function zdWoj(x, kraj) {
+  const d = Math.round((x.teraz - kraj.teraz) * 100) / 100, a = Math.abs(d);
+  const ile = a < 1 ? `${Math.round(a * 100)} gr` : roznica(a, x.j);
+  return nbsp(`${x.krotko} ${cena(x.teraz, 'zł')} – ${a < 0.005 ? 'tyle samo co średnio w Polsce' : `${ile} ${d < 0 ? 'taniej' : 'drożej'} niż średnio w Polsce`}.`);
+}
+function wojWiersze(P, g, dzis) {
+  const gr = dodajDni(dzis, -WOJ_DNI);
+  return P.filter(p => p.grupa === g && p.woj && p.data && p.data >= gr).map(x => {
+    const k = P.find(p => p.id === x.krajowa);
+    return k ? Object.assign({}, x, { wzd: zdWoj(x, k) }) : null;
+  }).filter(Boolean);
+}
+const wojWybor = W => { const L = [...new Set(W.map(x => x.woj))].sort((a, b) => a.localeCompare(b, 'pl'));
+  return `<div class="ok-wf cz-wf"><label for="cz-woj">${ikona('map-pin', 'tik m')}Twoje województwo</label><select id="cz-woj"><option value="">Cała Polska (średnia)</option>${L.map(w => `<option value="${esc(w)}">${esc(w)}</option>`).join('')}</select></div>
+<p class="cz-s cz-wfp">Ceny w województwie: średnia ze zgłoszeń kierowców z ostatniej doby (autocentrum.pl). Brak świeżej ceny – pokazujemy średnią w Polsce.</p>`; };
+const WOJ_JS = "(function(){var s=document.getElementById('cz-woj');if(!s)return;var K='ile_ceny_woj_v1',w='';try{w=localStorage.getItem(K)||''}catch(e){}"
+  + "function pokaz(){[].forEach.call(document.querySelectorAll('.cz-woj'),function(l){l.hidden=!w||l.dataset.woj!==w});"
+  + "[].forEach.call(document.querySelectorAll('[data-kraj]'),function(l){l.hidden=!!w&&!!document.querySelector('.cz-woj[data-woj=\"'+w+'\"][data-krajowa=\"'+l.dataset.kraj+'\"]')})}"
+  + "if(w&&![].some.call(s.options,function(o){return o.value===w}))w='';s.value=w;pokaz();"
+  + "s.addEventListener('change',function(){w=s.value;try{if(w)localStorage.setItem(K,w);else localStorage.removeItem(K)}catch(e){}pokaz()})})()";
+
 function trescCeny(P, grupy, dzis, baza, tygodniki) {
   const T = top(P), gr30 = dodajDni(dzis, -30), OP = mniejWOpak(P, dzis);
+  const nWsz = P.filter(p => !p.woj).length;
   const wszG = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g)));
-  const dzial = (G, tytul, opis) => { const w = P.filter(p => G.includes(p.grupa)); return G.length && w.length ? `<section class="card cz-wsz cz-dz" aria-labelledby="hdz-${gid(tytul)}"><h2 id="hdz-${gid(tytul)}">${esc(tytul)}: ${w.length}</h2><p class="cz-s">${opis}</p></section>
+  const dzial = (G, tytul, opis) => { const w = P.filter(p => !p.woj && G.includes(p.grupa)); return G.length && w.length ? `<section class="card cz-wsz cz-dz" aria-labelledby="hdz-${gid(tytul)}"><h2 id="hdz-${gid(tytul)}">${esc(tytul)}: ${w.length}</h2><p class="cz-s">${opis}</p></section>
 ` + G.map(sekcja).join('\n') : ''; };
   const sekcja = g => {
-    const w = P.filter(p => p.grupa === g);
+    const w = P.filter(p => p.grupa === g && !p.woj), W = wojWiersze(P, g, dzis);
     if (!w.length) return '';
     const zm = w.filter(p => p.zmiana && p.od >= gr30).sort((a, b) => (b.od || '').localeCompare(a.od || '')), bez = w.filter(p => !zm.includes(p));
     return `<details class="card cz-gr" id="g-${gid(g)}"><summary><h2 class="cz-gt">${esc(g)}</h2><span class="cz-gs">${lCen(w.length)}${zm.length ? ` · <b>${lZm(zm.length)}</b> w 30 dni` : ''}</span></summary>
-${notaSklep(w)}<ul class="cz-l">\n${zm.concat(bez).map(p => wiersz(p, baza)).join('\n')}\n</ul>
+${notaSklep(w)}${W.length ? wojWybor(W) : ''}<ul class="cz-l">\n${zm.concat(bez).map(p => W.length && W.some(x => x.krajowa === p.id) ? wiersz(p, baza).replace('<li class="cz"', `<li class="cz" data-kraj="${p.id}"`) : wiersz(p, baza)).join('\n')}${W.map(x => '\n' + wiersz(x, baza).replace('<li class="cz"', `<li class="cz cz-woj" data-woj="${esc(x.woj)}" data-krajowa="${x.krajowa}" hidden`).replace('<div class="cz-g">', `<p class="cz-wz">${esc(x.wzd)}</p>\n <div class="cz-g">`)).join('')}\n</ul>
 </details>`;
   };
   const gS = wszG.filter(g => sklepowa(P, g)), gR = wszG.filter(g => !gS.includes(g));
   const sekcje = gS.length && gS.length < wszG.length
     ? dzial(gR, 'Rachunki i usługi', 'Prąd, gaz, paliwa, abonamenty, serwisy. Dotknij grupy, żeby zobaczyć ceny.') + '\n'
       + dzial(gS, 'Zakupy w sklepie', 'Jedzenie, chemia, higiena – ceny regularne z konkretnego sklepu internetowego (prawie wszystkie z Frisco.pl), nie średnia dla Polski. Dotknij grupy.')
-    : `<section class="card cz-wsz" aria-labelledby="hwsz"><h2 id="hwsz">Wszystkie ceny: ${P.length}</h2><p class="cz-s">Dotknij grupy, żeby zobaczyć ceny.</p></section>\n` + wszG.map(sekcja).join('\n');
+    : `<section class="card cz-wsz" aria-labelledby="hwsz"><h2 id="hwsz">Wszystkie ceny: ${nWsz}</h2><p class="cz-s">Dotknij grupy, żeby zobaczyć ceny.</p></section>\n` + wszG.map(sekcja).join('\n');
   const ost = tygodniki.length ? tygodniki[0] : null;
   return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">W tym tygodniu</h2>
 ${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
 <p class="cz-tyd"><a href="${baza}/tydzien/${ost ? ost + '/' : ''}">${ikona('calendar', 'tik m')}${ost ? 'Tygodnik: co niedzielę 5 zmian' : `Tygodnik w każdą niedzielę – pierwszy ${dm(TYDZIEN_START)}`} →</a></p>
 </section>
 ${sekcjaOpak(OP, baza)}${sekcje}
+${P.some(p => p.woj) ? `<script>${WOJ_JS}</script>` : ''}
 <script>(function(){function o(){var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),d=e&&e.closest('details');if(d&&!d.open){d.open=true;e.scrollIntoView()}}o();addEventListener('hashchange',o)})()</script>`;
 }
 
@@ -240,7 +272,7 @@ function tydzienZrzut(I, P, RANK, d, dzisBud) {
   return {
     _info: 'N215: tygodnik – zrzut danych z dnia wydania (generuje zbuduj.js w niedzielę; nie zmienia się później). Nie edytuj ręcznie.',
     data: d, zbudowano: dzisBud, probny: TYDZIEN_PROBNE.includes(d),
-    zmiany: top(P), bez_zmian: P.filter(p => !p.tydzien).length, wszystkie: P.length,
+    zmiany: top(P), bez_zmian: P.filter(p => !p.woj && !p.tydzien).length, wszystkie: P.filter(p => !p.woj).length,   // N285: bez cen w województwach
     ...(mniejWOpak(P, d, 7).length ? { opak: mniejWOpak(P, d, 7) } : {}),   // N284: „Mniej w opakowaniu” z tygodnia (tylko gdy wykryto)
     okazja: ok ? Object.assign({ id: ok.id, t: ok.t, ik: ok.ik, zysk: ok.zysk, dla: ok.dla, do: ok.do || '' }, okZd ? { rodzaj: ok.rodzaj, za: okZd.a, kk: okZd.k, zb: okZd.b, start: !!okZd.start } : {}) : null,   // N252: zdanie wg rodzaju (tylko strona; mowa filmu bez zmian)
     porada: por ? { id: por.id, t: por.t, ik: por.ik, kw: por.kw, zal: por.zal, url: por.url } : null

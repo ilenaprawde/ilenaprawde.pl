@@ -34,7 +34,12 @@ function wczytaj(fs) {
 function zrodla(CD) {
   const poz = (CD.pozycje || []).filter(p => p.zrodlo);
   const m = new Map();
-  poz.forEach(p => { const k = p.zrodlo + '|' + (p.co || ''), z = m.get(k) || { zr: p.zrodlo, co: new Set(), czest: new Set(), url: null, n: 0 }; z.co.add(p.krotko || p.nazwa); if (p.co) z.czest.add(p.co); if (!z.url && p.url) z.url = p.url; z.n++; m.set(k, z); });   // źródło + częstotliwość (np. spotify.com: Premium co tydzień, Duo ręcznie)
+  const ATR = 'Atrakcje dla rodzin', nAtr = new Set(poz.filter(p => p.grupa === ATR).map(p => p.zrodlo)).size;
+  // N285: 48 cen paliw w województwach = jedna linijka przy autocentrum.pl; ceny biletów z ~40 oficjalnych cenników atrakcji = jedna pozycja (lista na /ceny/)
+  poz.forEach(p => { const atr = p.grupa === ATR, zr = atr ? `oficjalne cenniki ${nAtr} atrakcji dla rodzin` : p.zrodlo;
+    const k = zr + '|' + (p.co || ''), z = m.get(k) || { zr, co: new Set(), czest: new Set(), url: null, n: 0 };
+    z.co.add(p.woj ? 'Benzyna 95, diesel i LPG w 16 województwach' : atr ? 'bilet dla dorosłego i dla rodziny 2+2 (parki wodne, termy, zoo, centra nauki – lista na stronie Ceny dziś)' : (p.krotko || p.nazwa));
+    if (atr) { z.url = null; z.n++; if (p.co) z.czest.add(p.co); m.set(k, z); return; } if (p.co) z.czest.add(p.co); if (!z.url && p.url) z.url = p.url; z.n++; m.set(k, z); });   // źródło + częstotliwość (np. spotify.com: Premium co tydzień, Duo ręcznie)
   const kol = ['codziennie', 'co tydzień (poniedziałek)', 'raz w miesiącu', 'ręcznie, przy zmianie oferty', 'ręcznie'];
   return [...m.values()].sort((a, b) => kol.indexOf([...a.czest][0]) - kol.indexOf([...b.czest][0]) || b.n - a.n || a.zr.localeCompare(b.zr));
 }
@@ -42,7 +47,7 @@ function zrodla(CD) {
 function jakLiczymy({ I, CD, poprawki, baza = '' }) {
   const Z = zrodla(CD), R = CD.reguly || { zgodne_odczyty: 2, zmiana_max_proc: 30 };
   const auto = (CD.pozycje || []).filter(p => p.co && !/^ręcznie/.test(p.co));
-  const spr = (CD.pozycje || []).filter(p => p.odczyty && p.odczyty.length && p.ostatni_ok)
+  const spr = (CD.pozycje || []).filter(p => !p.woj && p.grupa !== 'Atrakcje dla rodzin' && p.odczyty && p.odczyty.length && p.ostatni_ok)
     .sort((a, b) => (CD.grupy || []).indexOf(a.grupa) - (CD.grupy || []).indexOf(b.grupa));
   const ost = spr.map(p => p.ostatni_ok).sort().pop() || null;
   const codz = new Set(auto.filter(p => p.co === 'codziennie').map(p => p.grupa));

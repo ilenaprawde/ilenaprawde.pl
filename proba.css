@@ -709,6 +709,15 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .okpage .ok-wf select:focus-visible{border-color:var(--akc);outline:none}
 .okpage .ok-wf-p{margin:4px 0 0;font-size:13px;color:var(--mut)}
 .okpage .ok-wf-0{margin:6px 0 0;font-size:14.5px;font-weight:700}
+/* N285: „Twoje województwo” w grupie Paliwa na /ceny/ – ten sam wygląd co na /okazje/ (N282) */
+.cz-wf{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:10px 0 0}
+.cz-wf label{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px}
+.cz-wf .tik{width:18px;height:18px;stroke:var(--akc)}
+.cz-wf select{flex:1 1 170px;min-height:44px;max-width:100%;font:inherit;font-size:16px;font-weight:600;color:var(--tekst);background:#fff;border:2px solid var(--linia);border-radius:12px;padding:8px 10px}
+.cz-wf select:focus-visible{border-color:var(--akc);outline:none}
+.cz-wfp{margin:4px 0 8px}
+.cz[hidden]{display:none}
+.cz-wz{margin:0 0 6px;font-weight:700;font-size:15px;line-height:1.4}
 .okpage .ok.ok-poza{display:none}
 /* ---------- N219: kategorie, wyszukiwarka „Czego szukasz?”, /kalkulatory/, okruszki ---------- */
 [data-poza-szukaniem][hidden]{display:none!important}
