@@ -3,7 +3,7 @@
 //  • okazje(I, dzis)   – DOBRE OKAZJE z dane.js (OKAZJE + OFERTY_START), bez ofert po terminie → /okazje/
 //  • wyroznione(OK)    – N252: „Najlepsze teraz” (3 oferty: najpierw wyr:true, potem najwyższa kwota, przy remisie najbliższy termin) + reszta
 //  • ics(o, dzis)      – plik kalendarza „Ustaw przypomnienie” (N252; 3 dni przed końcem darmowego/promocyjnego okresu, gdy zaczniesz dziś) – przypomina kalendarz telefonu, my nic nie wysyłamy
-//  • filmWynik(...)    – „Wynik z filmu” i „Według dzisiejszych cen” na stronie kalkulatora (adres odcinka /N prowadzi do kalkulatora)
+//  • filmWynik(...)    – „W filmie #N (data) wyszło: …” (N291, dawniej „Wynik z filmu”) i „Według dzisiejszych cen” na stronie kalkulatora (adres odcinka /N prowadzi do kalkulatora)
 //  • ikona(nazwa)      – ikony Tabler (MIT) z ikony_strona.json jako wbudowane SVG
 'use strict';
 const fs = require('fs');
@@ -75,22 +75,34 @@ const ICS = new Function(ICS_JS + '; return { icsDzien, icsTekst };')();
 // ---------- „Wynik z filmu” / „Według dzisiejszych cen” na stronie kalkulatora ----------
 // Dzisiejszy wynik = ten sam kalkulator z polami filmu (params odcinka), ceny w polach domyślnych aktualizuje cotygodniowy automat.
 // Pokazujemy go tylko, gdy ceny kalkulatora są śledzone (data sprawdzenia znana) i zmiana jest realna (0,5%–30%) – większa różnica = inne założenia niż w filmie, wtedy tylko wynik z filmu.
+// N287/N291: okres wyniku filmu słowami – JEDEN szablon dla FAQ „Ile wyszło w filmie?” (zbuduj.js → wynikSlowami) i ramki „W filmie #N wyszło” (filmWynik).
+// „163 zł za podróż tam i z powrotem”, „211 zł rocznie”, „różnica 147 zł rocznie” – nigdy „kwota / jednostka”.
+const OKRES_ZD = { rok: 'rocznie', 'miesiąc': 'miesięcznie', 'tydzień': 'za tydzień', sezon: 'za sezon', osoba: 'na osobę', noc: 'za noc', '100 km': 'na 100 km', kg: 'na kilogramie', 'kg mięsa': 'na kilogramie mięsa', paczka: 'na paczce', 'zamówienie': 'na zamówieniu', jednorazowo: 'jednorazowo', zakup: 'przy zakupie', zwrot: 'za zwrot', ferie: 'za ferie', Wigilia: 'za Wigilię', '1. miesiąc': 'w 1. miesiącu', '3 mies.': 'za 3 miesiące', '30 rat': 'za 30 rat', 'lata 3–5': 'za lata 3–5', 'minuta pokazu': 'za minutę pokazu', 'tam i z powrotem': 'za podróż tam i z powrotem', '14 dni świąt': 'za 14 dni świąt' };
+const okresZd = o => OKRES_ZD[o] || (/^\d/.test(o || '') ? (/(lat|lata)$/.test(o) ? 'przez ' : 'za ') + o : o ? 'za ' + o : '');
+// kwota z okresem słowami; fmt = formatowanie kwoty, b = opakowanie kwoty (np. <b>), pod = podpis odcinka (okres już w podpisie → bez powtórki)
+function kwotaFilmu(o, { kw = o.kwota, fmt = kwota, b = x => x, pod = '' } = {}) {
+  const t = o.typ || 'koszt', pl = String(pod || '').toLowerCase();
+  const per = okresZd(o.okres), rdz = per.replace(/^(za|na|przez|w|przy) /, '');
+  let am = (t === 'roznica' && !/^różnic/.test(pl) ? 'różnica ' : '') + b(fmt(kw));
+  if (per && !pl.includes(rdz.toLowerCase()) && !(rdz === 'rocznie' && /roczn/.test(pl)) && !(rdz === 'miesięcznie' && /miesięczn/.test(pl))) am += ' ' + per;
+  return am;
+}
+
 function filmWynik(c, I, { opub, sprawdzone, dataPradu }) {
   const odc = I.ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href && opub(o) && (o.typ || 'koszt') !== 'razy' && (o.typ || 'koszt') !== 'procent' && typeof o.kwota === 'number').sort((a, b) => b.nr - a.nr).slice(0, 2);
   if (!odc.length) return '';
   const dataCen = sprawdzone[c.id] ? dataPL(sprawdzone[c.id]) : ((/(?:Ceny|Kwoty) w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(c.s || '') || [])[1] || (c.in.some(x => x === I.PRAD) ? dataPradu : null));
   const wiersze = odc.map(o => {
-    const per = o.okres ? ' / ' + o.okres : '';
     let dzis = '';
     if (dataCen) {
       try {
         const v = I.wynikDzis(o), roz = Math.abs(v - o.kwota) / o.kwota;   // tylko odcinki z mapy DZIS (dane.js)
-        if (v != null && isFinite(v) && v > 0 && roz >= 0.005 && roz <= 0.3) dzis = ` <span class="zf-dz">Według dzisiejszych cen (${dataCen}): <b>${kwota(v)}${per}</b></span>`;
+        if (v != null && isFinite(v) && v > 0 && roz >= 0.005 && roz <= 0.3) dzis = ` <span class="zf-dz">Według dzisiejszych cen (${dataCen}): ${kwotaFilmu(o, { kw: v, b: x => `<b>${x}</b>` })}</span>`;
       } catch (e) { /* bez dzisiejszego wyniku */ }
     }
-    return `<p class="zfilmu"><span class="zf-f">Wynik z filmu #${o.nr} (${dataPL(o.pa)}): <b>${kwota(o.kwota)}${per}</b></span>${dzis}</p>`;
+    return `<p class="zfilmu"><span class="zf-f">W filmie #${o.nr} (${dataPL(o.pa)}) wyszło: ${kwotaFilmu(o, { b: x => `<b>${x}</b>` })}</span>${dzis}</p>`;
   });
   return wiersze.join('');
 }
 
-module.exports = { ikona, kwota, dataPL, ranking, bezDecyzji, okazje, wyroznione, WYR_ILE, jestAtrakcja, dataDodania, najnowsze, ICS_JS, ICS, filmWynik };
+module.exports = { ikona, kwota, dataPL, ranking, bezDecyzji, okazje, wyroznione, WYR_ILE, jestAtrakcja, dataDodania, najnowsze, ICS_JS, ICS, filmWynik, OKRES_ZD, okresZd, kwotaFilmu };

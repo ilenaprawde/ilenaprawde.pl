@@ -562,7 +562,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .ok-b{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}.ok-b .cta{font-size:16px;padding:13px 16px}.ok-b .rst2{background:#fff}.ok-b .msg{flex-basis:100%;margin:0;min-height:0}   /* N233: „Wyślij jako obrazek” obok „Przypomnij mi” */
 .ok-ics .tik{stroke:#fff}
 .zfilmu{margin:12px auto 0;max-width:560px;text-align:center;font-size:14.5px;line-height:1.5;background:var(--akc-tlo);border-radius:12px;padding:8px 12px}
-.zfilmu span{display:block}.zfilmu b{font-family:var(--mono)}
+.zfilmu span{display:block}.zfilmu b{font-weight:700}   /* N291: zwykła czcionka strony, kwota pogrubiona (bez paragonowej) */
 .zf-dz{color:var(--zielony)}
 .hero .akcje{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-items:center}
 .hero .akcje .msg{flex-basis:100%;margin:0}

@@ -82,7 +82,7 @@ const okladka = id => { for (const o of odcinkiDla(id)) { const f = `img/filmy/$
 // wynik z danych: najpierw z odcinka (film), inaczej z wartości domyślnych kalkulatora; null gdy brak liczby
 function wynikDla(c) {
   for (const o of odcinkiDla(c.id)) {
-    const t = o.typ || 'koszt', per = o.okres ? ' / ' + o.okres : '';
+    const t = o.typ || 'koszt', per = o.okres ? ' ' + okresZd(o.okres) : '';   // N291: „163 zł za podróż tam i z powrotem”, nie „/ tam i z powrotem”
     if (t === 'razy' && o.razy != null) return { krotki: '×' + String(o.razy).replace('.', ','), pelny: 'Drożej ×' + String(o.razy).replace('.', ','), podpis: o.podpis, nr: o.nr, zd: 'W filmie wyszło: ' + wynikSlowami(o) + '.' };
     if (t === 'procent' && o.procent != null) return { krotki: MIN + proc(o.procent), pelny: `${MIN}${proc(o.procent)}`, podpis: o.podpis, nr: o.nr, zd: 'W filmie wyszło: ' + wynikSlowami(o) + '.' };
     if (typeof o.kwota === 'number') {
@@ -105,24 +105,21 @@ function wynikDla(c) {
 }
 // N287: wynik filmu słowami (FAQ „Ile wyszło w filmie?”): „różnica 211 zł – rocznie w parę”, „163 zł za podróż tam i z powrotem – …”.
 // Zamiast dawnego „Koszt: 3 703,93 zł / miesiąc – … r..” (sklejka „Koszt:” przy pensji, ukośnik, podwójna kropka). Tylko zapis – kwoty z ODCINKI bez zmian.
-const OKRES_ZD = { rok: 'rocznie', 'miesiąc': 'miesięcznie', 'tydzień': 'za tydzień', sezon: 'za sezon', osoba: 'na osobę', noc: 'za noc', '100 km': 'na 100 km', kg: 'na kilogramie', 'kg mięsa': 'na kilogramie mięsa', paczka: 'na paczce', 'zamówienie': 'na zamówieniu', jednorazowo: 'jednorazowo', zakup: 'przy zakupie', zwrot: 'za zwrot', ferie: 'za ferie', Wigilia: 'za Wigilię', '1. miesiąc': 'w 1. miesiącu', '3 mies.': 'za 3 miesiące', '30 rat': 'za 30 rat', 'lata 3–5': 'za lata 3–5', 'minuta pokazu': 'za minutę pokazu', 'tam i z powrotem': 'za podróż tam i z powrotem', '14 dni świąt': 'za 14 dni świąt' };
-const okresZd = o => OKRES_ZD[o] || (/^\d/.test(o || '') ? (/(lat|lata)$/.test(o) ? 'przez ' : 'za ') + o : o ? 'za ' + o : '');
+const { OKRES_ZD, okresZd } = N214;   // N291: jeden szablon okresów w strony_n214.js (też ramka „W filmie #N wyszło”)
 const wynikSlowami = o => {
   const t = o.typ || 'koszt', pod = String(o.podpis || '').replace(/[.\s]+$/, ''), pl = pod.toLowerCase();
   let am = null;
   if (t === 'razy' && o.razy != null) am = String(o.razy).replace('.', ',') + ' razy';
   else if (t === 'procent' && o.procent != null) am = MIN + proc(o.procent);
   else if (typeof o.kwota === 'number') {
-    const per = okresZd(o.okres), rdz = per.replace(/^(za|na|przez|w|przy) /, '');
-    am = (t === 'roznica' && !/^różnic/.test(pl) ? 'różnica ' : '') + fk(o.kwota);
-    if (per && !pl.includes(rdz.toLowerCase()) && !(rdz === 'rocznie' && /roczn/.test(pl)) && !(rdz === 'miesięcznie' && /miesięczn/.test(pl))) am += ' ' + per;
+    am = N214.kwotaFilmu(o, { fmt: fk, pod });
     if (t === 'roznica' && o.procent != null) am += ` (${MIN}${proc(o.procent)})`;
   }
   return am ? am + (pod ? ' – ' + pod : '') : '';
 };
 // N194: wynik konkretnego odcinka jednym zdaniem (kafelki „Najnowsze filmy” na stronie głównej, w HTML bez JS)
 const wynikOdc = o => {
-  const t = o.typ || 'koszt', per = o.okres ? ' / ' + o.okres : '';
+  const t = o.typ || 'koszt', per = o.okres ? ' ' + okresZd(o.okres) : '';
   let am = null;
   if (t === 'razy' && o.razy != null) am = 'Drożej ×' + String(o.razy).replace('.', ',');
   else if (t === 'procent' && o.procent != null) am = MIN + proc(o.procent);
@@ -735,16 +732,18 @@ ${analityka}` }));   // N259 (dopisek Pawła): licznik Cloudflare Web Analytics 
   const ileKalk = n => `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')}`;
   const naListe = i => KALK.filter(c => c.cat === i && !c.bezListy);   // bezListy: strona zostaje, poza listami i wyszukiwarką (od N219b żaden kalkulator go nie ma)
   const strDla = i => STR.filter(x => x.cat === i);
-  // N219b: wynik na kafelek – zawsze słowo + kwota + okres: „oszczędzasz 211 zł / rok” (zielone) albo „kosztuje 4,82 zł / rok”; bez minusów.
+  // N219b: wynik na kafelek – zawsze słowo + kwota + okres: „oszczędzasz 211 zł na rok” (zielone) albo „kosztuje 4,82 zł na rok” (N291: bez „/”); bez minusów.
   // Opis kafelka: 5. pole KATALOG w dane.js (w = słowo, o = okres, kw = kwota z wierszy rachunku, z:'kalk' = bez filmu, wf = słowo dla filmu).
   // Kwota: ostatni OPUBLIKOWANY film z wynikiem w zł, inaczej kalkulator (zdanie wyniku albo kw).
   const OKRES_FILM = { 'lata 3–5': '3 lata', 'tam i z powrotem': 'podróż', '1. miesiąc': '1. miesiąc' };
   // r = wynik zależy od sytuacji (może wyjść na minus) → neutralnie „w przykładzie różnica”; p = wynik filmu (taniej w filmie) – N224
   const SLOWO = { o: 'oszczędzasz', k: 'kosztuje', r: 'w przykładzie różnica', p: 'w filmie taniej o' };
   // N289 (decyzja Pawła): prościej – „147 zł mniej na rok” (p), „978 zł różnicy na rok” (r); kwota na początku. Pod spodem i tak „film #N” / „przykład”.
-  const naOkres = o => !o ? '' : /^(kg|szt|l\b|litr|opak|porcj|bilet|seans|stron)/.test(o) ? ' za ' + o : ' na ' + ({ Wigilia: 'Wigilię' }[o] || o);   // „na rok”, „na 3 lata”, „na Wigilię”, „za kg mięsa”, „za szt.”
+  // N291: także „kosztuje 156 zł na rok” / „oszczędzasz 211 zł na rok” (dawniej „/ rok”); rzeczowniki, przy których „na …” nie brzmi po polsku – odmiana w NA_OKRES_ZD
+  const NA_OKRES_ZD = { Wigilia: 'na Wigilię', osoba: 'na osobę', paczka: 'za paczkę', butelka: 'za butelkę', kuracja: 'za kurację', 'minuta pokazu': 'za minutę pokazu', jednorazowo: 'jednorazowo', zakup: 'przy zakupie', podróż: 'za podróż', bak: 'za bak', noc: 'za noc', 'mies.': 'na miesiąc', '2 mies.': 'na 2 miesiące', '30 rat': 'za 30 rat', 'ponad 14 dni': 'za ponad 14 dni' };
+  const naOkres = o => !o ? '' : NA_OKRES_ZD[o] ? ' ' + NA_OKRES_ZD[o] : /^(kg|szt|l\b|litr|opak|porcj|bilet|seans|stron|\d+ (noc|dni))/.test(o) ? ' za ' + o : ' na ' + o;   // „na rok”, „na 3 lata”, „na Wigilię”, „za kg mięsa”, „za szt.”, „za 5 nocy, 4 osoby”
   const tekstKafelka = (t, kw, okres) => t === 'p' ? `${N214.kwota(kw)} mniej${naOkres(okres)}`
-    : t === 'r' ? `${N214.kwota(kw)} różnicy${naOkres(okres)}` : `${SLOWO[t] || t} ${N214.kwota(kw)}${okres ? ' / ' + okres : ''}`;
+    : t === 'r' ? `${N214.kwota(kw)} różnicy${naOkres(okres)}` : `${SLOWO[t] || t} ${N214.kwota(kw)}${naOkres(okres)}`;
 const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return sp.wf === 'p' ? (rozn ? 'p' : 'k') : sp.wf || (rozn ? 'o' : 'k'); };
   const wynikKafelka = c => {
     const sp = c.kafel || {};

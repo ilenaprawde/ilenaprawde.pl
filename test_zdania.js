@@ -10,7 +10,9 @@
 //   5) dwie różne jednostki czasu w jednej frazie z „kosztuje” („co miesiąc kosztuje rocznie”),
 //   6) na wierzchu strony (poza zwiniętymi sekcjami <details>): zdanie dłuższe niż 30 słów i żargon bez wyjaśnienia (WLTP, SCOP, RRSO, BNPL, mediana),
 //   7) N289: linijka „Przykład” pod wynikiem ≤ 20 słów i z datą; tabela „Ceny w przykładzie” ze źródłem i datą, kwoty z pól ({p:'id'}) albo z opisu źródeł,
-//      bez dublowania „Co jest w cenie?”; „Kwoty w polach domyślnych (stan na …)” tylko w kalkulatorach urzędowych.
+//      bez dublowania „Co jest w cenie?”; „Kwoty w polach domyślnych (stan na …)” tylko w kalkulatorach urzędowych,
+//   8) N291: w zdaniach brak „kwota zł / słowo” ze spacjami („163 zł / tam i z powrotem”, „156 zł / rok”) – piszemy zdaniem: „163 zł za podróż tam i z powrotem”,
+//      „156 zł rocznie”; krótkie etykiety cenników bez spacji („26,99 zł/mies.”) i dwie kwoty („4,13 zł / 4,72 zł”) są w porządku.
 // Sprawdza: (a) SZABLONY – zdanie wyniku, dopisek i wiersze rachunku KAŻDEGO kalkulatora dla liczb domyślnych i dla każdego pola z osobna
 //           przy 0, 1, 2, 3, 5, 12, 22, 0,5, 1,5, 100 i 1000 (oraz każdej opcji i ptaszku), karty /okazje/ (zdanie, „Normalna cena”, „Później”),
 //       (b) STRONY – tekst zbudowanych stron (HTML po `node zbuduj.js`), (c) z --przegladarka: tekst widoczny po JS (Playwright, 375 px).
@@ -50,6 +52,7 @@ function bledyTekstu(t) {
   if (/\(\s*\)/.test(s)) b.push('pusty nawias „()”');
   if (/\S\s+[,;](?=\s|$)|[a-ząćęłńóśźż]\s+\.(?=\s|$)/.test(s)) b.push('spacja przed przecinkiem / kropką');
   if (/\s[–-]\s+Ok\.\s/.test(s)) b.push('„– Ok.” wielką literą w środku zdania');
+  { const u = /zł[\s ]+\/[\s ]+(\p{L}[\p{L}.]*)/u.exec(s); if (u) b.push(`„zł / ${u[1]}” w zdaniu – napisz słowami („za podróż…”, „rocznie”, „miesięcznie”), N291`); }
   if (/(?:^|[^\d,])0(?:,00)?[\s ]?zł[\s ]+(taniej|mniej|więcej|drożej)\b/.test(s)) b.push('„0 zł taniej/mniej/więcej” – przy równych kwotach „wychodzi tak samo”');
   // liczebniki: „<liczba> <jednostka>”
   const re = /(?:^|[^\d,.  \p{L}])((?:\d{1,3}(?:[   ]\d{3})+|\d+)(?:,\d+)?)[\s ]+(\p{L}+)/gu;
