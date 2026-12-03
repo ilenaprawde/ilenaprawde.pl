@@ -54,6 +54,15 @@
   "tankowanie",
   "woda"
  ],
+ "sklepy_historia": [
+  {
+   "sklep": "delio",
+   "nazwa": "delio",
+   "url": "https://delio.com.pl",
+   "produkty": 50,
+   "od": "2026-12-03"
+  }
+ ],
  "pozycje": [
   {
    "id": "prad",
