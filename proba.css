@@ -604,6 +604,10 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .cz-gr[open] summary{margin-bottom:8px}
 .cz-wsz h2{margin-bottom:2px}.cz-wsz .cz-s{margin:0}
 .cz-sk{margin:0 0 6px;font-style:italic}
+/* N284: dwa działy na /ceny/, gramatura przy cenie, „Mniej w opakowaniu” */
+.cz-dz{margin-top:18px}.cz-op1{display:inline-block;margin-left:8px;font-size:13px;color:var(--mut);font-weight:400}
+.cz-op .cz-s{margin:0 0 6px}
+.ix-gr{border-top:1.5px solid var(--linia);padding:4px 0}.ix-gr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}.ix-gr[open] summary{margin-bottom:6px}
 .ix-sk{display:block;font-weight:400;font-size:12.5px;color:var(--mut);font-style:italic;text-transform:none;letter-spacing:0}
 .cz-bez summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--mut);padding:8px 0;border-top:1.5px dashed var(--linia)}
 .cz-data{margin:0 0 6px;text-align:center;font-size:14px;color:var(--mut);font-weight:700}

@@ -163,11 +163,31 @@ function wiersz(p, baza) {
   const zr = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${esc(p.zrodlo || p.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : esc(p.zrodlo || '');
   const bl = p.bledy >= 2 ? `<p class="cz-b">Nie udało się sprawdzić ceny ostatnio (${p.bledy} razy z rzędu) – pokazujemy ostatnią potwierdzoną.</p>` : '';
   return `<li class="cz" id="c-${p.id}">
- <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.nazwa)}</h3><p class="cz-c"><b>${cena(p.teraz, p.j)}</b>${wykres(p.wyk, kl, p.krotko || p.nazwa, p.j)}</p></div></div>
+ <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.nazwa)}</h3><p class="cz-c"><b>${cena(p.teraz, p.j)}</b>${p.opak && p.opak.cena_za && p.opak.j !== 'szt.' ? `<small class="cz-op1">${esc(opakT(p.opak))} · ${esc(cena(p.opak.cena_za, p.opak.j_za))}</small>` : ''}${wykres(p.wyk, kl, p.krotko || p.nazwa, p.j)}</p></div></div>
  ${zm}${bl}
  <p class="cz-s">Źródło: ${zr}${p.data ? `, sprawdzone ${dataPL(p.data)}` : ''}${p.zDanych ? ' (cena w kalkulatorze)' : ''}${p.link ? ` · <a href="${baza}${p.link}">${p.link.startsWith('/kalkulatory/') ? 'Kalkulator' : 'Porównaj'}</a>` : ''}</p>
 </li>`;
 }
+
+// N284: gramatura (koszyk Frisco.pl) – „200 g”, „1,5 l”, „8 szt.”; cena za kg/l jak w sklepie
+const liczbaPL = (v, m = 2) => v.toLocaleString('pl-PL', { maximumFractionDigits: m }).replace(/\s/g, ' ');
+const opakT = o => !o ? '' : (o.j === 'kg' || o.j === 'l') && o.ilosc < 1 ? `${liczbaPL(o.ilosc * 1000, 1)} ${o.j === 'kg' ? 'g' : 'ml'}` : `${liczbaPL(o.ilosc, 3)} ${o.j}`;
+const zaJ = o => o && o.j_za ? o.j_za.split('/')[1] : '';
+// N284: „Mniej w opakowaniu” – zmiany gramatury tego samego produktu z ostatnich `dni` dni (tylko mniejsze opakowania); brak = nic
+function mniejWOpak(P, dzis, dni = 30) {
+  const gr = dodajDni(dzis, -dni);
+  return P.flatMap(p => (p.gramatura || []).filter(g => g.data > gr && g.data <= dzis && g.przed && g.po && g.po.j === g.przed.j && g.po.ilosc < g.przed.ilosc)
+    .map(g => ({ id: p.id, ik: p.ik, krotko: p.krotko || p.nazwa, nazwa: p.nazwa, data: g.data, przed: g.przed, po: g.po,
+      pr: g.przed.cena_za && g.po.cena_za ? (g.po.cena_za - g.przed.cena_za) / g.przed.cena_za * 100 : null }))).sort((a, b) => b.data.localeCompare(a.data));
+}
+// „Masło: 180 g zamiast 200 g (od 3.12) – kilogram drożej o 11%: 34,94 zł zamiast 31,45 zł.”
+const zdOpak = g => nbsp(`${g.krotko}: ${opakT(g.po)} zamiast ${opakT(g.przed)} (od ${dm(g.data)})` + (g.pr != null && Math.abs(g.pr) >= 0.05
+  ? ` – ${zaJ(g.po) === 'kg' ? 'kilogram' : zaJ(g.po) === 'l' ? 'litr' : 'sztuka'} ${g.pr > 0 ? 'drożej' : 'taniej'} o ${procent(g.pr)}: ${roznica(g.po.cena_za, '').trim()} zamiast ${roznica(g.przed.cena_za, '').trim()}.` : '.'));
+const sekcjaOpak = (L, baza, h = 'hop') => L.length ? `<section class="card cz-op" aria-labelledby="${h}"><h2 id="${h}">Mniej w opakowaniu</h2>
+<p class="cz-s">Ten sam produkt, mniejsze opakowanie – to nie jest zmiana ceny na półce, ale za kilogram płacisz więcej.</p>
+<ul class="cz-tl">
+${L.map(g => `<li class="cz-top up">${ikona('package', 'tik cz-ti')}<p>${esc(zdOpak(g))} <a href="${baza}/ceny/#c-${g.id}">Zobacz →</a></p></li>`).join('\n')}
+</ul></section>` : '';
 
 // zW = N262: wykres 30 dni pod zdaniem (tylko tygodnik – na /ceny/ wykres jest przy pozycji niżej)
 const zdTop = (t, baza, zW) => `<li class="cz-top ${t.gora ? 'up' : 'dn'}">${ikona(t.gora ? 'trending-up' : 'trending-down', 'tik cz-ti')}<p>${esc(t.zd).replace(/(\d[\d \u00a0]*(?:,\d+)?[ \u00a0]zł) (mniej|więcej)/, '<b>$1 $2</b>')}${t.link ? ` <a href="${baza}${t.link}">Policz →</a>` : ''}${zW && t.wyk ? wykres(t.wyk, t.gora ? 'up' : 'dn', t.krotko || '', t.j) : ''}</p></li>`;
@@ -176,25 +196,34 @@ const zdTop = (t, baza, zW) => `<li class="cz-top ${t.gora ? 'up' : 'dn'}">${iko
 // w środku najpierw ceny zmienione w ostatnich 30 dniach. Link „#c-<id>” (kalkulator → „Zobacz zmiany cen”) sam rozwija swoją grupę.
 const lCen = n => `${n} ${n === 1 ? 'cena' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'ceny' : 'cen'}`;
 const lZm = n => `${n} ${n === 1 ? 'zmiana' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'zmiany' : 'zmian'}`;
-const SKLEP = { 'frisco.pl': 'Frisco.pl' };   // N270: uczciwie – koszyk z jednego sklepu internetowego, nie średnia dla Polski
-const notaSklep = w => { const s = [...new Set(w.map(p => p.zrodlo).filter(z => SKLEP[z]))]; return s.length ? `<p class="cz-s cz-sk">Ceny z konkretnego sklepu (${s.map(z => SKLEP[z]).join(', ')}), nie średnia dla Polski. Cena regularna, bez promocji.</p>` : ''; };
+const SKLEP = { 'frisco.pl': 'Frisco.pl', 'rossmann.pl': 'Rossmann' };   // N284: + Rossmann (tabletki Finish w „Chemii gospodarczej”)   // N270: uczciwie – koszyk z jednego sklepu internetowego, nie średnia dla Polski
+const notaSklep = w => { const s = [...new Set(w.map(p => p.zrodlo).filter(z => SKLEP[z]))]; return s.length ? `<p class="cz-s cz-sk">Ceny z ${s.length > 1 ? 'konkretnych sklepów' : 'konkretnego sklepu'} (${s.map(z => SKLEP[z]).join(', ')}), nie średnia dla Polski.${s.every(z => z === 'frisco.pl') ? ' Cena regularna, bez promocji.' : ''}</p>` : ''; };
+// N284: przy ~200 cenach dwa działy: „Rachunki i usługi” (prąd, paliwa, abonamenty…) i „Zakupy w sklepie” (grupy z cenami Frisco.pl – 17 kategorii)
+const sklepowa = (P, g) => P.some(p => p.grupa === g && SKLEP[p.zrodlo]);
 function trescCeny(P, grupy, dzis, baza, tygodniki) {
-  const T = top(P), gr30 = dodajDni(dzis, -30);
-  const sekcje = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g))).map(g => {
+  const T = top(P), gr30 = dodajDni(dzis, -30), OP = mniejWOpak(P, dzis);
+  const wszG = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g)));
+  const dzial = (G, tytul, opis) => { const w = P.filter(p => G.includes(p.grupa)); return G.length && w.length ? `<section class="card cz-wsz cz-dz" aria-labelledby="hdz-${gid(tytul)}"><h2 id="hdz-${gid(tytul)}">${esc(tytul)}: ${w.length}</h2><p class="cz-s">${opis}</p></section>
+` + G.map(sekcja).join('\n') : ''; };
+  const sekcja = g => {
     const w = P.filter(p => p.grupa === g);
     if (!w.length) return '';
     const zm = w.filter(p => p.zmiana && p.od >= gr30).sort((a, b) => (b.od || '').localeCompare(a.od || '')), bez = w.filter(p => !zm.includes(p));
     return `<details class="card cz-gr" id="g-${gid(g)}"><summary><h2 class="cz-gt">${esc(g)}</h2><span class="cz-gs">${lCen(w.length)}${zm.length ? ` · <b>${lZm(zm.length)}</b> w 30 dni` : ''}</span></summary>
 ${notaSklep(w)}<ul class="cz-l">\n${zm.concat(bez).map(p => wiersz(p, baza)).join('\n')}\n</ul>
 </details>`;
-  }).join('\n');
+  };
+  const gS = wszG.filter(g => sklepowa(P, g)), gR = wszG.filter(g => !gS.includes(g));
+  const sekcje = gS.length && gS.length < wszG.length
+    ? dzial(gR, 'Rachunki i usługi', 'Prąd, gaz, paliwa, abonamenty, serwisy. Dotknij grupy, żeby zobaczyć ceny.') + '\n'
+      + dzial(gS, 'Zakupy w sklepie', 'Jedzenie, chemia, higiena – ceny regularne z konkretnego sklepu internetowego (prawie wszystkie z Frisco.pl), nie średnia dla Polski. Dotknij grupy.')
+    : `<section class="card cz-wsz" aria-labelledby="hwsz"><h2 id="hwsz">Wszystkie ceny: ${P.length}</h2><p class="cz-s">Dotknij grupy, żeby zobaczyć ceny.</p></section>\n` + wszG.map(sekcja).join('\n');
   const ost = tygodniki.length ? tygodniki[0] : null;
   return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">W tym tygodniu</h2>
 ${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
 <p class="cz-tyd"><a href="${baza}/tydzien/${ost ? ost + '/' : ''}">${ikona('calendar', 'tik m')}${ost ? 'Tygodnik: co niedzielę 5 zmian' : `Tygodnik w każdą niedzielę – pierwszy ${dm(TYDZIEN_START)}`} →</a></p>
 </section>
-<section class="card cz-wsz" aria-labelledby="hwsz"><h2 id="hwsz">Wszystkie ceny: ${P.length}</h2><p class="cz-s">Dotknij grupy, żeby zobaczyć ceny.</p></section>
-${sekcje}
+${sekcjaOpak(OP, baza)}${sekcje}
 <script>(function(){function o(){var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),d=e&&e.closest('details');if(d&&!d.open){d.open=true;e.scrollIntoView()}}o();addEventListener('hashchange',o)})()</script>`;
 }
 
@@ -212,6 +241,7 @@ function tydzienZrzut(I, P, RANK, d, dzisBud) {
     _info: 'N215: tygodnik – zrzut danych z dnia wydania (generuje zbuduj.js w niedzielę; nie zmienia się później). Nie edytuj ręcznie.',
     data: d, zbudowano: dzisBud, probny: TYDZIEN_PROBNE.includes(d),
     zmiany: top(P), bez_zmian: P.filter(p => !p.tydzien).length, wszystkie: P.length,
+    ...(mniejWOpak(P, d, 7).length ? { opak: mniejWOpak(P, d, 7) } : {}),   // N284: „Mniej w opakowaniu” z tygodnia (tylko gdy wykryto)
     okazja: ok ? Object.assign({ id: ok.id, t: ok.t, ik: ok.ik, zysk: ok.zysk, dla: ok.dla, do: ok.do || '' }, okZd ? { rodzaj: ok.rodzaj, za: okZd.a, kk: okZd.k, zb: okZd.b, start: !!okZd.start } : {}) : null,   // N252: zdanie wg rodzaju (tylko strona; mowa filmu bez zmian)
     porada: por ? { id: por.id, t: por.t, ik: por.ik, kw: por.kw, zal: por.zal, url: por.url } : null
   };
@@ -236,6 +266,7 @@ ${Z.zmiany.length ? `<ol class="cz-tl">\n${Z.zmiany.map(t => zdTop(t, baza, true
 ${Z.zmiany.some(t => t.wyk) ? `<p class="cz-s">Wykresy: ostatnie ${WYKRES_DNI} dni.</p>` : ''}
 ${Z.bez_zmian ? `<p class="cz-s">Bez zmian: ${Z.bez_zmian} z ${Z.wszystkie} śledzonych cen.</p>` : ''}
 </section>
+${sekcjaOpak(Z.opak || [], baza, 'hopt')}
 ${ok ? `<section class="card cz-x" aria-labelledby="hok"><h2 id="hok">Dobra okazja</h2>
 <div class="rk-g">${ikona(ok.ik, 'tik rk-i')}<div class="rk-tt"><h3 class="rk-t">${esc(ok.t)}</h3><p class="rk-kw ok-zd">${ok.za || ok.zb ? `${ok.za ? esc(ok.za) + ' ' : ''}<b>${ok.kk || kwota(ok.zysk)}</b>${ok.start ? '' : ok.zb ? ' ' + esc(ok.zb) : '.'}` : `<b>${kwota(ok.zysk)}</b> <small>zostaje w kieszeni</small>`}</p>${ok.start && ok.zb && (ok.za || ok.zb) ? `<p class="ok-nc">${esc(ok.zb)}</p>` : ''}</div></div>
 <p class="ok-w"><b>Dla kogo:</b> ${esc(ok.dla)}</p>${ok.do ? `<p class="ok-w"><b>Do kiedy:</b> ${dataPL(ok.do)}</p>` : ''}
@@ -255,4 +286,4 @@ ${lista.length ? `<ol class="cz-arch">\n${lista.map(Z => `<li class="card"><a hr
     : `<section class="card"><p class="pyt">Pierwszy tygodnik: niedziela, ${dlugaData(TYDZIEN_START)}. Do tego czasu zobacz <a href="${baza}/ceny/">ceny dziś</a>.</p></section>`}`;
 }
 
-module.exports = { wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
+module.exports = { mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };

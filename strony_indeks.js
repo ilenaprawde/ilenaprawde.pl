@@ -44,8 +44,13 @@ function zdanie(W) {
 }
 
 // wykres: zmiana % każdej pozycji – poziome słupki od zera (zielony = potaniało, czerwony = podrożało, szary = bez zmian)
+// N284: przy dużym koszyku (> DUZO pozycji) wykres pokazuje NAJWIĘKSZE zmiany (MAX_WYK), reszta w tabelach niżej (zwiniętych po grupach)
+const DUZO = 30, MAX_WYK = 15;
+const doWykresu = W => W.pozycje.length > DUZO ? [...W.pozycje].filter(x => x.proc !== 0).sort((a, b) => Math.abs(b.proc) - Math.abs(a.proc)).slice(0, MAX_WYK) : W.pozycje;
 function wykres(W) {
-  const P = W.pozycje, w = 340, lw = 150, rowH = 26, h = P.length * rowH + 8, half = (w - lw - 62) / 2 - 4, mid = lw + 4 + half;
+  const P = doWykresu(W);
+  if (!P.length) return '';
+  const w = 340, lw = 150, rowH = 26, h = P.length * rowH + 8, half = (w - lw - 62) / 2 - 4, mid = lw + 4 + half;
   const mx = Math.max(1, ...P.map(x => Math.abs(x.proc)));
   const rows = P.map((x, i) => {
     const y = 4 + i * rowH, len = Math.max(x.proc ? 2 : 0, Math.abs(x.proc) / mx * half), kl = x.proc < 0 ? 'dn' : x.proc > 0 ? 'up' : 'eq';
@@ -100,15 +105,26 @@ function wykresDuzy(W) {
 
 // N270: grupa z cenami ze sklepu internetowego – w podpisie tabeli uczciwie: jeden sklep, nie średnia dla Polski
 function tabela(W, baza) {
-  const os = osDni(W);
+  const os = osDni(W), zwin = W.pozycje.length > DUZO;   // N284: przy dużym koszyku każda grupa zwinięta (nagłówek + liczba zmian)
   return W.grupy.map(g => {
     const P = W.pozycje.filter(x => x.grupa === g);
-    return `<table class="ix-tab"><caption>${esc(g)}${P.some(x => x.zrodlo === 'frisco.pl') ? '<small class="ix-sk">Ceny z konkretnego sklepu (Frisco.pl), nie średnia dla Polski.</small>' : ''}</caption><thead><tr><th scope="col">Co</th><th scope="col">${dm(W.okres.od)}</th><th scope="col">${dm(W.okres.do)}</th><th scope="col">Zmiana</th></tr></thead><tbody>${P.map(x => {
+    const zm = P.filter(x => x.proc !== 0).length;
+    return (zwin ? `<details class="ix-gr"><summary><b>${esc(g)}</b> <span class="cz-gs">${P.length} ${odm(P.length, 'cena', 'ceny', 'cen')}${zm ? ` · ${zm} ${odm(zm, 'zmiana', 'zmiany', 'zmian')}` : ''}</span></summary>` : '') + `<table class="ix-tab"><caption>${esc(g)}${P.some(x => x.zrodlo === 'frisco.pl') ? '<small class="ix-sk">Ceny z konkretnego sklepu (Frisco.pl), nie średnia dla Polski.</small>' : ''}</caption><thead><tr><th scope="col">Co</th><th scope="col">${dm(W.okres.od)}</th><th scope="col">${dm(W.okres.do)}</th><th scope="col">Zmiana</th></tr></thead><tbody>${P.map(x => {
       const kl = x.proc < 0 ? 'dn' : x.proc > 0 ? 'up' : '';
       const lnk = x.link ? (x.link.startsWith('/') ? baza + x.link : `${baza}/kalkulatory/${x.link}/`) : null;
       return `<tr><th scope="row">${lnk ? `<a href="${lnk}">${esc(x.krotko)}</a>` : esc(x.krotko)}<small>${esc(x.nazwa)}${x.zrodlo ? ' · ' + esc(x.zrodlo) : ''}</small>${maly(W, x, os)}</th><td>${cena(x.c0, x.j)}</td><td>${cena(x.c1, x.j)}</td><td class="${kl}"><b>${zmPr(x.proc)}</b><small>${zmZl(x.zl, x.j)}</small></td></tr>`;
-    }).join('')}</tbody></table>`;
+    }).join('')}</tbody></table>` + (zwin ? '</details>' : '');
   }).join('\n');
+}
+
+// N284: zmiany gramatury w miesiącu (indeks.py → W.gramatura) – te pozycje nie są w porównaniu cen (różne opakowania)
+function opakIx(W) {
+  const G = (W.gramatura || []).filter(g => g.przed && g.po);
+  if (!G.length) return '';
+  return `<section class="card cz-op" aria-labelledby="ixhop"><h2 id="ixhop">Zmiana wielkości opakowania</h2>
+<p class="cz-s ix-s">Ten sam produkt w innym opakowaniu – nie porównujemy jego ceny z początku i końca miesiąca.</p>
+<ul class="cz-tl">${G.map(g => `<li class="cz-top ${g.po.ilosc < g.przed.ilosc ? 'up' : 'dn'}"><p>${esc(SC.zdOpak(Object.assign({}, g, { pr: g.przed.cena_za && g.po.cena_za ? (g.po.cena_za - g.przed.cena_za) / g.przed.cena_za * 100 : null })))}</p></li>`).join('')}</ul></section>
+`;
 }
 
 function ld(W, url, ORIGIN) {
@@ -128,9 +144,10 @@ function tresc(W, lista, baza, okr, staly = false) {   // staly: na /indeks/ –
 ${pr}${glowne(W).length ? `<section class="card" aria-labelledby="ixh0"><h2 id="ixh0">Jak szły ceny w ${esc(W.w_miesiacu.replace(/ \d{4}$/, ''))}</h2>
 <p class="pyt ix-wn">${esc(wniosek(W))}</p>
 ${wykresDuzy(W)}</section>
-` : ''}<section class="card" aria-labelledby="ixh1"><h2 id="ixh1">Zmiana cen w ${esc(W.w_miesiacu)}</h2>
+` : ''}<section class="card" aria-labelledby="ixh1"><h2 id="ixh1">${W.pozycje.length > DUZO ? `Największe zmiany cen w ${esc(W.w_miesiacu)}` : `Zmiana cen w ${esc(W.w_miesiacu)}`}</h2>
 ${wykres(W)}
-<p class="cz-s ix-s">Zielone – potaniało, czerwone – podrożało. Ceny z ${dataD(W.okres.od)} i ${dataD(W.okres.do)}.</p></section>
+<p class="cz-s ix-s">Zielone – potaniało, czerwone – podrożało. Ceny z ${dataD(W.okres.od)} i ${dataD(W.okres.do)}.${W.pozycje.length > DUZO ? ` Na wykresie ${doWykresu(W).length} największych zmian – wszystkie ${W.pozycje.length} cen w tabeli niżej.` : ''}</p></section>
+${opakIx(W)}
 <section class="card" aria-labelledby="ixh2"><h2 id="ixh2">Ceny na początku i na końcu</h2>${osDni(W) ? `
 <p class="cz-s ix-s ix-s0">Pod nazwą – cena dzień po dniu w ${esc(W.w_miesiacu)}.</p>` : ''}
 ${tabela(W, baza)}</section>
