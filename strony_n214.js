@@ -78,7 +78,7 @@ const ICS = new Function(ICS_JS + '; return { icsDzien, icsTekst };')();
 function filmWynik(c, I, { opub, sprawdzone, dataPradu }) {
   const odc = I.ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href && opub(o) && (o.typ || 'koszt') !== 'razy' && (o.typ || 'koszt') !== 'procent' && typeof o.kwota === 'number').sort((a, b) => b.nr - a.nr).slice(0, 2);
   if (!odc.length) return '';
-  const dataCen = sprawdzone[c.id] ? dataPL(sprawdzone[c.id]) : ((/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(c.s || '') || [])[1] || (c.in.some(x => x === I.PRAD) ? dataPradu : null));
+  const dataCen = sprawdzone[c.id] ? dataPL(sprawdzone[c.id]) : ((/(?:Ceny|Kwoty) w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(c.s || '') || [])[1] || (c.in.some(x => x === I.PRAD) ? dataPradu : null));
   const wiersze = odc.map(o => {
     const per = o.okres ? ' / ' + o.okres : '';
     let dzis = '';

@@ -74,7 +74,7 @@
    const mx = Math.max(...P.map(x => x.v)), mn = Math.min(...P.map(x => x.v));
    P.forEach(x => {
     const okr = / rocznie$|: koszt w roku$|na rok$/.test(x.a) ? ' / rok' : / miesięcznie$/.test(x.a) ? ' / mies.' : '';
-    const n = x.a.replace(/ rocznie$/, '').replace(/ miesięcznie$/, '');
+    const n = x.a.replace(/ rocznie$/, '').replace(/ miesięcznie$/, '').replace(/\s*:\s*$/, '');   // N289: bez wiszącego dwukropka („Wejściówki”, „Na osobę”, „Własny plan”); wiersze rachunku i sl bez zmian
     const d = el('div', 'pasek' + (P.length > 1 && x.v === mn ? ' min' : P.length > 1 && x.v === mx ? ' max' : ''));
     const op = el('div', 'op'), s = el('span', null, n);
     if (x.v === mn && mn !== mx) s.appendChild(el('span', 'znak', 'najtaniej')); else if (x.v === mx && mn !== mx) s.appendChild(el('span', 'znak', 'najdrożej'));

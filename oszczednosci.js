@@ -110,7 +110,7 @@
   });
   $('mo-ud').addEventListener('click', function () {
     var s = suma(), u = location.origin + location.pathname;
-    var t = s > 0 ? 'Mogę zaoszczędzić ' + zl(s) + ' rocznie. Sprawdź, ile Ty:' : 'Sprawdź, ile możesz zaoszczędzić w rok:';
+    var t = s > 0 ? 'Mogę zaoszczędzić ' + zl(s) + ' rocznie. Sprawdź, ile Ty:' : 'Sprawdź, ile możesz zaoszczędzić w ciągu roku:';
     if (navigator.share) { navigator.share({ title: 'Ile możesz zaoszczędzić? – Ile Naprawdę', text: t, url: u }).catch(function () { }); return; }
     var c = t + ' ' + u;
     (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function () { msg('Skopiowano: ' + c); }, function () {

@@ -118,12 +118,12 @@ function skadLiczby(baza = '', R) {
 // Rodzaj z danych (nie ręcznie): automat = kalkulator w `kalk_auto` eksportu fabryki (dane/ceny_dzis.json; ceny_strona.json) albo
 // korzysta ze wspólnej ceny prądu / paliwa / cen Wigilii (@PRAD, @PALIWO, @WIGC); urzędowe = kategorie „Pensja i podatki” i
 // „Świadczenia i emerytury” + URZEDOWE; CZESC = tylko część cen z automatu (reszta to ręczny odczyt z datą).
-// Data = „Ceny w polach domyślnych (stan na …)” z opisu źródeł (ta sama co w linijce „Przykład…”; aktualizuje ją automat cen),
+// Data = „Ceny w polach domyślnych (stan na …)” (N289: w kalkulatorach urzędowych „Kwoty w polach domyślnych …”) z opisu źródeł (ta sama co w linijce „Przykład…”; aktualizuje ją automat cen),
 // dla wspólnej ceny prądu/paliwa – data z kalkulatora g12/tankowanie, inaczej pierwsza data w opisie źródeł.
 const URZ_KAT = new Set(['pensja-i-podatki', 'swiadczenia-i-emerytury']);
 const URZEDOWE = new Set(['akcyza-alkohol', 'abonament-rtv', 'papierosy', 'oplata-mocowa', 'kara-oc', 'bnpl']);
 const CZESC = new Set(['pizza', 'wigilia', 'podroz', 'auto-czy-bilet', 'promocja-start']);   // promocja-start: oferty z OFERTY_START sprawdza automat okazji (fabryka okazje.json), jedną ręcznie
-const RE_STAN = /Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
+const RE_STAN = /(?:Ceny|Kwoty) w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const RE_D1 = /(?:odczyt\w*(?:\s+[a-ząćęłńóśźż]+){0,2}|sprawdzon\w*|ceny z|z|stan na)\s+(\d{1,2})\.(\d{1,2})\.(20\d\d)\b/i;   // data odczytu („odczyt 29.11.2026”, „z 15.11.2026”) – nie daty przepisów („od 1.01.2023”)
 const MIES_M = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
 const RE_M = /\b(stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|październik|listopad|grud)[a-ząćęłńóśźż]*\s+(20\d\d)\b/i;
@@ -332,4 +332,4 @@ ${WYSOKOSC_JS}
 `;
 }
 
-module.exports = { jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla };
+module.exports = { jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };

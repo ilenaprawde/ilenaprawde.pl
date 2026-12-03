@@ -30,7 +30,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=b5b9ffc8">
+<link rel="stylesheet" href="/proba.css?v=3f3dbf7a">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="podroz" data-baza="" class="dz-swieta">
@@ -64,7 +64,14 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">Pociąg wolniejszy wyjdzie najtaniej:</span> <b class="kw k-green" id="kw">163 zł</b> <span id="zb">tam i z powrotem</span></p><p class="pod" id="zp" hidden></p>
   <div class="sum sr"><span class="k" id="sk">NAJTAŃSZE: POCIĄG WOLNIEJSZY, TAM I Z POWROTEM</span><span class="v" id="sv">163,00 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">Przykład z odc. #22: Warszawa–Kraków na święta, 2 dorosłych + 2 dzieci (uczniowie z ulgą 37%): wolniejszy IC 81,50 zł i szybki EIC 315,74 zł w każdą stronę (PKP Intercity, ebilet.intercity.pl, 28.11.2026); FlixBus ok. 47,49 zł za osobę (flixbus.pl, 25.11.2026). Wpisz swoje.</p>
+ <p class="przyk" id="przyk">Przykład z odc. #22: Warszawa–Kraków na święta, 2 dorosłych i 2 dzieci, pociąg i FlixBus (PKP Intercity, flixbus.pl, 28.11.2026). Wpisz swoje.</p>
+ <details class="kosz przt" id="przt">
+  <summary><span>Ceny w przykładzie</span><i aria-hidden="true">▾</i></summary>
+  <div class="kosz-in">
+   <table class="kosz-tab przt-tab"><thead><tr><th scope="col">Co</th><th scope="col" class="kc">Cena</th></tr></thead><tbody><tr><td>Pociąg IC (wolniejszy), dorosły, w jedną stronę</td><td class="kc">25,00 zł</td></tr><tr><td>Pociąg IC, dziecko z ulgą 37%</td><td class="kc">15,75 zł</td></tr><tr><td>Express InterCity (szybki), dorosły</td><td class="kc">96,85 zł</td></tr><tr><td>Express InterCity, dziecko z ulgą 37%</td><td class="kc">61,02 zł</td></tr><tr><td>FlixBus, bilet za osobę (średnia 23.12 i 27.12)</td><td class="kc">47,49 zł</td></tr><tr><td>FlixBus, rezerwacja za kurs</td><td class="kc">3,99 zł</td></tr></tbody></table>
+   <p class="kosz-zr">PKP Intercity (ebilet.intercity.pl, 28.11.2026), FlixBus (flixbus.pl, 25.11.2026). Ceny biletów zmieniają się z dnia na dzień.</p>
+  </div>
+ </details>
  
  <p class="zfilmu"><span class="zf-f">Wynik z filmu #22 (02.12.2026): <b>163 zł / tam i z powrotem</b></span></p>
  <p class="zrl" id="zrl">Część cen sprawdza automat u źródła · stan na 03.12.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
@@ -127,8 +134,8 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=b6cfbdb0"></script>
-<script src="/nowy.js?v=00e60267"></script>
+<script src="/dane.js?v=bb29fb84"></script>
+<script src="/nowy.js?v=a2423ddd"></script>
 <script src="/obrazek.js?v=7d04f90c"></script>
 <script src="/app.js?v=0c3c917e"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;

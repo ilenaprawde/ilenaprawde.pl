@@ -30,7 +30,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=b5b9ffc8">
+<link rel="stylesheet" href="/proba.css?v=3f3dbf7a">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="prad-swieta" data-baza="" class="dz-prad">
@@ -64,7 +64,14 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">Zapłacisz</span> <b class="kw" id="kw">10,69 zł</b> <span id="zb">więcej za prąd w święta.</span></p><p class="pod" id="zp">Najwięcej bierze piekarnik.</p>
   <div class="sum sr"><span class="k" id="sk">WIĘCEJ ZA PRĄD</span><span class="v" id="sv">10,69 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">Przykład z odc. #41: 14 dni świąt, lampki 27,7 W (LED 100 diod 6 W – MediaMarkt, kurtyna 500 LED – Murator Dom) 8 h dziennie, 6 pieczeń po 1 kWh (Stiftung Warentest), 10 czajników 1,7 l – liczby to założenia. Prąd: Tauron G11 z dystrybucją, 0,9741 zł/kWh (selectra.pl, 25.11.2026). Wpisz swoje.</p>
+ <p class="przyk" id="przyk">Przykład z odc. #41: 14 dni świąt – lampki, 6 pieczeń, 10 czajników; prąd Tauron G11 (selectra.pl, 25.11.2026). Wpisz swoje.</p>
+ <details class="kosz przt" id="przt">
+  <summary><span>Ceny w przykładzie</span><i aria-hidden="true">▾</i></summary>
+  <div class="kosz-in">
+   <table class="kosz-tab przt-tab"><thead><tr><th scope="col">Co</th><th scope="col" class="kc">Cena</th></tr></thead><tbody><tr><td>Prąd Tauron G11 z dystrybucją, za 1 kWh</td><td class="kc">0,9741 zł/kWh</td></tr></tbody></table>
+   <p class="kosz-zr">Prąd: selectra.pl, 25.11.2026. Lampki 27,7 W (LED 100 diod 6 W – MediaMarkt, kurtyna 500 LED – Murator Dom) 8 h dziennie, pieczeń ok. 1 kWh (Stiftung Warentest), czajnik 1,7 l – liczby to założenia.</p>
+  </div>
+ </details>
  
  
  <p class="zrl" id="zrl">Ceny sprawdza automat u źródła · stan na 25.11.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
@@ -124,8 +131,8 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=b6cfbdb0"></script>
-<script src="/nowy.js?v=00e60267"></script>
+<script src="/dane.js?v=bb29fb84"></script>
+<script src="/nowy.js?v=a2423ddd"></script>
 <script src="/obrazek.js?v=7d04f90c"></script>
 <script src="/app.js?v=0c3c917e"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;

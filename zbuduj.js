@@ -155,8 +155,8 @@ function seoKalk(c) {
   if (zs.length) jak.push(...zs.slice(0, c.uw ? 1 : 2).map(kropka));
   if (c.uw) jak.push(kropka(c.uw));   // uw: uwaga o zmianie po filmie (dane.js)
   // N250: jedna data dla tych samych cen – „stan na …” (aktualizuje automat cen) wygrywa z pierwszą datą w opisie źródeł
-  const dsn = /Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(c.s || ''), dm = DATA_RE.exec(c.s || '');
-  if (dsn || dm) jak.push(`Data cen: ${dsn ? dsn[1] : dm[0]}.`);
+  const dsn = /(?:Ceny|Kwoty) w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(c.s || ''), dm = DATA_RE.exec(c.s || '');
+  if (dsn || dm) jak.push(`${dsn && /^Kwoty/.test(dsn[0]) ? 'Stan kwot' : 'Data cen'}: ${dsn ? dsn[1] : dm[0]}.`);   // N289: urzędowe – „Kwoty w polach domyślnych”
   // „Pytania”: 3 pytania z odpowiedziami z danych odcinka/kalkulatora; mniej niż 3 = sekcja pominięta
   const faq = [];
   (c.faq || []).forEach(p => faq.push(p));   // faq: pytania charakterystyczne dla kalkulatora (dane.js)
@@ -608,7 +608,7 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
   // ---- A. kalkulatory ----
   // N214: dane do „Wynik z filmu / Według dzisiejszych cen” i link do rankingu
   const SPRAWDZONE = (() => { try { return JSON.parse(fs.readFileSync('dane/ceny_sprawdzone.json', 'utf8')); } catch (e) { return {}; } })();
-  const DATA_PRADU = ((/Ceny w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec((KALK.find(k => k.id === 'g12') || {}).s || '')) || [])[1] || null;
+  const DATA_PRADU = ((/(?:Ceny|Kwoty) w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec((KALK.find(k => k.id === 'g12') || {}).s || '')) || [])[1] || null;
   const RANK = N214.ranking(window.ILE);
   RANK.uwagi.forEach(u => console.log('UWAGA: ' + u));
   // N235: każda porada ma `krotko` – założenie „dla kogo / dla ilu” w ≤ 8 słowach (obrazek „Udostępnij”, post „Porada dnia” na FB); bez niego budowa się przerywa
@@ -673,7 +673,7 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
  <div class="wynik" id="wynik" aria-live="polite">${PR.zd}
   <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">${PR.przyk}</p>${(c.pw || []).map(x => `
+ <p class="przyk" id="przyk">${PR.przyk}</p>${(() => { const T = window.ILE.przykladTab(c); return T ? '\n ' + window.ILE.przykladTabHtml(T) : ''; })()}${(c.pw || []).map(x => `
  <p class="pw">${esc(x[0])}${x[1] ? ` <a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[2])}</a>` : ''}</p>`).join('')}
  ${koszHtml(c)}
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
@@ -737,6 +737,10 @@ ${analityka}` }));   // N259 (dopisek Pawła): licznik Cloudflare Web Analytics 
   const OKRES_FILM = { 'lata 3–5': '3 lata', 'tam i z powrotem': 'podróż', '1. miesiąc': '1. miesiąc' };
   // r = wynik zależy od sytuacji (może wyjść na minus) → neutralnie „w przykładzie różnica”; p = wynik filmu (taniej w filmie) – N224
   const SLOWO = { o: 'oszczędzasz', k: 'kosztuje', r: 'w przykładzie różnica', p: 'w filmie taniej o' };
+  // N289 (decyzja Pawła): prościej – „147 zł mniej na rok” (p), „978 zł różnicy na rok” (r); kwota na początku. Pod spodem i tak „film #N” / „przykład”.
+  const naOkres = o => !o ? '' : /^(kg|szt|l\b|litr|opak|porcj|bilet|seans|stron)/.test(o) ? ' za ' + o : ' na ' + ({ Wigilia: 'Wigilię' }[o] || o);   // „na rok”, „na 3 lata”, „na Wigilię”, „za kg mięsa”, „za szt.”
+  const tekstKafelka = (t, kw, okres) => t === 'p' ? `${N214.kwota(kw)} mniej${naOkres(okres)}`
+    : t === 'r' ? `${N214.kwota(kw)} różnicy${naOkres(okres)}` : `${SLOWO[t] || t} ${N214.kwota(kw)}${okres ? ' / ' + okres : ''}`;
 const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return sp.wf === 'p' ? (rozn ? 'p' : 'k') : sp.wf || (rozn ? 'o' : 'k'); };
   const wynikKafelka = c => {
     const sp = c.kafel || {};
@@ -751,14 +755,14 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       t = sp.w || 'k'; okres = sp.o; pod = 'przykład';
     }
     if (!(isFinite(kw) && Math.abs(kw) > 0)) { console.log('UWAGA: kafelek bez kwoty – ' + c.id); return null; }
-    const zielone = t === 'o' || t === 'p', tekst = `${SLOWO[t] || t} ${N214.kwota(Math.abs(kw))}${okres ? ' / ' + okres : ''}`;
+    const zielone = t === 'o' || t === 'p', tekst = tekstKafelka(t, Math.abs(kw), okres);
     return { tekst, zielone, pod };
   };
   // ten sam format dla konkretnego odcinka (kafelki „Najnowsze odcinki”): wynik filmu w zł, inaczej kafelek kalkulatora
   const wynikFilmu = (o, c) => {
     if (!['koszt', 'roznica'].includes(o.typ || 'koszt') || typeof o.kwota !== 'number') return wynikKafelka(c);
     const t = tFilm(c.kafel || {}, o), okres = OKRES_FILM[o.okres] || o.okres;
-    return { tekst: `${SLOWO[t] || t} ${N214.kwota(o.kwota)}${okres ? ' / ' + okres : ''}`, zielone: t === 'o' || t === 'p', pod: `film #${o.nr}` };
+    return { tekst: tekstKafelka(t, o.kwota, okres), zielone: t === 'o' || t === 'p', pod: `film #${o.nr}` };
   };
   const wynikHtml = w => w ? `<small><em class="${w.zielone ? 'osz' : 'kos'}">${esc(w.tekst)}</em> · ${esc(w.pod)}</small>` : '';
   const kafelek = c => `<a class="kt ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${c.id}/">${N214.ikona(c.ik, 'tik kt-i')}<span><b>${esc(c.haslo)}${c.nowe ? ' <em class="nowe">Nowe</em>' : ''}</b>${wynikHtml(wynikKafelka(c))}</span></a>`;
@@ -805,7 +809,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
   STR.forEach(x => { SZ_IK.add(x.ik || 'calculator'); szE.push({ typ: 'strona', u: x.href, h: x.nazwa, w: x.tag + (x.am ? ' · ' + x.am : ''), ik: x.ik || 'calculator', dz: DZ[x.cat], s: x.szukaj + ' ' + KATEGORIE[x.cat].nazwa, waga: -0.2 }); });
   [['/moje-rachunki/', 'Moje rachunki: ile przepłacasz?', 'wallet', 'wpisz swoje kwoty', 'moje rachunki ile przepłacam przepłacać przepłacanie za dużo płacę opłaty miesięczne domowe wydatki budżet obniżyć rachunki płacić mniej'],
    ['/ceny/', 'Ceny dziś: co potaniało, co podrożało', 'trending-down', 'codziennie', 'ceny dziś zmiany cen potaniało podrożało tanieje drożeje paliwo prąd'],
-   ['/oszczednosci/', 'Ile możesz zaoszczędzić w rok', 'pig-money', 'ranking porad', 'oszczędności oszczędzanie oszczędzać ranking porady jak oszczędzić'],
+   ['/oszczednosci/', 'Ile możesz zaoszczędzić w ciągu roku', 'pig-money', 'ranking porad', 'oszczędności oszczędzanie oszczędzać ranking porady jak oszczędzić'],
    ['/okazje/', 'Dobre okazje teraz', 'sparkles', 'sprawdzone oferty', 'okazje okazja oferty za darmo za 0 zł promocje teraz'],
    ['/tydzien/', 'Tygodnik: zmiany cen co niedzielę', 'calendar', 'co niedzielę', 'tygodnik niedziela tydzień zmiany cen'],
    ['/indeks/', 'Indeks: co podrożało w miesiącu', 'chart-bar', 'co miesiąc', 'indeks cen inflacja koszyk miesiąc miesięczny co podrożało w listopadzie grudniu drożyzna dane csv'],
@@ -1133,13 +1137,13 @@ ${analityka}
     fs.mkdirSync('dane', { recursive: true });
     const plikR = JSON.stringify({ _info: 'N214: generowane przez zbuduj.js z RANKING w dane.js (nie edytuj ręcznie). kw = zł na rok wg dzisiejszych cen w kalkulatorach.', data: dzisB, pozycje: R.map(p => ({ id: p.id, porada: p.t, zl_rok: p.kw, grupa: p.g || null, kalkulator: p.k, odcinek: p.nr, zalezy: p.zal, przyklad: p.prz, krotko: p.krotko })) }, null, 1) + '\n';
     try { if (fs.readFileSync('dane/oszczednosci.json', 'utf8') !== plikR) zapisz('dane/oszczednosci.json', plikR); } catch (e) { zapisz('dane/oszczednosci.json', plikR); }
-    const tytul = 'Ile możesz zaoszczędzić w rok? Ranking porad | Ile Naprawdę';
-    const opis = `Ranking ${R.length} porad z filmów „Ile naprawdę”: ile zł na rok daje każda, na prawdziwym przykładzie. Dodaj porady dla siebie – pokażemy, ile zaoszczędzisz w rok.`;
+    const tytul = 'Ile możesz zaoszczędzić w ciągu roku? | Ile Naprawdę';   // N289 (było „w rok? Ranking porad”)
+    const opis = `Ranking ${R.length} porad z filmów „Ile naprawdę”: ile zł na rok daje każda, na prawdziwym przykładzie. Dodaj swoje – pokażemy, ile zaoszczędzisz w ciągu roku.`;
     zapisz(cel('oszczednosci/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/oszczednosci/' })) + `
 <body class="dz-zakupy rkpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Ranking', 'oszczędności'], baza: BAZA, menu: 'osz' })}
 <main class="col nad">
-<section class="card rk-glowa">${okruszki([['Oszczędności']], BAZA)}<h1>Ile możesz <mark>zaoszczędzić</mark> w rok?</h1>
+<section class="card rk-glowa">${okruszki([['Oszczędności']], BAZA)}<h1>Ile możesz <mark>zaoszczędzić</mark> w ciągu roku?</h1>
 <p class="pyt">Porady od największej kwoty. Dotknij poradę – zobaczysz przykład i kalkulator.</p>
 <div class="moje" id="moje" hidden aria-labelledby="hmo"><h2 id="hmo" class="mo-h">Moja lista</h2>
  <p class="mo-pu" id="mo-pu">Dotknij ☆ przy poradzie – policzymy, ile zaoszczędzisz rocznie.</p>

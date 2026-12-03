@@ -30,7 +30,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=b5b9ffc8">
+<link rel="stylesheet" href="/proba.css?v=3f3dbf7a">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="podzial-abonamentu" data-baza="" class="dz-abonamenty">
@@ -64,7 +64,14 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">Każdy płaci</span> <b class="kw k-green" id="kw">7,67 zł</b> <span id="zb">miesięcznie – ok. 232 zł mniej w roku niż własny plan.</span></p><p class="pod" id="zp">Warunek Spotify Family: jedna rodzina pod jednym adresem.</p>
   <div class="sum sr"><span class="k" id="sk">NA OSOBĘ MIESIĘCZNIE</span><span class="v" id="sv">7,67 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">Przykład z odc. #29: Spotify Premium Family na 6 osób (45,99 zł) zamiast Premium Individual (26,99 zł) – spotify.com/pl/premium, 29.11.2026. Wpisz swoje.</p>
+ <p class="przyk" id="przyk">Przykład z odc. #29: Spotify Premium Family na 6 osób zamiast Premium Individual (spotify.com/pl/premium, 29.11.2026). Wpisz swoje.</p>
+ <details class="kosz przt" id="przt">
+  <summary><span>Ceny w przykładzie</span><i aria-hidden="true">▾</i></summary>
+  <div class="kosz-in">
+   <table class="kosz-tab przt-tab"><thead><tr><th scope="col">Co</th><th scope="col" class="kc">Cena</th></tr></thead><tbody><tr><td>Spotify Premium Family (do 6 kont), miesięcznie</td><td class="kc">45,99 zł/mies.</td></tr><tr><td>Spotify Premium Individual, miesięcznie</td><td class="kc">26,99 zł/mies.</td></tr></tbody></table>
+   <p class="kosz-zr">spotify.com/pl/premium, 29.11.2026.</p>
+  </div>
+ </details>
  
  
  <p class="zrl" id="zrl">Ceny sprawdza automat u źródła · stan na 29.11.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
@@ -124,8 +131,8 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=b6cfbdb0"></script>
-<script src="/nowy.js?v=00e60267"></script>
+<script src="/dane.js?v=bb29fb84"></script>
+<script src="/nowy.js?v=a2423ddd"></script>
 <script src="/obrazek.js?v=7d04f90c"></script>
 <script src="/app.js?v=0c3c917e"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;

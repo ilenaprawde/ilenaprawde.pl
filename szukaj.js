@@ -110,11 +110,11 @@
       if (!t) return;
       var r = znajdz(I, t, 8);
       if (!r.length) {
-        var p = el('p', 'sz-0'), a = el('a', null, 'napisz, co chcesz policzyć');
-        p.appendChild(document.createTextNode('Nie mamy jeszcze takiego kalkulatora – '));
+        var p = el('p', 'sz-0'), a = el('a', 'sz-pom', 'Napisz pomysł →');   // N289: wyraźny link do formularza „Co mam sprawdzić?”
+        p.appendChild(document.createTextNode('Nie mamy jeszcze takiego kalkulatora. '));
         a.href = document.getElementById('tpom') ? '#hpom' : B + '/kalkulatory/#pomysl=' + encodeURIComponent(t.slice(0, 200));   // N234: strona bez formularza (główna) → formularz na /kalkulatory/
         a.addEventListener('click', function () { var ta = document.getElementById('tpom'); if (ta) { ukryj.forEach(function (x) { x.hidden = false; }); if (!ta.value) { ta.value = t; ta.dispatchEvent(new Event('input')); } setTimeout(function () { ta.focus(); }, 50); } });
-        p.appendChild(a); p.appendChild(document.createTextNode('.'));
+        p.appendChild(a);
         box.appendChild(p);
         return;
       }

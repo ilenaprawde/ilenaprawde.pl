@@ -39,6 +39,7 @@
   { "zamiar": "Święta", "cel": "/kalkulatory/wigilia/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Święta i okazje" },
   { "zamiar": "Skąd bierzecie ceny? (zaufanie)", "cel": "/jak-liczymy/", "max": 1, "droga": "stopka › Jak liczymy (N259)" },
   { "zamiar": "Chcę wkleić kalkulator na swoją stronę", "cel": "/dla-mediow/", "max": 1, "droga": "stopka › Dla mediów (N259)" },
-  { "zamiar": "Ferie, kara za brak OC (styczeń–luty)", "cel": "/kalkulatory/ferie/", "max": 2, "droga": "pasek sezonu „Na styczeń/luty” albo Kalkulatory › Auto i podróże (N245)" }
+  { "zamiar": "Ferie, kara za brak OC (styczeń–luty)", "cel": "/kalkulatory/ferie/", "max": 2, "droga": "pasek sezonu „Na styczeń/luty” albo Kalkulatory › Auto i podróże (N245)" },
+  { "zamiar": "Nie ma kalkulatora, którego szukam – chcę zgłosić pomysł", "cel": "/kalkulatory/", "max": 1, "droga": "Czego szukasz? bez wyniku › „Napisz pomysł →” (N289) = formularz „Co mam sprawdzić?” na /kalkulatory/#pomysl=… (na /kalkulatory/ i w kalkulatorze – formularz na tej samej stronie)" }
  ]
 }

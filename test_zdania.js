@@ -8,7 +8,9 @@
 //      dopełniacz po przyimku („od 2 lat”, „do 4 lat”, „dla 4 osób”) jest poprawny i nie jest błędem,
 //   4) „0 zł taniej / mniej / więcej / drożej” (przy równych kwotach: „Różnica: 0 zł – wychodzi tak samo.”),
 //   5) dwie różne jednostki czasu w jednej frazie z „kosztuje” („co miesiąc kosztuje rocznie”),
-//   6) na wierzchu strony (poza zwiniętymi sekcjami <details>): zdanie dłuższe niż 30 słów i żargon bez wyjaśnienia (WLTP, SCOP, RRSO, BNPL, mediana).
+//   6) na wierzchu strony (poza zwiniętymi sekcjami <details>): zdanie dłuższe niż 30 słów i żargon bez wyjaśnienia (WLTP, SCOP, RRSO, BNPL, mediana),
+//   7) N289: linijka „Przykład” pod wynikiem ≤ 20 słów i z datą; tabela „Ceny w przykładzie” ze źródłem i datą, kwoty z pól ({p:'id'}) albo z opisu źródeł,
+//      bez dublowania „Co jest w cenie?”; „Kwoty w polach domyślnych (stan na …)” tylko w kalkulatorach urzędowych.
 // Sprawdza: (a) SZABLONY – zdanie wyniku, dopisek i wiersze rachunku KAŻDEGO kalkulatora dla liczb domyślnych i dla każdego pola z osobna
 //           przy 0, 1, 2, 3, 5, 12, 22, 0,5, 1,5, 100 i 1000 (oraz każdej opcji i ptaszku), karty /okazje/ (zdanie, „Normalna cena”, „Później”),
 //       (b) STRONY – tekst zbudowanych stron (HTML po `node zbuduj.js`), (c) z --przegladarka: tekst widoczny po JS (Playwright, 375 px).
@@ -72,6 +74,45 @@ function bledyTekstu(t) {
 const zdania = t => String(t || '').split(/(?<=[.!?])(?<!\b(?:np|ok|tzw|tj|zob|nr|ul|godz|m\.in|r|mies|szt|art|ust|pkt|poz|Dz\.U|M\.P|al|św|wg|ul)\.)\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ„])/).map(x => x.trim()).filter(Boolean);
 const slowa = z => z.split(/\s+/).filter(w => /\p{L}|\d/u.test(w)).length;
 
+// ---- N289: linijka „Przykład” krótka (≤ MAX_PRZ słów) + tabela „Ceny w przykładzie” (źródło i data; kwoty = wartości domyślne pól) ----
+const MAX_PRZ = 20;
+const RE_DATA_ZR = /\b\d{1,2}\.\d{1,2}\.20\d\d\b|\b(stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|październik|listopad|grud)[a-ząćęłńóśźż]*\s+20\d\d\b|\b20\d\d\b/i;
+const URZ_KAT = new Set(['pensja-i-podatki', 'swiadczenia-i-emerytury']);
+function przyklad(I, c) {
+  const b = [], t = I.przykladTekst(c);
+  const n = t.split(/\s+/).filter(w => /\p{L}|\d/u.test(w)).length;
+  if (n > MAX_PRZ) b.push(`linijka ma ${n} słów (max ${MAX_PRZ}) – szczegółowe ceny przenieś do tabeli (pole tab w PRZYKLADY) – „${t}”`);
+  if (/\{(data|prad|data_pradu|data_paliwa)\}/.test(t)) b.push(`nie podstawiony znacznik w linijce – „${t}”`);
+  { const T0 = c.prz.tab && I.przykladTab(c); if (!RE_DATA_ZR.test(t) && !(T0 && RE_DATA_ZR.test(T0.zr || ''))) b.push(`bez daty ani w linijce, ani pod tabelą (N171: źródło i data) – „${t}”`); }
+  const P = c.prz;
+  if (P.tab) {
+    if (I.KOSZYK && I.KOSZYK[c.id]) b.push('tabela przykładu dubluje „Co jest w cenie?” (KOSZYK) – usuń tab');
+    const T = I.przykladTab(c);
+    if (T) {
+      if (!T.zr || !RE_DATA_ZR.test(T.zr)) b.push(`tabela bez źródła i daty pod spodem (zr) – „${T.zr || ''}”`);
+      if (/\{(data|prad|data_pradu|data_paliwa)\}/.test(T.zr + T.w.join(' '))) b.push('nie podstawiony znacznik w tabeli');
+      const dom = c.in.filter(x => !x.txt && !x.opt && !x.chk).map(x => I.num(x.v)).filter(isFinite);
+      P.tab.forEach(([co, x], i) => {
+        const w = T.w[i][1];
+        if (w == null || /undefined|NaN/.test(w)) b.push(`wiersz „${co}”: brak kwoty (pole ${x && x.p} nie istnieje?)`);
+        if (typeof x === 'number') {   // stała z opisu źródeł: musi tam być i NIE może być wartością domyślną pola (wtedy {p:'id'})
+          const zap = x.toLocaleString('pl-PL', { minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2 }).replace(/\s/g, ' ');
+          const s = String(c.s || '').replace(/[\s\u00a0]/g, ' ');
+          const warianty = [zap, zap.replace(/ /g, ''), String(x).replace('.', ',')];
+          if (!warianty.some(v => s.includes(v))) b.push(`wiersz „${co}”: kwoty ${zap} zł nie ma w opisie źródeł kalkulatora (nic nie zmyślamy)`);
+          if (dom.some(d => Math.abs(d - x) < 0.005)) b.push(`wiersz „${co}”: ${zap} zł to wartość domyślna pola – użyj {p:'id pola'}, żeby tabela zmieniała się razem z polem`);
+        }
+      });
+    }
+  }
+  // N289: kalkulatory urzędowe – „Kwoty w polach domyślnych (stan na …)”, pozostałe – „Ceny …” (data czyta ten sam wzorzec: przykladTekst, linijka źródła, automat cen)
+  const urz = URZ_KAT.has((I.KATEGORIE[c.cat] || {}).id) || (SI_URZ && SI_URZ.has(c.id));
+  if (urz && /Ceny w polach domyślnych \(stan na/.test(c.s || '')) b.push('kalkulator urzędowy: „Ceny w polach domyślnych” → „Kwoty w polach domyślnych” (N289)');
+  if (!urz && /Kwoty w polach domyślnych \(stan na/.test(c.s || '')) b.push('„Kwoty w polach domyślnych” tylko w kalkulatorach urzędowych – tu „Ceny w polach domyślnych”');
+  return b;
+}
+let SI_URZ = null; try { SI_URZ = require('./strony_info.js').URZEDOWE || null; } catch (e) { SI_URZ = null; }
+
 // ---- (a) szablony: kalkulatory dla wielu liczb + okazje ----
 const WARTOSCI = ['0', '1', '2', '3', '5', '12', '22', '0,5', '1,5', '100', '1000'];
 function sprawdz(I) {
@@ -95,6 +136,8 @@ function sprawdz(I) {
       }
     }
     if (c.prz) zglos(c.id + ' (Przykład)', I.przykladTekst(c));
+    if (c.prz) przyklad(I, c).forEach(e => bledy.push(`${c.id} (Przykład): ${e}`));
+    if (c.prz && I.przykladTab) { const T = I.przykladTab(c); if (T) { T.w.forEach(w => zglos(c.id + ' (tabela przykładu)', w.join(' '))); zglos(c.id + ' (źródło tabeli)', T.zr); } }
   }
   (I.OKAZJE || []).filter(o => !o.stan).forEach(o => {
     try { const z = I.okazjaZdanie(o); zglos(`okazja ${o.id}`, typeof z === 'string' ? z : JSON.stringify(z)); } catch (e) { /* karta bez zdania – sprawdza test_okazje.py */ }
