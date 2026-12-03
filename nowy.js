@@ -18,7 +18,7 @@
  // ---- próg (skala z zaznaczonym progiem i „Ty: …”) – tylko tam, gdzie jest próg i Twoja wartość ----
  const PROG = {
   g12: { re: /^G12 opłaca się od/, ty: v => v.pr, j: '%', opis: 'prądu w tańszych godzinach', lepiej: 'wyzej', tak: 'G12 się opłaca', nie: 'G12 się nie opłaca', max: () => 100 },
-  'allegro-smart': { re: /^Roczny zwraca się od paczki/, ty: v => v.n, j: ' paczek', opis: 'paczek w roku', lepiej: 'wyzej', tak: 'Smart! roczny się zwraca', nie: 'Smart! roczny się nie zwraca' },
+  'allegro-smart': { re: /^Roczny zwraca się od paczki/, ty: v => v.n, j: n => ' ' + (n === 1 ? 'paczka' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'paczki' : 'paczek'), jp: '. paczki w roku', opis: 'paczek w roku', lepiej: 'wyzej', tak: 'Smart! roczny się zwraca', nie: 'Smart! roczny się nie zwraca' },
   opony: { re: /^Koszty równe przy/, ty: v => v.km, j: ' km', opis: 'km rocznie', lepiej: 'nizej', tak: 'całoroczne tańsze', nie: 'dwa komplety tańsze' }
  };
  // ---- dopisek pod zdaniem (r.pod): zostaje tylko, gdy dodaje coś nowego; null = usuń, funkcja = przytnij ----
@@ -54,7 +54,9 @@
  const ust = (e, t) => { if (e && e.textContent !== t) e.textContent = t; };
  function rysuj(r, v) {
   // zdanie
-  const z = I.zdanie(c, r, v);
+  // N287: wynik bez sensu (dzielenie przez 0 → ∞ / NaN) – zamiast „NaN zł” prosta prośba o sprawdzenie liczb
+  const zly = (typeof r.sv === 'number' && !isFinite(r.sv)) || /NaN|Infinity|∞/.test(JSON.stringify(r.l || []) + (r.svt || ''));
+  const z = zly ? { a: 'Nie da się policzyć – sprawdź, czy nie ma 0 tam, gdzie musi być więcej.', k: null, b: '', p: '' } : I.zdanie(c, r, v);
   const zd = $('zd'), kw = $('kw');
   ust($('za'), z.a); ust($('zb'), z.b); ust($('zp'), z.p || ''); $('zp').hidden = !z.p;
   kw.className = 'kw' + (z.kol ? ' k-' + z.kol : '');
@@ -89,9 +91,9 @@
     const box = el('div', 'prog'), sk = el('div', 'skala'), pos = x => Math.max(0, Math.min(100, x / max * 100));
     const strefa = el('div', 'strefa'); if (pr.lepiej === 'wyzej') { strefa.style.left = pos(p) + '%'; strefa.style.right = '0'; } else { strefa.style.left = '0'; strefa.style.width = pos(p) + '%'; }
     sk.appendChild(strefa);
-    const mp = el('div', 'mprog'); mp.style.left = pos(p) + '%'; mp.appendChild(el('span', null, 'opłaca się od ' + w[1].replace(/^ok\. /, ''))); sk.appendChild(mp);
-    const mt = el('div', 'mty' + (ok ? ' ok' : ' nie')); mt.style.left = pos(ty) + '%'; mt.appendChild(el('span', null, 'Ty: ' + String(ty).replace('.', ',') + pr.j)); sk.appendChild(mt);
-    box.appendChild(el('p', 'ptyt', (ok ? '✓ ' + pr.tak : '✗ ' + pr.nie) + ' (' + pr.opis + ')'));
+    const mp = el('div', 'mprog'); mp.style.left = pos(p) + '%'; mp.appendChild(el('span', null, 'opłaca się od ' + w[1].replace(/^ok\. /, '') + (pr.jp || ''))); sk.appendChild(mp);
+    const mt = el('div', 'mty' + (ok ? ' ok' : ' nie')); mt.style.left = pos(ty) + '%'; mt.appendChild(el('span', null, 'Ty: ' + ty.toLocaleString('pl-PL', { maximumFractionDigits: 1 }) + (typeof pr.j === 'function' ? pr.j(ty) : pr.j)));   // N287: „10 000 km”, „1 paczka / 2 paczki / 12 paczek” sk.appendChild(mt);
+    box.appendChild(el('p', 'ptyt', ok ? '✓ ' + pr.tak : '✗ ' + pr.nie));   // N287: bez dopisku w nawiasie („(km rocznie)”) – skala mówi to sama
     box.appendChild(sk); W.appendChild(box);
    }
   }

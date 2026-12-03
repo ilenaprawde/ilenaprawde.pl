@@ -21,7 +21,7 @@
   },
   {
    "id": "mocowa", "grupa": "kazdy", "ik": "bolt", "t": "Opłata mocowa za prąd", "dla": "każdy dom",
-   "zd": "Opłata mocowa za prąd: {kw} więcej – stawki bez zmian.", "kw": 0, "okres": "rok",
+   "zd": "Opłata mocowa za prąd: {kw} różnicy – stawki bez zmian.", "kw": 0, "okres": "rok",
    "krotko": "Każdy próg zużycia, stawki z 2026 r.",
    "licz": { "nowa": 24.05, "stara": 24.05, "ile": 12, "vat": 1.23 },
    "k": "oplata-mocowa",

@@ -157,13 +157,13 @@ function kalk(c){
   if(c.lista){try{localStorage.setItem(LK,c.zS(items))}catch(e){}}
   const r=c.f(v);const cl=$('cl');cl.innerHTML='';
   {const IK=window.ILE,KD=IK.KOSZYK&&IK.KOSZYK[c.id],kin=document.querySelector('#kosz .kosz-in');if(KD&&KD.dyn&&kin){try{kin.innerHTML=IK.koszykHtml(IK.koszyk(c,null,v))}catch(e){}}}   // N266: „Co jest w cenie?” liczone z wyboru (Wigilia: osoby i potrawy)
-  r.l.forEach(([a,b,m])=>{const d=el('div','line');d.appendChild(el('span','l',a));d.appendChild(el('span','fill'));const rr=el('span','r',b);if(m)rr.appendChild(el('small','sub',m));d.appendChild(rr);cl.appendChild(d)});
+  r.l.forEach(([a,b,m])=>{if(/NaN|Infinity|∞/.test(String(b)))b='–';/* N287: zamiast „∞ zł” / „NaN%” */const d=el('div','line');d.appendChild(el('span','l',a));d.appendChild(el('span','fill'));const rr=el('span','r',b);if(m)rr.appendChild(el('small','sub',m));d.appendChild(rr);cl.appendChild(d)});
   const bx=$('bars');if(bx){bx.innerHTML='';const re=c.sl?new RegExp(c.sl):null;
    const B=re?r.l.filter(([a])=>re.test(a)).map(([a,b])=>{const m=/(-?[\d\s\u00a0]+(?:,\d+)?)\s*zł/.exec(String(b));return m?{a,b,v:num(m[1].replace(/[\s\u00a0]/g,''))}:null}).filter(x=>x&&x.v>=0):[];
    bx.hidden=B.length<2;if(B.length>=2){const mx=Math.max(...B.map(x=>x.v)),mn=Math.min(...B.map(x=>x.v));bx.appendChild(el('h2','kh','PORÓWNANIE'));
     B.forEach(x=>{const d=el('div','bar'+(x.v===mn?' min':x.v===mx?' max':''));const l=el('div','bl');l.appendChild(el('span',null,x.a));l.appendChild(el('b',null,x.b));d.appendChild(l);
      const tr=el('div','bt');const fi=el('div','bf');fi.style.width=(mx>0?Math.max(2,x.v/mx*100):0)+'%';tr.appendChild(fi);d.appendChild(tr);bx.appendChild(d)})}}
-  $('sk').textContent=r.sk;const sv=$('sv');sv.textContent=r.svt||zl(r.sv);
+  $('sk').textContent=r.sk;const sv=$('sv');{const t=String(r.svt||zl(r.sv));sv.textContent=/NaN|Infinity|∞/.test(t)?'–':t}
   let pod=$('spod');if(r.pod){if(!pod){pod=el('p','small spod');pod.id='spod';sv.closest('.sum').after(pod)}pod.textContent=r.pod;pod.style.color=r.podKol==='red'?'var(--red)':'';pod.style.fontWeight=r.podKol==='red'?'700':''}else if(pod)pod.remove();
   {let op=$('op');const ore=c.op?new RegExp(c.op):null,or=r.kiedy?['Kiedy znów dostaniesz taką ofertę',r.kiedy]:ore&&r.l.find(([x])=>ore.test(x));
    if(or){if(!op){op=el('p','op');op.id='op';($('spod')||sv.closest('.sum')).after(op)}op.textContent='';op.classList.toggle('kiedy',!!r.kiedy);op.appendChild(el('span',null,or[0]));op.appendChild(el('b',null,or[1]))}else if(op)op.remove()}

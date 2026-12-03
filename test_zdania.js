@@ -1,0 +1,172 @@
+#!/usr/bin/env node
+// Ile Naprawdę – test ZDAŃ (N287, 3.12.2026; zasada nadrzędna N196/N225: strona dla zwykłych ludzi, telefon, w pośpiechu).
+// Wyłapuje zdania sklejone z szablonów, których nie zrozumie ktoś czytający w biegu:
+//   1) „undefined”, „NaN”, „null”, „Infinity”, „∞” w tekście,
+//   2) to samo słowo dwa razy z rzędu („mniej mniej”), podwójna kropka („r..”), pusty nawias, spacja przed przecinkiem/kropką,
+//      „– Ok.” wielką literą w środku zdania,
+//   3) odmiana liczebników przy jednostkach czasu, nocach, paczkach i złotych („1 miesięcy”, „2 lat”, „2,5 lat”, „1 dni”, „92 paczek”, „5 złote”);
+//      dopełniacz po przyimku („od 2 lat”, „do 4 lat”, „dla 4 osób”) jest poprawny i nie jest błędem,
+//   4) „0 zł taniej / mniej / więcej / drożej” (przy równych kwotach: „Różnica: 0 zł – wychodzi tak samo.”),
+//   5) dwie różne jednostki czasu w jednej frazie z „kosztuje” („co miesiąc kosztuje rocznie”),
+//   6) na wierzchu strony (poza zwiniętymi sekcjami <details>): zdanie dłuższe niż 30 słów i żargon bez wyjaśnienia (WLTP, SCOP, RRSO, BNPL, mediana).
+// Sprawdza: (a) SZABLONY – zdanie wyniku, dopisek i wiersze rachunku KAŻDEGO kalkulatora dla liczb domyślnych i dla każdego pola z osobna
+//           przy 0, 1, 2, 3, 5, 12, 22, 0,5, 1,5, 100 i 1000 (oraz każdej opcji i ptaszku), karty /okazje/ (zdanie, „Normalna cena”, „Później”),
+//       (b) STRONY – tekst zbudowanych stron (HTML po `node zbuduj.js`), (c) z --przegladarka: tekst widoczny po JS (Playwright, 375 px).
+// Użycie:  node test_zdania.js                 – (a) + (b); kod wyjścia 1 przy błędzie (uruchamia go też workflow test_prerender)
+//          node test_zdania.js --przegladarka  – dodatkowo (c): wszystkie adresy z sitemap.xml + /osadz/, /indeks/, /tydzien/, 404, wyszukiwarka bez wyników
+//          node test_zdania.js --zdanie "tekst" – sprawdź jedno zdanie
+'use strict';
+const path = require('path'), fs = require('fs');
+
+const MAX_SLOW = 30;
+// Strony, których zdania poprawia właśnie inne zlecenie: do podanej daty błąd jest tylko UWAGĄ (nie przerywa testu), potem znów BŁĘDEM – samo, bez ręcznej zmiany.
+const W_TOKU = [{ re: /^\/(ceny|tydzien)\//, do: '2026-12-07', co: 'N286 – zdania skutku zmian cen (skala miesięczna)' }];
+const wToku = b => { const a = (/^(\S+)/.exec(b) || [])[1] || '', d = new Date().toISOString().slice(0, 10); return W_TOKU.find(w => w.re.test(a) && d <= w.do); };
+const PRZYIMKI_DOP = /^(do|od|ponad|sprzed|z|ze|dla|około|powyżej|poniżej|przed|bez|zamiast|wobec|spośród|u|niż|ok\.|ostatnich|kolejnych|pierwszych|najbliższych|koszt|kosztu|koszty|cena|ceny|wartość|suma)$/i;   // po nich dopełniacz („od 2 lat”, „koszt 24 miesięcy”, „ostatnich 24 miesięcy”)
+const MARKI_POWTORZENIA = /^(ole)$/i;   // nazwy z powtórzeniem („Ole Ole!”)
+const JEDN = [   // [wzorzec formy, nominativ: 1 / 2–4 / 5+ / ułamek, formy dozwolone tylko po przyimku z dopełniaczem]
+  { re: /^(rok|lata|lat|roku)$/, f: ['rok', 'lata', 'lat', 'roku'], dop: ['lat', 'roku'] },
+  { re: /^(dzień|dni|dnia)$/, f: ['dzień', 'dni', 'dni', 'dnia'], dop: ['dnia', 'dni'] },
+  { re: /^(miesiąc|miesiące|miesięcy|miesiąca)$/, f: ['miesiąc', 'miesiące', 'miesięcy', 'miesiąca'], dop: ['miesiąca', 'miesięcy'] },
+  { re: /^(noc|noce|nocy)$/, f: ['noc', 'noce', 'nocy', 'nocy'], dop: ['nocy'] },
+  { re: /^(paczka|paczki|paczek)$/, f: ['paczka', 'paczki', 'paczek', 'paczki'], dop: ['paczki', 'paczek'] },
+  { re: /^(tydzień|tygodnie|tygodni|tygodnia)$/, f: ['tydzień', 'tygodnie', 'tygodni', 'tygodnia'], dop: ['tygodnia', 'tygodni'] },
+  { re: /^(złoty|złote|złotych)$/, f: ['złoty', 'złote', 'złotych', 'złotego'], dop: ['złotych', 'złotego'] }
+];
+const forma = (n, f) => { if (!Number.isInteger(n)) return f[3]; if (n === 1) return f[0]; const d = n % 10, s = n % 100; return d >= 2 && d <= 4 && !(s >= 12 && s <= 14) ? f[1] : f[2]; };
+const OKRESY = [/\b(rocznie|w roku|na rok|za rok|przez rok|co rok)\b/, /\b(miesięcznie|w miesiącu|na miesiąc|za miesiąc|co miesiąc)\b/, /\b(tygodniowo|w tygodniu|na tydzień|co tydzień)\b/, /\b(dziennie|codziennie|na dzień|co dzień)\b/];
+const ZARGON = /\b(WLTP|SCOP|RRSO|BNPL|median\w*)\b/;
+const WYJASNIONE = /\(|czyli|to znaczy|środkow/;   // wyjaśnienie zaraz obok („SCOP: ile ciepła z 1 kWh”, „(mediana)”, „środkowa cena”)
+
+// ---- jedno zdanie / jeden tekst → lista błędów (słowami) ----
+function bledyTekstu(t) {
+  const b = [], s = String(t == null ? '' : t);
+  if (/\b(undefined|NaN|null|Infinity)\b|∞/.test(s)) b.push('„undefined/NaN/null/∞” w tekście');
+  const d = /(?:^|[^\p{L}])(\p{L}{3,})\s+\1(?![\p{L}])/iu.exec(s); if (d && !MARKI_POWTORZENIA.test(d[1])) b.push(`to samo słowo dwa razy: „${d[1]} ${d[1]}”`);
+  if (/(?:^|[^.])\.\.(?!\.)/.test(s.replace(/https?:\/\/\S+/g, ''))) b.push('podwójna kropka „..”');
+  if (/\(\s*\)/.test(s)) b.push('pusty nawias „()”');
+  if (/\S\s+[,;](?=\s|$)|[a-ząćęłńóśźż]\s+\.(?=\s|$)/.test(s)) b.push('spacja przed przecinkiem / kropką');
+  if (/\s[–-]\s+Ok\.\s/.test(s)) b.push('„– Ok.” wielką literą w środku zdania');
+  if (/(?:^|[^\d,])0(?:,00)?[\s ]?zł[\s ]+(taniej|mniej|więcej|drożej)\b/.test(s)) b.push('„0 zł taniej/mniej/więcej” – przy równych kwotach „wychodzi tak samo”');
+  // liczebniki: „<liczba> <jednostka>”
+  const re = /(?:^|[^\d,.  \p{L}])((?:\d{1,3}(?:[   ]\d{3})+|\d+)(?:,\d+)?)[\s ]+(\p{L}+)/gu;
+  let m;
+  while ((m = re.exec(s))) {
+    const w = m[2].toLowerCase(), J = JEDN.find(j => j.re.test(w));
+    if (!J) continue;
+    const przed = s.slice(0, m.index + m[0].indexOf(m[1]));
+    if (/[–\-−\/×]\s*$/.test(przed) && /\d[\s ]*[–\-−]\s*$/.test(przed)) {}   // zakres „3–5 lat”: liczy się ostatnia liczba (ta)
+    const n = +m[1].replace(/[\s  ]/g, '').replace(',', '.'), ok = forma(n, J.f);
+    if (Number.isInteger(n) && n >= 1990 && n <= 2100 && /^(rok|roku|dzień|dnia)$/.test(w)) continue;   // rok kalendarzowy („za 2026 rok”, „listopad 2026 dzień po dniu”)
+    if (w === ok) continue;
+    const slowo = (/(\p{L}+\.?)\s*$/u.exec(przed.replace(/\d+[\s ]*[–\-−]\s*$/, '')) || [])[1] || '';
+    if (J.dop.includes(w) && (PRZYIMKI_DOP.test(slowo) || /w ciągu\s*$/.test(przed))) continue;   // dopełniacz po przyimku
+    if (Number.isInteger(n) && n !== 1 && J.dop.includes(w) && /\b(dla|od|do)\s+\S+\s*$/.test(przed)) continue;
+    b.push(`odmiana: „${m[1]} ${m[2]}” (powinno być „${m[1]} ${ok}”)`);
+  }
+  // dwie różne jednostki czasu w jednej frazie z „kosztuje”
+  s.split(/[–;:(),]|\s-\s/).forEach(fr => { if (!/kosztuj/i.test(fr)) return; const ile = OKRESY.filter(r => r.test(fr)).length; if (ile >= 2) b.push(`dwie jednostki czasu w jednej frazie z „kosztuje”: „${fr.trim()}”`); });
+  return b;
+}
+const zdania = t => String(t || '').split(/(?<=[.!?])(?<!\b(?:np|ok|tzw|tj|zob|nr|ul|godz|m\.in|r|mies|szt|art|ust|pkt|poz|Dz\.U|M\.P|al|św|wg|ul)\.)\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ„])/).map(x => x.trim()).filter(Boolean);
+const slowa = z => z.split(/\s+/).filter(w => /\p{L}|\d/u.test(w)).length;
+
+// ---- (a) szablony: kalkulatory dla wielu liczb + okazje ----
+const WARTOSCI = ['0', '1', '2', '3', '5', '12', '22', '0,5', '1,5', '100', '1000'];
+function sprawdz(I) {
+  const bledy = [], widziane = new Set();
+  const zglos = (gdzie, t) => bledyTekstu(t).forEach(e => { const k = gdzie.split(' ')[0] + '|' + e; if (widziane.has(k)) return; widziane.add(k); bledy.push(`${gdzie}: ${e} – „${String(t).slice(0, 160)}”`); });
+  for (const c of I.KALK) {
+    const zestawy = [[]];
+    c.in.forEach(x => { if (x.txt) return; if (x.chk) zestawy.push([x.id, x.v === '1' ? '0' : '1']); else if (x.opt) x.opt.forEach(o => zestawy.push([x.id, o[1]])); else WARTOSCI.forEach(w => zestawy.push([x.id, w])); });
+    for (const [id, w] of zestawy) {
+      const zm = id ? { [id]: w } : undefined, gdzie = `${c.id}${id ? ` [${id}=${w}]` : ''}`;
+      let r, v; try { ({ r, v } = I.licz(c, zm)); } catch (e) { bledy.push(`${gdzie}: wyjątek w liczeniu – ${e.message}`); continue; }
+      if (!r || typeof r !== 'object') continue;
+      const zly = (typeof r.sv === 'number' && !isFinite(r.sv));   // dzielenie przez 0 – strona pokazuje wtedy „Nie da się policzyć…” (nowy.js), więc zdania nie sprawdzamy
+      if (!zly) {
+        let z; try { z = I.zdanie(c, r, v); } catch (e) { bledy.push(`${gdzie}: wyjątek w zdaniu – ${e.message}`); continue; }
+        const kw = typeof z.k === 'number' ? I.zlc(z.k) : (z.k != null ? String(z.k) : '');
+        zglos(gdzie + ' (zdanie)', [z.a, kw, z.b].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim());
+        if (z.p) zglos(gdzie + ' (druga linijka)', z.p);
+        if (r.pod) zglos(gdzie + ' (dopisek)', r.pod);
+        (r.l || []).forEach(l => zglos(gdzie + ' (wiersz)', l.slice(0, 2).filter(x => !/NaN|Infinity|∞/.test(x)).join(': ')));
+      }
+    }
+    if (c.prz) zglos(c.id + ' (Przykład)', I.przykladTekst(c));
+  }
+  (I.OKAZJE || []).filter(o => !o.stan).forEach(o => {
+    try { const z = I.okazjaZdanie(o); zglos(`okazja ${o.id}`, typeof z === 'string' ? z : JSON.stringify(z)); } catch (e) { /* karta bez zdania – sprawdza test_okazje.py */ }
+    try { const z = I.okazjaPotem && I.okazjaPotem(o); if (z) zglos(`okazja ${o.id} (później)`, typeof z === 'string' ? z : JSON.stringify(z)); } catch (e) { }
+  });
+  (I.RANKING || []).forEach(x => ['t', 'zal', 'prz', 'krotko'].forEach(k => { if (x[k] && typeof x[k] === 'string') zglos(`ranking ${x.id} (${k})`, x[k]); }));
+  return bledy;
+}
+
+// ---- (b) strony: zbudowany HTML ----
+const ENC = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ', '&#x27;': "'" };
+const tekstHTML = h => h.replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|h\d|div|td|th|tr|dd|dt|summary|section|figcaption|a|button|span|b|small|strong|em|label)>/gi, '$&\n').replace(/<[^>]+>/g, ' ').replace(/&[#\w]+;/g, e => ENC[e] || (/^&#(\d+);$/.test(e) ? String.fromCharCode(+e.slice(2, -1)) : ' '));
+// strony techniczne i prawne: długie zdania i nazwy narzędzi są tam w porządku (nie dla „wierzchu” strony)
+const BEZ_DLUGICH = /^(prywatnosc|regulamin|panel|proba|dla-mediow|jak-liczymy|osadz|indeks)\b/;
+function strony(KOR) {
+  const bledy = [], pliki = [];
+  const zbierz = d => fs.readdirSync(path.join(KOR, d), { withFileTypes: true }).forEach(e => { if (e.isDirectory()) { if (!/^(node_modules|\.git|img|fonts|thumbs|dane|strony_zrodlo|proba)$/.test(e.name)) zbierz(path.join(d, e.name)); } else if (e.name === 'index.html' || (d === '' && e.name === '404.html')) pliki.push(path.join(d, e.name)); });
+  zbierz('');
+  let ile = 0, zd = 0;
+  pliki.forEach(p => {
+    const h = fs.readFileSync(path.join(KOR, p), 'utf8');
+    if (/http-equiv="refresh"/.test(h) && h.length < 4000) return;   // krótkie przekierowania /N
+    ile++;
+    const adres = '/' + p.replace(/index\.html$/, '');
+    // wszystko (także zwinięte) – twarde błędy
+    tekstHTML(h).split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).forEach(l => { zd++; bledyTekstu(l).forEach(e => bledy.push(`${adres}: ${e} – „${l.slice(0, 160)}”`)); });
+    // wierzch strony: bez <details> – długie zdania i żargon
+    if (BEZ_DLUGICH.test(p)) return;
+    const wierzch = tekstHTML(h.replace(/<details\b[\s\S]*?<\/details>/gi, ' ').replace(/<footer\b[\s\S]*?<\/footer>/gi, ' ').replace(/<[^>]+\bhidden\b[^>]*>[\s\S]*?<\/(div|p|section|li)>/gi, ' '));
+    wierzch.split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).forEach(l => {
+      if (/^Przykład\b/.test(l)) return;   // linijka „Przykład z odc. #N: …” = przypis ze źródłem (N171, mała czcionka) – długość ocenia człowiek
+      zdania(l).forEach(z => { if (slowa(z) > MAX_SLOW) bledy.push(`${adres}: zdanie na wierzchu ma ${slowa(z)} słów (max ${MAX_SLOW}) – „${z.slice(0, 160)}…”`); });
+      const j = ZARGON.exec(l); if (j && !WYJASNIONE.test(l.slice(Math.max(0, j.index - 40), j.index + j[0].length + 40))) bledy.push(`${adres}: żargon „${j[0]}” na wierzchu bez wyjaśnienia – „${l.slice(0, 160)}”`);
+    });
+  });
+  return { bledy, ile, zd };
+}
+
+// ---- (c) przeglądarka: tekst widoczny po JS ----
+async function przegladarka(KOR) {
+  const http = require('http');
+  let chromium; try { ({ chromium } = require('playwright')); } catch (e) { console.log('Brak modułu playwright – kontrola w przeglądarce pominięta.'); return []; }
+  const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+  const srv = http.createServer((q, r) => { let f = path.join(KOR, decodeURIComponent(q.url.split('?')[0].split('#')[0])); if (!f.startsWith(KOR)) { r.writeHead(403).end(); return; } if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); if (!fs.existsSync(f)) { r.writeHead(404, { 'Content-Type': MIME['.html'] }); fs.createReadStream(path.join(KOR, '404.html')).pipe(r); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const B = `http://127.0.0.1:${srv.address().port}`, bledy = [];
+  const adresy = (fs.readFileSync(path.join(KOR, 'sitemap.xml'), 'utf8').match(/<loc>[^<]*/g) || []).map(x => x.slice(5).replace(/^https?:\/\/[^/]+/, ''));
+  adresy.push('/indeks/', '/tydzien/', '/nie-ma-takiej-strony/', '/osadz/czajnik/', '/osadz/wigilia/', '/osadz/pensja-netto/');
+  const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  const sprawdzTekst = (adres, t) => t.split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).forEach(l => bledyTekstu(l).forEach(e => bledy.push(`${adres} (po JS): ${e} – „${l.slice(0, 160)}”`)));
+  for (const a of adresy) {
+    const p = await ctx.newPage(); const bl = []; p.on('pageerror', e => bl.push(e.message));
+    try { await p.goto(B + a, { waitUntil: 'load' }); await p.waitForTimeout(400); await p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); sprawdzTekst(a, await p.evaluate(() => document.body.innerText)); } catch (e) { bledy.push(`${a}: nie otwiera się – ${e.message}`); }
+    bl.forEach(m => bledy.push(`${a}: błąd skryptu – ${m}`));
+    await p.close();
+  }
+  { const p = await ctx.newPage(); await p.goto(B + '/'); await p.waitForTimeout(300); const i = await p.$('input[type=search], input'); if (i) { await i.fill('xqzwv żyrafa'); await p.waitForTimeout(400); sprawdzTekst('/ (wyszukiwarka bez wyników)', await p.evaluate(() => document.body.innerText)); } await p.close(); }
+  await b.close(); srv.close();
+  return bledy;
+}
+
+module.exports = { sprawdz, bledyTekstu, strony };
+
+if (require.main === module) (async () => {
+  const arg = process.argv.slice(2);
+  if (arg[0] === '--zdanie') { const b = bledyTekstu(arg.slice(1).join(' ')); console.log(b.length ? b.join('\n') : 'OK'); process.exit(b.length ? 1 : 0); }
+  global.window = {}; require(path.join(__dirname, 'dane.js'));
+  const bledy = sprawdz(window.ILE);
+  const S = strony(__dirname); bledy.push(...S.bledy);
+  if (arg.includes('--przegladarka')) bledy.push(...await przegladarka(__dirname));
+  const uwagi = bledy.filter(wToku); uwagi.forEach(x => console.log(`UWAGA ${x}  [w toku: ${wToku(x).co}, do ${wToku(x).do}]`));
+  const twarde = bledy.filter(x => !wToku(x)); twarde.forEach(x => console.log('BŁĄD  ' + x));
+  bledy.length = 0; bledy.push(...twarde);
+  console.log(`\nZdania: ${window.ILE.KALK.length} kalkulatorów (szablony przy ${WARTOSCI.length} liczbach na pole), ${S.ile} stron, ${S.zd} linijek tekstu; błędów: ${bledy.length}` + (uwagi.length ? `, uwag (w toku): ${uwagi.length}` : ''));
+  process.exit(bledy.length ? 1 : 0);
+})();

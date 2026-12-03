@@ -5,6 +5,7 @@
 // dla wartości domyślnych, gotowych przykładów (pre), parametrów odcinków, przykładów z rankingu i „dziś” oraz dla każdego pola z osobna
 // (×0,5, ×1,5, +1, każda opcja, ptaszek). Sprawdza też, że pola mają te same identyfikatory, wartości domyślne, jednostki i opcje.
 // Użycie:  git show HEAD:dane.js > /tmp/dane_przed.js   (wersja sprzed zmian)
+//          --liczby  – tylko liczby (N287: poprawki odmiany w wierszach rachunku); zwykły tryb = ścisły
 //          node test_wzory.js /tmp/dane_przed.js [dane.js]      → kod wyjścia 1, gdy cokolwiek się różni
 'use strict';
 const path = require('path'), vm = require('vm'), fs = require('fs');
@@ -12,7 +13,13 @@ const PLIKI = process.argv.slice(2).filter(a => !a.startsWith('--'));
 if (!PLIKI[0]) { console.log('Użycie: node test_wzory.js <dane_przed.js> [dane_po.js] [--cicho]'); process.exit(2); }
 const wczytaj = f => { const w = {}; vm.runInNewContext(fs.readFileSync(f, 'utf8'), { window: w, Intl, Date, Math, Number, String, Object, Array, JSON, RegExp, console, parseFloat, isNaN }); return w.ILE; };
 const A = wczytaj(path.resolve(PLIKI[0])), B = wczytaj(path.resolve(PLIKI[1] || path.join(__dirname, 'dane.js')));
-const rdz = r => JSON.stringify({ sk: r.sk, sv: r.sv, svt: r.svt, kol: r.kol, pod: r.pod, kiedy: r.kiedy, l: r.l });
+// N287: --liczby = porównuj tylko LICZBY (wynik, kolor i wszystkie liczby z wierszy, dopisku i nagłówka) – do zmian samej odmiany słów
+// w wierszach rachunku („2 lat” → „2 lata”, „2,5 lat” → „2,5 roku”). Bez flagi test jest ścisły (tekst też musi być identyczny).
+const LICZBY = process.argv.includes('--liczby');
+const tylkoL = t => (String(t == null ? '' : t).replace(/[\s\u00a0\u202f]/g, '').match(/\d+(?:[.,]\d+)?/g) || []).map(x => x.replace(',', '.')).join(' ');
+const rdz = r => LICZBY
+  ? JSON.stringify({ sk: tylkoL(r.sk), sv: r.sv, svt: tylkoL(r.svt), kol: r.kol, pod: tylkoL(r.pod), kiedy: tylkoL(r.kiedy), l: (r.l || []).map(w => w.map(tylkoL)) })
+  : JSON.stringify({ sk: r.sk, sv: r.sv, svt: r.svt, kol: r.kol, pod: r.pod, kiedy: r.kiedy, l: r.l });
 const pola = c => c.in.map(x => [x.id, x.v, x.u || '', x.opt ? JSON.stringify(x.opt) : '', !!x.chk, !!x.opc, x.gdy || ''].join('|')).sort().join(';');
 let testow = 0, zle = 0; const raport = [];
 for (const ca of A.KALK) {

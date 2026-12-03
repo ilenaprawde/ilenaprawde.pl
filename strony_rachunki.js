@@ -80,7 +80,7 @@ function tresc(poz, baza) {
   const link = ({ M, r, c }) => `<a href="${baza}${M.lu}">${esc(c ? 'Kalkulator: ' + c.krot : r.lt || 'Zobacz')}</a>`;
   const przyklad = ({ M, prz, t, j }) => {
     const w = t.stan === 'rada' ? `${t.h}. ${t.rada}` : t.stan === 'sprawdz' ? `${t.h.replace(/^Warto sprawdzić: /, '')} – warto sprawdzić. ${t.rada}` : t.rada;
-    return nb(`Przykład: ${R.cena(prz.x)} ${j.replace(/^zł /, '')} (${prz.t}) – ${w}`);
+    return nb(`Przykład: ${R.cena(prz.x)} ${j.replace(/^zł /, '')} (${prz.t}) – ${w.charAt(0).toLowerCase() + w.slice(1)}`);   // N287: po myślniku małą literą („– możesz płacić…”)
   };
   const lista = poz.map(p => `<li data-poz="${p.M.id}">${ikona(p.M.ik, 'tik rk-i')}<div><p class="mr-ct"><b>${esc(p.M.n)}</b> – ${esc(p.r.co)}.</p><p class="rk-p">${esc(przyklad(p))}</p><p class="rk-l">${link(p)}</p></div></li>`).join('\n');
   const dane = JSON.stringify({ b: baza, p: poz.map(p => p.M) }).replace(/</g, '\\u003c');

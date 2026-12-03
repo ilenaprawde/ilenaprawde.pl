@@ -1,11 +1,11 @@
 # Ile Naprawdę – test zgodności prerenderu (N202): wynik w statycznym HTML kalkulatora = wynik po załadowaniu JS (wszystkie kalkulatory).
-# N226: + test wyszukiwarki (test_szukaj.js) i kontrola SEO (test_seo.js). N234: + porządek strony (test_porzadek.js). Publiczne repo = bezpłatne minuty. Ręcznie albo po zmianie kodu strony; nie publikuje niczego, nie używa sekretów.
+# N226: + test wyszukiwarki (test_szukaj.js) i kontrola SEO (test_seo.js). N234: + porządek strony (test_porzadek.js). N287: + zdania (test_zdania.js). Publiczne repo = bezpłatne minuty. Ręcznie albo po zmianie kodu strony; nie publikuje niczego, nie używa sekretów.
 name: test_prerender
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json", "dane/seo_auto.json"]
+    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json", "dane/seo_auto.json", "test_zdania.js", "strony_zmiany.js", "dane/zmiany_2027.json"]
 
 permissions:
   contents: read
@@ -38,3 +38,6 @@ jobs:
       # N234: porządek strony – każda strona w dziale (mapa_strony.json), menu i stopka takie same wszędzie, okruszki, bez sierot i martwych linków,
       # na głównej każdy link raz, zamiary „gdzie kliknę?” w ≤ 2 kliknięciach; N234b: pierwszy ekran telefonu 375 × 667 (Playwright – po npm install wyżej)
       - run: node test_porzadek.js --tabela
+      # N287: zdania dla prostych ludzi – szablony przy wielu liczbach (odmiana, „undefined/NaN”, „0 zł taniej”, „..”, dwie jednostki czasu przy „kosztuje”)
+      # i tekst wszystkich stron po JS (375 px): bez sklejek, bez zdań > 30 słów i żargonu na wierzchu
+      - run: node test_zdania.js --przegladarka

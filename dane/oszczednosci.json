@@ -9,7 +9,7 @@
    "grupa": null,
    "kalkulator": "papierosy",
    "odcinek": 53,
-   "zalezy": "Zależy od: tylko jeśli palisz. Liczy się cena paczki i to, ile palisz.",
+   "zalezy": "Tylko jeśli palisz. Liczy się cena paczki i to, ile palisz.",
    "przyklad": "Paczka dziennie w średniej cenie 20,63 zł (Ministerstwo Finansów).",
    "krotko": "Paczka papierosów dziennie."
   },
@@ -173,7 +173,7 @@
    "grupa": null,
    "kalkulator": "bilet-okresowy",
    "odcinek": 69,
-   "zalezy": "Zależy od cen w twoim mieście i tego, czy jeździsz cały rok.",
+   "zalezy": "Zależy od cen w Twoim mieście i tego, czy jeździsz cały rok.",
    "przyklad": "Warszawa, strefa 1: 4 bilety 90-dniowe po 280 zł zamiast 12 biletów 30-dniowych po 110 zł.",
    "krotko": "Warszawa, strefa 1, bilet normalny."
   },
@@ -206,7 +206,7 @@
    "grupa": null,
    "kalkulator": "g12",
    "odcinek": 21,
-   "zalezy": "Zależy od tego, ile prądu zużywasz w tańszych godzinach – opłaca się od ok. 1/4.",
+   "zalezy": "Zależy od tego, ile prądu zużywasz w tańszych godzinach – opłaca się już od ok. jednej czwartej.",
    "przyklad": "2000 kWh rocznie, 40% w tańszych godzinach (Tauron).",
    "krotko": "2000 kWh rocznie, 40% w tańszych godzinach."
   },

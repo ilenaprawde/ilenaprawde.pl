@@ -36,6 +36,8 @@ const SEOF = require('./seo_frazy.js');
 }
 // N225: prostota kalkulatorów (zasada nadrzędna N196) – ta sama kontrola co `node test_prostota.js`: pola widoczne 2–4, jedno zdanie wyniku z kwotą na początku,
 // bez żargonu, nazwany przykład. Zły identyfikator pola w ZAAW przerywa budowę; reszta wypisuje UWAGA (popraw przed wdrożeniem).
+// N287: zdania z szablonów (odmiana, „undefined/NaN”, „0 zł taniej”, „..”) – ta sama kontrola co `node test_zdania.js` (część „szablony”); tu tylko UWAGA
+{ try { require('./test_zdania.js').sprawdz(window.ILE).forEach(b => console.log('UWAGA: zdania – ' + b)); } catch (e) { console.log('UWAGA: test zdań – ' + e.message); } }
 { const { bledy } = require('./test_prostota.js').sprawdz(window.ILE); bledy.forEach(b => console.log('UWAGA: prostota – ' + b)); const z = bledy.filter(b => /ZAAW wskazuje/.test(b)); if (z.length) throw new Error('ZAAW (dane.js): ' + z.join('; ')); }
 const katDla = c => KATEGORIE[c.cat];
 const katUrl = k => `/kategoria/${k.id}/`;
@@ -81,12 +83,12 @@ const okladka = id => { for (const o of odcinkiDla(id)) { const f = `img/filmy/$
 function wynikDla(c) {
   for (const o of odcinkiDla(c.id)) {
     const t = o.typ || 'koszt', per = o.okres ? ' / ' + o.okres : '';
-    if (t === 'razy' && o.razy != null) return { krotki: '×' + String(o.razy).replace('.', ','), pelny: 'Drożej ×' + String(o.razy).replace('.', ','), podpis: o.podpis, nr: o.nr };
-    if (t === 'procent' && o.procent != null) return { krotki: MIN + proc(o.procent), pelny: `${MIN}${proc(o.procent)}`, podpis: o.podpis, nr: o.nr };
+    if (t === 'razy' && o.razy != null) return { krotki: '×' + String(o.razy).replace('.', ','), pelny: 'Drożej ×' + String(o.razy).replace('.', ','), podpis: o.podpis, nr: o.nr, zd: 'W filmie wyszło: ' + wynikSlowami(o) + '.' };
+    if (t === 'procent' && o.procent != null) return { krotki: MIN + proc(o.procent), pelny: `${MIN}${proc(o.procent)}`, podpis: o.podpis, nr: o.nr, zd: 'W filmie wyszło: ' + wynikSlowami(o) + '.' };
     if (typeof o.kwota === 'number') {
       const am = t === 'roznica' ? MIN + fk(o.kwota) : (o.znak || '') + fk(o.kwota);
       const pr = t === 'roznica' && o.procent != null ? ` (${MIN}${proc(o.procent)})` : '';
-      return { krotki: am + per, pelny: (t === 'roznica' ? 'Różnica: ' : 'Koszt: ') + am + per + pr, podpis: o.podpis, nr: o.nr };
+      return { krotki: am + per, pelny: (t === 'roznica' ? 'Różnica: ' : 'Koszt: ') + am + per + pr, podpis: o.podpis, nr: o.nr, zd: 'W filmie wyszło: ' + wynikSlowami(o) + '.' };
     }
   }
   if (c.lista) return null;
@@ -95,9 +97,29 @@ function wynikDla(c) {
     const ozn = /OSZCZĘD|RÓŻNICA|TAŃSZ/.test(r.sk) ? MIN : '';
     const am = r.svt || ozn + fk(Math.round(r.sv * 100) / 100);
     const sk = r.sk.charAt(0) + r.sk.slice(1).toLowerCase();
-    return { krotki: `${sk.toLowerCase()} ${am}`, pelny: `${sk}: ${am}`, podpis: null, nr: null };
+    // N287: zdanie do FAQ = to samo zdanie wyniku, które widać na stronie („Czajnik kosztuje ok. 156 zł rocznie.”)
+    let zd = `${sk}: ${am}.`;
+    try { const v = window.ILE.licz(c).v, z = window.ILE.zdanie(c, r, v), kw = typeof z.k === 'number' ? window.ILE.zlc(z.k) : (z.k != null ? String(z.k) : ''); const t = [z.a, kw, z.b].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim(); if (t && !/NaN|undefined/.test(t)) zd = /[.!?]$/.test(t) ? t : t + '.'; } catch (e) { /* zostaje „Nagłówek: kwota.” */ }
+    return { krotki: `${sk.toLowerCase()} ${am}`, pelny: `${sk}: ${am}`, podpis: null, nr: null, zd };
   } catch (e) { return null; }
 }
+// N287: wynik filmu słowami (FAQ „Ile wyszło w filmie?”): „różnica 211 zł – rocznie w parę”, „163 zł za podróż tam i z powrotem – …”.
+// Zamiast dawnego „Koszt: 3 703,93 zł / miesiąc – … r..” (sklejka „Koszt:” przy pensji, ukośnik, podwójna kropka). Tylko zapis – kwoty z ODCINKI bez zmian.
+const OKRES_ZD = { rok: 'rocznie', 'miesiąc': 'miesięcznie', 'tydzień': 'za tydzień', sezon: 'za sezon', osoba: 'na osobę', noc: 'za noc', '100 km': 'na 100 km', kg: 'na kilogramie', 'kg mięsa': 'na kilogramie mięsa', paczka: 'na paczce', 'zamówienie': 'na zamówieniu', jednorazowo: 'jednorazowo', zakup: 'przy zakupie', zwrot: 'za zwrot', ferie: 'za ferie', Wigilia: 'za Wigilię', '1. miesiąc': 'w 1. miesiącu', '3 mies.': 'za 3 miesiące', '30 rat': 'za 30 rat', 'lata 3–5': 'za lata 3–5', 'minuta pokazu': 'za minutę pokazu', 'tam i z powrotem': 'za podróż tam i z powrotem', '14 dni świąt': 'za 14 dni świąt' };
+const okresZd = o => OKRES_ZD[o] || (/^\d/.test(o || '') ? (/(lat|lata)$/.test(o) ? 'przez ' : 'za ') + o : o ? 'za ' + o : '');
+const wynikSlowami = o => {
+  const t = o.typ || 'koszt', pod = String(o.podpis || '').replace(/[.\s]+$/, ''), pl = pod.toLowerCase();
+  let am = null;
+  if (t === 'razy' && o.razy != null) am = String(o.razy).replace('.', ',') + ' razy';
+  else if (t === 'procent' && o.procent != null) am = MIN + proc(o.procent);
+  else if (typeof o.kwota === 'number') {
+    const per = okresZd(o.okres), rdz = per.replace(/^(za|na|przez|w|przy) /, '');
+    am = (t === 'roznica' && !/^różnic/.test(pl) ? 'różnica ' : '') + fk(o.kwota);
+    if (per && !pl.includes(rdz.toLowerCase()) && !(rdz === 'rocznie' && /roczn/.test(pl)) && !(rdz === 'miesięcznie' && /miesięczn/.test(pl))) am += ' ' + per;
+    if (t === 'roznica' && o.procent != null) am += ` (${MIN}${proc(o.procent)})`;
+  }
+  return am ? am + (pod ? ' – ' + pod : '') : '';
+};
 // N194: wynik konkretnego odcinka jednym zdaniem (kafelki „Najnowsze filmy” na stronie głównej, w HTML bez JS)
 const wynikOdc = o => {
   const t = o.typ || 'koszt', per = o.okres ? ' / ' + o.okres : '';
@@ -126,9 +148,9 @@ function seoKalk(c) {
   if (desc.length > 155) { desc = desc.slice(0, 155); const k = Math.max(desc.lastIndexOf('. '), desc.lastIndexOf(' ')); desc = desc.slice(0, k).replace(/[,:;–\s]+$/, ''); if (!/[.!?]$/.test(desc)) desc = desc.slice(0, 154) + '…'; }
   // „Jak liczymy”: wzór, założenia (wartości domyślne), źródło, data cen – tylko z pól dane.js
   const jak = [];
-  if (c.w) jak.push(`Liczymy wzorem: ${c.w}.`);
+  if (c.w) jak.push(kropka(`Liczymy wzorem: ${c.w}`));   // N287: bez „..”, gdy wzór kończy się kropką
   const zal = c.in.filter(x => !x.gdy && !x.chk && !x.opt && !x.sek && x.v !== '').slice(0, 4).map(x => `${x.l.toLowerCase()} ${x.v}${x.u ? ' ' + x.u : ''}`);
-  if (zal.length) jak.push(`Wartości domyślne (przykład do podmiany): ${zal.join(', ')}.`);
+  if (zal.length) jak.push(kropka(`Wartości domyślne (przykład do podmiany): ${zal.join(', ')}`));   // N287: „10 szt.” bez drugiej kropki
   const zs = zdania(c.s).filter(z => !/^To nie jest porada/.test(z));
   if (zs.length) jak.push(...zs.slice(0, c.uw ? 1 : 2).map(kropka));
   if (c.uw) jak.push(kropka(c.uw));   // uw: uwaga o zmianie po filmie (dane.js)
@@ -139,8 +161,8 @@ function seoKalk(c) {
   const faq = [];
   (c.faq || []).forEach(p => faq.push(p));   // faq: pytania charakterystyczne dla kalkulatora (dane.js)
   if (w) faq.push([w.nr ? `Ile wyszło w filmie #${w.nr}?` : 'Ile wychodzi przy przykładowych danych?',
-    `${w.pelny}${w.podpis ? ` – ${w.podpis}` : ''}. Tyle wychodzi przy przykładowych danych${w.nr ? ' z filmu' : ''}. Wpisz swoje liczby w kalkulatorze, żeby policzyć własny wynik.`]);
-  if (c.w) faq.push(['Jak to policzyć samemu?', `Wzór: ${c.w}.`]);
+    `${w.zd} To ${w.nr ? 'przykład z filmu' : 'wynik dla przykładu z kalkulatora'} – wpisz swoje liczby, a wynik się zmieni.`]);
+  if (c.w) faq.push(['Jak to policzyć samemu?', kropka(`Wzór: ${c.w}`)]);
   if (zs.length) faq.push(['Skąd są liczby?', zs.map(kropka).join(' ')]);
   return { title, desc, jak: jak.slice(0, 5), faq: faq.length >= 3 ? faq : [] };
 }
@@ -950,7 +972,7 @@ ${analityka}
     const faq = [];
     if (rada) faq.push([`Na czym najwięcej zaoszczędzisz w kategorii „${k.nazwa}”?`, `${rada.t}: ok. ${N214.kwota(rada.kw)} na rok. Przykład: ${rada.prz} ${rada.zal} Sprawdź w kalkulatorze na swoich liczbach.`]);
     const filmy = ODCINKI.filter(o => !o.plan && opubB(o) && kk.some(c => c.id === o.id) && (typeof o.kwota === 'number' || o.procent != null || o.razy != null)).sort((a, b) => b.nr - a.nr).slice(0, 3);
-    if (filmy.length) faq.push([filmy.length > 1 ? 'Ile wyszło w filmach?' : 'Ile wyszło w filmie?', filmy.map(o => `Odc. #${o.nr} (${o.nazwa || o.tytul}): ${wynikOdc(o).replace(/\.$/, '')}`).join('. ') + '. To wyniki dla przykładów z filmów – w kalkulatorze wpiszesz swoje liczby.']);
+    if (filmy.length) faq.push([filmy.length > 1 ? 'Ile wyszło w filmach?' : 'Ile wyszło w filmie?', filmy.map(o => `Odc. #${o.nr} (${o.nazwa || o.tytul}): ${wynikSlowami(o)}`).join('. ') + '. To wyniki dla przykładów z filmów – w kalkulatorze wpiszesz swoje liczby.']);
     const dom = [...new Set(kk.flatMap(c => (String(c.s || '').match(/\b(?:[a-z0-9-]+\.)+(?:com\.pl|pl|com|eu|org)\b/gi) || []).map(d => d.toLowerCase())))].filter(d => !/ilenaprawde/.test(d)).slice(0, 5);
     faq.push(['Skąd są liczby?', `${dom.length ? `Z publicznych źródeł, m.in. ${dom.join(', ')}. ` : 'Z publicznych źródeł podanych przy każdym kalkulatorze. '}Przy każdym kalkulatorze podajemy źródło, wzór i datę cen. To przykłady – wpisz swoje liczby.`]);
     const ld = { '@context': 'https://schema.org', '@graph': [
