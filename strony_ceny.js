@@ -212,7 +212,7 @@ const wojMsc = w => w.split('-').map(x => x[0].toUpperCase() + x.slice(1)).join(
 function zdWoj(x, kraj) {
   const d = Math.round((x.teraz - kraj.teraz) * 100) / 100, a = Math.abs(d);
   const ile = a < 1 ? `${Math.round(a * 100)} gr` : roznica(a, x.j);
-  return nbsp(`${x.krotko} ${cena(x.teraz, 'zł')} – ${a < 0.005 ? 'tyle samo co średnio w Polsce' : `${ile} ${d < 0 ? 'taniej' : 'drożej'} niż średnio w Polsce`}.`);
+  return nbsp(`${x.krotko} ${x.teraz.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} zł – ${a < 0.005 ? 'tyle samo co średnio w Polsce' : `${ile} ${d < 0 ? 'taniej' : 'drożej'} niż średnio w Polsce`}.`);
 }
 function wojWiersze(P, g, dzis) {
   const gr = dodajDni(dzis, -WOJ_DNI);
@@ -221,7 +221,9 @@ function wojWiersze(P, g, dzis) {
     return k ? Object.assign({}, x, { wzd: zdWoj(x, k) }) : null;
   }).filter(Boolean);
 }
-const wojWybor = W => { const L = [...new Set(W.map(x => x.woj))].sort((a, b) => a.localeCompare(b, 'pl'));
+const WOJ16 = ['dolnośląskie', 'kujawsko-pomorskie', 'lubelskie', 'lubuskie', 'łódzkie', 'małopolskie', 'mazowieckie', 'opolskie', 'podkarpackie', 'podlaskie', 'pomorskie', 'śląskie', 'świętokrzyskie', 'warmińsko-mazurskie', 'wielkopolskie', 'zachodniopomorskie'];
+// wszystkie 16 województw zawsze na liście (przewidywalnie); bez świeżej ceny w województwie zostaje średnia w Polsce (napis pod listą)
+const wojWybor = W => { const L = WOJ16;
   return `<div class="ok-wf cz-wf"><label for="cz-woj">${ikona('map-pin', 'tik m')}Twoje województwo</label><select id="cz-woj"><option value="">Cała Polska (średnia)</option>${L.map(w => `<option value="${esc(w)}">${esc(w)}</option>`).join('')}</select></div>
 <p class="cz-s cz-wfp">Ceny w województwie: średnia ze zgłoszeń kierowców z ostatniej doby (autocentrum.pl). Brak świeżej ceny – pokazujemy średnią w Polsce.</p>`; };
 const WOJ_JS = "(function(){var s=document.getElementById('cz-woj');if(!s)return;var K='ile_ceny_woj_v1',w='';try{w=localStorage.getItem(K)||''}catch(e){}"
@@ -241,7 +243,9 @@ function trescCeny(P, grupy, dzis, baza, tygodniki) {
     if (!w.length) return '';
     const zm = w.filter(p => p.zmiana && p.od >= gr30).sort((a, b) => (b.od || '').localeCompare(a.od || '')), bez = w.filter(p => !zm.includes(p));
     return `<details class="card cz-gr" id="g-${gid(g)}"><summary><h2 class="cz-gt">${esc(g)}</h2><span class="cz-gs">${lCen(w.length)}${zm.length ? ` · <b>${lZm(zm.length)}</b> w 30 dni` : ''}</span></summary>
-${notaSklep(w)}${W.length ? wojWybor(W) : ''}<ul class="cz-l">\n${zm.concat(bez).map(p => W.length && W.some(x => x.krajowa === p.id) ? wiersz(p, baza).replace('<li class="cz"', `<li class="cz" data-kraj="${p.id}"`) : wiersz(p, baza)).join('\n')}${W.map(x => '\n' + wiersz(x, baza).replace('<li class="cz"', `<li class="cz cz-woj" data-woj="${esc(x.woj)}" data-krajowa="${x.krajowa}" hidden`).replace('<div class="cz-g">', `<p class="cz-wz">${esc(x.wzd)}</p>\n <div class="cz-g">`)).join('')}\n</ul>
+${notaSklep(w)}${W.length ? wojWybor(W) : ''}<ul class="cz-l">\n${zm.concat(bez).map(p => { const ww = W.filter(x => x.krajowa === p.id);   // N285: wiersze województwa zaraz pod średnią krajową, którą zastępują
+  return (ww.length ? wiersz(p, baza).replace('<li class="cz"', `<li class="cz" data-kraj="${p.id}"`) : wiersz(p, baza))
+    + ww.map(x => '\n' + wiersz(x, baza).replace('<li class="cz"', `<li class="cz cz-woj" data-woj="${esc(x.woj)}" data-krajowa="${x.krajowa}" hidden`).replace('<div class="cz-g">', `<p class="cz-wz">${esc(x.wzd)}</p>\n <div class="cz-g">`)).join(''); }).join('\n')}\n</ul>
 </details>`;
   };
   const gS = wszG.filter(g => sklepowa(P, g)), gR = wszG.filter(g => !gS.includes(g));
