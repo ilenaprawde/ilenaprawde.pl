@@ -1,107 +1,83 @@
 {
- "data": "2026-11-29",
+ "data": "2026-12-04",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
+  "Allegro Smart?",
+  "tabletka?",
+  "prąd?",
+  "suszarka?",
+  "dostawa?",
   "Netflix?",
-  "1°C w domu?",
-  "airfryer?",
-  "zakup na raty?",
-  "gwarancja?",
-  "choinka?",
-  "komplet opon?",
   "oświetlenie?",
-  "promocja?",
-  "Black Friday?"
+  "airfryer?",
+  "ogrzewanie?",
+  "Wigilia?"
  ],
- "sezon": "Black Friday?",
+ "sezon": "Wigilia?",
  "film_wczoraj": {
-  "nr": 18,
-  "id": "streaming",
-  "slowo": "Netflix?"
+  "nr": 23,
+  "id": "allegro-smart",
+  "slowo": "Allegro Smart?"
  },
  "zrodla": {
-  "ruch": "ruch_2026-11-29.json",
-  "yt": "yt_2026-11-29.json"
+  "ruch": "ruch_2026-12-04.json",
+  "yt": "yt_2026-12-04.json"
  },
  "wyniki": {
-  "stopien": {
-   "strona": 4,
-   "yt": 225,
-   "razem": 229,
-   "slowo": "1°C w domu?"
-  },
-  "airfryer": {
-   "strona": 6,
-   "yt": 97,
-   "razem": 103,
-   "slowo": "airfryer?"
-  },
-  "bnpl": {
-   "strona": 8,
-   "yt": 86,
-   "razem": 94,
-   "slowo": "zakup na raty?"
-  },
-  "gwarancja": {
-   "strona": 6,
-   "yt": 34,
-   "razem": 40,
-   "slowo": "gwarancja?"
-  },
-  "choinka": {
-   "strona": 2,
-   "yt": 18,
-   "razem": 20,
-   "slowo": "choinka?"
-  },
-  "opony": {
-   "strona": 2,
-   "yt": 17,
-   "razem": 19,
-   "slowo": "komplet opon?"
-  },
-  "lampki": {
-   "strona": 2,
-   "yt": 15,
-   "razem": 17,
-   "slowo": "oświetlenie?"
-  },
-  "obnizka": {
-   "strona": 3,
-   "yt": 12,
-   "razem": 15,
-   "slowo": "promocja?"
-  },
-  "streaming": {
-   "strona": 15,
-   "yt": 0,
-   "razem": 15,
-   "slowo": "Netflix?"
-  },
   "lek-dawka": {
-   "strona": 13,
-   "yt": 0,
-   "razem": 13,
+   "strona": 16,
+   "yt": 467,
+   "razem": 483,
    "slowo": "tabletka?"
   },
-  "ogrzewanie": {
-   "strona": 3,
-   "yt": 10,
-   "razem": 13,
-   "slowo": "ogrzewanie?"
+  "g12": {
+   "strona": 16,
+   "yt": 454,
+   "razem": 470,
+   "slowo": "prąd?"
+  },
+  "suszarka": {
+   "strona": 18,
+   "yt": 337,
+   "razem": 355,
+   "slowo": "suszarka?"
   },
   "dostawa": {
-   "strona": 11,
-   "yt": 0,
-   "razem": 11,
+   "strona": 6,
+   "yt": 119,
+   "razem": 125,
    "slowo": "dostawa?"
   },
-  "lpg": {
-   "strona": 1,
-   "yt": 10,
+  "streaming": {
+   "strona": 9,
+   "yt": 100,
+   "razem": 109,
+   "slowo": "Netflix?"
+  },
+  "allegro-smart": {
+   "strona": 14,
+   "yt": 0,
+   "razem": 14,
+   "slowo": "Allegro Smart?"
+  },
+  "lampki": {
+   "strona": 9,
+   "yt": 3,
+   "razem": 12,
+   "slowo": "oświetlenie?"
+  },
+  "airfryer": {
+   "strona": 0,
+   "yt": 11,
    "razem": 11,
-   "slowo": "tankowanie?"
+   "slowo": "airfryer?"
+  },
+  "ogrzewanie": {
+   "strona": 6,
+   "yt": 4,
+   "razem": 10,
+   "slowo": "ogrzewanie?"
   },
   "pizza": {
    "strona": 10,
@@ -109,71 +85,95 @@
    "razem": 10,
    "slowo": "pizza?"
   },
-  "telefon": {
-   "strona": 6,
-   "yt": 4,
+  "podroz": {
+   "strona": 10,
+   "yt": 0,
    "razem": 10,
-   "slowo": "ładowanie?"
+   "slowo": "podróż?"
   },
-  "abonament": {
+  "bnpl": {
    "strona": 2,
    "yt": 7,
    "razem": 9,
-   "slowo": "abonament?"
+   "slowo": "zakup na raty?"
   },
-  "suszarka": {
+  "czajnik": {
+   "strona": 9,
+   "yt": 0,
+   "razem": 9,
+   "slowo": "czajnik?"
+  },
+  "choinka": {
+   "strona": 6,
+   "yt": 2,
+   "razem": 8,
+   "slowo": "choinka?"
+  },
+  "gwarancja": {
+   "strona": 3,
+   "yt": 4,
+   "razem": 7,
+   "slowo": "gwarancja?"
+  },
+  "opony": {
+   "strona": 0,
+   "yt": 7,
+   "razem": 7,
+   "slowo": "komplet opon?"
+  },
+  "telefon": {
    "strona": 7,
    "yt": 0,
    "razem": 7,
-   "slowo": "suszarka?"
+   "slowo": "ładowanie?"
   },
   "zamiennik": {
-   "strona": 5,
-   "yt": 1,
+   "strona": 4,
+   "yt": 2,
    "razem": 6,
    "slowo": "lek z apteki?"
   },
-  "opakowanie": {
-   "strona": 5,
-   "yt": 0,
-   "razem": 5,
-   "slowo": "duże opakowanie?"
-  },
-  "allegro-smart": {
-   "strona": 3,
-   "yt": 0,
-   "razem": 3,
-   "slowo": "Allegro Smart?"
-  },
-  "czajnik": {
-   "strona": 3,
-   "yt": 0,
-   "razem": 3,
-   "slowo": "czajnik?"
-  },
-  "g12": {
-   "strona": 3,
-   "yt": 0,
-   "razem": 3,
-   "slowo": "prąd?"
-  },
-  "auto-czy-bilet": {
-   "strona": 2,
-   "yt": 0,
-   "razem": 2,
-   "slowo": "podróż autem?"
-  },
   "czuwanie": {
+   "strona": 3,
+   "yt": 2,
+   "razem": 5,
+   "slowo": "tryb czuwania?"
+  },
+  "obnizka": {
+   "strona": 0,
+   "yt": 4,
+   "razem": 4,
+   "slowo": "promocja?"
+  },
+  "abonament": {
+   "strona": 1,
+   "yt": 2,
+   "razem": 3,
+   "slowo": "abonament?"
+  },
+  "lpg": {
    "strona": 0,
    "yt": 2,
    "razem": 2,
-   "slowo": "tryb czuwania?"
+   "slowo": "tankowanie?"
   },
-  "podroz": {
+  "stopien": {
    "strona": 2,
    "yt": 0,
    "razem": 2,
-   "slowo": "podróż?"
+   "slowo": "1°C w domu?"
+  },
+  "abonament-rtv": {
+   "strona": 1,
+   "yt": 0,
+   "razem": 1,
+   "slowo": "abonament RTV?"
+  },
+  "auto-czy-bilet": {
+   "strona": 1,
+   "yt": 0,
+   "razem": 1,
+   "slowo": "podróż autem?"
   },
   "dojazd": {
    "strona": 1,
@@ -186,6 +186,12 @@
    "yt": 0,
    "razem": 1,
    "slowo": "lodówka?"
+  },
+  "opakowanie": {
+   "strona": 1,
+   "yt": 0,
+   "razem": 1,
+   "slowo": "duże opakowanie?"
   }
  }
 }
