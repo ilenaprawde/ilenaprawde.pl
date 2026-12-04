@@ -4,10 +4,10 @@ PRODID:-//Ile Naprawde//Dobre okazje//PL
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:okazja-spotify-nowi-20261203@ilenaprawde.pl
-DTSTAMP:20261203T050000Z
-DTSTART:20261231T170000Z
-DTEND:20261231T171500Z
+UID:okazja-spotify-nowi-20261204@ilenaprawde.pl
+DTSTAMP:20261204T050000Z
+DTSTART:20270101T170000Z
+DTEND:20270101T171500Z
 SUMMARY:Za 3 dni koniec promocji – Spotify Premium: 1 miesiąc za 0 zł
 DESCRIPTION:Później 26\,99 zł/mies.\, odnawia się samo.\nJeśli nie chc
  esz płacić dalej – zrezygnuj przed tą datą.\nRezygnacja i zarządzan
