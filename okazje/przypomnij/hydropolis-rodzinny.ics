@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Dobre okazje//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:okazja-hydropolis-rodzinny-20261205@ilenaprawde.pl
+DTSTAMP:20261205T050000Z
+DTSTART:20270101T170000Z
+DTEND:20270101T171500Z
+SUMMARY:Za 3 dni koniec promocji – Hydropolis (Wrocław): bilet rodzinny 
+ 2+2 za 130 zł
+DESCRIPTION:Jeśli nie chcesz płacić dalej – zrezygnuj przed tą datą.
+ \nSzczegóły: ilenaprawde.pl/okazje/#o-hydropolis-rodzinny
+URL:https://ilenaprawde.pl/okazje/#o-hydropolis-rodzinny
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hydropolis (Wrocław): bilet rodzinny 2+2 za 130 zł
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
