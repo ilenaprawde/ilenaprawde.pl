@@ -1,59 +1,59 @@
 {
- "data": "2026-12-04",
+ "data": "2026-12-05",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "Allegro Smart?",
-  "tabletka?",
+  "duże opakowanie?",
   "prąd?",
+  "tabletka?",
   "suszarka?",
-  "dostawa?",
   "Netflix?",
+  "podróż?",
+  "Allegro Smart?",
   "oświetlenie?",
-  "airfryer?",
-  "ogrzewanie?",
+  "lek z apteki?",
   "Wigilia?"
  ],
  "sezon": "Wigilia?",
  "film_wczoraj": {
-  "nr": 23,
-  "id": "allegro-smart",
-  "slowo": "Allegro Smart?"
+  "nr": 24,
+  "id": "opakowanie",
+  "slowo": "duże opakowanie?"
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-04.json",
-  "yt": "yt_2026-12-04.json"
+  "ruch": "ruch_2026-12-05.json",
+  "yt": "yt_2026-12-05.json"
  },
  "wyniki": {
-  "lek-dawka": {
-   "strona": 16,
-   "yt": 467,
-   "razem": 483,
-   "slowo": "tabletka?"
-  },
   "g12": {
-   "strona": 16,
-   "yt": 454,
-   "razem": 470,
+   "strona": 15,
+   "yt": 469,
+   "razem": 484,
    "slowo": "prąd?"
   },
+  "lek-dawka": {
+   "strona": 5,
+   "yt": 470,
+   "razem": 475,
+   "slowo": "tabletka?"
+  },
   "suszarka": {
-   "strona": 18,
-   "yt": 337,
-   "razem": 355,
+   "strona": 16,
+   "yt": 341,
+   "razem": 357,
    "slowo": "suszarka?"
   },
-  "dostawa": {
-   "strona": 6,
-   "yt": 119,
-   "razem": 125,
-   "slowo": "dostawa?"
-  },
   "streaming": {
-   "strona": 9,
+   "strona": 7,
    "yt": 100,
-   "razem": 109,
+   "razem": 107,
    "slowo": "Netflix?"
+  },
+  "podroz": {
+   "strona": 9,
+   "yt": 7,
+   "razem": 16,
+   "slowo": "podróż?"
   },
   "allegro-smart": {
    "strona": 14,
@@ -61,77 +61,53 @@
    "razem": 14,
    "slowo": "Allegro Smart?"
   },
+  "opakowanie": {
+   "strona": 13,
+   "yt": 0,
+   "razem": 13,
+   "slowo": "duże opakowanie?"
+  },
   "lampki": {
    "strona": 9,
-   "yt": 3,
-   "razem": 12,
+   "yt": 2,
+   "razem": 11,
    "slowo": "oświetlenie?"
   },
-  "airfryer": {
-   "strona": 0,
-   "yt": 11,
-   "razem": 11,
-   "slowo": "airfryer?"
-  },
-  "ogrzewanie": {
-   "strona": 6,
-   "yt": 4,
+  "zamiennik": {
+   "strona": 8,
+   "yt": 2,
    "razem": 10,
-   "slowo": "ogrzewanie?"
-  },
-  "pizza": {
-   "strona": 10,
-   "yt": 0,
-   "razem": 10,
-   "slowo": "pizza?"
-  },
-  "podroz": {
-   "strona": 10,
-   "yt": 0,
-   "razem": 10,
-   "slowo": "podróż?"
-  },
-  "bnpl": {
-   "strona": 2,
-   "yt": 7,
-   "razem": 9,
-   "slowo": "zakup na raty?"
-  },
-  "czajnik": {
-   "strona": 9,
-   "yt": 0,
-   "razem": 9,
-   "slowo": "czajnik?"
+   "slowo": "lek z apteki?"
   },
   "choinka": {
    "strona": 6,
-   "yt": 2,
-   "razem": 8,
+   "yt": 3,
+   "razem": 9,
    "slowo": "choinka?"
   },
-  "gwarancja": {
-   "strona": 3,
-   "yt": 4,
-   "razem": 7,
-   "slowo": "gwarancja?"
+  "airfryer": {
+   "strona": 0,
+   "yt": 8,
+   "razem": 8,
+   "slowo": "airfryer?"
   },
-  "opony": {
+  "bnpl": {
    "strona": 0,
    "yt": 7,
    "razem": 7,
-   "slowo": "komplet opon?"
+   "slowo": "zakup na raty?"
   },
-  "telefon": {
-   "strona": 7,
-   "yt": 0,
+  "ogrzewanie": {
+   "strona": 6,
+   "yt": 1,
    "razem": 7,
-   "slowo": "ładowanie?"
+   "slowo": "ogrzewanie?"
   },
-  "zamiennik": {
-   "strona": 4,
-   "yt": 2,
+  "czajnik": {
+   "strona": 6,
+   "yt": 0,
    "razem": 6,
-   "slowo": "lek z apteki?"
+   "slowo": "czajnik?"
   },
   "czuwanie": {
    "strona": 3,
@@ -139,23 +115,35 @@
    "razem": 5,
    "slowo": "tryb czuwania?"
   },
-  "obnizka": {
+  "opony": {
    "strona": 0,
    "yt": 4,
    "razem": 4,
+   "slowo": "komplet opon?"
+  },
+  "dostawa": {
+   "strona": 0,
+   "yt": 3,
+   "razem": 3,
+   "slowo": "dostawa?"
+  },
+  "obnizka": {
+   "strona": 0,
+   "yt": 3,
+   "razem": 3,
    "slowo": "promocja?"
   },
-  "abonament": {
-   "strona": 1,
-   "yt": 2,
+  "telefon": {
+   "strona": 3,
+   "yt": 0,
    "razem": 3,
-   "slowo": "abonament?"
+   "slowo": "ładowanie?"
   },
-  "lpg": {
+  "abonament": {
    "strona": 0,
    "yt": 2,
    "razem": 2,
-   "slowo": "tankowanie?"
+   "slowo": "abonament?"
   },
   "stopien": {
    "strona": 2,
@@ -169,29 +157,17 @@
    "razem": 1,
    "slowo": "abonament RTV?"
   },
-  "auto-czy-bilet": {
+  "akcyza-alkohol": {
    "strona": 1,
    "yt": 0,
    "razem": 1,
-   "slowo": "podróż autem?"
+   "slowo": "akcyza?"
   },
-  "dojazd": {
-   "strona": 1,
-   "yt": 0,
+  "lpg": {
+   "strona": 0,
+   "yt": 1,
    "razem": 1,
-   "slowo": "dojazd do pracy?"
-  },
-  "lodowka": {
-   "strona": 1,
-   "yt": 0,
-   "razem": 1,
-   "slowo": "lodówka?"
-  },
-  "opakowanie": {
-   "strona": 1,
-   "yt": 0,
-   "razem": 1,
-   "slowo": "duże opakowanie?"
+   "slowo": "tankowanie?"
   }
  }
 }
