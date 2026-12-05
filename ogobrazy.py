@@ -6,10 +6,12 @@ OPUBLIKOWANEGO odcinka (img/filmy/mini; brak odcinka → sam tekst), z prawej �
 Wynik: img/og/<id>.png. Zbuduj.js używa pliku, gdy istnieje (inaczej wspólny og-ilenaprawde-v2.png).
 Użycie: python ogobrazy.py            (tylko brakujące; w CI/bez przeglądarki nic nie robi)
         python ogobrazy.py --wszystkie
+        python ogobrazy.py --tylko lampki opony  (tylko te kalkulatory – np. po poprawce tekstu, N303)
         python ogobrazy.py --arkusz plik.png  (zestawienie podglądów)
+Odmiana (N303): „Ile naprawdę kosztuje …” – liczba mnoga z pola `ogv` w KALK (np. ogv:'kosztują' dla „lampki świąteczne”); kontrola: test_zdania.js.
 Przeglądarka (N202): domyślnie Playwright/Chromium (chmura, GitHub Actions); gdy brak modułu playwright – Edge/Chrome z Windowsa (stara ścieżka).
 Czcionka: Segoe UI Black/Bold (Windows), na Linuksie Inter (pakiet fonts-inter) – bez niej wychodzi systemowa zastępcza."""
-import os, sys, json, subprocess, tempfile, shutil, time, glob, html
+import os, re, sys, json, subprocess, tempfile, shutil, time, glob, html
 from pathlib import Path
 
 KOR = Path(__file__).resolve().parent
@@ -19,8 +21,13 @@ PRZEGLADARKI = [r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
 
 def dane():
     # N226: tytuł pod frazę z seo_frazy.js (ten sam, co w <title> i H1) ma pierwszeństwo przed st z dane.js
-    js = "global.window={};require('./dane.js');const I=window.ILE,S=require('./seo_frazy.js').SEO;console.log(JSON.stringify({K:I.KALK.map(c=>({id:c.id,krot:c.krot,og:c.og||'',st:(S[c.id]&&S[c.id].st)||c.st||''})),O:I.ODCINKI.filter(o=>!o.plan&&o.yt&&o.pa).map(o=>({nr:o.nr,id:o.id,pa:o.pa}))}))"
+    js = "global.window={};require('./dane.js');const I=window.ILE,S=require('./seo_frazy.js').SEO;console.log(JSON.stringify({K:I.KALK.map(c=>({id:c.id,krot:c.krot,og:c.og||'',ogv:c.ogv||'kosztuje',st:(S[c.id]&&S[c.id].st)||c.st||''})),O:I.ODCINKI.filter(o=>!o.plan&&o.yt&&o.pa).map(o=>({nr:o.nr,id:o.id,pa:o.pa}))}))"
     return json.loads(subprocess.run(['node', '-e', js], cwd=KOR, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
+
+def pytanie(st):
+    """N303: podtytuł = samo pytanie, gdy tytuł SEO ma po nim dopisek pod Google („Ile prądu zużywają lampki choinkowe? Koszt” → bez „Koszt”) – jak og:title w zbuduj.js (ogTytul)."""
+    m = re.match(r'^((?:Ile|Czy|Jak|Co|Kiedy|Gdzie|Ilu)\s[^?]{5,}\?)\s+\S', st)
+    return m.group(1) if m else st
 
 def slowo(krot):
     k = krot.strip()
@@ -52,7 +59,7 @@ body::before{{content:"";position:absolute;inset:0;background-image:radial-gradi
 .url{{font-family:"Segoe UI",sans-serif;font-weight:700;font-size:26px;color:#8D93A3}}
 </style></head><body>
 {lewo}
-<div class="tx" id="tx"><div class="h" id="h">Ile naprawdę kosztuje<br><span class="box" id="b">{html.escape(c.get('og') or slowo(c['krot']))}?</span></div><div class="st" id="st">{html.escape(c['st'])}</div></div>
+<div class="tx" id="tx"><div class="h" id="h">Ile naprawdę {html.escape(c.get('ogv') or 'kosztuje')}<br><span class="box" id="b">{html.escape(c.get('og') or slowo(c['krot']))}?</span></div><div class="st" id="st">{html.escape(pytanie(c['st']))}</div></div>
 <div class="dol"><div class="znak"><img src="{ik}" alt=""><b>ILE NAPRAWDĘ</b></div><div class="url">ilenaprawde.pl</div></div>
 <script>
 (function(){{var tx=document.getElementById('tx'),h=document.getElementById('h'),b=document.getElementById('b'),st=document.getElementById('st');
@@ -138,8 +145,11 @@ def main():
     if not prz:
         print('og: brak Playwright/Edge/Chrome – pomijam'); return
     wszystkie = '--wszystkie' in sys.argv
+    tylko = set(sys.argv[sys.argv.index('--tylko') + 1:]) if '--tylko' in sys.argv else None
     ids = []
     for c in d['K']:
+        if tylko is not None and c['id'] not in tylko:
+            continue
         cel = OUT / f"{c['id']}.png"
         mini = None
         if c['id'] in opub:
@@ -147,7 +157,7 @@ def main():
             mini = m if m.exists() else None
         # odśwież, gdy brak pliku, lub (lokalnie) gdy szablon/skrypt/miniatura są nowsze
         stary = cel.exists() and cel.stat().st_mtime < max(Path(__file__).stat().st_mtime, (mini.stat().st_mtime if mini else 0))
-        if wszystkie or not cel.exists() or (stary and not os.environ.get('CI')):
+        if wszystkie or tylko is not None or not cel.exists() or (stary and not os.environ.get('CI')):
             ok = zrob(c, mini, prz)
             print(f"og {c['id']}: {'ok' if ok else 'BŁĄD'}{' (odc. #%d)' % opub[c['id']] if mini else ' (bez odcinka)'}")
         ids.append(c['id'])

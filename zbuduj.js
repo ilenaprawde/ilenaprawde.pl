@@ -205,8 +205,14 @@ const ldJson = o => `<script type="application/ld+json">${JSON.stringify(o).repl
 
 // N182: podglądy linków (og:image 1200×630). Nowa nazwa pliku wymusza odświeżenie podglądu w serwisach (stary og-image.png zostaje na dysku).
 const OG_DOMYSLNY = ORIGIN + '/og-ilenaprawde-v2.png', OG_ALT = 'Ile naprawdę kosztuje codzienne życie? Kalkulatory z paragonem – ilenaprawde.pl';
-const ogKalk = c => fs.existsSync(`img/og/${c.id}.png`) ? { url: `${ORIGIN}/img/og/${c.id}.png?v=${V('img/og/' + c.id + '.png')}`, w: 1200, h: 630, alt: `Ile naprawdę kosztuje ${c.krot}? – kalkulator, ilenaprawde.pl` } : null;
-function head({ title, desc, canonical, robots, img, ld }) {
+// N303: pytanie z obrazka og = „Ile naprawdę <ogv|kosztuje> <og|krot małą literą>?” – liczba mnoga w danych (`ogv:'kosztują'` w KALK), nie zgadywana
+const ogSlowo = c => { const k = String(c.krot).trim(); return c.og || (k.length > 1 && /\p{Lu}/u.test(k[0]) && /\p{Ll}/u.test(k[1]) ? k[0].toLowerCase() + k.slice(1) : k); };
+const ogPytanie = c => `Ile naprawdę ${c.ogv || 'kosztuje'} ${ogSlowo(c)}?`;
+const ogKalk = c => fs.existsSync(`img/og/${c.id}.png`) ? { url: `${ORIGIN}/img/og/${c.id}.png?v=${V('img/og/' + c.id + '.png')}`, w: 1200, h: 630, alt: `${ogPytanie(c)} – kalkulator, ilenaprawde.pl` } : null;
+// N303: og:title = samo pytanie, gdy tytuł SEO ma po pełnym pytaniu dopisek pod Google („Ile prądu zużywają lampki choinkowe? Koszt” → bez „Koszt”); <title> bez zmian
+const ogTytul = t => { const S = ' | Ile Naprawdę', b = t.endsWith(S) ? t.slice(0, -S.length) : t, m = /^((?:Ile|Czy|Jak|Co|Kiedy|Gdzie|Ilu)\s[^?]{5,}\?)\s+\S/.exec(b); return m ? m[1] + (t.endsWith(S) ? S : '') : t; };
+function head({ title, desc, canonical, robots, img, ld, ogTitle }) {
+  const ogt = ogTitle || title;
   return `<!doctype html>
 <html lang="pl">
 <head>
@@ -219,7 +225,7 @@ function head({ title, desc, canonical, robots, img, ld }) {
 <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png?v=n214">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ile Naprawdę">
-<meta property="og:title" content="${esc(title)}">
+<meta property="og:title" content="${esc(ogt)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${img ? img.url : OG_DOMYSLNY}">
@@ -228,7 +234,7 @@ function head({ title, desc, canonical, robots, img, ld }) {
 <meta property="og:image:alt" content="${esc(img && img.alt ? img.alt : OG_ALT)}">
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:title" content="${esc(ogt)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${img ? img.url : OG_DOMYSLNY}">
 <meta name="twitter:image:alt" content="${esc(img && img.alt ? img.alt : OG_ALT)}">
@@ -323,7 +329,7 @@ KALK.forEach((c, i) => {
   const sekcje = (seo.jak.length ? `<section class="about seo" aria-labelledby="jak"><h2 id="jak">JAK LICZYMY</h2>
 <p>${seo.jak.map(esc).join(' ')}</p></section>\n` : '') + (seo.faq.length ? `<section class="about seo" aria-labelledby="faq"><h2 id="faq">PYTANIA</h2>
 ${seo.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}</section>\n` : '');
-  zapisz(`kalkulatory/${c.id}/index.html`, head({ title: seo.title, desc, canonical, img, ld }) + `
+  zapisz(`kalkulatory/${c.id}/index.html`, head({ title: seo.title, desc, canonical, img, ld, ogTitle: ogTytul(seo.title) }) + `
 <body data-strona="kalk" data-id="${c.id}">
 <main class="wrap">
 ${brand}
@@ -360,20 +366,7 @@ ${BEACON}
 `);
 });
 
-// ---------- krótkie adresy odcinków: /1 … /N ----------
-// N250: bez rel=canonical – strona to samo przekierowanie z noindex; canonical + noindex to sprzeczne sygnały dla Google (noindex mógłby „przejść” na kalkulator)
-ODCINKI.filter(o => !o.plan).forEach(o => {   // zapowiedzi (plan:true) nie mają jeszcze adresu /N
-  const q = o.params && Object.keys(o.params).length ? '?' + new URLSearchParams(o.params).toString() : '';
-  const dest = o.href ? o.href : `/kalkulatory/${o.id}/${q}`;
-  zapisz(`${o.nr}/index.html`, `<!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><title>Ile Naprawdę – odcinek #${o.nr}</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<noscript><meta http-equiv="refresh" content="0;url=${esc(dest + (dest.includes('?') ? '&' : '?') + 'z=film')}"></noscript>
-<script>window.__nb=1;(function(){var d=${JSON.stringify(dest)},m=/[?&]z=([a-z0-9]{1,12})(&|$)/i.exec(location.search);d+=(d.indexOf("?")<0?"?":"&")+"z="+(m?m[1]:"film");location.replace(d)})()</script>
-</head><body><p><a href="${esc(dest)}">Przejdź do kalkulatora odcinka #${o.nr}</a></p>${BEACON}</body></html>
-`);
-});
+// (krótkie adresy /1 … /N – na końcu budowy, N303: biorą podgląd linku ze zbudowanej strony docelowej)
 
 // ---------- porównywarka abonamentów: /abonamenty/ (+ krótki adres /abonament) ----------
 const abDesc = 'Najtańszy abonament na telefon: ile zapłacisz przez 2 lata w Play, Orange, T-Mobile, Plus, nju i Virgin Mobile. Ceny z oficjalnych stron, codziennie.';   // N226: ≤ 155 znaków
@@ -1500,6 +1493,38 @@ ${analityka}
 // Gdy zadziała panel.ilenaprawde.pl (DNS w Cloudflare – fabryka docs/OPERACJE.md „Panel Co działa?”), zmienić adres tutaj.
 const PANEL_URL = 'https://ilenaprawde-bot.ilenaprawde.workers.dev/panel';
 zapisz('panel/index.html', `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="refresh" content="0;url=${PANEL_URL}"><title>Panel</title><script>location.replace(${JSON.stringify(PANEL_URL)})</script></head><body></body></html>\n`);
+
+// ---------- krótkie adresy odcinków: /1 … /N ----------
+// N250: bez rel=canonical – strona to samo przekierowanie z noindex; canonical + noindex to sprzeczne sygnały dla Google (noindex mógłby „przejść” na kalkulator)
+// N303: podgląd linku (Facebook, Messenger, WhatsApp) = og:/twitter: strony docelowej (kalkulator: jego og:image img/og/<id>.png, pytanie, opis;
+//   #43/#45 → /oszczednosci/, /okazje/) – skopiowane ze zbudowanego pliku celu; og:url = sam krótki adres (żeby klik z posta szedł przez /N i ?z=…)
+const OG_KOPIUJ = /^<meta (?:property="og:(?:title|description|image|image:width|image:height|image:alt|type|site_name|locale)"|name="twitter:(?:card|title|description|image|image:alt)") content="[^"]*">$/;
+const ogCelu = dest => {
+  const p = dest.split(/[?#]/)[0].replace(/^\//, ''), plik = (p === '' || p.endsWith('/')) ? p + 'index.html' : p;
+  if (!fs.existsSync(plik)) return null;
+  const g = (/<head>([\s\S]*?)<\/head>/.exec(fs.readFileSync(plik, 'utf8')) || [, ''])[1];
+  const linie = g.split('\n').map(l => l.trim()).filter(l => OG_KOPIUJ.test(l));
+  const t = (/<meta property="og:title" content="([^"]*)">/.exec(g) || [])[1];
+  return linie.some(l => l.includes('og:image"')) && t ? { linie, t } : null;
+};
+ODCINKI.filter(o => !o.plan).forEach(o => {   // zapowiedzi (plan:true) nie mają jeszcze adresu /N
+  const q = o.params && Object.keys(o.params).length ? '?' + new URLSearchParams(o.params).toString() : '';
+  const dest = o.href ? o.href : `/kalkulatory/${o.id}/${q}`;
+  const og = ogCelu(dest);
+  if (!og) console.log(`UWAGA: /${o.nr} – brak zbudowanej strony docelowej ${dest} z og:image – podgląd linku domyślny`);
+  const meta = og ? og.linie : ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Ile Naprawdę">', `<meta property="og:title" content="Ile Naprawdę – odcinek #${o.nr}">`,
+    `<meta property="og:image" content="${OG_DOMYSLNY}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(OG_ALT)}">`, '<meta name="twitter:card" content="summary_large_image">', `<meta name="twitter:image" content="${OG_DOMYSLNY}">`];
+  zapisz(`${o.nr}/index.html`, `<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>${og ? og.t : `Ile Naprawdę – odcinek #${o.nr}`}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+${meta.join('\n')}
+<meta property="og:url" content="${ORIGIN}/${o.nr}/">
+<noscript><meta http-equiv="refresh" content="0;url=${esc(dest + (dest.includes('?') ? '&' : '?') + 'z=film')}"></noscript>
+<script>window.__nb=1;(function(){var d=${JSON.stringify(dest)},m=/[?&]z=([a-z0-9]{1,12})(&|$)/i.exec(location.search);d+=(d.indexOf("?")<0?"?":"&")+"z="+(m?m[1]:"film");location.replace(d)})()</script>
+</head><body><p><a href="${esc(dest)}">Przejdź do kalkulatora odcinka #${o.nr}</a></p>${BEACON}</body></html>
+`);
+});
 
 // ---------- sitemap.xml + robots.txt ----------
 // lastmod: data ostatniej zmiany danego kalkulatora (git blame jego wpisu w dane.js), nie dzisiejsza dla wszystkich

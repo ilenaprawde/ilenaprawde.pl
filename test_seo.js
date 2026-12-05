@@ -53,7 +53,7 @@ for (const [u, s] of Object.entries(strony)) {
   s.linkiPelne = [...h.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => odk(m[1]));
   s.obrazki = [...h.matchAll(/<img\b[^>]*>/g)].map(m => m[0]);
   s.tekst = tekst((/<body[^>]*>([\s\S]*)<\/body>/.exec(h) || [, ''])[1]);
-  s.tekstCen = tekst((/<body[^>]*>([\s\S]*)<\/body>/.exec(h) || [, ''])[1].replace(/<p class="zrl"[\s\S]*?<\/p>/, ' '));   // N269: bez linijki „… · stan na … · Jak liczymy →” (data stanu cen, nie zdanie z ceną)
+  s.tekstCen = tekst((/<body[^>]*>([\s\S]*)<\/body>/.exec(h) || [, ''])[1].replace(/<p class="zrl"[\s\S]*?<\/p>/, ' ').replace(/<p class="zfilmu"[\s\S]*?<\/p>/, ' '));   // N303: bez „W filmie #24 (04.12.2026) wyszło …” (data publikacji filmu)   // N269: bez linijki „… · stan na … · Jak liczymy →” (data stanu cen, nie zdanie z ceną)
   s.pyt = tekst((/<p class="pyt">([\s\S]*?)<\/p>/.exec(h) || [, ''])[1]);   // pierwsze zdanie pod H1
   s.indeks = !s.noindex && !s.przekier && s.plik !== '404.html' && !/^google[0-9a-f]+\.html$/.test(s.plik);
 }
@@ -71,6 +71,22 @@ for (const [u, s] of doIndeksu) {
   s.obrazki.forEach(i => { if (!/\balt="/.test(i)) uwaga(u, 'obrazek bez alt: ' + i.slice(0, 80)); if (!/\bwidth="/.test(i) || !/\bheight="/.test(i)) uwaga(u, 'obrazek bez wymiarów: ' + i.slice(0, 80)); });
 }
 powt('title', 'tytuł'); powt('desc', 'opis');
+// N303: krótkie adresy /N (posty, opisy filmów) – podgląd linku strony docelowej: og:title, og:description, og:image istniejącego pliku, twitter:card;
+//   nadal noindex, przekierowanie z ?z=film (N224) i bez rel=canonical (N250)
+for (const [u, s] of Object.entries(strony)) if (/^\/\d+\/$/.test(u)) {
+  const h = fs.readFileSync(s.plik, 'utf8'), m = n => (new RegExp(`<meta (?:name|property)="${n}" content="([^"]*)"`).exec(h) || [])[1];
+  if (!s.og) blad(u, 'krótki adres bez og:image (podgląd na Facebooku/Messengerze bez obrazka)');
+  else if (!s.og.startsWith(ORIGIN) || !fs.existsSync('.' + s.og.slice(ORIGIN.length).split('?')[0])) blad(u, `og:image – brak pliku ${s.og}`);
+  if (!m('og:title') || /odcinek #\d+/.test(m('og:title'))) blad(u, `og:title nie z podglądu strony docelowej: ${m('og:title')}`);
+  if (!m('og:description')) blad(u, 'krótki adres bez og:description');
+  if (m('twitter:card') !== 'summary_large_image') blad(u, 'krótki adres bez twitter:card');
+  if (!s.noindex) blad(u, 'krótki adres bez noindex');
+  if (s.canonical) blad(u, 'krótki adres z rel=canonical (N250: noindex + canonical to sprzeczne sygnały)');
+  if (!/z=film/.test(h)) blad(u, 'krótki adres bez ?z=film (N224)');
+  const cel = (/var d="([^"]+)"/.exec(h) || [])[1];
+  if (cel && /^\/kalkulatory\/([^/]+)\//.test(cel)) { const id = /^\/kalkulatory\/([^/]+)\//.exec(cel)[1], img = `img/og/${id}.png`;
+    if (fs.existsSync(img) && !s.og.includes('/' + img)) blad(u, `og:image ${s.og} zamiast ${img} kalkulatora, do którego prowadzi`); }
+}
 // strony poza indeksem: przekierowania muszą mieć canonical na istniejącą stronę do indeksu
 for (const [u, s] of Object.entries(strony)) if (s.przekier && s.canonical) {
   const c = s.canonical.startsWith(ORIGIN) ? s.canonical.slice(ORIGIN.length) : null;

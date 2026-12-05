@@ -12,7 +12,9 @@
 //   7) N289: linijka „Przykład” pod wynikiem ≤ 20 słów i z datą; tabela „Ceny w przykładzie” ze źródłem i datą, kwoty z pól ({p:'id'}) albo z opisu źródeł,
 //      bez dublowania „Co jest w cenie?”; „Kwoty w polach domyślnych (stan na …)” tylko w kalkulatorach urzędowych,
 //   8) N291: w zdaniach brak „kwota zł / słowo” ze spacjami („163 zł / tam i z powrotem”, „156 zł / rok”) – piszemy zdaniem: „163 zł za podróż tam i z powrotem”,
-//      „156 zł rocznie”; krótkie etykiety cenników bez spacji („26,99 zł/mies.”) i dwie kwoty („4,13 zł / 4,72 zł”) są w porządku.
+//      „156 zł rocznie”; krótkie etykiety cenników bez spacji („26,99 zł/mies.”) i dwie kwoty („4,13 zł / 4,72 zł”) są w porządku,
+//   9) N303: pytanie z obrazka podglądu linku (img/og/<id>.png, og:image:alt) „Ile naprawdę kosztuje/kosztują …?” – zgoda liczby:
+//      liczba mnoga (lampki, opony, frytki, „13. i 14. emerytura”…) = pole `ogv:'kosztują'` w KALK, inaczej błąd (dane + zbudowane strony).
 // Sprawdza: (a) SZABLONY – zdanie wyniku, dopisek i wiersze rachunku KAŻDEGO kalkulatora dla liczb domyślnych i dla każdego pola z osobna
 //           przy 0, 1, 2, 3, 5, 12, 22, 0,5, 1,5, 100 i 1000 (oraz każdej opcji i ptaszku), karty /okazje/ (zdanie, „Normalna cena”, „Później”),
 //       (b) STRONY – tekst zbudowanych stron (HTML po `node zbuduj.js`), (c) z --przegladarka: tekst widoczny po JS (Playwright, 375 px).
@@ -150,6 +152,22 @@ function sprawdz(I) {
   return bledy;
 }
 
+// ---- N303: odmiana pytania z obrazka og („Ile naprawdę kosztują lampki świąteczne?”) ----
+// Rzeczowniki w liczbie mnogiej, od których zaczyna się słowo na obrazku (pole `og` albo `krot` małą literą); nowe dopisuj tutaj.
+const OG_MNOGA = /^(lampki|opony|frytki|fajerwerki|ferie|żappsy|kapsułki|tabletki|święta|papierosy|leki|bilety|paczki|warzywa|owoce|drzwi|okna|zakupy|prezenty|kosmetyki|pieluchy|buty|słodycze|ozdoby|koszty|rachunki|raty|odsetki|składki|alimenty|podatki|opłaty|wakacje|urodziny|imieniny|okulary|perfumy|jajka|ziemniaki|pierogi|lody|chipsy|słuchawki|wczasy|zajęcia|korepetycje|ubrania|meble|wizyty|mandaty|kary|usługi|media|abonamenty|karnety|noclegi|przejazdy|loty|wejściówki|zabawki|książki|podręczniki|przybory|kredki|choinki|żarówki|baterie|filtry|kapsle|pampersy|chusteczki|naczynia)$/i;
+const ogMnoga = slowo => OG_MNOGA.test(String(slowo).trim().split(/[\s:,–-]+/)[0]) || /\s(i|oraz)\s/.test(String(slowo).split(/[:–]/)[0]);
+const ogBlad = (slowo, cz) => { const mn = ogMnoga(slowo); if (mn && cz !== 'kosztują') return `„Ile naprawdę ${cz} ${slowo}?” – liczba mnoga: „kosztują” (pole ogv:'kosztują' w KALK)`;
+  if (!mn && cz === 'kosztują') return `„Ile naprawdę kosztują ${slowo}?” – liczba pojedyncza: „kosztuje” (usuń ogv albo dopisz rzeczownik do OG_MNOGA)`; return null; };
+function ogOdmiana(I, KOR) {
+  const bledy = [];
+  I.KALK.forEach(c => { const k = String(c.krot).trim(), sl = c.og || (k.length > 1 && /\p{Lu}/u.test(k[0]) && /\p{Ll}/u.test(k[1]) ? k[0].toLowerCase() + k.slice(1) : k);
+    const b = ogBlad(sl, c.ogv || 'kosztuje'); if (b) bledy.push(`${c.id} (obrazek og): ${b}`); });
+  I.KALK.forEach(c => { const f = path.join(KOR, 'kalkulatory', c.id, 'index.html'); if (!fs.existsSync(f)) return;
+    const m = /<meta property="og:image:alt" content="Ile naprawdę (kosztuje|kosztują) ([^"]+?)\? – /.exec(fs.readFileSync(f, 'utf8'));
+    if (m) { const b = ogBlad(m[2].replace(/&amp;/g, '&'), m[1]); if (b) bledy.push(`/kalkulatory/${c.id}/ (og:image:alt): ${b}`); } });
+  return bledy;
+}
+
 // ---- (b) strony: zbudowany HTML ----
 const ENC = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ', '&#x27;': "'" };
 const tekstHTML = h => h.replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|h\d|div|td|th|tr|dd|dt|summary|section|figcaption|a|button|span|b|small|strong|em|label)>/gi, '$&\n').replace(/<[^>]+>/g, ' ').replace(/&[#\w]+;/g, e => ENC[e] || (/^&#(\d+);$/.test(e) ? String.fromCharCode(+e.slice(2, -1)) : ' '));
@@ -162,7 +180,7 @@ function strony(KOR) {
   let ile = 0, zd = 0;
   pliki.forEach(p => {
     const h = fs.readFileSync(path.join(KOR, p), 'utf8');
-    if (/http-equiv="refresh"/.test(h) && h.length < 4000) return;   // krótkie przekierowania /N
+    if (/http-equiv="refresh"/.test(h) && h.length < 8000) return;   // krótkie przekierowania /N (N303: z podglądem linku celu)
     ile++;
     const adres = '/' + p.replace(/index\.html$/, '');
     // wszystko (także zwinięte) – twarde błędy
@@ -202,13 +220,14 @@ async function przegladarka(KOR) {
   return bledy;
 }
 
-module.exports = { sprawdz, bledyTekstu, strony };
+module.exports = { sprawdz, bledyTekstu, strony, ogOdmiana, ogMnoga };
 
 if (require.main === module) (async () => {
   const arg = process.argv.slice(2);
   if (arg[0] === '--zdanie') { const b = bledyTekstu(arg.slice(1).join(' ')); console.log(b.length ? b.join('\n') : 'OK'); process.exit(b.length ? 1 : 0); }
   global.window = {}; require(path.join(__dirname, 'dane.js'));
   const bledy = sprawdz(window.ILE);
+  bledy.push(...ogOdmiana(window.ILE, __dirname));
   const S = strony(__dirname); bledy.push(...S.bledy);
   if (arg.includes('--przegladarka')) bledy.push(...await przegladarka(__dirname));
   const uwagi = bledy.filter(wToku); uwagi.forEach(x => console.log(`UWAGA ${x}  [w toku: ${wToku(x).co}, do ${wToku(x).do}]`));
