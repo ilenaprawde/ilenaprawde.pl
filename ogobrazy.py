@@ -9,6 +9,7 @@ Użycie: python ogobrazy.py            (tylko brakujące; w CI/bez przeglądarki
         python ogobrazy.py --tylko lampki opony  (tylko te kalkulatory – np. po poprawce tekstu, N303)
         python ogobrazy.py --arkusz plik.png  (zestawienie podglądów)
 Odmiana (N303): „Ile naprawdę kosztuje …” – liczba mnoga z pola `ogv` w KALK (np. ogv:'kosztują' dla „lampki świąteczne”); kontrola: test_zdania.js.
+N304: `ogv` = reszta pytania po „Ile naprawdę” (np. „wynosi” – renta wdowia, „dostaniesz z” + og „13. i 14. emerytury”); „Ile naprawdę” zawsze na początku.
 Przeglądarka (N202): domyślnie Playwright/Chromium (chmura, GitHub Actions); gdy brak modułu playwright – Edge/Chrome z Windowsa (stara ścieżka).
 Czcionka: Segoe UI Black/Bold (Windows), na Linuksie Inter (pakiet fonts-inter) – bez niej wychodzi systemowa zastępcza."""
 import os, re, sys, json, subprocess, tempfile, shutil, time, glob, html

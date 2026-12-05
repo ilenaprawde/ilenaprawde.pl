@@ -205,7 +205,7 @@ const ldJson = o => `<script type="application/ld+json">${JSON.stringify(o).repl
 
 // N182: podglądy linków (og:image 1200×630). Nowa nazwa pliku wymusza odświeżenie podglądu w serwisach (stary og-image.png zostaje na dysku).
 const OG_DOMYSLNY = ORIGIN + '/og-ilenaprawde-v2.png', OG_ALT = 'Ile naprawdę kosztuje codzienne życie? Kalkulatory z paragonem – ilenaprawde.pl';
-// N303: pytanie z obrazka og = „Ile naprawdę <ogv|kosztuje> <og|krot małą literą>?” – liczba mnoga w danych (`ogv:'kosztują'` w KALK), nie zgadywana
+// N303: pytanie z obrazka og = „Ile naprawdę <ogv|kosztuje> <og|krot małą literą>?” – liczba mnoga w danych (`ogv:'kosztują'` w KALK), nie zgadywana; N304: `ogv` = reszta pytania po „Ile naprawdę” (wynosi, daje, dostaniesz z…) – „Ile naprawdę” zawsze na początku
 const ogSlowo = c => { const k = String(c.krot).trim(); return c.og || (k.length > 1 && /\p{Lu}/u.test(k[0]) && /\p{Ll}/u.test(k[1]) ? k[0].toLowerCase() + k.slice(1) : k); };
 const ogPytanie = c => `Ile naprawdę ${c.ogv || 'kosztuje'} ${ogSlowo(c)}?`;
 const ogKalk = c => fs.existsSync(`img/og/${c.id}.png`) ? { url: `${ORIGIN}/img/og/${c.id}.png?v=${V('img/og/' + c.id + '.png')}`, w: 1200, h: 630, alt: `${ogPytanie(c)} – kalkulator, ilenaprawde.pl` } : null;

@@ -14,7 +14,9 @@
 //   8) N291: w zdaniach brak „kwota zł / słowo” ze spacjami („163 zł / tam i z powrotem”, „156 zł / rok”) – piszemy zdaniem: „163 zł za podróż tam i z powrotem”,
 //      „156 zł rocznie”; krótkie etykiety cenników bez spacji („26,99 zł/mies.”) i dwie kwoty („4,13 zł / 4,72 zł”) są w porządku,
 //   9) N303: pytanie z obrazka podglądu linku (img/og/<id>.png, og:image:alt) „Ile naprawdę kosztuje/kosztują …?” – zgoda liczby:
-//      liczba mnoga (lampki, opony, frytki, „13. i 14. emerytura”…) = pole `ogv:'kosztują'` w KALK, inaczej błąd (dane + zbudowane strony).
+//      liczba mnoga (lampki, opony, frytki…) = pole `ogv:'kosztują'` w KALK, inaczej błąd (dane + zbudowane strony).
+//      N304: pytanie og zawsze od „Ile naprawdę”; reszta pytania w `ogv` (wynosi/daje/dostaniesz z…, odmiana wynosi→wynoszą, daje→dają);
+//      kategorie „Pensja i podatki” i „Świadczenia i emerytury” – nigdy „kosztuje/kosztują”.
 // Sprawdza: (a) SZABLONY – zdanie wyniku, dopisek i wiersze rachunku KAŻDEGO kalkulatora dla liczb domyślnych i dla każdego pola z osobna
 //           przy 0, 1, 2, 3, 5, 12, 22, 0,5, 1,5, 100 i 1000 (oraz każdej opcji i ptaszku), karty /okazje/ (zdanie, „Normalna cena”, „Później”),
 //       (b) STRONY – tekst zbudowanych stron (HTML po `node zbuduj.js`), (c) z --przegladarka: tekst widoczny po JS (Playwright, 375 px).
@@ -156,15 +158,26 @@ function sprawdz(I) {
 // Rzeczowniki w liczbie mnogiej, od których zaczyna się słowo na obrazku (pole `og` albo `krot` małą literą); nowe dopisuj tutaj.
 const OG_MNOGA = /^(lampki|opony|frytki|fajerwerki|ferie|żappsy|kapsułki|tabletki|święta|papierosy|leki|bilety|paczki|warzywa|owoce|drzwi|okna|zakupy|prezenty|kosmetyki|pieluchy|buty|słodycze|ozdoby|koszty|rachunki|raty|odsetki|składki|alimenty|podatki|opłaty|wakacje|urodziny|imieniny|okulary|perfumy|jajka|ziemniaki|pierogi|lody|chipsy|słuchawki|wczasy|zajęcia|korepetycje|ubrania|meble|wizyty|mandaty|kary|usługi|media|abonamenty|karnety|noclegi|przejazdy|loty|wejściówki|zabawki|książki|podręczniki|przybory|kredki|choinki|żarówki|baterie|filtry|kapsle|pampersy|chusteczki|naczynia)$/i;
 const ogMnoga = slowo => OG_MNOGA.test(String(slowo).trim().split(/[\s:,–-]+/)[0]) || /\s(i|oraz)\s/.test(String(slowo).split(/[:–]/)[0]);
-const ogBlad = (slowo, cz) => { const mn = ogMnoga(slowo); if (mn && cz !== 'kosztują') return `„Ile naprawdę ${cz} ${slowo}?” – liczba mnoga: „kosztują” (pole ogv:'kosztują' w KALK)`;
-  if (!mn && cz === 'kosztują') return `„Ile naprawdę kosztują ${slowo}?” – liczba pojedyncza: „kosztuje” (usuń ogv albo dopisz rzeczownik do OG_MNOGA)`; return null; };
+// N304: czasowniki z odmianą (l. poj. → l. mn.); inne zakończenia („dostaniesz z”, „zostaje z”, „odzyskasz z”) – rzeczownik w innym przypadku, bez kontroli liczby.
+const OG_ODM = { kosztuje: 'kosztują', wynosi: 'wynoszą', daje: 'dają' }, OG_ODM_MN = Object.fromEntries(Object.entries(OG_ODM).map(([a, b]) => [b, a]));
+const ogBlad = (slowo, cz) => { const mn = ogMnoga(slowo), v = String(cz).trim();
+  if (OG_ODM[v] && mn) return `„Ile naprawdę ${v} ${slowo}?” – liczba mnoga: „${OG_ODM[v]}” (pole ogv:'${OG_ODM[v]}' w KALK)`;
+  if (OG_ODM_MN[v] && !mn) return `„Ile naprawdę ${v} ${slowo}?” – liczba pojedyncza: „${OG_ODM_MN[v]}” (popraw ogv albo dopisz rzeczownik do OG_MNOGA)`; return null; };
+// N304 (zasada Pawła 5.12.2026): pytanie og ZAWSZE zaczyna się od „Ile naprawdę”; w kategoriach kwot do dostania/wypłaty nigdy „kosztuje/kosztują”.
+const OG_BEZ_KOSZTUJE = ['pensja-i-podatki', 'swiadczenia-i-emerytury'];
 function ogOdmiana(I, KOR) {
-  const bledy = [];
+  const bledy = [], kat = id => (I.KATALOG && I.KATALOG[id] || [])[0];
   I.KALK.forEach(c => { const k = String(c.krot).trim(), sl = c.og || (k.length > 1 && /\p{Lu}/u.test(k[0]) && /\p{Ll}/u.test(k[1]) ? k[0].toLowerCase() + k.slice(1) : k);
-    const b = ogBlad(sl, c.ogv || 'kosztuje'); if (b) bledy.push(`${c.id} (obrazek og): ${b}`); });
+    const v = c.ogv || 'kosztuje', b = ogBlad(sl, v); if (b) bledy.push(`${c.id} (obrazek og): ${b}`);
+    if (/^\s*ile\b|naprawd/i.test(v)) bledy.push(`${c.id} (obrazek og): pole ogv „${v}” powtarza „Ile naprawdę” – wpisz tylko resztę pytania (np. „wynosi”)`);
+    if (OG_BEZ_KOSZTUJE.includes(kat(c.id)) && /kosztuj/i.test(v + ' ' + sl)) bledy.push(`${c.id} (obrazek og): „Ile naprawdę ${v} ${sl}?” – kategoria ${kat(c.id)} to kwota do dostania/wypłaty, nie koszt: ustaw ogv (np. „wynosi”, „dostaniesz z”)`); });
   I.KALK.forEach(c => { const f = path.join(KOR, 'kalkulatory', c.id, 'index.html'); if (!fs.existsSync(f)) return;
-    const m = /<meta property="og:image:alt" content="Ile naprawdę (kosztuje|kosztują) ([^"]+?)\? – /.exec(fs.readFileSync(f, 'utf8'));
-    if (m) { const b = ogBlad(m[2].replace(/&amp;/g, '&'), m[1]); if (b) bledy.push(`/kalkulatory/${c.id}/ (og:image:alt): ${b}`); } });
+    const h = fs.readFileSync(f, 'utf8'), a = /<meta property="og:image:alt" content="([^"]*)"/.exec(h); if (!a) return;
+    const alt = a[1].replace(/&amp;/g, '&');
+    if (!alt.startsWith('Ile naprawdę ')) { bledy.push(`/kalkulatory/${c.id}/ (og:image:alt): „${alt}” – pytanie og musi zaczynać się od „Ile naprawdę”`); return; }
+    if (OG_BEZ_KOSZTUJE.includes(kat(c.id)) && /kosztuj/i.test(alt)) bledy.push(`/kalkulatory/${c.id}/ (og:image:alt): „${alt}” – w kategorii ${kat(c.id)} bez „kosztuje/kosztują”`);
+    const m = /^Ile naprawdę (\S+) (.+?)\? – /.exec(alt);
+    if (m) { const b = ogBlad(m[2], m[1]); if (b) bledy.push(`/kalkulatory/${c.id}/ (og:image:alt): ${b}`); } });
   return bledy;
 }
 
