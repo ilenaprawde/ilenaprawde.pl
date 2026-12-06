@@ -1,0 +1,245 @@
+{
+ "_info": "N215: tygodnik – zrzut danych z dnia wydania (generuje zbuduj.js w niedzielę; nie zmienia się później). Nie edytuj ręcznie.",
+ "data": "2026-12-06",
+ "zbudowano": "2026-12-06",
+ "probny": true,
+ "zmiany": [
+  {
+   "id": "szynka",
+   "ik": "tools-kitchen-2",
+   "zd": "Szynka podrożała o 12% – przy 2 opakowaniach tygodniowo to ok. 9,53 zł więcej w miesiącu.",
+   "link": null,
+   "zl": 9.53,
+   "gora": true,
+   "krotko": "Szynka",
+   "r": "z",
+   "pr": 12.4,
+   "t": "przy 2 opakowaniach tygodniowo",
+   "w": "m",
+   "ok": true,
+   "j": "zł/opak.",
+   "stara": 8.89,
+   "nowa": 9.99,
+   "od": "2026-12-02",
+   "wyk": [
+    [
+     "2026-12-02",
+     8.89
+    ],
+    [
+     "2026-12-03",
+     8.89
+    ],
+    [
+     "2026-12-04",
+     8.89
+    ],
+    [
+     "2026-12-05",
+     9.99
+    ],
+    [
+     "2026-12-06",
+     9.99
+    ]
+   ]
+  },
+  {
+   "id": "on",
+   "ik": "gas-station",
+   "zd": "Diesel potaniał o 2,7% – 8,55 zł taniej za pełny bak (45 l).",
+   "link": "/kalkulatory/tankowanie/",
+   "zl": -8.55,
+   "gora": false,
+   "krotko": "Diesel",
+   "r": "m",
+   "pr": -2.7,
+   "t": "pełny bak (45 l)",
+   "w": "j",
+   "j": "zł/l",
+   "stara": 7.1,
+   "nowa": 6.91,
+   "od": "2026-11-29",
+   "wyk": [
+    [
+     "2026-11-29",
+     7.1
+    ],
+    [
+     "2026-11-30",
+     7.07
+    ],
+    [
+     "2026-12-01",
+     7.04
+    ],
+    [
+     "2026-12-02",
+     7.02
+    ],
+    [
+     "2026-12-03",
+     7.05
+    ],
+    [
+     "2026-12-04",
+     7.04
+    ],
+    [
+     "2026-12-05",
+     7.07
+    ],
+    [
+     "2026-12-06",
+     6.91
+    ]
+   ]
+  },
+  {
+   "id": "mielone-wieprzowe",
+   "ik": "tools-kitchen-2",
+   "zd": "Mięso mielone wieprzowe potaniało o 14% – przy jednym opakowaniu co dwa tygodnie to ok. 4,33 zł mniej w miesiącu.",
+   "link": null,
+   "zl": -4.33,
+   "gora": false,
+   "krotko": "Mięso mielone wieprzowe",
+   "r": "n",
+   "pr": -14.3,
+   "t": "przy jednym opakowaniu co dwa tygodnie",
+   "w": "m",
+   "ok": true,
+   "j": "zł/opak.",
+   "stara": 13.99,
+   "nowa": 11.99,
+   "od": "2026-12-03",
+   "wyk": [
+    [
+     "2026-12-03",
+     13.99
+    ],
+    [
+     "2026-12-04",
+     13.99
+    ],
+    [
+     "2026-12-05",
+     11.99
+    ],
+    [
+     "2026-12-06",
+     11.99
+    ]
+   ]
+  },
+  {
+   "id": "salami",
+   "ik": "tools-kitchen-2",
+   "zd": "Salami potaniało o 20% – przy jednym opakowaniu co dwa tygodnie to ok. 4,12 zł mniej w miesiącu.",
+   "link": null,
+   "zl": -4.12,
+   "gora": false,
+   "krotko": "Salami",
+   "r": "n",
+   "pr": -19.8,
+   "t": "przy jednym opakowaniu co dwa tygodnie",
+   "w": "m",
+   "ok": true,
+   "j": "zł/opak.",
+   "stara": 9.59,
+   "nowa": 7.69,
+   "od": "2026-12-03",
+   "wyk": [
+    [
+     "2026-12-03",
+     9.59
+    ],
+    [
+     "2026-12-04",
+     9.59
+    ],
+    [
+     "2026-12-05",
+     7.69
+    ],
+    [
+     "2026-12-06",
+     7.69
+    ]
+   ]
+  },
+  {
+   "id": "lpg",
+   "ik": "gas-station",
+   "zd": "LPG podrożał o 2% – 3,60 zł drożej za 45 l gazu.",
+   "link": "/kalkulatory/tankowanie/",
+   "zl": 3.6,
+   "gora": true,
+   "krotko": "LPG",
+   "r": "m",
+   "pr": 2,
+   "t": "45 l gazu",
+   "w": "j",
+   "j": "zł/l",
+   "stara": 3.91,
+   "nowa": 3.99,
+   "od": "2026-11-29",
+   "wyk": [
+    [
+     "2026-11-29",
+     3.91
+    ],
+    [
+     "2026-11-30",
+     3.89
+    ],
+    [
+     "2026-12-01",
+     3.87
+    ],
+    [
+     "2026-12-02",
+     3.86
+    ],
+    [
+     "2026-12-03",
+     3.86
+    ],
+    [
+     "2026-12-04",
+     3.89
+    ],
+    [
+     "2026-12-05",
+     3.88
+    ],
+    [
+     "2026-12-06",
+     3.99
+    ]
+   ]
+  }
+ ],
+ "bez_zmian": 256,
+ "wszystkie": 279,
+ "okazja": {
+  "id": "legendia-bilet-sezonowy-2027",
+  "t": "Legendia (Chorzów): bilet sezonowy lato 2027 od 149 zł",
+  "ik": "ticket",
+  "zysk": 240,
+  "dla": "Rodziny 2+2, które jeżdżą kilka razy.",
+  "do": "2027-01-10",
+  "rodzaj": "zakup",
+  "za": "",
+  "kk": "240 zł",
+  "zb": "taniej niż zwykle.",
+  "start": false
+ },
+ "porada": {
+  "id": "papierosy",
+  "t": "Rzuć palenie: paczka dziennie mniej",
+  "ik": "smoking-no",
+  "kw": 7529.95,
+  "zal": "Tylko jeśli palisz. Liczy się cena paczki i to, ile palisz.",
+  "url": "/kalkulatory/papierosy/"
+ }
+}
