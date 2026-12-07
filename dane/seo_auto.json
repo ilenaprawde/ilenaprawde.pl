@@ -1,5 +1,16 @@
 {
  "_info": "N264: tytuły z automatu „3 tytuły do poprawy” (fabryka: silnik/seo_tytuly.py, poniedziałek po statystykach). Wygrywają z seo_frazy.js (tylko st/h1). Zapisuje i cofa automat – ręcznie nie edytować; stan i ocena CTR: fabryka stan/seo_poprawki.json.",
- "kalk": {},
+ "kalk": {
+  "zappsy": {
+   "st": "Ile zabsow to zlotowka?",
+   "od": "2026-12-07",
+   "fraza": "ile zabsow to zlotowka"
+  },
+  "renta-wdowia": {
+   "st": "Ile będzie wynosić renta wdowia?",
+   "od": "2026-12-07",
+   "fraza": "ile będzie wynosić renta wdowia"
+  }
+ },
  "kat": {}
 }
