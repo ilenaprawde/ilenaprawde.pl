@@ -1,64 +1,63 @@
 {
- "data": "2026-12-06",
+ "data": "2026-12-07",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "pizza?",
   "prąd?",
-  "tabletka?",
   "suszarka?",
+  "duże opakowanie?",
   "Allegro Smart?",
-  "choinka?",
+  "tabletka?",
   "podróż?",
   "lek z apteki?",
-  "duże opakowanie?",
+  "choinka?",
   "Wigilia?"
  ],
  "sezon": "Wigilia?",
  "film_wczoraj": {
-  "nr": 25,
-  "id": "pizza",
-  "slowo": "pizza?"
+  "nr": 26,
+  "id": "booking",
+  "slowo": null
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-06.json",
-  "yt": "yt_2026-12-06.json"
+  "ruch": "ruch_2026-12-07.json",
+  "yt": "yt_2026-12-07.json"
  },
  "wyniki": {
   "g12": {
    "strona": 15,
-   "yt": 482,
-   "razem": 497,
+   "yt": 477,
+   "razem": 492,
    "slowo": "prąd?"
-  },
-  "lek-dawka": {
-   "strona": 4,
-   "yt": 472,
-   "razem": 476,
-   "slowo": "tabletka?"
   },
   "suszarka": {
    "strona": 16,
-   "yt": 341,
-   "razem": 357,
+   "yt": 344,
+   "razem": 360,
    "slowo": "suszarka?"
+  },
+  "opakowanie": {
+   "strona": 13,
+   "yt": 76,
+   "razem": 89,
+   "slowo": "duże opakowanie?"
   },
   "allegro-smart": {
    "strona": 14,
-   "yt": 21,
-   "razem": 35,
+   "yt": 42,
+   "razem": 56,
    "slowo": "Allegro Smart?"
   },
-  "choinka": {
-   "strona": 17,
-   "yt": 2,
-   "razem": 19,
-   "slowo": "choinka?"
+  "lek-dawka": {
+   "strona": 0,
+   "yt": 22,
+   "razem": 22,
+   "slowo": "tabletka?"
   },
   "podroz": {
    "strona": 9,
-   "yt": 9,
-   "razem": 18,
+   "yt": 10,
+   "razem": 19,
    "slowo": "podróż?"
   },
   "zamiennik": {
@@ -67,41 +66,23 @@
    "razem": 14,
    "slowo": "lek z apteki?"
   },
-  "opakowanie": {
-   "strona": 13,
-   "yt": 0,
-   "razem": 13,
-   "slowo": "duże opakowanie?"
-  },
-  "streaming": {
-   "strona": 0,
-   "yt": 13,
-   "razem": 13,
-   "slowo": "Netflix?"
-  },
-  "ogrzewanie": {
-   "strona": 6,
-   "yt": 3,
-   "razem": 9,
-   "slowo": "ogrzewanie?"
-  },
-  "lampki": {
-   "strona": 7,
+  "choinka": {
+   "strona": 11,
    "yt": 1,
-   "razem": 8,
-   "slowo": "oświetlenie?"
+   "razem": 12,
+   "slowo": "choinka?"
+  },
+  "lpg": {
+   "strona": 9,
+   "yt": 3,
+   "razem": 12,
+   "slowo": "tankowanie?"
   },
   "wigilia": {
    "strona": 8,
    "yt": 0,
    "razem": 8,
    "slowo": "Wigilia?"
-  },
-  "airfryer": {
-   "strona": 0,
-   "yt": 7,
-   "razem": 7,
-   "slowo": "airfryer?"
   },
   "bnpl": {
    "strona": 0,
@@ -123,9 +104,21 @@
   },
   "czuwanie": {
    "strona": 3,
-   "yt": 2,
-   "razem": 5,
+   "yt": 1,
+   "razem": 4,
    "slowo": "tryb czuwania?"
+  },
+  "telefon": {
+   "strona": 3,
+   "yt": 1,
+   "razem": 4,
+   "slowo": "ładowanie?"
+  },
+  "ogrzewanie": {
+   "strona": 0,
+   "yt": 3,
+   "razem": 3,
+   "slowo": "ogrzewanie?"
   },
   "opony": {
    "strona": 0,
@@ -133,29 +126,29 @@
    "razem": 3,
    "slowo": "komplet opon?"
   },
-  "telefon": {
-   "strona": 3,
+  "airfryer": {
+   "strona": 0,
+   "yt": 2,
+   "razem": 2,
+   "slowo": "airfryer?"
+  },
+  "kino-unlimited": {
+   "strona": 2,
    "yt": 0,
-   "razem": 3,
-   "slowo": "ładowanie?"
-  },
-  "abonament": {
-   "strona": 0,
-   "yt": 2,
    "razem": 2,
-   "slowo": "abonament?"
-  },
-  "obnizka": {
-   "strona": 0,
-   "yt": 2,
-   "razem": 2,
-   "slowo": "promocja?"
+   "slowo": "bilet do kina?"
   },
   "stopien": {
    "strona": 2,
    "yt": 0,
    "razem": 2,
    "slowo": "1°C w domu?"
+  },
+  "streaming": {
+   "strona": 0,
+   "yt": 2,
+   "razem": 2,
+   "slowo": "Netflix?"
   },
   "abonament-rtv": {
    "strona": 1,
@@ -169,11 +162,11 @@
    "razem": 1,
    "slowo": "akcyza?"
   },
-  "dostawa": {
-   "strona": 0,
-   "yt": 1,
+  "ferie": {
+   "strona": 1,
+   "yt": 0,
    "razem": 1,
-   "slowo": "dostawa?"
+   "slowo": "ferie w górach?"
   },
   "gwarancja": {
    "strona": 0,
@@ -187,17 +180,11 @@
    "razem": 1,
    "slowo": "karp?"
   },
-  "kino-unlimited": {
-   "strona": 1,
-   "yt": 0,
-   "razem": 1,
-   "slowo": "bilet do kina?"
-  },
-  "lpg": {
+  "obnizka": {
    "strona": 0,
    "yt": 1,
    "razem": 1,
-   "slowo": "tankowanie?"
+   "slowo": "promocja?"
   }
  }
 }
