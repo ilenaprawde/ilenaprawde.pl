@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Dobre okazje//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:okazja-nju-swiatlowod-swieta-3-mies-20261207@ilenaprawde.pl
+DTSTAMP:20261207T050000Z
+DTSTART:20270304T170000Z
+DTEND:20270304T171500Z
+SUMMARY:Za 3 dni koniec promocji – nju światłowód do 1 Gb/s: 3 miesią
+ ce za 0 zł
+DESCRIPTION:Później 69 zł/mies.\, odnawia się samo.\nJeśli nie chcesz 
+ płacić dalej – zrezygnuj przed tą datą.\nSzczegóły: ilenaprawde.pl
+ /okazje/#o-nju-swiatlowod-swieta-3-mies
+URL:https://ilenaprawde.pl/okazje/#o-nju-swiatlowod-swieta-3-mies
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:nju światłowód do 1 Gb/s: 3 miesiące za 0 zł
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
