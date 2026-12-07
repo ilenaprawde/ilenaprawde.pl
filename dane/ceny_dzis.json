@@ -367,7 +367,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "pb95-kujawsko-pomorskie",
@@ -428,7 +428,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "pb95-lubuskie",
@@ -461,7 +461,7 @@
    ],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": "2026-12-03",
-   "bledy": 7
+   "bledy": 8
   },
   {
    "id": "pb95-lodzkie",
@@ -489,7 +489,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "pb95-malopolskie",
@@ -517,7 +517,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "pb95-mazowieckie",
@@ -562,7 +562,7 @@
    ],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": "2026-12-06",
-   "bledy": 1
+   "bledy": 2
   },
   {
    "id": "pb95-opolskie",
@@ -590,7 +590,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "pb95-podkarpackie",
@@ -627,7 +627,7 @@
    ],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": "2026-12-04",
-   "bledy": 5
+   "bledy": 6
   },
   {
    "id": "pb95-podlaskie",
@@ -664,7 +664,7 @@
    ],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": "2026-12-04",
-   "bledy": 5
+   "bledy": 6
   },
   {
    "id": "pb95-pomorskie",
@@ -692,7 +692,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "pb95-slaskie",
@@ -720,7 +720,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "pb95-swietokrzyskie",
@@ -797,7 +797,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "pb95-wielkopolskie",
@@ -838,7 +838,7 @@
    ],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": "2026-12-05",
-   "bledy": 3
+   "bledy": 4
   },
   {
    "id": "pb95-zachodniopomorskie",
@@ -915,7 +915,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "on-kujawsko-pomorskie",
@@ -976,7 +976,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "on-lubuskie",
@@ -1004,7 +1004,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "on-lodzkie",
@@ -1037,7 +1037,7 @@
    ],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": "2026-12-03",
-   "bledy": 7
+   "bledy": 8
   },
   {
    "id": "on-malopolskie",
@@ -1065,7 +1065,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "on-mazowieckie",
@@ -1110,7 +1110,7 @@
    ],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": "2026-12-06",
-   "bledy": 1
+   "bledy": 2
   },
   {
    "id": "on-opolskie",
@@ -1138,7 +1138,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "on-podkarpackie",
@@ -1248,7 +1248,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "on-slaskie",
@@ -1276,7 +1276,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "on-swietokrzyskie",
@@ -1353,7 +1353,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "on-wielkopolskie",
@@ -1394,7 +1394,7 @@
    ],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": "2026-12-05",
-   "bledy": 3
+   "bledy": 4
   },
   {
    "id": "on-zachodniopomorskie",
@@ -1541,7 +1541,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "lpg-lubuskie",
@@ -1569,7 +1569,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "lpg-lodzkie",
@@ -1638,7 +1638,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "lpg-mazowieckie",
@@ -1715,7 +1715,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "lpg-podkarpackie",
@@ -1752,7 +1752,7 @@
    ],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": "2026-12-04",
-   "bledy": 5
+   "bledy": 6
   },
   {
    "id": "lpg-podlaskie",
@@ -1780,7 +1780,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "lpg-pomorskie",
@@ -1808,7 +1808,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "lpg-slaskie",
@@ -1836,7 +1836,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "lpg-swietokrzyskie",
@@ -1913,7 +1913,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "lpg-wielkopolskie",
@@ -1941,7 +1941,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-07",
    "ostatni_ok": null,
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "lpg-zachodniopomorskie",
@@ -2044,10 +2044,14 @@
     [
      "2026-12-06",
      45.0
+    ],
+    [
+     "2026-12-07",
+     45.0
     ]
    ],
-   "ostatnia_proba": "2026-12-06",
-   "ostatni_ok": "2026-12-06",
+   "ostatnia_proba": "2026-12-07",
+   "ostatni_ok": "2026-12-07",
    "bledy": 0
   },
   {
@@ -2102,10 +2106,14 @@
     [
      "2026-12-06",
      20.0
+    ],
+    [
+     "2026-12-07",
+     20.0
     ]
    ],
-   "ostatnia_proba": "2026-12-06",
-   "ostatni_ok": "2026-12-06",
+   "ostatnia_proba": "2026-12-07",
+   "ostatni_ok": "2026-12-07",
    "bledy": 0
   },
   {
@@ -2160,10 +2168,14 @@
     [
      "2026-12-06",
      31.0
+    ],
+    [
+     "2026-12-07",
+     31.0
     ]
    ],
-   "ostatnia_proba": "2026-12-06",
-   "ostatni_ok": "2026-12-06",
+   "ostatnia_proba": "2026-12-07",
+   "ostatni_ok": "2026-12-07",
    "bledy": 0
   },
   {
@@ -2218,10 +2230,14 @@
     [
      "2026-12-06",
      40.0
+    ],
+    [
+     "2026-12-07",
+     40.0
     ]
    ],
-   "ostatnia_proba": "2026-12-06",
-   "ostatni_ok": "2026-12-06",
+   "ostatnia_proba": "2026-12-07",
+   "ostatni_ok": "2026-12-07",
    "bledy": 0
   },
   {
@@ -2272,10 +2288,14 @@
     [
      "2026-12-06",
      75.0
+    ],
+    [
+     "2026-12-07",
+     75.0
     ]
    ],
-   "ostatnia_proba": "2026-12-06",
-   "ostatni_ok": "2026-12-06",
+   "ostatnia_proba": "2026-12-07",
+   "ostatni_ok": "2026-12-07",
    "bledy": 0
   },
   {
@@ -2330,10 +2350,14 @@
     [
      "2026-12-06",
      30.0
+    ],
+    [
+     "2026-12-07",
+     30.0
     ]
    ],
-   "ostatnia_proba": "2026-12-06",
-   "ostatni_ok": "2026-12-06",
+   "ostatnia_proba": "2026-12-07",
+   "ostatni_ok": "2026-12-07",
    "bledy": 0
   },
   {
