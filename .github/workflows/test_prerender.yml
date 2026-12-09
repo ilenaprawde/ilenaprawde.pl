@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json", "dane/seo_auto.json", "test_zdania.js", "strony_zmiany.js", "dane/zmiany_2027.json"]
+    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json", "dane/seo_auto.json", "test_zdania.js", "strony_zmiany.js", "dane/zmiany_2027.json", "test_urzedowe.js"]
 
 permissions:
   contents: read
@@ -28,6 +28,8 @@ jobs:
       - run: node test_seo.js
       # N225: prostota kalkulatorów – pola widoczne 2–4, jedno zdanie wyniku z kwotą na początku, bez żargonu, nazwany przykład
       - run: node test_prostota.js
+      # N311: kwoty urzędowe z datą obowiązywania (URZ w dane.js) – 31.12.2026 po staremu, 1.01.2027 po nowemu, opisy źródeł zgodne z kwotą na dziś
+      - run: node test_urzedowe.js
       # N227: „Moje rachunki” – modele = kalkulatory, wpisz → wynik → zapisz → odśwież → usuń na telefonie 375 px, nic nie zapisuje się bez kliknięcia
       - run: |
           npm install --no-save --silent playwright

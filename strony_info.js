@@ -27,7 +27,9 @@ function wczytaj(fs) {
   try { P = JSON.parse(fs.readFileSync('dane/poprawki.json', 'utf8')); } catch (e) { console.log('UWAGA: brak dane/poprawki.json – /jak-liczymy/ bez rejestru poprawek'); }
   const zle = (P.poprawki || []).filter(p => !/^\d{4}-\d{2}-\d{2}$/.test(p.data || '') || !p.kalk || !p.co || !p.dlaczego);
   if (zle.length) throw new Error('dane/poprawki.json: wpis bez data/kalk/co/dlaczego: ' + JSON.stringify(zle[0]).slice(0, 120));
-  return (P.poprawki || []).slice().sort((a, b) => b.data.localeCompare(a.data));
+  // N311: wpis z datą w przyszłości (np. zmiana przepisów od 1.01.2027 przygotowana wcześniej) pokazuje się dopiero od tego dnia – strona przebudowuje się codziennie
+  const dzis = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date());
+  return (P.poprawki || []).filter(p => p.data <= dzis).sort((a, b) => b.data.localeCompare(a.data));
 }
 
 // ---------- skąd ceny: źródła z eksportu fabryki (ceny_dzis.json), pogrupowane wg strony źródłowej ----------

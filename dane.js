@@ -139,6 +139,22 @@ const OFERTY_START=[
 // Data końca oferty (10. element, włącznie): po tej dacie oferta sama znika z przycisków i z „Kiedy znów” (strona przebudowuje się codziennie, a przeglądarka liczy datę przy otwarciu).
 const dzisPL=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date());   // RRRR-MM-DD, czas polski
 const ofertaAktualna=o=>!o[9]||o[9]>=dzisPL();
+// N311: kwoty urzędowe z datą obowiązywania – wartość „na dziś” wybiera się SAMA (strona przebudowuje się codziennie, przeglądarka liczy datę przy otwarciu).
+// w = [{od:'RRRR-MM-DD', v, zr, url}] rosnąco; nowa ogłoszona kwota = nowy wiersz z datą „od” (+ wpis w dane/poprawki.json), stary zostaje.
+// do = ostatni dzień, do którego kwota NA PEWNO obowiązuje (po nim bez nowego wiersza → test_urzedowe.js: „czeka na ogłoszenie”); czeka = kto i kiedy ogłasza następną.
+// Test: node test_urzedowe.js (31.12.2026 po staremu, 1.01.2027 po nowemu). Dzień do testów: window.ILE_DZIS='RRRR-MM-DD'.
+const URZ={
+ placa_min:{n:'Płaca minimalna (brutto miesięcznie)',w:[{od:'2026-01-01',v:4806,zr:'rozporządzenie Rady Ministrów, Dz.U. 2025 poz. 1242',url:'https://eli.gov.pl/eli/DU/2025/1242/ogl'},{od:'2027-01-01',v:4950,zr:'rozporządzenie Rady Ministrów z 14.09.2026, Dz.U. 2026 poz. 1213',url:'https://eli.gov.pl/api/acts/DU/2026/1213/text/O/D20261213.pdf'}],do:'2027-12-31',czeka:'kwota na 2028 r. – rozporządzenie Rady Ministrów do 15.09.2027'},
+ najnizsza_emerytura:{n:'Najniższa emerytura (= 13. emerytura; limit renty wdowiej = 3 ×)',w:[{od:'2026-03-01',v:1978.49,zr:'komunikat Prezesa ZUS z 17.02.2026, M.P. 2026 poz. 220',url:'https://api.sejm.gov.pl/eli/acts/MP/2026/220/text.pdf'}],do:'2027-02-28',czeka:'waloryzacja od 1.03.2027 – komunikat Prezesa ZUS w Monitorze Polskim, ok. połowy lutego 2027'},
+ dodatek_pielegnacyjny:{n:'Dodatek pielęgnacyjny (ZUS)',w:[{od:'2026-03-01',v:366.68,zr:'komunikat Prezesa ZUS z 17.02.2026, M.P. 2026 poz. 220',url:'https://api.sejm.gov.pl/eli/acts/MP/2026/220/text.pdf'}],do:'2027-02-28',czeka:'waloryzacja od 1.03.2027 – komunikat Prezesa ZUS, ok. połowy lutego 2027'},
+ zasilek_pielegnacyjny:{n:'Zasiłek pielęgnacyjny (gmina)',w:[{od:'2019-11-01',v:215.84,zr:'ustawa o świadczeniach rodzinnych; gov.pl – Ministerstwo Rodziny',url:'https://www.gov.pl/web/rodzina/zasilek-pielegnacyjny'}],do:'2027-10-31',czeka:'weryfikacja kwoty co 3 lata – możliwa zmiana od 1.11.2027 (rozporządzenie Rady Ministrów)'},
+ zasilek_pogrzebowy:{n:'Zasiłek pogrzebowy (ZUS)',w:[{od:'2026-01-01',v:7000,zr:'ustawa z 9.05.2025, Dz.U. 2025 poz. 718 (art. 80)',url:'https://api.sejm.gov.pl/eli/acts/DU/2025/718/text.pdf'}],do:'2027-02-28',czeka:'od 1.03.2027 zmiana tylko, gdy średnioroczna inflacja 2026 > 105 (GUS, połowa stycznia; kwotę ogłasza Prezes ZUS w M.P. przed 1.03)'}
+};
+const dzisURZ=()=>(typeof window!=='undefined'&&window.ILE_DZIS)||dzisPL();
+const urzW=(k,d)=>{d=d||dzisURZ();const w=URZ[k].w;let x=w[0];for(const y of w)if(y.od<=d)x=y;return x};
+const urz=(k,d)=>urzW(k,d).v;   // kwota obowiązująca danego dnia (domyślnie dziś)
+const urzOd=(k,d)=>{const[y,m,x]=urzW(k,d).od.split('-');return +x+'.'+m+'.'+y};   // „1.03.2026” → do etykiet „od …”
+const odDnia=d=>dzisURZ()>=d;   // np. odDnia('2027-01-01') – zdanie po zmianie przepisów
 // N278c: „ile trwa” – „14 dni” → 14/30 (tylko do napisu „14 dni”; pieniądze liczy okazjaNormalna: promocja krótsza niż miesiąc = 1 miesiąc, nigdy cena za dni)
 const promoMies=s=>{const x=String(s).trim().match(/^(\d+) dni$/);return x?+x[1]/30:num(s)};
 const promoWart=s=>{const m=promoMies(s);return Math.round(m)===m?String(m):String(Math.round(m*1e4)/1e4)};   // wartość przycisku „Ile trwa promocja”
@@ -907,7 +923,7 @@ const KALK=[
  rel:['pensja-netto','ulga-internet','wspolne-rozliczenie'],
  i:'Wpisz swoją emeryturę lub rentę i rentę rodzinną po małżonku – kwoty brutto, czyli z decyzji ZUS. Zobaczysz, ile więcej dostaniesz od stycznia.',
  in:[{id:'w',l:'Twoja emerytura lub renta (średnia emerytura kobiet, ZUS)',v:'3662,52',u:'zł'},{id:'r',l:'Renta rodzinna po małżonku (85% średniej emerytury mężczyzn, ZUS)',v:'4515,44',u:'zł'}],
- f:v=>{const r2=x=>Math.round(x*100+1e-9)/100,LIM=5935.47;
+ f:v=>{const r2=x=>Math.round(x*100+1e-9)/100,LIM=r2(3*urz('najnizsza_emerytura'));
   if(!(v.w>0&&v.r>0))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wpisz obie kwoty (większe od zera).'};
   const A=p=>r2(v.r+r2(v.w*p)),B=p=>r2(v.w+r2(v.r*p)),raz=p=>Math.max(Math.min(LIM,Math.max(A(p),B(p))),v.w,v.r);
   const s=raz(.15),n=raz(.25),roz=r2(n-s),lim=Math.max(A(.25),B(.25))>LIM;
@@ -1003,7 +1019,7 @@ const KALK=[
   if(!(W&&v.n>=1&&v.n<=1000))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wybierz napój i wpisz liczbę sztuk (1 lub więcej).'};
   const n=Math.round(v.n),ak=S=>W[2]==='p'?S.p*12*W[1]/100:W[2]==='w'?S.w*W[1]/100:S.e*W[1]*.4/100,a26=ak({e:8391,p:11.47,w:233}),a27=ak({e:10109,p:13.82,w:280.83}),d=r2((a27-a26)*1.23),k=r2(d*n);
   const l=[['Akcyza w 2026 r. ('+W[0]+')',zl(r2(a26))],['Akcyza od 1.01.2027',zl(r2(a27))],['Wzrost akcyzy',zl(r2(a27-a26))],['Wzrost z VAT 23%',zl(d)],['Razem za '+n+' szt.',zl(k)]];
-  const z={a:'Podatek rośnie o',k:zk(k),b:(n>1?'za '+n+' szt.':'na butelce')+' od 1 stycznia.',kol:'',p:'Cenę na półce ustalają producent i sklep – może wzrosnąć mniej albo bardziej.'};
+  const z={a:odDnia('2027-01-01')?'Podatek wzrósł o':'Podatek rośnie o',k:zk(k),b:(n>1?'za '+n+' szt.':'na butelce')+' od 1 stycznia.',kol:'',p:'Cenę na półce ustalają producent i sklep – może wzrosnąć mniej albo bardziej.'};
   return{l,sk:'WIĘCEJ PODATKU',sv:k,svt:zl(k),kol:'',z,pod:''}},
  w:'akcyza = stawka × ilość: wódka – za hektolitr czystego alkoholu (pojemność × 40%), piwo – za hektolitr i stopień Plato (przyjęto 12), wino – za hektolitr; wzrost = (akcyza 2027 − akcyza 2026) × 1,23 (VAT)',
  s:'Przykład: butelka wina 0,75 l (także musującego). Stawki akcyzy od 1.01.2027 (ustawa z 22.10.2026, Dz.U. 2026 poz. 1540): alkohol etylowy 10 109 zł za hektolitr 100% vol., piwo 13,82 zł za hektolitr i stopień Plato, wino 280,83 zł za hektolitr; w 2026 r.: 8391 zł, 11,47 zł, 233 zł (ustawa o podatku akcyzowym, art. 165a; podatki.gov.pl). Piwo: 12 stopni Plato – założenie; wódka: 40%. To wzrost samego podatku (akcyza z VAT 23%), nie ceny w sklepie. Kwoty w polach domyślnych (stan na 30.11.2026). To nie jest porada.'},
@@ -1145,13 +1161,13 @@ const KALK=[
   if(!(v.b>0&&v.b<=20000&&v.d>=1&&v.d<=30&&Math.round(v.d)===+v.d))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wpisz pensję brutto (do 20 000 zł) i liczbę dni zwolnienia w miesiącu (1–30, pełne dni).'};
   const sp=x=>r2(r2(x*.0976)+r2(x*.015)+r2(x*.0245));
   const net=(praca,chor)=>{const s=sp(praca),pz=r2(praca-s+chor),zd=r2(pz*.09),pit=Math.max(0,Math.round(Math.max(0,Math.round(pz-250))*.12-300));return{s,zd,pit,n:r2(pz-zd-pit)}};
-  const n0=net(v.b,0),pod=Math.max(r2(v.b-sp(v.b)),r2(4950-sp(4950))),dz=r2(pod*(v.s?1:.8)/30),chor=r2(dz*v.d),praca=r2(v.b-r2(v.b/30*v.d)),n1=net(praca,chor),roz=r2(n0.n-n1.n);
+  const n0=net(v.b,0),PM=urz('placa_min'),pod=Math.max(r2(v.b-sp(v.b)),r2(PM-sp(PM))),dz=r2(pod*(v.s?1:.8)/30),chor=r2(dz*v.d),praca=r2(v.b-r2(v.b/30*v.d)),n1=net(praca,chor),roz=r2(n0.n-n1.n);
   const l=[['Na rękę bez zwolnienia',zl(n0.n)],['Pensja za przepracowane dni',zl(praca)],['Wynagrodzenie chorobowe ('+(v.s?'100':'80')+'%, '+f1(v.d)+' × '+zl(dz)+')',zl(chor)],['Składki na ZUS (tylko od pensji)',zl(n1.s)],['Składka zdrowotna',zl(n1.zd)],['Zaliczka na podatek',zl(n1.pit)],['Na rękę ze zwolnieniem',zl(n1.n)],[roz>=0?'Mniej na rękę':'Więcej na rękę',zl(Math.abs(roz))]];
   const dni=v.d===1?'1 dzień':f1(v.d)+' dni';
   const z=Math.abs(roz)<0.05?{a:'Dostaniesz',k:zk(n1.n),b:'na rękę – tyle samo co bez zwolnienia.',kol:'green',p:'Przy 100% nie płacisz składek na ZUS od dni choroby.'}:roz>=0?{a:'Dostaniesz',k:zk(roz),b:'mniej na rękę za '+dni+' zwolnienia.',kol:'red',p:'Na rękę '+zk(n1.n)+' zamiast '+zk(n0.n)+'.'}:{a:'Dostaniesz',k:zk(-roz),b:'więcej na rękę za '+dni+' zwolnienia.',kol:'green',p:'Bez składek na ZUS od dni choroby.'};
   return{l,sk:'MNIEJ NA RĘKĘ',sv:roz,svt:zl(roz),kol:roz>=0?'red':'green',z,pod:''}},
- w:'podstawa = pensja − składki na ZUS 13,71% (nie mniej niż z płacy minimalnej 4950 zł); chorobowe = podstawa × 80% (100%) ÷ 30 × dni; pensja za pracę = pensja − pensja ÷ 30 × dni; składki na ZUS tylko od pensji za pracę; zdrowotna 9% i zaliczka 12% − 300 zł (koszty 250 zł) od pensji za pracę po składkach + chorobowego; różnica = na rękę bez zwolnienia − na rękę ze zwolnieniem',
- s:'Przykład z odc. #66: płaca minimalna od 1.01.2027 – 4950 zł brutto (Dz.U. 2026 poz. 1213), 7 dni zwolnienia w jednym miesiącu, umowa o pracę, koszty 250 zł, PIT-2, bez PPK, pensja stała od 12 miesięcy. Przepisy (odczyt 1.12.2026): art. 92 Kodeksu pracy (t.j. Dz.U. 2026 poz. 1245) – 80% przez 33 dni w roku (od 50. roku życia 14 dni), 100% w ciąży i po wypadku w drodze do pracy; ustawa zasiłkowa (t.j. Dz.U. 2026 poz. 854) – art. 11 (80%), art. 36 (podstawa z 12 miesięcy), art. 45 (podstawa nie niższa niż płaca minimalna po odjęciu 13,71%); § 11 rozporządzenia o wynagrodzeniu za czas niewykonywania pracy (t.j. Dz.U. 2017 poz. 927) – pensja ÷ 30 za każdy dzień choroby. Od wynagrodzenia chorobowego nie ma składek na emeryturę, rentę i chorobowe; jest składka zdrowotna i podatek. Wynik orientacyjny – dokładnie liczy pracodawca. Kwoty w polach domyślnych (stan na 01.12.2026). To nie jest porada.'},
+ w:'podstawa = pensja − składki na ZUS 13,71% (nie mniej niż z płacy minimalnej: 4806 zł do 31.12.2026, 4950 zł od 1.01.2027 – kalkulator bierze kwotę z dnia, w którym liczysz); chorobowe = podstawa × 80% (100%) ÷ 30 × dni; pensja za pracę = pensja − pensja ÷ 30 × dni; składki na ZUS tylko od pensji za pracę; zdrowotna 9% i zaliczka 12% − 300 zł (koszty 250 zł) od pensji za pracę po składkach + chorobowego; różnica = na rękę bez zwolnienia − na rękę ze zwolnieniem',
+ s:'Przykład z odc. #66: płaca minimalna od 1.01.2027 – 4950 zł brutto (Dz.U. 2026 poz. 1213), do 31.12.2026 – 4806 zł (Dz.U. 2025 poz. 1242); najniższą podstawę zasiłku kalkulator bierze z płacy minimalnej w dniu, w którym liczysz. 7 dni zwolnienia w jednym miesiącu, umowa o pracę, koszty 250 zł, PIT-2, bez PPK, pensja stała od 12 miesięcy. Przepisy (odczyt 1.12.2026): art. 92 Kodeksu pracy (t.j. Dz.U. 2026 poz. 1245) – 80% przez 33 dni w roku (od 50. roku życia 14 dni), 100% w ciąży i po wypadku w drodze do pracy; ustawa zasiłkowa (t.j. Dz.U. 2026 poz. 854) – art. 11 (80%), art. 36 (podstawa z 12 miesięcy), art. 45 (podstawa nie niższa niż płaca minimalna po odjęciu 13,71%); § 11 rozporządzenia o wynagrodzeniu za czas niewykonywania pracy (t.j. Dz.U. 2017 poz. 927) – pensja ÷ 30 za każdy dzień choroby. Od wynagrodzenia chorobowego nie ma składek na emeryturę, rentę i chorobowe; jest składka zdrowotna i podatek. Wynik orientacyjny – dokładnie liczy pracodawca. Kwoty w polach domyślnych (stan na 01.12.2026). To nie jest porada.'},
 {id:'bilet-okresowy',nowe:true,nazwaListy:'Bilet 90-dniowy czy 30-dniowy?',og:'bilet 90-dniowy',krot:'Bilet 90-dniowy czy 30-dniowy',tk:'Bilet 90-dniowy czy 30-dniowy: co taniej?',t:'Bilet 90-dniowy czy 30-dniowy: co taniej?',st:"Bilet 90-dniowy czy 30-dniowy: co taniej?",
  sd:"Warszawa, strefa 1: 4 bilety 90-dniowe po 280 zł to 1120 zł, 12 biletów 30-dniowych po 110 zł – 1320 zł. Zostaje 200 zł rocznie. Wpisz ceny ze swojego miasta.",
  k:'bilet 90-dniowy bilet 30-dniowy bilet miesięczny bilet kwartalny bilet okresowy długookresowy ztm wtp warszawa komunikacja miejska autobus tramwaj metro karta miejska',
@@ -1209,10 +1225,10 @@ const KALK=[
  rel:['renta-wdowia','dodatek-pielegnacyjny','trzynasta-emerytura'],
  i:'Wybierz, kto zapłacił za pogrzeb, i wpisz sumę rachunków. Zobaczysz, ile wypłaci ZUS i ile zostaje do dopłaty.',
  in:[{id:'kto',l:'Kto zapłacił za pogrzeb',v:'1',opt:[['Rodzina (mąż, żona, dzieci, rodzice, rodzeństwo, wnuki)','1'],['Ktoś spoza rodziny, firma albo gmina','2']],duze:true},{id:'c',l:'Ile kosztował pogrzeb – suma rachunków (przykład z komunikatu ZUS)',v:'10000',u:'zł'}],
- f:v=>{const r2=x=>Math.round(x*100+1e-9)/100,Z=7000,kto=+v.kto;
+ f:v=>{const r2=x=>Math.round(x*100+1e-9)/100,Z=urz('zasilek_pogrzebowy'),kto=+v.kto;
   if(!((kto===1||kto===2)&&v.c>=0&&v.c<=500000))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wybierz, kto zapłacił za pogrzeb, i wpisz sumę rachunków (0 lub więcej).'};
   const rod=kto===1,zas=rod?Z:r2(Math.min(v.c,Z)),dop=r2(Math.max(0,v.c-zas));
-  const l=[['Zasiłek pogrzebowy od 1.01.2026',zl(Z)],['Koszt pogrzebu (rachunki)',zl(v.c)],[rod?'Rodzina: cała kwota, bez względu na koszty':'Spoza rodziny: tyle, ile na rachunkach, najwyżej 7000 zł',zl(zas)],['Do dopłaty z własnych pieniędzy',zl(dop)]];
+  const l=[['Zasiłek pogrzebowy od '+urzOd('zasilek_pogrzebowy'),zl(Z)],['Koszt pogrzebu (rachunki)',zl(v.c)],[rod?'Rodzina: cała kwota, bez względu na koszty':'Spoza rodziny: tyle, ile na rachunkach, najwyżej '+f1(Z)+' zł',zl(zas)],['Do dopłaty z własnych pieniędzy',zl(dop)]];
   const p=dop>0?'Pogrzeb kosztował '+zk(v.c)+' – do dopłaty zostaje '+zk(dop)+'.':rod&&v.c<Z?'Rodzina dostaje całą kwotę, nawet gdy pogrzeb kosztował mniej.':zas>0?'Zasiłek pokrywa cały koszt pogrzebu.':'Bez rachunków osoba spoza rodziny nie dostaje zasiłku.';
   const z={a:'Dostaniesz',k:zk(zas),b:'zasiłku pogrzebowego z ZUS.',kol:zas>0?'green':'',p};
   return{l,sk:'ZASIŁEK POGRZEBOWY',sv:zas,svt:zl(zas),kol:'green',z,pod:''}},
@@ -1228,10 +1244,10 @@ const KALK=[
  i:'Wpisz wiek osoby, której to dotyczy, i zaznacz emeryturę lub rentę oraz orzeczenie. Zobaczysz, co się należy i ile.',
  in:[{id:'w',l:'Ile ma lat (np. mama, tata – w przykładzie 76)',v:'76',u:'lat'},{id:'e',l:'Czy dostaje emeryturę albo rentę',v:'1',opt:[['Tak (ZUS albo KRUS)','1'],['Nie','0']]},
   {id:'o',l:'Jakie ma orzeczenie',v:'0',opt:[['Brak orzeczenia','0'],['Od lekarza ZUS: niezdolność do samodzielnej egzystencji','1'],['Znaczny stopień niepełnosprawności','2'],['Umiarkowany stopień, który powstał przed 21. rokiem życia','3'],['Dziecko do 16 lat: orzeczenie o niepełnosprawności','4'],['Inne (lekki stopień, umiarkowany od dorosłości)','5']]}],
- f:v=>{const r2=x=>Math.round(x*100+1e-9)/100,D=366.68,Z=215.84,w=+v.w,e=+v.e,o=+v.o;
+ f:v=>{const r2=x=>Math.round(x*100+1e-9)/100,D=urz('dodatek_pielegnacyjny'),Z=urz('zasilek_pielegnacyjny'),w=+v.w,e=+v.e,o=+v.o;
   if(!(w>=0&&w<=120&&(e===0||e===1)&&o>=0&&o<=5&&Math.round(o)===o))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wpisz wiek (0–120 lat) i wybierz odpowiedzi z listy.'};
   const dod=e===1&&(w>=75||o===1),zas=!dod&&(w>=75||(w<16&&o>=2&&o<=4)||(w>=16&&o>=1&&o<=3)),m=dod?D:zas?Z:0;
-  const l=[['Dodatek pielęgnacyjny z ZUS (od 1.03.2026)',zl(D)],['Zasiłek pielęgnacyjny z gminy',zl(Z)],['Należy się miesięcznie',zl(m)],['Rocznie',zl(r2(m*12))]];
+  const l=[['Dodatek pielęgnacyjny z ZUS (od '+urzOd('dodatek_pielegnacyjny')+')',zl(D)],['Zasiłek pielęgnacyjny z gminy',zl(Z)],['Należy się miesięcznie',zl(m)],['Rocznie',zl(r2(m*12))]];
   let z;
   if(dod)z={a:'Należy się',k:zk(D),b:'miesięcznie – dodatek pielęgnacyjny z ZUS.',kol:'green',p:w>=75?'Od 75 lat ZUS dolicza go sam, bez wniosku. Rocznie '+zk(r2(D*12))+'.':'Wniosek EDP w ZUS z zaświadczeniem lekarza OL-9. Rocznie '+zk(r2(D*12))+'.'};
   else if(zas)z={a:'Należy się',k:zk(Z),b:'miesięcznie – zasiłek pielęgnacyjny z gminy.',kol:'green',p:'Wniosek w gminie (urząd albo ośrodek pomocy społecznej).'+(e===1?' Dodatek z ZUS ('+zk(D)+') daje lekarz orzecznik ZUS albo 75. urodziny.':'')};
@@ -1248,15 +1264,15 @@ const KALK=[
  rel:['renta-wdowia','dodatek-pielegnacyjny','pensja-netto'],
  i:'Wpisz swoją emeryturę albo rentę brutto – kwotę z decyzji ZUS. Zobaczysz, ile dostaniesz na rękę z 13. i 14. emerytury.',
  in:[{id:'p',l:'Emerytura lub renta brutto – kwota z decyzji ZUS, przed potrąceniami (średnia emerytura kobiet)',v:'3662,52',u:'zł'}],
- f:v=>{const r2=x=>Math.round(x*100+1e-9)/100,T=1978.49,PROG=2900,MIN=50,P=v.p;
+ f:v=>{const r2=x=>Math.round(x*100+1e-9)/100,T=urz('najnizsza_emerytura'),PROG=2900,MIN=50,P=v.p,KW='Kwoty '+urzW('najnizsza_emerytura').od.slice(0,4)+' r.';
   if(!(P>0&&P<=100000))return{l:[],sk:'SPRAWDŹ DANE',sv:0,svt:'–',kol:'red',podKol:'red',pod:'Wpisz emeryturę lub rentę brutto (większą od zera).'};
   const pit=x=>Math.max(0,Math.round(Math.round(x)*.12-300)),zd=x=>r2(x*.09);
   const netto=d=>d>0?r2(d-zd(d)-(pit(P+d)-pit(P))):0;
   const k14=(()=>{const k=r2(T-Math.max(0,r2(P-PROG)));return k>=MIN?k:0})();
   const n13=netto(T),n14=netto(k14),raz=r2(n13+n14);
   const l=[['13. emerytura brutto (kwiecień)',zl(T)],['13. emerytura na rękę',zl(n13)],['14. emerytura brutto (wrzesień)',zl(k14)],['14. emerytura na rękę',zl(n14)],['Razem na rękę',zl(raz)]];
-  const z=k14>0?{a:'Na rękę dostaniesz',k:zk(raz),b:'z 13. i 14. emerytury.',kol:'green',p:'13. (kwiecień) '+zk(n13)+', 14. (wrzesień) '+zk(n14)+'. Kwoty 2026 r.'}
-   :{a:'Na rękę dostaniesz',k:zk(raz),b:'z 13. emerytury.',kol:'green',p:'14. emerytury nie ma przy świadczeniu powyżej 4828,49 zł brutto. Kwoty 2026 r.'};
+  const z=k14>0?{a:'Na rękę dostaniesz',k:zk(raz),b:'z 13. i 14. emerytury.',kol:'green',p:'13. (kwiecień) '+zk(n13)+', 14. (wrzesień) '+zk(n14)+'. '+KW}
+   :{a:'Na rękę dostaniesz',k:zk(raz),b:'z 13. emerytury.',kol:'green',p:'14. emerytury nie ma przy świadczeniu powyżej '+f2(r2(PROG+T-MIN))+' zł brutto. '+KW};
   return{l,sk:'RAZEM NA RĘKĘ',sv:raz,svt:zl(raz),kol:'green',z,pod:''}},
  w:'13. emerytura = 1978,49 zł brutto; 14. = 1978,49 zł − nadwyżka emerytury ponad 2900 zł (poniżej 50 zł – 0 zł); na rękę = brutto − składka zdrowotna 9% − dodatkowa zaliczka na podatek: 12% od emerytury razem ze świadczeniem (w pełnych złotych) − 300 zł, minus zaliczka od samej emerytury',
  s:'Przykład: średnia emerytura kobiet 3662,52 zł brutto (ZUS, „Struktura wysokości świadczeń wypłacanych przez ZUS po waloryzacji w marcu 2026 r.”). Kwoty 2026 r. (odczyt 1.12.2026): 13. emerytura 1978,49 zł brutto = najniższa emerytura od 1.03.2026 r. (komunikat Prezesa ZUS z 17.02.2026 r., M.P. 2026 poz. 220), wypłata z emeryturą za kwiecień, bez wniosku (ZUS, 31.03.2026); 14. emerytura 1978,49 zł brutto, pełna do 2900 zł, powyżej „złotówka za złotówkę”, poniżej 50 zł – nie ma, wypłata we wrześniu; składka zdrowotna i zaliczka na podatek jak od emerytury (ZUS, 17.08.2026). Zaliczka: 12% od sumy świadczeń w miesiącu minus 300 zł (ZUS; KRUS – zasady z przykładami). Od marca 2027 r. kwoty wzrosną po waloryzacji – zaktualizujemy je. Wynik orientacyjny (jedno świadczenie z ZUS, bez innych dochodów) – dokładnie liczy ZUS. Kwoty w polach domyślnych (stan na 01.12.2026). To nie jest porada.'},
@@ -1958,5 +1974,5 @@ const przykladTab=c=>{const P=c.prz;if(!P||!P.tab||!P.tab.length||KOSZYK[c.id])r
  return {nag:P.nag||'Ceny w przykładzie',kol:/^Kwoty/.test(P.nag||'')?'Kwota':'Cena',w:P.tab.map(([co,x])=>[przykladPodstaw(c,co),przykladCena(c,x)]),zr:przykladPodstaw(c,P.zr||'')}};
 const przykladTabHtml=T=>{const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  return `<details class="kosz przt" id="przt">\n  <summary><span>${e(T.nag)}</span><i aria-hidden="true">▾</i></summary>\n  <div class="kosz-in">\n   <table class="kosz-tab przt-tab"><thead><tr><th scope="col">Co</th><th scope="col" class="kc">${e(T.kol)}</th></tr></thead><tbody>${T.w.map(([a,b])=>`<tr><td>${e(a)}</td><td class="kc">${e(b)}</td></tr>`).join('')}</tbody></table>\n   <p class="kosz-zr">${e(T.zr)}</p>\n  </div>\n </details>`};
-window.ILE={okazjaNormalna,okresNormalny,WIGILIA,WIGC,koszykHtml,GROSZE_ZOSTAJA,OCIEPLENIE,ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,OK_RODZAJE,okazjaStart,okazjaZdanie,okazjaPotem,okazjaTaSama,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,przykladTab,przykladTabHtml,przykladCena,KOSZYK,koszyk};
+window.ILE={URZ,urz,urzW,urzOd,dzisURZ,odDnia,okazjaNormalna,okresNormalny,WIGILIA,WIGC,koszykHtml,GROSZE_ZOSTAJA,OCIEPLENIE,ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,OKAZJE,okazja,OK_RODZAJE,okazjaStart,okazjaZdanie,okazjaPotem,okazjaTaSama,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,przykladTab,przykladTabHtml,przykladCena,KOSZYK,koszyk};
 })();
