@@ -899,7 +899,9 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       // (np. „Co zdrożeje” 15.12–31.01 obok świątecznych kalkulatorów i PIT); razem najwyżej 4 przyciski
       const dzisS = process.env.SEZON_DZIS || dataPL(Date.now());
       const strS = ((SEZ && SEZ.strony) || []).filter(x => x && x.u && x.n && x.od <= dzisS && dzisS <= x.do).filter(x => { const ok = ZMIANY.some(Z => Z.adres === x.u) || fs.existsSync('.' + x.u + 'index.html'); if (!ok) console.log('UWAGA: dane/sezon.json (strony) – nie ma strony ' + x.u); return ok; }).slice(0, 2);
-      const ids = zr.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok; }).slice(0, 4 - strS.length);
+      // N314: kalkulator, który ma już kafelek w „Nowe odcinki” (ten sam adres), nie wchodzi do paska – ten sam link na głównej najwyżej raz (N234)
+      const wFilmach = new Set(ostatnie.map(o => o.id));
+      const ids = zr.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok && !wFilmach.has(id); }).slice(0, 4 - strS.length);
       if (ids.length < 2) return '';
       const nazwa = c => ((SEZ && SEZ.nazwy) || {})[c.id] || c.krot.split(':')[0].replace(/\s*\b20\d\d\b/, '').trim();
       const tytul = String(zr.tytul_pasek || zr.tytul || 'Teraz').split(':')[0].trim();

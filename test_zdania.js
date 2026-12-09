@@ -183,7 +183,8 @@ function ogOdmiana(I, KOR) {
 
 // ---- (b) strony: zbudowany HTML ----
 const ENC = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ', '&#x27;': "'" };
-const tekstHTML = h => h.replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|h\d|div|td|th|tr|dd|dt|summary|section|figcaption|a|button|span|b|small|strong|em|label)>/gi, '$&\n').replace(/<[^>]+>/g, ' ').replace(/&[#\w]+;/g, e => ENC[e] || (/^&#(\d+);$/.test(e) ? String.fromCharCode(+e.slice(2, -1)) : ' '));
+// N314: <mark> (wyróżnienie w środku zdania, np. „Co <mark>potaniało</mark>, co podrożało?” w tygodniku) to nie granica słowa – znika bez spacji (wcześniej fałszywe „spacja przed przecinkiem”).
+const tekstHTML = h => h.replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|h\d|div|td|th|tr|dd|dt|summary|section|figcaption|a|button|span|b|small|strong|em|label)>/gi, '$&\n').replace(/<\/?mark\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&[#\w]+;/g, e => ENC[e] || (/^&#(\d+);$/.test(e) ? String.fromCharCode(+e.slice(2, -1)) : ' '));
 // strony techniczne i prawne: długie zdania i nazwy narzędzi są tam w porządku (nie dla „wierzchu” strony)
 const BEZ_DLUGICH = /^(prywatnosc|regulamin|panel|proba|dla-mediow|jak-liczymy|osadz|indeks)\b/;
 function strony(KOR) {
