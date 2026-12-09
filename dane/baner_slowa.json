@@ -1,39 +1,33 @@
 {
- "data": "2026-12-08",
+ "data": "2026-12-09",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "prąd?",
   "pizza?",
   "duże opakowanie?",
   "Allegro Smart?",
+  "prąd?",
   "podróż?",
-  "suszarka?",
-  "tabletka?",
   "tankowanie?",
+  "suszarka?",
+  "choinka?",
   "Wigilia?"
  ],
  "sezon": "Wigilia?",
  "film_wczoraj": {
-  "nr": 27,
-  "id": "paczki",
+  "nr": 28,
+  "id": "promocja-start",
   "slowo": null
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-08.json",
-  "yt": "yt_2026-12-08.json"
+  "ruch": "ruch_2026-12-09.json",
+  "yt": "yt_2026-12-09.json"
  },
  "wyniki": {
-  "g12": {
-   "strona": 15,
-   "yt": 477,
-   "razem": 492,
-   "slowo": "prąd?"
-  },
   "pizza": {
    "strona": 7,
-   "yt": 179,
-   "razem": 186,
+   "yt": 185,
+   "razem": 192,
    "slowo": "pizza?"
   },
   "opakowanie": {
@@ -44,27 +38,21 @@
   },
   "allegro-smart": {
    "strona": 14,
-   "yt": 48,
-   "razem": 62,
+   "yt": 52,
+   "razem": 66,
    "slowo": "Allegro Smart?"
+  },
+  "g12": {
+   "strona": 0,
+   "yt": 29,
+   "razem": 29,
+   "slowo": "prąd?"
   },
   "podroz": {
    "strona": 9,
-   "yt": 11,
-   "razem": 20,
+   "yt": 12,
+   "razem": 21,
    "slowo": "podróż?"
-  },
-  "suszarka": {
-   "strona": 0,
-   "yt": 18,
-   "razem": 18,
-   "slowo": "suszarka?"
-  },
-  "lek-dawka": {
-   "strona": 0,
-   "yt": 16,
-   "razem": 16,
-   "slowo": "tabletka?"
   },
   "lpg": {
    "strona": 9,
@@ -72,11 +60,11 @@
    "razem": 14,
    "slowo": "tankowanie?"
   },
-  "zamiennik": {
-   "strona": 11,
-   "yt": 3,
-   "razem": 14,
-   "slowo": "lek z apteki?"
+  "suszarka": {
+   "strona": 0,
+   "yt": 13,
+   "razem": 13,
+   "slowo": "suszarka?"
   },
   "choinka": {
    "strona": 11,
@@ -84,41 +72,41 @@
    "razem": 12,
    "slowo": "choinka?"
   },
+  "zamiennik": {
+   "strona": 11,
+   "yt": 1,
+   "razem": 12,
+   "slowo": "lek z apteki?"
+  },
+  "lek-dawka": {
+   "strona": 0,
+   "yt": 11,
+   "razem": 11,
+   "slowo": "tabletka?"
+  },
   "wigilia": {
    "strona": 8,
    "yt": 0,
    "razem": 8,
    "slowo": "Wigilia?"
   },
-  "bnpl": {
-   "strona": 0,
-   "yt": 6,
-   "razem": 6,
-   "slowo": "zakup na raty?"
-  },
-  "czajnik": {
+  "airfryer": {
    "strona": 6,
    "yt": 0,
    "razem": 6,
-   "slowo": "czajnik?"
+   "slowo": "airfryer?"
   },
-  "ogrzewanie": {
-   "strona": 0,
-   "yt": 4,
-   "razem": 4,
-   "slowo": "ogrzewanie?"
+  "akcyza-alkohol": {
+   "strona": 6,
+   "yt": 0,
+   "razem": 6,
+   "slowo": "akcyza?"
   },
   "telefon": {
    "strona": 3,
-   "yt": 1,
-   "razem": 4,
+   "yt": 2,
+   "razem": 5,
    "slowo": "ładowanie?"
-  },
-  "akcyza-alkohol": {
-   "strona": 3,
-   "yt": 0,
-   "razem": 3,
-   "slowo": "akcyza?"
   },
   "czuwanie": {
    "strona": 3,
@@ -126,11 +114,29 @@
    "razem": 3,
    "slowo": "tryb czuwania?"
   },
+  "kapsulki-czy-proszek": {
+   "strona": 3,
+   "yt": 0,
+   "razem": 3,
+   "slowo": "kapsułki do prania?"
+  },
+  "ogrzewanie": {
+   "strona": 0,
+   "yt": 3,
+   "razem": 3,
+   "slowo": "ogrzewanie?"
+  },
   "opony": {
    "strona": 0,
    "yt": 3,
    "razem": 3,
    "slowo": "komplet opon?"
+  },
+  "bnpl": {
+   "strona": 0,
+   "yt": 2,
+   "razem": 2,
+   "slowo": "zakup na raty?"
   },
   "kino-unlimited": {
    "strona": 2,
@@ -138,17 +144,23 @@
    "razem": 2,
    "slowo": "bilet do kina?"
   },
+  "streaming": {
+   "strona": 0,
+   "yt": 2,
+   "razem": 2,
+   "slowo": "Netflix?"
+  },
+  "swieze-czy-mrozone": {
+   "strona": 2,
+   "yt": 0,
+   "razem": 2,
+   "slowo": "mrożone warzywa?"
+  },
   "abonament-rtv": {
    "strona": 1,
    "yt": 0,
    "razem": 1,
    "slowo": "abonament RTV?"
-  },
-  "airfryer": {
-   "strona": 0,
-   "yt": 1,
-   "razem": 1,
-   "slowo": "airfryer?"
   },
   "ferie": {
    "strona": 1,
@@ -168,17 +180,11 @@
    "razem": 1,
    "slowo": "karp?"
   },
-  "obnizka": {
-   "strona": 0,
-   "yt": 1,
+  "zappsy": {
+   "strona": 1,
+   "yt": 0,
    "razem": 1,
-   "slowo": "promocja?"
-  },
-  "streaming": {
-   "strona": 0,
-   "yt": 1,
-   "razem": 1,
-   "slowo": "Netflix?"
+   "slowo": "hot dog za żappsy?"
   }
  }
 }
