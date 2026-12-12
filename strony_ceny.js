@@ -117,7 +117,9 @@ function pozycje(I, D, SPR, dzis) {
 
 // 3–5 największych zmian tygodnia (tylko ze skutkiem w zł), od największego skutku (N286: skutek miesięczny albo na jednym opakowaniu)
 // N285: ceny w województwach nie idą do „W tym tygodniu” ani do Tygodnika (tylko średnie krajowe); „film”: false (atrakcje) → bf (nie do filmu)
-const top = (P, n = 5) => P.filter(p => !p.woj && p.skutek && maSkutek(p.tydzien))
+// N319: pozycja, której 2 ostatnie odczyty z rzędu się nie udały (bledy ≥ 2 – np. paliwa 11–12.12.2026), nie idzie do zmian tygodnia ani do Tygodnika/filmu:
+// „teraz” to wtedy stara potwierdzona cena – nie podajemy jej jako nowej (na /ceny/ zostaje z dopiskiem „Nie udało się sprawdzić ceny ostatnio…”)
+const top = (P, n = 5) => P.filter(p => !p.woj && p.skutek && maSkutek(p.tydzien) && !((p.bledy || 0) >= 2))
   .sort((a, b) => Math.abs(b.tydzien.zl) - Math.abs(a.tydzien.zl)).slice(0, n)
   .map(p => ({ id: p.id, ik: p.ik, zd: zdanie(p, p.tydzien), link: p.link, zl: Math.round(p.tydzien.zl * 100) / 100, gora: p.tydzien.d > 0,
     // N215b: pola do automatu filmu „Tygodnik” (fabryka silnik/tygodnik_film.py) – te same liczby co w zdaniu
