@@ -1,0 +1,373 @@
+{
+ "_info": "N215: tygodnik – zrzut danych z dnia wydania (generuje zbuduj.js w niedzielę; nie zmienia się później). Nie edytuj ręcznie.",
+ "data": "2026-12-13",
+ "zbudowano": "2026-12-13",
+ "probny": false,
+ "zmiany": [
+  {
+   "id": "on",
+   "ik": "gas-station",
+   "zd": "Diesel podrożał o 2,6% – 8,10 zł drożej za pełny bak (45 l).",
+   "link": "/kalkulatory/tankowanie/",
+   "zl": 8.1,
+   "gora": true,
+   "krotko": "Diesel",
+   "r": "m",
+   "pr": 2.6,
+   "t": "pełny bak (45 l)",
+   "w": "j",
+   "j": "zł/l",
+   "stara": 6.91,
+   "nowa": 7.09,
+   "od": "2026-12-06",
+   "wyk": [
+    [
+     "2026-11-29",
+     7.1
+    ],
+    [
+     "2026-11-30",
+     7.07
+    ],
+    [
+     "2026-12-01",
+     7.04
+    ],
+    [
+     "2026-12-02",
+     7.02
+    ],
+    [
+     "2026-12-03",
+     7.05
+    ],
+    [
+     "2026-12-04",
+     7.04
+    ],
+    [
+     "2026-12-05",
+     7.07
+    ],
+    [
+     "2026-12-06",
+     6.91
+    ],
+    [
+     "2026-12-07",
+     6.91
+    ],
+    [
+     "2026-12-08",
+     6.92
+    ],
+    [
+     "2026-12-09",
+     6.87
+    ],
+    [
+     "2026-12-10",
+     6.87
+    ],
+    [
+     "2026-12-13",
+     7.09
+    ]
+   ]
+  },
+  {
+   "id": "lpg",
+   "ik": "gas-station",
+   "zd": "LPG potaniał o 4,5% – 8,10 zł taniej za 45 l gazu.",
+   "link": "/kalkulatory/tankowanie/",
+   "zl": -8.1,
+   "gora": false,
+   "krotko": "LPG",
+   "r": "m",
+   "pr": -4.5,
+   "t": "45 l gazu",
+   "w": "j",
+   "j": "zł/l",
+   "stara": 3.99,
+   "nowa": 3.81,
+   "od": "2026-12-06",
+   "wyk": [
+    [
+     "2026-11-29",
+     3.91
+    ],
+    [
+     "2026-11-30",
+     3.89
+    ],
+    [
+     "2026-12-01",
+     3.87
+    ],
+    [
+     "2026-12-02",
+     3.86
+    ],
+    [
+     "2026-12-03",
+     3.86
+    ],
+    [
+     "2026-12-04",
+     3.89
+    ],
+    [
+     "2026-12-05",
+     3.88
+    ],
+    [
+     "2026-12-06",
+     3.99
+    ],
+    [
+     "2026-12-07",
+     3.86
+    ],
+    [
+     "2026-12-08",
+     3.86
+    ],
+    [
+     "2026-12-09",
+     3.85
+    ],
+    [
+     "2026-12-10",
+     3.84
+    ],
+    [
+     "2026-12-13",
+     3.81
+    ]
+   ]
+  },
+  {
+   "id": "winogrona",
+   "ik": "salad",
+   "zd": "Winogrona podrożały o 17% – przy jednym opakowaniu co dwa tygodnie to ok. 5,20 zł więcej w miesiącu.",
+   "link": null,
+   "zl": 5.2,
+   "gora": true,
+   "krotko": "Winogrona",
+   "r": "mn",
+   "pr": 16.6,
+   "t": "przy jednym opakowaniu co dwa tygodnie",
+   "w": "m",
+   "ok": true,
+   "j": "zł/opak.",
+   "stara": 14.49,
+   "nowa": 16.89,
+   "od": "2026-12-06",
+   "wyk": [
+    [
+     "2026-12-03",
+     13.99
+    ],
+    [
+     "2026-12-04",
+     13.99
+    ],
+    [
+     "2026-12-05",
+     14.49
+    ],
+    [
+     "2026-12-06",
+     14.49
+    ],
+    [
+     "2026-12-07",
+     14.49
+    ],
+    [
+     "2026-12-08",
+     14.49
+    ],
+    [
+     "2026-12-09",
+     14.49
+    ],
+    [
+     "2026-12-10",
+     14.49
+    ],
+    [
+     "2026-12-11",
+     14.49
+    ],
+    [
+     "2026-12-12",
+     16.89
+    ],
+    [
+     "2026-12-13",
+     16.89
+    ]
+   ]
+  },
+  {
+   "id": "kurczak",
+   "ik": "tools-kitchen-2",
+   "zd": "Filet z kurczaka podrożał o 6,7% – przy pół kilo tygodniowo to ok. 4,33 zł więcej w miesiącu.",
+   "link": null,
+   "zl": 4.33,
+   "gora": true,
+   "krotko": "Filet z kurczaka",
+   "r": "m",
+   "pr": 6.7,
+   "t": "przy pół kilo tygodniowo",
+   "w": "m",
+   "ok": true,
+   "j": "zł/opak.",
+   "stara": 14.99,
+   "nowa": 15.99,
+   "od": "2026-12-06",
+   "wyk": [
+    [
+     "2026-12-02",
+     14.99
+    ],
+    [
+     "2026-12-03",
+     14.99
+    ],
+    [
+     "2026-12-04",
+     14.99
+    ],
+    [
+     "2026-12-05",
+     14.99
+    ],
+    [
+     "2026-12-06",
+     14.99
+    ],
+    [
+     "2026-12-07",
+     14.99
+    ],
+    [
+     "2026-12-08",
+     14.99
+    ],
+    [
+     "2026-12-09",
+     14.99
+    ],
+    [
+     "2026-12-10",
+     14.99
+    ],
+    [
+     "2026-12-11",
+     14.99
+    ],
+    [
+     "2026-12-12",
+     15.99
+    ],
+    [
+     "2026-12-13",
+     15.99
+    ]
+   ]
+  },
+  {
+   "id": "ser-gouda",
+   "ik": "shopping-cart",
+   "zd": "Ser żółty potaniał o 9,6% – przy jednym opakowaniu co dwa tygodnie to ok. 4,12 zł mniej w miesiącu.",
+   "link": null,
+   "zl": -4.12,
+   "gora": false,
+   "krotko": "Ser żółty",
+   "r": "m",
+   "pr": -9.6,
+   "t": "przy jednym opakowaniu co dwa tygodnie",
+   "w": "m",
+   "ok": true,
+   "j": "zł/opak.",
+   "stara": 19.89,
+   "nowa": 17.99,
+   "od": "2026-12-06",
+   "wyk": [
+    [
+     "2026-12-02",
+     19.89
+    ],
+    [
+     "2026-12-03",
+     19.89
+    ],
+    [
+     "2026-12-04",
+     19.89
+    ],
+    [
+     "2026-12-05",
+     19.89
+    ],
+    [
+     "2026-12-06",
+     19.89
+    ],
+    [
+     "2026-12-07",
+     19.89
+    ],
+    [
+     "2026-12-08",
+     19.89
+    ],
+    [
+     "2026-12-09",
+     17.99
+    ],
+    [
+     "2026-12-10",
+     17.99
+    ],
+    [
+     "2026-12-11",
+     17.99
+    ],
+    [
+     "2026-12-12",
+     17.99
+    ],
+    [
+     "2026-12-13",
+     17.99
+    ]
+   ]
+  }
+ ],
+ "bez_zmian": 257,
+ "wszystkie": 279,
+ "okazja": {
+  "id": "legendia-bilet-sezonowy-2027",
+  "t": "Legendia (Chorzów): bilet sezonowy lato 2027 od 149 zł",
+  "ik": "ticket",
+  "zysk": 240,
+  "dla": "Rodziny 2+2, które jeżdżą kilka razy.",
+  "do": "2027-01-10",
+  "rodzaj": "zakup",
+  "za": "",
+  "kk": "240 zł",
+  "zb": "taniej niż zwykle.",
+  "start": false
+ },
+ "porada": {
+  "id": "komunikacja",
+  "t": "Do pracy komunikacją zamiast autem",
+  "ik": "bus",
+  "kw": 3256.68,
+  "zal": "Zależy od tego, czy płacisz za parking i ile jeździsz. Liczymy tylko paliwo i parking.",
+  "url": "/kalkulatory/auto-czy-bilet/"
+ }
+}
