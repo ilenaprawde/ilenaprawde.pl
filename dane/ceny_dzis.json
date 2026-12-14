@@ -224,10 +224,14 @@
     [
      "2026-12-13",
      5.74
+    ],
+    [
+     "2026-12-14",
+     5.69
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -304,10 +308,14 @@
     [
      "2026-12-13",
      7.09
+    ],
+    [
+     "2026-12-14",
+     7.06
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -384,10 +392,14 @@
     [
      "2026-12-13",
      3.81
+    ],
+    [
+     "2026-12-14",
+     3.84
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -429,10 +441,14 @@
     [
      "2026-12-13",
      5.72
+    ],
+    [
+     "2026-12-14",
+     5.69
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -476,9 +492,9 @@
      5.5
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-10",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "pb95-lubelskie",
@@ -504,9 +520,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "pb95-lubuskie",
@@ -537,9 +553,9 @@
      5.6
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-03",
-   "bledy": 18
+   "bledy": 19
   },
   {
    "id": "pb95-lodzkie",
@@ -565,9 +581,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "pb95-malopolskie",
@@ -604,10 +620,14 @@
     [
      "2026-12-13",
      5.88
+    ],
+    [
+     "2026-12-14",
+     5.88
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -651,9 +671,9 @@
      5.59
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-06",
-   "bledy": 12
+   "bledy": 13
   },
   {
    "id": "pb95-opolskie",
@@ -679,9 +699,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "pb95-podkarpackie",
@@ -716,9 +736,9 @@
      5.8
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-04",
-   "bledy": 16
+   "bledy": 17
   },
   {
    "id": "pb95-podlaskie",
@@ -753,9 +773,9 @@
      5.59
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-04",
-   "bledy": 16
+   "bledy": 17
   },
   {
    "id": "pb95-pomorskie",
@@ -781,9 +801,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "pb95-slaskie",
@@ -824,10 +844,14 @@
     [
      "2026-12-13",
      5.95
+    ],
+    [
+     "2026-12-14",
+     5.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -887,9 +911,9 @@
      5.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-10",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "pb95-warminsko-mazurskie",
@@ -915,9 +939,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "pb95-wielkopolskie",
@@ -954,11 +978,15 @@
     [
      "2026-12-05",
      5.4
+    ],
+    [
+     "2026-12-14",
+     5.6
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-05",
-   "bledy": 14
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
+   "bledy": 0
   },
   {
    "id": "pb95-zachodniopomorskie",
@@ -1019,10 +1047,14 @@
     [
      "2026-12-13",
      5.59
+    ],
+    [
+     "2026-12-14",
+     5.5
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -1064,10 +1096,14 @@
     [
      "2026-12-13",
      6.99
+    ],
+    [
+     "2026-12-14",
+     6.9
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -1111,9 +1147,9 @@
      6.98
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-10",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "on-lubelskie",
@@ -1139,9 +1175,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "on-lubuskie",
@@ -1167,9 +1203,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "on-lodzkie",
@@ -1200,9 +1236,9 @@
      7.09
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-03",
-   "bledy": 18
+   "bledy": 19
   },
   {
    "id": "on-malopolskie",
@@ -1228,9 +1264,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "on-mazowieckie",
@@ -1273,9 +1309,9 @@
      6.98
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-06",
-   "bledy": 12
+   "bledy": 13
   },
   {
    "id": "on-opolskie",
@@ -1301,9 +1337,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "on-podkarpackie",
@@ -1354,9 +1390,9 @@
      6.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-09",
-   "bledy": 6
+   "bledy": 7
   },
   {
    "id": "on-podlaskie",
@@ -1405,10 +1441,14 @@
     [
      "2026-12-13",
      7.6
+    ],
+    [
+     "2026-12-14",
+     7.6
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -1435,9 +1475,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "on-slaskie",
@@ -1462,10 +1502,15 @@
    "film": false,
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
-   "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": null,
-   "bledy": 22
+   "odczyty": [
+    [
+     "2026-12-14",
+     6.91
+    ]
+   ],
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
+   "bledy": 0
   },
   {
    "id": "on-swietokrzyskie",
@@ -1524,9 +1569,9 @@
      7.25
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-10",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "on-warminsko-mazurskie",
@@ -1552,9 +1597,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "on-wielkopolskie",
@@ -1593,9 +1638,9 @@
      7.0
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-05",
-   "bledy": 14
+   "bledy": 15
   },
   {
    "id": "on-zachodniopomorskie",
@@ -1656,10 +1701,14 @@
     [
      "2026-12-13",
      6.89
+    ],
+    [
+     "2026-12-14",
+     6.8
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -1709,10 +1758,14 @@
     [
      "2026-12-13",
      3.85
+    ],
+    [
+     "2026-12-14",
+     3.89
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -1756,9 +1809,9 @@
      3.73
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-10",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "lpg-lubelskie",
@@ -1784,9 +1837,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "lpg-lubuskie",
@@ -1812,9 +1865,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "lpg-lodzkie",
@@ -1867,10 +1920,14 @@
     [
      "2026-12-13",
      3.82
+    ],
+    [
+     "2026-12-14",
+     3.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -1897,9 +1954,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "lpg-mazowieckie",
@@ -1954,9 +2011,9 @@
      3.87
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-09",
-   "bledy": 6
+   "bledy": 7
   },
   {
    "id": "lpg-opolskie",
@@ -1982,9 +2039,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "lpg-podkarpackie",
@@ -2019,9 +2076,9 @@
      3.95
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-04",
-   "bledy": 16
+   "bledy": 17
   },
   {
    "id": "lpg-podlaskie",
@@ -2047,9 +2104,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "lpg-pomorskie",
@@ -2075,9 +2132,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "lpg-slaskie",
@@ -2102,10 +2159,15 @@
    "film": false,
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
-   "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": null,
-   "bledy": 22
+   "odczyty": [
+    [
+     "2026-12-14",
+     3.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
+   "bledy": 0
   },
   {
    "id": "lpg-swietokrzyskie",
@@ -2164,9 +2226,9 @@
      3.89
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-10",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "lpg-warminsko-mazurskie",
@@ -2192,9 +2254,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "lpg-wielkopolskie",
@@ -2220,9 +2282,9 @@
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": null,
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "lpg-zachodniopomorskie",
@@ -2283,10 +2345,14 @@
     [
      "2026-12-13",
      3.78
+    ],
+    [
+     "2026-12-14",
+     3.78
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0
   },
   {
@@ -2365,10 +2431,14 @@
     [
      "2026-12-12",
      45.0
+    ],
+    [
+     "2026-12-13",
+     45.0
     ]
    ],
-   "ostatnia_proba": "2026-12-12",
-   "ostatni_ok": "2026-12-12",
+   "ostatnia_proba": "2026-12-13",
+   "ostatni_ok": "2026-12-13",
    "bledy": 0
   },
   {
@@ -2447,10 +2517,14 @@
     [
      "2026-12-12",
      20.0
+    ],
+    [
+     "2026-12-13",
+     20.0
     ]
    ],
-   "ostatnia_proba": "2026-12-12",
-   "ostatni_ok": "2026-12-12",
+   "ostatnia_proba": "2026-12-13",
+   "ostatni_ok": "2026-12-13",
    "bledy": 0
   },
   {
@@ -2525,10 +2599,14 @@
     [
      "2026-12-12",
      31.0
+    ],
+    [
+     "2026-12-13",
+     31.0
     ]
    ],
-   "ostatnia_proba": "2026-12-12",
-   "ostatni_ok": "2026-12-12",
+   "ostatnia_proba": "2026-12-13",
+   "ostatni_ok": "2026-12-13",
    "bledy": 0
   },
   {
@@ -2607,10 +2685,14 @@
     [
      "2026-12-12",
      40.0
+    ],
+    [
+     "2026-12-13",
+     40.0
     ]
    ],
-   "ostatnia_proba": "2026-12-12",
-   "ostatni_ok": "2026-12-12",
+   "ostatnia_proba": "2026-12-13",
+   "ostatni_ok": "2026-12-13",
    "bledy": 0
   },
   {
@@ -2685,11 +2767,15 @@
     [
      "2026-12-12",
      75.0
+    ],
+    [
+     "2026-12-13",
+     75.0
     ]
    ],
-   "ostatnia_proba": "2026-12-12",
-   "ostatni_ok": "2026-12-12",
-   "bledy": 0
+   "ostatnia_proba": "2026-12-13",
+   "ostatni_ok": "2026-12-13",
+   "bledy": 1
   },
   {
    "id": "redbull",
@@ -2767,10 +2853,14 @@
     [
      "2026-12-12",
      30.0
+    ],
+    [
+     "2026-12-13",
+     30.0
     ]
    ],
-   "ostatnia_proba": "2026-12-12",
-   "ostatni_ok": "2026-12-12",
+   "ostatnia_proba": "2026-12-13",
+   "ostatni_ok": "2026-12-13",
    "bledy": 0
   },
   {
@@ -3900,10 +3990,14 @@
     [
      "2026-12-13",
      4.69
+    ],
+    [
+     "2026-12-14",
+     4.69
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.5,
@@ -3975,10 +4069,14 @@
     [
      "2026-12-13",
      6.49
+    ],
+    [
+     "2026-12-14",
+     6.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.2,
@@ -4050,10 +4148,14 @@
     [
      "2026-12-13",
      4.39
+    ],
+    [
+     "2026-12-14",
+     4.39
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -4125,10 +4227,14 @@
     [
      "2026-12-13",
      10.99
+    ],
+    [
+     "2026-12-14",
+     10.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -4199,10 +4305,14 @@
     [
      "2026-12-13",
      2.99
+    ],
+    [
+     "2026-12-14",
+     2.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -4273,10 +4383,14 @@
     [
      "2026-12-13",
      3.19
+    ],
+    [
+     "2026-12-14",
+     3.19
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -4347,10 +4461,14 @@
     [
      "2026-12-13",
      8.39
+    ],
+    [
+     "2026-12-14",
+     8.39
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -4422,10 +4540,14 @@
     [
      "2026-12-13",
      4.69
+    ],
+    [
+     "2026-12-14",
+     4.69
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -4496,10 +4618,14 @@
     [
      "2026-12-13",
      19.99
+    ],
+    [
+     "2026-12-14",
+     19.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.184,
@@ -4571,10 +4697,14 @@
     [
      "2026-12-13",
      15.99
+    ],
+    [
+     "2026-12-14",
+     15.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.5,
@@ -4646,10 +4776,14 @@
     [
      "2026-12-13",
      17.99
+    ],
+    [
+     "2026-12-14",
+     17.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -4721,10 +4855,14 @@
     [
      "2026-12-13",
      3.99
+    ],
+    [
+     "2026-12-14",
+     3.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.33,
@@ -4796,10 +4934,14 @@
     [
      "2026-12-13",
      4.49
+    ],
+    [
+     "2026-12-14",
+     4.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.25,
@@ -4871,10 +5013,14 @@
     [
      "2026-12-13",
      7.59
+    ],
+    [
+     "2026-12-14",
+     7.59
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.2,
@@ -4946,10 +5092,14 @@
     [
      "2026-12-13",
      9.99
+    ],
+    [
+     "2026-12-14",
+     9.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.12,
@@ -5021,10 +5171,14 @@
     [
      "2026-12-13",
      5.99
+    ],
+    [
+     "2026-12-14",
+     5.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -5096,10 +5250,14 @@
     [
      "2026-12-13",
      6.99
+    ],
+    [
+     "2026-12-14",
+     6.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -5171,10 +5329,14 @@
     [
      "2026-12-13",
      9.29
+    ],
+    [
+     "2026-12-14",
+     9.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.6,
@@ -5246,10 +5408,14 @@
     [
      "2026-12-13",
      4.49
+    ],
+    [
+     "2026-12-14",
+     4.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -5321,10 +5487,14 @@
     [
      "2026-12-13",
      2.49
+    ],
+    [
+     "2026-12-14",
+     2.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.75,
@@ -5396,10 +5566,14 @@
     [
      "2026-12-13",
      4.35
+    ],
+    [
+     "2026-12-14",
+     4.35
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -5471,10 +5645,14 @@
     [
      "2026-12-13",
      8.39
+    ],
+    [
+     "2026-12-14",
+     8.39
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -5545,10 +5723,14 @@
     [
      "2026-12-13",
      8.59
+    ],
+    [
+     "2026-12-14",
+     8.59
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.9,
@@ -5620,10 +5802,14 @@
     [
      "2026-12-13",
      13.99
+    ],
+    [
+     "2026-12-14",
+     13.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -5788,10 +5974,14 @@
     [
      "2026-12-13",
      6.49
+    ],
+    [
+     "2026-12-14",
+     6.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -5859,10 +6049,14 @@
     [
      "2026-12-13",
      7.39
+    ],
+    [
+     "2026-12-14",
+     7.39
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.5,
@@ -5930,10 +6124,14 @@
     [
      "2026-12-13",
      5.89
+    ],
+    [
+     "2026-12-14",
+     5.89
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.25,
@@ -6001,10 +6199,14 @@
     [
      "2026-12-13",
      5.29
+    ],
+    [
+     "2026-12-14",
+     5.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.3,
@@ -6072,10 +6274,14 @@
     [
      "2026-12-13",
      4.49
+    ],
+    [
+     "2026-12-14",
+     4.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -6143,10 +6349,14 @@
     [
      "2026-12-13",
      4.29
+    ],
+    [
+     "2026-12-14",
+     4.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -6214,10 +6424,14 @@
     [
      "2026-12-13",
      3.49
+    ],
+    [
+     "2026-12-14",
+     3.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -6285,10 +6499,14 @@
     [
      "2026-12-13",
      2.79
+    ],
+    [
+     "2026-12-14",
+     2.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.2,
@@ -6356,10 +6574,14 @@
     [
      "2026-12-13",
      3.29
+    ],
+    [
+     "2026-12-14",
+     3.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -6427,10 +6649,14 @@
     [
      "2026-12-13",
      5.99
+    ],
+    [
+     "2026-12-14",
+     5.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -6498,10 +6724,14 @@
     [
      "2026-12-13",
      2.99
+    ],
+    [
+     "2026-12-14",
+     2.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.2,
@@ -6569,10 +6799,14 @@
     [
      "2026-12-13",
      3.19
+    ],
+    [
+     "2026-12-14",
+     3.19
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.2,
@@ -6639,10 +6873,14 @@
     [
      "2026-12-13",
      11.99
+    ],
+    [
+     "2026-12-14",
+     11.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.3,
@@ -6710,10 +6948,14 @@
     [
      "2026-12-13",
      4.29
+    ],
+    [
+     "2026-12-14",
+     4.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.33,
@@ -6781,10 +7023,14 @@
     [
      "2026-12-13",
      11.99
+    ],
+    [
+     "2026-12-14",
+     11.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -6852,10 +7098,14 @@
     [
      "2026-12-13",
      11.39
+    ],
+    [
+     "2026-12-14",
+     11.39
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -6923,10 +7173,14 @@
     [
      "2026-12-13",
      13.99
+    ],
+    [
+     "2026-12-14",
+     13.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.5,
@@ -6993,10 +7247,14 @@
     [
      "2026-12-13",
      25.99
+    ],
+    [
+     "2026-12-14",
+     25.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.63,
@@ -7063,10 +7321,14 @@
     [
      "2026-12-13",
      24.99
+    ],
+    [
+     "2026-12-14",
+     24.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.6,
@@ -7134,10 +7396,14 @@
     [
      "2026-12-13",
      14.79
+    ],
+    [
+     "2026-12-14",
+     14.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.55,
@@ -7205,10 +7471,14 @@
     [
      "2026-12-13",
      16.59
+    ],
+    [
+     "2026-12-14",
+     16.59
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.6,
@@ -7276,10 +7546,14 @@
     [
      "2026-12-13",
      6.99
+    ],
+    [
+     "2026-12-14",
+     6.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.1,
@@ -7347,15 +7621,19 @@
     [
      "2026-12-13",
      14.79
+    ],
+    [
+     "2026-12-14",
+     14.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
-    "cena_za": 29.58,
+    "cena_za": 28.98,
     "j_za": "zł/kg"
    }
   },
@@ -7418,10 +7696,14 @@
     [
      "2026-12-13",
      6.49
+    ],
+    [
+     "2026-12-14",
+     6.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.095,
@@ -7489,10 +7771,14 @@
     [
      "2026-12-13",
      3.09
+    ],
+    [
+     "2026-12-14",
+     3.09
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.155,
@@ -7560,10 +7846,14 @@
     [
      "2026-12-13",
      7.99
+    ],
+    [
+     "2026-12-14",
+     7.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.1,
@@ -7631,10 +7921,14 @@
     [
      "2026-12-13",
      7.99
+    ],
+    [
+     "2026-12-14",
+     7.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.1,
@@ -7702,10 +7996,14 @@
     [
      "2026-12-13",
      7.49
+    ],
+    [
+     "2026-12-14",
+     7.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.17,
@@ -7772,10 +8070,14 @@
     [
      "2026-12-13",
      11.09
+    ],
+    [
+     "2026-12-14",
+     11.09
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.1,
@@ -7843,10 +8145,14 @@
     [
      "2026-12-13",
      9.29
+    ],
+    [
+     "2026-12-14",
+     9.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.17,
@@ -7913,10 +8219,14 @@
     [
      "2026-12-13",
      6.89
+    ],
+    [
+     "2026-12-14",
+     6.89
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.11,
@@ -7974,9 +8284,9 @@
      6.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-10",
-   "bledy": 3,
+   "bledy": 4,
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -8011,10 +8321,14 @@
     [
      "2026-12-13",
      7.99
+    ],
+    [
+     "2026-12-14",
+     7.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.8,
@@ -8076,9 +8390,9 @@
      5.89
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-11",
-   "bledy": 2,
+   "bledy": 3,
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
@@ -8145,10 +8459,14 @@
     [
      "2026-12-13",
      7.99
+    ],
+    [
+     "2026-12-14",
+     7.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -8216,10 +8534,14 @@
     [
      "2026-12-13",
      16.89
+    ],
+    [
+     "2026-12-14",
+     16.89
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.6,
@@ -8287,10 +8609,14 @@
     [
      "2026-12-13",
      9.99
+    ],
+    [
+     "2026-12-14",
+     9.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.5,
@@ -8358,10 +8684,14 @@
     [
      "2026-12-13",
      7.49
+    ],
+    [
+     "2026-12-14",
+     7.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.6,
@@ -8429,10 +8759,14 @@
     [
      "2026-12-13",
      11.89
+    ],
+    [
+     "2026-12-14",
+     11.89
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.6,
@@ -8499,10 +8833,14 @@
     [
      "2026-12-13",
      5.69
+    ],
+    [
+     "2026-12-14",
+     5.69
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 2.4,
@@ -8570,10 +8908,14 @@
     [
      "2026-12-13",
      1.99
+    ],
+    [
+     "2026-12-14",
+     1.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -8641,10 +8983,14 @@
     [
      "2026-12-13",
      5.99
+    ],
+    [
+     "2026-12-14",
+     5.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.3,
@@ -8712,10 +9058,14 @@
     [
      "2026-12-13",
      7.99
+    ],
+    [
+     "2026-12-14",
+     7.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.5,
@@ -8782,10 +9132,14 @@
     [
      "2026-12-13",
      5.69
+    ],
+    [
+     "2026-12-14",
+     5.69
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -8853,10 +9207,14 @@
     [
      "2026-12-13",
      6.49
+    ],
+    [
+     "2026-12-14",
+     6.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -8923,10 +9281,14 @@
     [
      "2026-12-13",
      3.79
+    ],
+    [
+     "2026-12-14",
+     3.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -8993,10 +9355,14 @@
     [
      "2026-12-13",
      4.29
+    ],
+    [
+     "2026-12-14",
+     4.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -9064,15 +9430,19 @@
     [
      "2026-12-13",
      11.99
+    ],
+    [
+     "2026-12-14",
+     12.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
-    "cena_za": 23.98,
+    "cena_za": 25.98,
     "j_za": "zł/kg"
    }
   },
@@ -9134,10 +9504,14 @@
     [
      "2026-12-13",
      4.79
+    ],
+    [
+     "2026-12-14",
+     4.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -9204,10 +9578,14 @@
     [
      "2026-12-13",
      2.99
+    ],
+    [
+     "2026-12-14",
+     2.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -9275,10 +9653,14 @@
     [
      "2026-12-13",
      5.19
+    ],
+    [
+     "2026-12-14",
+     5.19
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -9345,10 +9727,14 @@
     [
      "2026-12-13",
      7.79
+    ],
+    [
+     "2026-12-14",
+     7.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -9415,10 +9801,14 @@
     [
      "2026-12-13",
      3.99
+    ],
+    [
+     "2026-12-14",
+     3.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -9485,10 +9875,14 @@
     [
      "2026-12-13",
      31.99
+    ],
+    [
+     "2026-12-14",
+     31.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.5,
@@ -9556,10 +9950,14 @@
     [
      "2026-12-13",
      4.59
+    ],
+    [
+     "2026-12-14",
+     4.59
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.25,
@@ -9627,10 +10025,14 @@
     [
      "2026-12-13",
      8.99
+    ],
+    [
+     "2026-12-14",
+     8.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -9697,10 +10099,14 @@
     [
      "2026-12-13",
      2.99
+    ],
+    [
+     "2026-12-14",
+     2.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.2,
@@ -9767,10 +10173,14 @@
     [
      "2026-12-13",
      23.99
+    ],
+    [
+     "2026-12-14",
+     23.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.5,
@@ -9837,10 +10247,14 @@
     [
      "2026-12-13",
      1.29
+    ],
+    [
+     "2026-12-14",
+     1.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.02,
@@ -9907,10 +10321,14 @@
     [
      "2026-12-13",
      6.99
+    ],
+    [
+     "2026-12-14",
+     6.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.48,
@@ -9977,15 +10395,19 @@
     [
      "2026-12-13",
      7.49
+    ],
+    [
+     "2026-12-14",
+     9.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
     "j": "l",
-    "cena_za": 18.72,
+    "cena_za": 23.72,
     "j_za": "zł/l"
    }
   },
@@ -10047,10 +10469,14 @@
     [
      "2026-12-13",
      3.99
+    ],
+    [
+     "2026-12-14",
+     3.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.185,
@@ -10117,10 +10543,14 @@
     [
      "2026-12-13",
      4.99
+    ],
+    [
+     "2026-12-14",
+     4.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -10187,10 +10617,14 @@
     [
      "2026-12-13",
      4.09
+    ],
+    [
+     "2026-12-14",
+     4.09
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.06,
@@ -10257,10 +10691,14 @@
     [
      "2026-12-13",
      1.79
+    ],
+    [
+     "2026-12-14",
+     1.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.007,
@@ -10328,10 +10766,14 @@
     [
      "2026-12-13",
      5.99
+    ],
+    [
+     "2026-12-14",
+     5.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.09,
@@ -10399,10 +10841,14 @@
     [
      "2026-12-13",
      6.99
+    ],
+    [
+     "2026-12-14",
+     6.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.09,
@@ -10470,10 +10916,14 @@
     [
      "2026-12-13",
      5.09
+    ],
+    [
+     "2026-12-14",
+     5.09
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.18,
@@ -10543,7 +10993,7 @@
      5.59
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-13",
    "bledy": 0,
    "opak": {
@@ -10612,10 +11062,14 @@
     [
      "2026-12-13",
      5.59
+    ],
+    [
+     "2026-12-14",
+     5.59
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.15,
@@ -10683,10 +11137,14 @@
     [
      "2026-12-13",
      2.19
+    ],
+    [
+     "2026-12-14",
+     2.19
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.04,
@@ -10754,15 +11212,19 @@
     [
      "2026-12-13",
      4.79
+    ],
+    [
+     "2026-12-14",
+     5.19
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.09,
     "j": "kg",
-    "cena_za": 53.22,
+    "cena_za": 57.67,
     "j_za": "zł/kg"
    }
   },
@@ -10825,10 +11287,14 @@
     [
      "2026-12-13",
      4.79
+    ],
+    [
+     "2026-12-14",
+     4.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.039,
@@ -10896,10 +11362,14 @@
     [
      "2026-12-13",
      8.99
+    ],
+    [
+     "2026-12-14",
+     8.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.5,
@@ -10967,10 +11437,14 @@
     [
      "2026-12-13",
      7.99
+    ],
+    [
+     "2026-12-14",
+     7.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -11038,10 +11512,14 @@
     [
      "2026-12-13",
      8.99
+    ],
+    [
+     "2026-12-14",
+     8.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -11109,10 +11587,14 @@
     [
      "2026-12-13",
      17.94
+    ],
+    [
+     "2026-12-14",
+     17.94
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 9.0,
@@ -11180,10 +11662,14 @@
     [
      "2026-12-13",
      7.99
+    ],
+    [
+     "2026-12-14",
+     7.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -11214,15 +11700,19 @@
     [
      "2026-12-13",
      37.99
+    ],
+    [
+     "2026-12-14",
+     41.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.2,
     "j": "kg",
-    "cena_za": 189.95,
+    "cena_za": 209.95,
     "j_za": "zł/kg"
    }
   },
@@ -11284,10 +11774,14 @@
     [
      "2026-12-13",
      37.99
+    ],
+    [
+     "2026-12-14",
+     37.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.2,
@@ -11354,10 +11848,14 @@
     [
      "2026-12-13",
      24.99
+    ],
+    [
+     "2026-12-14",
+     24.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.25,
@@ -11426,7 +11924,7 @@
      76.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
    "ostatni_ok": "2026-12-13",
    "bledy": 0,
    "opak": {
@@ -11494,15 +11992,19 @@
     [
      "2026-12-13",
      5.99
+    ],
+    [
+     "2026-12-14",
+     7.19
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.035,
     "j": "kg",
-    "cena_za": 171.14,
+    "cena_za": 205.43,
     "j_za": "zł/kg"
    }
   },
@@ -11564,10 +12066,14 @@
     [
      "2026-12-13",
      15.99
+    ],
+    [
+     "2026-12-14",
+     15.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.15,
@@ -11635,10 +12141,14 @@
     [
      "2026-12-13",
      9.69
+    ],
+    [
+     "2026-12-14",
+     9.69
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.45,
@@ -11706,10 +12216,14 @@
     [
      "2026-12-13",
      12.69
+    ],
+    [
+     "2026-12-14",
+     12.69
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.45,
@@ -11777,10 +12291,14 @@
     [
      "2026-12-13",
      8.99
+    ],
+    [
+     "2026-12-14",
+     8.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.45,
@@ -11848,10 +12366,14 @@
     [
      "2026-12-13",
      8.49
+    ],
+    [
+     "2026-12-14",
+     8.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.45,
@@ -11918,10 +12440,14 @@
     [
      "2026-12-13",
      12.99
+    ],
+    [
+     "2026-12-14",
+     12.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.41,
@@ -11988,10 +12514,14 @@
     [
      "2026-12-13",
      14.29
+    ],
+    [
+     "2026-12-14",
+     14.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.3,
@@ -12058,10 +12588,14 @@
     [
      "2026-12-13",
      8.49
+    ],
+    [
+     "2026-12-14",
+     8.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.45,
@@ -12128,10 +12662,14 @@
     [
      "2026-12-13",
      34.99
+    ],
+    [
+     "2026-12-14",
+     34.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.1,
@@ -12198,10 +12736,14 @@
     [
      "2026-12-13",
      69.99
+    ],
+    [
+     "2026-12-14",
+     69.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 4.55,
@@ -12268,10 +12810,14 @@
     [
      "2026-12-13",
      22.89
+    ],
+    [
+     "2026-12-14",
+     22.89
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.1,
@@ -12338,10 +12884,14 @@
     [
      "2026-12-13",
      74.49
+    ],
+    [
+     "2026-12-14",
+     74.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -12408,15 +12958,19 @@
     [
      "2026-12-13",
      12.99
+    ],
+    [
+     "2026-12-14",
+     16.19
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
     "j": "l",
-    "cena_za": 12.99,
+    "cena_za": 16.19,
     "j_za": "zł/l"
    }
   },
@@ -12478,10 +13032,14 @@
     [
      "2026-12-13",
      13.49
+    ],
+    [
+     "2026-12-14",
+     13.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -12548,10 +13106,14 @@
     [
      "2026-12-13",
      7.39
+    ],
+    [
+     "2026-12-14",
+     7.39
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -12618,10 +13180,14 @@
     [
      "2026-12-13",
      8.29
+    ],
+    [
+     "2026-12-14",
+     8.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -12689,10 +13255,14 @@
     [
      "2026-12-13",
      9.99
+    ],
+    [
+     "2026-12-14",
+     9.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -12759,10 +13329,14 @@
     [
      "2026-12-13",
      8.99
+    ],
+    [
+     "2026-12-14",
+     8.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.075,
@@ -12829,10 +13403,14 @@
     [
      "2026-12-13",
      9.79
+    ],
+    [
+     "2026-12-14",
+     9.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.075,
@@ -12899,15 +13477,19 @@
     [
      "2026-12-13",
      6.99
+    ],
+    [
+     "2026-12-14",
+     6.59
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.9,
     "j": "l",
-    "cena_za": 7.77,
+    "cena_za": 7.32,
     "j_za": "zł/l"
    }
   },
@@ -12969,10 +13551,14 @@
     [
      "2026-12-13",
      15.79
+    ],
+    [
+     "2026-12-14",
+     15.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.4,
@@ -13039,15 +13625,19 @@
     [
      "2026-12-13",
      21.99
+    ],
+    [
+     "2026-12-14",
+     23.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.75,
     "j": "l",
-    "cena_za": 29.32,
+    "cena_za": 31.99,
     "j_za": "zł/l"
    }
   },
@@ -13109,10 +13699,14 @@
     [
      "2026-12-13",
      15.99
+    ],
+    [
+     "2026-12-14",
+     15.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.15,
@@ -13179,10 +13773,14 @@
     [
      "2026-12-13",
      5.29
+    ],
+    [
+     "2026-12-14",
+     5.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -13249,15 +13847,19 @@
     [
      "2026-12-13",
      7.29
+    ],
+    [
+     "2026-12-14",
+     7.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
     "j": "szt.",
-    "cena_za": 7.29,
+    "cena_za": 7.99,
     "j_za": "zł/szt."
    }
   },
@@ -13320,10 +13922,14 @@
     [
      "2026-12-13",
      107.99
+    ],
+    [
+     "2026-12-14",
+     107.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 1.0,
@@ -13391,10 +13997,14 @@
     [
      "2026-12-13",
      57.99
+    ],
+    [
+     "2026-12-14",
+     57.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 28.0,
@@ -13462,15 +14072,19 @@
     [
      "2026-12-13",
      15.99
+    ],
+    [
+     "2026-12-14",
+     15.89
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 60.0,
     "j": "szt.",
-    "cena_za": 0.27,
+    "cena_za": 0.26,
     "j_za": "zł/szt."
    }
   },
@@ -13533,10 +14147,14 @@
     [
      "2026-12-13",
      77.49
+    ],
+    [
+     "2026-12-14",
+     77.49
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.8,
@@ -13604,10 +14222,14 @@
     [
      "2026-12-13",
      49.99
+    ],
+    [
+     "2026-12-14",
+     49.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.65,
@@ -13675,10 +14297,14 @@
     [
      "2026-12-13",
      13.79
+    ],
+    [
+     "2026-12-14",
+     13.79
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.23,
@@ -13745,10 +14371,14 @@
     [
      "2026-12-13",
      47.99
+    ],
+    [
+     "2026-12-14",
+     47.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 2.7,
@@ -13815,10 +14445,14 @@
     [
      "2026-12-13",
      24.99
+    ],
+    [
+     "2026-12-14",
+     24.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.8,
@@ -13886,10 +14520,14 @@
     [
      "2026-12-13",
      11.99
+    ],
+    [
+     "2026-12-14",
+     11.99
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.34,
@@ -13957,10 +14595,14 @@
     [
      "2026-12-13",
      4.69
+    ],
+    [
+     "2026-12-14",
+     4.69
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 0.085,
@@ -14027,10 +14669,14 @@
     [
      "2026-12-13",
      18.29
+    ],
+    [
+     "2026-12-14",
+     18.29
     ]
    ],
-   "ostatnia_proba": "2026-12-13",
-   "ostatni_ok": "2026-12-13",
+   "ostatnia_proba": "2026-12-14",
+   "ostatni_ok": "2026-12-14",
    "bledy": 0,
    "opak": {
     "ilosc": 5.0,
