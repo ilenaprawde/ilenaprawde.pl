@@ -954,6 +954,8 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .dm-lista li>a{font-weight:600;color:var(--tekst)}
 .dm-akcje{display:flex;align-items:center;gap:12px}.dm-akcje a{color:var(--akc);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 .dm-akcje .kopiuj{padding:8px 12px;font-size:14px}
+.dm-filtr{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.dm-filtr button{min-height:40px;padding:6px 12px;border:1px solid var(--linia);border-radius:999px;background:transparent;color:var(--tekst);font:inherit;font-size:14px;cursor:pointer}.dm-filtr button[aria-pressed=true]{background:var(--akc);border-color:var(--akc);color:#fff;font-weight:700}
+.dm-pod{flex-basis:100%;border:1px dashed var(--linia);border-radius:12px;padding:2px;max-width:660px;box-sizing:border-box}.dm-pod iframe{display:block}
 .osadz{background:transparent}
 .os-in{max-width:640px;margin:0 auto;padding:4px;display:flex;flex-direction:column;gap:10px}
 .osadz .card{padding:18px 16px}.osadz h1{font-size:clamp(20px,5.5vw,26px);margin:0 0 6px}

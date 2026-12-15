@@ -212,6 +212,18 @@ function przykladMedia(I, SEZ, dzis) {
   return { glowny, reszta: ids.slice(1, 5).map(ok), sezon: sez.length ? String(zr.tytul_pasek || zr.tytul || '').split(':')[0].trim() : '', temat: id => TEMAT_MEDIA[id] || null };
 }
 
+// N331: filtr „Temat Twojej strony” (kategorie z KATEGORIE) + „Podgląd” rozwijany na miejscu (ramka /osadz/<id>/ wczytuje się dopiero po kliknięciu;
+// bez JavaScriptu filtr jest ukryty, a „Podgląd” otwiera stronę /osadz/<id>/). Wysokość ramki – ten sam komunikat co u redakcji (WYSOKOSC_JS).
+const FILTR_JS = `<script>(function(){var f=document.getElementById('dm-filtr');if(!f)return;f.hidden=false;var K=document.querySelectorAll('.dm-kat');
+f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-kat');
+f.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+K.forEach(function(d){var t=!k||d.getAttribute('data-kat')===k;d.hidden=!t;d.open=!!k&&t})});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.dm-pod-b');if(!a)return;var p=document.getElementById('pod-'+a.getAttribute('data-id'));if(!p)return;e.preventDefault();
+var otw=p.hidden;p.hidden=!otw;a.setAttribute('aria-expanded',otw?'true':'false');a.textContent=otw?'Zwiń podgląd':'Podgląd';
+if(otw&&!p.firstChild){var i=document.createElement('iframe');i.src=a.getAttribute('href');i.title='Podgląd kalkulatora';i.setAttribute('data-pod',a.getAttribute('data-id'));i.style.cssText='width:100%;height:640px;border:0';p.appendChild(i)}});
+addEventListener('message',function(e){var d=e.data;if(e.origin!==location.origin||!d||d.ilenaprawde!=='wysokosc'||!/^[a-z0-9-]+$/.test(d.id))return;
+var i=document.querySelector('iframe[data-pod="'+d.id+'"]');if(i)i.style.height=d.h+'px'})})()</script>`;
+
 function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date().toISOString().slice(0, 10), CD }) {
   const L = I.KALK.filter(c => !c.bezListy), n = L.length;
   const tytul = 'Darmowy kalkulator kosztów na Twoją stronę';
@@ -252,11 +264,14 @@ ${pasuje}
 <li>Większość cen aktualizuje się sama – nie musisz nic poprawiać. <a href="${baza}/jak-liczymy/">Jak liczymy i skąd ceny →</a></li>
 </ul>
 ${skadLiczby(baza, CD && CD.reguly)}
-<h2>Lista kalkulatorów (${n})</h2>
-${grupy.map(({ k, l }) => `<details class="dm-kat"><summary>${ikona(k.ik)}<span>${esc(k.nazwa)} (${l.length})</span></summary>
+<h2 id="lista">Lista kalkulatorów (${n})</h2>
+<p class="small">Wybierz temat swojej strony. „Podgląd” pokazuje kalkulator tutaj, „Kopiuj kod” kopiuje kod do wklejenia.</p>
+<div class="dm-filtr" id="dm-filtr" role="group" aria-label="Temat Twojej strony" hidden><button type="button" aria-pressed="true" data-kat="">Wszystkie</button>${grupy.map(({ k, l }) => `<button type="button" aria-pressed="false" data-kat="${k.id}">${esc(k.nazwa)} (${l.length})</button>`).join('')}</div>
+${grupy.map(({ k, l }) => `<details class="dm-kat" data-kat="${k.id}"><summary>${ikona(k.ik)}<span>${esc(k.nazwa)} (${l.length})</span></summary>
 <ul class="dm-lista">
-${l.map(c => `<li><a href="${baza}/kalkulatory/${c.id}/">${esc(c.haslo || c.krot)}</a><span class="dm-akcje"><a href="${baza}/osadz/${c.id}/">Podgląd</a><button type="button" class="kopiuj" data-kod="kod-${c.id}">Kopiuj kod</button></span><textarea id="kod-${c.id}" class="kod sr" readonly tabindex="-1" aria-hidden="true">${esc(kod(c))}</textarea></li>`).join('\n')}
+${l.map(c => `<li><a href="${baza}/kalkulatory/${c.id}/">${esc(c.haslo || c.krot)}</a><span class="dm-akcje"><a class="dm-pod-b" href="${baza}/osadz/${c.id}/" data-id="${c.id}" aria-expanded="false">Podgląd</a><button type="button" class="kopiuj" data-kod="kod-${c.id}">Kopiuj kod</button></span><textarea id="kod-${c.id}" class="kod sr" readonly tabindex="-1" aria-hidden="true">${esc(kod(c))}</textarea><div class="dm-pod" id="pod-${c.id}" hidden></div></li>`).join('\n')}
 </ul></details>`).join('\n')}
+${FILTR_JS}
 ${wigiliaMedia(I, baza)}<h2>Kontakt dla mediów</h2>
 <p>Potrzebujesz innej wersji, liczby do artykułu albo źródła ceny? Napisz: <a href="mailto:${KONTAKT}">${KONTAKT}</a>.</p>`;
   const ld = { '@context': 'https://schema.org', '@graph': [
