@@ -618,6 +618,16 @@ fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',
   RANK.uwagi.forEach(u => console.log('UWAGA: ' + u));
   // N235: każda porada ma `krotko` – założenie „dla kogo / dla ilu” w ≤ 8 słowach (obrazek „Udostępnij”, post „Porada dnia” na FB); bez niego budowa się przerywa
   { const zle = window.ILE.RANKING.filter(p => !p.krotko || String(p.krotko).trim().split(/\s+/).length > 8).map(p => `${p.id} („${p.krotko || ''}”)`); if (zle.length) throw new Error('RANKING (dane.js): brak pola krotko albo dłuższe niż 8 słów: ' + zle.join(', ')); }
+  { // N328: „Co Cię dotyczy?” – tagi porad (dla) tylko z DOTYCZY, każdy kafelek z ≥ 1 poradą, porady z jednej grupy (g) z tymi samymi tagami, grupa sumy (gs) ≥ 2 porady
+    const { RANKING: RK, DOTYCZY: DT } = window.ILE, ids = new Set(DT.map(d => d.id)), zle = [];
+    RK.forEach(p => (p.dla || []).forEach(t => { if (!ids.has(t)) zle.push(`${p.id}: nieznany tag „${t}”`); }));
+    DT.forEach(d => { if (!RK.some(p => (p.dla || []).includes(d.id))) zle.push(`kafelek „${d.t}” bez porady`); });
+    const tg = p => (p.dla || []).slice().sort().join(' '), gg = {}, gs = {};
+    RK.forEach(p => { if (p.g) { if (gg[p.g] != null && gg[p.g] !== tg(p)) zle.push(`grupa ${p.g}: różne tagi dla`); gg[p.g] = tg(p); } if (p.gs) gs[p.gs] = (gs[p.gs] || 0) + 1; });
+    Object.keys(gs).forEach(k => { if (gs[k] < 2) zle.push(`gs „${k}” ma 1 poradę`); });
+    if (DT.length < 2 || DT.length > 6) zle.push(`DOTYCZY: ${DT.length} kafelków (ma być 2–6)`);
+    if (zle.length) throw new Error('RANKING/DOTYCZY (dane.js): ' + zle.join('; '));
+  }
   { const b = N214.bezDecyzji(window.ILE); if (b.length) console.log('UWAGA: odcinki bez decyzji w rankingu oszczędności (dopisz do RANKING albo RANKING_POMIN w dane.js): #' + b.join(', #')); }
   const opubB = o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now());
   // N215: ceny dziś (dane/ceny_dzis.json z fabryki) – lista pozycji, zmiany, kalkulatory ze zmianą ceny (link „Zobacz zmiany cen”)
@@ -1141,7 +1151,8 @@ ${analityka}
     let nr = 0;
     // N277: zwarta lista – porada = JEDNA linia (numer, hasło, kwota/rok, ☆ Dodaj); szczegóły (dawna karta) pod linią po dotknięciu.
     // Bez JS szczegóły są widoczne pod linią (pełna treść w HTML – SEO); z JS zwinięte (klasa .js na <html>), otwarta najwyżej jedna (oszczednosci.js).
-    const poz = (p, wGrupie) => `<li class="rk" id="r-${p.id}" data-id="${p.id}" data-kw="${p.kw}"${p.g ? ` data-g="${p.g}"` : ''}>
+    const dlaA = p => p.dla && p.dla.length ? ` data-dla="${p.dla.join(' ')}"` : '';   // N328: „Co Cię dotyczy?”
+    const poz = (p, wGrupie) => `<li class="rk" id="r-${p.id}" data-id="${p.id}" data-kw="${p.kw}"${p.g ? ` data-g="${p.g}"` : ''}${wGrupie ? '' : dlaA(p)}>
  <div class="rk-r"><h2 class="rk-h"><button type="button" class="rk-x" aria-expanded="false" aria-controls="rd-${p.id}">${wGrupie ? '<span class="rk-n rk-n2"></span>' : `<span class="rk-n">${++nr}.</span>`}<span class="rk-t">${esc(p.t)}</span><span class="rk-kw"><b>${N214.kwota(p.kw)}</b><small>/rok</small></span><span class="rk-sz" aria-hidden="true"></span></button></h2><button type="button" class="dod" aria-pressed="false" aria-label="Dodaj do mojej listy: ${esc(p.t)}"><span class="mo-off">☆<small>Dodaj</small></span><span class="mo-on">★<small>Dodane</small></span></button></div>
  <div class="rk-d" id="rd-${p.id}">
  <p class="rk-p">Przykład: ${esc(p.prz)}</p>
@@ -1155,12 +1166,12 @@ ${analityka}
       if (!p.g) return poz(p, false);
       if (byly.has(p.g)) return '';
       byly.add(p.g);
-      return `<li class="rk-grp"><p class="rk-gh"><span class="rk-n">${++nr}.</span> Dwa sposoby na to samo – wybierz jeden:</p><ol class="rk-l2">${grupy[p.g].map(x => poz(x, true)).join('\n')}</ol></li>`;
+      return `<li class="rk-grp"${dlaA(p)}><p class="rk-gh"><span class="rk-n">${++nr}.</span> Dwa sposoby na to samo – wybierz jeden:</p><ol class="rk-l2">${grupy[p.g].map(x => poz(x, true)).join('\n')}</ol></li>`;
     }).join('\n');
     // N233: obrazek porady (obrazek.js → zPorady): pytanie kalkulatora (H1) i krótki adres /N (jak „Udostępnij” w kalkulatorze)
     const scK = id => { const e = ODCINKI.filter(o => o.id === id && !o.plan && !o.href).sort((a, b) => (a.params ? 1 : 0) - (b.params ? 1 : 0) || b.nr - a.nr)[0]; return e ? '/' + e.nr : '/kalkulatory/' + id + '/'; };
     const pytK = id => { const c = I.KALK.find(k => k.id === id); return c ? (c.h1 || c.st || c.t) : ''; };
-    const dane = JSON.stringify({ d: dzisB, p: R.map(p => ({ id: p.id, t: p.t, kw: p.kw, kr: p.krotko, g: p.g || null, k: p.k, nr: p.nr, pyt: pytK(p.k), sc: scK(p.k) })) });
+    const dane = JSON.stringify({ d: dzisB, p: R.map(p => ({ id: p.id, t: p.t, kw: p.kw, kr: p.krotko, g: p.g || null, gs: p.gs || null, k: p.k, nr: p.nr, pyt: pytK(p.k), sc: scK(p.k) })), dt: I.DOTYCZY.map(d => d.id) });
     fs.mkdirSync('dane', { recursive: true });
     const plikR = JSON.stringify({ _info: 'N214: generowane przez zbuduj.js z RANKING w dane.js (nie edytuj ręcznie). kw = zł na rok wg dzisiejszych cen w kalkulatorach.', data: dzisB, pozycje: R.map(p => ({ id: p.id, porada: p.t, zl_rok: p.kw, grupa: p.g || null, kalkulator: p.k, odcinek: p.nr, zalezy: p.zal, przyklad: p.prz, krotko: p.krotko })) }, null, 1) + '\n';
     try { if (fs.readFileSync('dane/oszczednosci.json', 'utf8') !== plikR) zapisz('dane/oszczednosci.json', plikR); } catch (e) { zapisz('dane/oszczednosci.json', plikR); }
@@ -1181,11 +1192,14 @@ ${banerPremium({ staly: ['Ranking', 'oszczędności'], baza: BAZA, menu: 'osz' }
  <p class="msg" id="mo-msg" role="status" aria-live="polite"></p>
 </div>
 <p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Wpisz swoje rachunki – sprawdzimy, gdzie przepłacasz →</a></p></section>
-<ol class="rk-lista">
+<section class="dt" id="dt" aria-labelledby="hdt" hidden><h2 class="dt-h" id="hdt">Co Cię dotyczy?</h2><div class="dt-r" role="group" aria-labelledby="hdt">${I.DOTYCZY.map(d => `<button type="button" class="dt-k" data-t="${d.id}" aria-pressed="false">${N214.ikona(d.ik, 'tik m')}${esc(d.t)}</button>`).join('')}<button type="button" class="dt-wy" id="dt-wy" hidden>✕ Wyczyść</button></div></section>
+<ol class="rk-lista" id="rk-lista">
 ${lista}
 </ol>
+<p class="dt-poz" id="dt-poz" hidden><button type="button" class="filtr" id="dt-pok" aria-expanded="false" aria-controls="rk-reszta">Pokaż pozostałe (<span id="dt-n">0</span>)</button></p>
+<ol class="rk-lista" id="rk-reszta" hidden></ol>
 <div class="rk-bar" id="rk-bar" hidden><span>Twoja lista: <b id="rk-bd">0&nbsp;zł</b> rocznie</span> <a href="#moje">↑ Zobacz</a></div>
-<section class="card"><p class="pyt rk-st">Kwoty liczymy wzorami z kalkulatorów, na przykładach z filmów i dzisiejszych cenach (${dataPL(Date.now()).split('-').reverse().join('.')}). Twoja kwota zależy od Twoich liczb – sprawdź w kalkulatorze. Z dwóch sposobów na to samo liczy się jeden. To nie jest porada finansowa.</p></section>
+<section class="card"><p class="pyt rk-st">Kwoty liczymy wzorami z kalkulatorów, na przykładach z filmów i dzisiejszych cenach (${dataPL(Date.now()).split('-').reverse().join('.')}). Twoja kwota zależy od Twoich liczb – sprawdź w kalkulatorze. W sumie nie liczymy dwa razy tego samego: z dwóch sposobów na to samo liczy się jeden, z Wigilii w domu i całego karpia – jedno. To nie jest porada finansowa.</p></section>
 ${stopkaN}
 </main>
 <script type="application/json" id="rk-dane">${dane.replace(/</g, '\\u003c')}</script>

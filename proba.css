@@ -1064,3 +1064,18 @@ html:not(.js) .ix-b{cursor:default}
 .gl-ok-n small{flex:none;font-size:13px;color:var(--mut)}
 .gl-ok-z{display:block}.gl-ok-z b{color:var(--zielony);white-space:nowrap}
 .gl-ok-d{display:block;font-size:13px;color:var(--mut)}
+/* ---------- N328: /oszczednosci/ – „Co Cię dotyczy?” (jeden niski wiersz kafelków nad rankingiem; przewijany w bok na telefonie) ---------- */
+.rkpage .dt{display:flex;align-items:center;gap:8px;margin:12px -8px 8px;padding:0 0 0 8px}
+.rkpage .dt[hidden]{display:none}
+.rkpage .dt-h{flex:none;margin:0;font-size:14px;font-weight:800;line-height:1.15;max-width:5.6em}
+.dt-r{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:2px 8px 4px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dt-r::-webkit-scrollbar{display:none}
+.dt-k{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;background:#fff;color:var(--tekst);border:2px solid var(--linia);border-radius:999px;cursor:pointer}
+.dt-k .tik{width:17px;height:17px;flex:none}
+.dt-k[aria-pressed=true]{background:#FFE04A;border-color:#E0A800;color:#0F1115}
+.dt-k:focus-visible,.dt-wy:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+.dt-wy{flex:none;min-height:40px;padding:6px 10px;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;background:transparent;color:var(--czerwony);border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dt-wy[hidden]{display:none}
+.rkpage .rk.dt-on,.rkpage .rk-grp.dt-on{background:#FFFDF2}
+.dt-poz{margin:10px 0 8px;text-align:center}.dt-poz[hidden]{display:none}
+.rkpage #rk-reszta{margin-top:0}.rkpage #rk-reszta[hidden]{display:none}
