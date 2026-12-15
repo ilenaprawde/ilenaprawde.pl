@@ -682,6 +682,7 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
 <main class="col nad">
 <section class="card hero" aria-labelledby="h1">
  <div class="dzial">${ikona(c.cat, c.id)}${okruszki([['Kalkulatory', '/kalkulatory/'], [katDla(c).nazwa, katUrl(katDla(c))], [c.krot]], BAZA)}</div>
+ <button type="button" class="ul-gw" id="ul-gw" aria-pressed="false" hidden><span class="ul-z" aria-hidden="true">☆</span><span class="ul-t">Do ulubionych</span></button>
  <h1 id="h1">${esc(c.h1 || c.st || c.t)}</h1>
  <p class="pyt">${esc(c.i)}</p>
  ${ktagHtml(c)}
@@ -728,6 +729,7 @@ ${stopkaN}
 <script src="/nowy.js?v=${VN.js}"></script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/app.js?v=${VER.app}"></script>
+<script src="/ulubione.js?v=${V('ulubione.js')}"></script>
 ${SI.KOPIUJ}
 ${analityka}
 </body>
@@ -846,6 +848,14 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
   { let st = null; try { st = fs.readFileSync('szukaj_indeks.js', 'utf8'); } catch (e) {} if (st !== SZ_TXT) zapisz('szukaj_indeks.js', SZ_TXT); }
   const SZ_HTML = `<form class="card szukaj" id="szf" role="search" action="${BAZA}/kalkulatory/" method="get"><label class="sz-l" for="q">${N214.ikona('search', 'tik')}Czego szukasz?</label><input id="q" name="q" type="search" placeholder="np. prąd, Netflix, paczka" autocomplete="off" enterkeyhint="search"><div class="sz-w" id="szw" aria-live="polite" hidden></div></form>`;
   const SZ_SKRYPTY = `<script src="/szukaj_indeks.js?v=${V('szukaj_indeks.js')}" defer></script>\n<script src="/szukaj.js?v=${VER.sz}" defer></script>`;
+  // N329 (decyzja Pawła 15.12.2026): „Ulubione” i „Ostatnio używane” bez konta – logika i zasady zapisu w ulubione.js (zapis tylko po kliknięciu,
+  // same identyfikatory kalkulatorów, nigdy kwoty). Wiersz „Twoje kalkulatory”: /kalkulatory/ zawsze (z „Pamiętaj ostatnie”), główna tylko gdy coś zapisane.
+  // Opakowanie .ul-w ma data-poza-szukaniem (chowa się przy wyszukiwaniu), a sama sekcja #ul ma własne hidden (pokazuje ją ulubione.js).
+  const UL_NAZWY = (() => { const S = (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')).nazwy || {}; } catch (e) { return {}; } })();
+    const o = {}; KALK.filter(c => !c.bezListy).forEach(c => { o[c.id] = [S[c.id] || c.krot.split(':')[0].replace(/\s*\b20\d\d\b/, '').trim(), DZ[c.cat]]; }); return o; })();
+  const UL_SKRYPT = `<script src="/ulubione.js?v=${V('ulubione.js')}" defer></script>`;
+  const ulPasek = zawsze => `<div class="ul-w" data-poza-szukaniem><section class="card ul-pasek" id="ul" aria-labelledby="hul"${zawsze ? ' data-zawsze="1"' : ''} hidden><h2 id="hul">Twoje kalkulatory</h2><p class="ul-i" id="ul-i" hidden></p><div class="ul-g" id="ul-g" hidden></div>${zawsze ? '<button type="button" class="ul-zg" id="ul-zg" hidden>Pamiętaj ostatnie</button>' : ''}<button type="button" class="ul-wy" id="ul-wy" hidden>✕ Wyczyść</button></section></div>
+<script type="application/json" id="ul-dane">${JSON.stringify(UL_NAZWY).replace(/</g, '\\u003c')}</script>`;
   // N251: /kalkulatory/ = po 3 kafelki na kategorię + „Wszystkie: <Kategoria> (N) →” (pełna lista = TYLKO strona kategorii – N234; Google: bez
   // dwóch prawie takich samych stron). Kolejność wyboru: (1) kalkulatory sezonowe w trwającym sezonie (dane/sezon.json: sezony.<RRRR-MM|MM>
   // + trwające okresy), (2) wejścia z 30 dni (dane/wejscia_30d.json {id: liczba} – opcjonalny; dziś go nie ma), (3) stała kolejność
@@ -952,6 +962,7 @@ ${banerPremium({ baza: BAZA })}
 <main class="col nad szeroka">
 ${SZ_HTML}
 ${sezonHtml}
+${ulPasek(false)}
 ${zmianyHtml}
 ${okazjeHtml}
 <section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kalkulatory</h2>${listaKatGlowna()}</section>
@@ -962,6 +973,7 @@ ${stopkaN}
 var t=Date.now(),top=K.filter(function(o){return Date.parse(o.pa)<=t}).sort(function(a,b){return b.nr-a.nr}).slice(0,3);
 if(!top.length||w.querySelector('a[data-nr="'+top[0].nr+'"]'))return;w.innerHTML=top.map(function(o){return o.h}).join('')})()</script>
 ${SZ_SKRYPTY}
+${UL_SKRYPT}
 ${analityka}
 </body>
 </html>
@@ -982,6 +994,7 @@ ${banerPremium({ staly: ['Wszystkie', 'kalkulatory'], baza: BAZA, menu: 'kalk' }
 <main class="col nad szeroka">
 ${SZ_HTML}
 <section class="card rk-glowa" aria-labelledby="h1" data-poza-szukaniem>${okruszki([['Kalkulatory']], BAZA)}<h1 id="h1">Co chcesz <mark>sprawdzić</mark>?</h1><p class="pyt">${ileKalk(n)} w ${KATEGORIE.length} kategoriach. Wpisz, czego szukasz, albo wybierz kategorię.</p></section>
+${ulPasek(true)}
 <div class="dzialy" data-poza-szukaniem>
 ${listaKategorii()}
 </div>
@@ -989,6 +1002,7 @@ ${FORMULARZ}
 ${stopkaN}
 </main>
 ${SZ_SKRYPTY}
+${UL_SKRYPT}
 ${analityka}
 </body>
 </html>

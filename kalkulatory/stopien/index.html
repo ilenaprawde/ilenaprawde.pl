@@ -30,7 +30,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=fd3577e7">
+<link rel="stylesheet" href="/proba.css?v=8db72601">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="stopien" data-baza="" class="dz-dom">
@@ -58,6 +58,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
 <main class="col nad">
 <section class="card hero" aria-labelledby="h1">
  <div class="dzial"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5"/><path d="M8 9l4 0"/><path d="M16 9l6 0"/></svg><nav class="okr" aria-label="Jesteś tutaj"><a href="/">Start</a> › <a href="/kalkulatory/">Kalkulatory</a> › <a href="/kategoria/ogrzewanie-i-dom/">Ogrzewanie i dom</a> › <span aria-current="page">1°C mniej w domu</span></nav></div>
+ <button type="button" class="ul-gw" id="ul-gw" aria-pressed="false" hidden><span class="ul-z" aria-hidden="true">☆</span><span class="ul-t">Do ulubionych</span></button>
  <h1 id="h1">1 stopień mniej: ile taniej za ogrzewanie?</h1>
  <p class="pyt">Ile oszczędzisz przez sezon, gdy obniżysz temperaturę w domu?</p>
  <p class="ktag" id="ktag" data-sig="15y"><a class="ytl" href="https://youtube.com/shorts/e1-Py2yQLH0" target="_blank" rel="noopener" aria-label="Odcinek #15 na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #15</span></a></p>
@@ -131,6 +132,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 <script src="/nowy.js?v=1ca9b3ab"></script>
 <script src="/obrazek.js?v=1f9678fe"></script>
 <script src="/app.js?v=0c3c917e"></script>
+<script src="/ulubione.js?v=a90cac22"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;
 function ok(){var s=b.textContent;b.textContent='Skopiowano ✓';setTimeout(function(){b.textContent=s},2500)}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,function(){t.select()});else{t.select();try{document.execCommand('copy');ok()}catch(x){}}})</script>

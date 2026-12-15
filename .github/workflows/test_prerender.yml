@@ -39,6 +39,8 @@ jobs:
       - run: node test_obrazek.js
       # N328: /oszczednosci/ – „Co Cię dotyczy?” (kafelki nad rankingiem, zapis tylko po kliknięciu) i suma „Moja lista” bez podwójnego liczenia
       - run: node test_dotyczy.js
+      # N329: „Ulubione” i „Ostatnio używane” kalkulatory – zapis tylko po kliknięciu, same identyfikatory (bez kwot), max 4 ostatnie, „Wyczyść”
+      - run: node test_ulubione.js
       # N234: porządek strony – każda strona w dziale (mapa_strony.json), menu i stopka takie same wszędzie, okruszki, bez sierot i martwych linków,
       # na głównej każdy link raz, zamiary „gdzie kliknę?” w ≤ 2 kliknięciach; N234b: pierwszy ekran telefonu 375 × 667 (Playwright – po npm install wyżej)
       - run: node test_porzadek.js --tabela

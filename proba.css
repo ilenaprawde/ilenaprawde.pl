@@ -1079,3 +1079,36 @@ html:not(.js) .ix-b{cursor:default}
 .rkpage .rk.dt-on,.rkpage .rk-grp.dt-on{background:#FFFDF2}
 .dt-poz{margin:10px 0 8px;text-align:center}.dt-poz[hidden]{display:none}
 .rkpage #rk-reszta{margin-top:0}.rkpage #rk-reszta[hidden]{display:none}
+/* N329: „Ulubione” i „Ostatnio używane” bez konta (ulubione.js). Gwiazdka w prawym górnym rogu karty kalkulatora – poza przepływem,
+   żeby nie przesuwać wyniku w dół (pierwszy ekran telefonu, test_prostota --ekran); na telefonie sama gwiazdka (napis dla czytników). */
+.hero{position:relative}
+.ul-gw{position:absolute;top:10px;right:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:4px 10px;border:1px solid var(--linia);border-radius:999px;background:#fff;color:var(--mut);font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1}
+.ul-gw[hidden]{display:none}
+.ul-gw .ul-z{font-size:18px;color:var(--akc)}
+.ul-gw[aria-pressed=true]{border-color:var(--akc);color:var(--akc);background:var(--akc-tlo)}
+.ul-gw:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+@media(max-width:639px){
+ .ul-gw{top:6px;right:6px;min-width:34px;justify-content:center;padding:4px 7px}
+ .ul-gw .ul-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .hero .dzial{padding:0 34px}
+}
+/* wiersz „Twoje kalkulatory” – jeden niski wiersz: tytuł, przyciski w poziomie (przewijane palcem), „Pamiętaj ostatnie”, „Wyczyść” */
+.ul-w:not([hidden]){display:contents}
+.ul-pasek{padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ul-pasek[hidden]{display:none}
+.ul-pasek h2{margin:0;font-size:15px;text-align:left;white-space:nowrap}
+.ul-i{margin:0;font-size:13.5px;color:var(--mut);flex:1 1 180px}
+.ul-g{display:flex;gap:6px;overflow-x:auto;flex:1 1 200px;min-width:0;scrollbar-width:thin;padding:2px 0}
+.ul-g[hidden],.ul-i[hidden]{display:none}
+.ul-c{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--linia);border-left:3px solid var(--akc);color:var(--tekst);text-decoration:none;font-size:13.5px;font-weight:700;white-space:nowrap}
+.ul-c .ul-cz{color:var(--akc)}
+.ul-c:hover,.ul-c:focus-visible{border-color:var(--akc)}
+.ul-zg,.ul-wy{flex:none;min-height:34px;padding:4px 10px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ul-zg{border:1px solid var(--akc);background:var(--akc-tlo);color:var(--akc)}
+.ul-wy{border:1px solid var(--linia);background:transparent;color:var(--mut)}
+.ul-zg[hidden],.ul-wy[hidden]{display:none}
+@media(max-width:639px){   /* N329: telefon – dwie niskie linijki: tytuł + przyciski, pod spodem kalkulatory (przewijane w bok) */
+ .ul-pasek h2{order:1;font-size:16px}.ul-wy{order:2;margin-left:auto}.ul-pasek::before{content:'';order:3;flex-basis:100%;height:0;margin-top:-6px}
+ .ul-g,.ul-i{order:4;flex:1 1 0}.ul-zg{order:5}
+ .ul-pasek{padding:8px 12px}
+}
