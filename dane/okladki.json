@@ -197,299 +197,369 @@
    "stamp": "OKAZJA"
   },
   "40": {
-   "big": "39 zł vs 74 zł",
-   "sub": "za kilogram mięsa z tego samego karpia",
-   "stamp": "filet: 69,90 zł"
+   "big": "39 zł albo 74 zł",
+   "sub": "cały czy filet – co taniej?",
+   "gora": "Kilogram mięsa z karpia"
   },
   "41": {
    "big": "10,69 zł",
-   "sub": "lampki, piekarnik i goście – 14 dni",
-   "stamp": "piekarnik: 5,84 zł"
+   "sub": "tyle więcej na rachunku za 14 dni",
+   "gora": "Prąd w święta: lampki, piekarnik, goście"
   },
   "42": {
-   "big": "0 · 186 · 499 zł",
-   "sub": "na osobę – impreza miejska, klub, bal",
-   "stamp": "bal dla pary: 998 zł"
+   "big": "0, 186 czy 499 zł?",
+   "sub": "impreza miejska, klub czy bal",
+   "gora": "Sylwester poza domem, na osobę"
   },
   "43": {
    "big": "952 zł",
-   "sub": "na rok z 5 prostych zmian",
-   "stamp": "nic nie kupujesz"
+   "sub": "tyle zostaje w rok",
+   "gora": "5 prostych zmian, nic nie kupujesz"
   },
   "44": {
    "big": "6 zł taniej",
-   "sub": "te same 16 produktów, ten sam sklep",
-   "stamp": "Wesołych Świąt"
+   "sub": "niż rok temu",
+   "gora": "Ta sama Wigilia"
   },
   "45": {
    "big": "116 zł",
-   "sub": "w kieszeni – do 31.12.2026",
-   "stamp": "OKAZJA"
+   "sub": "w kieszeni – do 31 grudnia",
+   "gora": "Dobra okazja: ostatni tydzień"
   },
   "46": {
    "big": "0–27 zł",
-   "sub": "odesłanie małej paczki – i 14 dni",
-   "stamp": "14 dni"
+   "sub": "i ile masz na to dni?",
+   "gora": "Odesłanie nietrafionego prezentu"
   },
   "47": {
    "big": "+98 zł",
-   "sub": "na rękę co miesiąc od 1 stycznia",
-   "stamp": "3703,93 zł"
+   "sub": "na rękę co miesiąc",
+   "gora": "Płaca minimalna od 1 stycznia 2027"
   },
   "48": {
    "big": "+366 zł",
-   "sub": "co miesiąc – 25% zamiast 15%",
-   "stamp": "od 1 stycznia"
+   "sub": "co miesiąc od stycznia – przykład na średnich emeryturach",
+   "gora": "Twoja mama jest wdową?"
   },
   "49": {
    "big": "0 zł",
    "sub": "podwyżki – stawki bez zmian",
-   "stamp": "63–355 zł rocznie"
+   "gora": "Opłata mocowa na rachunku za prąd 2027"
   },
   "50": {
    "big": "91 zł",
    "sub": "mniej podatku – jeszcze za 2026 r.",
-   "stamp": "MIT"
+   "gora": "Ulga na internet znika od 2027 r."
   },
   "51": {
    "big": "4 zł",
    "sub": "za każdą sekundę pokazu",
-   "stamp": "minuta: 250 zł"
+   "gora": "Fajerwerki na własnym podwórku:"
   },
   "52": {
    "big": "41,40 zł",
    "sub": "w kieszeni – do 25 stycznia",
-   "stamp": "OKAZJA"
+   "gora": "Dobra okazja: abonament RTV za rok z góry"
   },
   "53": {
    "big": "7530 zł",
-   "sub": "paczka papierosów dziennie, 20,63 zł",
-   "stamp": "akcyza: +1,53 zł"
+   "sub": "tyle kosztuje przez rok",
+   "gora": "Paczka papierosów dziennie"
   },
   "54": {
    "big": "4,48 zł",
-   "sub": "pół kilo domowych frytek",
-   "stamp": "mrożone: 10,37 zł"
+   "sub": "mrożone z piekarnika: 10,37 zł",
+   "gora": "Pół kilo frytek z ziemniaków:"
   },
   "55": {
-   "big": "1191 zł",
-   "sub": "rocznie w kieszeni dla 2 osób",
-   "stamp": "butelki: 1599 zł"
+   "big": "1599 zł",
+   "sub": "rocznie – dzbanek z filtrem: 408 zł",
+   "gora": "Woda z butelek dla dwojga:"
   },
   "56": {
    "big": "3240 zł",
-   "sub": "rocznie zostaje z biletem",
-   "stamp": "auto: 380 zł/mies."
+   "sub": "tyle zostaje z biletem zamiast auta",
+   "gora": "Do pracy w mieście, rocznie:"
   },
   "57": {
    "big": "1,95 zł",
    "sub": "za godzinę – oba tyle samo",
-   "stamp": "MIT"
+   "gora": "Farelka czy grzejnik olejowy, 2000 W:"
   },
   "58": {
    "big": "38 zł",
-   "sub": "za 100 km po mieście (latem 32 zł)",
-   "stamp": "+15% paliwa"
+   "sub": "zamiast 32 zł latem",
+   "gora": "100 km po mieście zimą:"
   },
   "59": {
    "big": "17 lat",
-   "sub": "zwrot nowej lodówki dzięki prądowi",
-   "stamp": "183 zł rocznie"
+   "sub": "tyle trwa zwrot – 183 zł rocznie",
+   "gora": "Nowa lodówka tylko dla oszczędności prądu:"
   },
   "60": {
-   "big": "778 zł",
-   "sub": "rocznie różnicy przy 2 kawach dziennie",
-   "stamp": "1,50 zł vs 0,43 zł"
+   "big": "+778 zł",
+   "sub": "rocznie więcej niż z kawy mielonej",
+   "gora": "2 kawy dziennie z kapsułek:"
   },
   "61": {
    "big": "7230 zł",
-   "sub": "6 dni: nocleg ze śniadaniem i narty",
-   "stamp": "bez nart: 3780 zł"
+   "sub": "nocleg ze śniadaniem i narty",
+   "gora": "6 dni ferii w górach, rodzina 2+2:"
   },
   "62": {
    "big": "1,22 zł",
    "sub": "woda 77 gr, prąd 45 gr",
-   "stamp": "MIT"
+   "gora": "Jedno pranie, prąd i woda:"
   },
   "63": {
    "big": "2224 zł",
-   "sub": "na dwoje dzieci",
-   "stamp": "1112,04 zł na dziecko"
+   "sub": "1112,04 zł na każde dziecko",
+   "gora": "Ulga na dwoje dzieci, PIT za 2026:"
   },
   "64": {
    "big": "1,25 zł",
-   "sub": "8 godzin, 160 W",
-   "stamp": "MIT"
+   "sub": "8 godzin na najwyższym ustawieniu",
+   "gora": "Koc elektryczny, cała noc:"
   },
   "65": {
-   "big": "91 zł",
-   "sub": "rocznie więcej za kapsułki tej samej marki",
-   "stamp": "1,50 zł vs 1,06 zł"
+   "big": "+91 zł",
+   "sub": "rocznie – ta sama marka, 4 prania w tygodniu",
+   "gora": "Kapsułki do prania zamiast proszku:"
   },
   "66": {
    "big": "−157 zł",
    "sub": "na rękę przy płacy minimalnej 2027",
-   "stamp": "80% za dni choroby"
+   "gora": "Tydzień na zwolnieniu lekarskim:"
   },
   "67": {
    "big": "21 zł",
-   "sub": "kg świeżego na talerzu (mrożony 24 zł)",
-   "stamp": "MIT"
+   "sub": "świeży – mrożony prawie 24 zł",
+   "gora": "Brokuł na talerzu, za kilogram:"
   },
   "68": {
    "big": "2012 zł",
-   "sub": "mniej podatku, gdy pracuje jedno",
-   "stamp": "osobno: 2011,80 zł"
+   "sub": "mniej podatku za 2026 rok",
+   "gora": "Wspólne rozliczenie, gdy pracuje jedno:"
   },
   "69": {
    "big": "200 zł",
-   "sub": "rocznie zostaje z biletem 90-dniowym",
-   "stamp": "280 zł vs 330 zł"
+   "sub": "rocznie zostaje w kieszeni",
+   "gora": "Bilet 90-dniowy zamiast 30-dniowego:"
   },
   "70": {
    "big": "7000 zł",
    "sub": "rodzina dostaje całą kwotę",
-   "stamp": "od 2026 r."
+   "gora": "Zasiłek pogrzebowy z ZUS:"
   },
   "71": {
    "big": "+366 zł",
-   "sub": "co miesiąc od 75 lat",
-   "stamp": "bez wniosku"
+   "sub": "co miesiąc – dodatek pielęgnacyjny z ZUS",
+   "gora": "Tata skończył 75 lat?"
   },
   "72": {
    "big": "2525 zł",
-   "sub": "przy średniej emeryturze kobiet",
-   "stamp": "kwoty 2026"
+   "sub": "przy średniej emeryturze kobiet, kwoty 2026",
+   "gora": "13. i 14. emerytura na rękę:"
   },
   "73": {
-   "big": "17 lat",
-   "sub": "zwrot docieplenia ścian (dom 150 m²)",
-   "stamp": "2088 zł rocznie"
+   "big": "34 876 zł",
+   "sub": "zwrot po ok. 17 latach",
+   "gora": "Docieplenie ścian domu 150 m²:"
   },
   "74": {
    "big": "360 zł",
-   "sub": "rocznie mniej – kino w środę (2 seanse w miesiącu)",
-   "stamp": "3 razy? karta"
+   "sub": "rocznie zostaje w kieszeni",
+   "gora": "Kino 2 razy w miesiącu, zawsze w środę:"
   },
   "75": {
    "big": "74 zł",
-   "sub": "taniej – 316 zł zamiast 390 zł",
-   "stamp": "OKAZJA"
+   "sub": "zostaje w kieszeni – bilet rodzinny",
+   "gora": "Aquapark Wrocław, rodzina 2+2:"
   },
   "76": {
    "big": "21 gr",
-   "sub": "za godzinę grania – 2 tygodnie: 11,77 zł",
-   "stamp": "MIT"
+   "sub": "tyle prądu – ferie po 4 h dziennie: 11,77 zł",
+   "gora": "Konsola do gier, godzina grania:"
   },
   "77": {
    "big": "9900 zł",
-   "sub": "auto bez OC ponad 14 dni",
-   "stamp": "UFG"
+   "sub": "kary z UFG – rok temu 9610 zł",
+   "gora": "Auto bez OC ponad 14 dni w 2027:"
   },
   "78": {
    "big": "27 gr",
-   "sub": "pełny czajnik: 170 zł rocznie więcej",
-   "stamp": "×7"
+   "sub": "torebka, cukier i prąd z czajnika",
+   "gora": "Kubek herbaty z cukrem:"
   },
   "79": {
    "big": "31 zł",
-   "sub": "miesięcznie mniej – cena za sztukę",
-   "stamp": "TANIEJ"
+   "sub": "mniej z dużej paczki",
+   "gora": "Pieluchy rozmiar 5, 150 sztuk w miesiącu:"
   },
   "80": {
    "big": "1118 zł",
-   "sub": "rocznie mniej – 15 tys. km",
-   "stamp": "ZWROT 3 LATA"
+   "sub": "rocznie mniej niż na benzynie",
+   "gora": "Auto na gaz, 15 tys. km rocznie:"
   },
   "81": {
    "big": "70 zł",
-   "sub": "taniej – 2 miesiące gratis",
-   "stamp": "OKAZJA"
+   "sub": "zostaje w kieszeni – 2 miesiące gratis",
+   "gora": "Disney+ Standard za cały rok z góry:"
   },
   "82": {
-   "big": "od 96 zł",
-   "sub": "lodowisko, termy, Kopernik",
-   "stamp": "FERIE"
+   "big": "96 zł",
+   "sub": "lodowisko – najtańsze wyjście",
+   "gora": "Ferie w Warszawie, rodzina 2+2:"
   },
   "83": {
    "big": "191 zł",
-   "sub": "rocznie mniej – miska codziennie",
-   "stamp": "2× TANIEJ"
+   "sub": "mniej – owsiane zamiast kukurydzianych",
+   "gora": "Miska płatków codziennie przez rok:"
   },
   "84": {
    "big": "616 zł",
-   "sub": "rocznie mniej – 5 prostych zmian",
-   "stamp": "5 ZMIAN"
+   "sub": "rocznie mniej za prąd",
+   "gora": "5 prostych zmian w domu:"
   },
   "85": {
    "big": "104 zł",
-   "sub": "rocznie mniej – 2 litry tygodniowo",
-   "stamp": "1 ZŁ/L"
+   "sub": "rocznie mniej – tańsza marka",
+   "gora": "Mleko, 2 litry tygodniowo:"
   },
   "87": {
    "big": "146 zł",
-   "sub": "rocznie – kostka tygodniowo",
-   "stamp": "32 ZŁ/KG"
+   "sub": "więcej za masło niż za margarynę",
+   "gora": "Kostka tygodniowo przez rok:"
   },
   "88": {
    "big": "93 zł",
-   "sub": "taniej – 129 zł zamiast 222 zł",
-   "stamp": "OKAZJA"
+   "sub": "zostaje w kieszeni – 129 zł zamiast 222 zł",
+   "gora": "Aqua Lublin, rodzina 2+2, 3 godziny:"
   },
   "89": {
    "big": "100 zł",
-   "sub": "miesięcznie różnicy – 2 porcje dziennie",
-   "stamp": "TANIEJ"
+   "sub": "miesięcznie różnicy – saszetki czy puszki",
+   "gora": "Mokra karma, 2 porcje dziennie:"
   },
   "90": {
-   "big": "od 120 zł",
-   "sub": "nauka, trampoliny, aquapark",
-   "stamp": "FERIE"
+   "big": "120 zł",
+   "sub": "centrum nauki – najtańszy dzień",
+   "gora": "Ferie w Trójmieście, rodzina 2+2:"
   },
   "91": {
    "big": "27,98 zł",
-   "sub": "za kg – indyk najtańszy",
-   "stamp": "MIT"
+   "sub": "taniej niż wieprzowe (29,97 zł)",
+   "gora": "Mięso mielone z indyka, kilogram:"
   },
   "92": {
-   "big": "od 52 zł",
-   "sub": "lodowisko, termy, park wodny",
-   "stamp": "FERIE"
+   "big": "52 zł",
+   "sub": "lodowisko – najtańsze wyjście",
+   "gora": "Ferie w Małopolsce, rodzina 2+2:"
   },
   "93": {
    "big": "156 zł",
-   "sub": "rocznie mniej – 4 prania w tygodniu",
-   "stamp": "1 ZŁ/PRANIE"
+   "sub": "rocznie mniej – duża paczka",
+   "gora": "Proszek do prania, 4 prania w tygodniu:"
   },
   "94": {
    "big": "1,27 zł",
-   "sub": "za kapsułkę – tabletka 20 gr",
-   "stamp": "ta sama dawka"
+   "sub": "kapsułka znanej marki – zwykła tabletka 20 gr",
+   "gora": "Ibuprofen 200 mg – jedna sztuka:"
   },
   "95": {
    "big": "54 zł",
-   "sub": "taniej – 136 zł zamiast 190 zł",
-   "stamp": "OKAZJA"
+   "sub": "zostaje w kieszeni – 136 zł zamiast 190 zł",
+   "gora": "Tarnowskie Termy, rodzina 2+2, 2 godziny:"
   },
   "96": {
    "big": "2224 zł",
-   "sub": "ulga na dwoje dzieci",
-   "stamp": "OD 15 LUTEGO"
+   "sub": "sprawdź 3 ulgi przed akceptacją",
+   "gora": "PIT za 2026: ulga na dwoje dzieci"
   },
   "97": {
    "big": "204 zł",
-   "sub": "rocznie mniej dla pary",
-   "stamp": "DLA DWOJGA"
+   "sub": "rocznie mniej",
+   "gora": "Spotify dla pary: Duo zamiast 2 kont"
   },
   "98": {
    "big": "+4,23 zł",
-   "sub": "więcej podatku w pół litra wódki",
-   "stamp": "piwo: +0,17 zł"
+   "sub": "tyle więcej podatku w cenie",
+   "gora": "Akcyza od 1 stycznia: pół litra wódki"
   },
   "99": {
    "big": "+8,10 zł",
    "sub": "Olej napędowy",
    "stamp": "3 zmiany cen"
+  },
+  "100": {
+   "big": "27 zł",
+   "sub": "rocznie – ceny prądu z grudnia",
+   "gora": "Router włączony na noc:"
+  },
+  "101": {
+   "big": "ile kosztuje?",
+   "sub": "sprawdzamy na cenach prądu z grudnia",
+   "gora": "Komputer włączony całą dobę:"
+  },
+  "102": {
+   "big": "85 gr",
+   "sub": "rocznie – ceny prądu z grudnia",
+   "gora": "Ładowarka zostawiona w gniazdku:"
+  },
+  "103": {
+   "big": "ile kosztuje?",
+   "sub": "sprawdzamy na cenach prądu z grudnia",
+   "gora": "Wieczór przed telewizorem:"
+  },
+  "104": {
+   "big": "231 zł",
+   "sub": "za prąd – ceny z grudnia",
+   "gora": "Duża zamrażarka, cały rok:"
+  },
+  "105": {
+   "big": "ile kosztuje?",
+   "sub": "sprawdzamy na cenach z grudnia",
+   "gora": "Jedno mycie w zmywarce:"
+  },
+  "106": {
+   "big": "32 gr",
+   "sub": "za paliwo – ceny z grudnia",
+   "gora": "Jeden kilometr autem:"
+  },
+  "107": {
+   "big": "opłaca się?",
+   "sub": "sprawdzamy na cenach paliwa z grudnia",
+   "gora": "5 km dalej po tańsze zakupy:"
+  },
+  "108": {
+   "big": "6 gr",
+   "sub": "3 minuty – ceny prądu z grudnia",
+   "gora": "Odgrzanie obiadu w mikrofalówce:"
+  },
+  "109": {
+   "big": "ile kosztuje?",
+   "sub": "sprawdzamy na cenach prądu z grudnia",
+   "gora": "Jedno pieczenie w piekarniku:"
+  },
+  "110": {
+   "big": "51 gr",
+   "sub": "za prąd – ceny z grudnia",
+   "gora": "Kwadrans suszenia włosów:"
+  },
+  "111": {
+   "big": "ile kosztuje?",
+   "sub": "sprawdzamy na cenach prądu z grudnia",
+   "gora": "Grzałka w łazience, 2 h dziennie:"
+  },
+  "112": {
+   "big": "2,34 zł",
+   "sub": "za prąd – ceny z grudnia",
+   "gora": "Godzina prasowania:"
+  },
+  "113": {
+   "big": "ile kosztuje?",
+   "sub": "sprawdzamy na cenach prądu z grudnia",
+   "gora": "Godzina odkurzania:"
   }
  }
 }
