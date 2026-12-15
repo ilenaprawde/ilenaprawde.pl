@@ -6,7 +6,7 @@
 //     `sd` jako FUNKCJA = opis z ŻYWYMI liczbami: liczony przy każdej budowie z przykładu kalkulatora (ILE.licz), więc po zmianie
 //     ceny prądu / paliwa opis w Google nie kłamie. Funkcja zwraca listę zdań – budowa bierze tyle zdań, ile mieści się w 155 znakach.
 //     Gdy funkcja nie znajdzie wiersza (ktoś zmienił pola kalkulatora) – budowa NIE pada: zostaje opis automatyczny + „UWAGA” w logu.
-// Zasady (docs/OPERACJE.md → „SEO: zasady”): tytuł ≤ 45 znaków (+ „ | Ile Naprawdę” = 60), pytanie tak, jak pyta człowiek;
+// Zasady (docs/OPERACJE.md → „SEO: zasady”): tytuł ≤ 45 znaków (+ „ | Ile Naprawdę” = 60; N333: do ok. 60 znaków, gdy krótszy wyciąłby ważną informację, np. rok sezonu), pytanie tak, jak pyta człowiek;
 // opis ≤ 155 znaków i zaczyna się od odpowiedzi z kwotą; nazwy marek oficjalne (N217); rok w tytule tylko przy stronach sezonowych.
 (() => {
 const pl = (x, d) => Number(x).toLocaleString('pl-PL', d == null ? { maximumFractionDigits: 2 } : { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/ /g, ' ');

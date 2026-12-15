@@ -59,7 +59,7 @@ function sprawdz(I, Z) {
     if (p.top && p.okres !== 'rok') bl.push(`${n}: top tylko dla kwot rocznych`);
   });
   if (!(Z.pozycje || []).some(p => p.grupa === 'kazdy')) bl.push('brak pozycji „kazdy” – nie ma z czego liczyć sumy');
-  if ((Z.faq || []).length < 3) bl.push('mniej niż 3 pytania (FAQ)');
+  if ((Z.faq || []).length < 1) bl.push('brak pytań (FAQ) – N333: min. 1 prawdziwe pytanie');
   return bl;
 }
 

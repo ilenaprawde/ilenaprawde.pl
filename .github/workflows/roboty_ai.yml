@@ -1,0 +1,21 @@
+# Ile Naprawdę – N333: test dostępu robotów wyszukiwarek i asystentów AI (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
+# Claude-User, PerplexityBot, Perplexity-User) do strony głównej, 2 kalkulatorów, /ceny/ i /indeks/: kod HTTP, treść z kwotą w HTML bez JS,
+# nagłówki serwera. TYLKO ręcznie (bez crona – minuty); publiczne repo = bezpłatne minuty. Nic nie zapisuje w repo.
+name: roboty_ai
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 test_roboty_ai.py --json roboty_ai.json
+      - if: always()
+        run: |
+          echo '### Dostęp robotów AI (N333)' >> "$GITHUB_STEP_SUMMARY"
+          python3 -c "import json;d=json.load(open('roboty_ai.json'));[print(f\"| {w['robot']} | {w['adres']} | {w['http']} | {'tak' if w['tresc_bez_js'] else 'NIE'} | {w['co_widzi'][:70]} |\") for w in d['wyniki']]" >> "$GITHUB_STEP_SUMMARY" || true

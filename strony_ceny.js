@@ -219,6 +219,10 @@ function wykres(pkt, kier, nazwa, j, o = {}) {
   return `<svg class="cz-w ${kl}" viewBox="0 0 ${WYK_W} ${WYK_H}" width="${WYK_W}" height="${WYK_H}" role="img" aria-label="${esc(opis)}"><title>${esc(opis)}</title>${linie}<circle cx="${ost[0]}" cy="${ost[1]}" r="2.5" fill="currentColor"/></svg>`;
 }
 
+// N333: rodzaj liczby przy każdej cenie – średnia podana przez źródło (paliwa: kraj / województwo) / cena w jednym sklepie / cena u źródła
+// (cennik firmy, taryfa) / cena z kalkulatora sprawdzona ręcznie; sam rodzaj, bez ocen
+const rodzajCeny = p => p.woj ? 'Średnia w województwie' : /średni/i.test(p.nazwa || '') ? 'Średnia w Polsce' : SKLEP[p.zrodlo] ? 'Cena w jednym sklepie'
+  : p.zDanych ? 'Cena sprawdzona ręcznie' : 'Cena u źródła';
 function wiersz(p, baza) {
   const z = p.zmiana, kl = z ? (z.d < 0 ? 'dn' : 'up') : '';
   const zm = z ? `<p class="cz-z ${kl}"><b>${z.d < 0 ? '▼' : '▲'} ${roznica(z.d, p.j)} (${z.d < 0 ? '−' : '+'}${procent(z.pr)})</b> od ${dm(p.od)}</p>`
@@ -231,7 +235,7 @@ function wiersz(p, baza) {
   return `<li class="cz" id="c-${p.id}">
  <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.nazwa)}</h3><p class="cz-c"><b>${cena(p.teraz, p.j)}</b>${p.opak && p.opak.cena_za && p.opak.j !== 'szt.' ? `<small class="cz-op1">${esc(opakT(p.opak))} · ${esc(cena(p.opak.cena_za, p.opak.j_za))}</small>` : ''}${wykres(p.wyk, kl, p.krotko || p.nazwa, p.j)}</p></div></div>
  ${zm}${aktHtml(p.akt)}${bl}${hi}
- <p class="cz-s">Źródło: ${zr}${p.data ? `, sprawdzone ${dataPL(p.data)}` : ''}${p.zDanych ? ' (cena w kalkulatorze)' : ''}${p.link ? ` · <a href="${baza}${p.link}">${p.link.startsWith('/kalkulatory/') ? 'Kalkulator' : 'Porównaj'}</a>` : ''}</p>
+ <p class="cz-s">${rodzajCeny(p)} · źródło: ${zr}${p.data ? `, sprawdzone ${dataPL(p.data)}` : ''}${p.zDanych ? ' (cena w kalkulatorze)' : ''}${p.link ? ` · <a href="${baza}${p.link}">${p.link.startsWith('/kalkulatory/') ? 'Kalkulator' : 'Porównaj'}</a>` : ''}</p>
 </li>`;
 }
 

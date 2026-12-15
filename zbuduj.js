@@ -150,9 +150,9 @@ function seoKalk(c) {
   let nazwa = c.tk || c.t.split(':')[0].trim();   // tk: krótka nazwa do tytułu (opcjonalnie, dane.js)
   if ((nazwa + suf).length > 60) nazwa = c.krot;
   if ((nazwa + suf).length > 60) nazwa = nazwa.slice(0, 60 - suf.length).trim();
-  // st: tytuł SEO (fraza z Google + korzyść, ≤ 46 znaków) – wtedy <title> = st + „ | Ile Naprawdę” (≤ 60 znaków)
+  // st: tytuł SEO (fraza z Google + korzyść; cel ≤ 45 znaków, N333: do ok. 60, gdy krótszy wyciąłby ważną informację) – <title> = st + „ | Ile Naprawdę”
   const title = c.st ? c.st + ' | Ile Naprawdę' : nazwa + suf;
-  if (title.length > 60) throw new Error('title > 60 znaków: ' + title);
+  if (title.replace(/ \| Ile Naprawdę$/, '').length > 60) throw new Error('title > 60 znaków (bez „| Ile Naprawdę”): ' + title);
   // opis: maks. 155 znaków, z liczbą z dane.js
   let desc = c.sd || ((w ? `${c.krot}: ${w.krotki}${w.podpis ? ' – ' + w.podpis : ''}${w.nr ? ` (film #${w.nr})` : ' (przykład)'}. ` : '') + c.i);
   if (desc.length > 155) { desc = desc.slice(0, 155); const k = Math.max(desc.lastIndexOf('. '), desc.lastIndexOf(' ')); desc = desc.slice(0, k).replace(/[,:;–\s]+$/, ''); if (!/[.!?]$/.test(desc)) desc = desc.slice(0, 154) + '…'; }
@@ -167,14 +167,14 @@ function seoKalk(c) {
   // N250: jedna data dla tych samych cen – „stan na …” (aktualizuje automat cen) wygrywa z pierwszą datą w opisie źródeł
   const dsn = /(?:Ceny|Kwoty) w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(c.s || ''), dm = DATA_RE.exec(c.s || '');
   if (dsn || dm) jak.push(`${dsn && /^Kwoty/.test(dsn[0]) ? 'Stan kwot' : 'Data cen'}: ${dsn ? dsn[1] : dm[0]}.`);   // N289: urzędowe – „Kwoty w polach domyślnych”
-  // „Pytania”: 3 pytania z odpowiedziami z danych odcinka/kalkulatora; mniej niż 3 = sekcja pominięta
+  // „Pytania”: prawdziwe pytania z odpowiedziami z danych odcinka/kalkulatora (N333: wystarczy 1; Google od 7.05.2026 nie pokazuje wyników FAQ, znacznik FAQPage zostaje)
   const faq = [];
   (c.faq || []).forEach(p => faq.push(p));   // faq: pytania charakterystyczne dla kalkulatora (dane.js)
   if (w) faq.push([w.nr ? `Ile wyszło w filmie #${w.nr}?` : 'Ile wychodzi przy przykładowych danych?',
     `${w.zd} To ${w.nr ? 'przykład z filmu' : 'wynik dla przykładu z kalkulatora'} – wpisz swoje liczby, a wynik się zmieni.`]);
   if (c.w) faq.push(['Jak to policzyć samemu?', kropka(`Wzór: ${c.w}`)]);
   if (zs.length) faq.push(['Skąd są liczby?', zs.map(kropka).join(' ')]);
-  return { title, desc, jak: jak.slice(0, 5), faq: faq.length >= 3 ? faq : [] };
+  return { title, desc, jak: jak.slice(0, 5), faq };   // N333: każde prawdziwe pytanie (min. 1 na kalkulator; wcześniej sekcja dopiero od 3)
 }
 // lastmod: najnowsza zmiana linii wpisu kalkulatora w dane.js (KALK + jego wiersze ODCINKI) wg git blame;
 // linie nie z tej historii (płytki klon) – poprzedni lastmod z sitemap.xml; niezatwierdzone zmiany – dziś
@@ -272,10 +272,23 @@ const zapisz = (p, t) => { fs.mkdirSync(path.dirname(p), { recursive: true }); f
 // ---------- strona główna ----------
 const homeDesc = 'Ile naprawdę kosztuje prąd, ogrzewanie, auto, zakupy i abonamenty? Proste kalkulatory: wynik w zł, wzór i źródło. Ceny sprawdzamy co tydzień.';
 // N226: dane strukturalne strony głównej – kto to jest (WebSite + Organization z profilami kanału); bez SearchAction (Google wycofał pole wyszukiwania w wynikach)
+// N333: jeden opis wydawcy dla całej strony (@id /#org – ten sam na /jak-liczymy/ i /dla-mediow/): nazwa, logo, kontakt jak w stopce,
+// nasze profile (sameAs) – bez imienia i nazwiska (anonimowość w mediach społecznościowych zostaje)
+const LD_ORG = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Ile Naprawdę', url: ORIGIN + '/', email: 'ilenaprawde@gmail.com',
+  logo: { '@type': 'ImageObject', url: ORIGIN + '/img/app/ikona-512.png', width: 512, height: 512 },
+  sameAs: ['https://www.youtube.com/@ilenaprawde', 'https://www.tiktok.com/@ilenaprawde', 'https://www.facebook.com/ilenaprawde'] };
+const LD_SITE = { '@type': 'WebSite', '@id': ORIGIN + '/#strona', url: ORIGIN + '/', name: 'Ile Naprawdę', alternateName: 'ilenaprawde.pl', inLanguage: 'pl-PL', publisher: { '@id': ORIGIN + '/#org' } };
+// WebPage: dateModified tylko z prawdziwej daty zmiany treści (git – jak lastmod w sitemap); brak daty = bez pola
+const ldStrona = (url, name, description, dateModified, typ = 'WebPage') => Object.assign({ '@type': typ, '@id': url, url, name, description, inLanguage: 'pl-PL',
+  isPartOf: { '@id': ORIGIN + '/#strona' }, publisher: { '@id': ORIGIN + '/#org' } }, dateModified ? { dateModified } : {});
+// N333: okruszki w danych strukturalnych = te same co widoczne na stronie (Start › … › ta strona)
+const ldOkr = (okr, url, nazwa, opis, dateModified) => ({ '@context': 'https://schema.org', '@graph': [ldStrona(url, nazwa, opis, dateModified),
+  { '@type': 'BreadcrumbList', itemListElement: [['Ile Naprawdę', '/'], ...okr].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: ORIGIN + u })) }] });
+const bezSuf = t => t.replace(/ \| Ile Naprawdę$/, '');
+// N333: /ceny/ – dateModified = dzień ostatniej PRAWDZIWEJ zmiany ceny (potwierdzone odczyty z historii), nie dzień budowy ani samego odczytu
+const ostatniaZmianaCeny = P => { let m = null; (P || []).forEach(p => { const o = p.odc || []; for (let i = 1; i < o.length; i++) if (Math.abs(o[i].c - o[i - 1].c) > 1e-9 && (!m || o[i].d > m)) m = o[i].d; }); return m; };
 const homeLd = { '@context': 'https://schema.org', '@graph': [
-  { '@type': 'WebSite', '@id': ORIGIN + '/#strona', url: ORIGIN + '/', name: 'Ile Naprawdę', alternateName: 'ilenaprawde.pl', inLanguage: 'pl-PL', description: homeDesc, publisher: { '@id': ORIGIN + '/#kanal' } },
-  { '@type': 'Organization', '@id': ORIGIN + '/#kanal', name: 'Ile Naprawdę', url: ORIGIN + '/', logo: ORIGIN + '/img/app/ikona-512.png',
-    sameAs: ['https://www.youtube.com/@ilenaprawde', 'https://www.tiktok.com/@ilenaprawde', 'https://www.facebook.com/ilenaprawde'] }] };
+  Object.assign({}, LD_SITE, { description: homeDesc }), LD_ORG] };
 const linki = KALK.map(c => `<li><a href="/kalkulatory/${c.id}/">${esc(c.t)}</a></li>`).join('\n');
 zapisz('index.html', head({ title: 'Ile Naprawdę – kalkulatory codziennych kosztów', desc: homeDesc, canonical: ORIGIN + '/', ld: homeLd }) + `
 <body data-strona="home">
@@ -327,7 +340,14 @@ KALK.forEach((c, i) => {
   const canonical = `${ORIGIN}/kalkulatory/${c.id}/`;   // zawsze bez parametrów (?z=, pola formularza)
   const seo = seoKalk(c), desc = seo.desc, img = ogKalk(c);
   if (tytuly.has(seo.title)) throw new Error('Powtórzony tytuł: ' + seo.title); tytuly.add(seo.title);
-  const graf = [{ '@type': 'BreadcrumbList', itemListElement: [
+  // N333: strona (WebPage z realną datą zmiany wpisu kalkulatora – git, jak lastmod w sitemap) + sam kalkulator (WebApplication, darmowy)
+  const dmK = lastmodKalk(c, canonical) || staraMapa[canonical] || null;
+  const graf = [ldStrona(canonical, seo.title.replace(/ \| Ile Naprawdę$/, ''), desc, dmK),
+    { '@type': 'WebApplication', '@id': canonical + '#kalkulator', name: c.h1 || c.st || c.t, url: canonical, description: c.i, inLanguage: 'pl-PL',
+      applicationCategory: 'FinanceApplication', operatingSystem: 'Dowolny (przeglądarka internetowa)', isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'PLN' }, publisher: { '@id': ORIGIN + '/#org' } },
+    LD_SITE, LD_ORG,
+    { '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' },
     { '@type': 'ListItem', position: 2, name: 'Kalkulatory', item: ORIGIN + '/kalkulatory/' },   // N234: okruszki Start › Kalkulatory › kategoria › kalkulator
     { '@type': 'ListItem', position: 3, name: katDla(c).nazwa, item: ORIGIN + katUrl(katDla(c)) },   // N219: kategoria
@@ -383,7 +403,8 @@ ${BEACON}
 
 // ---------- porównywarka abonamentów: /abonamenty/ (+ krótki adres /abonament) ----------
 const abDesc = 'Najtańszy abonament na telefon: ile zapłacisz przez 2 lata w Play, Orange, T-Mobile, Plus, nju i Virgin Mobile. Ceny z oficjalnych stron, codziennie.';   // N226: ≤ 155 znaków
-zapisz('abonamenty/index.html', head({ title: 'Najtańszy abonament na telefon: koszt 2 lat | Ile Naprawdę', desc: abDesc, canonical: ORIGIN + '/abonamenty/' }) + `
+zapisz('abonamenty/index.html', head({ title: 'Najtańszy abonament na telefon: koszt 2 lat | Ile Naprawdę', desc: abDesc, canonical: ORIGIN + '/abonamenty/',
+  ld: ldOkr([['Kalkulatory', '/kalkulatory/'], ['Abonamenty i serwisy', '/kategoria/abonamenty-i-serwisy/'], ['Porównywarka abonamentów', '/abonamenty/']], ORIGIN + '/abonamenty/', 'Najtańszy abonament na telefon: koszt 2 lat', abDesc) }) + `
 <body data-strona="abonamenty" class="cmp">
 <main class="wrap">
 ${brand}
@@ -715,9 +736,10 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
  <div class="wyl-in">
   <div class="paragon"><div class="ph">ILE NAPRAWDĘ<small>paragon z liczenia</small></div><div id="cl">${PR.cl}</div><div class="line psuma" id="psuma">${PR.psuma}</div></div>
   <div id="bars" hidden></div>
-  <h3>Wzór</h3><p class="mono-s" id="cw"></p>
+  <h3>Wzór</h3><p class="mono-s" id="cw">${esc(c.w || '')}</p>
   <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1">${PR.zrodla}</div>
   ${seo.jak.length ? `<h3>Jak liczymy</h3><p class="mono-s">${seo.jak.map(esc).join(' ')}</p>` : ''}
+  ${(() => { const K = SI.kontekstLiczb(c, ZRL_CTX); return (K.lista ? `<h3>Skąd liczby w polach</h3>${K.lista}` : '') + `<h3>Kiedy wynik będzie inny</h3><p class="mono-s">${esc(K.inny)}</p>`; })()}
   <p class="spr" id="csd" hidden></p>
   ${SI.wklejBlok(c, BAZA)}
  </div>
@@ -1045,7 +1067,7 @@ ${analityka}
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Kalkulatory', item: ORIGIN + '/kalkulatory/' }, { '@type': 'ListItem', position: 3, name: k.nazwa, item: url }] },
       { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
     const tytul = k.st + ' | Ile Naprawdę';
-    if (tytul.length > 60) throw new Error('title kategorii > 60 znaków: ' + tytul);
+    if (tytul.replace(/ \| Ile Naprawdę$/, '').length > 60) throw new Error('title kategorii > 60 znaków (bez „| Ile Naprawdę”, N333): ' + tytul);
     if (k.sd.length > 155) throw new Error('opis kategorii > 155 znaków: ' + k.id);
     zapisz(cel(`kategoria/${k.id}/index.html`), glowa(head({ title: tytul, desc: k.sd, canonical: url, ld })) + `
 <body class="${k.dz} kpage" data-baza="${BAZA}">
@@ -1129,7 +1151,7 @@ ${analityka}
     };
     const tytul = 'Wszystkie odcinki – Ile Naprawdę';
     const opis = `Wszystkie odcinki „Ile naprawdę” po kolei od #1: ${lista.length} krótkich filmów z rachunkiem i kalkulator do każdego. Ze wzorem i źródłem.`;
-    zapisz(cel('odcinki/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/odcinki/' })) + `
+    zapisz(cel('odcinki/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/odcinki/', ld: ldOkr([['Odcinki', '/odcinki/']], ORIGIN + '/odcinki/', bezSuf(tytul), opis) })) + `
 <body class="dz-zakupy odcinki" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Filmy', 'po kolei'], baza: BAZA })}
 <main class="col nad szeroka">
@@ -1203,7 +1225,7 @@ ${analityka}
     try { if (fs.readFileSync('dane/oszczednosci.json', 'utf8') !== plikR) zapisz('dane/oszczednosci.json', plikR); } catch (e) { zapisz('dane/oszczednosci.json', plikR); }
     const tytul = 'Ile możesz zaoszczędzić w ciągu roku? | Ile Naprawdę';   // N289 (było „w rok? Ranking porad”)
     const opis = `Ranking ${R.length} porad z filmów „Ile naprawdę”: ile zł na rok daje każda, na prawdziwym przykładzie. Dodaj swoje – pokażemy, ile zaoszczędzisz w ciągu roku.`;
-    zapisz(cel('oszczednosci/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/oszczednosci/' })) + `
+    zapisz(cel('oszczednosci/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/oszczednosci/', ld: ldOkr([['Oszczędności', '/oszczednosci/']], ORIGIN + '/oszczednosci/', bezSuf(tytul), opis) })) + `
 <body class="dz-zakupy rkpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Ranking', 'oszczędności'], baza: BAZA, menu: 'osz' })}
 <main class="col nad">
@@ -1348,7 +1370,7 @@ ${analityka}
     //   przy „Najnowsze” JEDNA lista „Najnowsze okazje” (blok „Najlepsze teraz” schowany – prościej na telefonie); działa razem z filtrem województwa;
     //   wybór zapamiętany w przeglądarce (localStorage ile_okazje_sort_v1, tylko po kliknięciu; „Najlepsze” kasuje zapis).
     const sortK = OK.length > 1 ? `<div class="ok-sort" id="ok-sort" role="group" aria-label="Kolejność okazji"><span>Pokaż:</span><button type="button" data-s="naj" aria-pressed="true">${N214.ikona('sparkles', 'tik m')}Najlepsze</button><button type="button" data-s="now" aria-pressed="false">${N214.ikona('clock', 'tik m')}Najnowsze</button></div>` : '';
-    zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/' })) + `
+    zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/', ld: ldOkr([['Okazje', '/okazje/']], ORIGIN + '/okazje/', bezSuf(tytul), opis) })) + `
 <body class="dz-abonamenty rkpage okpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA, menu: 'oka' })}
 <main class="col nad">
@@ -1411,7 +1433,7 @@ ${analityka}
     const tyg = SC.tygodnikiNaDysku();
     const tytul = 'Ceny dziś: co potaniało, co podrożało? | Ile Naprawdę';
     const opis = 'Ceny prądu, gazu, paliw, jedzenia i abonamentów sprawdzane codziennie i co tydzień: co potaniało, co podrożało i ile to zł dla Ciebie. Ze źródłem i datą.';
-    zapisz(cel('ceny/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/ceny/' })) + `
+    zapisz(cel('ceny/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/ceny/', ld: ldOkr([['Ceny dziś', '/ceny/']], ORIGIN + '/ceny/', bezSuf(tytul), opis, ostatniaZmianaCeny(CENY.P)) })) + `
 <body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
@@ -1497,7 +1519,8 @@ ${analityka}
       // N246: tytuł ≤ 60 znaków (test_seo) – pytanie + data; wcześniej 62 znaki = błąd SEO od pierwszego prawdziwego tygodnika (13.12)
       const tytul = `Co potaniało, co podrożało? ${Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}.${Z.data.slice(0, 4)} | Ile Naprawdę`;
       const opis = (Z.zmiany[0] ? Z.zmiany[0].zd + ' ' : '') + 'Tygodnik „Ile naprawdę”: 5 zmian cen, dobra okazja i porada tygodnia.';
-      const g = glowa(head({ title: tytul, desc: opis.slice(0, 155), canonical: `${ORIGIN}/tydzien/${Z.data}/`, robots: Z.probny ? 'noindex' : null }));
+      const g = glowa(head({ title: tytul, desc: opis.slice(0, 155), canonical: `${ORIGIN}/tydzien/${Z.data}/`, robots: Z.probny ? 'noindex' : null,
+        ld: ldOkr([['Ceny dziś', '/ceny/'], ['Tygodnik', '/tydzien/'], [`${+Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}.${Z.data.slice(0, 4)}`, `/tydzien/${Z.data}/`]], `${ORIGIN}/tydzien/${Z.data}/`, bezSuf(tytul), opis.slice(0, 155)) }));
       zapisz(cel(`tydzien/${Z.data}/index.html`), g + `
 <body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Tygodnik', `${+Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}`], baza: BAZA, menu: 'ceny' })}
@@ -1511,7 +1534,8 @@ ${analityka}
 `);
     });
     TYG_LISTA = lista;
-    zapisz(cel('tydzien/index.html'), glowa(head({ title: 'Tygodnik cen: co potaniało, co podrożało | Ile Naprawdę', desc: 'Tygodnik „Ile naprawdę” co niedzielę: 5 zmian cen z tygodnia przeliczonych na złotówki, jedna dobra okazja i jedna porada. Wszystkie wydania.', canonical: ORIGIN + '/tydzien/', robots: lista.some(Z => !Z.probny) ? null : 'noindex' })) + `
+    zapisz(cel('tydzien/index.html'), glowa(head({ title: 'Tygodnik cen: co potaniało, co podrożało | Ile Naprawdę', desc: 'Tygodnik „Ile naprawdę” co niedzielę: 5 zmian cen z tygodnia przeliczonych na złotówki, jedna dobra okazja i jedna porada. Wszystkie wydania.', canonical: ORIGIN + '/tydzien/', robots: lista.some(Z => !Z.probny) ? null : 'noindex',
+      ld: ldOkr([['Ceny dziś', '/ceny/'], ['Tygodnik', '/tydzien/']], ORIGIN + '/tydzien/', 'Tygodnik cen: co potaniało, co podrożało', 'Tygodnik „Ile naprawdę” co niedzielę: 5 zmian cen z tygodnia przeliczonych na złotówki, jedna dobra okazja i jedna porada. Wszystkie wydania.') })) + `
 <body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Tygodnik', 'co niedzielę'], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
@@ -1660,5 +1684,43 @@ Allow: /
 Sitemap: ${ORIGIN}/sitemap.xml
 `);
 
+// N333: /llms.txt – krótki opis strony dla asystentów AI (format llmstxt.org): czym jest strona, jak liczymy, działy z KATEGORIE,
+// ceny i indeks z plikami do pobrania, kontakt dla mediów. Bez cen i bez kopii treści – sam spis z odnośnikami; buduje się sam.
+{
+  const IX_PUB = IX_LISTA.filter(Z => !Z.probny);
+  const odm = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;
+  const katL = window.ILE.KATEGORIE.map(k => { const n = KALK.filter(c => c.cat === window.ILE.KATEGORIE.indexOf(k) || (window.ILE.KATEGORIE[c.cat] || {}).id === k.id).length;
+    return `- [${k.nazwa}](${ORIGIN}${katUrl(k)}): ${k.zd}${n ? ` (${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')})` : ''}`; });
+  zapisz('llms.txt', `# Ile Naprawdę (ilenaprawde.pl)
+
+> Darmowe kalkulatory codziennych kosztów w Polsce: prąd, ogrzewanie, auto i paliwo, zakupy, abonamenty, pensja i podatki, świadczenia. Każdy kalkulator podaje wynik w złotych, wzór, źródło i datę cen. Strona nie używa ciasteczek, kalkulatory liczą w przeglądarce. To nie jest porada finansowa.
+
+Ceny w kalkulatorach w większości sprawdza automat u źródła (sklepy internetowe, cenniki firm, taryfy, średnie ceny paliw); nową cenę wpisuje dopiero po zgodnych odczytach. Każda zmiana wzoru albo stałej liczby jest opisana z datą na stronie „Jak liczymy”. Przy każdym kalkulatorze: wzór zwykłym tekstem, przykład z nazwą i źródłem, informacja, kiedy wynik będzie inny.
+
+## Jak liczymy
+
+- [Jak liczymy](${ORIGIN}/jak-liczymy/): skąd są liczby, jak często automat sprawdza ceny, jawne poprawki wzorów, licencja danych
+- [Dla mediów](${ORIGIN}/dla-mediow/): jak cytować i wkleić kalkulator na swojej stronie (bez reklam i ciasteczek), kontakt
+
+## Kalkulatory
+
+- [Wszystkie kalkulatory](${ORIGIN}/kalkulatory/)
+${katL.join('\n')}
+- [Moje rachunki](${ORIGIN}/moje-rachunki/): ile możesz zaoszczędzić na stałych rachunkach
+- [Porównywarka abonamentów](${ORIGIN}/abonamenty/): najtańszy abonament na telefon
+
+## Ceny i dane
+
+- [Ceny dziś](${ORIGIN}/ceny/): co potaniało, co podrożało – ceny ze źródłem i datą odczytu
+- [Indeks Ile Naprawdę](${ORIGIN}/indeks/): miesięczne zmiany cen w złotych i procentach${IX_PUB.length ? `; pliki CSV i JSON (CC BY 4.0, nasze wyliczenia): ${IX_PUB.map(Z => `${ORIGIN}/dane/indeks/${Z.miesiac}.csv`).join(', ')}` : ''}
+- [Tygodnik cen](${ORIGIN}/tydzien/): co niedzielę 5 zmian cen przeliczonych na złotówki
+
+## Opcjonalne
+
+- [Oszczędności](${ORIGIN}/oszczednosci/): porady z kwotą roczną liczoną kalkulatorem
+- [Okazje](${ORIGIN}/okazje/): oferty sprawdzone u źródła, bez prowizji i linków partnerskich
+- [Odcinki](${ORIGIN}/odcinki/): krótkie filmy z obliczeniami (YouTube, TikTok, Facebook @ilenaprawde)
+`);
+}
 console.log('Sitemap: ' + urls.length + ' adresów, ' + LICZBA_WIDEO + ' wpisów wideo');
 console.log('Wygenerowano ' + wyniki.length + ' plików:\n' + wyniki.join('\n'));

@@ -145,12 +145,20 @@ function opakIx(W) {
 }
 
 function ld(W, url, ORIGIN) {
-  return { '@context': 'https://schema.org', '@type': 'Dataset', name: `Indeks Ile Naprawdę – ${nazwaPelna(W)}`, description: zdanie(W) + ' Ceny prądu, paliw, abonamentów, serwisów, zakupów i leków na początku i na końcu ' + (niepelne(W) ? 'okresu.' : 'miesiąca.'),
-    url, inLanguage: 'pl', isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/deed.pl',
-    creator: { '@type': 'Organization', name: 'Ile Naprawdę', url: ORIGIN + '/' }, temporalCoverage: `${W.okres.od}/${W.okres.do}`, spatialCoverage: 'Polska', dateModified: W.zbudowano,
+  // N333: tylko prawdziwe dane – pliki do pobrania zawierają NASZE wyliczenia (zmiany w zł i %, zmiany grup, wartości indeksu, metoda; N330),
+  // bez surowych cen sklepów i paliw – i tylko one są na licencji CC BY 4.0 (licencja przy każdym pliku i przy zbiorze)
+  const LIC = 'https://creativecommons.org/licenses/by/4.0/deed.pl';
+  const plik = (encodingFormat, nazwa, contentUrl) => ({ '@type': 'DataDownload', name: nazwa, encodingFormat, contentUrl, license: LIC });
+  return { '@context': 'https://schema.org', '@type': 'Dataset', name: `Indeks Ile Naprawdę – ${nazwaPelna(W)}`,
+    description: zdanie(W) + ' Zmiany cen prądu, paliw, abonamentów, serwisów, zakupów i leków między początkiem a końcem ' + (niepelne(W) ? 'okresu' : 'miesiąca') + ' – w złotych i procentach, po grupach i jako indeks (początek = 100). Pliki zawierają nasze wyliczenia, bez cen źródłowych.',
+    url, inLanguage: 'pl', isAccessibleForFree: true, license: LIC,
+    creator: { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Ile Naprawdę', url: ORIGIN + '/' }, publisher: { '@id': ORIGIN + '/#org' },
+    temporalCoverage: `${W.okres.od}/${W.okres.do}`, spatialCoverage: { '@type': 'Place', name: 'Polska' }, dateModified: W.zbudowano,
+    keywords: ['ceny', 'inflacja', 'koszty życia', 'Polska', 'indeks cen'],
     variableMeasured: ['zmiana ceny w zł', 'zmiana ceny w %', 'zmiana grupy w %', 'wartość indeksu (początek okresu = 100)'],   // N330: bez cen źródłowych
-    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}.csv` }, { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}.json` },
-      ...(osDni(W) ? [{ '@type': 'DataDownload', encodingFormat: 'text/csv', name: 'Indeks dzień po dniu', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}-dni.csv` }] : [])] };
+    measurementTechnique: 'Ceny odczytywane automatycznie u źródła (sklepy internetowe, cenniki firm, średnie paliw); nowa cena dopiero po 2 zgodnych odczytach. Porównanie ceny z początku i końca miesiąca dla tych samych produktów; zmiana opakowania wyłączona z porównania. Metoda: ' + ORIGIN + '/jak-liczymy/',
+    distribution: [plik('text/csv', 'Zmiany cen (CSV)', `${ORIGIN}/dane/indeks/${W.miesiac}.csv`), plik('application/json', 'Zmiany cen i indeks (JSON)', `${ORIGIN}/dane/indeks/${W.miesiac}.json`),
+      ...(osDni(W) ? [plik('text/csv', 'Indeks dzień po dniu (CSV)', `${ORIGIN}/dane/indeks/${W.miesiac}-dni.csv`)] : [])] };
 }
 
 function tresc(W, lista, baza, okr, staly = false) {   // staly: na /indeks/ – link do stałego adresu tego wydania

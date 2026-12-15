@@ -87,6 +87,29 @@ const KOR = __dirname;
     ok(!bl.length && /\d/.test(kw || ''), `zablokowany licznik – kalkulator liczy dalej (${(kw || '').trim()})`);
     await ctx.close();
   }
+  // 5) N333: wejście z asystenta AI – utm_source ALBO odsyłacz, jedno zdarzenie, tylko nazwa asystenta + id strony
+  {
+    const przyp = [
+      ['/kalkulatory/garaz/?utm_source=chatgpt.com', null, 'wejscie_ai chatgpt garaz'],
+      ['/ceny/?utm_source=perplexity', null, 'wejscie_ai perplexity ceny'],
+      ['/kalkulatory/garaz/', 'https://www.perplexity.ai/search/abc?q=ile+kosztuje+garaz', 'wejscie_ai perplexity garaz'],
+      ['/kalkulatory/garaz/', 'https://gemini.google.com/app/123', 'wejscie_ai gemini garaz'],
+      ['/kalkulatory/garaz/?utm_source=chatgpt.com', 'https://chatgpt.com/', 'wejscie_ai chatgpt garaz'],   // oba – jedno zdarzenie
+      ['/kalkulatory/garaz/?utm_source=some-ai-tool', null, 'wejscie_ai nieznany garaz'],
+      ['/kalkulatory/garaz/?utm_source=newsletter', 'https://chatgpt.com/', null],                         // utm wygrywa: nie AI → nic
+      ['/kalkulatory/garaz/', 'https://www.google.com/', null],
+      ['/kalkulatory/garaz/', 'https://www.bing.com/search?q=x', null],
+    ];
+    for (const [adr, ref, ocz] of przyp) {
+      const { ctx, L, p } = await sesja(false);
+      await p.goto(B + adr, ref ? { waitUntil: 'load', referer: ref } : { waitUntil: 'load' });
+      await p.waitForTimeout(250);
+      const ai = L.map(x => x.body).filter(x => x.startsWith('wejscie_ai'));
+      ok(ocz ? ai.length === 1 && ai[0] === ocz : ai.length === 0, `AI ${adr}${ref ? ' ← ' + ref : ''}: ${JSON.stringify(ai)}`);
+      ok(!L.some(x => /utm|https?:|chatgpt\.com|perplexity\.ai/.test(x.body)), 'bez adresu i odsyłacza w wysyłce');
+      await ctx.close();
+    }
+  }
   await b.close(); srv.close();
   console.log(`test_licznik: błędów ${bledy.length}`);
   process.exit(bledy.length ? 1 : 0);

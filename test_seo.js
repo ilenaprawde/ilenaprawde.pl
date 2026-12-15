@@ -1,6 +1,6 @@
 // Ile Naprawdę – kontrola SEO zbudowanej strony (N226). Uruchomienie: node test_seo.js [--raport plik.json] [--cicho] [--frazy]
 // Czyta WYNIK budowy (pliki HTML, sitemap.xml, robots.txt) – niczego nie zmienia i nie łączy się z siecią.
-// BŁĄD (kod wyjścia 1): strona do indeksu bez tytułu/opisu/canonical/H1, tytuł > 60 lub opis > 155 znaków, powtórzony tytuł/opis,
+// BŁĄD (kod wyjścia 1): strona do indeksu bez tytułu/opisu/canonical/H1, tytuł > 60 znaków bez „ | Ile Naprawdę” (N333; > 45 = uwaga) lub opis > 155 znaków, powtórzony tytuł/opis,
 //   canonical inny niż adres, strona do indeksu poza sitemap albo strona noindex/nieistniejąca w sitemap, zły lastmod,
 //   niepoprawny JSON-LD (FAQPage, BreadcrumbList), martwy link wewnętrzny, brak pliku og:image, kalkulator z < 3 linkami do niego,
 //   fraza z seo_frazy.js, której słów nie ma w tytule/H1/opisie jej strony; ta sama cena z dwiema różnymi datami na stronie kalkulatora (N250).
@@ -9,7 +9,10 @@ const fs = require('fs'), path = require('path');
 const ORIGIN = 'https://ilenaprawde.pl';
 const arg = process.argv.slice(2), CICHO = arg.includes('--cicho');
 const RAPORT = arg.includes('--raport') ? arg[arg.indexOf('--raport') + 1] : null;
-const MAX_T = 60, MAX_D = 155, MIN_D = 70, MIN_LINKI = 3;
+// N333 (decyzja Pawła 15.12.2026): tytuł = pytanie (bez „ | Ile Naprawdę”) – cel ≤ 45 znaków (CEL_T), dopuszczalne do ok. 60 (MAX_T),
+// gdy skrócenie wycina ważną informację (np. rok na stronie sezonowej); 46–60 = uwaga, > 60 = błąd
+const SUF_T = ' | Ile Naprawdę', CEL_T = 45, MAX_T = 60, MAX_D = 155, MIN_D = 70, MIN_LINKI = 3;
+const rdzen = t => t.endsWith(SUF_T) ? t.slice(0, -SUF_T.length) : t;
 
 const bledy = [], uwagi = [];
 const blad = (u, t) => bledy.push(`${u}  ${t}`), uwaga = (u, t) => uwagi.push(`${u}  ${t}`);
@@ -63,7 +66,8 @@ const doIndeksu = Object.entries(strony).filter(([, s]) => s.indeks);
 const powt = (pole, nazwa) => { const m = {}; doIndeksu.forEach(([u, s]) => { if (s[pole]) (m[s[pole]] = m[s[pole]] || []).push(u); });
   Object.entries(m).filter(([, l]) => l.length > 1).forEach(([t, l]) => blad(l.join(' = '), `powtórzony ${nazwa}: „${t.slice(0, 70)}”`)); };
 for (const [u, s] of doIndeksu) {
-  if (!s.title) blad(u, 'brak <title>'); else if (s.title.length > MAX_T) blad(u, `tytuł ${s.title.length} znaków (> ${MAX_T}): ${s.title}`);
+  if (!s.title) blad(u, 'brak <title>'); else if (rdzen(s.title).length > MAX_T) blad(u, `tytuł ${rdzen(s.title).length} znaków bez „${SUF_T.trim()}” (> ${MAX_T}): ${s.title}`);
+  else if (rdzen(s.title).length > CEL_T) uwaga(u, `tytuł ${rdzen(s.title).length} znaków (cel ≤ ${CEL_T}; dozwolone, gdy krótszy wyciąłby ważną informację): ${s.title}`);
   if (!s.desc) blad(u, 'brak opisu (meta description)'); else if (s.desc.length > MAX_D) blad(u, `opis ${s.desc.length} znaków (> ${MAX_D})`); else if (s.desc.length < MIN_D) uwaga(u, `krótki opis (${s.desc.length} znaków)`);
   if (!s.canonical) blad(u, 'brak canonical'); else if (s.canonical !== ORIGIN + u) blad(u, `canonical wskazuje inny adres: ${s.canonical}`);
   if (s.h1.length !== 1) blad(u, `H1: ${s.h1.length} (ma być dokładnie 1)`); else if (!s.h1[0]) blad(u, 'pusty H1');
@@ -151,8 +155,50 @@ for (const [u, s] of doIndeksu) {
         if (oi && oi !== ORIGIN + u) blad(u, `BreadcrumbList: ostatni element to nie ta strona (${oi})`);
       }
       if (typ === 'VideoObject') ['name', 'description', 'thumbnailUrl', 'uploadDate'].forEach(k => { if (!o[k]) blad(u, `VideoObject: brak ${k}`); });
+      // N333: tylko prawdziwe dane strukturalne – wydawca bez osoby, daty z historii (nie z przyszłości), kalkulator darmowy, zbiór danych z plikami
+      if (typ === 'Person') blad(u, 'JSON-LD: Person – bez imion i nazwisk (anonimowość, N333)');
+      if (typ === 'Organization' && o['@id'] === ORIGIN + '/#org') {
+        if (o.name !== 'Ile Naprawdę' || !o.url || !o.logo) blad(u, 'Organization /#org: brak nazwy / adresu / logo');
+        const lg = typeof o.logo === 'string' ? o.logo : o.logo && o.logo.url;
+        if (lg && lg.startsWith(ORIGIN) && !fs.existsSync('.' + lg.slice(ORIGIN.length).split('?')[0])) blad(u, `Organization: brak pliku logo ${lg}`);
+        [].concat(o.sameAs || []).forEach(x => { if (!/^https:\/\/(www\.)?(youtube\.com\/@ilenaprawde|tiktok\.com\/@ilenaprawde|facebook\.com\/ilenaprawde)$/.test(x)) blad(u, `Organization sameAs spoza naszych profili: ${x}`); });
+        if (o.email && !s.tekst.includes(o.email) && !fs.readFileSync(s.plik, 'utf8').includes(o.email)) blad(u, `Organization: e-mail ${o.email} nie jest pokazany na stronie`);
+      }
+      if (['WebPage', 'AboutPage', 'CollectionPage'].includes(typ) && o.dateModified != null) {
+        if (!/^\d{4}-\d{2}-\d{2}/.test(o.dateModified) || isNaN(Date.parse(o.dateModified))) blad(u, `${typ}: zła data dateModified „${o.dateModified}”`);
+        else if (o.dateModified.slice(0, 10) > dzis) blad(u, `${typ}: dateModified z przyszłości ${o.dateModified}`);
+      }
+      if (typ === 'WebApplication') {
+        if (!o.name || !o.url || !o.applicationCategory) blad(u, 'WebApplication: brak name / url / applicationCategory');
+        const of = o.offers || {}; if (String(of.price) !== '0' || of.priceCurrency !== 'PLN') blad(u, 'WebApplication: offers ma być price 0 PLN (kalkulator jest darmowy)');
+        if (o.url !== ORIGIN + u) blad(u, `WebApplication: url ${o.url} to nie ta strona`);
+      }
+      if (typ === 'Dataset') {
+        ['name', 'description', 'creator', 'temporalCoverage', 'spatialCoverage', 'variableMeasured', 'measurementTechnique', 'license', 'distribution'].forEach(k => { if (!o[k]) blad(u, `Dataset: brak ${k}`); });
+        [].concat(o.distribution || []).forEach(d => {
+          const cu = d.contentUrl || '';
+          if (d['@type'] !== 'DataDownload' || !d.encodingFormat || !cu) return blad(u, 'Dataset: niepełny DataDownload');
+          if (!cu.startsWith(ORIGIN) || !fs.existsSync('.' + cu.slice(ORIGIN.length))) blad(u, `Dataset: brak pliku ${cu}`);
+          if (/-strona\.json$/.test(cu)) blad(u, `Dataset: plik z cenami źródłowymi (${cu}) nie może być na wolnej licencji (N330)`);
+        });
+      }
     }
   });
+}
+// N333: zbiór danych (Indeks) – sprawdzany także na stronach noindex (wydania próbne), bo Google Dataset Search czyta je po indeksacji
+for (const [u, s] of Object.entries(strony)) if (!s.indeks && !s.przekier) s.ld.forEach(surowy => {
+  let j; try { j = JSON.parse(surowy); } catch (e) { return; }
+  [].concat(j).flatMap(x => x && x['@graph'] ? x['@graph'] : [x]).filter(o => o && o['@type'] === 'Dataset').forEach(o => {
+    ['name', 'description', 'creator', 'temporalCoverage', 'spatialCoverage', 'variableMeasured', 'measurementTechnique', 'license', 'distribution'].forEach(k => { if (!o[k]) blad(u, `Dataset: brak ${k}`); });
+    [].concat(o.distribution || []).forEach(d => { const cu = d.contentUrl || '';
+      if (!cu.startsWith(ORIGIN) || !fs.existsSync('.' + cu.slice(ORIGIN.length))) blad(u, `Dataset: brak pliku ${cu}`);
+      if (/-strona\.json$/.test(cu)) blad(u, `Dataset: plik z cenami źródłowymi (${cu}) nie może być na wolnej licencji (N330)`); });
+  });
+});
+// N333: każdy kalkulator – WebPage + WebApplication + co najmniej 1 prawdziwe pytanie (FAQPage); każda podstrona – okruszki (BreadcrumbList)
+for (const [u, s] of doIndeksu) {
+  if (/^\/kalkulatory\/[^/]+\/$/.test(u)) ['WebPage', 'WebApplication', 'FAQPage', 'BreadcrumbList'].forEach(t => { if (!s.typy.includes(t)) blad(u, `kalkulator bez JSON-LD ${t} (N333)`); });
+  else if (u !== '/' && !s.typy.includes('BreadcrumbList')) blad(u, 'brak BreadcrumbList (okruszki w danych strukturalnych, N333)');
 }
 
 // ---------- 4. linki wewnętrzne ----------

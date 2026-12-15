@@ -1,0 +1,38 @@
+# Ile Naprawdę (ilenaprawde.pl)
+
+> Darmowe kalkulatory codziennych kosztów w Polsce: prąd, ogrzewanie, auto i paliwo, zakupy, abonamenty, pensja i podatki, świadczenia. Każdy kalkulator podaje wynik w złotych, wzór, źródło i datę cen. Strona nie używa ciasteczek, kalkulatory liczą w przeglądarce. To nie jest porada finansowa.
+
+Ceny w kalkulatorach w większości sprawdza automat u źródła (sklepy internetowe, cenniki firm, taryfy, średnie ceny paliw); nową cenę wpisuje dopiero po zgodnych odczytach. Każda zmiana wzoru albo stałej liczby jest opisana z datą na stronie „Jak liczymy”. Przy każdym kalkulatorze: wzór zwykłym tekstem, przykład z nazwą i źródłem, informacja, kiedy wynik będzie inny.
+
+## Jak liczymy
+
+- [Jak liczymy](https://ilenaprawde.pl/jak-liczymy/): skąd są liczby, jak często automat sprawdza ceny, jawne poprawki wzorów, licencja danych
+- [Dla mediów](https://ilenaprawde.pl/dla-mediow/): jak cytować i wkleić kalkulator na swojej stronie (bez reklam i ciasteczek), kontakt
+
+## Kalkulatory
+
+- [Wszystkie kalkulatory](https://ilenaprawde.pl/kalkulatory/)
+- [Prąd](https://ilenaprawde.pl/kategoria/prad/): Ile kosztuje prąd dla czajnika, lodówki czy telewizora – w zł. (14 kalkulatorów)
+- [Ogrzewanie i dom](https://ilenaprawde.pl/kategoria/ogrzewanie-i-dom/): Ile kosztuje ogrzewanie i ile da się na nim oszczędzić. (7 kalkulatorów)
+- [Zakupy i jedzenie](https://ilenaprawde.pl/kategoria/zakupy-i-jedzenie/): Czy promocja naprawdę się opłaca i gdzie przepłacasz. (13 kalkulatorów)
+- [Apteka](https://ilenaprawde.pl/kategoria/apteka/): Ile płacisz za tabletkę i ile zostaje przy zamienniku. (2 kalkulatory)
+- [Abonamenty i serwisy](https://ilenaprawde.pl/kategoria/abonamenty-i-serwisy/): Ile naprawdę płacisz za serwisy, telefon i karnety. (7 kalkulatorów)
+- [Paczki i dostawy](https://ilenaprawde.pl/kategoria/paczki-i-dostawy/): Jak taniej wysłać paczkę i zamówić z dostawą. (3 kalkulatory)
+- [Auto i podróże](https://ilenaprawde.pl/kategoria/auto-i-podroze/): Ile kosztuje paliwo, auto i podróż. (10 kalkulatorów)
+- [Święta i okazje](https://ilenaprawde.pl/kategoria/swieta-i-okazje/): Ile kosztują święta i czy rabat jest prawdziwy. (8 kalkulatorów)
+- [Pensja i podatki](https://ilenaprawde.pl/kategoria/pensja-i-podatki/): Ile dostajesz na rękę i ile oddaje urząd. (5 kalkulatorów)
+- [Świadczenia i emerytury](https://ilenaprawde.pl/kategoria/swiadczenia-i-emerytury/): Ile wypłaci ZUS: 13. i 14. emerytura, renta wdowia, dodatki i zasiłki. (4 kalkulatory)
+- [Moje rachunki](https://ilenaprawde.pl/moje-rachunki/): ile możesz zaoszczędzić na stałych rachunkach
+- [Porównywarka abonamentów](https://ilenaprawde.pl/abonamenty/): najtańszy abonament na telefon
+
+## Ceny i dane
+
+- [Ceny dziś](https://ilenaprawde.pl/ceny/): co potaniało, co podrożało – ceny ze źródłem i datą odczytu
+- [Indeks Ile Naprawdę](https://ilenaprawde.pl/indeks/): miesięczne zmiany cen w złotych i procentach
+- [Tygodnik cen](https://ilenaprawde.pl/tydzien/): co niedzielę 5 zmian cen przeliczonych na złotówki
+
+## Opcjonalne
+
+- [Oszczędności](https://ilenaprawde.pl/oszczednosci/): porady z kwotą roczną liczoną kalkulatorem
+- [Okazje](https://ilenaprawde.pl/okazje/): oferty sprawdzone u źródła, bez prowizji i linków partnerskich
+- [Odcinki](https://ilenaprawde.pl/odcinki/): krótkie filmy z obliczeniami (YouTube, TikTok, Facebook @ilenaprawde)

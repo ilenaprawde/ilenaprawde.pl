@@ -164,6 +164,40 @@ function zrodloKalk(c, { I, CD, sprawdzone = {} }) {
 const linijkaZrodla = (c, ctx, baza = '') => { const z = zrodloKalk(c, ctx);
   return `<p class="zrl" id="zrl">${z.tekst}${z.data ? ` · stan na ${z.data}` : ''} · <a href="${baza}/jak-liczymy/">Jak liczymy →</a></p>`; };
 
+// ---------- N333: kontekst przy liczbach – jaki rodzaj ma każda liczba w polach i kiedy wynik będzie inny (w zwiniętym „Pokaż wyliczenie”) ----------
+// Rodzaj z danych, nie ręcznie: cena sprawdzana automatem = pozycja z eksportu fabryki (dane/ceny_dzis.json: kalk + pole; wspólna cena
+// prądu/paliwa @PRAD/@PALIWO); „średnia” = źródło podaje średnią (nazwa pozycji); pozostałe kwoty w zł – cena sprawdzona ręcznie (data
+// w linijce pod wynikiem) albo w kalkulatorach urzędowych kwota przykładowa; reszta pól = założenie przykładu. Kolejność „najbardziej
+// zmienia wynik” liczy ten sam wzór (ILE.licz): każde pole +20% → największa zmiana wyniku. Pole kalkulatora `inny` (dane.js) = własne zdanie.
+const krotkaEtykieta = l => { const t = String(l).split(/ – |\s\(/)[0].trim(); return t.length >= 3 ? t : String(l); };
+const malaLitera = t => t.length > 1 && !/^\S*\./.test(t) && /\p{Lu}/u.test(t[0]) && /\p{Ll}/u.test(t[1]) ? t[0].toLowerCase() + t.slice(1) : t;   // „Pyszne.pl” i „LPG” bez zmian
+function kontekstLiczb(c, { I, CD }) {
+  const z = zrodloKalk(c, { I, CD }), v0 = I.licz(c).v;
+  const jak = P => x => x === P || (P && x.id === P.id && x.l === P.l && x.u === P.u);
+  const poz = (CD && CD.pozycje) || [];
+  const auto = x => poz.find(p => p.pole === x.id && (p.kalk === c.id || ((p.kalk === '@PRAD' || p.wspolne === '@PRAD') && jak(I.PRAD)(x)) || ((p.kalk === '@PALIWO' || p.wspolne === '@PALIWO') && jak(I.PALIWO)(x))));
+  const pola = c.in.filter(x => !x.chk && !x.txt && !x.opt && x.v !== '' && x.v != null && I.widoczne(x, v0) && isFinite(I.num(x.v)) && I.num(x.v) !== 0);   // pole z zerem (np. „Inny serwis”) = nieużyte w przykładzie
+  const wiersze = pola.map(x => {
+    const p = auto(x), zl = /zł/.test(x.u || '');
+    const rodz = p ? (/średni/i.test(p.nazwa || '') ? `średnia podawana przez ${p.zrodlo || 'źródło'}, sprawdzana automatem` : `cena sprawdzana automatem u źródła (${p.zrodlo || 'źródło'})`)
+      : zl ? (z.rodz === 'urz' ? 'kwota przykładowa – wpisz swoją' : 'cena ze źródła, sprawdzona ręcznie') : 'założenie przykładu – wpisz swoje';
+    return `<li><b>${esc(krotkaEtykieta(x.l))}</b>: ${esc(rodz)}</li>`;
+  });
+  // co najbardziej zmienia wynik: każde pole (bez cen z automatu) +20%, ten sam wzór
+  let wplyw = [];
+  try {
+    const sv0 = Math.abs(+I.licz(c).r.sv);
+    if (isFinite(sv0) && sv0 > 0) wplyw = pola.filter(x => !auto(x)).map(x => { let d = 0;
+      try { const zm = {}; zm[x.id] = String(Math.round(I.num(x.v) * 1.2 * 1e4) / 1e4).replace('.', ','); d = Math.abs(Math.abs(+I.licz(c, zm).r.sv) - sv0) / sv0; } catch (e) { d = 0; }
+      return [x, isFinite(d) ? d : 0]; }).filter(a => a[1] > 0.001).sort((a, b) => b[1] - a[1]).slice(0, 2).map(a => malaLitera(krotkaEtykieta(a[0].l).replace(/[?:]+$/, '')));
+  } catch (e) { wplyw = []; }
+  const maAuto = pola.some(auto);
+  const inny = c.inny || [
+    wplyw.length ? `Wynik będzie inny, gdy Twoje liczby różnią się od przykładu – najbardziej zmienia go: ${wplyw.join(' i ')}.` : 'Wynik będzie inny, gdy Twoje liczby różnią się od przykładu.',
+    maAuto ? 'Ceny w polach zmieniają się same, gdy automat znajdzie nową cenę u źródła.' : ''].filter(Boolean).join(' ');
+  return { lista: wiersze.length ? `<ul class="mono-s rodz">${wiersze.join('')}</ul>` : '', inny };
+}
+
 // ---------- kod do wklejenia (ten sam na stronie kalkulatora i na /dla-mediow/) ----------
 const WYS_WYC = 420;   // N268c: wysokość wycinka-przykładu na /dla-mediow/ (kwota wyniku = ostatnia widoczna linia, 375 i 1280 px); N279: +60 px na pasek z logo (było 360)
 const WYS = 640;   // wysokość startowa ramki – skrypt z kodu dopasowuje ją do treści
@@ -363,4 +397,4 @@ ${WYSOKOSC_JS}
 `;
 }
 
-module.exports = { jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };
+module.exports = { kontekstLiczb, jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };
