@@ -566,6 +566,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
 };
 let IX_LISTA = [];   // N266: wydania indeksu (sitemap)
 let TYG_LISTA = [];   // N215: wydania tygodnika (sitemap)
+const CENY_DZ = [];   // N330: /ceny/<dział>/ (sitemap)
 let OD_LASTMOD = null;
 let JL_LASTMOD = null;   // N259: data ostatniego odczytu cen (lastmod /jak-liczymy/ w sitemap)   // N181: data ostatniego opublikowanego odcinka (lastmod /odcinki/ w sitemap)
 // ---------- N164: nowy wygląd całej strony – na razie pod /proba/ (noindex, poza sitemap); przełączenie: plik nowy_wyglad.json {"wlaczony": true} ----------
@@ -694,7 +695,7 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
  ${koszHtml(c)}
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
  ${SI.linijkaZrodla(c, ZRL_CTX, BAZA)}
- <div class="akcje">${udostepnij('class="obr" id="share"', 'class="zap-obr" id="share-zap"', c.ud && c.ud.l ? c.ud.l : 'Udostępnij')}${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${BAZA}/ceny/#c-${KALK_ZM[c.id]}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
+ <div class="akcje">${udostepnij('class="obr" id="share"', 'class="zap-obr" id="share-zap"', c.ud && c.ud.l ? c.ud.l : 'Udostępnij')}${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${SC.urlPoz(CENY.P.find(p => p.id === KALK_ZM[c.id]) || {}, BAZA).replace(/\/ceny\/zywnosc\/#c-undefined$/, '/ceny/')}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -830,6 +831,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
    ['/ceny/', 'Ceny dziś: co potaniało, co podrożało', 'trending-down', 'codziennie', 'ceny dziś zmiany cen potaniało podrożało tanieje drożeje paliwo prąd'],
    ['/oszczednosci/', 'Ile możesz zaoszczędzić w ciągu roku', 'pig-money', 'ranking porad', 'oszczędności oszczędzanie oszczędzać ranking porady jak oszczędzić'],
    ['/okazje/', 'Dobre okazje teraz', 'sparkles', 'sprawdzone oferty', 'okazje okazja oferty za darmo za 0 zł promocje teraz'],
+   ...SC.DZIALY.filter(D => CENY.P.some(p => p.dz === D.id)).map(D => [`/ceny/${D.id}/`, D.st, D.ik, 'ceny dziś', `ceny ${D.nazwa} ${D.pyt} ${[...new Set(CENY.P.filter(p => p.dz === D.id).map(p => p.grupa))].join(' ')} cena dziś ile kosztuje podrożało potaniało`]),   // N330
    ['/tydzien/', 'Tygodnik: zmiany cen co niedzielę', 'calendar', 'co niedzielę', 'tygodnik niedziela tydzień zmiany cen'],
    ['/indeks/', 'Indeks: co podrożało w miesiącu', 'chart-bar', 'co miesiąc', 'indeks cen inflacja koszyk miesiąc miesięczny co podrożało w listopadzie grudniu drożyzna dane csv'],
    ['/odcinki/', 'Wszystkie odcinki', 'play', 'filmy', 'odcinki filmy film youtube tiktok facebook wideo'],
@@ -1022,7 +1024,7 @@ ${analityka}
     // aktualna zmiana ceny (ostatnie 30 dni) z /ceny/ – pozycja, która dotyczy kalkulatora z tej kategorii; największy skutek w zł
     const zm = CENY.P.filter(p => p.zmiana && Object.entries(KALK_ZM).some(([id, pid]) => pid === p.id && (KALK.find(x => x.id === id) || {}).cat === i))
       .sort((a, b) => Math.abs(b.zmiana.zl || 0) - Math.abs(a.zmiana.zl || 0) || Math.abs(b.zmiana.pr) - Math.abs(a.zmiana.pr))[0];
-    const cenaHtml = zm ? `<p class="card kat-cena ${zm.zmiana.d > 0 ? 'up' : 'dn'}">${N214.ikona(zm.zmiana.d > 0 ? 'trending-up' : 'trending-down', 'tik')}<span>${esc(SC.zdanie(zm, zm.zmiana))} <a href="${BAZA}/ceny/#c-${zm.id}">Ceny dziś →</a></span></p>` : '';
+    const cenaHtml = zm ? `<p class="card kat-cena ${zm.zmiana.d > 0 ? 'up' : 'dn'}">${N214.ikona(zm.zmiana.d > 0 ? 'trending-up' : 'trending-down', 'tik')}<span>${esc(SC.zdanie(zm, zm.zmiana))} <a href="${SC.urlPoz(zm, BAZA)}">Ceny dziś →</a></span></p>` : '';
     // pytania – tylko z naszych danych (ranking, filmy, źródła kalkulatorów)
     const faq = [];
     if (rada) faq.push([`Na czym najwięcej zaoszczędzisz w kategorii „${k.nazwa}”?`, `${rada.t}: ok. ${N214.kwota(rada.kw)} na rok. Przykład: ${rada.prz} ${rada.zal} Sprawdź w kalkulatorze na swoich liczbach.`]);
@@ -1404,8 +1406,7 @@ ${analityka}
 ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
 <section class="card rk-glowa">${okruszki([['Ceny dziś']], BAZA)}<h1>Co potaniało, co <mark>podrożało</mark>?</h1>
-<p class="pyt">Ceny, które sprawdzamy codziennie i co tydzień. Każda zmiana przeliczona na złotówki.</p>${CENY.P.some(p => p.wyk.length >= 3) ? `
-<p class="cz-wy">Wykresy: ostatnie ${SC.WYKRES_DNI} dni.</p>` : ''}${ZM_NAJ ? `
+<p class="pyt">Najważniejsze zmiany tygodnia. Każda przeliczona na złotówki. Wszystkie ceny – w grupach niżej.</p>${ZM_NAJ ? `
 ${linkIk(BAZA + ZM_NAJ.adres, 'calendar', `Co zdrożeje od 1 stycznia ${ZM_NAJ.rok}?`)}` : ''}${IX_NAJ ? `
 ${linkIk(BAZA + '/indeks/', 'chart-bar', `Indeks: co zdrożało w ${SIX.okrK(IX_NAJ)}?`)}` : ''}</section>
 ${SC.trescCeny(CENY.P, CENY_D.grupy, DZIS_C, BAZA, tyg)}
@@ -1417,6 +1418,30 @@ ${analityka}
 </body>
 </html>
 `);
+    // ---- N330: /ceny/<dział>/ – zmiany tygodnia w dziale + wszystkie ceny z aktualnością („sprawdzono dziś” / „odczyt sprzed N dni” / „brak aktualnej ceny”) ----
+    SC.DZIALY.forEach(D => {
+      const L = CENY.P.filter(p => p.dz === D.id && !p.woj);
+      if (!L.length) return;
+      const url = `${ORIGIN}/ceny/${D.id}/`;
+      CENY_DZ.push([url, DZIS_C]);
+      zapisz(cel(`ceny/${D.id}/index.html`), glowa(head({ title: `${D.st} | Ile Naprawdę`, desc: SC.opisDzialu(D, CENY.P), canonical: url,
+        ld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Ceny dziś', item: ORIGIN + '/ceny/' }, { '@type': 'ListItem', position: 3, name: D.nazwa, item: url }] } })) + `
+<body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Ceny', D.bn], baza: BAZA, menu: 'ceny' })}
+<main class="col nad">
+<section class="card rk-glowa">${okruszki([['Ceny dziś', '/ceny/'], [D.nazwa]], BAZA)}<h1>${esc(D.h1[0])}<mark>${esc(D.h1[1])}</mark>${esc(D.h1[2])}</h1>
+<p class="pyt">${esc(D.pyt)}</p>${CENY.P.some(p => p.dz === D.id && p.wyk.length >= 3) ? `
+<p class="cz-wy">Wykresy: ostatnie ${SC.WYKRES_DNI} dni.</p>` : ''}</section>
+${SC.trescDzial(D, CENY.P, CENY_D.grupy, DZIS_C, BAZA)}
+<section class="card"><p class="rk-l cz-nav"><a href="${BAZA}/ceny/">${N214.ikona('receipt', 'tik m')}Wszystkie grupy cen</a><a href="${BAZA}/tydzien/">${N214.ikona('calendar', 'tik m')}Tygodnik</a></p>
+<p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem. Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p></section>
+${stopkaN}
+</main>
+${analityka}
+</body>
+</html>
+`);
+    });
   }
 
   // ---- N239: /ceny/zmiany-RRRR/ – co zdrożeje od 1 stycznia (dane/zmiany_RRRR.json; tylko zmiany z oficjalnym źródłem; suma tylko z pozycji „każdy dom”) ----
@@ -1599,7 +1624,7 @@ const naj = kurls.map(x => x[1]).sort().pop();
 const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/promocje_pizza.json']]
   .map(([p, f]) => { const u = ORIGIN + p; return [u, (PLYTKI ? null : plikData(f)) || staraMapa[u] || dzis]; });
 const katurls = KATEGORIE.map((k, i) => [ORIGIN + katUrl(k), kurls.filter((_, j) => KALK[j].cat === i).map(x => x[1]).sort().pop() || naj]);   // N219: data najnowszej zmiany kalkulatora w kategorii
-const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/moje-rachunki/', naj], [ORIGIN + '/okazje/', dzis], [ORIGIN + '/ceny/', dzis],   // N214, N215, N227
+const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/moje-rachunki/', naj], [ORIGIN + '/okazje/', dzis], [ORIGIN + '/ceny/', dzis], ...CENY_DZ,   // N214, N215, N227, N330
   [ORIGIN + '/jak-liczymy/', JL_LASTMOD || dzis], [ORIGIN + '/dla-mediow/', naj],   // N259
   ...ZMIANY.map(Z => { const u = ORIGIN + Z.adres; return [u, (PLYTKI ? null : plikData(Z.plik)) || staraMapa[u] || dzis]; }),   // N239
   ...(IX_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/indeks/', IX_LISTA.find(Z => !Z.probny).zbudowano], ...IX_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/indeks/${Z.miesiac}/`, Z.zbudowano])] : []),   // N266

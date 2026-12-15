@@ -28,6 +28,8 @@ const odm = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 10
 // N324 (audyt 15.12.2026): wydanie NIEPEŁNE = próbne albo dane z < 20 dni miesiąca (pole niepelne z fabryka indeks.py; starsze pliki – liczymy z okresu).
 //   W tytule, nagłówku, opisie i zdaniach – „wydanie próbne – 3 dni (28–30.11.2026)” / „w dniach 28–30.11.2026”, nigdy „w listopadzie 2026” jak za cały miesiąc.
 const MIN_DNI = 20;
+// N330 (decyzja Pawła 15.12.2026 – ochrona baz danych): na CC BY 4.0 tylko nasze wyliczenia; ceny źródłowe należą do sklepów i serwisów
+const LIC_ZDANIE = 'Nasze wyliczenia – CC BY 4.0. Ceny źródłowe należą do sklepów i serwisów, podajemy je z nazwą źródła.';
 const dniDanych = W => W.dni_danych || (dniMiedzy(W.okres.od, W.okres.do) + 1);
 const niepelne = W => W.niepelne != null ? !!W.niepelne : (!!W.probny || dniDanych(W) < MIN_DNI);
 const zakresDat = (W, rok = true) => { const a = W.okres.od, b = W.okres.do, r = rok ? '.' + b.slice(0, 4) : '';
@@ -41,7 +43,10 @@ const nazwaPelna = W => W.nazwa + (niepelne(W) ? ': ' + etykieta(W) : '');
 function wydania() {
   let pl_ = [];
   try { pl_ = fs.readdirSync('dane/indeks').filter(f => /^\d{4}-\d{2}\.json$/.test(f)).sort().reverse(); } catch (e) { return []; }
-  return pl_.map(f => { try { return JSON.parse(fs.readFileSync('dane/indeks/' + f, 'utf8')); } catch (e) { console.log('UWAGA: zły plik indeksu ' + f); return null; } }).filter(Boolean);
+  // N330: strona czyta pełne dane (z cenami źródłowymi) z RRRR-MM-strona.json; RRRR-MM.json = plik do pobrania (same wyliczenia, CC BY 4.0)
+  return pl_.map(f => { const fs_ = 'dane/indeks/' + f.replace('.json', '-strona.json');
+    try { return JSON.parse(fs.readFileSync(fs.existsSync(fs_) ? fs_ : 'dane/indeks/' + f, 'utf8')); } catch (e) { console.log('UWAGA: zły plik indeksu ' + f); return null; } })
+    .filter(W => { if (W && W.pozycje && W.pozycje.length && W.pozycje[0].c0 == null) { console.log('UWAGA: indeks ' + W.miesiac + ' – brak pełnych danych (RRRR-MM-strona.json), pomijam'); return false; } return !!W; });
 }
 
 // jedno zdanie podsumowania (też opis SEO): „W listopadzie 2026 potaniały 3 z 13 sprawdzanych cen, nic nie podrożało – najbardziej benzyna 95 (−1,0%).”
@@ -143,9 +148,9 @@ function ld(W, url, ORIGIN) {
   return { '@context': 'https://schema.org', '@type': 'Dataset', name: `Indeks Ile Naprawdę – ${nazwaPelna(W)}`, description: zdanie(W) + ' Ceny prądu, paliw, abonamentów, serwisów, zakupów i leków na początku i na końcu ' + (niepelne(W) ? 'okresu.' : 'miesiąca.'),
     url, inLanguage: 'pl', isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/deed.pl',
     creator: { '@type': 'Organization', name: 'Ile Naprawdę', url: ORIGIN + '/' }, temporalCoverage: `${W.okres.od}/${W.okres.do}`, spatialCoverage: 'Polska', dateModified: W.zbudowano,
-    variableMeasured: ['cena na początku okresu', 'cena na końcu okresu', 'zmiana w zł', 'zmiana w %'],
+    variableMeasured: ['zmiana ceny w zł', 'zmiana ceny w %', 'zmiana grupy w %', 'wartość indeksu (początek okresu = 100)'],   // N330: bez cen źródłowych
     distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}.csv` }, { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}.json` },
-      ...(osDni(W) ? [{ '@type': 'DataDownload', encodingFormat: 'text/csv', name: 'Ceny dzień po dniu', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}-dni.csv` }] : [])] };
+      ...(osDni(W) ? [{ '@type': 'DataDownload', encodingFormat: 'text/csv', name: 'Indeks dzień po dniu', contentUrl: `${ORIGIN}/dane/indeks/${W.miesiac}-dni.csv` }] : [])] };
 }
 
 function tresc(W, lista, baza, okr, staly = false) {   // staly: na /indeks/ – link do stałego adresu tego wydania
@@ -164,8 +169,8 @@ ${opakIx(W)}
 <p class="cz-s ix-s ix-s0">Pod nazwą – cena dzień po dniu w ${esc(okrD(W))}.</p>` : ''}
 ${tabela(W, baza)}</section>
 <section class="card" aria-labelledby="ixh3"><h2 id="ixh3">Pobierz dane</h2>
-${staly ? `<p class="cz-s ix-s">Stały adres tego wydania (do cytowania): <a href="${baza}/indeks/${W.miesiac}/">ilenaprawde.pl/indeks/${W.miesiac}/</a></p>\n` : ''}<p class="rk-l ix-dl"><a href="/dane/indeks/${W.miesiac}.csv" download>${ikona('download', 'tik m')}Plik CSV (Excel)</a><a href="/dane/indeks/${W.miesiac}.json" download>${ikona('download', 'tik m')}Plik JSON</a>${osDni(W) ? `<a href="/dane/indeks/${W.miesiac}-dni.csv" download>${ikona('download', 'tik m')}Ceny dzień po dniu (CSV)</a>` : ''}</p>
-<p class="pyt rk-st"><b>Wolno używać z podaniem źródła: ilenaprawde.pl.</b> Licencja <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="license noopener" target="_blank">CC BY 4.0</a> – możesz kopiować, cytować, przerabiać i publikować te liczby (także w mediach i komercyjnie), jeśli podasz źródło, np. „Indeks Ile Naprawdę, ${esc(nazwaPelna(W))}, ilenaprawde.pl”.</p></section>
+${staly ? `<p class="cz-s ix-s">Stały adres tego wydania (do cytowania): <a href="${baza}/indeks/${W.miesiac}/">ilenaprawde.pl/indeks/${W.miesiac}/</a></p>\n` : ''}<p class="rk-l ix-dl"><a href="/dane/indeks/${W.miesiac}.csv" download>${ikona('download', 'tik m')}Zmiany w zł i % (CSV)</a><a href="/dane/indeks/${W.miesiac}.json" download>${ikona('download', 'tik m')}Plik JSON</a>${osDni(W) ? `<a href="/dane/indeks/${W.miesiac}-dni.csv" download>${ikona('download', 'tik m')}Indeks dzień po dniu (CSV)</a>` : ''}</p>
+<p class="pyt rk-st"><b>${LIC_ZDANIE}</b> W plikach: zmiana każdej ceny w zł i %, zmiana grup w %, wartości indeksu (początek okresu = 100) i metoda. Licencja <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="license noopener" target="_blank">CC BY 4.0</a> – możesz kopiować, cytować, przerabiać i publikować te liczby (także w mediach i komercyjnie), jeśli podasz źródło, np. „Indeks Ile Naprawdę, ${esc(nazwaPelna(W))}, ilenaprawde.pl”. Samych cen ze sklepów i serwisów nie ma w plikach – są w tabeli wyżej, z nazwą źródła.</p></section>
 <section class="card" aria-labelledby="ixh4"><h2 id="ixh4">Jak liczymy</h2>
 <p class="pyt rk-st">${esc(W.metoda)} Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem – co i jak często: <a href="${baza}/jak-liczymy/">jak liczymy</a>. Wydanie z ${dataD(W.zbudowano)}; archiwalnych wydań nie zmieniamy. To nie jest porada.</p>
 <p class="rk-l cz-nav"><a href="${baza}/ceny/">${ikona('receipt', 'tik m')}Ceny dziś</a><a href="${baza}/tydzien/">${ikona('calendar', 'tik m')}Tygodnik</a></p></section>${inne.length ? `
@@ -173,4 +178,4 @@ ${staly ? `<p class="cz-s ix-s">Stały adres tego wydania (do cytowania): <a hre
 <ol class="cz-arch">${inne.map(Z => `<li><a href="${baza}/indeks/${Z.miesiac}/"><b>${esc(Z.nazwa)}</b>${niepelne(Z) ? ` <span class="cz-pr">${esc(etykieta(Z))}</span>` : ''}<small>${esc(zdanie(Z))}</small></a></li>`).join('')}</ol></section>` : ''}`;
 }
 
-module.exports = { wydania, zdanie, niepelne, etykieta, okrD, okrK, nazwaPelna, zakresDat, wykres, wykresDuzy, daneDuzy, wniosek, tresc, ld };
+module.exports = { LIC_ZDANIE, wydania, zdanie, niepelne, etykieta, okrD, okrK, nazwaPelna, zakresDat, wykres, wykresDuzy, daneDuzy, wniosek, tresc, ld };

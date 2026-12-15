@@ -55,6 +55,9 @@ const PRZYPADKI = [
   ['pralka', K('pralka'), 1],
   ['telewizor', K('czuwanie'), 1],
   ['ceny dziś', '/ceny/', 1],
+  ['ceny paliw dziś', '/ceny/paliwa/'],   // N330: działy cen
+  ['ceny w sklepie spożywczym', '/ceny/zywnosc/'],
+  ['cena biletu do zoo', '/ceny/atrakcje/'],
   ['indeks cen', '/indeks/', 1],   // N266
   ['co podrożało w listopadzie', '/indeks/', 3],   // N266
   ['co zdrożeje od stycznia', '/ceny/zmiany-2027/', 1],   // N239

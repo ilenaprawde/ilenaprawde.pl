@@ -182,7 +182,7 @@
     },
     "za": "pełny bak (45 l)"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -270,7 +270,7 @@
     },
     "za": "pełny bak (45 l)"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -358,7 +358,7 @@
     },
     "za": "45 l gazu"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -447,7 +447,7 @@
    "woj": "dolnośląskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -500,7 +500,7 @@
    "woj": "kujawsko-pomorskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -545,7 +545,7 @@
    "woj": "lubelskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -578,7 +578,7 @@
    "woj": "lubuskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -611,7 +611,7 @@
    "woj": "łódzkie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
@@ -639,7 +639,7 @@
    "woj": "małopolskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -684,7 +684,7 @@
    "woj": "mazowieckie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -729,7 +729,7 @@
    "woj": "opolskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
@@ -757,7 +757,7 @@
    "woj": "podkarpackie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -794,7 +794,7 @@
    "woj": "podlaskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -831,7 +831,7 @@
    "woj": "pomorskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -864,7 +864,7 @@
    "woj": "śląskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -917,7 +917,7 @@
    "woj": "świętokrzyskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -982,7 +982,7 @@
    "woj": "warmińsko-mazurskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1015,7 +1015,7 @@
    "woj": "wielkopolskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1064,7 +1064,7 @@
    "woj": "zachodniopomorskie",
    "krajowa": "pb95",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1137,7 +1137,7 @@
    "woj": "dolnośląskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1190,7 +1190,7 @@
    "woj": "kujawsko-pomorskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1235,7 +1235,7 @@
    "woj": "lubelskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1268,7 +1268,7 @@
    "woj": "lubuskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
@@ -1296,7 +1296,7 @@
    "woj": "łódzkie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1329,7 +1329,7 @@
    "woj": "małopolskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
@@ -1357,7 +1357,7 @@
    "woj": "mazowieckie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1402,7 +1402,7 @@
    "woj": "opolskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
@@ -1430,7 +1430,7 @@
    "woj": "podkarpackie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1483,7 +1483,7 @@
    "woj": "podlaskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1544,7 +1544,7 @@
    "woj": "pomorskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1577,7 +1577,7 @@
    "woj": "śląskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1614,7 +1614,7 @@
    "woj": "świętokrzyskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1679,7 +1679,7 @@
    "woj": "warmińsko-mazurskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
@@ -1707,7 +1707,7 @@
    "woj": "wielkopolskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1752,7 +1752,7 @@
    "woj": "zachodniopomorskie",
    "krajowa": "on",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1825,7 +1825,7 @@
    "woj": "dolnośląskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1886,7 +1886,7 @@
    "woj": "kujawsko-pomorskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1931,7 +1931,7 @@
    "woj": "lubelskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -1964,7 +1964,7 @@
    "woj": "lubuskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
@@ -1992,7 +1992,7 @@
    "woj": "łódzkie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -2057,7 +2057,7 @@
    "woj": "małopolskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
@@ -2085,7 +2085,7 @@
    "woj": "mazowieckie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -2142,7 +2142,7 @@
    "woj": "opolskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
@@ -2170,7 +2170,7 @@
    "woj": "podkarpackie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -2207,7 +2207,7 @@
    "woj": "podlaskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
@@ -2235,7 +2235,7 @@
    "woj": "pomorskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -2268,7 +2268,7 @@
    "woj": "śląskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -2305,7 +2305,7 @@
    "woj": "świętokrzyskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -2370,7 +2370,7 @@
    "woj": "warmińsko-mazurskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
@@ -2398,7 +2398,7 @@
    "woj": "wielkopolskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -2431,7 +2431,7 @@
    "woj": "zachodniopomorskie",
    "krajowa": "lpg",
    "film": false,
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.autocentrum.pl/paliwa/ceny-paliw/",
    "odczyty": [
     [
@@ -4242,7 +4242,7 @@
     "x": 104,
     "zal": "przy 2 bochenkach tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4325,7 +4325,7 @@
     "x": 52,
     "zal": "przy jednej kostce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4408,7 +4408,7 @@
     "x": 156,
     "zal": "przy 3 litrach tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4491,7 +4491,7 @@
     "x": 52,
     "zal": "przy 10 jajkach tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4573,7 +4573,7 @@
    "skutek": {
     "za": "kilogram"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4655,7 +4655,7 @@
    "skutek": {
     "za": "kilogram"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4737,7 +4737,7 @@
    "skutek": {
     "za": "kilogram"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4820,7 +4820,7 @@
     "x": 52,
     "zal": "przy jednej paczce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4902,7 +4902,7 @@
    "skutek": {
     "za": "paczkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -4985,7 +4985,7 @@
     "x": 52,
     "zal": "przy pół kilo tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5068,7 +5068,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5151,7 +5151,7 @@
     "x": 104,
     "zal": "przy 2 jogurtach tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5234,7 +5234,7 @@
     "x": 52,
     "zal": "przy jednej kostce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5317,7 +5317,7 @@
     "x": 52,
     "zal": "przy jednej paczce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5400,7 +5400,7 @@
     "x": 104,
     "zal": "przy 2 opakowaniach tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5483,7 +5483,7 @@
     "x": 52,
     "zal": "przy kilogramie tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5566,7 +5566,7 @@
     "x": 52,
     "zal": "przy kilogramie tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5649,7 +5649,7 @@
     "x": 52,
     "zal": "przy jednej tacce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5732,7 +5732,7 @@
     "x": 24,
     "zal": "przy kilogramie co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5815,7 +5815,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5898,7 +5898,7 @@
     "x": 52,
     "zal": "przy jednej paczce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -5981,7 +5981,7 @@
     "x": 24,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6063,7 +6063,7 @@
    "skutek": {
     "za": "butelkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6146,7 +6146,7 @@
     "x": 26,
     "zal": "przy 8 rolkach co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6343,7 +6343,7 @@
     "x": 52,
     "zal": "przy jednym bochenku tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6422,7 +6422,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6501,7 +6501,7 @@
     "x": 26,
     "zal": "przy jednej bagietce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6580,7 +6580,7 @@
     "x": 52,
     "zal": "przy jednej bułce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6659,7 +6659,7 @@
     "x": 104,
     "zal": "przy 2 litrach tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6738,7 +6738,7 @@
     "x": 104,
     "zal": "przy 2 litrach tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6817,7 +6817,7 @@
     "x": 104,
     "zal": "przy 2 litrach tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6896,7 +6896,7 @@
     "x": 52,
     "zal": "przy jednym kubku tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -6975,7 +6975,7 @@
     "x": 52,
     "zal": "przy jednym kefirze tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7054,7 +7054,7 @@
     "x": 26,
     "zal": "przy litrze co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7133,7 +7133,7 @@
     "x": 52,
     "zal": "przy jednym serku tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7212,7 +7212,7 @@
     "x": 52,
     "zal": "przy jednym serku tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7290,7 +7290,7 @@
    "skutek": {
     "za": "kostkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7369,7 +7369,7 @@
     "x": 52,
     "zal": "przy jednym jogurcie tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7448,7 +7448,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7527,7 +7527,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7606,7 +7606,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7684,7 +7684,7 @@
    "skutek": {
     "za": "kawałek"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7762,7 +7762,7 @@
    "skutek": {
     "za": "kawałek"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7841,7 +7841,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7920,7 +7920,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -7999,7 +7999,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8078,7 +8078,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8157,7 +8157,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8236,7 +8236,7 @@
     "x": 26,
     "zal": "przy jednym pasztecie co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8315,7 +8315,7 @@
     "x": 52,
     "zal": "przy jednym opakowaniu tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8394,7 +8394,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8473,7 +8473,7 @@
     "x": 26,
     "zal": "przy jednej puszce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8551,7 +8551,7 @@
    "skutek": {
     "za": "opakowanie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8630,7 +8630,7 @@
     "x": 26,
     "zal": "przy jednej puszce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8708,7 +8708,7 @@
    "skutek": {
     "za": "puszkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8787,7 +8787,7 @@
     "x": 52,
     "zal": "przy kilogramie tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8846,7 +8846,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8893,7 +8893,7 @@
     "x": 26,
     "zal": "przy jednej siatce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -8956,7 +8956,7 @@
     "x": 26,
     "zal": "przy kilogramie co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9035,7 +9035,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9114,7 +9114,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9193,7 +9193,7 @@
     "x": 52,
     "zal": "przy jednym opakowaniu tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9272,7 +9272,7 @@
     "x": 52,
     "zal": "przy jednym opakowaniu tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9350,7 +9350,7 @@
    "skutek": {
     "za": "główkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9429,7 +9429,7 @@
     "x": 52,
     "zal": "przy jednej główce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9508,7 +9508,7 @@
     "x": 52,
     "zal": "przy jednej sałacie tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9587,7 +9587,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9665,7 +9665,7 @@
    "skutek": {
     "za": "opakowanie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9744,7 +9744,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9822,7 +9822,7 @@
    "skutek": {
     "za": "paczkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9900,7 +9900,7 @@
    "skutek": {
     "za": "paczkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -9979,7 +9979,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10057,7 +10057,7 @@
    "skutek": {
     "za": "opakowanie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10135,7 +10135,7 @@
    "skutek": {
     "za": "kilogram"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10214,7 +10214,7 @@
     "x": 52,
     "zal": "przy jednej paczce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10292,7 +10292,7 @@
    "skutek": {
     "za": "paczkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10370,7 +10370,7 @@
    "skutek": {
     "za": "puszkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10448,7 +10448,7 @@
    "skutek": {
     "za": "butelkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10527,7 +10527,7 @@
     "x": 26,
     "zal": "przy jednej kostce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10606,7 +10606,7 @@
     "x": 26,
     "zal": "przy jednym kubku co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10684,7 +10684,7 @@
    "skutek": {
     "za": "opakowanie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10762,7 +10762,7 @@
    "skutek": {
     "za": "słoik"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10840,7 +10840,7 @@
    "skutek": {
     "za": "torebkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10918,7 +10918,7 @@
    "skutek": {
     "za": "butelkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -10996,7 +10996,7 @@
    "skutek": {
     "za": "słoik"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11074,7 +11074,7 @@
    "skutek": {
     "za": "słoik"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11152,7 +11152,7 @@
    "skutek": {
     "za": "butelkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11230,7 +11230,7 @@
    "skutek": {
     "za": "paczkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11308,7 +11308,7 @@
    "skutek": {
     "za": "torebkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11387,7 +11387,7 @@
     "x": 52,
     "zal": "przy jednej tabliczce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11466,7 +11466,7 @@
     "x": 52,
     "zal": "przy jednej tabliczce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11545,7 +11545,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11624,7 +11624,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11695,7 +11695,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11774,7 +11774,7 @@
     "x": 52,
     "zal": "przy jednym batonie tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11853,7 +11853,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -11932,7 +11932,7 @@
     "x": 52,
     "zal": "przy jednym batoniku tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12011,7 +12011,7 @@
     "x": 52,
     "zal": "przy jednej butelce tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12090,7 +12090,7 @@
     "x": 52,
     "zal": "przy litrze tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12169,7 +12169,7 @@
     "x": 52,
     "zal": "przy litrze tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12248,7 +12248,7 @@
     "x": 26,
     "zal": "przy jednej zgrzewce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12327,7 +12327,7 @@
     "x": 52,
     "zal": "przy litrze tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12405,7 +12405,7 @@
    "skutek": {
     "za": "słoik"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12447,7 +12447,7 @@
    "skutek": {
     "za": "słoik"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12525,7 +12525,7 @@
    "skutek": {
     "za": "paczkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12603,7 +12603,7 @@
    "skutek": {
     "za": "kilogram"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12673,7 +12673,7 @@
    "skutek": {
     "za": "paczkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12751,7 +12751,7 @@
    "skutek": {
     "za": "opakowanie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12830,7 +12830,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12909,7 +12909,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -12988,7 +12988,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13067,7 +13067,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13145,7 +13145,7 @@
    "skutek": {
     "za": "pizzę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13223,7 +13223,7 @@
    "skutek": {
     "za": "paczkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13301,7 +13301,7 @@
    "skutek": {
     "za": "paczkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13379,7 +13379,7 @@
    "skutek": {
     "za": "opakowanie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13457,7 +13457,7 @@
    "skutek": {
     "za": "opakowanie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13535,7 +13535,7 @@
    "skutek": {
     "za": "butelkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13613,7 +13613,7 @@
    "skutek": {
     "za": "opakowanie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13691,7 +13691,7 @@
    "skutek": {
     "za": "butelkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13769,7 +13769,7 @@
    "skutek": {
     "za": "butelkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13847,7 +13847,7 @@
    "skutek": {
     "za": "butelkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -13925,7 +13925,7 @@
    "skutek": {
     "za": "rolkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14004,7 +14004,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14082,7 +14082,7 @@
    "skutek": {
     "za": "tubkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14160,7 +14160,7 @@
    "skutek": {
     "za": "tubkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14238,7 +14238,7 @@
    "skutek": {
     "za": "opakowanie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14316,7 +14316,7 @@
    "skutek": {
     "za": "butelkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14394,7 +14394,7 @@
    "skutek": {
     "za": "butelkę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14472,7 +14472,7 @@
    "skutek": {
     "za": "sztukę"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14550,7 +14550,7 @@
    "skutek": {
     "za": "opakowanie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14628,7 +14628,7 @@
    "skutek": {
     "za": "pudełko"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14707,7 +14707,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14786,7 +14786,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14865,7 +14865,7 @@
     "x": 26,
     "zal": "przy jednej paczce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -14944,7 +14944,7 @@
     "x": 26,
     "zal": "przy jednej puszce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -15023,7 +15023,7 @@
     "x": 26,
     "zal": "przy jednej puszce co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -15102,7 +15102,7 @@
     "x": 26,
     "zal": "przy jednym opakowaniu co dwa tygodnie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -15180,7 +15180,7 @@
    "skutek": {
     "za": "worek"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -15258,7 +15258,7 @@
    "skutek": {
     "za": "opakowanie"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -15337,7 +15337,7 @@
     "x": 52,
     "zal": "przy jednym opakowaniu tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -15416,7 +15416,7 @@
     "x": 104,
     "zal": "przy 2 puszkach tygodniowo"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [
@@ -15494,7 +15494,7 @@
    "skutek": {
     "za": "worek"
    },
-   "co": "co tydzień (poniedziałek)",
+   "co": "codziennie",
    "url": "https://www.frisco.pl",
    "odczyty": [
     [

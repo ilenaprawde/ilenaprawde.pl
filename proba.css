@@ -1112,3 +1112,11 @@ html:not(.js) .ix-b{cursor:default}
  .ul-g,.ul-i{order:4;flex:1 1 0}.ul-zg{order:5}
  .ul-pasek{padding:8px 12px}
 }
+/* N330: aktualność ceny i historia przy pozycji (/ceny/<grupa>/), kafelki grup na /ceny/ */
+.cz-a{margin:4px 0 0 46px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px;color:var(--mut)}
+.cz-a .tik{width:15px;height:15px;flex:none}
+.cz-a.dzis{color:var(--zielony)}.cz-a.brak{color:var(--czerwony)}
+.cz-h{margin:4px 0 0 46px;font-size:13px;color:var(--mut)}
+.cz-h summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--akc);font-weight:700}
+.cz-h ul{list-style:none;margin:0 0 4px;padding:0}.cz-h li{padding:1px 0}.cz-h b{font-family:var(--mono);color:var(--tekst)}
+.cz-kaf .kat-lista{margin-top:4px}.cz-kafs{margin:10px 0 0}

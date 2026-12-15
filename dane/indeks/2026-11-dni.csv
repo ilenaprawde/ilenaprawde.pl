@@ -1,5 +1,5 @@
-"# Indeks Ile Naprawdę – listopad 2026, ceny dzień po dniu (wydanie próbne); pusta komórka = brak odczytu; licencja CC BY 4.0 – wolno kopiować, cytować i przetwarzać (także komercyjnie) z podaniem źródła: ilenaprawde.pl"
-data,Benzyna 95 (zł/l),LPG (zł/l),Diesel (zł/l),Abonament Play Oferta S (zł/mies.),Abonament Plus Oferta S (zł/mies.),Abonament T-Mobile (zł/mies.),Abonament Virgin Mobile S (zł/mies.),Abonament nju mobile (zł/mies.),Red Bull MOBILE (zł/mies.),Spotify Family (zł/mies.),Apap (zł/opak.),Efferalgan (zł/opak.),Paracetamol Zentiva (zł/opak.)
-2026-11-28,,,,45.0,40.0,,20.0,31.0,30.0,,,,
-2026-11-29,5.75,3.91,7.1,45.0,40.0,75.0,20.0,31.0,30.0,45.99,10.99,12.2,2.99
-2026-11-30,5.69,3.89,7.07,45.0,40.0,75.0,20.0,31.0,30.0,45.99,10.99,12.2,2.99
+"# Indeks Ile Naprawdę – listopad 2026, wartości indeksu dzień po dniu (początek okresu = 100) (wydanie próbne); pusta komórka = brak odczytu; licencja CC BY 4.0 – nasze wyliczenia (zmiany cen w zł i %, zmiany grup w %, wartości indeksu, metodologia) wolno kopiować, cytować i przetwarzać (także komercyjnie) z podaniem źródła: ilenaprawde.pl. Ceny źródłowe należą do sklepów i serwisów – nie ma ich w plikach i nie obejmuje ich ta licencja."
+data,Benzyna 95 (indeks),LPG (indeks),Diesel (indeks),Abonament Play Oferta S (indeks),Abonament Plus Oferta S (indeks),Abonament T-Mobile (indeks),Abonament Virgin Mobile S (indeks),Abonament nju mobile (indeks),Red Bull MOBILE (indeks),Spotify Family (indeks),Apap (indeks),Efferalgan (indeks),Paracetamol Zentiva (indeks)
+2026-11-28,,,,100.0,100.0,,100.0,100.0,100.0,,,,
+2026-11-29,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0
+2026-11-30,99.0,99.5,99.6,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0

@@ -94,6 +94,9 @@ ${spr.map(p => `<tr><th scope="row">${esc(p.nazwa)}<small>sprawdzone <time datet
 <p>Tu zapisujemy każdą zmianę w liczbach i wzorach kalkulatorów. Zmiany samych cen przez automat widać na stronie <a href="${baza}/ceny/">Ceny dziś</a>.</p>
 ${popr ? `<ul class="jl-popr">\n${popr}\n</ul>` : '<p>Na razie bez poprawek.</p>'}
 <p>Znalazłeś błąd w liczbach? Napisz: <a href="mailto:${KONTAKT}">${KONTAKT}</a> – poprawimy i dopiszemy tutaj.</p>
+<h2 id="licencja">Czy mogę użyć tych danych?</h2>
+<p><b>Nasze wyliczenia – CC BY 4.0. Ceny źródłowe należą do sklepów i serwisów, podajemy je z nazwą źródła.</b></p>
+<p>Na licencji CC BY 4.0 (z podaniem źródła: ilenaprawde.pl) udostępniamy zmiany cen w zł i %, zmiany grup w %, wartości indeksu i metodę – pliki do pobrania są w <a href="${baza}/indeks/">Indeksie</a>. Pojedynczych cen produktów ze sklepów i cen paliw z serwisów nie ma w plikach do pobrania – na stronie pokazujemy je z nazwą źródła.</p>
 <h2>Kto to robi</h2>
 <p>Ile Naprawdę to niezależny projekt, bez reklamodawców i sponsorów. Filmy i strona powstają z pomocą AI, a każde obliczenie sprawdzamy wzorem i testem przed publikacją. To nie jest porada finansowa.</p>
 <p>Kontakt: <a href="mailto:${KONTAKT}">${KONTAKT}</a>. Masz bloga albo portal? <a href="${baza}/dla-mediow/">Wklej nasz kalkulator u siebie →</a></p>`;

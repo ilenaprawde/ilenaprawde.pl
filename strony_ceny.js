@@ -84,6 +84,47 @@ function zdanie(p, z) {
 }
 const maSkutek = z => z && z.zl != null && !!kwotaSk(z.zl);
 
+// ---------- N330: aktualność ceny (wg częstotliwości źródła – pole „co” z fabryka silnik/ceny_dzis.py) ----------
+// „Sprawdzono dziś” / „Odczyt sprzed N dni” / „Brak aktualnej ceny” – ostatni POTWIERDZONY odczyt starszy niż limit dla częstotliwości:
+// codziennie → 3 dni, co tydzień → 9 dni, raz w miesiącu → 35 dni, ręcznie → 45 dni. Cena bez aktualnego odczytu zostaje na liście
+// (z dopiskiem), ale NIE idzie do „W tym tygodniu”, Tygodnika, filmu ani na główną.
+const LIMIT_DNI = co => /codziennie/.test(co || '') ? 3 : /tydzie/.test(co || '') ? 9 : /miesi/.test(co || '') ? 35 : /ręcznie/.test(co || '') ? 45 : 9;
+const dniOd = (d, dzis) => Math.round((Date.parse(dzis + 'T12:00:00Z') - Date.parse(d + 'T12:00:00Z')) / 864e5);
+function aktualnosc(p, dzis) {
+  const d = p.ostatni_ok || (p.odc && p.odc.length ? p.odc[p.odc.length - 1].d : null) || p.data;
+  if (!d) return { st: 'brak', dni: null, d: null };
+  const n = Math.max(0, dniOd(d, dzis));
+  return { st: n > LIMIT_DNI(p.co) ? 'brak' : n === 0 ? 'dzis' : 'stary', dni: n, d };
+}
+const aktualna = p => !p.akt || p.akt.st !== 'brak';
+const dniPL = n => `${n} ${n === 1 ? 'dnia' : 'dni'}`;
+const aktTekst = a => a.st === 'dzis' ? 'Sprawdzono dziś' : a.st === 'stary' ? `Odczyt sprzed ${dniPL(a.dni)}` : `Brak aktualnej ceny${a.d ? ` – ostatni odczyt ${dm(a.d)}` : ''}`;
+const aktHtml = a => a ? `<p class="cz-a ${a.st}">${a.st === 'dzis' ? ikona('check', 'tik') : a.st === 'brak' ? ikona('alert-triangle', 'tik') : ikona('clock', 'tik')}${aktTekst(a)}</p>` : '';
+
+// ---------- N330: działy /ceny/<id>/ – podział długiej strony (decyzja Pawła 15.12.2026) ----------
+// Każda grupa z ceny_dzis.json należy do DOKŁADNIE jednego działu. Grupy sklepowe (ceny z Frisco.pl itd.) + Apteka → „zywnosc”;
+// grupa spoza listy (nowa) → dział „transport” (Dostawa i bilety) + uwaga w budowie.
+const DZIALY = [
+  { id: 'zywnosc', nazwa: 'Jedzenie i chemia', bn: 'w sklepie', ik: 'shopping-cart', st: 'Co podrożało w sklepie spożywczym?', h1: ['Co podrożało w ', 'sklepie', '?'],
+    pyt: 'Chleb, mleko, mięso, owoce, chemia, higiena i apteka – ceny regularne z konkretnego sklepu internetowego.', grupy: ['Apteka'], sklepowe: true },
+  { id: 'paliwa', nazwa: 'Paliwa', bn: 'paliw', ik: 'gas-station', st: 'Ile kosztuje paliwo dziś?', h1: ['Ile kosztuje ', 'paliwo', ' dziś?'],
+    pyt: 'Benzyna 95, olej napędowy i LPG – średnio w Polsce i w Twoim województwie.', grupy: ['Paliwa'] },
+  { id: 'energia', nazwa: 'Prąd i gaz', bn: 'prądu i gazu', ik: 'bolt', st: 'Ile kosztuje prąd i gaz?', h1: ['Ile kosztuje ', 'prąd', ' i gaz?'],
+    pyt: 'Cena prądu (taryfa G11 i G12) i gazu dla domu – ze stron sprzedawców.', grupy: ['Prąd', 'Gaz'] },
+  { id: 'abonamenty', nazwa: 'Abonamenty i serwisy', bn: 'abonamentów', ik: 'device-mobile', st: 'Ile kosztują abonamenty i serwisy?', h1: ['Ile kosztują ', 'abonamenty', '?'],
+    pyt: 'Abonamenty na telefon, Netflix, HBO Max, Disney+, Spotify i inne serwisy – ceny z oficjalnych stron.', grupy: ['Abonamenty na telefon', 'Serwisy i subskrypcje'] },
+  { id: 'transport', nazwa: 'Dostawa i bilety', bn: 'dostawy', ik: 'bus', st: 'Ile kosztuje dostawa i bilet?', h1: ['Ile kosztuje ', 'dostawa', ' i bilet?'],
+    pyt: 'Bilety komunikacji miejskiej, dostawa paczek, Allegro Smart! i materiały budowlane.', grupy: ['Komunikacja miejska', 'Zakupy'], reszta: true },
+  { id: 'atrakcje', nazwa: 'Atrakcje dla rodzin', bn: 'atrakcji', ik: 'ticket', st: 'Ile kosztują bilety do atrakcji?', h1: ['Ile kosztują ', 'bilety', ' do atrakcji?'],
+    pyt: 'Parki wodne, termy, zoo, parki rozrywki i trampoliny – bilety z oficjalnych cenników.', grupy: ['Atrakcje dla rodzin'] },
+];
+// id działu dla grupy (P – wszystkie pozycje: grupa sklepowa = ma ceny z SKLEP)
+function dzialGrupy(g, P) {
+  const d = DZIALY.find(x => x.grupy.includes(g)) || (sklepowa(P, g) ? DZIALY.find(x => x.sklepowe) : null) || DZIALY.find(x => x.reszta);
+  return d.id;
+}
+const urlPoz = (p, baza = '') => `${baza}/ceny/${p.dz || 'zywnosc'}/#c-${p.id}`;
+
 function pozycje(I, D, SPR, dzis) {
   const uwagi = [];
   const P = (D && D.pozycje || []).map(p => {
@@ -112,6 +153,9 @@ function pozycje(I, D, SPR, dzis) {
     return Object.assign({}, p, { teraz, data, zDanych, odc, prev, od, link, wyk: punkty30(odc, dzis),
       zmiana: prev != null ? mk(prev) : null, tydzien: tyg ? Object.assign(mk(tyg.stara), tyg) : null });
   }).filter(Boolean);
+  // N330: aktualność odczytu i dział (/ceny/<dział>/) każdej pozycji
+  P.forEach(p => { p.akt = aktualnosc(p, dzis); p.dz = dzialGrupy(p.grupa, P); });
+  [...new Set(P.map(p => p.grupa))].filter(g => !DZIALY.some(d => d.grupy.includes(g)) && !sklepowa(P, g)).forEach(g => uwagi.push(`ceny: grupa „${g}” bez działu w DZIALY (strony_ceny.js) – trafia do /ceny/transport/`));
   return { P, uwagi };
 }
 
@@ -119,7 +163,7 @@ function pozycje(I, D, SPR, dzis) {
 // N285: ceny w województwach nie idą do „W tym tygodniu” ani do Tygodnika (tylko średnie krajowe); „film”: false (atrakcje) → bf (nie do filmu)
 // N319: pozycja, której 2 ostatnie odczyty z rzędu się nie udały (bledy ≥ 2 – np. paliwa 11–12.12.2026), nie idzie do zmian tygodnia ani do Tygodnika/filmu:
 // „teraz” to wtedy stara potwierdzona cena – nie podajemy jej jako nowej (na /ceny/ zostaje z dopiskiem „Nie udało się sprawdzić ceny ostatnio…”)
-const top = (P, n = 5) => P.filter(p => !p.woj && p.skutek && maSkutek(p.tydzien) && !((p.bledy || 0) >= 2))
+const top = (P, n = 5) => P.filter(p => !p.woj && p.skutek && maSkutek(p.tydzien) && !((p.bledy || 0) >= 2) && aktualna(p))   // N330: bez cen nieaktualnych
   .sort((a, b) => Math.abs(b.tydzien.zl) - Math.abs(a.tydzien.zl)).slice(0, n)
   .map(p => ({ id: p.id, ik: p.ik, zd: zdanie(p, p.tydzien), link: p.link, zl: Math.round(p.tydzien.zl * 100) / 100, gora: p.tydzien.d > 0,
     // N215b: pola do automatu filmu „Tygodnik” (fabryka silnik/tygodnik_film.py) – te same liczby co w zdaniu
@@ -178,12 +222,15 @@ function wykres(pkt, kier, nazwa, j, o = {}) {
 function wiersz(p, baza) {
   const z = p.zmiana, kl = z ? (z.d < 0 ? 'dn' : 'up') : '';
   const zm = z ? `<p class="cz-z ${kl}"><b>${z.d < 0 ? '▼' : '▲'} ${roznica(z.d, p.j)} (${z.d < 0 ? '−' : '+'}${procent(z.pr)})</b> od ${dm(p.od)}</p>`
-    : p.odc.length ? `<p class="cz-z">bez zmian od ${dm(p.odc[0].d)}</p>` : '';
+    : p.odc.length && !(p.akt && p.akt.st === 'brak') ? `<p class="cz-z">bez zmian od ${dm(p.odc[0].d)}</p>` : '';   // N330: przy „Brak aktualnej ceny” bez trzeciej daty
   const zr = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${esc(p.zrodlo || p.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : esc(p.zrodlo || '');
-  const bl = p.bledy >= 2 ? `<p class="cz-b">Nie udało się sprawdzić ceny ostatnio (${p.bledy} razy z rzędu) – pokazujemy ostatnią potwierdzoną.</p>` : '';
+  const bl = p.bledy >= 2 && !(p.akt && p.akt.st === 'brak') ? `<p class="cz-b">Nie udało się sprawdzić ceny ostatnio (${p.bledy} razy z rzędu) – pokazujemy ostatnią potwierdzoną.</p>` : '';
+  // N330: historia – zmiany ceny z ostatnich 120 dni (najnowsze pierwsze, do 8), tylko gdy cena się zmieniała
+  const hist = []; (p.odc || []).forEach(o => { if (!hist.length || Math.abs(hist[hist.length - 1].c - o.c) > 1e-9) hist.push(o); });
+  const hi = hist.length >= 2 ? `<details class="cz-h"><summary>Historia ceny</summary><ul>${hist.slice(-8).reverse().map((o, k) => `<li>od ${dm(o.d)}: <b>${cena(o.c, p.j)}</b></li>`).join('')}</ul></details>` : '';
   return `<li class="cz" id="c-${p.id}">
  <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.nazwa)}</h3><p class="cz-c"><b>${cena(p.teraz, p.j)}</b>${p.opak && p.opak.cena_za && p.opak.j !== 'szt.' ? `<small class="cz-op1">${esc(opakT(p.opak))} · ${esc(cena(p.opak.cena_za, p.opak.j_za))}</small>` : ''}${wykres(p.wyk, kl, p.krotko || p.nazwa, p.j)}</p></div></div>
- ${zm}${bl}
+ ${zm}${aktHtml(p.akt)}${bl}${hi}
  <p class="cz-s">Źródło: ${zr}${p.data ? `, sprawdzone ${dataPL(p.data)}` : ''}${p.zDanych ? ' (cena w kalkulatorze)' : ''}${p.link ? ` · <a href="${baza}${p.link}">${p.link.startsWith('/kalkulatory/') ? 'Kalkulator' : 'Porównaj'}</a>` : ''}</p>
 </li>`;
 }
@@ -196,7 +243,7 @@ const zaJ = o => o && o.j_za ? o.j_za.split('/')[1] : '';
 function mniejWOpak(P, dzis, dni = 30) {
   const gr = dodajDni(dzis, -dni);
   return P.flatMap(p => (p.gramatura || []).filter(g => g.data > gr && g.data <= dzis && g.przed && g.po && g.po.j === g.przed.j && g.po.ilosc < g.przed.ilosc)
-    .map(g => ({ id: p.id, ik: p.ik, krotko: p.krotko || p.nazwa, nazwa: p.nazwa, data: g.data, przed: g.przed, po: g.po,
+    .map(g => ({ id: p.id, dz: p.dz, ik: p.ik, krotko: p.krotko || p.nazwa, nazwa: p.nazwa, data: g.data, przed: g.przed, po: g.po,
       pr: g.przed.cena_za && g.po.cena_za ? (g.po.cena_za - g.przed.cena_za) / g.przed.cena_za * 100 : null }))).sort((a, b) => b.data.localeCompare(a.data));
 }
 // „Masło: 180 g zamiast 200 g (od 3.12) – kilogram drożej o 11%: 34,94 zł zamiast 31,45 zł.”
@@ -205,7 +252,7 @@ const zdOpak = g => nbsp(`${g.krotko}: ${opakT(g.po)} zamiast ${opakT(g.przed)} 
 const sekcjaOpak = (L, baza, h = 'hop') => L.length ? `<section class="card cz-op" aria-labelledby="${h}"><h2 id="${h}">Mniej w opakowaniu</h2>
 <p class="cz-s">Ten sam produkt, mniejsze opakowanie – to nie jest zmiana ceny na półce, ale za kilogram płacisz więcej.</p>
 <ul class="cz-tl">
-${L.map(g => `<li class="cz-top up">${ikona('package', 'tik cz-ti')}<p>${esc(zdOpak(g))} <a href="${baza}/ceny/#c-${g.id}">Zobacz →</a></p></li>`).join('\n')}
+${L.map(g => `<li class="cz-top up">${ikona('package', 'tik cz-ti')}<p>${esc(zdOpak(g))} <a href="${baza}/ceny/${g.dz || 'zywnosc'}/#c-${g.id}">Zobacz →</a></p></li>`).join('\n')}
 </ul></section>` : '';
 
 // zW = N262: wykres 30 dni pod zdaniem (tylko tygodnik – na /ceny/ wykres jest przy pozycji niżej)
@@ -253,46 +300,65 @@ const WOJ_JS = "(function(){var s=document.getElementById('cz-woj');if(!s)return
   + "if(w&&![].some.call(s.options,function(o){return o.value===w}))w='';s.value=w;pokaz();"
   + "s.addEventListener('change',function(){w=s.value;try{if(w)localStorage.setItem(K,w);else localStorage.removeItem(K)}catch(e){}pokaz()})})()";
 
-function trescCeny(P, grupy, dzis, baza, tygodniki) {
-  const T = top(P), gr30 = dodajDni(dzis, -30), OP = mniejWOpak(P, dzis);
-  const wszG = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g)));
-  // N296: dział = nagłówek na tle strony (bez białej karty) + JEDNA ramka z grupami jako niskie wiersze oddzielone cienką linią
-  const dzial = (G, tytul, opis) => { const w = P.filter(p => !p.woj && G.includes(p.grupa)); return G.length && w.length ? `<section class="cz-dz" aria-labelledby="hdz-${gid(tytul)}"><h2 id="hdz-${gid(tytul)}">${esc(tytul)} <span class="cz-dn">${lCen(w.length)}</span></h2><p class="cz-do">${opis}</p>
-<div class="card cz-dl">
-${G.map(g => sekcja(g, G.length === 1 && g === tytul ? 'Zobacz wszystkie ceny' : '')).join('\n')}
-</div></section>` : ''; };
-  const sekcja = (g, etyk) => {
-    const w = P.filter(p => p.grupa === g && !p.woj), W = wojWiersze(P, g, dzis);
-    if (!w.length) return '';
-    const zm = w.filter(p => p.zmiana && p.od >= gr30).sort((a, b) => (b.od || '').localeCompare(a.od || '')), bez = w.filter(p => !zm.includes(p));
-    return `<details class="cz-gr" id="g-${gid(g)}"><summary><h3 class="cz-gt">${esc(etyk || NAPIS_GR[g] || g)}</h3><span class="cz-gs">${lCen(w.length)}${zm.length ? ` · <b>${lZm(zm.length)}</b> w 30 dni` : ''}</span></summary>
-${notaSklep(w)}${W.length ? wojWybor(W) : ''}<ul class="cz-l">\n${zm.concat(bez).map(p => { const ww = W.filter(x => x.krajowa === p.id);   // N285: wiersze województwa zaraz pod średnią krajową, którą zastępują
+// N330: jedna grupa jako zwijana sekcja (lista: najpierw ceny zmienione w 30 dniach; wiersze województwa pod średnią krajową – N285)
+function sekcjaGrupy(P, g, dzis, baza, otwarta) {
+  const gr30 = dodajDni(dzis, -30), w = P.filter(p => p.grupa === g && !p.woj), W = wojWiersze(P, g, dzis);
+  if (!w.length) return '';
+  const zm = w.filter(p => p.zmiana && p.od >= gr30).sort((a, b) => (b.od || '').localeCompare(a.od || '')), bez = w.filter(p => !zm.includes(p));
+  return `<details class="cz-gr" id="g-${gid(g)}"${otwarta ? ' open' : ''}><summary><h3 class="cz-gt">${esc(NAPIS_GR[g] || g)}</h3><span class="cz-gs">${lCen(w.length)}${zm.length ? ` · <b>${lZm(zm.length)}</b> w 30 dni` : ''}</span></summary>
+${notaSklep(w)}${W.length ? wojWybor(W) : ''}<ul class="cz-l">\n${zm.concat(bez).map(p => { const ww = W.filter(x => x.krajowa === p.id);
   return (ww.length ? wiersz(p, baza).replace('<li class="cz"', `<li class="cz" data-kraj="${p.id}"`) : wiersz(p, baza))
     + ww.map(x => '\n' + wiersz(x, baza).replace('<li class="cz"', `<li class="cz cz-woj" data-woj="${esc(x.woj)}" data-krajowa="${x.krajowa}" hidden`).replace('<div class="cz-g">', `<p class="cz-wz">${esc(x.wzd)}</p>\n <div class="cz-g">`)).join(''); }).join('\n')}\n</ul>
 </details>`;
-  };
-  // N296: trzy działy, od najważniejszego dla zwykłego człowieka: rachunki i paliwo → zakupy w sklepie → atrakcje dla rodzin
-  const gA = wszG.filter(g => g === GRUPA_ATR), gS = wszG.filter(g => !gA.includes(g) && sklepowa(P, g)), gR = wszG.filter(g => !gS.includes(g) && !gA.includes(g));
-  const sekcje = gS.length || gA.length
-    ? dzial(gR, 'Rachunki i paliwo', 'Prąd, gaz, paliwo, bilety, abonamenty, apteka. Dotknij grupy, żeby zobaczyć ceny.') + '\n'
-      + dzial(gS, 'Zakupy w sklepie', 'Jedzenie, chemia, higiena – ceny regularne z konkretnego sklepu internetowego (prawie wszystkie z Frisco.pl), nie średnia dla Polski.') + '\n'
-      + dzial(gA, 'Atrakcje dla rodzin', 'Bilety do parków wodnych, zoo, wesołych miasteczek, parków trampolin – z oficjalnych cenników.')
-    : dzial(wszG, 'Wszystkie ceny', 'Dotknij grupy, żeby zobaczyć ceny.');
-  const ost = tygodniki.length ? tygodniki[0] : null;
+}
+const HASH_JS = "(function(){function o(){var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),d=e&&e.closest('details');if(d&&!d.open){d.open=true;e.scrollIntoView()}}o();addEventListener('hashchange',o)})()";
+// grupy działu w kolejności z ceny_dzis.json (potem nowe)
+const grupyDzialu = (D, P, grupy) => { const wsz = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g)));
+  const G = wsz.filter(g => P.some(p => p.grupa === g && p.dz === D.id));
+  return D.sklepowe ? G.filter(g => !D.grupy.includes(g)).concat(G.filter(g => D.grupy.includes(g))) : G; };   // Apteka na końcu „Jedzenia i chemii”
+const zmiany30 = (L, dzis) => L.filter(p => !p.woj && p.zmiana && p.od >= dodajDni(dzis, -30)).length;
+
+// /ceny/ – krótkie podsumowanie: „W tym tygodniu” (5 największych zmian ze skutkiem w zł, tylko ceny aktualne) + kafelki działów.
+// Stare kotwice /ceny/#c-<id> i /ceny/#g-<grupa> (linki z FB, obrazków, Google) → przekierowanie do działu (bez 404, bez pustej strony).
+function trescCeny(P, grupy, dzis, baza, tygodniki) {
+  const T = top(P), ost = tygodniki.length ? tygodniki[0] : null;
+  const kafle = DZIALY.map(D => { const L = P.filter(p => p.dz === D.id && !p.woj); if (!L.length) return '';
+    const zm = zmiany30(L, dzis), ak = L.filter(p => p.akt && p.akt.st === 'dzis').length, br = L.filter(p => p.akt && p.akt.st === 'brak').length;
+    const podp = `${lCen(L.length)}${zm ? ` · ${lZm(zm)} w 30 dni` : ''}${ak ? ` · ${ak === L.length ? 'wszystkie' : ak} sprawdzone dziś` : ''}${br ? ` · ${br === L.length ? 'brak aktualnych cen' : br + ' bez aktualnej ceny'}` : ''}`;
+    return `<li><a class="kat-w" href="${baza}/ceny/${D.id}/">${ikona(D.ik, 'ico')}<span class="kat-t"><span class="kat-n"><b>${esc(D.nazwa)}</b></span><span class="kat-p">${podp}</span></span><span class="kat-ile" aria-hidden="true">›</span></a></li>`; }).filter(Boolean);
+  const kotw = {}; P.forEach(p => { kotw['c-' + p.id] = p.dz; kotw['g-' + gid(p.grupa)] = p.dz; });
   return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">W tym tygodniu</h2>
 ${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
 <p class="cz-tyd"><a href="${baza}/tydzien/${ost ? ost + '/' : ''}">${ikona('calendar', 'tik m')}${ost ? 'Tygodnik: co niedzielę 5 zmian' : `Tygodnik w każdą niedzielę – pierwszy ${dm(TYDZIEN_START)}`} →</a></p>
 </section>
-${sekcjaOpak(OP, baza)}${sekcje}
-${P.some(p => p.woj) ? `<script>${WOJ_JS}</script>` : ''}
-<script>(function(){function o(){var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),d=e&&e.closest('details');if(d&&!d.open){d.open=true;e.scrollIntoView()}}o();addEventListener('hashchange',o)})()</script>`;
+<section class="card cz-kaf" aria-labelledby="hgr"><h2 id="hgr">Ceny według grup</h2>
+<ul class="kat-lista" style="--wr:${Math.ceil(kafle.length / 2)}">${kafle.join('')}</ul>
+<p class="cz-s cz-kafs">Przy każdej cenie piszemy, kiedy ją sprawdziliśmy. Ceny bez aktualnego odczytu nie wchodzą do zmian tygodnia.</p></section>
+<script>(function(){var K=${JSON.stringify(kotw)},h=location.hash.slice(1);if(h&&K[h])location.replace('${baza}/ceny/'+K[h]+'/#'+h)})()</script>`;
+}
+
+// /ceny/<dział>/ – zmiany tygodnia w dziale (zdanie ze skutkiem w zł), „Mniej w opakowaniu”, wszystkie ceny z aktualnością i historią
+function trescDzial(D, P, grupy, dzis, baza) {
+  const L = P.filter(p => p.dz === D.id), G = grupyDzialu(D, P, grupy), n = L.filter(p => !p.woj).length;
+  const T = top(L, 10), OP = mniejWOpak(L, dzis), otw = G.length === 1 || n <= 30;
+  const brak = L.filter(p => !p.woj && p.akt && p.akt.st === 'brak').length;
+  return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">Zmiany w tym tygodniu</h2>
+${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : brak === n ? '<p class="pyt">Nie mamy aktualnych odczytów cen w tej grupie – zmian tygodnia nie liczymy. Ostatnie ceny są niżej, z datą odczytu.</p>' : '<p class="pyt">W tym tygodniu ceny w tej grupie się nie zmieniły.</p>'}
+${brak && brak < n ? `<p class="cz-s">Bez aktualnego odczytu: ${lCen(brak)} – takich cen nie liczymy do zmian tygodnia.</p>` : ''}
+</section>
+${sekcjaOpak(OP, baza)}<section class="cz-dz" aria-labelledby="hwsz"><h2 id="hwsz">Wszystkie ceny <span class="cz-dn">${lCen(n)}</span></h2><p class="cz-do">${G.length > 1 && !otw ? 'Dotknij grupy, żeby zobaczyć ceny. ' : ''}Przy każdej cenie: kiedy ją sprawdziliśmy, źródło i zmiany.</p>
+<div class="card cz-dl">
+${G.map(g => sekcjaGrupy(P, g, dzis, baza, otw)).join('\n')}
+</div></section>
+${L.some(p => p.woj) ? `<script>${WOJ_JS}</script>` : ''}
+<script>${HASH_JS}</script>`;
 }
 
 // ---------- N327: strona główna – „Co się zmieniło w tym tygodniu” ----------
 // Świeżość: cena potwierdzona przez automat w ciągu ostatnich dni wg częstotliwości źródła (pole co z fabryka silnik/ceny_dzis.py):
 // codziennie → 3 dni, co tydzień → 9 dni; ceny wpisywane ręcznie (bez automatu) na głównej się nie pokazują – nie wiemy, czy są aktualne.
-const SWIEZE_DNI = co => /codziennie/.test(co || '') ? 3 : /tydzie/.test(co || '') ? 9 : 0;
-const swieza = (p, dzis) => { const n = SWIEZE_DNI(p.co), d = p.ostatni_ok || (p.odc && p.odc.length ? p.odc[p.odc.length - 1].d : null); return !!(n && d && d >= dodajDni(dzis, -n) && d <= dzis); };
+// N330: ta sama aktualność co na /ceny/ (aktualnosc), a do tego tylko ceny sprawdzane automatem (ręcznie wpisanych na głównej nie pokazujemy)
+const swieza = (p, dzis) => !!p.co && !/ręcznie/.test(p.co) && aktualnosc(p, dzis).st !== 'brak';
 // 3 największe zmiany tygodnia (top – ta sama kolejność i to samo zdanie ze skutkiem w zł co „W tym tygodniu” na /ceny/), tylko świeże ceny;
 // bez linków przy zdaniach (na głównej ten sam link najwyżej raz – N234); brak zmian → '' (blok się nie pokazuje)
 function glownaZmiany(P, dzis, baza, n = 3) {
@@ -363,4 +429,13 @@ ${lista.length ? `<ol class="cz-arch">\n${lista.map(Z => `<li class="card"><a hr
     : `<section class="card"><p class="pyt">Pierwszy tygodnik: niedziela, ${dlugaData(TYDZIEN_START)}. Do tego czasu zobacz <a href="${baza}/ceny/">ceny dziś</a>.</p></section>`}`;
 }
 
-module.exports = { glownaZmiany, swieza, wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
+// N330: opis SEO działu (≤ 155 znaków, od odpowiedzi z kwotą): 3 pierwsze aktualne ceny działu + liczba cen
+function opisDzialu(D, P) {
+  const L0 = P.filter(p => p.dz === D.id && !p.woj), L = D.sklepowe ? L0.filter(p => !D.grupy.includes(p.grupa)).concat(L0.filter(p => D.grupy.includes(p.grupa))) : L0, A = (L.some(aktualna) ? L.filter(aktualna) : L).slice(0, 3);   // brak aktualnych – ostatnie ceny z datą odczytu
+  const pocz = A.map(p => nbsp(`${p.krotko || p.nazwa} ${cena(p.teraz, p.j)}${aktualna(p) || !p.akt.d ? '' : ` (${dm(p.akt.d)})`}`)).join(', ');
+  const kr = pocz.length > 95 ? pocz.split(', ')[0] : pocz;
+  let o = `${kr ? (kr + '.').replace(/\.\.$/, '.') + ' ' : ''}${D.nazwa}: ${lCen(L.length)} ze źródłem, datą sprawdzenia i zmianami.`;
+  if (o.length > 155) o = `${(kr.split(', ').slice(0, 2).join(', ') + '.').replace(/\.\.$/, '.')} ${lCen(L.length)} ze źródłem i datą.`;
+  return o.length > 155 ? o.slice(0, 154).replace(/[ ,]+\S*$/, '') + '.' : o;
+}
+module.exports = { opisDzialu, lCen, DZIALY, trescDzial, aktualnosc, urlPoz, glownaZmiany, swieza, wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };

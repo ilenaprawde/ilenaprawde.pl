@@ -234,6 +234,7 @@ for (const [u, s] of doIndeksu) {
   const m = {};
   for (const z of s.tekstCen.split(/(?<=[.!?;])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ(„])/)) {
     if (PRAWO.test(z)) continue;
+    if (/\bodc\. ?#\d+|\bw filmie\b|\bfilmu #\d+/i.test(z)) continue;   // N330: przykład z filmu (ceny z dnia filmu – N171/N291: liczby z filmu zostają bez zmian, także gdy automat potwierdzi tę samą cenę później)
     const d = [...z.matchAll(/(^|[^\d.])(\d{1,2}\.\d{2}\.20\d\d)\b/g)].filter(x => !/\b(od|do|przed|po|dnia|termin\w*)\s*$/i.test(z.slice(0, x.index + x[1].length))).map(x => dataN(x[2]));
     if (new Set(d).size !== 1) continue;
     for (const c of z.matchAll(/(\d+,\d{2}) ?zł/g)) (m[c[1]] = m[c[1]] || new Set()).add(d[0]);
