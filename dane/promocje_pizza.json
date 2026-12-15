@@ -1,18 +1,18 @@
 {
- "sprawdzono": "2026-12-12T12:01+01:00",
+ "sprawdzono": "2026-12-15T12:01+01:00",
  "sieci": [
   {
    "id": "dominos",
    "nazwa": "Domino's",
    "regulamin": "https://www.dominospizza.pl/DominosPizza/media/files/regulaminy/Regulamin-promocji.pdf",
    "ok": true,
-   "sprawdzono": "2026-12-12T12:01+01:00",
-   "odczyt_regulaminu": "2026-12-12T12:01:20+01:00",
+   "sprawdzono": "2026-12-15T12:01+01:00",
+   "odczyt_regulaminu": "2026-12-15T12:01:17+01:00",
    "promocje": [
     {
      "nazwa": "Pizza Codzienna XXL 29,98 zł",
      "cena": "29,98 zł",
-     "od": "2026-12-10",
+     "od": "2026-12-14",
      "do": "2026-12-31",
      "dni": null,
      "tagi": [
@@ -30,16 +30,6 @@
      "tagi": [],
      "warunki": "rabat w wysokości -30%",
      "kod_wartosc": null
-    },
-    {
-     "nazwa": "Druga pizza -50%",
-     "cena": "−50%",
-     "od": "2026-12-10",
-     "do": "2026-12-13",
-     "dni": null,
-     "tagi": [],
-     "warunki": "Dotyczy wszystkich pizz w aktualnym menu Organizatora z wyjątkiem kreatora pizzy, Pizz Codziennych, Pizz Rzymskich, Pizza Volcano i Pizz Polish Heroes; rabat w wysokości 50% na drugą",
-     "kod_wartosc": null
     }
    ]
   },
@@ -48,8 +38,8 @@
    "nazwa": "T-Pizza (dawna Telepizza)",
    "regulamin": "https://www.tpizza.pl/regulamin-promocji/",
    "ok": true,
-   "sprawdzono": "2026-12-12T12:01+01:00",
-   "odczyt_regulaminu": "2026-12-12T12:01:21+01:00",
+   "sprawdzono": "2026-12-15T12:01+01:00",
+   "odczyt_regulaminu": "2026-12-15T12:01:18+01:00",
    "promocje": [
     {
      "nazwa": "Super Uno Classic",
