@@ -202,7 +202,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       kwota: a.querySelector('.rk-kw b').textContent.trim(),
       kiedy: (([...a.querySelectorAll('.ok-w')].find(x => /Do kiedy/.test(x.textContent)) || {}).textContent || '').replace(/\s+/g, ' ').trim(),
       dla: (([...a.querySelectorAll('.ok-w')].find(x => /Dla kogo/.test(x.textContent)) || {}).textContent || '').replace(/^Dla kogo:\s*/, '').trim(),
-      przycisk: (a.querySelector('.ok-obr') || {}).textContent || '', ics: ((a.querySelector('.ok-ics') || {}).textContent || '').trim(), zd: [a.querySelector('.ok-zd'), a.querySelector('.ok-nc')].filter(Boolean).map(x => x.textContent).join(' ').replace(/\s+/g, ' ').trim(),   /* N278b: „Normalna cena” w osobnym akapicie */ zap: !!a.querySelector('.ok-b .ok-zap'), obokIcs: !!a.querySelector('.ok-b .ok-ics') && !!a.querySelector('.ok-b .ok-obr') };
+      przycisk: (a.querySelector('.ok-obr') || {}).textContent || '', ics: ((a.querySelector('.ok-ics') || {}).textContent || '').trim(), zd: [a.querySelector('.ok-zd'), a.querySelector('.ok-nc')].filter(Boolean).map(x => x.textContent).join(' ').replace(/\s+/g, ' ').trim(),   /* N278b: „Normalna cena” w osobnym akapicie */ zap: !!a.querySelector('.ok-b .ok-zap'), op: ((a.querySelector('.ok-op') || {}).textContent || '').trim(), obokIcs: !!a.querySelector('.ok-b .ok-obr') && (!!a.querySelector('.ok-b .ok-ics') || a.dataset.przyp === ''), bezPrzyp: a.dataset.przyp === '' };   /* N324: oferta stała bez terminu – bez przypomnienia */
     return D;
   }));
   const okD = await p.evaluate(() => { const s = [...document.scripts].map(x => x.textContent).find(t => /var D=\[/.test(t)); return JSON.parse(/var D=(\[.*?\]),dz=/.exec(s)[1]); });
@@ -217,7 +217,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     const od = okD.find(x => x.id === o.id);
     if (!od) { bledy.push(`okazje ${o.id}: brak danych obrazka`); continue; }
     if (o.przycisk.trim() !== 'Udostępnij' || !o.obokIcs) bledy.push(`okazje ${o.id}: brak przycisku „Udostępnij” obok „Ustaw przypomnienie”`);
-    if (o.ics !== 'Ustaw przypomnienie') bledy.push(`okazje ${o.id}: przycisk kalendarza „${o.ics}” zamiast „Ustaw przypomnienie” (N252)`);
+    if (!o.bezPrzyp && o.ics !== 'Ustaw przypomnienie') bledy.push(`okazje ${o.id}: przycisk kalendarza „${o.ics}” zamiast „Ustaw przypomnienie” (N252)`);
     if (!o.zap) bledy.push(`okazje ${o.id}: brak linku „Zapisz obrazek w telefonie”`);
     if (/\s{2,}|\d[\s\u00a0]{2,}zł/.test(o.kwota)) bledy.push(`okazje ${o.id}: podwójna spacja w kwocie „${o.kwota}”`);
     const w = await p.evaluate(od => { const d = window.ILE_OBRAZ.zOkazji(od), u = window.ILE_OBRAZ.rysuj(d)._u; return { d, u: { bledy: u.bledy, linie: u.linie.map(l => ({ t: l.t, px: l.px, kwota: !!l.kwota, co: l.co, adres: !!l.adres })), blok: u.blok } }; }, od);
@@ -231,6 +231,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     if ((!od.za && !od.zb) || /zostaje w kieszeni/.test(w.d.b)) bledy.push(`okazje ${o.id}: na obrazku zdanie „${w.d.b}” zamiast zdania wg rodzaju`);
     else if (/i tak płacisz/.test(o.zd + ' ' + zdObr)) bledy.push(`okazje ${o.id}: dawny dopisek „jeśli i tak płacisz…” (N252b – usunięty)`);
     else if (zdObr !== zdKarta) bledy.push(`okazje ${o.id}: zdanie na obrazku „${zdObr}” ≠ na karcie „${zdKarta}”`);
+    // N324: jednorazowa opłata (instalacja, starter) – na karcie i na obrazku pod kwotą, ta sama
+    if ((od.op ? '+ ' + od.op : '') !== o.op) bledy.push(`okazje ${o.id}: opłata na karcie „${o.op}” ≠ w danych „${od.op || ''}”`);
+    else if (od.op && nb(w.d.zalozenie) !== nb(o.op)) bledy.push(`okazje ${o.id}: na obrazku brak linijki „${o.op}” pod kwotą`);
     const dt = w.u.linie.find(l => l.co === 'T');
     if (!dt || nb(dt.t) !== nb(o.kiedy)) bledy.push(`okazje ${o.id}: termin na obrazku „${dt && dt.t}” ≠ na karcie „${o.kiedy}”`);
     if (od.do && !/^Do kiedy: \d{2}\.\d{2}\.\d{4}$/.test(dt ? dt.t : '')) bledy.push(`okazje ${o.id}: brak daty na obrazku`);

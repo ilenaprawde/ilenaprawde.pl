@@ -297,7 +297,8 @@
     var dz = o.do ? o.do.slice(8, 10) + '.' + o.do.slice(5, 7) + '.' + o.do.slice(0, 4) : '';
     return {
       pyt: String(o.t || '').replace(/(\d) (?=\S)/g, '$1\u00a0'), a: o.za || '', k: o.kk ? String(o.kk).replace(/ /g, '\u00a0') : kwotaKarty(o.zysk), b: o.za || o.zb ? o.zb || '' : 'zostaje w kieszeni',   // pyt: „3 miesiące” nie rozdziela się na dwie linie
-      kol: 'green', rada: o.dla ? 'Dla kogo: ' + o.dla.charAt(0).toLowerCase() + o.dla.slice(1).replace(/\.$/, '') : '',
+      kol: 'green', zalozenie: o.op ? '+ ' + o.op : '',   // N324: jednorazowa opłata pod kwotą („+ instalacja 50 zł jednorazowo”)
+      rada: o.dla ? 'Dla kogo: ' + o.dla.charAt(0).toLowerCase() + o.dla.slice(1).replace(/\.$/, '') : '',
       termin: 'Do kiedy: ' + (dz || o.kiedy || 'strona nie podaje terminu'), pasek: 'SPRAWDŹ',   // N261: oferta stała – o.kiedy („co środę, bez terminu”)
       adres: DOMENA + '/okazje', link: pelny('/okazje/') + (o.id ? '#o-' + o.id : ''), plik: 'ile-naprawde-okazja-' + o.id + '.png'
     };

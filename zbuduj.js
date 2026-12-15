@@ -1227,12 +1227,12 @@ ${analityka}
       const z = I.okazjaZdanie(o, N214.kwota); if (!z || !(z.start ? z.zw > 0 && z.v >= 0 : z.v > 0) || /\bNaN\b|undefined/.test(z.tekst)) throw new Error(`okazje: ${o.id} – nie da się ułożyć zdania z kwotą („${z && z.tekst}”) – sprawdź okres, cenę i zysk w OKAZJE / OFERTY_START${z && z.start && !z.zw ? '; oferta na start wymaga okres_normalny (najkrótszy okres do kupienia w normalnej cenie: miesiąc / 30 dni / rok – N278b), a przy promocji krótszej niż ten okres bez OFERTY_START także cena_normalna' : ''}`); });
     // N282b (decyzja Pawła 3.12.2026): bez limitu aktywnych okazji – bezpiecznik (> 30 nowych naraz) pilnuje automat w fabryce (okazje.py)
     OK.filter(N214.jestAtrakcja).forEach(o => { if (!o.woj) throw new Error(`okazje: ${o.id} – atrakcja bez województwa (pole woj w OKAZJE, dane.js; automat bierze je z fabryka/silnik/atrakcje.json) – N282`); });
-    const icsO = o => Object.assign({}, o, { po: I.okazjaPotem(o, true), odn: o.odnawia, rez: o.rez || '' });   // N252: opis wydarzenia – cena po promocji, rezygnacja
+    const icsO = o => Object.assign({}, o, { po: I.okazjaPotem(o, true), odn: o.odnawia, rez: o.rez || '', kon: N214.przypTryb(o, I) === 'koniec' ? 1 : 0 });   // N324: kon = przypomnienie przed końcem promocji (data z „do”)   // N252: opis wydarzenia – cena po promocji, rezygnacja
     fs.mkdirSync('okazje/przypomnij', { recursive: true });
     const icsTeraz = new Date(Date.parse(dzisB + 'T05:00:00Z'));   // DTSTAMP stały w ciągu dnia (bez zmian pliku przy kolejnej budowie tego samego dnia)
     const zostaw = new Set();
-    OK.forEach(o => { const f = `okazje/przypomnij/${o.id}.ics`, t = N214.ICS.icsTekst(icsO(o), dzisB, icsTeraz); zostaw.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
-    fs.readdirSync('okazje/przypomnij').forEach(n => { const f = 'okazje/przypomnij/' + n; if (!zostaw.has(f)) fs.rmSync(f); });   // oferty po terminie – bez przypomnienia
+    OK.filter(o => N214.przypTryb(o, I)).forEach(o => { const f = `okazje/przypomnij/${o.id}.ics`, t = N214.ICS.icsTekst(icsO(o), dzisB, icsTeraz); zostaw.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
+    fs.readdirSync('okazje/przypomnij').forEach(n => { const f = 'okazje/przypomnij/' + n; if (!zostaw.has(f)) fs.rmSync(f); });   // oferty po terminie i oferty stałe bez terminu (N324) – bez przypomnienia
     const zrodlo = o => { const u = /^https?:/.test(o.zr) ? o.zr : 'https://' + o.zr; const t = o.zr.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); return `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)}</a>`; };
     const DNI_TYG = ['', 'najbliższy poniedziałek', 'najbliższy wtorek', 'najbliższa środa', 'najbliższy czwartek', 'najbliższy piątek', 'najbliższa sobota', 'najbliższa niedziela'];   // N261: oferta stała w dany dzień (tydz)
     // N278: zwarta lista jak /oszczednosci/ (N277, ten sam mechanizm: lista.js + style .rk-lista) – okazja = JEDNA linia: nazwa (marka, część tytułu
@@ -1244,21 +1244,21 @@ ${analityka}
     const rangaK = new Map(OK.map((o, i) => [o.id, i]));   // N282: kolejność kwot (data-r) – filtr województwa układa „Najlepsze teraz” w przeglądarce tak samo jak N214.wyroznione
     const karta = (o, wyr) => {
       const op = ODCINKI.find(x => x.nr === o.nr), film = op && opubB(op) ? `<a class="rk-f" href="https://youtube.com/shorts/${op.yt}" target="_blank" rel="noopener">${N214.ikona('play', 'tik m')}Film #${o.nr}</a>` : '';
-      const przyp = N214.ICS.icsDzien(dzisB, o.dni, o.mm, o.termin && o.do, o.tydz);
+      const pt = N214.przypTryb(o, I), przyp = pt ? N214.ICS.icsDzien(dzisB, o.dni, o.mm, (pt === 'termin' || pt === 'koniec') && o.do, o.tydz) : '';
       const z = I.okazjaZdanie(o, N214.kwota), po = I.okazjaPotem(o), nm = nazwaK(o.t), tk = terminK(o);
       const atr = N214.jestAtrakcja(o), pod = [atr ? o.woj : '', tk].filter(Boolean).join(' · ');   // N282: województwo atrakcji w linii listy
-      return `<li class="rk ok${wyr ? ' ok-wyr' : ''}" id="o-${o.id}" data-do="${o.do || ''}" data-id="${o.id}" data-dni="${o.dni}" data-mm="${o.mm || 0}" data-rodzaj="${o.rodzaj}" data-t="${esc(o.t)}" data-r="${rangaK.get(o.id)}" data-w="${o.wyr ? 1 : 0}"${N214.dataDodania(o) ? ` data-dod="${N214.dataDodania(o)}"` : ''}${atr ? ` data-kat="atrakcje" data-woj="${esc(o.woj)}"` : ''}${o.termin ? ` data-termin="${o.do}"` : ''}${o.tydz ? ` data-tydz="${o.tydz}"` : ''}>
+      return `<li class="rk ok${wyr ? ' ok-wyr' : ''}" id="o-${o.id}" data-do="${o.do || ''}" data-id="${o.id}" data-dni="${o.dni}" data-mm="${o.mm || 0}" data-rodzaj="${o.rodzaj}" data-t="${esc(o.t)}" data-r="${rangaK.get(o.id)}" data-w="${o.wyr ? 1 : 0}"${N214.dataDodania(o) ? ` data-dod="${N214.dataDodania(o)}"` : ''}${atr ? ` data-kat="atrakcje" data-woj="${esc(o.woj)}"` : ''}${pt === 'termin' || pt === 'koniec' ? ` data-termin="${o.do}"` : ''} data-przyp="${pt}"${o.tydz ? ` data-tydz="${o.tydz}"` : ''}>
  <div class="rk-r"><h3 class="rk-h"><button type="button" class="rk-x" aria-expanded="false" aria-controls="od-${o.id}"><span class="ok-nm"><span class="rk-t">${esc(nm)}</span>${pod ? `<small class="ok-do">${esc(pod)}</small>` : ''}</span><span class="rk-kw"><b>${z.k}</b><small>${esc(krotkaK(z))}</small></span><span class="rk-sz" aria-hidden="true"></span></button></h3></div>
  <div class="rk-d" id="od-${o.id}">
  ${nm !== o.t ? `<p class="ok-pe">${esc(o.t)}</p>` : ''}
- <p class="ok-zd" data-zd="${esc(z.tekst)}">${z.a ? esc(z.a) + ' ' : ''}<b>${z.k}</b>${z.start ? '' : z.b ? ' ' + esc(z.b) : '.'}</p>${z.start && z.b ? `<p class="ok-nc">${esc(z.b)}</p>` : ''}${po ? `<p class="rk-p ok-po">${esc(po)}</p>` : ''}
+ <p class="ok-zd" data-zd="${esc(z.tekst)}">${z.a ? esc(z.a) + ' ' : ''}<b>${z.k}</b>${z.start ? '' : z.b ? ' ' + esc(z.b) : '.'}</p>${z.op ? `<p class="ok-op">+ ${esc(z.op)}</p>` : ''}${z.start && z.b ? `<p class="ok-nc">${esc(z.b)}</p>` : ''}${po ? `<p class="rk-p ok-po">${esc(po)}</p>` : ''}
  ${atr ? `<p class="ok-w"><b>Województwo:</b> ${esc(o.woj)}</p>` : ''}
  <p class="ok-w"><b>Dla kogo:</b> ${esc(o.dla)}</p>
  <p class="ok-w"><b>Do kiedy:</b> ${o.do ? N214.dataPL(o.do) : esc(o.kiedy || 'strona nie podaje terminu')}</p>
  ${o.war ? `<p class="ok-w"><b>Warunek:</b> ${esc(o.war)}</p>` : ''}
  <p class="rk-p">Oferta u źródła: ${zrodlo(o)}, sprawdzone ${N214.dataPL(o.zrd)}.</p>
- <div class="ok-b"><a class="cta ok-ics" href="/okazje/przypomnij/${o.id}.ics" download="${o.id}.ics" data-t="${esc(o.t)}">${N214.ikona('bell', 'tik m')}Ustaw przypomnienie</a>${udostepnij('class="obr ok-obr"', 'class="zap-obr ok-zap"')}<p class="msg ok-msg" role="status"></p></div>
- <p class="rk-p ok-pd" data-dzis="${dzisB}">${o.tydz ? `Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)} (${DNI_TYG[o.tydz]}).` : o.termin ? `Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, przed terminem wpłaty.` : `Zaczniesz dziś? Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, 3 dni przed końcem ${o.okr || (o.cena > 0 ? 'okresu promocyjnego' : 'darmowego okresu')}.`}</p>
+ <div class="ok-b">${pt ? `<a class="cta ok-ics" href="/okazje/przypomnij/${o.id}.ics" download="${o.id}.ics" data-t="${esc(o.t)}">${N214.ikona('bell', 'tik m')}Ustaw przypomnienie</a>` : ''}${udostepnij('class="obr ok-obr"', 'class="zap-obr ok-zap"')}<p class="msg ok-msg" role="status"></p></div>
+ ${pt ? `<p class="rk-p ok-pd" data-dzis="${dzisB}">${pt === 'tydz' ? `Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)} (${DNI_TYG[o.tydz]}).` : pt === 'termin' ? `Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, przed terminem wpłaty.` : pt === 'koniec' ? `Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, przed końcem promocji.` : `Zaczniesz dziś? Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, 3 dni przed końcem ${o.okr || (o.cena > 0 ? 'okresu promocyjnego' : 'darmowego okresu')}.`}</p>` : ''}
  <p class="rk-l">${o.k ? `<a href="${BAZA}/kalkulatory/${o.k}/">${N214.ikona('calculator', 'tik m')}Kalkulator</a>` : ''}${film}</p>
  </div>
 </li>`;
@@ -1266,7 +1266,7 @@ ${analityka}
     const tytul = 'Dobre okazje teraz – sprawdzone oferty | Ile Naprawdę';
     const opis = 'Dobre okazje teraz: jak taniej mieć to, z czego korzystasz na co dzień, ile kosztuje potem i do kiedy. Sprawdzone u źródła, bez prowizji.';
     // N233: zysk, dla – obrazek; N252b: za · kk · zb – zdanie z kwotą na obrazku (kk = duża kwota tekstem jak na karcie; przy ofercie na start cena w promocji), po/odn/rez – opis wydarzenia w kalendarzu
-    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0, zysk: o.zysk, dla: o.dla || '', kiedy: o.do ? '' : (o.kiedy || ''), tydz: o.tydz || 0, okr: o.okr || '', war: o.war || '', rodzaj: o.rodzaj, za: I.okazjaZdanie(o, N214.kwota).a, kk: I.okazjaZdanie(o, N214.kwota).k, zb: I.okazjaZdanie(o, N214.kwota).b, po: I.okazjaPotem(o, true), odn: o.odnawia === false ? false : (o.odnawia === true ? true : null), rez: o.rez || '' })));
+    const DANE_ICS = JSON.stringify(OK.map(o => ({ id: o.id, t: o.t, dni: o.dni, mm: o.mm || 0, do: o.do || '', termin: o.termin ? 1 : 0, kon: N214.przypTryb(o, I) === 'koniec' ? 1 : 0, zysk: o.zysk, dla: o.dla || '', kiedy: o.do ? '' : (o.kiedy || ''), tydz: o.tydz || 0, okr: o.okr || '', war: o.war || '', rodzaj: o.rodzaj, za: I.okazjaZdanie(o, N214.kwota).a, kk: I.okazjaZdanie(o, N214.kwota).k, zb: I.okazjaZdanie(o, N214.kwota).b, op: I.okazjaZdanie(o, N214.kwota).op || '', po: I.okazjaPotem(o, true), odn: o.odnawia === false ? false : (o.odnawia === true ? true : null), rez: o.rez || '' })));
     const { wyr: WYR, reszta: RESZTA } = N214.wyroznione(OK);
     // N282 (decyzja Pawła 3.12.2026): „Twoje województwo” – pokazuje się od 1 atrakcji; filtruje TYLKO atrakcje (okazje ogólnopolskie zawsze widać);
     //   lista = województwa z co najmniej 1 aktywną atrakcją; wybór zapamiętany w przeglądarce (localStorage ile_okazje_woj_v1, tylko po wyborze; „Cała Polska” kasuje).
@@ -1350,7 +1350,7 @@ ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
 <p class="pyt">Ceny, które sprawdzamy codziennie i co tydzień. Każda zmiana przeliczona na złotówki.</p>${CENY.P.some(p => p.wyk.length >= 3) ? `
 <p class="cz-wy">Wykresy: ostatnie ${SC.WYKRES_DNI} dni.</p>` : ''}${ZM_NAJ ? `
 ${linkIk(BAZA + ZM_NAJ.adres, 'calendar', `Co zdrożeje od 1 stycznia ${ZM_NAJ.rok}?`)}` : ''}${IX_NAJ ? `
-${linkIk(BAZA + '/indeks/', 'chart-bar', `Indeks: co zdrożało w ${IX_NAJ.w_miesiacu.replace(/ \d{4}$/, '')}?`)}` : ''}</section>
+${linkIk(BAZA + '/indeks/', 'chart-bar', `Indeks: co zdrożało w ${SIX.okrK(IX_NAJ)}?`)}` : ''}</section>
 ${SC.trescCeny(CENY.P, CENY_D.grupy, DZIS_C, BAZA, tyg)}
 <section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa i koszyk ze sklepu codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p>
 <p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Co te ceny znaczą dla Twoich rachunków? →</a></p></section>
@@ -1441,8 +1441,8 @@ ${analityka}
       SIX.ld(W, url, ORIGIN)] });
     IX_W.forEach(W => {
       const url = `${ORIGIN}/indeks/${W.miesiac}/`, nm = W.nazwa.charAt(0).toUpperCase() + W.nazwa.slice(1);
-      const tytul = `Co podrożało w ${W.w_miesiacu}? | Ile Naprawdę`;
-      zapisz(cel(`indeks/${W.miesiac}/index.html`), glowa(head({ title: tytul, desc: SIX.zdanie(W).slice(0, 155), canonical: url, robots: W.probny ? 'noindex' : null,
+      const tytul = SIX.niepelne(W) ? `Ceny ${SIX.zakresDat(W)} – wydanie próbne | Ile Naprawdę` : `Co podrożało w ${W.w_miesiacu}? | Ile Naprawdę`;   // N324: wydanie niepełne – nie „w listopadzie” jak za cały miesiąc
+      zapisz(cel(`indeks/${W.miesiac}/index.html`), glowa(head({ title: tytul, desc: ((SIX.niepelne(W) ? 'Wydanie próbne. ' : '') + SIX.zdanie(W)).slice(0, 155), canonical: url, robots: W.probny ? 'noindex' : null,
         ld: ldIx(W, url, [['Ile Naprawdę', '/'], ['Ceny dziś', '/ceny/'], ['Indeks', '/indeks/'], [nm, `/indeks/${W.miesiac}/`]]) })) + `
 <body class="dz-zakupy rkpage czpage ixpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Indeks', nm], baza: BAZA, menu: 'ceny' })}
@@ -1457,8 +1457,8 @@ ${analityka}
 `);
     });
     const W = IX_W[0], pelne = IX_W.some(Z => !Z.probny);
-    zapisz(cel('indeks/index.html'), glowa(head({ title: W ? `Indeks cen: co podrożało w ${W.w_miesiacu.replace(/ \d{4}$/, '')}? | Ile Naprawdę` : 'Indeks cen Ile Naprawdę | Ile Naprawdę',
-      desc: W ? ('Indeks miesiąca. ' + SIX.zdanie(W)).slice(0, 155) : 'Co miesiąc: co podrożało, co potaniało – ceny prądu, paliw, abonamentów i zakupów. Dane CSV do pobrania.',
+    zapisz(cel('indeks/index.html'), glowa(head({ title: W ? `Indeks cen: co podrożało w ${SIX.okrK(W)}? | Ile Naprawdę` : 'Indeks cen Ile Naprawdę | Ile Naprawdę',
+      desc: W ? ((SIX.niepelne(W) ? 'Wydanie próbne indeksu. ' : 'Indeks miesiąca. ') + SIX.zdanie(W)).slice(0, 155) : 'Co miesiąc: co podrożało, co potaniało – ceny prądu, paliw, abonamentów i zakupów. Dane CSV do pobrania.',
       canonical: ORIGIN + '/indeks/', robots: pelne ? null : 'noindex', ld: W ? ldIx(W, ORIGIN + '/indeks/', [['Ile Naprawdę', '/'], ['Ceny dziś', '/ceny/'], ['Indeks', '/indeks/']]) : null })) + `
 <body class="dz-zakupy rkpage czpage ixpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Indeks', 'co miesiąc'], baza: BAZA, menu: 'ceny' })}
@@ -1509,6 +1509,8 @@ const ogCelu = dest => {
   const t = (/<meta property="og:title" content="([^"]*)">/.exec(g) || [])[1];
   return linie.some(l => l.includes('og:image"')) && t ? { linie, t } : null;
 };
+// N324: no-referrer – kalkulator po przekierowaniu nie dostaje odsyłacza ilenaprawde.pl/N, więc Cloudflare liczy wejście z filmu (?z=film) jako odwiedziny
+//   (wcześniej odsyłacz z tej samej domeny = tylko wyświetlenie, panel pokazywał 0 wejść z filmów)
 ODCINKI.filter(o => !o.plan).forEach(o => {   // zapowiedzi (plan:true) nie mają jeszcze adresu /N
   const q = o.params && Object.keys(o.params).length ? '?' + new URLSearchParams(o.params).toString() : '';
   const dest = o.href ? o.href : `/kalkulatory/${o.id}/${q}`;
@@ -1520,6 +1522,7 @@ ODCINKI.filter(o => !o.plan).forEach(o => {   // zapowiedzi (plan:true) nie maj�
 <html lang="pl"><head><meta charset="utf-8"><title>${og ? og.t : `Ile Naprawdę – odcinek #${o.nr}`}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 ${meta.join('\n')}
 <meta property="og:url" content="${ORIGIN}/${o.nr}/">
 <noscript><meta http-equiv="refresh" content="0;url=${esc(dest + (dest.includes('?') ? '&' : '?') + 'z=film')}"></noscript>

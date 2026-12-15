@@ -4,14 +4,16 @@ PRODID:-//Ile Naprawde//Dobre okazje//PL
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:okazja-terma-bania-rodzinny-wypoczynek-20261212@ilenaprawde.pl
-DTSTAMP:20261212T050000Z
-DTSTART:20270108T170000Z
-DTEND:20270108T171500Z
-SUMMARY:Za 3 dni koniec promocji – Terma Bania (Białka Tatrzańska): 2+2
-  na 3\,5 h od 229 zł
-DESCRIPTION:Jeśli nie chcesz płacić dalej – zrezygnuj przed tą datą.
- \nSzczegóły: ilenaprawde.pl/okazje/#o-terma-bania-rodzinny-wypoczynek
+UID:okazja-terma-bania-rodzinny-wypoczynek-20261215@ilenaprawde.pl
+DTSTAMP:20261215T050000Z
+DTSTART:20261216T170000Z
+DTEND:20261216T171500Z
+SUMMARY:Kończy się promocja – Terma Bania (Białka Tatrzańska): 2+2 na
+  3\,5 h od 229 zł
+DESCRIPTION:Promocja trwa do 17.12.2026. Ostatnie dni\, żeby skorzystać.\
+ nStrefa Zabawy 3\,5 h dla 2 dorosłych i 2 dzieci: online od 229 zł\, w k
+ asie 278 zł (pon.–czw.) zamiast 316 zł za 4 osobne bilety na 2\,5 h.\n
+ Szczegóły: ilenaprawde.pl/okazje/#o-terma-bania-rodzinny-wypoczynek
 URL:https://ilenaprawde.pl/okazje/#o-terma-bania-rodzinny-wypoczynek
 BEGIN:VALARM
 ACTION:DISPLAY
