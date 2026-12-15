@@ -37,7 +37,7 @@
   {
    "id": "woda-dzbanek",
    "porada": "Woda z dzbanka zamiast z butelek",
-   "zl_rok": 1190.81,
+   "zl_rok": 1165.81,
    "grupa": null,
    "kalkulator": "woda",
    "odcinek": 55,
@@ -59,7 +59,7 @@
   {
    "id": "pizza-dom",
    "porada": "Pizza w domu zamiast z dowozu",
-   "zl_rok": 977.64,
+   "zl_rok": 972.6,
    "grupa": "pizza",
    "kalkulator": "pizza",
    "odcinek": 25,
@@ -81,7 +81,7 @@
   {
    "id": "kawa-mielona",
    "porada": "Kawa mielona zamiast kapsułek",
-   "zl_rok": 778.12,
+   "zl_rok": 803.08,
    "grupa": null,
    "kalkulator": "kawa",
    "odcinek": 60,
@@ -112,6 +112,17 @@
    "krotko": "2 seanse w miesiącu, Cinema City."
   },
   {
+   "id": "frytki-domowe",
+   "porada": "Frytki z ziemniaków zamiast mrożonych",
+   "zl_rok": 323.85,
+   "grupa": null,
+   "kalkulator": "frytki",
+   "odcinek": 54,
+   "zalezy": "Zależy od tego, jak często jecie frytki. Domowe to kwadrans obierania i krojenia.",
+   "przyklad": "Pół kilo frytek raz w tygodniu: domowe smażone zamiast mrożonych z piekarnika.",
+   "krotko": "Pół kilo frytek raz w tygodniu."
+  },
+  {
    "id": "abonament",
    "porada": "Tańszy abonament w tej samej sieci",
    "zl_rok": 310,
@@ -121,17 +132,6 @@
    "zalezy": "Zależy od tego, ile płacisz teraz.",
    "przyklad": "Virgin Mobile S zamiast Play Oferta S (ta sama sieć Play), umowa na 24 miesiące.",
    "krotko": "Jeden telefon, umowa na 24 miesiące."
-  },
-  {
-   "id": "frytki-domowe",
-   "porada": "Frytki z ziemniaków zamiast mrożonych",
-   "zl_rok": 305.85,
-   "grupa": null,
-   "kalkulator": "frytki",
-   "odcinek": 54,
-   "zalezy": "Zależy od tego, jak często jecie frytki. Domowe to kwadrans obierania i krojenia.",
-   "przyklad": "Pół kilo frytek raz w tygodniu: domowe smażone zamiast mrożonych z piekarnika.",
-   "krotko": "Pół kilo frytek raz w tygodniu."
   },
   {
    "id": "wigilia",
@@ -266,17 +266,6 @@
    "krotko": "760 zł za internet, podatek 12%."
   },
   {
-   "id": "proszek-do-prania",
-   "porada": "Proszek do prania zamiast kapsułek",
-   "zl_rok": 90.99,
-   "grupa": null,
-   "kalkulator": "kapsulki-czy-proszek",
-   "odcinek": 65,
-   "zalezy": "Zależy od tego, ile pierzesz – i czy sypiesz tyle proszku, ile każe producent.",
-   "przyklad": "4 prania w tygodniu: proszek PERSIL (80 prań) zamiast kapsułek PERSIL Power (60 szt.).",
-   "krotko": "4 prania w tygodniu, ta sama marka."
-  },
-  {
    "id": "czuwanie",
    "porada": "Stary sprzęt wyłączaj listwą, nie pilotem",
    "zl_rok": 85.33,
@@ -286,6 +275,17 @@
    "zalezy": "Zależy od sprzętu: nowy w czuwaniu bierze ok. 4 zł rocznie, starszy dużo więcej.",
    "przyklad": "Jedno starsze urządzenie, 10 W w czuwaniu przez cały rok.",
    "krotko": "Jedno starsze urządzenie, cały rok."
+  },
+  {
+   "id": "proszek-do-prania",
+   "porada": "Proszek do prania zamiast kapsułek",
+   "zl_rok": 77.99,
+   "grupa": null,
+   "kalkulator": "kapsulki-czy-proszek",
+   "odcinek": 65,
+   "zalezy": "Zależy od tego, ile pierzesz – i czy sypiesz tyle proszku, ile każe producent.",
+   "przyklad": "4 prania w tygodniu: proszek PERSIL (80 prań) zamiast kapsułek PERSIL Power (60 szt.).",
+   "krotko": "4 prania w tygodniu, ta sama marka."
   },
   {
    "id": "zamiennik",
