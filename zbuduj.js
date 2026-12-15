@@ -919,6 +919,22 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       ids.forEach(id => { const n = nazwa(KALK.find(k => k.id === id)); if (n.split(/\s+/).length > 3 || n.length > 18) console.log(`UWAGA: pasek sezonu – za długa nazwa „${n}” (${id}); dopisz krótką w dane/sezon.json → nazwy`); });
       return `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}${esc(tytul)}</h2><div class="sz-g">${strS.map(x => `<a class="sz-c ${x.dz || 'dz-zakupy'}" href="${BAZA}${x.u}">${N214.ikona(x.ik || 'calendar', 'tik')}<span>${esc(x.n)}</span></a>`).join('')}${ids.map(id => { const c = KALK.find(k => k.id === id); return `<a class="sz-c ${DZ[c.cat]}" href="${BAZA}/kalkulatory/${id}/">${N214.ikona(c.ik, 'tik')}<span>${esc(nazwa(c))}</span></a>`; }).join('')}</div></section>`;
     })();
+    // N327 (decyzja Pawła 15.12.2026 – powód, żeby wracać): pod wyszukiwarką i paskiem sezonu, przed Kalkulatorami, dwa niskie bloki z danych (bez ręcznego wpisywania):
+    //   „Co się zmieniło w tym tygodniu” – 3 największe zmiany cen (to samo zdanie ze skutkiem w zł co na /ceny/, N286; tylko ceny świeże – SC.swieza),
+    //   „Najlepsze okazje” – 3 oferty z „Najlepsze teraz” (/okazje/, N214.wyroznione), zdanie z kwotą jak na karcie; karta = link do okazji /okazje/#o-<id>.
+    //   Linki „Wszystkie …” prowadzą do sekcji (/ceny/#htg, /okazje/#ok-naj) – adresy /ceny/ i /okazje/ są już w menu (na głównej ten sam link najwyżej raz).
+    const zmianyHtml = SC.glownaZmiany(CENY.P, DZIS_C, BAZA);
+    const okazjeHtml = (() => {
+      const I = window.ILE, W = N214.wyroznione(N214.okazje(I, dataPL(Date.now()))).wyr;
+      if (!W.length) return '';
+      const nazwa = t => { const i = t.indexOf(': '); return i > 2 ? t.slice(0, i) : t; };
+      const li = o => { const z = I.okazjaZdanie(o, N214.kwota), tk = o.do ? 'do ' + o.do.slice(8, 10) + '.' + o.do.slice(5, 7) : '';
+        const dol = [z.start && z.b ? z.b : '', z.op ? '+ ' + z.op : ''].filter(Boolean).join(' · ');
+        return `<li><a class="gl-ok-a" href="${BAZA}/okazje/#o-${o.id}"${o.do ? ` data-do="${o.do}"` : ''}><span class="gl-ok-n"><b>${esc(nazwa(o.t))}</b>${tk ? `<small>${tk}</small>` : ''}</span><span class="gl-ok-z">${z.a ? esc(z.a) + ' ' : ''}<b>${z.k}</b>${z.start ? '' : z.b ? ' ' + esc(z.b) : '.'}</span>${dol ? `<small class="gl-ok-d">${esc(dol)}</small>` : ''}</a></li>`; };
+      return `<section class="card gl-ok" aria-labelledby="hgo" data-poza-szukaniem><h2 id="hgo">Najlepsze okazje</h2>
+<ol class="gl-ok-l" id="gl-ok-l">${W.map(li).join('')}</ol><a class="wszystkie" href="${BAZA}/okazje/#ok-naj">Wszystkie okazje →</a></section>
+<script>(function(){var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);[].forEach.call(document.querySelectorAll('#gl-ok-l a[data-do]'),function(a){if(a.dataset.do<t)a.parentNode.hidden=true})})()</script>`;   // oferta po terminie znika też między budowami (jak na /okazje/)
+    })();
     zapisz(cel('index.html'), glowa(stary) + `
 <body data-strona="home2" data-baza="${BAZA}">
 ${INTRO}
@@ -926,6 +942,8 @@ ${banerPremium({ baza: BAZA })}
 <main class="col nad szeroka">
 ${SZ_HTML}
 ${sezonHtml}
+${zmianyHtml}
+${okazjeHtml}
 <section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kalkulatory</h2>${listaKatGlowna()}</section>
 <section class="card" id="nowe" aria-labelledby="hn" data-poza-szukaniem><h2 id="hn">Nowe odcinki</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
 ${stopkaN}

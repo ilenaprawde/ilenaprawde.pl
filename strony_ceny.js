@@ -288,6 +288,22 @@ ${P.some(p => p.woj) ? `<script>${WOJ_JS}</script>` : ''}
 <script>(function(){function o(){var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),d=e&&e.closest('details');if(d&&!d.open){d.open=true;e.scrollIntoView()}}o();addEventListener('hashchange',o)})()</script>`;
 }
 
+// ---------- N327: strona główna – „Co się zmieniło w tym tygodniu” ----------
+// Świeżość: cena potwierdzona przez automat w ciągu ostatnich dni wg częstotliwości źródła (pole co z fabryka silnik/ceny_dzis.py):
+// codziennie → 3 dni, co tydzień → 9 dni; ceny wpisywane ręcznie (bez automatu) na głównej się nie pokazują – nie wiemy, czy są aktualne.
+const SWIEZE_DNI = co => /codziennie/.test(co || '') ? 3 : /tydzie/.test(co || '') ? 9 : 0;
+const swieza = (p, dzis) => { const n = SWIEZE_DNI(p.co), d = p.ostatni_ok || (p.odc && p.odc.length ? p.odc[p.odc.length - 1].d : null); return !!(n && d && d >= dodajDni(dzis, -n) && d <= dzis); };
+// 3 największe zmiany tygodnia (top – ta sama kolejność i to samo zdanie ze skutkiem w zł co „W tym tygodniu” na /ceny/), tylko świeże ceny;
+// bez linków przy zdaniach (na głównej ten sam link najwyżej raz – N234); brak zmian → '' (blok się nie pokazuje)
+function glownaZmiany(P, dzis, baza, n = 3) {
+  const T = top(P.filter(p => swieza(p, dzis)), n);
+  if (!T.length) return '';
+  const sk = T.map(t => !!SKLEP[(P.find(p => p.id === t.id) || {}).zrodlo]);
+  const nota = sk.every(Boolean) ? 'Ceny z konkretnego sklepu, nie średnia dla Polski.' : sk.some(Boolean) ? 'Ceny zakupów z konkretnego sklepu, nie średnia dla Polski.' : '';
+  return `<section class="card gl-zm" aria-labelledby="hgz" data-poza-szukaniem><h2 id="hgz">Co się zmieniło w tym tygodniu</h2>
+<ol class="cz-tl">${T.map(t => zdTop(Object.assign({}, t, { link: null, zd: t.zd.replace(/(\d) (l|ml|kg|g|szt\.)(?=[ ).,])/g, '$1\u00a0$2') }), baza)).join('')}</ol>${nota ? `<p class="cz-s gl-nota">${nota}</p>` : ''}<a class="wszystkie" href="${baza}/ceny/#htg">Wszystkie zmiany →</a></section>`;
+}
+
 // ---------- tygodnik ----------
 const niedziela = dzis => { const d = new Date(dzis + 'T12:00:00Z').getUTCDay(); return dodajDni(dzis, -d); };   // ostatnia niedziela ≤ dziś
 const tygodnikiNaDysku = () => { try { return fs.readdirSync('dane/tydzien').filter(n => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).map(n => n.slice(0, 10)).sort().reverse(); } catch (e) { return []; } };
@@ -347,4 +363,4 @@ ${lista.length ? `<ol class="cz-arch">\n${lista.map(Z => `<li class="card"><a hr
     : `<section class="card"><p class="pyt">Pierwszy tygodnik: niedziela, ${dlugaData(TYDZIEN_START)}. Do tego czasu zobacz <a href="${baza}/ceny/">ceny dziś</a>.</p></section>`}`;
 }
 
-module.exports = { wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
+module.exports = { glownaZmiany, swieza, wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };

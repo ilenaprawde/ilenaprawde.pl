@@ -1052,3 +1052,15 @@ html:not(.js) .ix-b{cursor:default}
 .czpage .cz-gr .cz-gt{margin:0;font-size:17px;text-align:left;text-transform:none;letter-spacing:0;color:var(--tekst)}
 .cz-gr[open]{padding-bottom:14px}
 @media(min-width:720px){.czpage .cz-dl{padding:0 28px}}
+/* N327: główna – niskie bloki „Co się zmieniło w tym tygodniu” (zdania jak na /ceny/) i „Najlepsze okazje” (3 z „Najlepsze teraz”) */
+.gl-zm h2,.gl-ok h2{margin-bottom:10px}
+.gl-zm .cz-tl{gap:8px}.gl-zm .cz-top{padding:9px 11px;gap:10px}.gl-zm .cz-top p{font-size:15px}.gl-zm .cz-ti{width:28px;height:28px;padding:5px}
+.gl-zm .gl-nota{margin:8px 0 0}
+.gl-zm .wszystkie,.gl-ok .wszystkie{margin-top:10px;padding:10px 16px}
+.gl-ok-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gl-ok-a{display:block;background:#FBF9F3;border-radius:14px;padding:9px 12px;border-left:5px solid var(--zielony);color:var(--tekst);text-decoration:none;font-size:15px;line-height:1.35}
+.gl-ok-a:hover{background:#f3f1ea}.gl-ok-a:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+.gl-ok-n{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gl-ok-n small{flex:none;font-size:13px;color:var(--mut)}
+.gl-ok-z{display:block}.gl-ok-z b{color:var(--zielony);white-space:nowrap}
+.gl-ok-d{display:block;font-size:13px;color:var(--mut)}
