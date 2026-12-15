@@ -17,6 +17,10 @@ const razy = n => (n === 1 ? 'raz' : pl(n) + ' razy');
 const bezNawiasu = s => String(s).replace(/\s*\([^)]*\)/g, '').trim();
 const k00 = s => String(s).replace(/,00(?= zł)/, '');   // „20,00 zł” → „20 zł”
 const minus = s => String(s).replace(/^[−+-]\s*/, '');
+const osob = n => (n == 1 ? 'osobie' : 'osobach');   // „przy 6 osobach”
+// N326: wzrost podatku w cenie alkoholu (akcyza z VAT 23%) – ten sam wzór i stawki co kalkulator akcyza-alkohol w dane.js
+const akc = r => { const W = { 1: ['p', .5], 2: ['w', .75], 3: ['e', .5] }[r], a = S => (W[0] === 'p' ? S.p * 12 * W[1] / 100 : W[0] === 'w' ? S.w * W[1] / 100 : S.e * W[1] * .4 / 100);
+  return Math.round((a({ e: 10109, p: 13.82, w: 280.83 }) - a({ e: 8391, p: 11.47, w: 233 })) * 1.23 * 100 + 1e-9) / 100; };
 
 // x: { v (wartości pól przykładu), r (wynik: l = wiersze, sk, sv, svt), w(etykieta|RegExp) → wartość wiersza, wiersz(…) → [etykieta, wartość] }
 const SEO = {
@@ -100,19 +104,39 @@ const SEO = {
   sd: x => [`${x.v.c === 13 && x.v.m === 2 ? 'Spotify Premium: ' : ''}${zl(x.v.c)} za ${pl(x.v.m)} ${x.v.m === 1 ? 'miesiąc' : x.v.m < 5 ? 'miesiące' : 'miesięcy'} promocji, potem ${zl(x.v.p)} miesięcznie.`, 'Sprawdź, ile zapłacisz, jeśli zostaniesz dłużej: Spotify, Apple Music, Empik Go, BookBeat.'] },
  abonament: { sd: x => { const w = x.r.l.filter(l => /^Koszt oferty /.test(l[0])); if (w.length < 2) throw new Error('brak dwóch ofert');
    return [`Abonament na telefon: ${w.map(l => `${l[0].replace(/^Koszt oferty /, '')} ${k00(l[1])}`).join(', ')}.`, 'Porównaj dwie oferty razem z opłatą za aktywację.']; } },
- 'podzial-abonamentu': { st: 'Spotify Premium Family: ile za osobę?' },   // N250: opis zostaje z dane.js (zaczyna się od kwoty)
+ // N326 (Search Console 15.12.2026: „spotify family koszt” poz. 7,2, „na ile osób jest spotify family” poz. 8 – 0 kliknięć); było: „Spotify Premium Family: ile za osobę?”, opis z dane.js
+ 'podzial-abonamentu': { st: 'Ile kosztuje Spotify Premium Family?', h1: 'Ile kosztuje Spotify Premium Family?',
+  i: x => `Spotify Premium Family kosztuje ${zl(x.v.c)} miesięcznie, do 6 osób z jednego adresu. Wpisz, ile osób – zobaczysz, ile płaci każdy.`,
+  sd: x => [`${zl(x.v.c)} miesięcznie kosztuje Spotify Premium Family – do 6 osób z jednego adresu.`, `Przy ${pl(x.v.n)} ${osob(x.v.n)} to ${x.w('Na osobę: miesięcznie')} na osobę zamiast ${zl(x.v.p)} za własny plan.`] },
  choinka: { sd: x => { const z = x.wiersz(/^Żywa przez/); return [`Żywa choinka za ${zl(x.v.z)} co roku kosztuje ${z[1]} ${z[0].replace(/^Żywa /, '')}.`, `Sztuczna za ${zl(x.v.s)} zwraca się po ${x.w('Sztuczna zwraca się po')}.`, 'Wpisz swoje ceny.']; } },
  // ---------- N247: zakupy z cenami śledzonymi automatem (Frisco) – opis z żywych liczb ----------
  kawa: { sd: x => [`${pl(x.v.n)} ${x.v.n == 1 ? 'kawa' : 'kawy'} dziennie: z kapsułki ${x.w('Kapsułka: jedna kawa')}, z kawy mielonej ${x.w(/^Kawa mielona: jedna kawa/)} za filiżankę – ${zl(x.r.sv)} rocznie różnicy.`, 'Wpisz swoje ceny i sprawdź.'] },
  'kapsulki-czy-proszek': { sd: x => [`Środek do jednego prania: kapsułka ${x.w('Kapsułka: jedno pranie')}, proszek ${x.w('Proszek: jedno pranie')}.`, `Przy ${pl(x.v.t)} praniach w tygodniu to ${zl(x.r.sv)} rocznie różnicy.`, 'Wpisz swoje ceny.'] },
  // N260 (#74): kino – karta Cinema City Unlimited czy bilety (ceny karty ręcznie, z datą; opis z liczb kalkulatora)
- 'kino-unlimited': { st: 'Cinema City Unlimited: czy się opłaca?', h1: 'Karta Unlimited czy zwykłe bilety – co się opłaca?',
+ // N326 (Search Console 15.12.2026: „unlimited cinema city cena” poz. 6,7, „ile kosztuje unlimited cinema city” poz. 6,6 – 0 kliknięć): odpowiedź = cena karty;
+ // było: st „Cinema City Unlimited: czy się opłaca?”, h1 „Karta Unlimited czy zwykłe bilety – co się opłaca?”, opis od Kinowej Środy
+ 'kino-unlimited': { st: 'Ile kosztuje Cinema City Unlimited?', h1: 'Ile kosztuje karta Cinema City Unlimited?',
+  i: x => `Karta Cinema City Unlimited kosztuje od ${zl(x.v.u1)} do ${zl(x.v.u3)} miesięcznie – zależnie od kin. Wpisz, ile razy chodzisz do kina.`,
   sd: x => { const z = x.r.z || {}, n = `${pl(x.v.n)} ${x.v.n == 1 ? 'seansie' : 'seansach'} w miesiącu`, prog = x.w('Karta opłaca się od').replace(/ w miesiącu$/, '');
-   const co = /środę/.test(z.a) ? `Kino w środę (Cinema City, ${zl(x.v.s)}) wychodzi ${zl(x.r.sv)} taniej rocznie niż zwykłe bilety przy ${n}.` : /karta/.test(z.a) ? `Karta Cinema City Unlimited wychodzi ${zl(x.r.sv)} taniej rocznie niż zwykłe bilety przy ${n}.` : `Zwykłe bilety wychodzą najtaniej przy ${n}.`;
-   return [co, `Karta Unlimited opłaca się od ${prog}.`, 'Wpisz, ile razy chodzisz.']; } },
+   const co = /środę/.test(z.a) ? `Przy ${n} taniej wychodzą bilety w środę.` : /karta/.test(z.a) ? `Przy ${n} karta wychodzi ${zl(x.r.sv)} taniej rocznie niż bilety.` : `Przy ${n} najtaniej wychodzą zwykłe bilety.`;
+   return [`${pl(x.v.u1, 2)}–${zl(x.v.u3)} miesięcznie kosztuje karta Cinema City Unlimited, zależnie od kin.`, `Opłaca się od ${prog} w miesiącu.`, co]; } },
  'swieze-czy-mrozone': { sd: x => [`Brokuł zimą: świeży ${x.w('Świeże: kilogram na talerzu')}, mrożony ${x.w('Mrożone: kilogram na talerzu')} za kilogram na talerzu – po oczyszczeniu i gotowaniu.`, 'Wpisz ceny ze swojego sklepu.'] },
  // ---------- Sezon: święta i Nowy Rok (rok w tytule – test_seo.js przypomni, gdy rok minie) ----------
- karp: { st: 'Karp 2026: cały czy filet – ile za kg mięsa?' },
+ // N326 (Search Console 15.12.2026: „karp cena za kg 2026” poz. 9,9, „cena karpia za kg 2026” poz. 10,9 – 0 kliknięć); ceny karpia sprawdza automat (opis z żywych liczb);
+ // było: st i H1 „Karp 2026: cały czy filet – ile za kg mięsa?”, opis z dane.js („Z kilograma karpia zostaje…”)
+ karp: { st: 'Ile kosztuje karp za kg? Cena 2026', h1: 'Ile kosztuje kilogram karpia?',
+  i: x => `Cały karp kosztuje ${zl(x.v.c)}/kg (Auchan, promocja), filet bez ości ${zl(x.v.f)}/kg. Wpisz swoje ceny – zobaczysz, ile płacisz za kg mięsa.`,
+  sd: x => [`${zl(x.v.c)} za kg kosztuje cały karp w promocji, ${zl(x.v.f)} za kg filet bez ości (Auchan).`, `Kg mięsa z całego karpia wychodzi ${x.w('Cały karp: za kg mięsa')}.`] },
+ // N326 (Search Console 15.12.2026: „o ile zdrożeje alkohol w 2027” poz. 6, 0 kliknięć); kwoty urzędowe (ustawa, Dz.U. 2026 poz. 1540) – liczone tym samym wzorem co kalkulator;
+ // było: st i H1 „Akcyza 2027: o ile drożej piwo i wódka?”, opis „Akcyza na alkohol od 1 stycznia 2027 r.: …”
+ 'akcyza-alkohol': { st: 'O ile zdrożeje alkohol w 2027?', h1: 'O ile zdrożeje alkohol w 2027?',
+  i: () => `Od 1 stycznia 2027 r. podatek w cenie wódki 0,5 l rośnie o ${zl(akc(3))}, wina 0,75 l o ${zl(akc(2))}, piwa 0,5 l o ${zl(akc(1))}. Wybierz, co kupujesz.`,
+  sd: () => [`O ${zl(akc(3))} na wódce 0,5 l, ${zl(akc(2))} na winie 0,75 l i ${zl(akc(1))} na piwie 0,5 l rośnie podatek w cenie od 1 stycznia 2027 r.`, 'Cenę w sklepie ustala sklep.'] },
+ // N326 (Search Console 15.12.2026: „abonament rtv 2027 ile wynosi za cały rok z góry” poz. 9,5, „kalkulator abonamentu rtv 2026” poz. 6,7 – 0 kliknięć); kwoty z rozporządzeń KRRiT;
+ // było: st i H1 „Abonament RTV 2027: ile z góry za rok?”, opis „Abonament RTV 2027: 34,50 zł miesięcznie. …”
+ 'abonament-rtv': { st: 'Ile wynosi abonament RTV 2027 za rok?', h1: 'Ile wynosi abonament RTV 2027 za rok?',
+  i: 'Abonament RTV w 2027 r. to 34,50 zł miesięcznie, a z góry za cały rok 372,60 zł (wpłata do 25 stycznia). Wybierz, za co płacisz.',
+  sd: '372,60 zł za cały 2027 r. z góry zamiast 414 zł – tyle wynosi abonament RTV za telewizor (34,50 zł miesięcznie). Termin wpłaty: 25 stycznia 2027 r.' },
  wigilia: { st: 'Ile kosztuje kolacja wigilijna 2026?', h1: 'Ile kosztuje kolacja wigilijna?',   // N266: wybór osób i potraw (7 / 9 / 12); opis z żywymi liczbami (ceny dodatkowych potraw sprawdza automat)
   sd: x => { const W = window.ILE.WIGILIA, a = W.licz({ o: 4, p: 12 }), b = W.licz({ o: 10, p: 7 });
    return [`Wigilia w domu: ok. ${zl(x.r.sv)} za 7 potraw dla 4 osób, z cateringu ${k00(x.w('Catering z dostawą'))}.`, `12 potraw dla 4 osób: ok. ${zl(a.suma)}, 7 potraw dla 10 osób: ok. ${zl(b.suma)}.`, 'Wybierz liczbę osób i potraw.']; } },
@@ -130,7 +154,7 @@ const SEO_KAT = {
 // 25 fraz: [fraza z Google, adres strony]. Kolejność = ważność w sezonie zimowym.
 const FRAZY = [
  ['płaca minimalna 2027 na rękę', '/kalkulatory/pensja-netto/'],
- ['abonament RTV 2027', '/kalkulatory/abonament-rtv/'],
+ ['ile wynosi abonament RTV 2027 za rok', '/kalkulatory/abonament-rtv/'],   // N326 (było: „abonament RTV 2027”)
  ['ile kosztuje wigilia 2026', '/kalkulatory/wigilia/'],
  ['karp cena za kg 2026', '/kalkulatory/karp/'],
  ['sylwester 2026 ile kosztuje bal', '/kalkulatory/sylwester/'],
@@ -173,7 +197,9 @@ const FRAZY = [
  ['ile wynosi zasiłek pogrzebowy', '/kalkulatory/zasilek-pogrzebowy/'],   // N255 (#70)
  ['komu należy się dodatek pielęgnacyjny', '/kalkulatory/dodatek-pielegnacyjny/'],   // N255 (#71)
  ['13 i 14 emerytura na rękę', '/kalkulatory/trzynasta-emerytura/'],   // N255 (#72): sezon marzec–kwiecień, sierpień–wrzesień
- ['cinema city unlimited czy się opłaca', '/kalkulatory/kino-unlimited/'],   // N260 (#74)
+ ['ile kosztuje cinema city unlimited', '/kalkulatory/kino-unlimited/'],   // N326 (było N260: „cinema city unlimited czy się opłaca”)
+ ['ile kosztuje spotify family', '/kalkulatory/podzial-abonamentu/'],   // N326
+ ['o ile zdrożeje alkohol w 2027', '/kalkulatory/akcyza-alkohol/'],   // N326
 ];
 
 // N264: automat „3 tytuły do poprawy” (fabryka: silnik/seo_tytuly.py, co poniedziałek) zapisuje swoje tytuły w dane/seo_auto.json –

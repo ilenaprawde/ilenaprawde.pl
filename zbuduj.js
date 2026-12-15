@@ -20,6 +20,17 @@ const SEOF = require('./seo_frazy.js');
     if (!c) { console.log(`UWAGA seo_frazy.js: nie ma kalkulatora „${id}”`); continue; }
     if (s.st) c.st = s.st;
     if (s.h1) c.h1 = s.h1;
+    // N326: `i` = pierwsze zdanie pod H1 (odpowiedź na pytanie z Google, ≤ 150 znaków); funkcja = żywe liczby z przykładu, jak `sd`
+    if (s.i) {
+      try {
+        let t = s.i;
+        if (typeof t === 'function') { const { v, r } = window.ILE.licz(c); t = t({ c, v, r }); }
+        t = String(t).trim();
+        if (!t || t.length > 150) throw new Error(`zdanie ma ${t.length} znaków (max 150)`);
+        if (/undefined|NaN|null|Infinity/.test(t)) throw new Error('pusta liczba: ' + t);
+        c.i = t;
+      } catch (e) { console.log(`UWAGA seo_frazy.js: pierwsze zdanie „${id}” – ${e.message}; zostaje zdanie z dane.js`); }
+    }
     if (typeof s.sd !== 'function') { if (s.sd) c.sd = s.sd; continue; }
     try {
       const { v, r } = window.ILE.licz(c);
