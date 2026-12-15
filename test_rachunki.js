@@ -36,7 +36,7 @@ poz.forEach(p => {
 // [pozycja, kwota, oczekiwany stan, (opcjonalnie) kwota roczna albo funkcja sprawdzająca wynik]
 const PRZYPADKI = [
   ['telefon', 15, 'dobrze'], ['telefon', 45, 'rada', w => w.kw > 100], ['telefon', 120, 'rada', w => w.kw > 1000],
-  ['prad', 40, 'dobrze'], ['prad', 162, 'rada', w => w.kw > 60 && w.kw < 162 * 12 * 0.2],
+  ['prad', 40, 'dobrze'], ['prad', 162, 'sprawdz', w => w.kw > 60 && w.kw < 162 * 12 * 0.2],
   ['ogrzewanie', 4895, 'rada', w => w.kw > 100 && w.kw < 4895 * 0.1],
   ['seriale', 30, 'dobrze'], ['seriale', 117.48, 'rada', w => w.kw > 500],
   ['muzyka', 14.99, 'dobrze'], ['muzyka', 26.99, 'sprawdz', w => w.kw > 50 && w.kw < 26.99 * 12],

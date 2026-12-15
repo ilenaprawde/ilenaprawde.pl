@@ -75,6 +75,8 @@ try { const o = execFileSync(PY, ['ogobrazy.py'], { encoding: 'utf8', stdio: ['i
 // N178: miniaturki odcinków (sam paragon, bez beżowego blatu) – tylko brakujące/starsze od okładki; bez Pythona/Pillow pomija
 try { const o = execFileSync(PY, ['miniatury.py'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); if (/miniatur: [1-9]/.test(o)) console.log(o.trim()); } catch (e) { console.log('UWAGA: miniatury.py nie zadziałał – ' + String(e.message).split('\n')[0]); }
 const num = window.ILE.num;
+// N332: teksty okładek odcinków (fabryka silnik/okladki_strona.py) – kafelki filmów pokazują kwotę zgodną z okładką
+const OKLADKI = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'dane', 'okladki.json'), 'utf8')).okladki || {}; } catch (e) { return {}; } })();
 const MIN = '−';
 const fk = v => { const x = Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ','), [a, d] = x.split(','); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (d ? ',' + d : '') + ' zł'; };
 const proc = p => String(p).replace('.', ',') + '%';
@@ -591,8 +593,15 @@ let JL_LASTMOD = null;   // N259: data ostatniego odczytu cen (lastmod /jak-licz
     return `<!doctype html>\n<html lang="pl">\n<head>\n${linie.join('\n')}\n<meta name="theme-color" content="#0F1115">\n<link rel="manifest" href="/manifest.webmanifest?v=n227">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Ile Naprawdę">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">\n<link rel="stylesheet" href="/proba.css?v=${VN.css}">\n${JSHEAD}\n</head>`;
   };
   const cel = p => (NA_ZYWO ? '' : 'proba/') + p;
+  // N332 (druga opinia, decyzja Pawła 15.12.2026): stopka w czytelnych częściach z odstępami – (1) zdanie o projekcie, (2) kontakt,
+  // (3) Informacje: Jak liczymy · Indeks cen · Dla mediów, (4) Prywatność · Regulamin; + licznik.js (liczniki zbiorcze, bez danych osób)
   const stopkaN = `${STOPKA_PROBA}
-<p class="stopka">Ceny ze źródła, w większości sprawdzane automatycznie. Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.<br>Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a> · <a href="${BAZA}/jak-liczymy/">Jak liczymy</a> · <a href="${BAZA}/indeks/">Indeks cen</a> · <a href="${BAZA}/dla-mediow/">Dla mediów</a> · <a href="${BAZA}/prywatnosc/">Prywatność</a> · <a href="${BAZA}/regulamin/">Regulamin</a><br>Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny (Cloudflare Web Analytics).</p>`;
+<div class="stopka"><p class="st-o">Ceny ze źródła, w większości sprawdzane automatycznie. Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.</p>
+<p class="st-k">Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a></p>
+<p class="st-l" aria-label="Informacje"><a href="${BAZA}/jak-liczymy/">Jak liczymy</a><a href="${BAZA}/indeks/">Indeks cen</a><a href="${BAZA}/dla-mediow/">Dla mediów</a></p>
+<p class="st-l"><a href="${BAZA}/prywatnosc/">Prywatność</a><a href="${BAZA}/regulamin/">Regulamin</a></p>
+<p class="st-c">Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny i zbiorcze kliknięcia – bez danych osób.</p></div>
+<script src="/licznik.js?v=${V('licznik.js')}" defer></script>`;
   const analityka = NA_ZYWO ? BEACON : '';
   // N168: „Co mam sprawdzić?” (do N214b: „Co mam policzyć?”) – pomysł od widza → Worker bota (POST /pomysl) → Telegram. Bez e-maila i danych osobowych; nic nie jest publikowane.
   const FCFG = (() => { try { return JSON.parse(fs.readFileSync('dane/formularz.json', 'utf8')); } catch (e) { return {}; } })();
@@ -907,9 +916,9 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
     // a kandydaci na „najnowsze” (z godziną publikacji) w małym JSON; przeglądarka podmienia, gdy po budowie minie godzina publikacji
     const kafelekFilmu = o => {
       const c = KALK.find(k => k.id === o.id);
-      const w = wynikFilmu(o, c);   // N219b: ten sam format co kafelki kalkulatorów („oszczędzasz 1057 zł / rok”)
+      const w = N214.kafelFilmu(wynikFilmu(o, c), OKLADKI[o.nr]);   // N219b: format kafelków kalkulatorów; N332: kwota zgodna z okładką (dane/okladki.json)
       const mini = fs.existsSync(`img/filmy/mini/${o.nr}.webp`) ? `<picture><source type="image/webp" srcset="/img/filmy/mini/${o.nr}.webp?v=n180"><img src="/img/filmy/mini/${o.nr}.png?v=n180" alt="" width="116" height="116" loading="lazy"></picture>` : '';
-      return `<a class="film3" data-nr="${o.nr}" href="${BAZA}/kalkulatory/${c.id}/">${mini}<span><small>Odc. #${o.nr}</small><b>${esc(o.tytul || o.nazwa || c.krot)}</b>${w ? `<em class="wyn${w.zielone ? ' osz' : ''}">${esc(w.tekst)}</em>` : ''}</span></a>`;
+      return `<a class="film3" data-nr="${o.nr}" href="${BAZA}/kalkulatory/${c.id}/">${mini}<span><small>Odc. #${o.nr}</small><b>${esc(N214.tytulKafelka(o, OKLADKI[o.nr], c.krot))}</b>${w ? `<em class="wyn${w.zielone ? ' osz' : ''}">${esc(w.tekst)}</em>` : ''}</span></a>`;
     };
     const zFilmem = ODCINKI.filter(o => !o.plan && !o.href && o.yt && o.pa && KALK.find(k => k.id === o.id)).sort((a, b) => b.nr - a.nr);
     const ostatnie = zFilmem.filter(o => Date.parse(o.pa) <= Date.now()).slice(0, 3);
@@ -1109,11 +1118,12 @@ ${analityka}
       const yt = 'https://youtube.com/shorts/' + o.yt;
       const tt = o.tt ? `https://www.tiktok.com/@ilenaprawde/video/${o.tt}` : 'https://www.tiktok.com/@ilenaprawde';
       const glowny = c ? `${BAZA}/kalkulatory/${c.id}/` : yt;
-      const tyt = esc(o.tytul || o.nazwa || (c && c.krot) || '');
+      const tyt = esc(N214.tytulKafelka(o, OKLADKI[o.nr], (c && c.krot) || ''));
+      const kw = N214.kafelFilmu(c ? wynikFilmu(o, c) : null, OKLADKI[o.nr]);   // N332: jedna kwota zgodna z okładką, dużym tekstem
       const mini = fs.existsSync(`img/filmy/mini/${o.nr}.webp`) ? `<picture><source type="image/webp" srcset="/img/filmy/mini/${o.nr}.webp?v=${wersja}"><img src="/img/filmy/mini/${o.nr}.png?v=${wersja}" alt="" width="112" height="112" loading="lazy"></picture>` : '';
       return `<article class="oc" id="odc-${o.nr}">
 <div class="oc-th" aria-hidden="true">${mini}</div>
-<div class="oc-tx"><span class="oc-nr">Odc. #${o.nr}</span><h2><a class="oc-main" href="${glowny}"${c ? '' : ' target="_blank" rel="noopener"'}>${tyt}</a></h2><time datetime="${dataPL(Date.parse(o.pa))}">${dlugaData(o.pa)}</time>${c ? `<span class="oc-kalk">Kalkulator: ${esc(c.krot)}</span>` : ''}</div>
+<div class="oc-tx"><span class="oc-nr">Odc. #${o.nr}</span><h2><a class="oc-main" href="${glowny}"${c ? '' : ' target="_blank" rel="noopener"'}>${tyt}</a></h2>${kw ? `<p class="oc-kw${kw.zielone ? ' osz' : ''}">${esc(kw.tekst)}</p>` : ''}<time datetime="${dataPL(Date.parse(o.pa))}">${dlugaData(o.pa)}</time>${c ? `<span class="oc-kalk">Kalkulator: ${esc(c.krot)}</span>` : ''}</div>
 <div class="oc-btn"><a href="${yt}" target="_blank" rel="noopener" aria-label="Obejrzyj odcinek #${o.nr} na YouTube"><img src="/img/youtube.svg?v=${wersja}" alt="" width="26" height="18"><span>YouTube</span></a><a href="${tt}" target="_blank" rel="noopener" aria-label="Obejrzyj odcinek #${o.nr} na TikToku"><img src="/img/tiktok.svg?v=${wersja}" alt="" width="20" height="20"><span>TikTok</span></a></div>
 </article>`;
     };

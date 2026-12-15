@@ -18,15 +18,30 @@ const bezNawiasu = s => String(s).replace(/\s*\([^)]*\)/g, '').trim();
 const k00 = s => String(s).replace(/,00(?= zł)/, '');   // „20,00 zł” → „20 zł”
 const minus = s => String(s).replace(/^[−+-]\s*/, '');
 const osob = n => (n == 1 ? 'osobie' : 'osobach');   // „przy 6 osobach”
+// N332: kwota z TEGO SAMEGO wzoru co kalkulator przy innych polach (zamiast osobnego wzoru w opisie) – kontrola: node test_zgodnosc.js
+const lk = (id, zm) => window.ILE.licz(window.ILE.KALK.find(k => k.id === id), zm || {}).r;
+const wr = (r, re) => window.ILE.wrs(r, re);
+const zo = v => (Math.abs(v) >= 10 ? zl(Math.round(v)) : zl(Math.round(v * 100) / 100));   // „ok. 85 zł”, „3,20 zł”
 // N326: wzrost podatku w cenie alkoholu (akcyza z VAT 23%) – ten sam wzór i stawki co kalkulator akcyza-alkohol w dane.js
 const akc = r => { const W = { 1: ['p', .5], 2: ['w', .75], 3: ['e', .5] }[r], a = S => (W[0] === 'p' ? S.p * 12 * W[1] / 100 : W[0] === 'w' ? S.w * W[1] / 100 : S.e * W[1] * .4 / 100);
   return Math.round((a({ e: 10109, p: 13.82, w: 280.83 }) - a({ e: 8391, p: 11.47, w: 233 })) * 1.23 * 100 + 1e-9) / 100; };
 
 // x: { v (wartości pól przykładu), r (wynik: l = wiersze, sk, sv, svt), w(etykieta|RegExp) → wartość wiersza, wiersz(…) → [etykieta, wartość] }
 const SEO = {
+ // ---------- N332: opisy z kwotami liczonymi kalkulatorem (dawniej stały tekst w dane.js) ----------
+ // siłownia (#34): rok w klubach z filmu – ten sam wzór co kalkulator (12 × miesięcznie + wpisowe); ceny z opisu źródeł (odczyt 29.11.2026)
+ silownia: { sd: x => { const rok = (k, w) => zl(wr(lk('silownia', { k: String(k).replace('.', ','), w: String(w).replace('.', ',') }), /^Karnet: rocznie/));
+  return [`Karnet na rok przy ${pl(x.v.n)} treningach w miesiącu: CityFit z umową ${zl(wr(x.r, /^Karnet: rocznie/))}, Xtreme Fitness Gyms ${rok(1805 / 12, 0)}, Well Fitness ${rok(169, 49)}, Zdrofit ${rok(189.99, 49)}.`, 'Sprawdź, od ilu wejść karnet się opłaca.']; } },
+ // drukarka (#35): tusz rocznie = różnica kosztu „razem” po 2 i po 1 roku (ten sam wzór co kalkulator)
+ drukarka: { sd: x => { const a = lk('drukarka', { n: String(x.v.n), y: '1' }), b = lk('drukarka', { n: String(x.v.n), y: '2' }), rok = re => wr(b, re) - wr(a, re), zak = re => 2 * wr(a, re) - wr(b, re);
+  return [`Drukarka za ${zo(zak(/^Zwykła atramentowa: razem/))} przy ${pl(x.v.n)} stronach miesięcznie: ${zo(rok(/^Zwykła atramentowa: razem/))} rocznie na tusz.`, `Laser: ${zo(rok(/^Laserowa: razem/))}, drukarka z tankiem: ${zo(rok(/^Z tankiem: razem/))}.`, 'Wpisz, ile drukujesz, i zobacz, co wyjdzie najtaniej razem z zakupem.']; } },
+ // ulga na dziecko: kwota na kolejne dziecko = różnica ulgi przy n i n−1 dzieciach (kalkulator, kwoty z art. 27f ustawy o PIT)
+ 'ulga-na-dziecko': { sd: () => { const u = d => wr(lk('ulga-na-dziecko', { d: String(d) }), /^Ulga za/);
+  const g = v => k00(pl(Math.round(v * 100) / 100, 2) + ' zł');   // ulga w PIT – co do grosza (GROSZE_ZOSTAJA)
+  return [`Ulga na dziecko za 2026 r.: ${g(u(1))} na 1. i 2. dziecko, ${g(u(3) - u(2))} na 3., ${g(u(4) - u(3))} na 4. i kolejne.`, 'Wpisz, ile zarabiasz, i sprawdź swój zwrot.']; } },
  // ---------- Prąd ----------
  czuwanie: { st: 'Ile prądu zużywa tryb czuwania telewizora?',
-  sd: x => [`Sprzęt w trybie czuwania (${pl(x.v.w)} W, np. nowy telewizor) zużywa ${x.w('Zużycie w roku')} prądu rocznie – ${zl(x.r.sv)}.`, `Starszy sprzęt (10 W): ok. ${zl(Math.round(10 * 8.76 * x.v.p * x.v.n))} rocznie.`, 'Wpisz moc z instrukcji.'] },
+  sd: x => [`Sprzęt w trybie czuwania (${pl(x.v.w)} W, np. nowy telewizor) zużywa ${x.w('Zużycie w roku')} prądu rocznie – ${zl(x.r.sv)}.`, `Starszy sprzęt (10 W): ok. ${zo(lk('czuwanie', { w: '10' }).sv)} rocznie.`, 'Wpisz moc z instrukcji.'] },
  czajnik: { st: 'Ile prądu zużywa czajnik? Koszt gotowania', h1: 'Ile prądu zużywa czajnik?',
   sd: x => [`Zagotowanie ${pl(x.v.l)} l wody w czajniku zużywa ${x.w('Energia na raz')} prądu – to ${gr(x.r.sv / 365 / x.v.d)}.`, `${razy(x.v.d).replace(/^r/, 'R')} dziennie to ${zl(x.r.sv)} rocznie.`, 'Wpisz, ile wody gotujesz.'] },
  // N250: hub klastra „kalkulator zużycia prądu” (pod nim lista urządzeń); opis z żywą ceną prądu

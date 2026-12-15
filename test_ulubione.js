@@ -54,7 +54,7 @@ const bledy = [], ok = t => console.log('  ok  ' + t), blad = t => { bledy.push(
     // 3) /kalkulatory/
     await idz('/kalkulatory/');
     const w = await p.evaluate(() => { const s = document.getElementById('ul'), r = s.getBoundingClientRect(); return { wid: !s.hidden, h: r.height, chipy: Array.from(s.querySelectorAll('.ul-c')).map(a => a.getAttribute('href')), zg: !document.getElementById('ul-zg').hidden, sw: document.documentElement.scrollWidth }; });
-    if (!w.wid) blad('/kalkulatory/: brak wiersza'); else if (w.h > 110) blad('/kalkulatory/: wiersz za wysoki ' + w.h); else ok(`/kalkulatory/: wiersz ${Math.round(w.h)} px`);
+    if (!w.wid) blad('/kalkulatory/: brak wiersza'); else if (w.h > 120) blad('/kalkulatory/: wiersz za wysoki ' + w.h)   // N332: przyciski ≥ 44 px (było 110); else ok(`/kalkulatory/: wiersz ${Math.round(w.h)} px`);
     if (!w.chipy.some(h => h.endsWith(`/kalkulatory/${k0}/`))) blad('brak ulubionego w wierszu'); else ok('ulubiony w wierszu');
     if (!w.zg) blad('brak „Pamiętaj ostatnie”'); if (w.sw > 375) blad('/kalkulatory/: przewijanie w bok ' + w.sw);
     await p.click('#ul-zg');

@@ -56,7 +56,7 @@ for (const [u, s] of Object.entries(strony)) {
   s.linki = [...new Set(s.linkiPelne.filter(x => x.startsWith('/') && !x.startsWith('//')).map(x => x.split(/[?#]/)[0]))];
   if (/<nav class="pmenu"/.test(body) && !/<div class="pmw"><nav class="pmenu"/.test(body)) blad(u, 'N265: menu poza lepkim blokiem .pmw');
   s.menu = (/<nav class="pmenu"[^>]*>([\s\S]*?)<\/nav>/.exec(body) || [])[1] || null;
-  s.stopka = ((/<footer class="pstop">[\s\S]*?<\/footer>/.exec(body) || [''])[0] + ((/<p class="stopka">[\s\S]*?<\/p>/.exec(body) || [''])[0]));
+  s.stopka = ((/<footer class="pstop">[\s\S]*?<\/footer>/.exec(body) || [''])[0] + ((/<div class="stopka">[\s\S]*?<\/div>/.exec(body) || [''])[0]));
   s.okr = (/<nav class="okr"[^>]*>([\s\S]*?)<\/nav>/.exec(body) || [])[1] || null;
   s.h1 = [...body.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map(m => tekst(m[1]));
   s.baner = tekst((/<p class="bh1">([\s\S]*?)<\/p>/.exec(body) || [, ''])[1]);

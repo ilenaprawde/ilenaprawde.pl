@@ -1913,7 +1913,7 @@ const okazja=o=>{if(o.stan)return null;   // N261: wygasla / usunieta_przez_pawl
 // NOWA POZYCJA: 1 wiersz tutaj + przypadek w test_rachunki.js; opis: fabryka/docs/OPERACJE.md → „Moje rachunki: nowa pozycja”.
 const kalk_=id=>KALK.find(k=>k.id===id),pole_=(id,f)=>kalk_(id).in.find(x=>x.id===f),wiersz_=(r,re)=>(r.l.find(([a])=>re.test(a))||[])[1],naw_=s=>(/\(([^)]*)\)/.exec(s)||[])[1]||'';
 const RACHUNKI=[
- {id:'prad',ik:'bolt',n:'Prąd',pyt:'Ile płacisz za prąd miesięcznie?',pod:'Rachunek za 2 miesiące podziel na 2.',co:'zwykła taryfa czy nocna G12',k:'g12',q:'k={ilq}',rk:'g12',ceny:['prad'],skala:'przy Twoim rachunku',min:60,
+ {id:'prad',ik:'bolt',n:'Prąd',pyt:'Ile płacisz za prąd miesięcznie?',pod:'Rachunek za 2 miesiące podziel na 2.',co:'zwykła taryfa czy nocna G12',k:'g12',q:'k={ilq}',rk:'g12',sum:false,ceny:['prad'],skala:'przy Twoim rachunku',min:60,
   prz:()=>{const v=licz(kalk_('g12')).v;return{x:Math.round(v.k*v.g/12),t:'zużycie z filmu #21, Tauron'}},
   m:()=>{const{r,v}=licz(kalk_('g12'),{k:'1000'});return r.sv<0&&{typ:'proc',p:-r.sv/(1000*v.g),dz:v.g,s:{pr:f1(v.pr),od:String(Math.round(num(wiersz_(r,/^G12 opłaca się od/))))}}},
   spr:(x,w)=>-licz(kalk_('g12'),{k:String(w.v.il)}).r.sv,

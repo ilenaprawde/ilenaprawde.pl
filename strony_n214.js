@@ -110,4 +110,27 @@ function filmWynik(c, I, { opub, sprawdzone, dataPradu }) {
   return wiersze.join('');
 }
 
-module.exports = { ikona, kwota, dataPL, ranking, bezDecyzji, okazje, wyroznione, WYR_ILE, jestAtrakcja, dataDodania, najnowsze, ICS_JS, ICS, przypTryb, filmWynik, OKRES_ZD, okresZd, kwotaFilmu };
+// ---------- N332: kafelki filmów – JEDNA kwota zgodna z okładką ----------
+// kwoty w tekście („839 zł”, „−678 zł”, „0,89 zł”, „1 759 zł”) jako liczby; zgodne = ta sama kwota po zaokrągleniu (do 1 zł albo 1%)
+const kwotyTekstu = t => [...String(t || '').replace(/\u00a0|\u202f/g, ' ').matchAll(/(\d[\d ]*(?:,\d+)?)\s*zł/g)].map(m => parseFloat(m[1].replace(/ /g, '').replace(',', '.'))).filter(isFinite);
+const zgodneKwoty = (a, b) => Math.abs(a - b) <= Math.max(0.5, 0.01 * Math.max(Math.abs(a), Math.abs(b))) || Math.round(a) === Math.round(b);
+// tytuł na kafelek: bez dopisku z liczbą w nawiasie na końcu („Garaż przy domu: grzać czy nie? (678 zł)” → „Garaż przy domu: grzać czy nie?”) – kwota stoi niżej
+const tytulBezKwoty = t => String(t || '').replace(/\s*\([^()]*\d[^()]*\)\s*$/, '').trim();
+// tytuł kafelka: tytuł filmu bez nawiasu z kwotą; gdy wciąż ma kwotę spoza okładki („dopłać 5 zł, oszczędź 171 zł”) – krótka nazwa odcinka (o.nazwa)
+const zOkladki = okl => okl ? kwotyTekstu([okl.big, okl.sub].join(' ')) : [];   // duża kwota i zdanie okładki (bez pieczątki)
+function tytulKafelka(o, okl, zapas) {
+  const t = tytulBezKwoty(o.tytul || o.nazwa || zapas), k = zOkladki(okl), obce = x => kwotyTekstu(x).some(a => !k.some(b => zgodneKwoty(a, b)));
+  if (okl && obce(t) && o.nazwa && !obce(tytulBezKwoty(o.nazwa))) return tytulBezKwoty(o.nazwa);
+  return t;
+}
+// tekst kwoty na kafelku filmu: wynik filmu (w.tekst), gdy jego kwota jest DUŻĄ kwotą okładki (okl.big); inaczej zdanie z okładki (big + sub),
+// żeby czytelnik nie widział dwóch różnych kwot (okładka 839 zł, podpis „678 zł mniej”). Bez okładki – wynik filmu.
+function kafelFilmu(w, okl) {
+  if (!okl || !okl.big) return w ? { tekst: w.tekst, zielone: w.zielone, z: 'wynik' } : null;
+  const kOkl = kwotyTekstu(okl.big), kW = w ? kwotyTekstu(w.tekst) : [];
+  if (w && kW.length && kW.every(a => kOkl.some(b => zgodneKwoty(a, b)))) return { tekst: w.tekst, zielone: w.zielone, z: 'wynik' };
+  const sub = String(okl.sub || '').trim();
+  return { tekst: (okl.big + (sub ? ' ' + sub : '')).replace(/\s+/g, ' '), zielone: false, z: 'okladka' };
+}
+
+module.exports = { kwotyTekstu, zgodneKwoty, tytulBezKwoty, tytulKafelka, zOkladki, kafelFilmu, ikona, kwota, dataPL, ranking, bezDecyzji, okazje, wyroznione, WYR_ILE, jestAtrakcja, dataDodania, najnowsze, ICS_JS, ICS, przypTryb, filmWynik, OKRES_ZD, okresZd, kwotaFilmu };

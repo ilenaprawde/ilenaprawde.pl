@@ -1,0 +1,495 @@
+{
+ "_info": "N332: teksty z okładek odcinków (fabryka odcinki/<slug>/publikacja.json → okladka; big = duży napis, sub = zdanie pod nim, stamp = pieczątka). Generuje fabryka silnik/okladki_strona.py – ręcznie nie edytować. Kafelki filmów pokazują kwotę z okładki.",
+ "okladki": {
+  "1": {
+   "big": "96 zł",
+   "sub": "rocznie za nic",
+   "stamp": "ZA NIC"
+  },
+  "2": {
+   "big": "211 zł",
+   "sub": "rocznie w parę",
+   "stamp": "W PARĘ"
+  },
+  "3": {
+   "big": "−77%",
+   "sub": "ten sam ibuprofen",
+   "stamp": "ZAMIENNIK"
+  },
+  "4": {
+   "big": "−48%",
+   "sub": "ta sama substancja",
+   "stamp": "ZAMIENNIK"
+  },
+  "5": {
+   "big": "9,66 zł",
+   "sub": "za cały rok",
+   "stamp": "GROSZE"
+  },
+  "6": {
+   "big": "2558 zł",
+   "sub": "rocznie w kieszeni",
+   "stamp": "−39%"
+  },
+  "7": {
+   "big": "3 427 zł",
+   "sub": "różnicy rocznie",
+   "stamp": "CENY 11.2026"
+  },
+  "8": {
+   "big": "do 660 zł",
+   "sub": "przez 2 lata",
+   "stamp": "do −55%"
+  },
+  "9": {
+   "big": "2013 zł",
+   "sub": "różnicy w 5 lat",
+   "stamp": "−50%"
+  },
+  "10": {
+   "big": "27 zł",
+   "sub": "za sezon (dom)",
+   "stamp": "−75%"
+  },
+  "11": {
+   "big": "1040 zł",
+   "sub": "przez 10 lat",
+   "stamp": "−80%"
+  },
+  "12": {
+   "big": "160 zł",
+   "sub": "rocznie różnicy",
+   "stamp": "−70%"
+  },
+  "13": {
+   "big": "tylko −5%",
+   "sub": "prawdziwy rabat",
+   "stamp": "sprawdź!"
+  },
+  "14": {
+   "big": "+640 zł",
+   "sub": "za 30 rat",
+   "stamp": "+28%"
+  },
+  "15": {
+   "big": "−294 zł",
+   "sub": "w sezonie",
+   "stamp": "−6%"
+  },
+  "16": {
+   "big": "400 zł",
+   "sub": "za lata 3–5",
+   "stamp": "sprawdź!"
+  },
+  "17": {
+   "big": "+24 zł",
+   "sub": "przepłacasz",
+   "stamp": "sprawdź!"
+  },
+  "18": {
+   "big": "−1057 zł",
+   "sub": "rocznie z rotacją",
+   "stamp": "−75%"
+  },
+  "19": {
+   "big": "9,15 zł",
+   "sub": "zamiast 1,79 zł",
+   "stamp": "500 mg"
+  },
+  "20": {
+   "big": "nie zwróci się",
+   "sub": "ale kaloryfer też kosztuje",
+   "stamp": "0,89 zł"
+  },
+  "21": {
+   "big": "−147 zł",
+   "sub": "albo +73 zł",
+   "stamp": "23%"
+  },
+  "22": {
+   "big": "od 163 zł",
+   "sub": "wolniejszy pociąg, 4 osoby",
+   "stamp": "2+2"
+  },
+  "23": {
+   "big": "6. paczka",
+   "sub": "i się zwraca",
+   "stamp": "×3"
+  },
+  "24": {
+   "big": "−171 zł",
+   "sub": "rocznie",
+   "stamp": "+16 szt."
+  },
+  "25": {
+   "big": "96,93 zł",
+   "sub": "albo 15,46 zł – te same 2 pizze",
+   "stamp": "−81 zł"
+  },
+  "26": {
+   "big": "−4200 zł",
+   "sub": "ten sam dom na tydzień",
+   "stamp": "−38%"
+  },
+  "27": {
+   "big": "od 15,49 zł",
+   "sub": "albo 33,29 zł – ta sama paczka",
+   "stamp": "2×"
+  },
+  "28": {
+   "big": "0 zł",
+   "sub": "przez 3 miesiące – 81 zł w kieszeni",
+   "stamp": "3 MIES."
+  },
+  "29": {
+   "big": "7,67 zł",
+   "sub": "zamiast 26,99 zł – na osobę",
+   "stamp": "−72%"
+  },
+  "30": {
+   "big": "60 dni",
+   "sub": "LED za 8,99 zł zamiast starej 60 W",
+   "stamp": "−54,93 zł/rok"
+  },
+  "31": {
+   "big": "117 zł",
+   "sub": "na sezon za pokój przykręcony do 16°C",
+   "stamp": "MIT"
+  },
+  "32": {
+   "big": "839 zł",
+   "sub": "na sezon ucieka do zimnego garażu",
+   "stamp": "−678 zł"
+  },
+  "33": {
+   "big": "ok. 2 zł",
+   "sub": "ze 100 zł zakupów – 7 hot dogów rocznie",
+   "stamp": "ŻAPPSY"
+  },
+  "34": {
+   "big": "1759 zł",
+   "sub": "najtańszy karnet na rok z 4 sieci",
+   "stamp": "−570 zł"
+  },
+  "35": {
+   "big": "290 zł",
+   "sub": "rocznie na tusz przy 50 stronach miesięcznie",
+   "stamp": "tank: 3 zł"
+  },
+  "36": {
+   "big": "−304 zł",
+   "sub": "7 potraw dla 4 osób ugotowanych w domu",
+   "stamp": "135 zł vs 439 zł"
+  },
+  "37": {
+   "big": "73%",
+   "sub": "produktów droższych w Black Friday niż wcześniej",
+   "stamp": "MIT"
+  },
+  "38": {
+   "big": "28 zł",
+   "sub": "najwyżej – 4 dni, z 21 na 16°C",
+   "stamp": "pompa: ≈ 0 zł"
+  },
+  "39": {
+   "big": "35 zł",
+   "sub": "zostaje w kieszeni – do 31.12.2026",
+   "stamp": "OKAZJA"
+  },
+  "40": {
+   "big": "39 zł vs 74 zł",
+   "sub": "za kilogram mięsa z tego samego karpia",
+   "stamp": "filet: 69,90 zł"
+  },
+  "41": {
+   "big": "10,69 zł",
+   "sub": "lampki, piekarnik i goście – 14 dni",
+   "stamp": "piekarnik: 5,84 zł"
+  },
+  "42": {
+   "big": "0 · 186 · 499 zł",
+   "sub": "na osobę – impreza miejska, klub, bal",
+   "stamp": "bal dla pary: 998 zł"
+  },
+  "43": {
+   "big": "952 zł",
+   "sub": "na rok z 5 prostych zmian",
+   "stamp": "nic nie kupujesz"
+  },
+  "44": {
+   "big": "6 zł taniej",
+   "sub": "te same 16 produktów, ten sam sklep",
+   "stamp": "Wesołych Świąt"
+  },
+  "45": {
+   "big": "116 zł",
+   "sub": "w kieszeni – do 31.12.2026",
+   "stamp": "OKAZJA"
+  },
+  "46": {
+   "big": "0–27 zł",
+   "sub": "odesłanie małej paczki – i 14 dni",
+   "stamp": "14 dni"
+  },
+  "47": {
+   "big": "+98 zł",
+   "sub": "na rękę co miesiąc od 1 stycznia",
+   "stamp": "3703,93 zł"
+  },
+  "48": {
+   "big": "+366 zł",
+   "sub": "co miesiąc – 25% zamiast 15%",
+   "stamp": "od 1 stycznia"
+  },
+  "49": {
+   "big": "0 zł",
+   "sub": "podwyżki – stawki bez zmian",
+   "stamp": "63–355 zł rocznie"
+  },
+  "50": {
+   "big": "91 zł",
+   "sub": "mniej podatku – jeszcze za 2026 r.",
+   "stamp": "MIT"
+  },
+  "51": {
+   "big": "4 zł",
+   "sub": "za każdą sekundę pokazu",
+   "stamp": "minuta: 250 zł"
+  },
+  "52": {
+   "big": "41,40 zł",
+   "sub": "w kieszeni – do 25 stycznia",
+   "stamp": "OKAZJA"
+  },
+  "53": {
+   "big": "7530 zł",
+   "sub": "paczka papierosów dziennie, 20,63 zł",
+   "stamp": "akcyza: +1,53 zł"
+  },
+  "54": {
+   "big": "4,48 zł",
+   "sub": "pół kilo domowych frytek",
+   "stamp": "mrożone: 10,37 zł"
+  },
+  "55": {
+   "big": "1191 zł",
+   "sub": "rocznie w kieszeni dla 2 osób",
+   "stamp": "butelki: 1599 zł"
+  },
+  "56": {
+   "big": "3240 zł",
+   "sub": "rocznie zostaje z biletem",
+   "stamp": "auto: 380 zł/mies."
+  },
+  "57": {
+   "big": "1,95 zł",
+   "sub": "za godzinę – oba tyle samo",
+   "stamp": "MIT"
+  },
+  "58": {
+   "big": "38 zł",
+   "sub": "za 100 km po mieście (latem 32 zł)",
+   "stamp": "+15% paliwa"
+  },
+  "59": {
+   "big": "17 lat",
+   "sub": "zwrot nowej lodówki dzięki prądowi",
+   "stamp": "183 zł rocznie"
+  },
+  "60": {
+   "big": "778 zł",
+   "sub": "rocznie różnicy przy 2 kawach dziennie",
+   "stamp": "1,50 zł vs 0,43 zł"
+  },
+  "61": {
+   "big": "7230 zł",
+   "sub": "6 dni: nocleg ze śniadaniem i narty",
+   "stamp": "bez nart: 3780 zł"
+  },
+  "62": {
+   "big": "1,22 zł",
+   "sub": "woda 77 gr, prąd 45 gr",
+   "stamp": "MIT"
+  },
+  "63": {
+   "big": "2224 zł",
+   "sub": "na dwoje dzieci",
+   "stamp": "1112,04 zł na dziecko"
+  },
+  "64": {
+   "big": "1,25 zł",
+   "sub": "8 godzin, 160 W",
+   "stamp": "MIT"
+  },
+  "65": {
+   "big": "91 zł",
+   "sub": "rocznie więcej za kapsułki tej samej marki",
+   "stamp": "1,50 zł vs 1,06 zł"
+  },
+  "66": {
+   "big": "−157 zł",
+   "sub": "na rękę przy płacy minimalnej 2027",
+   "stamp": "80% za dni choroby"
+  },
+  "67": {
+   "big": "21 zł",
+   "sub": "kg świeżego na talerzu (mrożony 24 zł)",
+   "stamp": "MIT"
+  },
+  "68": {
+   "big": "2012 zł",
+   "sub": "mniej podatku, gdy pracuje jedno",
+   "stamp": "osobno: 2011,80 zł"
+  },
+  "69": {
+   "big": "200 zł",
+   "sub": "rocznie zostaje z biletem 90-dniowym",
+   "stamp": "280 zł vs 330 zł"
+  },
+  "70": {
+   "big": "7000 zł",
+   "sub": "rodzina dostaje całą kwotę",
+   "stamp": "od 2026 r."
+  },
+  "71": {
+   "big": "+366 zł",
+   "sub": "co miesiąc od 75 lat",
+   "stamp": "bez wniosku"
+  },
+  "72": {
+   "big": "2525 zł",
+   "sub": "przy średniej emeryturze kobiet",
+   "stamp": "kwoty 2026"
+  },
+  "73": {
+   "big": "17 lat",
+   "sub": "zwrot docieplenia ścian (dom 150 m²)",
+   "stamp": "2088 zł rocznie"
+  },
+  "74": {
+   "big": "360 zł",
+   "sub": "rocznie mniej – kino w środę (2 seanse w miesiącu)",
+   "stamp": "3 razy? karta"
+  },
+  "75": {
+   "big": "74 zł",
+   "sub": "taniej – 316 zł zamiast 390 zł",
+   "stamp": "OKAZJA"
+  },
+  "76": {
+   "big": "21 gr",
+   "sub": "za godzinę grania – 2 tygodnie: 11,77 zł",
+   "stamp": "MIT"
+  },
+  "77": {
+   "big": "9900 zł",
+   "sub": "auto bez OC ponad 14 dni",
+   "stamp": "UFG"
+  },
+  "78": {
+   "big": "27 gr",
+   "sub": "pełny czajnik: 170 zł rocznie więcej",
+   "stamp": "×7"
+  },
+  "79": {
+   "big": "31 zł",
+   "sub": "miesięcznie mniej – cena za sztukę",
+   "stamp": "TANIEJ"
+  },
+  "80": {
+   "big": "1118 zł",
+   "sub": "rocznie mniej – 15 tys. km",
+   "stamp": "ZWROT 3 LATA"
+  },
+  "81": {
+   "big": "70 zł",
+   "sub": "taniej – 2 miesiące gratis",
+   "stamp": "OKAZJA"
+  },
+  "82": {
+   "big": "od 96 zł",
+   "sub": "lodowisko, termy, Kopernik",
+   "stamp": "FERIE"
+  },
+  "83": {
+   "big": "191 zł",
+   "sub": "rocznie mniej – miska codziennie",
+   "stamp": "2× TANIEJ"
+  },
+  "84": {
+   "big": "616 zł",
+   "sub": "rocznie mniej – 5 prostych zmian",
+   "stamp": "5 ZMIAN"
+  },
+  "85": {
+   "big": "104 zł",
+   "sub": "rocznie mniej – 2 litry tygodniowo",
+   "stamp": "1 ZŁ/L"
+  },
+  "87": {
+   "big": "146 zł",
+   "sub": "rocznie – kostka tygodniowo",
+   "stamp": "32 ZŁ/KG"
+  },
+  "88": {
+   "big": "93 zł",
+   "sub": "taniej – 129 zł zamiast 222 zł",
+   "stamp": "OKAZJA"
+  },
+  "89": {
+   "big": "100 zł",
+   "sub": "miesięcznie różnicy – 2 porcje dziennie",
+   "stamp": "TANIEJ"
+  },
+  "90": {
+   "big": "od 120 zł",
+   "sub": "nauka, trampoliny, aquapark",
+   "stamp": "FERIE"
+  },
+  "91": {
+   "big": "27,98 zł",
+   "sub": "za kg – indyk najtańszy",
+   "stamp": "MIT"
+  },
+  "92": {
+   "big": "od 52 zł",
+   "sub": "lodowisko, termy, park wodny",
+   "stamp": "FERIE"
+  },
+  "93": {
+   "big": "156 zł",
+   "sub": "rocznie mniej – 4 prania w tygodniu",
+   "stamp": "1 ZŁ/PRANIE"
+  },
+  "94": {
+   "big": "1,27 zł",
+   "sub": "za kapsułkę – tabletka 20 gr",
+   "stamp": "ta sama dawka"
+  },
+  "95": {
+   "big": "54 zł",
+   "sub": "taniej – 136 zł zamiast 190 zł",
+   "stamp": "OKAZJA"
+  },
+  "96": {
+   "big": "2224 zł",
+   "sub": "ulga na dwoje dzieci",
+   "stamp": "OD 15 LUTEGO"
+  },
+  "97": {
+   "big": "204 zł",
+   "sub": "rocznie mniej dla pary",
+   "stamp": "DLA DWOJGA"
+  },
+  "98": {
+   "big": "+4,23 zł",
+   "sub": "więcej podatku w pół litra wódki",
+   "stamp": "piwo: +0,17 zł"
+  },
+  "99": {
+   "big": "+8,10 zł",
+   "sub": "Olej napędowy",
+   "stamp": "3 zmiany cen"
+  }
+ }
+}
