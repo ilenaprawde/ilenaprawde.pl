@@ -82,6 +82,7 @@
   // N237: na górze okrągłe logo kanału (to samo co awatar YouTube/TikTok/FB: ciemne koło, paragon z „ILE?”) z pliku strony img/app/ikona-512.png –
   // bez zewnętrznych adresów; obrazek rysujemy dopiero po wczytaniu logo (gotowe() = czcionki + logo). Gdyby plik się nie wczytał (np. brak sieci),
   // rysujemy ten sam znak wektorowo (ciemne koło + żółty blok „ILE?”), żeby nigdy nie było pustego miejsca.
+  var HASLO = 'Zanim wydasz, sprawdź.';   // N337: hasło marki (decyzja Pawła 16.12.2026)
   var LOGO_URL = '/img/app/ikona-512.png', LOGO_TLO = '#111418', logoImg = null, logoObiecane = null;
   function logoWczytaj() {
     if (logoObiecane) return logoObiecane;
@@ -244,6 +245,9 @@
     var A = dopasuj(x, d.adres || DOMENA, '700', 56, 26, TW - 40, 1);
     font(x, '700', A.px); x.fillStyle = PAPER; x.fillText(A.L[0] || '', W / 2, bY + 58 + 26 + A.px * 0.95); x.textAlign = 'left';
     u.linie.push({ t: A.L[0], x0: W / 2 - x.measureText(A.L[0] || '').width / 2, x1: W / 2 + x.measureText(A.L[0] || '').width / 2, y: bY + 84 + A.px * 0.95, px: A.px, adres: true });
+    // N337: hasło marki – mała linijka pod czarnym paskiem (między paskiem a dołem paragonu)
+    font(x, '700', 26); x.fillStyle = '#6B6457'; x.textAlign = 'center'; var hY = bY + bH + 31; x.fillText(HASLO, W / 2, hY);
+    var hw = x.measureText(HASLO).width; u.haslo = { t: HASLO, y: hY }; u.linie.push({ t: HASLO, x0: W / 2 - hw / 2, x1: W / 2 + hw / 2, y: hY, px: 26 }); x.textAlign = 'left';
     u.blok = { gora: gora, dol: dol, h: Math.round(blok.h), skala: Math.round(sk * 100) / 100 };
     u.linie.forEach(function (l) { if (l.x0 < PL - 1 || l.x1 > PR + 1) u.bledy.push('tekst wystaje poza paragon: „' + l.t + '”'); });
     cv._u = u;

@@ -1145,3 +1145,16 @@ html:not(.js) .ix-b{cursor:default}
 .okr,.okr a,.okr span,small.ok-do,small time,td small,th small,.rk-kw small,a small,.znak,th,.kod,small.sub,.ph small,.kosz-zr,.mo-off small,a.ey span,em.nowe{font-size:13px!important}
 .rk-t,.kt b,.jl-popr li,.jl-zr li,.jl-lista li,.jl-dl,.mr-ct,.rk-l a,.tresc p,.skad p,h3.jl-cz,.rk-mr a,.cz-top p,.mo-pu,.oc-lead,.lead,a.wszystkie,.wynik .pod,.op span,.op b,.op.kiedy span,.presek summary,.gl-ok-n b{font-size:16px!important}
 .dt-k,.ok-sort button,.ul-gw,.ul-zg,.ul-wy{min-height:44px!important}
+/* N337: hasło marki „Zanim wydasz, sprawdź.” (główna, stopka) i „Zgłoś błąd w liczbach” pod wynikiem kalkulatora */
+.bsub .bhas{color:#FFE04A;font-weight:800}
+.stopka .st-has{display:block;color:var(--tekst);font-weight:800;margin-bottom:4px}
+.zgl{margin:4px auto 0;max-width:720px;text-align:center;font-size:14px}
+.zgl summary{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;cursor:pointer;color:var(--mut);text-decoration:underline;list-style:none}
+.zgl summary::-webkit-details-marker{display:none}
+.zgl[open] summary{color:var(--tekst);font-weight:700}
+.zgl form{text-align:left;margin:4px 0 8px}
+.zgl label{display:block;font-size:16px;margin:0 0 6px}
+.zgl textarea{display:block;width:100%;font:inherit;font-size:16px;line-height:1.45;padding:12px 14px;border:1.5px solid var(--linia);border-radius:12px;background:#FBFAF7;color:var(--tekst);resize:vertical;min-height:84px;margin:0 0 10px}
+.zgl textarea:focus{outline:none;border-color:var(--tekst);box-shadow:0 0 0 3px #FFE04A}
+.zgl .cta{width:100%;border:0;cursor:pointer;font-family:inherit}
+.zgl .cta:disabled{opacity:.6;cursor:wait}

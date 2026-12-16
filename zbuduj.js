@@ -267,7 +267,16 @@ const stopka2 = `<p class="fine">Kontakt: <a href="mailto:ilenaprawde@gmail.com"
 const brand = `<div class="brandbar"><a href="/">ILE NAPRAWDĘ</a><span>paragony z liczenia</span></div>`;
 
 const wyniki = [];
-const zapisz = (p, t) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); wyniki.push(p); };
+// N337 (Google Discover): każda strona do indeksowania dostaje <meta name="robots" content="max-image-preview:large"> (duży podgląd
+// obrazka w Discover / wynikach); strony z noindex – bez zmian. Jedno miejsce: tu, przy zapisie każdego pliku HTML.
+const DISCOVER = 'max-image-preview:large';
+const robotyDiscover = t => {
+  if (typeof t !== 'string' || !/<head>/i.test(t)) return t;
+  const m = /<meta name="robots" content="([^"]*)">/i.exec(t);
+  if (m) return /noindex/i.test(m[1]) || m[1].includes(DISCOVER) ? t : t.replace(m[0], `<meta name="robots" content="${m[1]}, ${DISCOVER}">`);
+  return t.replace(/(<meta charset="[^"]*">\n?|<head>\n?)/i, `$1<meta name="robots" content="${DISCOVER}">\n`);
+};
+const zapisz = (p, t) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, /\.html$/.test(p) ? robotyDiscover(t) : t); wyniki.push(p); };
 
 // ---------- strona główna ----------
 const homeDesc = 'Ile naprawdę kosztuje prąd, ogrzewanie, auto, zakupy i abonamenty? Proste kalkulatory: wynik w zł, wzór i źródło. Ceny sprawdzamy co tydzień.';
@@ -568,7 +577,7 @@ ${menuGora(menu, baza)}
   return `<header class="ban${k ? ' k' : ''}" id="ban"><div class="bin">
 <a class="ey" href="${baza}/">${awatar(k ? 28 : 80)}<span>ILE NAPRAWDĘ</span></a>
 <${k ? 'p' : 'h1'} class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>${esc(stop || L[0])}</span></span></span></${k ? 'p' : 'h1'}>
-${k ? '' : '<p class="bsub">Codziennie liczę. Ze wzorem i źródłem.</p>\n'}</div></header>
+${k ? '' : '<p class="bsub"><b class="bhas">Zanim wydasz, sprawdź.</b> Codziennie liczę. Ze wzorem i źródłem.</p>\n'}</div></header>
 ${menuGora(k ? menu : '', baza)}
 <script>(function(){var D=${dane},box=document.getElementById('box'),w=document.getElementById('bw'),ban=document.getElementById('ban'),
 ruch=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -617,8 +626,8 @@ let JL_LASTMOD = null;   // N259: data ostatniego odczytu cen (lastmod /jak-licz
   // N332 (druga opinia, decyzja Pawła 15.12.2026): stopka w czytelnych częściach z odstępami – (1) zdanie o projekcie, (2) kontakt,
   // (3) Informacje: Jak liczymy · Indeks cen · Dla mediów, (4) Prywatność · Regulamin; + licznik.js (liczniki zbiorcze, bez danych osób)
   const stopkaN = `${STOPKA_PROBA}
-<div class="stopka"><p class="st-o">Ceny ze źródła, w większości sprawdzane automatycznie. Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.</p>
-<p class="st-k">Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a></p>
+<div class="stopka"><p class="st-o"><b class="st-has">Ile Naprawdę – zanim wydasz, sprawdź.</b> Ceny ze źródła, w większości sprawdzane automatycznie. Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.</p>
+<p class="st-k">Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a> · <a href="${BAZA}/kalkulatory/#hpom">Zaproponuj, co mamy sprawdzić</a></p>
 <p class="st-l" aria-label="Informacje"><a href="${BAZA}/jak-liczymy/">Jak liczymy</a><a href="${BAZA}/indeks/">Indeks cen</a><a href="${BAZA}/dla-mediow/">Dla mediów</a></p>
 <p class="st-l"><a href="${BAZA}/prywatnosc/">Prywatność</a><a href="${BAZA}/regulamin/">Regulamin</a></p>
 <p class="st-c">Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny i zbiorcze kliknięcia – bez danych osób.</p></div>
@@ -627,18 +636,33 @@ let JL_LASTMOD = null;   // N259: data ostatniego odczytu cen (lastmod /jak-licz
   // N168: „Co mam sprawdzić?” (do N214b: „Co mam policzyć?”) – pomysł od widza → Worker bota (POST /pomysl) → Telegram. Bez e-maila i danych osobowych; nic nie jest publikowane.
   const FCFG = (() => { try { return JSON.parse(fs.readFileSync('dane/formularz.json', 'utf8')); } catch (e) { return {}; } })();
   const FORMULARZ = `<section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam sprawdzić?</h2>
-<form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="200" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
-<p class="licz"><span id="lpom">0</span>/200</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">
+<form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="500" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
+<p class="licz"><span id="lpom">0</span>/500</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">
 ${FCFG.turnstile_sitekey ? `<div class="cf-turnstile" data-sitekey="${esc(FCFG.turnstile_sitekey)}" data-size="flexible" data-appearance="interaction-only"></div>` : ''}<button class="cta" type="submit" id="bpom">Wyślij pomysł</button>
 <p class="pmsg" id="mpom" role="status" aria-live="polite"></p><p class="pinf">Nie wpisuj danych osobowych. Nic nie publikujemy na stronie. <a href="${BAZA}/prywatnosc/">Prywatność</a></p></form></section>
 ${FCFG.turnstile_sitekey ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : ''}
 <script>(function(){var f=document.getElementById('fpom');if(!f)return;var t=document.getElementById('tpom'),l=document.getElementById('lpom'),m=document.getElementById('mpom'),b=document.getElementById('bpom'),t0=Date.now();
 t.addEventListener('input',function(){l.textContent=t.value.length});
-var hp=/^#pomysl=(.*)$/.exec(location.hash);if(hp){try{t.value=decodeURIComponent(hp[1]).slice(0,200)}catch(e){}l.textContent=t.value.length;history.replaceState(null,'',location.pathname+location.search);setTimeout(function(){f.scrollIntoView({block:'center'});t.focus()},80)}   // N234: „napisz, co chcesz policzyć” z wyszukiwarki strony bez formularza (tekst po #, nie trafia na serwer)
+var hp=/^#pomysl=(.*)$/.exec(location.hash);if(hp){try{t.value=decodeURIComponent(hp[1]).slice(0,500)}catch(e){}l.textContent=t.value.length;history.replaceState(null,'',location.pathname+location.search);setTimeout(function(){f.scrollIntoView({block:'center'});t.focus()},80)}   // N234: „napisz, co chcesz policzyć” z wyszukiwarki strony bez formularza (tekst po #, nie trafia na serwer)
 f.addEventListener('submit',function(e){e.preventDefault();var x=t.value.trim();if(!x){m.textContent='Wpisz, co mam sprawdzić.';m.className='pmsg zle';t.focus();return}
 b.disabled=true;m.className='pmsg';m.textContent='Wysyłam…';var ts=f.querySelector('[name="cf-turnstile-response"]');
-fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tekst:x,strona:location.origin+location.pathname,www:document.getElementById('wpom').value,ms:Date.now()-t0,ts:ts?ts.value:''})})
+fetch('${FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl'}',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rodzaj:'pomysl',tekst:x,strona:location.origin+location.pathname,www:document.getElementById('wpom').value,ms:Date.now()-t0,ts:ts?ts.value:''})})
 .then(function(r){return r.json().catch(function(){return{ok:false,tekst:'Nie udało się wysłać. Spróbuj jeszcze raz.'}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Najciekawsze tematy liczę w filmach.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok){t.value='';l.textContent='0'}b.disabled=false;if(window.turnstile)try{turnstile.reset()}catch(e){}})
+.catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>`;
+
+  // N337: „Zgłoś błąd w liczbach” – JEDEN mały link pod wynikiem kalkulatora (zwinięty formularz: 1 pole ≤ 500 znaków + id kalkulatora;
+  // bez imienia, maila i cookies). Worker POST /zgloszenie → stan/zgloszenia.json w fabryce + temat „📨 Od ludzi” na Telegramie.
+  // Spam: pole-pułapka, min. 3 s, limit na IP w pamięci Workera (bez zapisu IP), bez linków. Wysyłamy tylko ścieżkę strony (bez ? i #).
+  const ZGL_URL = String(FCFG.url || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl').replace(/\/pomysl$/, '/zgloszenie');
+  const zglosBlad = c => `<details class="zgl" id="zgl"><summary>Zgłoś błąd w liczbach</summary>
+<form id="fzgl" data-id="${c.id}" novalidate><label for="tzgl">Która liczba się nie zgadza? Skąd wiesz?</label><textarea id="tzgl" maxlength="500" rows="3" placeholder="Np. w moim sklepie ta sama rzecz kosztuje 12,99 zł"></textarea>
+<input class="sr" tabindex="-1" autocomplete="off" id="wzgl" aria-hidden="true"><button class="cta" type="submit" id="bzgl">Wyślij zgłoszenie</button>
+<p class="pmsg" id="mzgl" role="status" aria-live="polite"></p><p class="pinf">Nie wpisuj danych osobowych. Poprawki: <a href="${BAZA}/jak-liczymy/#poprawki">Jak liczymy</a>.</p></form></details>
+<script>(function(){var f=document.getElementById('fzgl');if(!f)return;var t=document.getElementById('tzgl'),m=document.getElementById('mzgl'),b=document.getElementById('bzgl'),t0=Date.now();
+f.addEventListener('submit',function(e){e.preventDefault();var x=t.value.trim();if(!x){m.textContent='Napisz, która liczba się nie zgadza.';m.className='pmsg zle';t.focus();return}
+b.disabled=true;m.className='pmsg';m.textContent='Wysyłam…';
+fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rodzaj:'blad',tekst:x.slice(0,500),id:f.getAttribute('data-id'),strona:location.origin+location.pathname,www:document.getElementById('wzgl').value,ms:Date.now()-t0})})
+.then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Sprawdzimy te liczby.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)t.value='';b.disabled=false})
 .catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>`;
 
   // ---- A. kalkulatory ----
@@ -725,6 +749,7 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
  ${koszHtml(c)}
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
  ${SI.linijkaZrodla(c, ZRL_CTX, BAZA)}
+ ${zglosBlad(c)}
  <div class="akcje">${udostepnij('class="obr" id="share"', 'class="zap-obr" id="share-zap"', c.ud && c.ud.l ? c.ud.l : 'Udostępnij')}${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${SC.urlPoz(CENY.P.find(p => p.id === KALK_ZM[c.id]) || {}, BAZA).replace(/\/ceny\/zywnosc\/#c-undefined$/, '/ceny/')}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">

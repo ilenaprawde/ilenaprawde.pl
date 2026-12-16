@@ -77,6 +77,7 @@ function jakLiczymy({ I, CD, poprawki, baza = '' }) {
     return `<li><time datetime="${p.data}">${dmy(p.data)}</time> · <b>${c ? `<a href="${baza}/kalkulatory/${c.id}/">${esc(c.krot)}</a>` : p.kalk === '*' ? 'Wszystkie kalkulatory' : esc(p.kalk)}</b><br>${esc(p.co)} <span class="jl-dl">Dlaczego: ${esc(p.dlaczego)}</span></li>`; }).join('\n');
   const html = `<h1>${tytul}</h1>
 <p class="lead">Każdy kalkulator liczy prostym wzorem na prawdziwych cenach z nazwanych sklepów i serwisów. Większość cen sprawdza automat, a każdą liczbę możesz zmienić na swoją.</p>
+${zasady5(baza)}
 ${skadLiczby(baza, R)}
 <h2>Skąd ceny i jak często je sprawdzamy</h2>
 ${grupy.map(g => `<h3 class="jl-cz">${esc(g[0].toUpperCase() + g.slice(1))}</h3>
@@ -93,7 +94,7 @@ ${spr.map(p => `<tr><th scope="row">${esc(p.nazwa)}<small>sprawdzone <time datet
 <h2 id="poprawki">Poprawki</h2>
 <p>Tu zapisujemy każdą zmianę w liczbach i wzorach kalkulatorów. Zmiany samych cen przez automat widać na stronie <a href="${baza}/ceny/">Ceny dziś</a>.</p>
 ${popr ? `<ul class="jl-popr">\n${popr}\n</ul>` : '<p>Na razie bez poprawek.</p>'}
-<p>Znalazłeś błąd w liczbach? Napisz: <a href="mailto:${KONTAKT}">${KONTAKT}</a> – poprawimy i dopiszemy tutaj.</p>
+<p>Znalazłeś błąd w liczbach? Kliknij „Zgłoś błąd w liczbach” pod wynikiem kalkulatora albo napisz: <a href="mailto:${KONTAKT}">${KONTAKT}</a> – poprawimy i dopiszemy tutaj.</p>
 <h2 id="licencja">Czy mogę użyć tych danych?</h2>
 <p><b>Nasze wyliczenia – CC BY 4.0. Ceny źródłowe należą do sklepów i serwisów, podajemy je z nazwą źródła.</b></p>
 <p>Na licencji CC BY 4.0 (z podaniem źródła: ilenaprawde.pl) udostępniamy zmiany cen w zł i %, zmiany grup w %, wartości indeksu i metodę – pliki do pobrania są w <a href="${baza}/indeks/">Indeksie</a>. Pojedynczych cen produktów ze sklepów i cen paliw z serwisów nie ma w plikach do pobrania – na stronie pokazujemy je z nazwą źródła.</p>
@@ -107,6 +108,23 @@ ${popr ? `<ul class="jl-popr">\n${popr}\n</ul>` : '<p>Na razie bez poprawek.</p>
     { '@type': 'AboutPage', '@id': ORIGIN + '/jak-liczymy/', url: ORIGIN + '/jak-liczymy/', name: tytul, description: opis, inLanguage: 'pl-PL', about: { '@id': ORIGIN + '/#org' }, publisher: { '@id': ORIGIN + '/#org' }, ...(ost ? { dateModified: ost } : {}) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Start', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Jak liczymy', item: ORIGIN + '/jak-liczymy/' }] }] };
   return { tytul, opis, html, ld, lastmod: ost };
+}
+
+// ---------- N337: „5 zasad Ile Naprawdę” – na górze /jak-liczymy/ i /dla-mediow/ (decyzja Pawła 16.12.2026); zdania zgodne z kodem:
+// 1) źródło i data – linijka pod wynikiem (linijkaZrodla) i „Skąd liczby w polach”; 2) „Pokaż wyliczenie” (paragon, wzór, źródła);
+// 3) „Kiedy wynik będzie inny”, „Co jest w cenie?”, na /okazje/ cena po promocji; 4) bez linków partnerskich (N252b, walidator okazji);
+// 5) rejestr dane/poprawki.json → #poprawki + „Zgłoś błąd w liczbach” pod wynikiem (N337). Nie dokładamy tego pod wynik.
+function zasady5(baza = '') {
+  return `<section class="zasady5" id="zasady" aria-labelledby="hzas">
+<h2 id="hzas">5 zasad Ile Naprawdę</h2>
+<ol class="jl-lista z5">
+<li><b>Każda cena ma źródło i datę.</b> Widać je pod wynikiem każdego kalkulatora.</li>
+<li><b>Pokazujemy, jak powstał wynik.</b> Wzór i cały rachunek są w „Pokaż wyliczenie”.</li>
+<li><b>Uwzględniamy dodatkowe koszty i warunki.</b> Na przykład cenę po promocji i to, czego kwota nie obejmuje.</li>
+<li><b>Nie dostajemy prowizji za polecane oferty.</b> Nie mamy linków partnerskich.</li>
+<li><b>Błędy poprawiamy jawnie.</b> Każda poprawka ma datę i powód – <a href="${baza}/jak-liczymy/#poprawki">zobacz poprawki</a>.</li>
+</ol>
+</section>`;
 }
 
 // ---------- N269: „Skąd mamy liczby?” – sekcja na /jak-liczymy/ i /dla-mediow/ (tekst zatwierdzony przez Pawła, zdania sprawdzone z kodem automatów) ----------
@@ -271,6 +289,7 @@ function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date(
   const grupy = I.KATEGORIE.map((k, i) => ({ k, l: L.filter(c => c.cat === i) })).filter(g => g.l.length);
   const html = `<h1>${tytul}</h1>
 <p class="lead">Piszesz o cenach, rachunkach albo oszczędzaniu? Wklej u siebie nasz kalkulator – czytelnik od razu sprawdzi swoją kwotę.</p>
+${zasady5(baza)}
 <h2>Jak wkleić</h2>
 <ol class="jl-lista">
 <li>Wybierz kalkulator z listy niżej.</li>
@@ -397,4 +416,4 @@ ${WYSOKOSC_JS}
 `;
 }
 
-module.exports = { kontekstLiczb, jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };
+module.exports = { zasady5, kontekstLiczb, jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };
