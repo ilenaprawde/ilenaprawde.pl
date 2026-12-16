@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-nck-wszystko-gra-2026-12-19@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T160000
+DTEND;TZID=Europe/Warsaw:20261219T200000
+SUMMARY:W NCK wszystko GRA! – wieczór gier w Nowej Hucie
+LOCATION:Kraków
+DESCRIPTION:10 zł za osobę. Sobotnie popołudnie z grami w Nowohuckim C
+ entrum Kultury\, bilet 10 zł. Warunki: bilet online (kup bilet na stron
+ ie NCK) Sprawdź u organizatora: https://nck.krakow.pl/bilety/
+URL:https://nck.krakow.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:W NCK wszystko GRA! – wieczór gier w Nowej Hucie
+END:VALARM
+END:VEVENT
+END:VCALENDAR

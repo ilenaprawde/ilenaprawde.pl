@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:suwalki-muzeum-okregowe-bilet-rodzinny-sobota@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T090000
+DTEND;TZID=Europe/Warsaw:20261219T170000
+SUMMARY:Muzeum Okręgowe w Suwałkach: bilet rodzinny w sobotę
+LOCATION:Suwałki
+DESCRIPTION:60 zł rodzina 2+2 zamiast 84 zł. Cała rodzina wchodzi za 6
+ 0 zł zamiast 84 zł przy biletach kupowanych osobno. Warunki: brak Spra
+ wdź u organizatora: https://muzeum.suwalki.pl/bilety-do-muzeum-okregowe
+ go-w-suwalkach/
+URL:https://muzeum.suwalki.pl/bilety-do-muzeum-okregowego-w-suwalkach/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Okręgowe w Suwałkach: bilet rodzinny w sobotę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

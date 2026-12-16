@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-krzysztofory-bilet-rodzinny@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T100000
+DTEND;TZID=Europe/Warsaw:20261219T180000
+SUMMARY:Pałac Krzysztofory: Muzeum Krakowa z biletem rodzinnym
+LOCATION:Kraków
+DESCRIPTION:68 zł rodzina 2+2 zamiast 126 zł. Muzeum na Rynku Głównym
+ : rodzina 2+2 płaci 68 zł zamiast 126 zł. Warunki: brak\; ostatnie we
+ jście o 17:00 Sprawdź u organizatora: https://muzeumkrakowa.pl/godziny
+ -otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałac Krzysztofory: Muzeum Krakowa z biletem rodzinnym
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-muzeum-bursztynu-rodzinny-2026-12-19@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T100000
+DTEND;TZID=Europe/Warsaw:20261219T180000
+SUMMARY:Muzeum Bursztynu z biletem rodzinnym
+LOCATION:Gdańsk
+DESCRIPTION:99 zł rodzina 2+2 zamiast 126 zł. Bursztyn z całego świat
+ a w Wielkim Młynie. Rodzina płaci 99 zł zamiast 126 zł. Warunki: bil
+ et rodzinny: do 8 osób\, w tym 1-2 dorosłych z dziećmi do 18 lat\; bi
+ lety ulgowe na podstawie ważnej legitymacji Sprawdź u organizatora: ht
+ tps://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/
+URL:https://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Bursztynu z biletem rodzinnym
+END:VALARM
+END:VEVENT
+END:VCALENDAR

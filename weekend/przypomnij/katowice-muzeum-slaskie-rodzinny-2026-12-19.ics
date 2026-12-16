@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:katowice-muzeum-slaskie-rodzinny-2026-12-19@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T100000
+DTEND;TZID=Europe/Warsaw:20261219T200000
+SUMMARY:Muzeum Śląskie z biletem rodzinnym
+LOCATION:Katowice
+DESCRIPTION:69 zł rodzina 2+2 zamiast 96 zł. Wszystkie wystawy Muzeum 
+ Śląskiego. Rodzina płaci 69 zł zamiast 96 zł. Warunki: bilet rodzin
+ ny tylko w kasach\; rodzina min. 2 dorosłych + 1 dziecko\, maks. 10 os
+ ób Sprawdź u organizatora: https://muzeumslaskie.pl/bilety/
+URL:https://muzeumslaskie.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Śląskie z biletem rodzinnym
+END:VALARM
+END:VEVENT
+END:VCALENDAR

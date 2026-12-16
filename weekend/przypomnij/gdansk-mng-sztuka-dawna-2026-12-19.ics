@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-mng-sztuka-dawna-2026-12-19@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T100000
+DTEND;TZID=Europe/Warsaw:20261219T170000
+SUMMARY:Sztuka dawna w Muzeum Narodowym w Gdańsku
+LOCATION:Gdańsk
+DESCRIPTION:52 zł rodzina 2+2. Dawne malarstwo i rzemiosło w dawnym kla
+ sztorze. Dzieci w wieku szkolnym wchodzą za 1 zł. Warunki: bilet za 1 
+ zł dla uczniów za okazaniem legitymacji\; bilety tylko w kasie (bez sp
+ rzedaży online) Sprawdź u organizatora: https://mng.gda.pl/zwiedzanie/
+URL:https://mng.gda.pl/zwiedzanie/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sztuka dawna w Muzeum Narodowym w Gdańsku
+END:VALARM
+END:VEVENT
+END:VCALENDAR

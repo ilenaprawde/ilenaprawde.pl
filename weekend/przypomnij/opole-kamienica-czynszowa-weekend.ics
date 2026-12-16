@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-kamienica-czynszowa-weekend@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T090000
+DTEND;TZID=Europe/Warsaw:20261219T180000
+SUMMARY:Kamienica czynszowa w Opolu – bilet 10 zł
+LOCATION:Opole
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 32 zł. Zobacz\, jak mieszka
+ no dawniej w kamienicy przy ul. św. Wojciecha – wejścia o pełnych g
+ odzinach. Warunki: zwiedzanie o pełnych godzinach\; bilet w kasie gmach
+ u głównego (Mały Rynek 7) Sprawdź u organizatora: https://muzeum.opo
+ le.pl/godziny-otwarcia
+URL:https://muzeum.opole.pl/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kamienica czynszowa w Opolu – bilet 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

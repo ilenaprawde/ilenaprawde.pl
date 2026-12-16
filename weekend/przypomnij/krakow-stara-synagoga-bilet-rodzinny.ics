@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-stara-synagoga-bilet-rodzinny@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T090000
+DTEND;TZID=Europe/Warsaw:20261219T170000
+SUMMARY:Stara Synagoga na Kazimierzu z biletem rodzinnym
+LOCATION:Kraków
+DESCRIPTION:44 zł rodzina 2+2 zamiast 76 zł. Muzeum w Starej Synagodze 
+ na Kazimierzu: rodzina 2+2 płaci 44 zł zamiast 76 zł. Warunki: brak\;
+  ostatnie wejście 30 minut przed zamknięciem Sprawdź u organizatora: 
+ https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Stara Synagoga na Kazimierzu z biletem rodzinnym
+END:VALARM
+END:VEVENT
+END:VCALENDAR

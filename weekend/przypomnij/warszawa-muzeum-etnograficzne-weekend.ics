@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-muzeum-etnograficzne-weekend@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T110000
+DTEND;TZID=Europe/Warsaw:20261219T180000
+SUMMARY:Państwowe Muzeum Etnograficzne – bilet 16 zł
+LOCATION:Warszawa
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 52 zł. Wystawy o świecie i
+  rodzinna wystawa o domu – bilet 16 zł\, ulgowy 10 zł. Warunki: brak
+  Sprawdź u organizatora: https://ethnomuseum.pl/
+URL:https://ethnomuseum.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Państwowe Muzeum Etnograficzne – bilet 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

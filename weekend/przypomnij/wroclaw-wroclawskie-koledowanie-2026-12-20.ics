@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-wroclawskie-koledowanie-2026-12-20@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261220T180000
+DTEND;TZID=Europe/Warsaw:20261220T200000
+SUMMARY:Wrocławskie Kolędowanie w Hali Stulecia – za darmo
+LOCATION:Wrocław
+DESCRIPTION:0 zł wstęp wolny. Wspólne śpiewanie kolęd w Hali Stuleci
+ a w niedzielny wieczór. Bezpłatnie. Warunki: szczegóły w opisie wyda
+ rzenia na wroclaw.pl Sprawdź u organizatora: https://www.wroclaw.pl/go/
+URL:https://www.wroclaw.pl/go/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wrocławskie Kolędowanie w Hali Stulecia – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

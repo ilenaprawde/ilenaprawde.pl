@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-muzeum-slaska-opolskiego-weekend@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T090000
+DTEND;TZID=Europe/Warsaw:20261219T180000
+SUMMARY:Muzeum Śląska Opolskiego – bilet 15 zł
+LOCATION:Opole
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Gmach główny przy 
+ Małym Rynku: wystawy stałe i czasowa za 15 zł\, ulgowy 10 zł. Warunk
+ i: audioprzewodnik 10 zł osobno Sprawdź u organizatora: https://muzeum
+ .opole.pl/godziny-otwarcia
+URL:https://muzeum.opole.pl/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Śląska Opolskiego – bilet 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-pawilon-kopul-litery-2026-12-19@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T140000
+DTEND;TZID=Europe/Warsaw:20261219T160000
+SUMMARY:O literach średniowiecznych w Pawilonie Czterech Kopuł – za d
+ armo
+LOCATION:Wrocław
+DESCRIPTION:0 zł wstęp wolny. Spotkanie o tym\, jak zmieniały się lit
+ ery w średniowieczu. Bezpłatnie. Warunki: szczegóły w opisie wydarze
+ nia na wroclaw.pl Sprawdź u organizatora: https://www.wroclaw.pl/go/
+URL:https://www.wroclaw.pl/go/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:O literach średniowiecznych w Pawilonie Czterech Kopuł – 
+ za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

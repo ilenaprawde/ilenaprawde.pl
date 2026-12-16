@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:walbrzych-stara-kopalnia-rodzinny-2026-12-19@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T100000
+DTEND;TZID=Europe/Warsaw:20261219T180000
+SUMMARY:Stara Kopalnia w Wałbrzychu – bilet rodzinny 140 zł
+LOCATION:Wałbrzych
+DESCRIPTION:140 zł rodzina 2+2 zamiast 176 zł. Zwiedzanie dawnej kopaln
+ i z przewodnikiem. Bilet rodzinny 2+2 jest o 36 zł tańszy niż cztery 
+ osobne. Warunki: zwiedzanie z przewodnikiem\, wejścia o pełnej godzini
+ e\, ostatnie o 16:00 Sprawdź u organizatora: https://starakopalnia.pl/b
+ ilety/
+URL:https://starakopalnia.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Stara Kopalnia w Wałbrzychu – bilet rodzinny 140 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zielona-gora-mzl-niedziela-2026-12-20@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261220T110000
+DTEND;TZID=Europe/Warsaw:20261220T170000
+SUMMARY:Muzeum Ziemi Lubuskiej za darmo w niedzielę
+LOCATION:Zielona Góra
+DESCRIPTION:0 zł wstęp wolny. W niedzielę wystawy stałe muzeum w Ziel
+ onej Górze zwiedzisz za darmo\, z audioprzewodnikiem. Warunki: wstęp w
+ olny tylko na wystawy stałe\; ostatnie wejście 15:45–16:00 Sprawdź 
+ u organizatora: https://mzl.zgora.pl/zwiedzanie/
+URL:https://mzl.zgora.pl/zwiedzanie/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Ziemi Lubuskiej za darmo w niedzielę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

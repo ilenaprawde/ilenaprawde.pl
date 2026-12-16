@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:katowice-muzeum-slaskie-na-tropie-tomka-2026-12-19@ilenaprawde.pl
+DTSTAMP:20261216T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T100000
+DTEND;TZID=Europe/Warsaw:20261219T200000
+SUMMARY:„Na tropie Tomka” w Muzeum Śląskim
+LOCATION:Katowice
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 35 zł. Przestrzeń edukacyj
+ na dla dzieci. Bilet 14 zł\, rodzinny 35 zł. Warunki: bilet rodzinny t
+ ylko w kasach Sprawdź u organizatora: https://muzeumslaskie.pl/bilety/
+URL:https://muzeumslaskie.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:„Na tropie Tomka” w Muzeum Śląskim
+END:VALARM
+END:VEVENT
+END:VCALENDAR
