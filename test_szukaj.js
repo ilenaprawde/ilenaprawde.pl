@@ -160,6 +160,9 @@ const PRZYPADKI = [
   ['#2', K('czajnik'), 1],
   ['odcinek 18', K('streaming'), 1],
   ['film 8', '/abonamenty/', 1],                    // odcinek z własnym adresem (href)
+  ['basen białystok weekend', '/weekend/podlaskie/', 1],   // N339: Na weekend w województwie
+  ['co robić w weekend za darmo', '/weekend/', 3],
+  ['weekend kraków z dziećmi', '/weekend/malopolskie/', 2],
   ['3 za 2', K('cena-jednostkowa'), 1],             // liczby w zwykłym pytaniu dalej szukają normalnie
   ['999', 'brak'],
   ['pies', 'brak'],

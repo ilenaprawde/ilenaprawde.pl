@@ -1158,3 +1158,31 @@ html:not(.js) .ix-b{cursor:default}
 .zgl textarea:focus{outline:none;border-color:var(--tekst);box-shadow:0 0 0 3px #FFE04A}
 .zgl .cta{width:100%;border:0;cursor:pointer;font-family:inherit}
 .zgl .cta:disabled{opacity:.6;cursor:wait}
+/* N339: „Na weekend w Twoim województwie” – /weekend/, /weekend/<woj>/ */
+.we-tab{display:flex;gap:6px;margin:8px 0 4px}
+.we-tab a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;font-weight:700;font-size:15px;color:var(--tekst);text-decoration:none;border:2px solid var(--linia);border-radius:999px;background:#fff}
+.we-tab a[aria-current="page"]{background:var(--akc);border-color:var(--akc);color:#fff}
+.we-wf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
+.we-wf label{font-weight:700;font-size:15px}
+.we-wf select{min-height:44px;font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--linia);border-radius:12px;background:#fff;color:var(--tekst);max-width:100%}
+.we-f button{min-height:44px}
+.we-l{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.we-k{background:var(--karta,#fff);border-radius:var(--r,16px);box-shadow:var(--cien);padding:16px}
+.we-kw{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0}
+.we-kw b{font-size:34px;line-height:1.1;font-weight:900;color:var(--tekst)}
+.we-kw span{font-size:16px;font-weight:600;color:var(--mut,#555)}
+.we-r{display:inline-block;margin:6px 0 0;padding:2px 10px;border-radius:999px;font-size:16px;font-weight:700;background:#eef3ee;color:#1d5b2f}
+.we-r.we-taniej{background:#fff3df;color:#7a4b00}.we-r.we-niedroga{background:#eef1f8;color:#26407a}
+.we-t{font-size:19px;line-height:1.3;margin:8px 0 4px}
+.we-g,.we-o,.we-w,.we-z{font-size:16px;line-height:1.45;margin:4px 0}
+.we-g{font-weight:600}.we-g .tik{width:16px;height:16px;vertical-align:-2px;margin-right:4px}
+.we-z{font-size:16px;color:var(--mut,#555)}
+.we-b{display:grid;gap:8px;margin-top:10px}
+.we-ics{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 14px;font-size:16px}
+.we-wl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.we-wl a{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:10px 12px;border:2px solid var(--linia);border-radius:12px;text-decoration:none;color:var(--tekst);background:#fff;font-weight:700;font-size:15px}
+.we-wl a .tik{width:16px;height:16px}
+.we-wl small{font-weight:500;font-size:13px;color:var(--mut,#555)}
+.we-st{margin:0;padding-left:18px;font-size:16px;line-height:1.5}
+.we-zap a{font-weight:700}
+.we-t{text-transform:none;letter-spacing:0;font-family:inherit}

@@ -234,7 +234,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     // N324: jednorazowa opłata (instalacja, starter) – na karcie i na obrazku pod kwotą, ta sama
     if ((od.op ? '+ ' + od.op : '') !== o.op) bledy.push(`okazje ${o.id}: opłata na karcie „${o.op}” ≠ w danych „${od.op || ''}”`);
     else if (od.op && nb(w.d.zalozenie) !== nb(o.op)) bledy.push(`okazje ${o.id}: na obrazku brak linijki „${o.op}” pod kwotą`);
-    const dt = w.u.linie.find(l => l.co === 'T');
+    const dtL = w.u.linie.filter(l => l.co === 'T'), dt = dtL.length ? { t: dtL.map(l => l.t).join(' ') } : null;   // N339: termin może mieć 2 linie
     if (!dt || nb(dt.t) !== nb(o.kiedy)) bledy.push(`okazje ${o.id}: termin na obrazku „${dt && dt.t}” ≠ na karcie „${o.kiedy}”`);
     if (od.do && !/^Do kiedy: \d{2}\.\d{2}\.\d{4}$/.test(dt ? dt.t : '')) bledy.push(`okazje ${o.id}: brak daty na obrazku`);
     if (w.u.linie.filter(l => l.co === 'R').length > 2) bledy.push(`okazje ${o.id}: „Dla kogo” w więcej niż 2 liniach`);

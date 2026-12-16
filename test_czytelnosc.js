@@ -10,7 +10,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 const KOR = __dirname, LISTA = process.argv.includes('--lista');
-const STRONY = ['/', '/kalkulatory/', '/kategoria/prad/', '/kalkulatory/garaz/', '/kalkulatory/wigilia/', '/kalkulatory/promocja-start/', '/oszczednosci/', '/okazje/',
+const STRONY = ['/', '/kalkulatory/', '/kategoria/prad/', '/kalkulatory/garaz/', '/kalkulatory/wigilia/', '/kalkulatory/promocja-start/', '/oszczednosci/', '/okazje/', '/weekend/', '/weekend/podlaskie/',
   '/moje-rachunki/', '/ceny/', '/odcinki/', '/jak-liczymy/'];
 // tekst pomocniczy (≥ 13 px): selektory przodków
 const POMOC = ['small', '.small', '.maly', 'sup', 'sub', 'nav.okr', '.okr', 'footer', '.pstop', '.stopka', 'time', '.fh', '.zrl', '.pinf', '.licz', '.zf-f', '.zf-dz',

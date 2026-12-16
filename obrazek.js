@@ -154,12 +154,12 @@
         blok.B = d.b ? dopasuj(x, d.b, '700', Math.round((kw ? 44 : 62) * sk), 28, TW, kw ? 2 : 3) : null;   // bez kwoty: zdanie samo, większe
         blok.Z = zal ? dopasuj(x, zal, '400', Math.round(38 * sk), 26, TW, 1) : null;   // N235: założenie przykładu – zawsze 1 linia
         blok.R = d.rada ? dopasuj(x, d.rada, '700', Math.round(40 * sk), 28, TW - 150, 2) : null;
-        blok.T = d.termin ? dopasuj(x, d.termin, '700', Math.round(42 * sk), 28, TW, 1) : null;   // N233: „Do kiedy: 31.12.2026” (okazje)
+        blok.T = d.termin ? dopasuj(x, d.termin, '700', Math.round(42 * sk), 28, TW, 2) : null;   // N339: długi termin („cennik na 2026 r., bez terminu promocji”) – 2 linie zamiast uciętej   // N233: „Do kiedy: 31.12.2026” (okazje)
         // N239: lista (np. 3 największe podwyżki) – nagłówek + do 3 wierszy „nazwa … kwota” w ramce; zamiast „co zmienić”
         blok.L = d.lista && d.lista.length ? { px: Math.round(40 * sk), n: Math.min(3, d.lista.length) } : null;
         var hP = blok.P.L.length * blok.P.px * 1.18, hA = blok.A ? blok.A.L.length * blok.A.px * 1.22 : 0,
           hK = blok.K ? blok.K.px * 1.05 + 70 : 0, hB = blok.B ? blok.B.L.length * blok.B.px * 1.22 : 0,
-          hR = blok.R ? Math.max(110, blok.R.L.length * blok.R.px * 1.3 + 60) : blok.L ? (blok.L.n + (d.listaTyt ? 1 : 0)) * blok.L.px * 1.45 + 56 : 0, hT = blok.T ? blok.T.px * 1.2 : 0, hZ = blok.Z ? blok.Z.px * 1.25 : 0;
+          hR = blok.R ? Math.max(110, blok.R.L.length * blok.R.px * 1.3 + 60) : blok.L ? (blok.L.n + (d.listaTyt ? 1 : 0)) * blok.L.px * 1.45 + 56 : 0, hT = blok.T ? blok.T.L.length * blok.T.px * 1.2 : 0, hZ = blok.Z ? blok.Z.px * 1.25 : 0;
         var odst = 56 * sk;
         blok.h = hP + odst + hA + (blok.A ? 16 : 0) + hK + (blok.B ? 16 : 0) + hB + (blok.Z ? 14 : 0) + hZ + (blok.R || blok.L ? odst : 0) + hR + (blok.T ? odst * 0.6 : 0) + hT;
         blok.hP = hP; blok.hT = hT; blok.hA = hA; blok.hK = hK; blok.hB = hB; blok.hR = hR; blok.hZ = hZ; blok.odst = odst;
@@ -307,6 +307,15 @@
       adres: DOMENA + '/okazje', link: pelny('/okazje/') + (o.id ? '#o-' + o.id : ''), plik: 'ile-naprawde-okazja-' + o.id + '.png'
     };
   }
+  // ---------- N339: „Na weekend” → obrazek: nazwa, duża kwota (TA SAMA co na karcie), podpis („za osobę”, „rodzina 2+2 zamiast 70 zł”, „za darmo”),
+  // „Gdzie i kiedy” w ramce, rodzaj karty, pasek „SPRAWDŹ” + ilenaprawde.pl/weekend/<woj>. o = { id, t, kk, pod, rodzaj, gdzie, woj }
+  function zWeekendu(o) {
+    return {
+      pyt: String(o.t || ''), a: '', k: String(o.kk || '0 zł').replace(/ /g, '\u00a0'), b: o.pod || '', kol: 'green', zalozenie: '',
+      rada: o.gdzie || '', termin: o.rodzaj || 'Na weekend', pasek: 'SPRAWDŹ',
+      adres: DOMENA + '/weekend/' + o.woj, link: pelny('/weekend/' + o.woj + '/') + '#w-' + o.id, plik: 'ile-naprawde-weekend-' + o.id + '.png'
+    };
+  }
   // ---------- N233: porada z /oszczednosci/ → obrazek jak z kalkulatora: pytanie kalkulatora, „Zaoszczędzisz ok. X zł rocznie.”,
   // „co zmienić” = hasło porady, krótki adres kalkulatora (/N). Kwota = kwota roczna z rankingu (ta sama co na karcie, od 100 zł „ok.” – N229b).
   // p = { id, t (hasło), kw (zł na rok), kr (N235: założenie przykładu, pole krotko z RANKING), pyt (H1 kalkulatora), sc (ścieżka: /N albo /kalkulatory/<id>/) }
@@ -391,5 +400,5 @@
     }).then(koniec, function () { koniec(); komunikat(o.msg, 'Nie udało się zrobić obrazka. Spróbuj jeszcze raz.'); });
   }
 
-  window.ILE_OBRAZ = { bezDopisku: bezDopisku, zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, zalNaObrazku: zalNaObrazku, zOkazji: zOkazji, zPorady: zPorady, zZmian: zZmian, kwotaKarty: kwotaKarty, adresKalk: adresKalk, link: pelny, wyslij: wyslij, zapisz: zapisz, fonty: fonty, W: W, H: H };
+  window.ILE_OBRAZ = { bezDopisku: bezDopisku, zaokr: zaokr, rysuj: rysuj, zKalkulatora: zKalkulatora, zalNaObrazku: zalNaObrazku, zOkazji: zOkazji, zWeekendu: zWeekendu, zPorady: zPorady, zZmian: zZmian, kwotaKarty: kwotaKarty, adresKalk: adresKalk, link: pelny, wyslij: wyslij, zapisz: zapisz, fonty: fonty, W: W, H: H };
 })();
