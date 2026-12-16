@@ -105,7 +105,7 @@ function filmWynik(c, I, { opub, sprawdzone, dataPradu }) {
         if (v != null && isFinite(v) && v > 0 && roz >= 0.005 && roz <= 0.3) dzis = ` <span class="zf-dz">Według dzisiejszych cen (${dataCen}): ${kwotaFilmu(o, { kw: v, b: x => `<b>${x}</b>` })}</span>`;
       } catch (e) { /* bez dzisiejszego wyniku */ }
     }
-    return `<p class="zfilmu"><span class="zf-f">W filmie #${o.nr} (${dataPL(o.pa)}) wyszło: ${kwotaFilmu(o, { b: x => `<b>${x}</b>` })}</span>${dzis}</p>`;
+    return `<p class="zfilmu"><span class="zf-f">W filmie #${o.nr} (${dataPL(o.pa)}) wyszło: ${kwotaFilmu(o, { b: x => `<b>${x}</b>` })}</span>${dzis}${o.uw ? ` <span class="zf-uw">${o.uw}</span>` : ''}</p>`;   // N338c: uw = jedno zdanie, skąd różnica między filmem a dzisiejszym wynikiem (pole w ODCINKI)
   });
   return wiersze.join('');
 }
