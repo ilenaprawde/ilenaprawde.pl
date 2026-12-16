@@ -1,18 +1,18 @@
 {
- "sprawdzono": "2026-12-15T12:01+01:00",
+ "sprawdzono": "2026-12-16T12:01+01:00",
  "sieci": [
   {
    "id": "dominos",
    "nazwa": "Domino's",
    "regulamin": "https://www.dominospizza.pl/DominosPizza/media/files/regulaminy/Regulamin-promocji.pdf",
    "ok": true,
-   "sprawdzono": "2026-12-15T12:01+01:00",
-   "odczyt_regulaminu": "2026-12-15T12:01:17+01:00",
+   "sprawdzono": "2026-12-16T12:01+01:00",
+   "odczyt_regulaminu": "2026-12-16T12:01:13+01:00",
    "promocje": [
     {
      "nazwa": "Pizza Codzienna XXL 29,98 zł",
      "cena": "29,98 zł",
-     "od": "2026-12-14",
+     "od": "2026-12-15",
      "do": "2026-12-31",
      "dni": null,
      "tagi": [
@@ -38,8 +38,8 @@
    "nazwa": "T-Pizza (dawna Telepizza)",
    "regulamin": "https://www.tpizza.pl/regulamin-promocji/",
    "ok": true,
-   "sprawdzono": "2026-12-15T12:01+01:00",
-   "odczyt_regulaminu": "2026-12-15T12:01:18+01:00",
+   "sprawdzono": "2026-12-16T12:01+01:00",
+   "odczyt_regulaminu": "2026-12-16T12:01:13+01:00",
    "promocje": [
     {
      "nazwa": "Super Uno Classic",
