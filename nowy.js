@@ -138,9 +138,11 @@
   // odcinki: oficjalna ikona YouTube + „Odc. #N” = jeden link do filmu (nowa karta); zapowiedzi bez linku
   const kt = $('ktag');
   if (kt) {
-   const eps = I.ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).sort((a, b) => a.nr - b.nr);
+   const eps0 = I.ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).sort((a, b) => a.nr - b.nr);
    // N226: znaczniki są już w HTML z budowy (data-sig) – przerysuj tylko, gdy stan jest inny (np. minęła godzina publikacji); bez przesuwania układu
-   const pub = o => !!(o.yt && o.pa && Date.now() >= Date.parse(o.pa)), sig = eps.map(o => o.nr + (pub(o) ? 'y' : 'w')).join(',');
+   const pub = o => !!(o.yt && o.pa && Date.now() >= Date.parse(o.pa));
+   const eps = eps0.filter(o => pub(o) || o === eps0.find(x => !pub(x)));   // N338b: z zapowiedzi tylko najbliższa (jak w budowie)
+   const sig = eps.map(o => o.nr + (pub(o) ? 'y' : 'w')).join(',');
    if (kt.dataset.sig !== sig) { kt.innerHTML = ''; kt.dataset.sig = sig;
    eps.forEach(o => {
     if (pub(o)) {

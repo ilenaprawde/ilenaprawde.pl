@@ -701,7 +701,8 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
   // N226: znaczniki odcinków („Odc. #2” z ikoną YouTube) od razu w HTML – wcześniej dopisywał je dopiero JS i przesuwał wynik w dół (CLS).
   // data-sig = lista odcinków ze stanem (y = opublikowany, w = wkrótce); nowy.js przerysowuje tylko, gdy stan w przeglądarce jest inny.
   const ktagHtml = c => {
-    const eps = ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).sort((a, b) => a.nr - b.nr);
+    const eps0 = ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).sort((a, b) => a.nr - b.nr);
+    const eps = eps0.filter(o => opubB(o) || o === eps0.find(x => !opubB(x)));   // N338b: z zapowiedzi tylko najbliższa (9 × „wkrótce” spychało wynik poza 1. ekran telefonu)
     const sig = eps.map(o => o.nr + (opubB(o) ? 'y' : 'w')).join(',');
     return `<p class="ktag" id="ktag" data-sig="${sig}"${eps.length ? '' : ' hidden'}>${eps.map(o => opubB(o)
       ? `<a class="ytl" href="https://youtube.com/shorts/${o.yt}" target="_blank" rel="noopener" aria-label="Odcinek #${o.nr} na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #${o.nr}</span></a>`

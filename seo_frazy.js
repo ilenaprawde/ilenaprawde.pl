@@ -45,7 +45,7 @@ const SEO = {
  czajnik: { st: 'Ile prądu zużywa czajnik? Koszt gotowania', h1: 'Ile prądu zużywa czajnik?',
   sd: x => [`Zagotowanie ${pl(x.v.l)} l wody w czajniku zużywa ${x.w('Energia na raz')} prądu – to ${gr(x.r.sv / 365 / x.v.d)}.`, `${razy(x.v.d).replace(/^r/, 'R')} dziennie to ${zl(x.r.sv)} rocznie.`, 'Wpisz, ile wody gotujesz.'] },
  // N250: hub klastra „kalkulator zużycia prądu” (pod nim lista urządzeń); opis z żywą ceną prądu
- urzadzenie: { st: 'Kalkulator zużycia prądu – koszt godziny', h1: 'Kalkulator zużycia prądu: ile kosztuje godzina pracy?',
+ urzadzenie: { st: 'Kalkulator zużycia prądu – koszt godziny', h1: 'Ile kosztuje godzina pracy urządzenia?',
   sd: x => [`Godzina pracy urządzenia 2000 W kosztuje ${zl(2 * x.v.p)}, a 100 W – ${gr(0.1 * x.v.p)}.`, 'Kalkulator zużycia prądu: wpisz moc z tabliczki i czas pracy.'] },
  // N250: strony konkretnych urządzeń – tylko z prawdziwym przykładem (model, moc, źródło, data), wspólny wzór MOC_F z dane.js
  farelka: { st: 'Ile prądu zużywa farelka? Koszt godziny', h1: 'Farelka i grzejnik olejowy: ile kosztuje godzina?',
