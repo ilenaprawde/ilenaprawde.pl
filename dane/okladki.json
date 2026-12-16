@@ -197,9 +197,9 @@
    "stamp": "OKAZJA"
   },
   "40": {
-   "big": "39 zł albo 74 zł",
-   "sub": "cały czy filet – co taniej?",
-   "gora": "Kilogram mięsa z karpia"
+   "big": "od 39 zł",
+   "sub": "– karp w promocji, filet albo karp w zwykłej cenie",
+   "gora": "Ile kosztuje kilogram mięsa z karpia?"
   },
   "41": {
    "big": "10,69 zł",
@@ -207,9 +207,9 @@
    "gora": "Prąd w święta: lampki, piekarnik, goście"
   },
   "42": {
-   "big": "0, 186 czy 499 zł?",
-   "sub": "impreza miejska, klub czy bal",
-   "gora": "Sylwester poza domem, na osobę"
+   "big": "od 0 zł",
+   "sub": "– impreza miejska, klub albo bal sylwestrowy",
+   "gora": "Ile kosztuje sylwester?"
   },
   "43": {
    "big": "952 zł",
@@ -227,9 +227,9 @@
    "gora": "Dobra okazja: ostatni tydzień"
   },
   "46": {
-   "big": "0–27 zł",
-   "sub": "i ile masz na to dni?",
-   "gora": "Odesłanie nietrafionego prezentu"
+   "big": "od 0 zł",
+   "sub": "– na koszt sklepu, paczka w punkcie albo kurier",
+   "gora": "Ile kosztuje odesłanie prezentu?"
   },
   "47": {
    "big": "+98 zł",
@@ -242,8 +242,8 @@
    "gora": "Twoja mama jest wdową?"
   },
   "49": {
-   "big": "0 zł",
-   "sub": "podwyżki – stawki bez zmian",
+   "big": "0 zł podwyżki",
+   "sub": "stawki bez zmian",
    "gora": "Opłata mocowa na rachunku za prąd 2027"
   },
   "50": {
@@ -267,14 +267,14 @@
    "gora": "Paczka papierosów dziennie"
   },
   "54": {
-   "big": "4,48 zł",
-   "sub": "mrożone z piekarnika: 10,37 zł",
-   "gora": "Pół kilo frytek z ziemniaków:"
+   "big": "od 4,48 zł",
+   "sub": "– domowe, mrożone z airfryera albo z piekarnika",
+   "gora": "Ile kosztuje pół kilo frytek?"
   },
   "55": {
    "big": "1599 zł",
-   "sub": "rocznie – dzbanek z filtrem: 408 zł",
-   "gora": "Woda z butelek dla dwojga:"
+   "sub": "– rocznie za wodę z butelek dla dwojga",
+   "gora": "Ile kosztuje woda dla dwojga przez rok?"
   },
   "56": {
    "big": "3240 zł",
@@ -283,13 +283,13 @@
   },
   "57": {
    "big": "1,95 zł",
-   "sub": "za godzinę – oba tyle samo",
-   "gora": "Farelka czy grzejnik olejowy, 2000 W:"
+   "sub": "za godzinę – farelka i grzejnik olejowy tyle samo",
+   "gora": "Ile kosztuje godzina grzania (2000 W)?"
   },
   "58": {
    "big": "38 zł",
-   "sub": "zamiast 32 zł latem",
-   "gora": "100 km po mieście zimą:"
+   "sub": "zimą – latem 32 zł",
+   "gora": "Ile kosztuje 100 km po mieście?"
   },
   "59": {
    "big": "17 lat",
@@ -332,9 +332,9 @@
    "gora": "Tydzień na zwolnieniu lekarskim:"
   },
   "67": {
-   "big": "21 zł",
-   "sub": "świeży – mrożony prawie 24 zł",
-   "gora": "Brokuł na talerzu, za kilogram:"
+   "big": "od 21 zł",
+   "sub": "– świeży albo mrożony",
+   "gora": "Ile kosztuje kilogram brokuła na talerzu?"
   },
   "68": {
    "big": "2012 zł",
@@ -378,12 +378,12 @@
   },
   "76": {
    "big": "21 gr",
-   "sub": "tyle prądu – ferie po 4 h dziennie: 11,77 zł",
+   "sub": "tyle prądu – ferie po 4 godziny dziennie: 11,77 zł",
    "gora": "Konsola do gier, godzina grania:"
   },
   "77": {
    "big": "9900 zł",
-   "sub": "kary z UFG – rok temu 9610 zł",
+   "sub": "tyle kary – rok temu 9610 zł",
    "gora": "Auto bez OC ponad 14 dni w 2027:"
   },
   "78": {
@@ -394,7 +394,7 @@
   "79": {
    "big": "31 zł",
    "sub": "mniej z dużej paczki",
-   "gora": "Pieluchy rozmiar 5, 150 sztuk w miesiącu:"
+   "gora": "150 pieluch w miesiącu, rozmiar 5:"
   },
   "80": {
    "big": "1118 zł",
@@ -429,17 +429,17 @@
   "87": {
    "big": "146 zł",
    "sub": "więcej za masło niż za margarynę",
-   "gora": "Kostka tygodniowo przez rok:"
+   "gora": "Kostka masła tygodniowo przez rok:"
   },
   "88": {
    "big": "93 zł",
-   "sub": "zostaje w kieszeni – 129 zł zamiast 222 zł",
-   "gora": "Aqua Lublin, rodzina 2+2, 3 godziny:"
+   "sub": "zostaje w kieszeni – bilet rodzinny",
+   "gora": "Aqua Lublin: ile zapłaci rodzina 2+2?"
   },
   "89": {
    "big": "100 zł",
    "sub": "miesięcznie różnicy – saszetki czy puszki",
-   "gora": "Mokra karma, 2 porcje dziennie:"
+   "gora": "Mokra karma dla kota, 2 porcje dziennie:"
   },
   "90": {
    "big": "120 zł",
@@ -448,8 +448,8 @@
   },
   "91": {
    "big": "27,98 zł",
-   "sub": "taniej niż wieprzowe (29,97 zł)",
-   "gora": "Mięso mielone z indyka, kilogram:"
+   "sub": "za kilogram z indyka – najtaniej",
+   "gora": "Ile kosztuje kilogram mielonego?"
   },
   "92": {
    "big": "52 zł",
@@ -463,23 +463,23 @@
   },
   "94": {
    "big": "1,27 zł",
-   "sub": "kapsułka znanej marki – zwykła tabletka 20 gr",
-   "gora": "Ibuprofen 200 mg – jedna sztuka:"
+   "sub": "za markową kapsułkę – tabletka bez marki 20 gr",
+   "gora": "Ibuprofen 200 mg: ile za sztukę?"
   },
   "95": {
    "big": "54 zł",
-   "sub": "zostaje w kieszeni – 136 zł zamiast 190 zł",
-   "gora": "Tarnowskie Termy, rodzina 2+2, 2 godziny:"
+   "sub": "zostaje w kieszeni – pakiet rodzinny",
+   "gora": "Tarnowskie Termy: ile zapłaci rodzina 2+2?"
   },
   "96": {
    "big": "2224 zł",
-   "sub": "sprawdź 3 ulgi przed akceptacją",
+   "sub": "sprawdź 3 ulgi, zanim zaakceptujesz PIT",
    "gora": "PIT za 2026: ulga na dwoje dzieci"
   },
   "97": {
    "big": "204 zł",
    "sub": "rocznie mniej",
-   "gora": "Spotify dla pary: Duo zamiast 2 kont"
+   "gora": "Spotify Premium Duo zamiast 2 kont"
   },
   "98": {
    "big": "+4,23 zł",
@@ -549,7 +549,7 @@
   "111": {
    "big": "ile kosztuje?",
    "sub": "sprawdzamy na cenach prądu z grudnia",
-   "gora": "Grzałka w łazience, 2 h dziennie:"
+   "gora": "Grzałka w łazience, 2 godziny dziennie:"
   },
   "112": {
    "big": "2,34 zł",
@@ -560,6 +560,31 @@
    "big": "ile kosztuje?",
    "sub": "sprawdzamy na cenach prądu z grudnia",
    "gora": "Godzina odkurzania:"
+  },
+  "114": {
+   "big": "147 zł",
+   "sub": "rocznie mniej z taryfą nocną",
+   "gora": "Sprawdź 5 rachunków · 1/5 · prąd"
+  },
+  "115": {
+   "big": "620 zł",
+   "sub": "mniej przez 2 lata – ta sama sieć",
+   "gora": "Sprawdź 5 rachunków · 2/5 · telefon"
+  },
+  "116": {
+   "big": "1057 zł",
+   "sub": "rocznie mniej – serwisy po kolei",
+   "gora": "Sprawdź 5 rachunków · 3/5 · seriale"
+  },
+  "117": {
+   "big": "143 zł",
+   "sub": "miesięcznie – samo paliwo, krótkie dojazdy",
+   "gora": "Sprawdź 5 rachunków · 4/5 · auto"
+  },
+  "118": {
+   "big": "294 zł",
+   "sub": "mniej w sezonie za 1°C",
+   "gora": "Sprawdź 5 rachunków · 5/5 · ogrzewanie"
   }
  }
 }
