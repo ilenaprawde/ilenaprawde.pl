@@ -1,65 +1,71 @@
 {
- "data": "2026-12-15",
+ "data": "2026-12-16",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "siłownia?",
+  "drukarka?",
+  "hot dog za żappsy?",
   "garaż?",
   "pusty pokój?",
   "plan rodzinny?",
   "żarówka?",
   "Allegro Smart?",
-  "prąd?",
   "tabletka?",
-  "hot dog za żappsy?",
+  "prąd?",
   "Wigilia?"
  ],
  "sezon": "Wigilia?",
  "film_wczoraj": {
-  "nr": 34,
-  "id": "silownia",
-  "slowo": "siłownia?"
+  "nr": 35,
+  "id": "drukarka",
+  "slowo": "drukarka?"
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-15.json",
-  "yt": "yt_2026-12-15.json"
+  "ruch": "ruch_2026-12-16.json",
+  "yt": "yt_2026-12-16.json"
  },
  "wyniki": {
+  "zappsy": {
+   "strona": 10,
+   "yt": 294,
+   "razem": 304,
+   "slowo": "hot dog za żappsy?"
+  },
   "garaz": {
    "strona": 10,
-   "yt": 151,
-   "razem": 161,
+   "yt": 177,
+   "razem": 187,
    "slowo": "garaż?"
   },
   "pokoj": {
    "strona": 13,
-   "yt": 32,
-   "razem": 45,
+   "yt": 31,
+   "razem": 44,
    "slowo": "pusty pokój?"
   },
   "podzial-abonamentu": {
    "strona": 13,
-   "yt": 20,
-   "razem": 33,
+   "yt": 25,
+   "razem": 38,
    "slowo": "plan rodzinny?"
   },
   "led": {
    "strona": 10,
-   "yt": 12,
-   "razem": 22,
+   "yt": 13,
+   "razem": 23,
    "slowo": "żarówka?"
   },
   "allegro-smart": {
    "strona": 0,
-   "yt": 21,
-   "razem": 21,
+   "yt": 19,
+   "razem": 19,
    "slowo": "Allegro Smart?"
   },
-  "g12": {
-   "strona": 0,
-   "yt": 15,
-   "razem": 15,
-   "slowo": "prąd?"
+  "drukarka": {
+   "strona": 13,
+   "yt": 0,
+   "razem": 13,
+   "slowo": "drukarka?"
   },
   "lek-dawka": {
    "strona": 9,
@@ -67,23 +73,23 @@
    "razem": 11,
    "slowo": "tabletka?"
   },
-  "zappsy": {
-   "strona": 11,
+  "g12": {
+   "strona": 0,
+   "yt": 10,
+   "razem": 10,
+   "slowo": "prąd?"
+  },
+  "karp": {
+   "strona": 10,
    "yt": 0,
-   "razem": 11,
-   "slowo": "hot dog za żappsy?"
+   "razem": 10,
+   "slowo": "karp?"
   },
   "choinka": {
    "strona": 9,
    "yt": 0,
    "razem": 9,
    "slowo": "choinka?"
-  },
-  "karp": {
-   "strona": 9,
-   "yt": 0,
-   "razem": 9,
-   "slowo": "karp?"
   },
   "stopien": {
    "strona": 9,
@@ -109,12 +115,6 @@
    "razem": 7,
    "slowo": "oświetlenie?"
   },
-  "airfryer": {
-   "strona": 6,
-   "yt": 0,
-   "razem": 6,
-   "slowo": "airfryer?"
-  },
   "dostawa": {
    "strona": 6,
    "yt": 0,
@@ -127,23 +127,11 @@
    "razem": 6,
    "slowo": "komplet opon?"
   },
-  "akcyza-alkohol": {
-   "strona": 5,
-   "yt": 0,
-   "razem": 5,
-   "slowo": "akcyza?"
-  },
-  "czuwanie": {
-   "strona": 0,
-   "yt": 5,
-   "razem": 5,
-   "slowo": "tryb czuwania?"
-  },
-  "suszarka": {
+  "opakowanie": {
    "strona": 0,
    "yt": 4,
    "razem": 4,
-   "slowo": "suszarka?"
+   "slowo": "duże opakowanie?"
   },
   "bnpl": {
    "strona": 3,
@@ -151,29 +139,17 @@
    "razem": 3,
    "slowo": "zakup na raty?"
   },
+  "czuwanie": {
+   "strona": 0,
+   "yt": 3,
+   "razem": 3,
+   "slowo": "tryb czuwania?"
+  },
   "gwarancja": {
    "strona": 3,
    "yt": 0,
    "razem": 3,
    "slowo": "gwarancja?"
-  },
-  "kapsulki-czy-proszek": {
-   "strona": 3,
-   "yt": 0,
-   "razem": 3,
-   "slowo": "kapsułki do prania?"
-  },
-  "ogrzewanie": {
-   "strona": 1,
-   "yt": 2,
-   "razem": 3,
-   "slowo": "ogrzewanie?"
-  },
-  "opakowanie": {
-   "strona": 0,
-   "yt": 3,
-   "razem": 3,
-   "slowo": "duże opakowanie?"
   },
   "podroz": {
    "strona": 0,
@@ -181,35 +157,35 @@
    "razem": 3,
    "slowo": "podróż?"
   },
-  "streaming": {
-   "strona": 0,
-   "yt": 3,
-   "razem": 3,
-   "slowo": "Netflix?"
-  },
-  "lpg": {
-   "strona": 0,
-   "yt": 2,
-   "razem": 2,
-   "slowo": "tankowanie?"
-  },
-  "swieze-czy-mrozone": {
+  "akcyza-alkohol": {
    "strona": 2,
    "yt": 0,
    "razem": 2,
-   "slowo": "mrożone warzywa?"
+   "slowo": "akcyza?"
+  },
+  "ogrzewanie": {
+   "strona": 1,
+   "yt": 1,
+   "razem": 2,
+   "slowo": "ogrzewanie?"
+  },
+  "streaming": {
+   "strona": 0,
+   "yt": 2,
+   "razem": 2,
+   "slowo": "Netflix?"
+  },
+  "suszarka": {
+   "strona": 0,
+   "yt": 2,
+   "razem": 2,
+   "slowo": "suszarka?"
   },
   "telefon": {
    "strona": 0,
    "yt": 2,
    "razem": 2,
    "slowo": "ładowanie?"
-  },
-  "pizza": {
-   "strona": 0,
-   "yt": 1,
-   "razem": 1,
-   "slowo": "pizza?"
   },
   "prad-swieta": {
    "strona": 1,
