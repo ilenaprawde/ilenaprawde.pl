@@ -35,6 +35,17 @@
    "krotko": "Jedno zarabia płacę minimalną, drugie nie pracuje."
   },
   {
+   "id": "kawa-mielona",
+   "porada": "Kawa mielona zamiast kapsułek",
+   "zl_rok": 1533.08,
+   "grupa": null,
+   "kalkulator": "kawa",
+   "odcinek": 60,
+   "zalezy": "Zależy od tego, ile kaw pijesz i jakie kapsułki kupujesz.",
+   "przyklad": "2 kawy dziennie: kawa mielona (5,7 g na filiżankę) zamiast kapsułek MK CAFE do ekspresów Nespresso.",
+   "krotko": "2 kawy dziennie, tyle samo kawy."
+  },
+  {
    "id": "woda-dzbanek",
    "porada": "Woda z dzbanka zamiast z butelek",
    "zl_rok": 1165.81,
@@ -77,17 +88,6 @@
    "zalezy": "Zależy od tego, jak często zamawiasz.",
    "przyklad": "2 duże margherity raz w miesiącu: aplikacja pizzerii zamiast Pyszne.pl.",
    "krotko": "2 duże pizze raz w miesiącu."
-  },
-  {
-   "id": "kawa-mielona",
-   "porada": "Kawa mielona zamiast kapsułek",
-   "zl_rok": 803.08,
-   "grupa": null,
-   "kalkulator": "kawa",
-   "odcinek": 60,
-   "zalezy": "Zależy od tego, ile kaw pijesz i jakie kapsułki kupujesz.",
-   "przyklad": "2 kawy dziennie: kawa mielona (5,7 g na filiżankę) zamiast kapsułek MK CAFE do ekspresów Nespresso.",
-   "krotko": "2 kawy dziennie, tyle samo kawy."
   },
   {
    "id": "opony",
