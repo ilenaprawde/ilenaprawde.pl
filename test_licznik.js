@@ -110,6 +110,41 @@ const KOR = __dirname;
       await ctx.close();
     }
   }
+  // 6) N344: „Szukaj ceny” na /ceny/ – szukaj_ceny / szukaj_ceny_klik / szukaj_ceny_brak + dział; nigdy wpisany tekst ani nazwa ceny
+  {
+    const { ctx, L, p } = await sesja(false);
+    const bl = []; p.on('pageerror', e => bl.push(String(e)));
+    await p.goto(B + '/ceny/', { waitUntil: 'load' });
+    if (await p.$('#czq')) {
+      await p.fill('#czq', 'mleko'); await p.waitForTimeout(400);
+      ok(!L.some(x => /^szukaj_ceny/.test(x.body)), 'szukaj_ceny – nie w trakcie pisania (czeka, aż człowiek przestanie pisać)');
+      await p.waitForTimeout(1200);
+      await p.fill('#czq', 'mleko 3'); await p.waitForTimeout(1500);
+      let c = L.map(x => x.body);
+      ok(c.filter(x => x === 'szukaj_ceny ceny').length === 1 && !c.includes('szukaj_ceny_brak ceny'), 'szukaj_ceny ceny – raz na wizytę: ' + JSON.stringify(c));
+      const r = await p.$('#czw .czs-r');
+      ok(!!r, 'wynik „mleko” na liście');
+      if (r) { await Promise.all([p.waitForLoadState('load').catch(() => {}), r.click()]); await p.waitForTimeout(300); }
+      c = L.map(x => x.body);
+      ok(!r || c.includes('szukaj_ceny_klik ceny'), 'szukaj_ceny_klik ceny po kliknięciu wyniku');
+      ok(c.every(x => /^(szukaj_ceny|szukaj_ceny_klik|szukaj_ceny_brak) [a-z-]+$/.test(x)) && !c.some(x => /mleko|\d/.test(x)), 'bez wpisanego tekstu i nazwy ceny: ' + JSON.stringify(c));
+      ok(!bl.length, 'bez błędów JS na /ceny/: ' + bl.join(' | '));
+    } else ok(false, 'brak pola #czq na /ceny/');
+    await ctx.close();
+  }
+  {
+    const { ctx, L, p } = await sesja(false);
+    const dz = fs.existsSync(path.join(KOR, 'ceny/zywnosc/index.html')) ? 'zywnosc' : '';
+    await p.goto(B + (dz ? '/ceny/zywnosc/' : '/ceny/'), { waitUntil: 'load' });
+    if (await p.$('#czq')) {
+      await p.fill('#czq', 'qwxzvj'); await p.waitForTimeout(1600);
+      const c = L.map(x => x.body), d = dz || 'ceny';
+      ok(c.includes('szukaj_ceny ' + d) && c.includes('szukaj_ceny_brak ' + d) && !c.some(x => /qwxzvj/.test(x)), `bez wyniku → szukaj_ceny + szukaj_ceny_brak ${d}: ${JSON.stringify(c)}`);
+    }
+    await p.goto(B + '/ceny/?q=mas%C5%82o', { waitUntil: 'load' }); await p.waitForTimeout(1600);
+    ok(L.some(x => x.body === 'szukaj_ceny ceny') && !L.some(x => /mas/.test(x.body)), 'wejście z kafelka /ceny/?q=… → szukaj_ceny ceny (bez zapytania)');
+    await ctx.close();
+  }
   await b.close(); srv.close();
   console.log(`test_licznik: błędów ${bledy.length}`);
   process.exit(bledy.length ? 1 : 0);

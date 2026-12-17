@@ -4,12 +4,15 @@
 // Zdarzenia: oblicz (pierwsza zmiana pola w kalkulatorze na wizytę), ulubione (dodanie gwiazdki), przypomnienie (.ics),
 // udostepnij (przycisk „Udostępnij”), powiazany (klik w inny kalkulator z tej strony), dotyczy (kafelek „Co Cię dotyczy?”);
 // N333: wejscie_ai <asystent> <id strony> – wejście z ChatGPT, Perplexity, Claude, Gemini, Copilot (utm_source albo odsyłacz).
+// N344: „Szukaj ceny” na /ceny/ i /ceny/<dział>/ – szukaj_ceny (ktoś wpisał zapytanie i przestał pisać / nacisnął szukaj),
+// szukaj_ceny_klik (kliknął wynik), szukaj_ceny_brak (zostało zapytanie bez wyniku); id = dział (ceny, zywnosc, paliwa…).
+// Każde najwyżej raz na wizytę; NIGDY wpisany tekst ani nazwa klikniętej ceny – tylko zdarzenie + dział.
 // Blokada reklam / brak sendBeacon / błąd = nic się nie dzieje (strona działa bez licznika).
 (function () {
   // jak licznik odwiedzin: bez testów automatycznych (?test=1, webdriver) i bez przeglądarki z wyborem „nie licz mnie” (?nieliczmnie – /prywatnosc/)
   try { if (navigator.webdriver || /[?&]test=1(&|$)/.test(location.search) || localStorage.getItem('nie_licz')) return; } catch (e) { /* brak pamięci = liczymy */ }
   var URL_L = 'https://ilenaprawde-bot.ilenaprawde.workers.dev/l';
-  var ZD = { oblicz: 1, ulubione: 1, przypomnienie: 1, udostepnij: 1, powiazany: 1, dotyczy: 1 };
+  var ZD = { oblicz: 1, ulubione: 1, przypomnienie: 1, udostepnij: 1, powiazany: 1, dotyczy: 1, szukaj_ceny: 1, szukaj_ceny_klik: 1, szukaj_ceny_brak: 1 };
   var raz = {};
   var b = document.body || {}, ds = b.dataset || {};
   var kalk = ds.strona === 'kalk' && ds.id ? ds.id : '';
@@ -44,9 +47,24 @@
     document.addEventListener('input', pole, true);
     document.addEventListener('change', pole, true);
   }
+  // N344: „Szukaj ceny” – patrzymy tylko, CZY jest wynik (.czs-r) albo komunikat „nie śledzimy” (.czs-0), nie co wpisano
+  var dzial = (/^\/ceny\/([a-z-]{2,30})\/?$/.exec(location.pathname) || [])[1] || 'ceny', czT = null;
+  function czStan() {
+    var q = document.getElementById('czq'), w = document.getElementById('czw');
+    if (!q || !w || !q.value.trim()) return;
+    slij('szukaj_ceny', dzial);
+    if (w.querySelector('.czs-0') && !w.querySelector('.czs-r')) slij('szukaj_ceny_brak', dzial);
+  }
+  document.addEventListener('input', function (e) {
+    if (!e.target || e.target.id !== 'czq') return;
+    clearTimeout(czT); czT = setTimeout(czStan, 1200);   // liczymy dopiero, gdy człowiek przestał pisać (nie każdą literę)
+  }, true);
+  document.addEventListener('submit', function (e) { if (e.target && e.target.id === 'czf') { clearTimeout(czT); czStan(); } });   // po obsłudze formularza (wyniki już są)
+  if (/^\/ceny\//.test(location.pathname) && /[?&]q=/.test(location.search)) setTimeout(czStan, 1200);   // wejście z kafelka „Ceny dziś: …” (?q=)
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('a,button') : null;
     if (!t) return;
+    if (t.classList.contains('czs-r')) { clearTimeout(czT); slij('szukaj_ceny', dzial); slij('szukaj_ceny_klik', dzial); return; }
     var li = t.closest('[data-id]'), idLi = li ? li.getAttribute('data-id') : '';
     if (kalk && t.closest('.kchips')) slij('oblicz', kalk);
     if (t.id === 'ul-gw') { if (t.getAttribute('aria-pressed') !== 'true') slij('ulubione', kalk); return; }
