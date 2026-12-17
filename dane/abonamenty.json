@@ -1,6 +1,6 @@
 {
  "wersja": 1,
- "aktualizacja": "2026-12-17T16:01:29+01:00",
+ "aktualizacja": "2026-12-17T16:09:03+01:00",
  "oferty": [
   {
    "id": "virgin-s",
@@ -200,8 +200,8 @@
    "aktywacja": 0,
    "gb": "bez limitu",
    "umowa": "24 mies.",
-   "odczyt": "2026-12-17T16:01:29+01:00",
-   "ostatni_ok": "2026-12-17T16:01:29+01:00",
+   "odczyt": "2026-12-17T16:09:03+01:00",
+   "ostatni_ok": "2026-12-17T16:09:03+01:00",
    "potwierdzono": "2026-12-17",
    "potwierdzono_zrodlo": "auto",
    "koszt24": 1800,
