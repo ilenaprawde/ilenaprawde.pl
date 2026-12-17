@@ -392,10 +392,17 @@ function indeksSzukaj(P, syn, norm, dzis) {   // dzis: ceny w województwach tyl
     const h = p.krotko || p.nazwa, n = p.nazwa.replace(/\s*\((Frisco\.pl|Rossmann)\)\s*$/i, '').replace(/\s*\([^)]*VAT[^)]*\)/g, ''), tyt = new Set(norm(`${h} ${n}`).split(' '));
     const s = [...new Set(norm([p.grupa, NAPIS_GR[p.grupa] || '', p.woj || ''].join(' ')).split(' '))].filter(w => w && !tyt.has(w)).join(' ');
     return [h, n === h ? '' : n, s, p.id, DZIALY.findIndex(x => x.id === p.dz), cena(p.teraz, p.j),
-      br ? 'brak aktualnej ceny' : z ? `${z.d < 0 ? '▼' : '▲'} ${procent(z.pr)} od ${dm(p.od)}` : '', !br && z ? (z.d < 0 ? 'dn' : 'up') : '', R.indexOf(zr), p.woj || ''];
+      br ? 'brak aktualnej ceny' : z ? `${z.d < 0 ? '▼' : '▲'} ${procent(z.pr)} od ${dm(p.od)}` : '', !br && z ? (z.d < 0 ? 'dn' : 'up') : '', R.indexOf(zr), p.woj || '',
+      // N343c (widok „Wszystkie A–Z”): [10] zmiana w zł („0,20 zł”), [11] aktualność (0 = dziś, N = dni, -1 = brak), [12] id średniej krajowej (wiersz województwa)
+      !br && z ? roznica(z.d, p.j) : '', !p.akt || p.akt.st === 'brak' ? -1 : p.akt.st === 'dzis' ? 0 : p.akt.dni, p.woj ? p.krajowa || '' : ''];
   });
   return { syn: SYN_CENY.concat(syn || []), dz: DZIALY.map(D => [D.id, D.nazwa]), r: R, e };
 }
+// ---------- N343c: /ceny/ – przełącznik widoku „Po działach” (domyślnie) / „Wszystkie A–Z” ----------
+// Lista A–Z rysuje przeglądarka (szukaj.js) z TEGO SAMEGO indeksu w HTML (#czsz) – bez drugiej kopii cen w treści (Google widzi tylko widok po działach,
+// bez duplikatu), bez plików /dane/ (N340b). Bez JS przełącznik i sekcja zostają ukryte (hidden) – zwykły widok po działach. Zapis widoku TYLKO po kliknięciu.
+const widokAZ = () => `<div class="czv" id="czv" role="group" aria-label="Jak pokazać ceny" hidden><button type="button" data-w="dz" aria-pressed="true">Po działach</button><button type="button" data-w="az" aria-pressed="false">Wszystkie A–Z</button></div>
+<section class="card cz-az" id="czaz" aria-labelledby="haz" hidden><h2 id="haz">Wszystkie ceny A–Z</h2><p class="cz-s" id="czaz-n"></p><nav class="az-lit" id="czaz-lit" aria-label="Skocz do litery"></nav><div id="czaz-l"></div></section>`;
 const formSzukaj = (I, baza = '') => `<form class="card szukaj czs" id="czf" role="search" action="${baza}/ceny/" method="get"><label class="sz-l" for="czq">${ikona('search', 'tik')}Szukaj ceny</label><input id="czq" name="q" type="search" placeholder="Szukaj: mleko, masło, benzyna…" autocomplete="off" enterkeyhint="search"><div class="sz-w czs-w" id="czw" aria-live="polite" hidden></div></form>
 <script type="application/json" id="czsz">${JSON.stringify(I).replace(/</g, '\\u003c')}</script>`;
 
@@ -524,4 +531,4 @@ function opisDzialu(D, P) {
   if (o.length > 155) o = `${(kr.split(', ').slice(0, 2).join(', ') + '.').replace(/\.\.$/, '.')} ${lCen(L.length)} ze źródłem i datą.`;
   return o.length > 155 ? o.slice(0, 154).replace(/[ ,]+\S*$/, '') + '.' : o;
 }
-module.exports = { maHistorie, linkHistorii, malyHistorii, zeStylem, HL_CSS, mapaHistorii, historiaKluczy, TYDZIEN_LINKI, indeksSzukaj, formSzukaj, SYN_CENY, opisDzialu, lCen, DZIALY, trescDzial, aktualnosc, urlPoz, glownaZmiany, swieza, wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
+module.exports = { widokAZ, maHistorie, linkHistorii, malyHistorii, zeStylem, HL_CSS, mapaHistorii, historiaKluczy, TYDZIEN_LINKI, indeksSzukaj, formSzukaj, SYN_CENY, opisDzialu, lCen, DZIALY, trescDzial, aktualnosc, urlPoz, glownaZmiany, swieza, wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };

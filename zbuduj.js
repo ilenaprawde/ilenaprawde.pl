@@ -1519,7 +1519,10 @@ ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
 ${linkIk(BAZA + ZM_NAJ.adres, 'calendar', `Co zdrożeje od 1 stycznia ${ZM_NAJ.rok}?`)}` : ''}${IX_NAJ ? `
 ${linkIk(BAZA + '/indeks/', 'chart-bar', `Indeks: co zdrożało w ${SIX.okrK(IX_NAJ)}?`)}` : ''}</section>
 ${CZ_FORM}
+${SC.widokAZ()}
+<div id="czdz">
 ${SC.trescCeny(CENY.P, CENY_D.grupy, DZIS_C, BAZA, tyg)}
+</div>
 <section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa i koszyk ze sklepu codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p>
 <p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Co te ceny znaczą dla Twoich rachunków? →</a></p></section>
 ${stopkaN}

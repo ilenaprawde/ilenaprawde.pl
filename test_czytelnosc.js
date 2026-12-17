@@ -11,7 +11,7 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const KOR = __dirname, LISTA = process.argv.includes('--lista');
 const STRONY = ['/', '/kalkulatory/', '/kategoria/prad/', '/kalkulatory/garaz/', '/kalkulatory/wigilia/', '/kalkulatory/promocja-start/', '/oszczednosci/', '/okazje/', '/weekend/', '/weekend/podlaskie/',
-  '/moje-rachunki/', '/ceny/', '/ceny/?q=mleko', '/ceny/?q=xyz', '/odcinki/', '/jak-liczymy/'];   // N343: „Szukaj ceny” z wynikami i bez wyniku
+  '/moje-rachunki/', '/ceny/', '/ceny/?q=mleko', '/ceny/?q=xyz', '/ceny/?widok=az', '/ceny/?widok=az&q=mas', '/odcinki/', '/jak-liczymy/'];   // N343: „Szukaj ceny” z wynikami i bez wyniku; N343c: widok A–Z (pełny i zawężony)
 // tekst pomocniczy (≥ 13 px): selektory przodków
 const POMOC = ['small', '.small', '.maly', 'sup', 'sub', 'nav.okr', '.okr', 'footer', '.pstop', '.stopka', 'time', '.fh', '.zrl', '.pinf', '.licz', '.zf-f', '.zf-dz',
   '.gl-ok-d', '.kat-p', '.kat-ile', '.kat-s', '.oc-nr', '.oc-kalk', '.ul-t', '.znak', '.zap-obr', '.mono', '.mono-s', '.przyk', '.zrodla', '.wzor', '.zr', '.kod',

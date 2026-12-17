@@ -191,20 +191,71 @@
     var f = document.getElementById('czf'), j = document.getElementById('czsz');
     if (!f || !j) return;
     var I; try { I = JSON.parse(j.textContent); } catch (e) { return; }
-    I.e = I.e.map(function (x) { var d = I.dz[x[4]] || ['zywnosc', '']; return { h: x[0], n: x[1], s: x[2], u: '/ceny/' + d[0] + '/#c-' + x[3], d: d[1], c: x[5], z: x[6], k: x[7], r: I.r[x[8]], w: x[9] }; });
+    I.e = I.e.map(function (x) { var d = I.dz[x[4]] || ['zywnosc', '']; return { id: x[3], h: x[0], n: x[1], s: x[2], u: '/ceny/' + d[0] + '/#c-' + x[3], d: d[1], c: x[5], z: x[6], k: x[7], r: I.r[x[8]], w: x[9], zl: x[10] || '', a: x[11] == null ? null : x[11], kr: x[12] || '' }; });
     var q = document.getElementById('czq'), box = document.getElementById('czw'), B = document.body.dataset.baza || '', wsz = false, r = [];
+    function brakCeny(t, gdzie) {
+      var p = el('p', 'sz-0 czs-0'), a = el('a', 'sz-pom', 'Napisz, co mamy sprawdzać →');
+      p.appendChild(document.createTextNode('Nie śledzimy jeszcze tej ceny. '));
+      a.href = B + '/kalkulatory/#pomysl=' + encodeURIComponent(('Sprawdzajcie cenę: ' + t).slice(0, 200));   // formularz „Zaproponuj, co mamy sprawdzić” (tekst po #, nie idzie na serwer)
+      p.appendChild(a); gdzie.appendChild(p);
+    }
+    // ---------- N343c: widok „Wszystkie A–Z” (tylko /ceny/: #czv, #czaz, #czdz) – lista z tego samego indeksu, zawężana tym samym „Szukaj ceny” ----------
+    var V = document.getElementById('czv'), AZ = document.getElementById('czaz'), DZ = document.getElementById('czdz'), KW = 'ile_ceny_widok_v1', widok = 'dz', LW = null, tok = 0;
+    function aktT(a) { return a === 0 ? 'Sprawdzono dziś' : a > 0 ? 'Odczyt sprzed ' + a + ' ' + (a === 1 ? 'dnia' : 'dni') : a === -1 ? 'Brak aktualnej ceny' : ''; }
+    function litera(h) { var c = (h || '').charAt(0).toLocaleUpperCase('pl'); return /[A-ZĄĆĘŁŃÓŚŹŻ]/.test(c) ? c : '#'; }
+    function budujAZ() {
+      var woj = ''; try { woj = localStorage.getItem('ile_ceny_woj_v1') || ''; } catch (e) {}   // tylko odczyt – wybór z /ceny/paliwa/ (N285)
+      var W = {}; if (woj) I.e.forEach(function (e) { if (e.w === woj && e.kr) W[e.kr] = e; });
+      var nz = {}; I.e.forEach(function (e) { if (!e.w) nz[e.h] = (nz[e.h] || 0) + 1; });
+      LW = I.e.filter(function (e) { return !e.w; }).map(function (e) { return { e: e, p: W[e.id] || null }; })
+        .sort(function (a, b) { return a.e.h.localeCompare(b.e.h, 'pl') || (a.e.n || '').localeCompare(b.e.n || '', 'pl'); });
+      var lista = document.getElementById('czaz-l'), lit = document.getElementById('czaz-lit'), cur = null, ul = null, g = null, nr = 0;
+      LW.forEach(function (x) {
+        var L = litera(x.e.h);
+        if (L !== cur) {
+          cur = L; nr++;
+          g = el('section', 'az-g'); var h = el('h3', 'az-h', L); h.id = 'az-' + nr; h.tabIndex = -1; g.setAttribute('aria-labelledby', h.id);
+          ul = el('ul'); g.appendChild(h); g.appendChild(ul); lista.appendChild(g);
+          var a = el('a', null, L); a.href = '#az-' + nr; a.setAttribute('aria-label', 'Litera ' + L); a._h = h; lit.appendChild(a);
+          g._a = a; x.g = g;
+        }
+        var e = x.p || x.e, li = el('li', 'az-r'), a2 = el('a', 'czs-r'); a2.href = B + e.u;
+        var s = el('span', 'czs-g'); s.appendChild(el('b', 'czs-h', x.e.h + (x.p ? ' – ' + woj : ''))); s.appendChild(el('span', 'czs-c', e.c)); a2.appendChild(s);
+        var m = e.zl && /^([▲▼]) (\S+) od (.+)$/.exec(e.z || '');
+        if (m) a2.appendChild(el('span', 'czs-z ' + e.k, m[1] + ' ' + e.zl + ' (' + (m[1] === '▼' ? '−' : '+') + m[2] + ') od ' + m[3]));
+        var sm = el('small', 'czs-s'); sm.appendChild(el('span', 'az-dz', e.d));
+        sm.appendChild(document.createTextNode([nz[x.e.h] > 1 ? x.e.n : '', aktT(e.a)].filter(Boolean).join(' · ')));
+        a2.appendChild(sm); li.appendChild(a2); ul.appendChild(li); x.li = li; x.grp = g;
+      });
+      lit.addEventListener('click', function (v) { var a = v.target.closest && v.target.closest('a'); if (!a || !a._h) return; v.preventDefault(); a._h.scrollIntoView(); a._h.focus({ preventScroll: true }); });
+      AZ._woj = woj;
+    }
+    function filtrAZ(t) {
+      var wyn = t ? znajdzCeny(I, t) : [], n = 0; tok++;
+      wyn.forEach(function (e) { e._ok = tok; });
+      LW.forEach(function (x) { var w = !t || x.e._ok === tok || (x.p && x.p._ok === tok); x.li.hidden = !w; if (w) n++; });
+      [].forEach.call(document.querySelectorAll('#czaz-l .az-g'), function (g) { var w = !!g.querySelector('.az-r:not([hidden])'); g.hidden = !w; g._a.hidden = !w; });
+      var np = document.getElementById('czaz-n'); np.innerHTML = '';
+      if (t && !n) brakCeny(t, np);
+      else np.textContent = (t ? 'Znaleziono ' + lCen(n) + '.' : lCen(n).replace(/ę$/, 'a') + ' od A do Z.') + ' Dotknij nazwy – zobaczysz historię ceny.' + (AZ._woj ? ' Paliwa: ' + AZ._woj + '.' : '');
+      return wyn;
+    }
+    function ustaw(w, zapisz) {
+      widok = w === 'az' ? 'az' : 'dz';
+      [].forEach.call(V.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.w === widok ? 'true' : 'false'); });
+      if (widok === 'az' && !LW) budujAZ();
+      AZ.hidden = widok !== 'az'; DZ.hidden = widok === 'az';
+      if (zapisz) try { if (widok === 'az') localStorage.setItem(KW, 'az'); else localStorage.removeItem(KW); } catch (e) {}   // zapis TYLKO po kliknięciu
+      pokaz();
+    }
     function pokaz() {
       var t = q.value.trim();
-      box.innerHTML = ''; box.hidden = !t;
+      box.innerHTML = '';
+      if (widok === 'az') { box.hidden = true; r = filtrAZ(t); return; }   // w A–Z pole zawęża listę (bez okienka wyników)
+      box.hidden = !t;
       if (!t) return;
       r = znajdzCeny(I, t);
-      if (!r.length) {
-        var p = el('p', 'sz-0 czs-0'), a = el('a', 'sz-pom', 'Napisz, co mamy sprawdzać →');
-        p.appendChild(document.createTextNode('Nie śledzimy jeszcze tej ceny. '));
-        a.href = B + '/kalkulatory/#pomysl=' + encodeURIComponent(('Sprawdzajcie cenę: ' + t).slice(0, 200));   // formularz „Zaproponuj, co mamy sprawdzić” (tekst po #, nie idzie na serwer)
-        p.appendChild(a); box.appendChild(p);
-        return;
-      }
+      if (!r.length) { brakCeny(t, box); return; }
       box.appendChild(el('p', 'czs-n', r.length > LIM && !wsz ? 'Znaleziono ' + lCen(r.length) + ', pierwsze ' + LIM + ':' : 'Znaleziono ' + lCen(r.length) + ':'));
       var ul = el('ul', 'czs-l');
       r.slice(0, wsz ? r.length : LIM).forEach(function (e) {
@@ -225,7 +276,15 @@
     // telefon: przy pierwszym wpisanym znaku pole na górę ekranu, żeby wyniki nie chowały się pod klawiaturą
     function wGore() { if (przew || window.innerWidth >= 700) return; przew = true; try { f.scrollIntoView({ block: 'start' }); } catch (e) {} }
     q.addEventListener('input', function () { wsz = false; wGore(); clearTimeout(tm); tm = setTimeout(pokaz, 60); });
-    f.addEventListener('submit', function (ev) { ev.preventDefault(); clearTimeout(tm); pokaz(); if (r.length === 1) location.href = B + r[0].u; });
+    f.addEventListener('submit', function (ev) { ev.preventDefault(); clearTimeout(tm); pokaz(); if (widok === 'az') { q.blur(); return; } if (r.length === 1) location.href = B + r[0].u; });
+    if (V && AZ && DZ) {
+      var w0 = new URLSearchParams(location.search).get('widok');
+      if (w0 !== 'az' && w0 !== 'dz') { w0 = ''; try { w0 = localStorage.getItem(KW) || ''; } catch (e) {} }
+      if (/^#[cg]-/.test(location.hash)) w0 = 'dz';   // stara kotwica → przekierowanie do działu (trescCeny)
+      V.hidden = false;
+      V.addEventListener('click', function (v) { var b = v.target.closest && v.target.closest('button[data-w]'); if (b) ustaw(b.dataset.w, true); });
+      if (w0 === 'az') ustaw('az', false);
+    }
     var p = new URLSearchParams(location.search).get('q');
     if (p) { q.value = p.slice(0, 100); pokaz(); wGore(); }
     else if (q.value) pokaz();

@@ -1200,3 +1200,13 @@ html:not(.js) .ix-b{cursor:default}
 .czs-s{display:block;font-size:13.5px;line-height:1.35;color:var(--mut);margin-top:2px}
 .czs-wsz{display:block;width:100%;min-height:44px;margin-top:8px;border:2px solid var(--linia);border-radius:22px;background:var(--karta);color:var(--tekst);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .czs-0{text-align:left;font-size:16px}
+/* N343c: /ceny/ – przełącznik „Po działach” / „Wszystkie A–Z” i lista A–Z (rysuje szukaj.js z indeksu #czsz) */
+.czv{display:flex;gap:8px;margin:0 0 14px}.czv[hidden],#czdz[hidden],.cz-az[hidden],.az-g[hidden],.az-lit a[hidden],.az-r[hidden]{display:none}
+.czv button{flex:1;min-height:48px;padding:0 10px;border:2px solid var(--tekst);border-radius:24px;background:var(--karta);color:var(--tekst);font:inherit;font-size:16px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.czv button[aria-pressed=true]{background:var(--tekst);color:var(--karta)}.czv button:focus-visible,.az-lit a:focus-visible{outline:3px solid #FFE04A;outline-offset:2px}
+.cz-az h2{margin:0 0 4px}.cz-az #czaz-n{font-size:16px;margin:0 0 8px}.cz-az .czs-z{font-size:16px}
+.az-lit{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.az-lit a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1.5px solid var(--linia);border-radius:10px;background:#FBFAF7;color:var(--tekst);font-size:17px;font-weight:800;text-decoration:none}
+.az-h{margin:16px 0 0;padding:0 0 4px;border-bottom:2px solid var(--tekst);font-size:22px;line-height:1.2;scroll-margin-top:76px}.az-h:focus{outline:none}
+.az-g ul{list-style:none;margin:0;padding:0}.az-g li+li{border-top:1px solid var(--linia)}
+.az-dz{display:inline-block;margin-right:4px;padding:0 6px;border-radius:6px;background:var(--tlo);color:var(--tekst);font-weight:700}
