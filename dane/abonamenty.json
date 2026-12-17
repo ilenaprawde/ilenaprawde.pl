@@ -1,6 +1,6 @@
 {
  "wersja": 1,
- "aktualizacja": "2026-12-17T12:26:19+01:00",
+ "aktualizacja": "2026-12-17T16:01:29+01:00",
  "oferty": [
   {
    "id": "virgin-s",
@@ -196,28 +196,18 @@
    "cena": 75,
    "bez": 85,
    "bez_wyliczone": true,
+   "potwierdzone_recznie": null,
    "aktywacja": 0,
    "gb": "bez limitu",
    "umowa": "24 mies.",
-   "promo_pierwszy_miesiac": null,
-   "dodatek_bez_limitu": null,
-   "ostatni_ok": "2026-12-16T01:54:20+01:00",
-   "potwierdzono": "2026-12-16",
+   "odczyt": "2026-12-17T16:01:29+01:00",
+   "ostatni_ok": "2026-12-17T16:01:29+01:00",
+   "potwierdzono": "2026-12-17",
    "potwierdzono_zrodlo": "auto",
-   "odczyt": "2026-12-17T12:26:19+01:00",
-   "proba_nieudana": [
-    "nie znaleziono wzorca pola „cena” na https://www.t-mobile.pl/abonament-komorkowy",
-    "nie znaleziono wzorca pola „aktywacja” na https://www.t-mobile.pl/sklep/oferta/abonament",
-    "nie znaleziono wzorca pola „gb” na https://www.t-mobile.pl/abonament-komorkowy",
-    "nie znaleziono wzorca pola „umowa” na https://www.t-mobile.pl/abonament-komorkowy"
-   ],
-   "nieudane_z_rzedu": 3,
    "koszt24": 1800,
    "koszt24_bez": 2040,
-   "status": "do_sprawdzenia",
-   "powody": [
-    "nie udało się dziś odczytać strony operatora"
-   ]
+   "status": "ok",
+   "powody": []
   }
  ]
 }
