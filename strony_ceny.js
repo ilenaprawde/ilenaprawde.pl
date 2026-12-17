@@ -313,7 +313,8 @@ const wojWybor = W => { const L = WOJ16;
 const WOJ_JS = "(function(){var s=document.getElementById('cz-woj');if(!s)return;var K='ile_ceny_woj_v1',w='';try{w=localStorage.getItem(K)||''}catch(e){}"
   + "function pokaz(){[].forEach.call(document.querySelectorAll('.cz-woj'),function(l){l.hidden=!w||l.dataset.woj!==w});"
   + "[].forEach.call(document.querySelectorAll('[data-kraj]'),function(l){l.hidden=!!w&&!!document.querySelector('.cz-woj[data-woj=\"'+w+'\"][data-krajowa=\"'+l.dataset.kraj+'\"]')})}"
-  + "if(w&&![].some.call(s.options,function(o){return o.value===w}))w='';s.value=w;pokaz();"
+  + "function zH(){var h=location.hash.slice(1),t=h&&document.getElementById(decodeURIComponent(h));if(t&&t.dataset.woj){w=t.dataset.woj;s.value=w;pokaz()}}"   // N343: wynik „Szukaj ceny” w województwie → pokaż to województwo (bez zapisu)
+  + "if(w&&![].some.call(s.options,function(o){return o.value===w}))w='';s.value=w;pokaz();zH();addEventListener('hashchange',zH);"
   + "s.addEventListener('change',function(){w=s.value;try{if(w)localStorage.setItem(K,w);else localStorage.removeItem(K)}catch(e){}pokaz()})})()";
 
 // N330: jedna grupa jako zwijana sekcja (lista: najpierw ceny zmienione w 30 dniach; wiersze województwa pod średnią krajową – N285)
@@ -327,12 +328,36 @@ ${notaSklep(w)}${W.length ? wojWybor(W) : ''}<ul class="cz-l">\n${zm.concat(bez)
     + ww.map(x => '\n' + wiersz(x, baza).replace('<li class="cz"', `<li class="cz cz-woj" data-woj="${esc(x.woj)}" data-krajowa="${x.krajowa}" hidden`).replace('<div class="cz-g">', `<p class="cz-wz">${esc(x.wzd)}</p>\n <div class="cz-g">`)).join(''); }).join('\n')}\n</ul>
 </details>`;
 }
-const HASH_JS = "(function(){function o(){var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),d=e&&e.closest('details');if(d&&!d.open){d.open=true;e.scrollIntoView()}}o();addEventListener('hashchange',o)})()";
+// N343: kotwica #c-<id> (też z „Szukaj ceny”) otwiera grupę i od razu „Historię ceny” z wykresem (N340)
+const HASH_JS = "(function(){function o(){var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h));if(!e)return;var d=e.closest('details'),x=false;if(d&&!d.open){d.open=true;x=true}"
+  + "var hh=e.classList.contains('cz')&&e.querySelector('.cz-h');if(hh&&!hh.open){hh.open=true;x=true}if(x)e.scrollIntoView()}o();addEventListener('hashchange',o)})()";
 // grupy działu w kolejności z ceny_dzis.json (potem nowe)
 const grupyDzialu = (D, P, grupy) => { const wsz = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g)));
   const G = wsz.filter(g => P.some(p => p.grupa === g && p.dz === D.id));
   return D.sklepowe ? G.filter(g => !D.grupy.includes(g)).concat(G.filter(g => D.grupy.includes(g))) : G; };   // Apteka na końcu „Jedzenia i chemii”
 const zmiany30 = (L, dzis) => L.filter(p => !p.woj && p.zmiana && p.od >= dodajDni(dzis, -30)).length;
+
+// ---------- N343: „Szukaj ceny” na /ceny/ i /ceny/<dział>/ ----------
+// Jedna logika z „Czego szukasz?” (szukaj.js: znajdzCeny). Indeks budowany TU, wstawiany w HTML strony jako <script type="application/json" id="czsz">
+// (nie z /dane/ceny_dzis.json – zablokowany dla robotów, N340b): ceny tylko z nazwą źródła przy każdym wyniku (N330). Nic nie wysyłamy, nic nie zapisujemy.
+// Zwięzły zapis (strona i tak jest długa): e = [h krótka nazwa, n pełna nazwa (bez „(Frisco.pl)”), s słowa do szukania (grupa, województwo;
+// znormalizowane, bez słów z nazw), id, numer działu w dz, c cena dziś, z zmiana („▲ 3% od 12.12”) albo „brak aktualnej ceny”, k up|dn|'',
+// numer źródła w r, w województwo ('' = średnia w Polsce)]. Przeglądarka (szukaj.js) zamienia wiersze na obiekty i buduje adres /ceny/<dział>/#c-<id>.
+const SYN_CENY = [['olej napędowy', 'diesel', 'ropa'], ['benzyna', 'pb95', 'bezołowiowa'], ['lpg', 'autogaz'], ['jajka', 'jaja'], ['ziemniaki', 'kartofle'], ['pieluchy', 'pieluszki']];
+function indeksSzukaj(P, syn, norm, dzis) {   // dzis: ceny w województwach tylko te, które strona pokazuje (świeże – jak wojWiersze)
+  const R = [], gr = dodajDni(dzis, -WOJ_DNI);
+  const e = P.filter(p => !p.woj || (p.data && p.data >= gr && P.some(k => k.id === p.krajowa))).map(p => {
+    const z = p.zmiana, br = p.akt && p.akt.st === 'brak', zr = SKLEP[p.zrodlo] || p.zrodlo || '';
+    if (!R.includes(zr)) R.push(zr);
+    const h = p.krotko || p.nazwa, n = p.nazwa.replace(/\s*\((Frisco\.pl|Rossmann)\)\s*$/i, '').replace(/\s*\([^)]*VAT[^)]*\)/g, ''), tyt = new Set(norm(`${h} ${n}`).split(' '));
+    const s = [...new Set(norm([p.grupa, NAPIS_GR[p.grupa] || '', p.woj || ''].join(' ')).split(' '))].filter(w => w && !tyt.has(w)).join(' ');
+    return [h, n === h ? '' : n, s, p.id, DZIALY.findIndex(x => x.id === p.dz), cena(p.teraz, p.j),
+      br ? 'brak aktualnej ceny' : z ? `${z.d < 0 ? '▼' : '▲'} ${procent(z.pr)} od ${dm(p.od)}` : '', !br && z ? (z.d < 0 ? 'dn' : 'up') : '', R.indexOf(zr), p.woj || ''];
+  });
+  return { syn: SYN_CENY.concat(syn || []), dz: DZIALY.map(D => [D.id, D.nazwa]), r: R, e };
+}
+const formSzukaj = (I, baza = '') => `<form class="card szukaj czs" id="czf" role="search" action="${baza}/ceny/" method="get"><label class="sz-l" for="czq">${ikona('search', 'tik')}Szukaj ceny</label><input id="czq" name="q" type="search" placeholder="Szukaj: mleko, masło, benzyna…" autocomplete="off" enterkeyhint="search"><div class="sz-w czs-w" id="czw" aria-live="polite" hidden></div></form>
+<script type="application/json" id="czsz">${JSON.stringify(I).replace(/</g, '\\u003c')}</script>`;
 
 // /ceny/ – krótkie podsumowanie: „W tym tygodniu” (5 największych zmian ze skutkiem w zł, tylko ceny aktualne) + kafelki działów.
 // Stare kotwice /ceny/#c-<id> i /ceny/#g-<grupa> (linki z FB, obrazków, Google) → przekierowanie do działu (bez 404, bez pustej strony).
@@ -455,4 +480,4 @@ function opisDzialu(D, P) {
   if (o.length > 155) o = `${(kr.split(', ').slice(0, 2).join(', ') + '.').replace(/\.\.$/, '.')} ${lCen(L.length)} ze źródłem i datą.`;
   return o.length > 155 ? o.slice(0, 154).replace(/[ ,]+\S*$/, '') + '.' : o;
 }
-module.exports = { opisDzialu, lCen, DZIALY, trescDzial, aktualnosc, urlPoz, glownaZmiany, swieza, wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
+module.exports = { indeksSzukaj, formSzukaj, SYN_CENY, opisDzialu, lCen, DZIALY, trescDzial, aktualnosc, urlPoz, glownaZmiany, swieza, wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };

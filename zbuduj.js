@@ -907,7 +907,13 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
   { const { norm } = require('./szukaj.js');   // słowa „reszty” już znormalizowane i bez powtórek (mniejszy plik)
     szE.forEach(e => { const tyt = new Set(norm(e.h + ' ' + (e.n || '')).split(' ')); e.s = [...new Set(norm(e.s).split(' '))].filter(w => w && !tyt.has(w)).join(' '); }); }
   const IKT = JSON.parse(fs.readFileSync('ikony_strona.json', 'utf8')).ikony, szI = {}; [...SZ_IK].sort().forEach(n => { if (IKT[n]) szI[n] = IKT[n]; });
-  const SZ_TXT = `// N219: indeks wyszukiwarki „Czego szukasz?” – GENERUJE zbuduj.js z dane.js (KATEGORIE, KATALOG, KALK, STRONY, SYNONIMY). Nie edytuj ręcznie.\nwindow.ILE_SZUKAJ=${JSON.stringify({ syn: window.ILE.SYNONIMY, i: szI, e: szE }).replace(/</g, '\\u003c')};\nif(typeof module!=='undefined')module.exports=window.ILE_SZUKAJ;\n`;
+  // N343: słownik cen dla kafelka „Ceny dziś: masło” (pierwsze słowo krótkiej nazwy śledzonej ceny; marki serwisów z wielkiej litery)
+  const SZ_CZ = [], SZ_CZ_BEZ = new Set(['red', 'player', 'prog', 'skladniki', 'mrozone', 'swiezy', 'materialy', 'dostawa', 'koncentrat', 'abonament', 'plyn', 'filet', 'platki']);   // bez przymiotników i słów zbyt ogólnych
+  { const { norm } = require('./szukaj.js'); const byl = new Set();
+    CENY.P.filter(p => !p.woj).forEach(p => { const w = String(p.krotko || p.nazwa).split(/[\s–(),:]+/)[0], k = norm(w);
+      if (!k || k.length < 3 || /^\d/.test(k) || byl.has(k) || SZ_CZ_BEZ.has(k)) return; byl.add(k);
+      SZ_CZ.push([k, /^[A-ZĄĆĘŁŃÓŚŹŻ0-9+]{2,}$/.test(w) || /Serwisy|Abonamenty/.test(p.grupa) ? w : w.toLowerCase()]); }); }
+  const SZ_TXT = `// N219: indeks wyszukiwarki „Czego szukasz?” – GENERUJE zbuduj.js z dane.js (KATEGORIE, KATALOG, KALK, STRONY, SYNONIMY). Nie edytuj ręcznie.\nwindow.ILE_SZUKAJ=${JSON.stringify({ syn: window.ILE.SYNONIMY, i: szI, e: szE, cz: SZ_CZ }).replace(/</g, '\\u003c')};\nif(typeof module!=='undefined')module.exports=window.ILE_SZUKAJ;\n`;
   { let st = null; try { st = fs.readFileSync('szukaj_indeks.js', 'utf8'); } catch (e) {} if (st !== SZ_TXT) zapisz('szukaj_indeks.js', SZ_TXT); }
   const SZ_HTML = `<form class="card szukaj" id="szf" role="search" action="${BAZA}/kalkulatory/" method="get"><label class="sz-l" for="q">${N214.ikona('search', 'tik')}Czego szukasz?</label><input id="q" name="q" type="search" placeholder="np. prąd, Netflix, paczka" autocomplete="off" enterkeyhint="search"><div class="sz-w" id="szw" aria-live="polite" hidden></div></form>`;
   const SZ_SKRYPTY = `<script src="/szukaj_indeks.js?v=${V('szukaj_indeks.js')}" defer></script>\n<script src="/szukaj.js?v=${VER.sz}" defer></script>`;
@@ -1497,6 +1503,8 @@ ${analityka}
   // ---- N215: /ceny/ – co potaniało, co podrożało (prerender: cała lista w HTML, bez JS) ----
   {
     const tyg = SC.tygodnikiNaDysku();
+    // N343: „Szukaj ceny” – indeks cen w HTML strony (bez /dane/ceny_dzis.json), logika szukaj.js
+    const CZ_FORM = SC.formSzukaj(SC.indeksSzukaj(CENY.P, window.ILE.SYNONIMY, require('./szukaj.js').norm, DZIS_C), BAZA) + `\n<script src="/szukaj.js?v=${VER.sz}" defer></script>`;
     const tytul = 'Ceny dziś: co potaniało, co podrożało? | Ile Naprawdę';
     const opis = 'Ceny prądu, gazu, paliw, jedzenia i abonamentów sprawdzane codziennie i co tydzień: co potaniało, co podrożało i ile to zł dla Ciebie. Ze źródłem i datą.';
     zapisz(cel('ceny/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/ceny/', ld: ldOkr([['Ceny dziś', '/ceny/']], ORIGIN + '/ceny/', bezSuf(tytul), opis, ostatniaZmianaCeny(CENY.P)) })) + `
@@ -1507,6 +1515,7 @@ ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
 <p class="pyt">Najważniejsze zmiany tygodnia. Każda przeliczona na złotówki. Wszystkie ceny – w grupach niżej.</p>${ZM_NAJ ? `
 ${linkIk(BAZA + ZM_NAJ.adres, 'calendar', `Co zdrożeje od 1 stycznia ${ZM_NAJ.rok}?`)}` : ''}${IX_NAJ ? `
 ${linkIk(BAZA + '/indeks/', 'chart-bar', `Indeks: co zdrożało w ${SIX.okrK(IX_NAJ)}?`)}` : ''}</section>
+${CZ_FORM}
 ${SC.trescCeny(CENY.P, CENY_D.grupy, DZIS_C, BAZA, tyg)}
 <section class="card"><p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem (paliwa i koszyk ze sklepu codziennie rano, reszta co tydzień albo codziennie). Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p>
 <p class="rk-mr"><a href="${BAZA}/moje-rachunki/">Co te ceny znaczą dla Twoich rachunków? →</a></p></section>
@@ -1530,6 +1539,7 @@ ${banerPremium({ staly: ['Ceny', D.bn], baza: BAZA, menu: 'ceny' })}
 <section class="card rk-glowa">${okruszki([['Ceny dziś', '/ceny/'], [D.nazwa]], BAZA)}<h1>${esc(D.h1[0])}<mark>${esc(D.h1[1])}</mark>${esc(D.h1[2])}</h1>
 <p class="pyt">${esc(D.pyt)}</p>${CENY.P.some(p => p.dz === D.id && p.wyk.length >= 3) ? `
 <p class="cz-wy">Wykresy: ostatnie ${SC.WYKRES_DNI} dni.</p>` : ''}</section>
+${CZ_FORM}
 ${SC.trescDzial(D, CENY.P, CENY_D.grupy, DZIS_C, BAZA)}
 <script src="/indeks_wykres.js?v=${V('indeks_wykres.js')}" defer></script>
 <script src="/ceny_wykres.js?v=${V('ceny_wykres.js')}" defer></script>

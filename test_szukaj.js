@@ -176,5 +176,40 @@ for (const [q, cel, n = 3] of PRZYPADKI) {
   if (!ok) zle++;
   console.log(`${ok ? 'OK   ' : 'BŁĄD '} „${q}” → ${cel}${cel === 'brak' ? '' : ` (w pierwszych ${n})`} | wyniki: ${w.slice(0, 4).join(', ') || '(brak)'}`);
 }
-console.log(`\nWyszukiwarka: ${PRZYPADKI.length - zle}/${PRZYPADKI.length} zapytań z oczekiwanym wynikiem`);
+// N343: pytanie o cenę produktu w „Czego szukasz?” → JEDEN kafelek „Ceny dziś: …” (/ceny/?q=…); bez słowa o cenie – tylko gdy nie ma kalkulatora
+const { cenaKafel, znajdzCeny } = require('./szukaj.js');
+const KAFEL = [
+  ['cena masła', '/ceny/?q=mas%C5%82o', true], ['ile kosztuje mleko', '/ceny/?q=mleko'], ['ceny kawy', '/ceny/?q=kawa', true],
+  ['mleko', '/ceny/?q=mleko'], ['cena benzyny', '/ceny/?q=benzyna', true], ['ile kosztuje netflix', '/ceny/?q=Netflix'],
+  ['ile prądu zużywa czajnik', null], ['ogrzewanie gazem', null], ['netflix', '/ceny/?q=Netflix'], ['ceny dziś', null], ['ile kosztuje tankowanie', null], ['prąd w nocy', null], ['xyz', null], ['pies', null],
+];
+for (const [q, cel, pierwszy] of KAFEL) {
+  const k = cenaKafel(I, q, znajdz(I, q, 8).length);
+  const ok = cel ? !!k && k.u === cel && (!pierwszy || k.pierwszy) : !k;
+  if (!ok) zle++;
+  console.log(`${ok ? 'OK   ' : 'BŁĄD '} kafelek cen „${q}” → ${cel || '(brak)'}${pierwszy ? ' na początku' : ''} | ${k ? k.h + ' ' + k.u + (k.pierwszy ? ' (pierwszy)' : '') : '(brak)'}`);
+}
+// N343: „Szukaj ceny” na /ceny/ – indeks z HTML strony (ten sam, który czyta przeglądarka)
+{
+  const fs = require('fs'), h = fs.readFileSync('ceny/index.html', 'utf8'), m = /<script type="application\/json" id="czsz">([\s\S]*?)<\/script>/.exec(h);
+  if (!m) { zle++; console.log('BŁĄD  /ceny/: brak indeksu „Szukaj ceny” (#czsz)'); }
+  else {
+    const C = JSON.parse(m[1]); C.e = C.e.map(x => ({ h: x[0], n: x[1], s: x[2], u: `/ceny/${C.dz[x[4]][0]}/#c-${x[3]}`, w: x[9] }));
+    const CENY = [['mleko', '/ceny/zywnosc/#c-mleko', 1], ['maslo', '/ceny/zywnosc/#c-maslo', 1], ['cena masła', '/ceny/zywnosc/#c-maslo', 1],
+      ['benzyna', '/ceny/paliwa/#c-pb95', 1], ['paliwo', '/ceny/paliwa/#c-on', 3], ['netflix', '/ceny/abonamenty/#c-netflix', 1], ['kawa', '/ceny/zywnosc/#c-kawa-mielona', 5],
+      ['jajka', '/ceny/zywnosc/#c-jajka', 1], ['prąd', '/ceny/energia/#c-prad', 1], ['xyz', 'brak']];
+    // województwa: tylko te, które strona dziś pokazuje (świeże) – przypadek z danych („benzyna pomorskie” ≠ kujawsko-pomorskie)
+    const wojPb = C.e.filter(e => e.w && /#c-pb95-/.test(e.u));
+    wojPb.slice(0, 3).forEach(e => CENY.push([`benzyna ${e.w}`, e.u, 1]));
+    if (!wojPb.length) console.log('uwaga Szukaj ceny: dziś brak świeżych cen benzyny w województwach – przypadki województw pominięte');
+    for (const [q, cel, n = 3] of CENY) {
+      const w = znajdzCeny(C, q).map(e => e.u);
+      let ok = cel === 'brak' ? w.length === 0 : w.slice(0, n).includes(cel) && (!/#c-pb95-/.test(cel) || w.length === 1);   // województwo: dokładnie to jedno
+      if (ok && !C.e.some(e => e.w && q.includes(e.w)) && C.e.some(e => e.w && w.includes(e.u))) ok = false;   // bez nazwy województwa – tylko średnie w Polsce
+      if (!ok) zle++;
+      console.log(`${ok ? 'OK   ' : 'BŁĄD '} Szukaj ceny „${q}” → ${cel} | ${w.length} wyników: ${w.slice(0, 3).join(', ') || '(brak)'}`);
+    }
+  }
+}
+console.log(`\nWyszukiwarka: ${PRZYPADKI.length + KAFEL.length - zle}/${PRZYPADKI.length + KAFEL.length} zapytań „Czego szukasz?” z oczekiwanym wynikiem (+ „Szukaj ceny”)`);
 process.exit(zle ? 1 : 0);

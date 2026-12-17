@@ -11,12 +11,12 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const KOR = __dirname, LISTA = process.argv.includes('--lista');
 const STRONY = ['/', '/kalkulatory/', '/kategoria/prad/', '/kalkulatory/garaz/', '/kalkulatory/wigilia/', '/kalkulatory/promocja-start/', '/oszczednosci/', '/okazje/', '/weekend/', '/weekend/podlaskie/',
-  '/moje-rachunki/', '/ceny/', '/odcinki/', '/jak-liczymy/'];
+  '/moje-rachunki/', '/ceny/', '/ceny/?q=mleko', '/ceny/?q=xyz', '/odcinki/', '/jak-liczymy/'];   // N343: „Szukaj ceny” z wynikami i bez wyniku
 // tekst pomocniczy (≥ 13 px): selektory przodków
 const POMOC = ['small', '.small', '.maly', 'sup', 'sub', 'nav.okr', '.okr', 'footer', '.pstop', '.stopka', 'time', '.fh', '.zrl', '.pinf', '.licz', '.zf-f', '.zf-dz',
   '.gl-ok-d', '.kat-p', '.kat-ile', '.kat-s', '.oc-nr', '.oc-kalk', '.ul-t', '.znak', '.zap-obr', '.mono', '.mono-s', '.przyk', '.zrodla', '.wzor', '.zr', '.kod',
   '.ok-pd', '.rk-p', '.rk-zal', '.ok-norm', '.ok-pot', '.tabela', 'table', '.paragon', '.rach', '.pyt', '.bsub', '.gl-nota', '.cz-kafs', '.ul-i', '.rk-gh', 'details:not([open]) > *:not(summary)', '.tik', 'label'];
-const DOTYK = 'button, .cta, input:not([type=hidden]), select, textarea, summary, .chip, .kchips button, .obr, .film3, .kt, .oc-btn a, .stopka a, .menu a, nav[aria-label="Menu"] a';
+const DOTYK = 'button, .cta, input:not([type=hidden]), select, textarea, summary, .chip, .kchips button, .obr, .film3, .kt, .oc-btn a, .czs-r, .czs-wsz, .stopka a, .menu a, nav[aria-label="Menu"] a';
 (async () => {
   let chromium; try { ({ chromium } = require('playwright')); } catch (e) { console.log('test_czytelnosc: brak modułu playwright – pominięty'); return; }
   const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
@@ -30,8 +30,8 @@ const DOTYK = 'button, .cta, input:not([type=hidden]), select, textarea, summary
   const p = await ctx.newPage();
   const bledy = [];
   for (const u of STRONY) {
-    if (!fs.existsSync(path.join(KOR, u, 'index.html'))) { bledy.push(`${u}: brak strony (zbuduj)`); continue; }
-    await p.goto(B + u + '?test=1', { waitUntil: 'load' }); await p.waitForTimeout(250);
+    if (!fs.existsSync(path.join(KOR, u.split('?')[0], 'index.html'))) { bledy.push(`${u}: brak strony (zbuduj)`); continue; }
+    await p.goto(B + u + (u.includes('?') ? '&' : '?') + 'test=1', { waitUntil: 'load' }); await p.waitForTimeout(250);
     const w = await p.evaluate(([POMOC, DOTYK]) => {
       const out = { male: [], glowny: [], dotyk: [] }, pom = POMOC.join(',');
       const widac = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden],[aria-hidden="true"]'); };

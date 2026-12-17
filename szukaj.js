@@ -56,7 +56,7 @@
   // N234: numer filmu („19”, „#19”, „odc. 19”, „odcinek 19”, „film 19”) → kalkulator z tego odcinka (wpisy typ 'odc' w indeksie).
   // Tylko gdy całe pytanie to numer – „3 za 2” czy „100 km” szukają dalej normalnie. teraz = czas (ms) – odcinek przed publikacją nie wychodzi.
   var NR = /^\s*(?:(?:odc(?:inek|inka)?|film|nr|numer)\.?\s*)?#?\s*(\d{1,3})\s*$/i;
-  function znajdz(I, zapytanie, n, teraz) {
+  function znajdz(I, zapytanie, n, teraz, filtr) {
     przygotuj(I);
     var mn = NR.exec(String(zapytanie || ''));
     if (mn) {
@@ -70,6 +70,7 @@
     var wyn = [];
     I.e.forEach(function (e, idx) {
       if (e.typ === 'odc') return;   // odcinki tylko po numerze (wyżej)
+      if (filtr && !filtr(e)) return;   // N343: np. ceny w województwach tylko, gdy ktoś wpisze województwo
       var suma = 0, ile = 0;
       W.forEach(function (war) { var p = punkty(e, war); if (p) { suma += p; ile++; } });
       if (ile) wyn.push({ e: e, ile: ile, pkt: suma + (e.typ === 'kat' ? 0.5 : 0) + (e.waga || 0), idx: idx });
@@ -83,7 +84,55 @@
       .slice(0, n || 8).map(function (x) { return x.e; });
   }
 
-  var API = { norm: norm, znajdz: znajdz };
+  // ---------- N343: „Szukaj ceny” (/ceny/) – ta sama logika na indeksie cen z budowy (strony_ceny.js → indeksSzukaj) ----------
+  // Słowa o cenie („cena”, „ile kosztuje”, „podrożało”…) nie są nazwą produktu – pomijamy je. Ceny w województwach (pole w) tylko,
+  // gdy w zapytaniu jest nazwa województwa („benzyna mazowieckie”); bez niej – średnia w Polsce.
+  var CENA = ' cena ceny cen cenie cene cenach cenami cenowy kosztuje kosztuja kosztowac koszt ile drozeje drozeja tanieje tanieja podrozal podrozala podrozalo podrozaly potanial potaniala potanialo potanialy dzis dzisiaj aktualna aktualne teraz ';
+  function bezCeny(z) { return slowa(z).filter(function (w) { return CENA.indexOf(' ' + w + ' ') < 0; }); }
+  // Kolejność: najpierw ceny, które mają WSZYSTKIE słowa w nazwie (bez synonimów) – „jajka” to jajka, nie cały „Nabiał i jajka”;
+  // gdy takich nie ma, szerzej: synonimy i grupy („paliwo” → benzyna, diesel, LPG; „chemia” → Chemia gospodarcza).
+  function znajdzCeny(I, zapytanie) {
+    przygotuj(I);
+    var qs = bezCeny(zapytanie).filter(function (w) { return STOP.indexOf(' ' + w + ' ') < 0; });
+    if (!qs.length) return [];
+    // województwa z zapytania: pełna nazwa wygrywa („pomorskie” ≠ „kujawsko-pomorskie”)
+    var W = {}; I.e.forEach(function (e) { if (e.w) W[e.w] = 1; });
+    var oc = Object.keys(W).map(function (w) { var t = slowa(w), m = t.filter(function (x) { return qs.some(function (q) { return q.length >= 4 && pasuje(q, x) >= 2; }); }).length;
+      return { w: w, m: m, pel: m === t.length }; }).filter(function (o) { return o.m; });
+    var pel = oc.filter(function (o) { return o.pel; }), mx = pel.reduce(function (a, o) { return Math.max(a, o.m); }, 0);
+    var woj = (pel.length ? pel.filter(function (o) { return o.m === mx; }) : oc).map(function (o) { return o.w; });
+    var WAR = qs.map(function (q) { return warianty(I, q); }), wyn = [];
+    I.e.forEach(function (e, idx) {
+      if (e.w && woj.indexOf(e.w) < 0) return;
+      var ile = 0, suma = 0, tyt = 0;
+      WAR.forEach(function (war) { var p = punkty(e, war); if (p) { ile++; suma += p; if (p >= 4) tyt++; } });
+      if (ile) wyn.push({ e: e, ile: ile, tyt: tyt, pkt: suma, idx: idx });
+    });
+    var pelne = wyn.filter(function (x) { return x.tyt === qs.length; });
+    if (!pelne.length) {
+      var maxIle = wyn.reduce(function (m, x) { return Math.max(m, x.ile); }, 0);
+      pelne = wyn.filter(function (x) { return x.ile === maxIle; });
+    }
+    return pelne.sort(function (a, b) { return b.pkt - a.pkt || a.idx - b.idx; }).map(function (x) { return x.e; });
+  }
+  // „Czego szukasz?” – pytanie o cenę produktu („cena masła”, „ile kosztuje mleko”) → JEDEN kafelek „Ceny dziś: masło” (/ceny/?q=…).
+  // I.cz = [[słowo znormalizowane, jak pokazać]] – pierwsze słowa krótkich nazw śledzonych cen (zbuduj.js). ileWyn = liczba wyników kalkulatorów:
+  // bez słowa o cenie kafelek tylko wtedy, gdy kalkulatorów nie ma (np. samo „mleko”). Zwraca { h, u, pierwszy } albo null.
+  var NIE_CENA = ' ile dzis dzisiaj teraz aktualna aktualne ';   // same w sobie nie znaczą „pytam o cenę” („ile prądu zużywa czajnik”)
+  function jakProdukt(q, k) { return q === k || pasuje(q, k) >= 2 || (k.length >= 4 && pasuje(k, q) >= 2) || (q.length >= 4 && q.length === k.length && q.slice(0, -1) === k.slice(0, -1)); }   // „kawy” = „kawa”
+  function cenaKafel(I, zapytanie, ileWyn) {
+    if (!I || !I.cz) return null;
+    var w = slowa(zapytanie), cenaSl = w.some(function (x) { return CENA.indexOf(' ' + x + ' ') >= 0 && NIE_CENA.indexOf(' ' + x + ' ') < 0; });
+    var q = w.filter(function (x) { return CENA.indexOf(' ' + x + ' ') < 0 && STOP.indexOf(' ' + x + ' ') < 0 && x.length >= 3; });
+    var traf = q.map(function (x) { for (var j = 0; j < I.cz.length; j++) if (jakProdukt(x, I.cz[j][0])) return I.cz[j]; return null; });
+    var k = traf.filter(Boolean)[0];
+    if (!k) return null;
+    // bez słowa o cenie: tylko gdy całe pytanie to nazwa produktu („mleko”, „netflix”) – wtedy kafelek na końcu
+    if (!cenaSl && !traf.every(Boolean)) return null;
+    return { h: 'Ceny dziś: ' + k[1], u: '/ceny/?q=' + encodeURIComponent(k[1]), pierwszy: (cenaSl && /(^| )cen/.test(w.join(' '))) || !ileWyn };
+  }
+
+  var API = { norm: norm, znajdz: znajdz, znajdzCeny: znajdzCeny, cenaKafel: cenaKafel };
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; return; }
   root.ILE_Szukaj = API;
 
@@ -108,7 +157,8 @@
       ukryj.forEach(function (x) { x.hidden = !!t; });
       box.hidden = !t;
       if (!t) return;
-      var r = znajdz(I, t, 8);
+      var r = znajdz(I, t, 8), kc = cenaKafel(I, t, r.length);   // N343: pytanie o cenę produktu → kafelek „Ceny dziś: …”
+      if (kc) { kc.ik = 'trending-down'; kc.w = 'cena dziś ze źródłem'; kc.dz = 'dz-zakupy'; r = kc.pierwszy ? [kc].concat(r.slice(0, 7)) : r.slice(0, 7).concat([kc]); }
       if (!r.length) {
         var p = el('p', 'sz-0'), a = el('a', 'sz-pom', 'Napisz pomysł →');   // N289: wyraźny link do formularza „Co mam sprawdzić?”
         p.appendChild(document.createTextNode('Nie mamy jeszcze takiego kalkulatora. '));
@@ -134,5 +184,52 @@
     if (p) { q.value = p; pokaz(); }
     else if (q.value) pokaz();   // wartość przywrócona przez przeglądarkę po „wstecz”
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  // ---------- N343: pole „Szukaj ceny” na /ceny/ i /ceny/<dział>/ (indeks w HTML: <script type="application/json" id="czsz">) ----------
+  var LIM = 10;
+  function lCen(n) { return n + ' ' + (n === 1 ? 'cenę' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'ceny' : 'cen'); }
+  function startCeny() {
+    var f = document.getElementById('czf'), j = document.getElementById('czsz');
+    if (!f || !j) return;
+    var I; try { I = JSON.parse(j.textContent); } catch (e) { return; }
+    I.e = I.e.map(function (x) { var d = I.dz[x[4]] || ['zywnosc', '']; return { h: x[0], n: x[1], s: x[2], u: '/ceny/' + d[0] + '/#c-' + x[3], d: d[1], c: x[5], z: x[6], k: x[7], r: I.r[x[8]], w: x[9] }; });
+    var q = document.getElementById('czq'), box = document.getElementById('czw'), B = document.body.dataset.baza || '', wsz = false, r = [];
+    function pokaz() {
+      var t = q.value.trim();
+      box.innerHTML = ''; box.hidden = !t;
+      if (!t) return;
+      r = znajdzCeny(I, t);
+      if (!r.length) {
+        var p = el('p', 'sz-0 czs-0'), a = el('a', 'sz-pom', 'Napisz, co mamy sprawdzać →');
+        p.appendChild(document.createTextNode('Nie śledzimy jeszcze tej ceny. '));
+        a.href = B + '/kalkulatory/#pomysl=' + encodeURIComponent(('Sprawdzajcie cenę: ' + t).slice(0, 200));   // formularz „Zaproponuj, co mamy sprawdzić” (tekst po #, nie idzie na serwer)
+        p.appendChild(a); box.appendChild(p);
+        return;
+      }
+      box.appendChild(el('p', 'czs-n', r.length > LIM && !wsz ? 'Znaleziono ' + lCen(r.length) + ', pierwsze ' + LIM + ':' : 'Znaleziono ' + lCen(r.length) + ':'));
+      var ul = el('ul', 'czs-l');
+      r.slice(0, wsz ? r.length : LIM).forEach(function (e) {
+        var li = el('li'), a = el('a', 'czs-r'); a.href = B + e.u;
+        var g = el('span', 'czs-g'); g.appendChild(el('b', 'czs-h', e.h)); g.appendChild(el('span', 'czs-c', e.c)); a.appendChild(g);
+        if (e.z) a.appendChild(el('span', 'czs-z' + (e.k ? ' ' + e.k : ''), e.z));
+        a.appendChild(el('small', 'czs-s', [e.n, e.d, 'źródło: ' + e.r].filter(Boolean).join(' · ')));
+        li.appendChild(a); ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      if (r.length > LIM && !wsz) {
+        var b = el('button', 'czs-wsz', 'Pokaż wszystkie (' + r.length + ')'); b.type = 'button';
+        b.addEventListener('click', function () { wsz = true; pokaz(); var l = box.querySelectorAll('.czs-r')[LIM]; if (l) l.focus(); });
+        box.appendChild(b);
+      }
+    }
+    var tm = null, przew = false;
+    // telefon: przy pierwszym wpisanym znaku pole na górę ekranu, żeby wyniki nie chowały się pod klawiaturą
+    function wGore() { if (przew || window.innerWidth >= 700) return; przew = true; try { f.scrollIntoView({ block: 'start' }); } catch (e) {} }
+    q.addEventListener('input', function () { wsz = false; wGore(); clearTimeout(tm); tm = setTimeout(pokaz, 60); });
+    f.addEventListener('submit', function (ev) { ev.preventDefault(); clearTimeout(tm); pokaz(); if (r.length === 1) location.href = B + r[0].u; });
+    var p = new URLSearchParams(location.search).get('q');
+    if (p) { q.value = p.slice(0, 100); pokaz(); wGore(); }
+    else if (q.value) pokaz();
+  }
+  function oba() { start(); startCeny(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', oba); else oba();
 })(this);
