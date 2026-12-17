@@ -168,7 +168,7 @@ function skadLiczby(baza = '', R) {
 // dla wspólnej ceny prądu/paliwa – data z kalkulatora g12/tankowanie, inaczej pierwsza data w opisie źródeł.
 const URZ_KAT = new Set(['pensja-i-podatki', 'swiadczenia-i-emerytury']);
 const URZEDOWE = new Set(['akcyza-alkohol', 'abonament-rtv', 'papierosy', 'oplata-mocowa', 'kara-oc', 'bnpl']);
-const CZESC = new Set(['pizza', 'wigilia', 'podroz', 'auto-czy-bilet', 'promocja-start', 'lek-dawka']);   // promocja-start: oferty z OFERTY_START sprawdza automat okazji (fabryka okazje.json), jedną ręcznie; lek-dawka (N317): Zentiva automat, Apap/Efferalgan ręcznie
+const CZESC = new Set(['ogrzewanie', 'pizza', 'wigilia', 'podroz', 'auto-czy-bilet', 'promocja-start', 'lek-dawka']);   // promocja-start: oferty z OFERTY_START sprawdza automat okazji (fabryka okazje.json), jedną ręcznie; lek-dawka (N317): Zentiva automat, Apap/Efferalgan ręcznie; ogrzewanie (N347): gaz i prąd automat, ekogroszek/pellet/drewno ręcznie
 const RE_STAN = /(?:Ceny|Kwoty) w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const RE_D1 = /(?:odczyt\w*(?:\s+[a-ząćęłńóśźż]+){0,2}|sprawdzon\w*|ceny z|z|stan na)\s+(\d{1,2})\.(\d{1,2})\.(20\d\d)\b/i;   // data odczytu („odczyt 29.11.2026”, „z 15.11.2026”) – nie daty przepisów („od 1.01.2023”)
 const MIES_M = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
@@ -180,8 +180,8 @@ function zrodloKalk(c, { I, CD, sprawdzone = {} }) {
     : [...new Set([...(CD && CD.pozycje || []).flatMap(p => [p.kalk, p.wspolne]), ...Object.keys(sprawdzone)].filter(Boolean))];   // stary eksport bez kalk_auto
   const A = new Set(lista), kat = (I.KATEGORIE[c.cat] || {}).id;
   const jak = P => x => x === P || (P && x.id === P.id && x.l === P.l && x.u === P.u);   // także kopia stałej (Object.assign({}, PRAD))
-  const prad = c.in.some(jak(I.PRAD)), paliwo = c.in.some(jak(I.PALIWO));
-  const auto = A.has(c.id) || (prad && A.has('@PRAD')) || (paliwo && A.has('@PALIWO')) || (c.id === 'wigilia' && A.has('@WIGC')) || c.id === 'promocja-start';
+  const prad = c.in.some(jak(I.PRAD)), paliwo = c.in.some(jak(I.PALIWO)), gaz = !!I.OGRZ_POLA && c.in.some(x => ['g', 'gs'].some(k => jak(I.OGRZ_POLA[k])(x)));   // N347: gaz w ogrzewaniu (@OGRZ_POLA)
+  const auto = A.has(c.id) || (gaz && A.has('@OGRZ_POLA')) || (prad && A.has('@PRAD')) || (paliwo && A.has('@PALIWO')) || (c.id === 'wigilia' && A.has('@WIGC')) || c.id === 'promocja-start';
   const urz = URZ_KAT.has(kat) || URZEDOWE.has(c.id);
   const zKalk = id => { const k = I.KALK.find(x => x.id === id); return k ? stanNa(k) : null; };
   let data = stanNa(c) || (auto && prad ? zKalk('g12') : null) || (auto && paliwo ? zKalk('tankowanie') : null);
@@ -204,8 +204,8 @@ const malaLitera = t => t.length > 1 && !/^\S*\./.test(t) && /\p{Lu}/u.test(t[0]
 function kontekstLiczb(c, { I, CD }) {
   const z = zrodloKalk(c, { I, CD }), v0 = I.licz(c).v;
   const jak = P => x => x === P || (P && x.id === P.id && x.l === P.l && x.u === P.u);
-  const poz = (CD && CD.pozycje) || [];
-  const auto = x => poz.find(p => p.pole === x.id && (p.kalk === c.id || ((p.kalk === '@PRAD' || p.wspolne === '@PRAD') && jak(I.PRAD)(x)) || ((p.kalk === '@PALIWO' || p.wspolne === '@PALIWO') && jak(I.PALIWO)(x))));
+  const poz = (CD && CD.pozycje) || [], gazA = !!(CD && Array.isArray(CD.kalk_auto) && CD.kalk_auto.includes('@OGRZ_POLA'));
+  const auto = x => poz.find(p => p.pole === x.id && (p.kalk === c.id || ((p.kalk === '@PRAD' || p.wspolne === '@PRAD') && jak(I.PRAD)(x)) || ((p.kalk === '@PALIWO' || p.wspolne === '@PALIWO') && jak(I.PALIWO)(x)))) || (gazA && I.OGRZ_POLA && ['g', 'gs'].some(k => jak(I.OGRZ_POLA[k])(x)) ? { nazwa: 'gaz', zrodlo: 'myorlen.pl' } : null);   // N347: gaz w ogrzewaniu – pozycje @OGRZ_POLA (suma składowych myORLEN + PSG)
   const pola = c.in.filter(x => !x.chk && !x.txt && !x.opt && x.v !== '' && x.v != null && I.widoczne(x, v0) && isFinite(I.num(x.v)) && I.num(x.v) !== 0);   // pole z zerem (np. „Inny serwis”) = nieużyte w przykładzie
   const wiersze = pola.map(x => {
     const p = auto(x), zl = /zł/.test(x.u || '');

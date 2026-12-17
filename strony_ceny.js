@@ -109,12 +109,12 @@ const DZIALY = [
     pyt: 'Chleb, mleko, mięso, owoce, chemia, higiena i apteka – ceny regularne z konkretnego sklepu internetowego.', grupy: ['Apteka'], sklepowe: true },
   { id: 'paliwa', nazwa: 'Paliwa', bn: 'paliw', ik: 'gas-station', st: 'Ile kosztuje paliwo dziś?', h1: ['Ile kosztuje ', 'paliwo', ' dziś?'],
     pyt: 'Benzyna 95, olej napędowy i LPG – średnio w Polsce i w Twoim województwie.', grupy: ['Paliwa'] },
-  { id: 'energia', nazwa: 'Prąd i gaz', bn: 'prądu i gazu', ik: 'bolt', st: 'Ile kosztuje prąd i gaz?', h1: ['Ile kosztuje ', 'prąd', ' i gaz?'],
-    pyt: 'Cena prądu (taryfa G11 i G12) i gazu dla domu – ze stron sprzedawców.', grupy: ['Prąd', 'Gaz'] },
+  { id: 'energia', nazwa: 'Prąd, gaz, opał i śmieci', bn: 'prądu i gazu', ik: 'bolt', st: 'Ile kosztuje prąd i gaz?', h1: ['Ile kosztuje ', 'prąd', ' i gaz?'],
+    pyt: 'Prąd (G11 i G12) i gaz dla domu, drewno opałowe z nadleśnictw i opłata za śmieci – z oficjalnych cenników.', grupy: ['Prąd', 'Gaz', 'Opał', 'Wywóz śmieci'] },   // N347: Opał, Wywóz śmieci
   { id: 'abonamenty', nazwa: 'Abonamenty i serwisy', bn: 'abonamentów', ik: 'device-mobile', st: 'Ile kosztują abonamenty i serwisy?', h1: ['Ile kosztują ', 'abonamenty', '?'],
     pyt: 'Abonamenty na telefon, Netflix, HBO Max, Disney+, Spotify i inne serwisy – ceny z oficjalnych stron.', grupy: ['Abonamenty na telefon', 'Serwisy i subskrypcje'] },
   { id: 'transport', nazwa: 'Dostawa i bilety', bn: 'dostawy', ik: 'bus', st: 'Ile kosztuje dostawa i bilet?', h1: ['Ile kosztuje ', 'dostawa', ' i bilet?'],
-    pyt: 'Bilety komunikacji miejskiej, dostawa paczek, Allegro Smart! i materiały budowlane.', grupy: ['Komunikacja miejska', 'Zakupy'], reszta: true },
+    pyt: 'Bilet miesięczny w Twoim mieście, bilety komunikacji miejskiej, dostawa paczek, Allegro Smart! i materiały budowlane.', grupy: ['Komunikacja miejska', 'Zakupy'], reszta: true },
   { id: 'atrakcje', nazwa: 'Atrakcje dla rodzin', bn: 'atrakcji', ik: 'ticket', st: 'Ile kosztują bilety do atrakcji?', h1: ['Ile kosztują ', 'bilety', ' do atrakcji?'],
     pyt: 'Parki wodne, termy, zoo, parki rozrywki i trampoliny – bilety z oficjalnych cenników.', grupy: ['Atrakcje dla rodzin'] },
 ];
@@ -194,7 +194,7 @@ function pozycje(I, D, SPR, dzis) {
 // N285: ceny w województwach nie idą do „W tym tygodniu” ani do Tygodnika (tylko średnie krajowe); „film”: false (atrakcje) → bf (nie do filmu)
 // N319: pozycja, której 2 ostatnie odczyty z rzędu się nie udały (bledy ≥ 2 – np. paliwa 11–12.12.2026), nie idzie do zmian tygodnia ani do Tygodnika/filmu:
 // „teraz” to wtedy stara potwierdzona cena – nie podajemy jej jako nowej (na /ceny/ zostaje z dopiskiem „Nie udało się sprawdzić ceny ostatnio…”)
-const top = (P, n = 5) => P.filter(p => !p.woj && p.skutek && maSkutek(p.tydzien) && !((p.bledy || 0) >= 2) && aktualna(p))   // N330: bez cen nieaktualnych
+const top = (P, n = 5) => P.filter(p => !p.woj && !p.miasto && p.skutek && maSkutek(p.tydzien) && !((p.bledy || 0) >= 2) && aktualna(p))   // N330: bez cen nieaktualnych
   .sort((a, b) => Math.abs(b.tydzien.zl) - Math.abs(a.tydzien.zl)).slice(0, n)
   .map(p => ({ id: p.id, ik: p.ik, zd: zdanie(p, p.tydzien), link: p.link, zl: Math.round(p.tydzien.zl * 100) / 100, gora: p.tydzien.d > 0,
     // N215b: pola do automatu filmu „Tygodnik” (fabryka silnik/tygodnik_film.py) – te same liczby co w zdaniu
@@ -355,16 +355,39 @@ const WOJ_JS = "(function(){var s=document.getElementById('cz-woj');if(!s)return
   + "if(w&&![].some.call(s.options,function(o){return o.value===w}))w='';s.value=w;pokaz();zH();addEventListener('hashchange',zH);"
   + "s.addEventListener('change',function(){w=s.value;try{if(w)localStorage.setItem(K,w);else localStorage.removeItem(K)}catch(e){}pokaz()})})()";
 
+// ---------- N347: bilet miesięczny w miastach ----------
+// Pozycje z „miasto” (bilet miesięczny / 30-dniowy normalny z oficjalnej strony przewoźnika; „mieszkaniec” = cena dla mieszkańca) w grupie
+// „Komunikacja miejska”. Bez wyboru widać tylko jedno zdanie „od X zł (miasto) do Y zł (miasto)” (ceny dla każdego, z aktualnym odczytem);
+// wybór „Twoje miasto” (jak województwa – N285) pokazuje wiersze tego miasta. localStorage tylko po wyborze; nic nie wysyłamy.
+// Nie idą do „W tym tygodniu”, Tygodnika ani filmu (top() pomija „miasto”); w Indeksie – osobna grupa (fabryka silnik/indeks.py).
+const lMiast = n => `${n} ${n === 1 ? 'mieście' : 'miastach'}`;
+const miastaL = M => [...new Set(M.map(p => p.miasto))].sort((a, b) => a.localeCompare(b, 'pl'));
+const zl0 = v => `${Number(v).toLocaleString('pl-PL', { maximumFractionDigits: 2 })} zł`;
+function zdMiasta(M) {
+  const L = M.filter(p => !p.mieszkaniec && aktualna(p) && p.teraz != null).sort((a, b) => a.teraz - b.teraz);
+  if (L.length < 2) return '';
+  const a = L[0], b = L[L.length - 1];
+  return nbsp(`Bilet miesięczny normalny w ${lMiast(L.length)}: od ${zl0(a.teraz)} (${a.miasto}) do ${zl0(b.teraz)} (${b.miasto}). Ceny z oficjalnych stron przewoźników; okres i zasięg biletu są różne – szczegóły przy cenie.`);
+}
+const miastaBlok = (M, baza) => `<div class="ok-wf cz-wf"><label for="cz-mia">${ikona('map-pin', 'tik m')}Twoje miasto</label><select id="cz-mia"><option value="">Wybierz miasto</option>${miastaL(M).map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}</select></div>
+<p class="cz-s cz-wfp">${esc(zdMiasta(M))}</p>
+<ul class="cz-l">\n${[...M].sort((a, b) => a.miasto.localeCompare(b.miasto, 'pl') || (a.mieszkaniec ? 1 : 0) - (b.mieszkaniec ? 1 : 0)).map(p => wiersz(p, baza).replace('<li class="cz"', `<li class="cz cz-mia" data-mia="${esc(p.miasto)}" hidden`)).join('\n')}\n</ul>`;
+const MIA_JS = "(function(){var s=document.getElementById('cz-mia');if(!s)return;var K='ile_ceny_miasto_v1',w='';try{w=localStorage.getItem(K)||''}catch(e){}"
+  + "function pokaz(){[].forEach.call(document.querySelectorAll('.cz-mia'),function(l){l.hidden=!w||l.dataset.mia!==w})}"
+  + "function zH(){var h=location.hash.slice(1),t=h&&document.getElementById(decodeURIComponent(h));if(t&&t.dataset.mia){w=t.dataset.mia;s.value=w;pokaz()}}"   // wynik „Szukaj ceny” → pokaż to miasto (bez zapisu)
+  + "if(w&&![].some.call(s.options,function(o){return o.value===w}))w='';s.value=w;pokaz();zH();addEventListener('hashchange',zH);"
+  + "s.addEventListener('change',function(){w=s.value;try{if(w)localStorage.setItem(K,w);else localStorage.removeItem(K)}catch(e){}pokaz()})})()";
+
 // N330: jedna grupa jako zwijana sekcja (lista: najpierw ceny zmienione w 30 dniach; wiersze województwa pod średnią krajową – N285)
 function sekcjaGrupy(P, g, dzis, baza, otwarta) {
-  const gr30 = dodajDni(dzis, -30), w = P.filter(p => p.grupa === g && !p.woj), W = wojWiersze(P, g, dzis);
-  if (!w.length) return '';
+  const gr30 = dodajDni(dzis, -30), w = P.filter(p => p.grupa === g && !p.woj && !p.miasto), W = wojWiersze(P, g, dzis), M = P.filter(p => p.grupa === g && p.miasto);
+  if (!w.length && !M.length) return '';
   const zm = w.filter(p => p.zmiana && p.od >= gr30).sort((a, b) => (b.od || '').localeCompare(a.od || '')), bez = w.filter(p => !zm.includes(p));
-  return `<details class="cz-gr" id="g-${gid(g)}"${otwarta ? ' open' : ''}><summary><h3 class="cz-gt">${esc(NAPIS_GR[g] || g)}</h3><span class="cz-gs">${lCen(w.length)}${zm.length ? ` · <b>${lZm(zm.length)}</b> w 30 dni` : ''}</span></summary>
+  return `<details class="cz-gr" id="g-${gid(g)}"${otwarta ? ' open' : ''}><summary><h3 class="cz-gt">${esc(NAPIS_GR[g] || g)}</h3><span class="cz-gs">${w.length ? lCen(w.length) : ''}${M.length ? `${w.length ? ' · ' : ''}bilet miesięczny w ${lMiast(miastaL(M).length)}` : ''}${zm.length ? ` · <b>${lZm(zm.length)}</b> w 30 dni` : ''}</span></summary>
 ${notaSklep(w)}${W.length ? wojWybor(W) : ''}<ul class="cz-l">\n${zm.concat(bez).map(p => { const ww = W.filter(x => x.krajowa === p.id);
   return (ww.length ? wiersz(p, baza).replace('<li class="cz"', `<li class="cz" data-kraj="${p.id}"`) : wiersz(p, baza))
     + ww.map(x => '\n' + wiersz(x, baza).replace('<li class="cz"', `<li class="cz cz-woj" data-woj="${esc(x.woj)}" data-krajowa="${x.krajowa}" hidden`).replace('<div class="cz-g">', `<p class="cz-wz">${esc(x.wzd)}</p>\n <div class="cz-g">`)).join(''); }).join('\n')}\n</ul>
-</details>`;
+${M.length ? miastaBlok(M, baza) : ''}</details>`;
 }
 // N343: kotwica #c-<id> (też z „Szukaj ceny”) otwiera grupę i od razu „Historię ceny” z wykresem (N340)
 // N343b: też klik w link do ceny na TEJ SAMEJ stronie, gdy adres się nie zmienia (ta sama kotwica, historia zwinięta ręcznie) – wspólne dla wszystkich linków #c-<id>
@@ -375,7 +398,7 @@ const HASH_JS = "(function(){function o(h){h=h||location.hash.slice(1);var e=h&&
 const grupyDzialu = (D, P, grupy) => { const wsz = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g)));
   const G = wsz.filter(g => P.some(p => p.grupa === g && p.dz === D.id));
   return D.sklepowe ? G.filter(g => !D.grupy.includes(g)).concat(G.filter(g => D.grupy.includes(g))) : G; };   // Apteka na końcu „Jedzenia i chemii”
-const zmiany30 = (L, dzis) => L.filter(p => !p.woj && p.zmiana && p.od >= dodajDni(dzis, -30)).length;
+const zmiany30 = (L, dzis) => L.filter(p => !p.woj && !p.miasto && p.zmiana && p.od >= dodajDni(dzis, -30)).length;
 
 // ---------- N343: „Szukaj ceny” na /ceny/ i /ceny/<dział>/ ----------
 // Jedna logika z „Czego szukasz?” (szukaj.js: znajdzCeny). Indeks budowany TU, wstawiany w HTML strony jako <script type="application/json" id="czsz">
@@ -390,7 +413,7 @@ function indeksSzukaj(P, syn, norm, dzis) {   // dzis: ceny w województwach tyl
     const z = p.zmiana, br = p.akt && p.akt.st === 'brak', zr = SKLEP[p.zrodlo] || p.zrodlo || '';
     if (!R.includes(zr)) R.push(zr);
     const h = p.krotko || p.nazwa, n = p.nazwa.replace(/\s*\((Frisco\.pl|Rossmann)\)\s*$/i, '').replace(/\s*\([^)]*VAT[^)]*\)/g, ''), tyt = new Set(norm(`${h} ${n}`).split(' '));
-    const s = [...new Set(norm([p.grupa, NAPIS_GR[p.grupa] || '', p.woj || ''].join(' ')).split(' '))].filter(w => w && !tyt.has(w)).join(' ');
+    const s = [...new Set(norm([p.grupa, NAPIS_GR[p.grupa] || '', p.woj || '', p.miasto ? `${p.miasto} bilet miesięczny 30-dniowy okresowy` : ''].join(' ')).split(' '))].filter(w => w && !tyt.has(w)).join(' ');
     return [h, n === h ? '' : n, s, p.id, DZIALY.findIndex(x => x.id === p.dz), cena(p.teraz, p.j),
       br ? 'brak aktualnej ceny' : z ? `${z.d < 0 ? '▼' : '▲'} ${procent(z.pr)} od ${dm(p.od)}` : '', !br && z ? (z.d < 0 ? 'dn' : 'up') : '', R.indexOf(zr), p.woj || '',
       // N343c (widok „Wszystkie A–Z”): [10] zmiana w zł („0,20 zł”), [11] aktualność (0 = dziś, N = dni, -1 = brak), [12] id średniej krajowej (wiersz województwa)
@@ -410,7 +433,7 @@ const formSzukaj = (I, baza = '') => `<form class="card szukaj czs" id="czf" rol
 // Stare kotwice /ceny/#c-<id> i /ceny/#g-<grupa> (linki z FB, obrazków, Google) → przekierowanie do działu (bez 404, bez pustej strony).
 function trescCeny(P, grupy, dzis, baza, tygodniki) {
   const T = top(P), ost = tygodniki.length ? tygodniki[0] : null;
-  const kafle = DZIALY.map(D => { const L = P.filter(p => p.dz === D.id && !p.woj); if (!L.length) return '';
+  const kafle = DZIALY.map(D => { const L = P.filter(p => p.dz === D.id && !p.woj && !p.miasto); if (!L.length) return '';
     const zm = zmiany30(L, dzis), ak = L.filter(p => p.akt && p.akt.st === 'dzis').length, br = L.filter(p => p.akt && p.akt.st === 'brak').length;
     const podp = `${lCen(L.length)}${zm ? ` · ${lZm(zm)} w 30 dni` : ''}${ak ? ` · ${ak === L.length ? 'wszystkie' : ak} sprawdzone dziś` : ''}${br ? ` · ${br === L.length ? 'brak aktualnych cen' : br + ' bez aktualnej ceny'}` : ''}`;
     return `<li><a class="kat-w" href="${baza}/ceny/${D.id}/">${ikona(D.ik, 'ico')}<span class="kat-t"><span class="kat-n"><b>${esc(D.nazwa)}</b></span><span class="kat-p">${podp}</span></span><span class="kat-ile" aria-hidden="true">›</span></a></li>`; }).filter(Boolean);
@@ -427,9 +450,9 @@ ${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza, false, mapaHistori
 
 // /ceny/<dział>/ – zmiany tygodnia w dziale (zdanie ze skutkiem w zł), „Mniej w opakowaniu”, wszystkie ceny z aktualnością i historią
 function trescDzial(D, P, grupy, dzis, baza) {
-  const L = P.filter(p => p.dz === D.id), G = grupyDzialu(D, P, grupy), n = L.filter(p => !p.woj).length;
+  const L = P.filter(p => p.dz === D.id), G = grupyDzialu(D, P, grupy), n = L.filter(p => !p.woj && !p.miasto).length;
   const T = top(L, 10), OP = mniejWOpak(L, dzis), otw = G.length === 1 || n <= 30, H = mapaHistorii(P);
-  const brak = L.filter(p => !p.woj && p.akt && p.akt.st === 'brak').length;
+  const brak = L.filter(p => !p.woj && !p.miasto && p.akt && p.akt.st === 'brak').length;
   return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">Zmiany w tym tygodniu</h2>
 ${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza, false, H)).join('\n')}\n</ol>` : brak === n ? '<p class="pyt">Nie mamy aktualnych odczytów cen w tej grupie – zmian tygodnia nie liczymy. Ostatnie ceny są niżej, z datą odczytu.</p>' : '<p class="pyt">W tym tygodniu ceny w tej grupie się nie zmieniły.</p>'}
 ${brak && brak < n ? `<p class="cz-s">Bez aktualnego odczytu: ${lCen(brak)} – takich cen nie liczymy do zmian tygodnia.</p>` : ''}
@@ -439,7 +462,7 @@ ${sekcjaOpak(OP, baza, 'hop', H)}<section class="cz-dz" aria-labelledby="hwsz"><
 ${G.map(g => sekcjaGrupy(P, g, dzis, baza, otw)).join('\n')}
 </div></section>
 <style>${CZW_CSS}${HL_CSS}</style>
-${L.some(p => p.woj) ? `<script>${WOJ_JS}</script>` : ''}
+${L.some(p => p.woj) ? `<script>${WOJ_JS}</script>` : ''}${L.some(p => p.miasto) ? `<script>${MIA_JS}</script>` : ''}
 <script>${HASH_JS}</script>`;
 }
 
