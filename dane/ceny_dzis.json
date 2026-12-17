@@ -6871,9 +6871,14 @@
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://myorlen.pl/dla-domu/taryfa-gazu",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-12-17",
+     4.12
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
    "bledy": 0
   },
   {
@@ -6891,9 +6896,14 @@
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://myorlen.pl/dla-domu/taryfa-gazu",
-   "odczyty": [],
-   "ostatnia_proba": null,
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-12-17",
+     7.87
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
    "bledy": 0
   },
   {
