@@ -6997,7 +6997,7 @@
   },
   {
    "id": "bilet-warszawa-mieszkaniec",
-   "nazwa": "Bilet miesięczny w Warszawie – z Kartą Warszawiaka: 30 dni, strefy 1+2, normalny (cena dla mieszkańca)",
+   "nazwa": "Bilet miesięczny w Warszawie dla mieszkańca – z Kartą Warszawiaka, 30 dni, strefy 1+2, normalny",
    "krotko": "Bilet miesięczny w Warszawie dla mieszkańca",
    "r": "m",
    "ik": "bus",
@@ -7024,7 +7024,7 @@
   },
   {
    "id": "bilet-krakow",
-   "nazwa": "Bilet miesięczny w Krakowie – miesięczny, strefa I, wszystkie linie, normalny",
+   "nazwa": "Bilet miesięczny w Krakowie – strefa I, wszystkie linie, normalny",
    "krotko": "Bilet miesięczny w Krakowie",
    "r": "m",
    "ik": "bus",
@@ -7050,7 +7050,7 @@
   },
   {
    "id": "bilet-krakow-mieszkaniec",
-   "nazwa": "Bilet miesięczny w Krakowie – z biletem Mieszkańca: miesięczny, strefa I, normalny (cena dla mieszkańca)",
+   "nazwa": "Bilet miesięczny w Krakowie dla mieszkańca – z biletem Mieszkańca, strefa I, normalny",
    "krotko": "Bilet miesięczny w Krakowie dla mieszkańca",
    "r": "m",
    "ik": "bus",
@@ -7103,7 +7103,7 @@
   },
   {
    "id": "bilet-poznan-mieszkaniec",
-   "nazwa": "Bilet miesięczny w Poznaniu – Bilet Metropolitalny (PIT w Poznaniu): 30 dni, strefa A, normalny (cena dla mieszkańca)",
+   "nazwa": "Bilet miesięczny w Poznaniu dla mieszkańca – Bilet Metropolitalny dla płacących PIT lokalnie, 30 dni, strefa A, normalny",
    "krotko": "Bilet miesięczny w Poznaniu dla mieszkańca",
    "r": "m",
    "ik": "bus",
@@ -7130,7 +7130,7 @@
   },
   {
    "id": "bilet-gdansk",
-   "nazwa": "Bilet miesięczny w Gdańsku – miesięczny, cały Gdańsk, wszystkie linie, normalny",
+   "nazwa": "Bilet miesięczny w Gdańsku – cały Gdańsk, wszystkie linie, normalny",
    "krotko": "Bilet miesięczny w Gdańsku",
    "r": "m",
    "ik": "bus",
@@ -7156,7 +7156,7 @@
   },
   {
    "id": "bilet-gdynia",
-   "nazwa": "Bilet miesięczny w Gdyni – miesięczny, cała Gdynia, wszystkie linie, normalny",
+   "nazwa": "Bilet miesięczny w Gdyni – cała Gdynia, wszystkie linie, normalny",
    "krotko": "Bilet miesięczny w Gdyni",
    "r": "m",
    "ik": "bus",
@@ -7177,7 +7177,7 @@
   },
   {
    "id": "bilet-szczecin",
-   "nazwa": "Bilet miesięczny w Szczecinie – miesięczny, wszystkie linie, normalny",
+   "nazwa": "Bilet miesięczny w Szczecinie – wszystkie linie, normalny",
    "krotko": "Bilet miesięczny w Szczecinie",
    "r": "m",
    "ik": "bus",
@@ -7203,7 +7203,7 @@
   },
   {
    "id": "bilet-bydgoszcz",
-   "nazwa": "Bilet miesięczny w Bydgoszczy – miesięczny lub 30 dni, strefa I, wszystkie linie, normalny",
+   "nazwa": "Bilet miesięczny w Bydgoszczy – miesięczny lub 30-dniowy, strefa I, wszystkie linie, normalny",
    "krotko": "Bilet miesięczny w Bydgoszczy",
    "r": "m",
    "ik": "bus",
@@ -7385,7 +7385,7 @@
   },
   {
    "id": "bilet-gorzow",
-   "nazwa": "Bilet miesięczny w Gorzowie Wlkp. – miesięczny, linie w mieście, normalny",
+   "nazwa": "Bilet miesięczny w Gorzowie Wlkp. – linie w mieście, normalny",
    "krotko": "Bilet miesięczny w Gorzowie Wlkp.",
    "r": "m",
    "ik": "bus",

@@ -202,6 +202,9 @@ for (const [q, cel, pierwszy] of KAFEL) {
     const wojPb = C.e.filter(e => e.w && /#c-pb95-/.test(e.u));
     wojPb.slice(0, 3).forEach(e => CENY.push([`benzyna ${e.w}`, e.u, 1]));
     if (!wojPb.length) console.log('uwaga Szukaj ceny: dziś brak świeżych cen benzyny w województwach – przypadki województw pominięte');
+    // N347: bilet miesięczny w mieście – „bilet miesięczny gdańsk” → wiersz tego miasta (dla każdego, nie cena dla mieszkańca) wśród 2 pierwszych
+    [['bilet miesięczny gdańsk', '/ceny/transport/#c-bilet-gdansk'], ['bilet miesięczny kraków', '/ceny/transport/#c-bilet-krakow'], ['bilet miesięczny szczecin', '/ceny/transport/#c-bilet-szczecin']]
+      .forEach(([q, u]) => { if (C.e.some(e => e.u === u)) CENY.push([q, u, 2]); else console.log(`uwaga Szukaj ceny: brak pozycji ${u} w indeksie – przypadek „${q}” pominięty`); });
     for (const [q, cel, n = 3] of CENY) {
       const w = znajdzCeny(C, q).map(e => e.u);
       let ok = cel === 'brak' ? w.length === 0 : w.slice(0, n).includes(cel) && (!/#c-pb95-/.test(cel) || w.length === 1);   // województwo: dokładnie to jedno
