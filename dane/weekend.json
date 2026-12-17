@@ -209,6 +209,70 @@
    "adres": ""
   },
   {
+   "id": "belchatow-mck-koledowanie-2026-12-19",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Bełchatów",
+   "t": "Świąteczne kolędowanie z orkiestrą i przyjaciółmi",
+   "org": "Miejskie Centrum Kultury w Bełchatowie",
+   "url": "https://www.mckbelchatow.pl/wydarzenia/24055,zapraszamy-na-swiateczne-koledowanie-z-orkiestra-i-przyjaciolmi",
+   "kat": "dom_kultury",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-19",
+     "od": "17:00",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "wstęp wolny według strony organizatora",
+   "war": "liczba miejsc ograniczona",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kolędy i pastorałki z miejską orkiestrą dętą i chórem dziecięcym. Dobre na rodzinne popołudnie.",
+   "zrd": "2026-12-17",
+   "stala": false,
+   "adres": "sala teatralno-widowiskowa MCK Giganty Mocy"
+  },
+  {
+   "id": "lodz-ldk-gry-bez-pradu-2026-12-20",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Łódź",
+   "t": "Spotkanie miłośników gier planszowych w Łódzkim Domu Kultury",
+   "org": "Łódzki Dom Kultury",
+   "url": "https://ldk.lodz.pl/wydarzenia/spotkanie-milosnikow-gier-bez-pradu-vanguard-2/",
+   "kat": "dom_kultury",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-20",
+     "od": "09:00",
+     "do": "19:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "„Bezpłatny” według strony organizatora",
+   "war": "brak",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Cały dzień gier bez prądu – planszówki i gry bitewne, można przyjść na godzinę albo dwie.",
+   "zrd": "2026-12-17",
+   "stala": false,
+   "adres": "ul. Dowborczyków 18, Łódź"
+  },
+  {
    "id": "zielona-gora-mzl-niedziela-2026-12-20",
    "woj": "lubuskie",
    "wojN": "lubuskie",
@@ -1052,6 +1116,43 @@
    "adres": ""
   },
   {
+   "id": "elblag-galeria-el-wystawy",
+   "woj": "warminsko-mazurskie",
+   "wojN": "warmińsko-mazurskie",
+   "miasto": "Elbląg",
+   "t": "Galeria EL w Elblągu – bilet rodzinny 25 zł",
+   "org": "Centrum Sztuki Galeria EL",
+   "url": "https://galeria-el.pl/cennik/",
+   "kat": "muzeum",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-19",
+     "od": "10:00",
+     "do": "17:00"
+    },
+    {
+     "d": "2026-12-20",
+     "od": "10:00",
+     "do": "17:00"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 25 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 25,
+   "podstawa": "bilet normalny 15 zł; bilet rodzinny 25 zł (maks. 2 dorosłych i dzieci do 18 lat) – rodzina 2+2: 25 zł",
+   "war": "kasa czynna do 30 minut przed zamknięciem",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Galeria sztuki współczesnej w dawnym kościele. Rodzina zwiedza za 25 zł.",
+   "zrd": "2026-12-17",
+   "stala": true,
+   "adres": "ul. Kuśnierska 6, Elbląg"
+  },
+  {
    "id": "poznan-zoo-zima-bilet-rodzinny",
    "woj": "wielkopolskie",
    "wojN": "wielkopolskie",
@@ -1155,6 +1256,38 @@
    "opis": "W sobotę wystawy stałe Muzeum Narodowego w Szczecinie zwiedzisz za darmo.",
    "zrd": "2026-12-16",
    "stala": true,
+   "adres": ""
+  },
+  {
+   "id": "koszalin-filharmonia-familijny-2026-12-20",
+   "woj": "zachodniopomorskie",
+   "wojN": "zachodniopomorskie",
+   "miasto": "Koszalin",
+   "t": "Familijny Park Sztuki: „Dziś nam zima się zaczyna”",
+   "org": "Filharmonia Koszalińska",
+   "url": "https://filharmoniakoszalinska.pl/wydarzenia/",
+   "kat": "teatr",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-20",
+     "od": "12:00",
+     "do": "13:00"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 60,
+   "podstawa": "bilet w II strefie 15 zł (I strefa 20 zł); rodzina 2+2 w II strefie: 4 × 15 zł = 60 zł",
+   "war": "bilety na miejsca w strefach, kupno online albo w kasie",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Rodzinny koncert z orkiestrą filharmonii na początek zimy. Godzina muzyki dla dzieci i dorosłych.",
+   "zrd": "2026-12-17",
+   "stala": false,
    "adres": ""
   }
  ],
@@ -1336,6 +1469,19 @@
     "kat": "muzeum",
     "rodzaj": "niedroga",
     "zrd": "2026-12-16"
+   }
+  ],
+  "warminsko-mazurskie": [
+   {
+    "t": "Galeria EL w Elblągu – bilet rodzinny 25 zł",
+    "miasto": "Elbląg",
+    "org": "Centrum Sztuki Galeria EL",
+    "url": "https://galeria-el.pl/cennik/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 25 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-17"
    }
   ],
   "wielkopolskie": [

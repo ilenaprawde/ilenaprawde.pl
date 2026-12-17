@@ -554,7 +554,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-10",
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "pb95-lubelskie",
@@ -628,7 +628,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-03",
-   "bledy": 25
+   "bledy": 26
   },
   {
    "id": "pb95-lodzkie",
@@ -656,7 +656,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": null,
-   "bledy": 29
+   "bledy": 30
   },
   {
    "id": "pb95-malopolskie",
@@ -701,7 +701,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-14",
-   "bledy": 6
+   "bledy": 7
   },
   {
    "id": "pb95-mazowieckie",
@@ -746,7 +746,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-06",
-   "bledy": 19
+   "bledy": 20
   },
   {
    "id": "pb95-opolskie",
@@ -774,7 +774,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": null,
-   "bledy": 29
+   "bledy": 30
   },
   {
    "id": "pb95-podkarpackie",
@@ -811,7 +811,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-04",
-   "bledy": 23
+   "bledy": 24
   },
   {
    "id": "pb95-podlaskie",
@@ -848,7 +848,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-04",
-   "bledy": 23
+   "bledy": 24
   },
   {
    "id": "pb95-pomorskie",
@@ -1308,7 +1308,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-10",
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "on-lubelskie",
@@ -1377,7 +1377,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": null,
-   "bledy": 29
+   "bledy": 30
   },
   {
    "id": "on-lodzkie",
@@ -1410,7 +1410,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-03",
-   "bledy": 25
+   "bledy": 26
   },
   {
    "id": "on-malopolskie",
@@ -1438,7 +1438,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": null,
-   "bledy": 29
+   "bledy": 30
   },
   {
    "id": "on-mazowieckie",
@@ -1483,7 +1483,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-06",
-   "bledy": 19
+   "bledy": 20
   },
   {
    "id": "on-opolskie",
@@ -1511,7 +1511,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": null,
-   "bledy": 29
+   "bledy": 30
   },
   {
    "id": "on-podkarpackie",
@@ -1564,7 +1564,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-09",
-   "bledy": 13
+   "bledy": 14
   },
   {
    "id": "on-podlaskie",
@@ -1629,7 +1629,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-16",
-   "bledy": 1
+   "bledy": 2
   },
   {
    "id": "on-pomorskie",
@@ -2069,7 +2069,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-10",
-   "bledy": 11
+   "bledy": 12
   },
   {
    "id": "lpg-lubelskie",
@@ -2138,7 +2138,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": null,
-   "bledy": 29
+   "bledy": 30
   },
   {
    "id": "lpg-lodzkie",
@@ -2203,7 +2203,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-15",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "lpg-malopolskie",
@@ -2231,7 +2231,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": null,
-   "bledy": 29
+   "bledy": 30
   },
   {
    "id": "lpg-mazowieckie",
@@ -2288,7 +2288,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-09",
-   "bledy": 13
+   "bledy": 14
   },
   {
    "id": "lpg-opolskie",
@@ -2316,7 +2316,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": null,
-   "bledy": 29
+   "bledy": 30
   },
   {
    "id": "lpg-podkarpackie",
@@ -2353,7 +2353,7 @@
    ],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-04",
-   "bledy": 23
+   "bledy": 24
   },
   {
    "id": "lpg-podlaskie",
@@ -2381,7 +2381,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": null,
-   "bledy": 29
+   "bledy": 30
   },
   {
    "id": "lpg-pomorskie",
@@ -2568,7 +2568,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": null,
-   "bledy": 29
+   "bledy": 30
   },
   {
    "id": "lpg-wielkopolskie",
@@ -2784,10 +2784,14 @@
     [
      "2026-12-16",
      45.0
+    ],
+    [
+     "2026-12-17",
+     45.0
     ]
    ],
-   "ostatnia_proba": "2026-12-16",
-   "ostatni_ok": "2026-12-16",
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
    "bledy": 0
   },
   {
@@ -2882,10 +2886,14 @@
     [
      "2026-12-16",
      20.0
+    ],
+    [
+     "2026-12-17",
+     20.0
     ]
    ],
-   "ostatnia_proba": "2026-12-16",
-   "ostatni_ok": "2026-12-16",
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
    "bledy": 0
   },
   {
@@ -2976,10 +2984,14 @@
     [
      "2026-12-16",
      31.0
+    ],
+    [
+     "2026-12-17",
+     31.0
     ]
    ],
-   "ostatnia_proba": "2026-12-16",
-   "ostatni_ok": "2026-12-16",
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
    "bledy": 0
   },
   {
@@ -3074,10 +3086,14 @@
     [
      "2026-12-16",
      40.0
+    ],
+    [
+     "2026-12-17",
+     40.0
     ]
    ],
-   "ostatnia_proba": "2026-12-16",
-   "ostatni_ok": "2026-12-16",
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
    "bledy": 0
   },
   {
@@ -3160,11 +3176,15 @@
     [
      "2026-12-16",
      75.0
+    ],
+    [
+     "2026-12-17",
+     75.0
     ]
    ],
-   "ostatnia_proba": "2026-12-16",
-   "ostatni_ok": "2026-12-16",
-   "bledy": 1
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
   },
   {
    "id": "redbull",
@@ -3258,10 +3278,14 @@
     [
      "2026-12-16",
      30.0
+    ],
+    [
+     "2026-12-17",
+     30.0
     ]
    ],
-   "ostatnia_proba": "2026-12-16",
-   "ostatni_ok": "2026-12-16",
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
    "bledy": 0
   },
   {
@@ -3949,7 +3973,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "155007"
+   ]
   },
   {
    "id": "kawa-kapsulki",
@@ -3972,7 +3999,10 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": null,
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "152826"
+   ]
   },
   {
    "id": "kawa-mielona",
@@ -4000,7 +4030,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "691"
+   ]
   },
   {
    "id": "persil-kapsulki",
@@ -4028,7 +4061,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "148014"
+   ]
   },
   {
    "id": "persil-proszek",
@@ -4056,7 +4092,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "148005"
+   ]
   },
   {
    "id": "brokul-swiezy",
@@ -4084,7 +4123,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "4042"
+   ]
   },
   {
    "id": "brokul-mrozony",
@@ -4112,7 +4154,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "2654"
+   ]
   },
   {
    "id": "wigilia-mi",
@@ -4139,7 +4184,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "146985"
+   ]
   },
   {
    "id": "wigilia-ko",
@@ -4166,7 +4214,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "96847"
+   ]
   },
   {
    "id": "wigilia-sl",
@@ -4193,7 +4244,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "46641"
+   ]
   },
   {
    "id": "wigilia-sm",
@@ -4220,7 +4274,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "135882"
+   ]
   },
   {
    "id": "wigilia-ps",
@@ -4247,7 +4304,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "149952"
+   ]
   },
   {
    "id": "wigilia-mo",
@@ -4274,7 +4334,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "47323"
+   ]
   },
   {
    "id": "wigilia-or",
@@ -4301,7 +4364,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "5356"
+   ]
   },
   {
    "id": "wigilia-ro",
@@ -4328,7 +4394,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "80247"
+   ]
   },
   {
    "id": "wigilia-gr",
@@ -4355,7 +4424,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "80209"
+   ]
   },
   {
    "id": "docieplenie-materialy",
@@ -4566,6 +4638,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "81511"
+   ],
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
@@ -4657,6 +4732,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "2154"
+   ],
    "opak": {
     "ilosc": 0.2,
     "j": "kg",
@@ -4748,6 +4826,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "3267"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -4839,6 +4920,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "122761"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "szt.",
@@ -4929,6 +5013,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "11463"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -5019,6 +5106,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "132601"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -5109,6 +5199,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "802"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -5200,6 +5293,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "139567"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -5290,6 +5386,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "106893"
+   ],
    "opak": {
     "ilosc": 0.184,
     "j": "kg",
@@ -5381,6 +5480,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "132948"
+   ],
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
@@ -5472,6 +5574,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "142522"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -5563,6 +5668,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "129555"
+   ],
    "opak": {
     "ilosc": 0.33,
     "j": "kg",
@@ -5654,6 +5762,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "142601"
+   ],
    "opak": {
     "ilosc": 0.25,
     "j": "kg",
@@ -5745,6 +5856,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "84575"
+   ],
    "opak": {
     "ilosc": 0.2,
     "j": "kg",
@@ -5836,6 +5950,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "7719"
+   ],
    "opak": {
     "ilosc": 0.12,
     "j": "kg",
@@ -5927,6 +6044,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "95701"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -6018,6 +6138,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "4094"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -6109,6 +6232,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "3429"
+   ],
    "opak": {
     "ilosc": 0.6,
     "j": "kg",
@@ -6200,6 +6326,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "106605"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -6291,6 +6420,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "4030"
+   ],
    "opak": {
     "ilosc": 0.75,
     "j": "kg",
@@ -6382,6 +6514,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "798"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -6473,6 +6608,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "792"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -6563,6 +6701,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "127629"
+   ],
    "opak": {
     "ilosc": 0.9,
     "j": "l",
@@ -6654,6 +6795,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "2128"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "szt.",
@@ -6773,7 +6917,10 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
-   "bledy": 0
+   "bledy": 0,
+   "fr": [
+    "3517"
+   ]
   },
   {
    "id": "chleb-zytni",
@@ -6855,6 +7002,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "81565"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -6942,6 +7092,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "104069"
+   ],
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
@@ -7029,6 +7182,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "81501"
+   ],
    "opak": {
     "ilosc": 0.25,
     "j": "kg",
@@ -7116,6 +7272,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "81499"
+   ],
    "opak": {
     "ilosc": 0.3,
     "j": "kg",
@@ -7203,6 +7362,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "3265"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -7290,6 +7452,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "13747"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -7377,6 +7542,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "135805"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -7464,6 +7632,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "1276"
+   ],
    "opak": {
     "ilosc": 0.2,
     "j": "kg",
@@ -7551,6 +7722,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "5497"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -7638,6 +7812,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "13736"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -7725,6 +7902,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "1266"
+   ],
    "opak": {
     "ilosc": 0.2,
     "j": "kg",
@@ -7812,6 +7992,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "8896"
+   ],
    "opak": {
     "ilosc": 0.2,
     "j": "kg",
@@ -7898,6 +8081,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "144122"
+   ],
    "opak": {
     "ilosc": 0.3,
     "j": "kg",
@@ -7985,6 +8171,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "45811"
+   ],
    "opak": {
     "ilosc": 0.33,
     "j": "l",
@@ -8072,6 +8261,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "103977"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -8159,6 +8351,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "142821"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -8246,6 +8441,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "8546"
+   ],
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
@@ -8332,6 +8530,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "3380"
+   ],
    "opak": {
     "ilosc": 0.63,
     "j": "kg",
@@ -8418,6 +8619,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "5521"
+   ],
    "opak": {
     "ilosc": 0.6,
     "j": "kg",
@@ -8505,6 +8709,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "132943"
+   ],
    "opak": {
     "ilosc": 0.55,
     "j": "kg",
@@ -8592,6 +8799,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "127033"
+   ],
    "opak": {
     "ilosc": 0.6,
     "j": "kg",
@@ -8679,6 +8889,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "91129"
+   ],
    "opak": {
     "ilosc": 0.1,
     "j": "kg",
@@ -8766,6 +8979,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "151357"
+   ],
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
@@ -8853,6 +9069,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "133700"
+   ],
    "opak": {
     "ilosc": 0.095,
     "j": "kg",
@@ -8940,6 +9159,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "1458"
+   ],
    "opak": {
     "ilosc": 0.155,
     "j": "kg",
@@ -9027,6 +9249,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "152019"
+   ],
    "opak": {
     "ilosc": 0.1,
     "j": "kg",
@@ -9114,6 +9339,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "40510"
+   ],
    "opak": {
     "ilosc": 0.1,
     "j": "kg",
@@ -9201,6 +9429,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "8205"
+   ],
    "opak": {
     "ilosc": 0.17,
     "j": "kg",
@@ -9287,6 +9518,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "5527"
+   ],
    "opak": {
     "ilosc": 0.1,
     "j": "kg",
@@ -9374,6 +9608,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "104091"
+   ],
    "opak": {
     "ilosc": 0.17,
     "j": "kg",
@@ -9460,6 +9697,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "144919"
+   ],
    "opak": {
     "ilosc": 0.11,
     "j": "kg",
@@ -9519,6 +9759,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-10",
    "bledy": 8,
+   "fr": [
+    "141215"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -9574,6 +9817,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "99383"
+   ],
    "opak": {
     "ilosc": 0.8,
     "j": "kg",
@@ -9637,6 +9883,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-11",
    "bledy": 7,
+   "fr": [
+    "141207"
+   ],
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
@@ -9724,6 +9973,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "45979"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -9811,6 +10063,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "3414"
+   ],
    "opak": {
     "ilosc": 0.6,
     "j": "kg",
@@ -9898,6 +10153,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "4041"
+   ],
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
@@ -9977,6 +10235,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-15",
    "bledy": 2,
+   "fr": [
+    "4001"
+   ],
    "opak": {
     "ilosc": 0.6,
     "j": "kg",
@@ -10064,6 +10325,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "12076"
+   ],
    "opak": {
     "ilosc": 0.6,
     "j": "kg",
@@ -10150,6 +10414,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "4072"
+   ],
    "opak": {
     "ilosc": 2.4,
     "j": "kg",
@@ -10237,6 +10504,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "144773"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "szt.",
@@ -10324,6 +10594,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "3497"
+   ],
    "opak": {
     "ilosc": 0.3,
     "j": "kg",
@@ -10411,6 +10684,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "3433"
+   ],
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
@@ -10497,6 +10773,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "124077"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -10584,6 +10863,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "12041"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -10670,6 +10952,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "11569"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -10756,6 +11041,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "41339"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -10843,6 +11131,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "1161"
+   ],
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
@@ -10929,6 +11220,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "136376"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -11015,6 +11309,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "105461"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -11102,6 +11399,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "139568"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -11188,6 +11488,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "10757"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -11274,6 +11577,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "3131"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -11360,6 +11666,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "2540"
+   ],
    "opak": {
     "ilosc": 0.5,
     "j": "l",
@@ -11447,6 +11756,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "2187"
+   ],
    "opak": {
     "ilosc": 0.25,
     "j": "kg",
@@ -11534,6 +11846,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "15412"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "kg",
@@ -11620,6 +11935,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "140186"
+   ],
    "opak": {
     "ilosc": 0.2,
     "j": "kg",
@@ -11706,6 +12024,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "40152"
+   ],
    "opak": {
     "ilosc": 0.5,
     "j": "kg",
@@ -11792,6 +12113,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "9862"
+   ],
    "opak": {
     "ilosc": 0.02,
     "j": "kg",
@@ -11878,6 +12202,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "1092"
+   ],
    "opak": {
     "ilosc": 0.48,
     "j": "kg",
@@ -11964,6 +12291,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "2503"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "l",
@@ -12050,6 +12380,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "2810"
+   ],
    "opak": {
     "ilosc": 0.185,
     "j": "kg",
@@ -12136,6 +12469,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "144581"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -12222,6 +12558,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "67942"
+   ],
    "opak": {
     "ilosc": 0.06,
     "j": "kg",
@@ -12308,6 +12647,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "470"
+   ],
    "opak": {
     "ilosc": 0.007,
     "j": "kg",
@@ -12395,6 +12737,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "126347"
+   ],
    "opak": {
     "ilosc": 0.09,
     "j": "kg",
@@ -12482,6 +12827,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "150507"
+   ],
    "opak": {
     "ilosc": 0.09,
     "j": "kg",
@@ -12569,6 +12917,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "6326"
+   ],
    "opak": {
     "ilosc": 0.18,
     "j": "kg",
@@ -12640,6 +12991,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-13",
    "bledy": 0,
+   "fr": [
+    "3062"
+   ],
    "opak": {
     "ilosc": 0.135,
     "j": "kg",
@@ -12727,6 +13081,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "144364"
+   ],
    "opak": {
     "ilosc": 0.15,
     "j": "kg",
@@ -12814,6 +13171,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "84695"
+   ],
    "opak": {
     "ilosc": 0.04,
     "j": "kg",
@@ -12901,6 +13261,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "41346"
+   ],
    "opak": {
     "ilosc": 0.09,
     "j": "kg",
@@ -12988,6 +13351,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "84631"
+   ],
    "opak": {
     "ilosc": 0.039,
     "j": "kg",
@@ -13075,6 +13441,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "154032"
+   ],
    "opak": {
     "ilosc": 1.5,
     "j": "l",
@@ -13162,6 +13531,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "4208"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -13249,6 +13621,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "322"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -13336,6 +13711,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "154586"
+   ],
    "opak": {
     "ilosc": 9.0,
     "j": "l",
@@ -13423,6 +13801,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "141946"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -13473,6 +13854,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "120907"
+   ],
    "opak": {
     "ilosc": 0.2,
     "j": "kg",
@@ -13559,6 +13943,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "700"
+   ],
    "opak": {
     "ilosc": 0.2,
     "j": "kg",
@@ -13645,6 +14032,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "8"
+   ],
    "opak": {
     "ilosc": 0.25,
     "j": "kg",
@@ -13715,6 +14105,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-13",
    "bledy": 0,
+   "fr": [
+    "149244"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "kg",
@@ -13801,6 +14194,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "98071"
+   ],
    "opak": {
     "ilosc": 0.035,
     "j": "kg",
@@ -13887,6 +14283,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "291"
+   ],
    "opak": {
     "ilosc": 0.15,
     "j": "kg",
@@ -13974,6 +14373,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "33881"
+   ],
    "opak": {
     "ilosc": 0.45,
     "j": "kg",
@@ -14061,6 +14463,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "39581"
+   ],
    "opak": {
     "ilosc": 0.45,
     "j": "kg",
@@ -14148,6 +14553,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "599"
+   ],
    "opak": {
     "ilosc": 0.45,
     "j": "kg",
@@ -14235,6 +14643,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "2661"
+   ],
    "opak": {
     "ilosc": 0.45,
     "j": "kg",
@@ -14321,6 +14732,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "33631"
+   ],
    "opak": {
     "ilosc": 0.41,
     "j": "kg",
@@ -14407,6 +14821,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "3349"
+   ],
    "opak": {
     "ilosc": 0.3,
     "j": "kg",
@@ -14493,6 +14910,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "2667"
+   ],
    "opak": {
     "ilosc": 0.45,
     "j": "kg",
@@ -14579,6 +14999,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "141614"
+   ],
    "opak": {
     "ilosc": 1.1,
     "j": "kg",
@@ -14665,6 +15088,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "143846"
+   ],
    "opak": {
     "ilosc": 4.55,
     "j": "kg",
@@ -14751,6 +15177,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "143115"
+   ],
    "opak": {
     "ilosc": 1.1,
     "j": "l",
@@ -14837,6 +15266,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "148177"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "szt.",
@@ -14923,6 +15355,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "141053"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -15009,6 +15444,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "273"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -15095,6 +15533,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "48547"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "l",
@@ -15181,6 +15622,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "3558"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "szt.",
@@ -15268,6 +15712,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "80515"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "szt.",
@@ -15354,6 +15801,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "142334"
+   ],
    "opak": {
     "ilosc": 0.075,
     "j": "l",
@@ -15440,6 +15890,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "142797"
+   ],
    "opak": {
     "ilosc": 0.075,
     "j": "l",
@@ -15526,6 +15979,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "137799"
+   ],
    "opak": {
     "ilosc": 0.9,
     "j": "l",
@@ -15612,6 +16068,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "102965"
+   ],
    "opak": {
     "ilosc": 0.4,
     "j": "l",
@@ -15698,6 +16157,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "130593"
+   ],
    "opak": {
     "ilosc": 0.75,
     "j": "l",
@@ -15784,6 +16246,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "105575"
+   ],
    "opak": {
     "ilosc": 0.15,
     "j": "l",
@@ -15870,6 +16335,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "1116"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "szt.",
@@ -15956,6 +16424,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "131642"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "szt.",
@@ -16043,6 +16514,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "131075"
+   ],
    "opak": {
     "ilosc": 1.0,
     "j": "szt.",
@@ -16130,6 +16604,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "145183"
+   ],
    "opak": {
     "ilosc": 28.0,
     "j": "szt.",
@@ -16217,6 +16694,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "156548"
+   ],
    "opak": {
     "ilosc": 60.0,
     "j": "szt.",
@@ -16304,6 +16784,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "4500"
+   ],
    "opak": {
     "ilosc": 0.8,
     "j": "kg",
@@ -16391,6 +16874,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "138358"
+   ],
    "opak": {
     "ilosc": 0.65,
     "j": "kg",
@@ -16478,6 +16964,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "2831"
+   ],
    "opak": {
     "ilosc": 0.23,
     "j": "kg",
@@ -16564,6 +17053,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "3111"
+   ],
    "opak": {
     "ilosc": 2.7,
     "j": "kg",
@@ -16650,6 +17142,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "130661"
+   ],
    "opak": {
     "ilosc": 0.8,
     "j": "kg",
@@ -16737,6 +17232,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "132624"
+   ],
    "opak": {
     "ilosc": 0.34,
     "j": "kg",
@@ -16824,6 +17322,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "8499"
+   ],
    "opak": {
     "ilosc": 0.085,
     "j": "kg",
@@ -16910,6 +17411,9 @@
    "ostatnia_proba": "2026-12-17",
    "ostatni_ok": "2026-12-17",
    "bledy": 0,
+   "fr": [
+    "8721"
+   ],
    "opak": {
     "ilosc": 5.0,
     "j": "l",
