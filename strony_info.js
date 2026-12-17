@@ -85,6 +85,7 @@ ${grupy.map(g => `<h3 class="jl-cz">${esc(g[0].toUpperCase() + g.slice(1))}</h3>
 ${Z.filter(z => ([...z.czest][0] || 'ręcznie') === g).map(pozZr).join('\n')}
 </ul>`).join('\n')}
 <p class="small">Lista powstaje sama z ustawień automatów (${auto.length} cen sprawdzanych automatem). Ceny paliw to średnia w Polsce, prąd – taryfa z opłatą za dystrybucję.</p>
+<p>Ceny sklepów i paliw pokazujemy tylko z nazwą źródła i nie dajemy ich do pobrania. Do pobrania są tylko nasze wyliczenia – <a href="${baza}/indeks/">Indeks</a>.</p>
 ${sklepyHist(CD)}
 <h2 id="sprawdzone">Ostatnio sprawdzone ceny</h2>
 ${ost ? `<p>Najnowszy odczyt: ${dluga(ost)}. Zmiany cen tydzień do tygodnia – <a href="${baza}/ceny/">Ceny dziś</a>.</p>` : ''}

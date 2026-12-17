@@ -1747,8 +1747,16 @@ zapisz('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(([u, d]) => `<url><loc>${u}</loc><lastmod>${d}</lastmod>${wideoPo[u] || ''}</url>`).join('\n')}
 </urlset>
 `);
+// N340b: pliki techniczne z SUROWYMI cenami sklepów i paliw (Frisco.pl, delio, autocentrum.pl…) nie są zbiorem danych do pobierania –
+// ceny pokazujemy tylko na stronach z nazwą źródła (N330). Strony mają ceny w HTML z budowy; JS-em z /dane/ceny_historia/ wczytuje się tylko wykres.
+// NIE blokujemy /dane/indeks/*.csv|.json (nasze wyliczenia, CC BY 4.0, Dataset w JSON-LD) – tylko pełne dane strony indeksu (*-strona.json, z cenami źródeł).
 zapisz('robots.txt', `User-agent: *
 Allow: /
+Disallow: /dane/ceny_historia/
+Disallow: /dane/ceny_dzis.json
+Disallow: /dane/koszyk_ceny.json
+Disallow: /dane/tydzien/
+Disallow: /dane/indeks/*-strona.json
 
 Sitemap: ${ORIGIN}/sitemap.xml
 `);

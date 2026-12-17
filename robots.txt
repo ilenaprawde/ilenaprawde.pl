@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /dane/ceny_historia/
+Disallow: /dane/ceny_dzis.json
+Disallow: /dane/koszyk_ceny.json
+Disallow: /dane/tydzien/
+Disallow: /dane/indeks/*-strona.json
 
 Sitemap: https://ilenaprawde.pl/sitemap.xml
