@@ -47,13 +47,24 @@ function zrodla(CD) {
 }
 
 // N288: kolejne sklepy w koszyku (te same produkty co we Frisco.pl) – na razie tylko historia cen; jedna linijka na /jak-liczymy/
+// N342: apteki internetowe (te same leki bez recepty w 2 aptekach) – osobne zdanie, też tylko historia
 function sklepyHist(CD) {
-  const S = (CD.sklepy_historia || []).filter(s => s.produkty > 0);
-  if (!S.length) return '';
+  const W = (CD.sklepy_historia || []).filter(s => s.produkty > 0);
+  if (!W.length) return '';
   const lst = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' i ' + a[a.length - 1] : a[0];
-  const od = S.map(s => s.od).sort()[0];
-  const prod = n => n + ' ' + (n === 1 ? 'produkt' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'produkty' : 'produktów');
-  return `<p class="small">Od ${dmy(od)} automat zapisuje codziennie także ceny tych samych produktów ${S.length > 1 ? 'w sklepach' : 'w sklepie'} ${lst(S.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.nazwa)}</a> (${prod(s.produkty)})`))}. Na razie tylko do historii – porównanie sklepów pokażemy po kilku miesiącach.</p>`;
+  const odm = (n, a, b, c) => n + ' ' + (n === 1 ? a : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? b : c);
+  const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.nazwa)}</a>`;
+  const S = W.filter(s => s.rodzaj !== 'apteka'), A = W.filter(s => s.rodzaj === 'apteka');
+  let h = '';
+  if (S.length) {
+    const od = S.map(s => s.od).sort()[0];
+    h += `<p class="small">Od ${dmy(od)} automat zapisuje codziennie także ceny tych samych produktów ${S.length > 1 ? 'w sklepach' : 'w sklepie'} ${lst(S.map(s => `${link(s)} (${odm(s.produkty, 'produkt', 'produkty', 'produktów')})`))}. Na razie tylko do historii – porównanie sklepów pokażemy po kilku miesiącach.</p>`;
+  }
+  if (A.length) {
+    const od = A.map(s => s.od).sort()[0], n = Math.min(...A.map(s => s.produkty));
+    h += `<p class="small">Od ${dmy(od)} automat zapisuje codziennie ceny ${odm(n, 'leku', 'leków', 'leków')} bez recepty – to samo opakowanie ${A.length > 1 ? 'w aptekach internetowych' : 'w aptece internetowej'} ${lst(A.map(link))}. Na razie tylko do historii. Podajemy tylko ceny, nie porady.</p>`;
+  }
+  return h;
 }
 
 function jakLiczymy({ I, CD, poprawki, baza = '' }) {

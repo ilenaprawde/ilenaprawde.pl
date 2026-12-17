@@ -61,7 +61,24 @@
    "nazwa": "delio",
    "url": "https://delio.com.pl",
    "produkty": 50,
-   "od": "2026-12-03"
+   "od": "2026-12-03",
+   "rodzaj": "sklep"
+  },
+  {
+   "sklep": "gemini",
+   "nazwa": "Gemini",
+   "url": "https://gemini.pl",
+   "produkty": 30,
+   "od": "2026-12-18",
+   "rodzaj": "apteka"
+  },
+  {
+   "sklep": "wapteka",
+   "nazwa": "Wapteka.pl",
+   "url": "https://www.wapteka.pl",
+   "produkty": 30,
+   "od": "2026-12-18",
+   "rodzaj": "apteka"
   }
  ],
  "pozycje": [
@@ -3996,9 +4013,14 @@
    },
    "co": "co tydzień (poniedziałek)",
    "url": "https://www.frisco.pl",
-   "odczyty": [],
-   "ostatnia_proba": "2026-12-15",
-   "ostatni_ok": null,
+   "odczyty": [
+    [
+     "2026-12-17",
+     24.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
    "bledy": 0,
    "fr": [
     "152826"
@@ -6832,6 +6854,46 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
+   "bledy": 0
+  },
+  {
+   "id": "gaz-abonament-kuchenka",
+   "nazwa": "Gaz – opłata abonamentowa myORLEN, grupa W-1.1 (gaz tylko do kuchenki; taryfa dla domów, z VAT)",
+   "krotko": "Abonament za gaz do kuchenki",
+   "r": "m",
+   "ik": "flame",
+   "grupa": "Gaz",
+   "j": "zł/mies.",
+   "zrodlo": "myorlen.pl",
+   "skutek": {
+    "x": 12,
+    "zal": ""
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://myorlen.pl/dla-domu/taryfa-gazu",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0
+  },
+  {
+   "id": "gaz-abonament-ogrzewanie",
+   "nazwa": "Gaz – opłata abonamentowa myORLEN, grupa W-3.6 (ogrzewanie domu gazem; taryfa dla domów, z VAT)",
+   "krotko": "Abonament za gaz do ogrzewania",
+   "r": "m",
+   "ik": "flame",
+   "grupa": "Gaz",
+   "j": "zł/mies.",
+   "zrodlo": "myorlen.pl",
+   "skutek": {
+    "x": 12,
+    "zal": ""
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://myorlen.pl/dla-domu/taryfa-gazu",
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
    "bledy": 0
   },
   {
