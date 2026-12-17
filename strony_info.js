@@ -139,7 +139,7 @@ function skadLiczby(baza = '', R) {
 <h2 id="hskad">Skąd mamy liczby?</h2>
 <p>Każda kwota na ilenaprawde.pl ma źródło i datę. Ceny bierzemy ze stron sklepów, firm i urzędów oraz z porównywarek cen, a nie z ogłoszeń czy forów.</p>
 <ul class="jl-lista">
-<li><b>Większość cen sprawdza automat</b> – codziennie, co tydzień albo raz w miesiącu. Nową cenę w kalkulatorze wpisuje dopiero wtedy, gdy ${dwa} dadzą ten sam wynik. Jeśli cena zmieni się o ponad ${R.zmiana_max_proc}%, automat jej nie wpisze, dopóki jej nie sprawdzimy. Pozostałe ceny sprawdzamy ręcznie – pod wynikiem każdego kalkulatora jest napisane, jak.</li>
+<li><b>Większość cen sprawdza automat</b> – codziennie, co tydzień albo raz w miesiącu. Nową cenę w kalkulatorze wpisuje dopiero wtedy, gdy ${dwa} dadzą ten sam wynik. Jeśli cena zmieni się o ponad ${R.zmiana_max_proc}%, automat sprawdza ją jeszcze raz następnego dnia i wpisuje dopiero wtedy, gdy w oba dni jest taka sama. Pozostałe ceny sprawdzamy ręcznie – pod wynikiem każdego kalkulatora jest napisane, jak.</li>
 <li><b>Liczymy jednym wzorem.</b> Kalkulator, film i obrazek do udostępnienia liczą tak samo, więc przy tych samych liczbach kwota wszędzie się zgadza. Film pokazuje ceny z dnia nagrania.</li>
 <li><b>Pokazujemy założenia.</b> Pod każdym wynikiem jest napisane, na jakim przykładzie liczymy, a przy zakupach z listy – co obejmuje kwota, a czego nie.</li>
 <li><b>Poprawki są jawne.</b> Każdą zmianę wzoru albo stałej liczby zapisujemy na stronie „Jak liczymy” z datą i powodem – <a href="${baza}/jak-liczymy/#poprawki">poprawki</a>.</li>
