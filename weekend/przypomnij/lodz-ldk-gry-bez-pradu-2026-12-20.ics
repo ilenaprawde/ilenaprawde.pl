@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-ldk-gry-bez-pradu-2026-12-20@ilenaprawde.pl
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Warsaw:20261220T090000
+DTEND;TZID=Europe/Warsaw:20261220T190000
+SUMMARY:Spotkanie miłośników gier planszowych w Łódzkim Domu Kultury
+LOCATION:Łódź
+DESCRIPTION:0 zł wstęp wolny. Cały dzień gier bez prądu – planszó
+ wki i gry bitewne\, można przyjść na godzinę albo dwie. Warunki: bra
+ k Sprawdź u organizatora: https://ldk.lodz.pl/wydarzenia/spotkanie-milo
+ snikow-gier-bez-pradu-vanguard-2/
+URL:https://ldk.lodz.pl/wydarzenia/spotkanie-milosnikow-gier-bez-pradu-va
+ nguard-2/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Spotkanie miłośników gier planszowych w Łódzkim Domu Kul
+ tury
+END:VALARM
+END:VEVENT
+END:VCALENDAR

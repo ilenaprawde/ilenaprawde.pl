@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:belchatow-mck-koledowanie-2026-12-19@ilenaprawde.pl
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T170000
+DTEND;TZID=Europe/Warsaw:20261219T190000
+SUMMARY:Świąteczne kolędowanie z orkiestrą i przyjaciółmi
+LOCATION:Bełchatów
+DESCRIPTION:0 zł wstęp wolny. Kolędy i pastorałki z miejską orkiestr
+ ą dętą i chórem dziecięcym. Dobre na rodzinne popołudnie. Warunki:
+  liczba miejsc ograniczona Sprawdź u organizatora: https://www.mckbelch
+ atow.pl/wydarzenia/24055\,zapraszamy-na-swiateczne-koledowanie-z-orkiest
+ ra-i-przyjaciolmi
+URL:https://www.mckbelchatow.pl/wydarzenia/24055,zapraszamy-na-swiateczne
+ -koledowanie-z-orkiestra-i-przyjaciolmi
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Świąteczne kolędowanie z orkiestrą i przyjaciółmi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

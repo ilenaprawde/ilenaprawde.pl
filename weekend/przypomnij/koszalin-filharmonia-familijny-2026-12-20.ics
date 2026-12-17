@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:koszalin-filharmonia-familijny-2026-12-20@ilenaprawde.pl
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Warsaw:20261220T120000
+DTEND;TZID=Europe/Warsaw:20261220T130000
+SUMMARY:Familijny Park Sztuki: „Dziś nam zima się zaczyna”
+LOCATION:Koszalin
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 60 zł. Rodzinny koncert z o
+ rkiestrą filharmonii na początek zimy. Godzina muzyki dla dzieci i dor
+ osłych. Warunki: bilety na miejsca w strefach\, kupno online albo w kas
+ ie Sprawdź u organizatora: https://filharmoniakoszalinska.pl/wydarzenia
+ /
+URL:https://filharmoniakoszalinska.pl/wydarzenia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Familijny Park Sztuki: „Dziś nam zima się zaczyna”
+END:VALARM
+END:VEVENT
+END:VCALENDAR
