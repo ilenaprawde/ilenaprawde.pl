@@ -80,7 +80,7 @@ b.disabled=true;m.className='pmsg';m.textContent='Wysyłam…';
 fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rodzaj:'blad',tekst:x.slice(0,500),id:f.getAttribute('data-id'),strona:location.origin+location.pathname,www:document.getElementById('wzgl').value,ms:Date.now()-t0})})
 .then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Sprawdzimy te liczby.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)t.value='';b.disabled=false})
 .catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>
- <div class="akcje"><span class="udo"><button type="button" class="obr" id="share"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg><span>Udostępnij</span></button><button type="button" class="zap-obr" id="share-zap">Zapisz obrazek w telefonie</button></span><a class="dorank" href="/ceny/paliwa/#c-pb95">Zobacz zmiany cen</a><div class="msg" id="msg" role="status"></div></div>
+ <div class="akcje"><span class="udo"><button type="button" class="obr" id="share"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg><span>Udostępnij</span></button><button type="button" class="zap-obr" id="share-zap">Zapisz obrazek w telefonie</button></span><a class="dorank" href="/ceny/paliwa/#c-on">Zobacz zmiany cen</a><div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -139,10 +139,10 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=dd17dd93"></script>
+<script src="/dane.js?v=017207ef"></script>
 <script src="/nowy.js?v=31a3d177"></script>
 <script src="/obrazek.js?v=40470d51"></script>
-<script src="/app.js?v=0c3c917e"></script>
+<script src="/app.js?v=d5894257"></script>
 <script src="/ulubione.js?v=a90cac22"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;
 function ok(){var s=b.textContent;b.textContent='Skopiowano ✓';setTimeout(function(){b.textContent=s},2500)}

@@ -125,6 +125,37 @@ function dzialGrupy(g, P) {
 }
 const urlPoz = (p, baza = '') => `${baza}/ceny/${p.dz || 'zywnosc'}/#c-${p.id}`;
 
+// ---------- N343b: JEDNO zachowanie „nazwa produktu → historia ceny” ----------
+// Link /ceny/<dział>/#c-<id> → strona działu sama rozwija grupę i „Historię ceny” (HASH_JS niżej, duży wykres N340) i przewija do ceny.
+// Link TYLKO dla ceny, którą naprawdę śledzimy: średnia krajowa / produkt z działem i ≥ 2 odczytami (jest co pokazać w historii). Inaczej zwykły tekst.
+const maHistorie = p => !!p && !p.woj && !!p.dz && (p.odc || []).length >= 2;
+// html = już bezpieczny HTML (nazwa po esc); kl = klasa linku
+const linkHistorii = (p, baza, html, kl = 'cz-hl') => maHistorie(p) ? `<a class="${kl}" href="${urlPoz(p, baza)}">${html}</a>` : html;
+// mały link „historia ceny →” (tabele, karta kategorii) – pusty, gdy ceny nie śledzimy
+const malyHistorii = (p, baza, tekst = 'historia ceny →') => maHistorie(p) ? `<a class="cz-hm" href="${urlPoz(p, baza)}">${tekst}</a>` : '';
+// wygląd linków (inline – proba.css bez zmian, żeby archiwalne wydania /tydzien/ i /indeks/ zostały bajt w bajt): nazwa podkreślona, mały link pogrubiony
+const HL_CSS = 'a.cz-hl,.ix-tab th[scope=row] a.cz-hl{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.cz-hm,.ix-tab th[scope=row] a.ix-pl{font-size:14px;font-weight:700;white-space:nowrap}';
+const zeStylem = html => /class="cz-h[lm]"/.test(html) ? html + `<style>${HL_CSS}</style>` : html;
+const mapaHistorii = P => { const M = new Map(); P.forEach(p => { if (maHistorie(p)) M.set(p.id, p); }); return M; };
+// pole kalkulatora (obiekt z dane.js), z którego pozycja /ceny/ bierze cenę – ta sama logika co zDane (wspólne stałe @PRAD, @PALIWO, @WIGC)
+function polePozycji(I, kalk, pole) {
+  if (!kalk) return null;
+  if (WSPOLNE[kalk]) { const x = I[WSPOLNE[kalk][0]]; return x && pole && x[pole] && x[pole].v != null ? x[pole] : x || null; }
+  const c = I.KALK.find(k => k.id === kalk); return (c && c.in.find(f => f.id === pole)) || null;
+}
+// klucze historii w tabelach kalkulatora („Co jest w cenie?”, „Ceny w przykładzie”): 'fr:<id produktu w sklepie>' albo '<kalk>:<pole>' (także '@WIGC:mi').
+// Dopasowanie po kluczu: produkt sklepu = pole fr pozycji (eksport fabryki: jedna pozycja = jeden produkt), pole = TEN SAM obiekt pola co pozycja.
+// Zwraca { url(klucz) → adres|null, mapa(klucze) → {klucz: adres} }.
+function historiaKluczy(I, P, baza = '') {
+  const M = [...mapaHistorii(P).values()], fr = new Map(), pola = new Map();
+  M.forEach(p => { (p.fr || []).forEach(x => { if (!fr.has(x)) fr.set(x, p); }); const o = polePozycji(I, p.kalk, p.pole); if (o && !pola.has(o)) pola.set(o, p); });
+  const poz = k => { if (!k) return null; const i = k.indexOf(':'); if (i < 0) return null;
+    if (k.slice(0, i) === 'fr') return fr.get(k.slice(i + 1)) || null;
+    const o = polePozycji(I, k.slice(0, i), k.slice(i + 1)); return (o && pola.get(o)) || null; };
+  const url = k => { const p = poz(k); return p ? urlPoz(p, baza) : null; };
+  return { poz, url, mapa: K => { const o = {}; K.forEach(k => { const u = url(k); if (u) o[k] = u; }); return o; } };
+}
+
 function pozycje(I, D, SPR, dzis) {
   const uwagi = [];
   const P = (D && D.pozycje || []).map(p => {
@@ -173,7 +204,7 @@ const top = (P, n = 5) => P.filter(p => !p.woj && p.skutek && maSkutek(p.tydzien
 
 // kalkulatory, których cena zmieniła się w ostatnich 30 dniach: id kalkulatora → id pozycji na /ceny/
 function kalkZmiany(I, P, dzis) {
-  const out = {}, gr = dodajDni(dzis, -30);
+  const out = {}, kand = {}, gr = dodajDni(dzis, -30);
   P.filter(p => !p.woj && p.zmiana && p.od >= gr).forEach(p => {   // N285: link z kalkulatora prowadzi do średniej krajowej
     const ids = new Set();
     const w = WSPOLNE[p.wspolne] || WSPOLNE[p.kalk];   // wspólna stała (prąd, paliwo) – wszystkie kalkulatory, które jej używają
@@ -181,8 +212,10 @@ function kalkZmiany(I, P, dzis) {
     if (p.kalk && !WSPOLNE[p.kalk]) ids.add(p.kalk);
     if (p.skutek && p.skutek.k) ids.add(p.skutek.k);
     if (p.link && !p.link.startsWith('/')) ids.add(p.link);
-    ids.forEach(id => { if (!out[id]) out[id] = p.id; });
+    ids.forEach(id => { (kand[id] = kand[id] || []).push(p); });
   });
+  // N343b: kilka zmienionych cen jednego kalkulatora → ta z największym skutkiem w zł (ta sama kolejność co karta kategorii), potem najnowsza zmiana
+  Object.entries(kand).forEach(([id, L]) => { out[id] = L.slice().sort((a, b) => Math.abs(b.zmiana.zl || 0) - Math.abs(a.zmiana.zl || 0) || Math.abs(b.zmiana.pr) - Math.abs(a.zmiana.pr) || (b.od || '').localeCompare(a.od || ''))[0].id; });
   return out;
 }
 
@@ -265,14 +298,19 @@ function mniejWOpak(P, dzis, dni = 30) {
 // „Masło: 180 g zamiast 200 g (od 3.12) – kilogram drożej o 11%: 34,94 zł zamiast 31,45 zł.”
 const zdOpak = g => nbsp(`${g.krotko}: ${opakT(g.po)} zamiast ${opakT(g.przed)} (od ${dm(g.data)})` + (g.pr != null && Math.abs(g.pr) >= 0.05
   ? ` – ${zaJ(g.po) === 'kg' ? 'kilogram' : zaJ(g.po) === 'l' ? 'litr' : 'sztuka'} ${g.pr > 0 ? 'drożej' : 'taniej'} o ${procent(g.pr)}: ${roznica(g.po.cena_za, '').trim()} zamiast ${roznica(g.przed.cena_za, '').trim()}.` : '.'));
-const sekcjaOpak = (L, baza, h = 'hop') => L.length ? `<section class="card cz-op" aria-labelledby="${h}"><h2 id="${h}">Mniej w opakowaniu</h2>
+const zdOpakHtml = (g, baza, H) => { const t = esc(zdOpak(g)), k = esc(nbsp(g.krotko)), p = H && H.get(g.id);
+  return p && t.startsWith(k + ':') ? linkHistorii(p, baza, k) + t.slice(k.length) : t; };
+const sekcjaOpak = (L, baza, h = 'hop', H = null) => L.length ? `<section class="card cz-op" aria-labelledby="${h}"><h2 id="${h}">Mniej w opakowaniu</h2>
 <p class="cz-s">Ten sam produkt, mniejsze opakowanie – to nie jest zmiana ceny na półce, ale za kilogram płacisz więcej.</p>
 <ul class="cz-tl">
-${L.map(g => `<li class="cz-top up">${ikona('package', 'tik cz-ti')}<p>${esc(zdOpak(g))} <a href="${baza}/ceny/${g.dz || 'zywnosc'}/#c-${g.id}">Zobacz →</a></p></li>`).join('\n')}
+${L.map(g => `<li class="cz-top up">${ikona('package', 'tik cz-ti')}<p>${H ? zdOpakHtml(g, baza, H) : `${esc(zdOpak(g))} <a href="${baza}/ceny/${g.dz || 'zywnosc'}/#c-${g.id}">Zobacz →</a>`}</p></li>`).join('\n')}
 </ul></section>` : '';
 
 // zW = N262: wykres 30 dni pod zdaniem (tylko tygodnik – na /ceny/ wykres jest przy pozycji niżej)
-const zdTop = (t, baza, zW) => `<li class="cz-top ${t.gora ? 'up' : 'dn'}">${ikona(t.gora ? 'trending-up' : 'trending-down', 'tik cz-ti')}<p>${esc(t.zd).replace(/(\d[\d \u00a0]*(?:,\d+)?[ \u00a0](?:zł|gr)) (mniej|więcej|taniej|drożej)/, '<b>$1 $2</b>')}${t.link ? ` <a href="${baza}${t.link}">Policz →</a>` : ''}${zW && t.wyk ? wykres(t.wyk, t.gora ? 'up' : 'dn', t.krotko || '', t.j) : ''}</p></li>`;
+// N343b: H = mapa id → pozycja (mapaHistorii) – nazwa na początku zdania prowadzi do historii ceny; bez H (główna, archiwalne tygodniki) – jak dawniej
+const zdNazwa = (t, baza, H) => { const z = esc(t.zd), k = esc(nbsp(t.krotko || '')), p = H && H.get(t.id);
+  return p && k && z.startsWith(k + ' ') ? linkHistorii(p, baza, k) + z.slice(k.length) : z; };
+const zdTop = (t, baza, zW, H) => `<li class="cz-top ${t.gora ? 'up' : 'dn'}">${ikona(t.gora ? 'trending-up' : 'trending-down', 'tik cz-ti')}<p>${zdNazwa(t, baza, H).replace(/(\d[\d \u00a0]*(?:,\d+)?[ \u00a0](?:zł|gr)) (mniej|więcej|taniej|drożej)/, '<b>$1 $2</b>')}${t.link ? ` <a href="${baza}${t.link}">Policz →</a>` : ''}${zW && t.wyk ? wykres(t.wyk, t.gora ? 'up' : 'dn', t.krotko || '', t.j) : ''}</p></li>`;
 
 // N270: przy 70+ cenach – na górze tylko zmiany („W tym tygodniu”), niżej „Wszystkie ceny”: każda grupa zwinięta (nagłówek + ile cen i zmian),
 // w środku najpierw ceny zmienione w ostatnich 30 dniach. Link „#c-<id>” (kalkulator → „Zobacz zmiany cen”) sam rozwija swoją grupę.
@@ -329,8 +367,10 @@ ${notaSklep(w)}${W.length ? wojWybor(W) : ''}<ul class="cz-l">\n${zm.concat(bez)
 </details>`;
 }
 // N343: kotwica #c-<id> (też z „Szukaj ceny”) otwiera grupę i od razu „Historię ceny” z wykresem (N340)
-const HASH_JS = "(function(){function o(){var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h));if(!e)return;var d=e.closest('details'),x=false;if(d&&!d.open){d.open=true;x=true}"
-  + "var hh=e.classList.contains('cz')&&e.querySelector('.cz-h');if(hh&&!hh.open){hh.open=true;x=true}if(x)e.scrollIntoView()}o();addEventListener('hashchange',o)})()";
+// N343b: też klik w link do ceny na TEJ SAMEJ stronie, gdy adres się nie zmienia (ta sama kotwica, historia zwinięta ręcznie) – wspólne dla wszystkich linków #c-<id>
+const HASH_JS = "(function(){function o(h){h=h||location.hash.slice(1);var e=h&&document.getElementById(decodeURIComponent(h));if(!e)return;var d=e.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}"
+  + "var hh=e.classList.contains('cz')&&e.querySelector('.cz-h');if(hh)hh.open=true;e.scrollIntoView()}o();addEventListener('hashchange',function(){o()});"
+  + "document.addEventListener('click',function(v){var a=v.target.closest&&v.target.closest('a[href*=\"#c-\"]');if(!a||a.pathname!==location.pathname||a.hash!==location.hash)return;v.preventDefault();o(a.hash.slice(1))})})()";
 // grupy działu w kolejności z ceny_dzis.json (potem nowe)
 const grupyDzialu = (D, P, grupy) => { const wsz = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g)));
   const G = wsz.filter(g => P.some(p => p.grupa === g && p.dz === D.id));
@@ -368,30 +408,30 @@ function trescCeny(P, grupy, dzis, baza, tygodniki) {
     const podp = `${lCen(L.length)}${zm ? ` · ${lZm(zm)} w 30 dni` : ''}${ak ? ` · ${ak === L.length ? 'wszystkie' : ak} sprawdzone dziś` : ''}${br ? ` · ${br === L.length ? 'brak aktualnych cen' : br + ' bez aktualnej ceny'}` : ''}`;
     return `<li><a class="kat-w" href="${baza}/ceny/${D.id}/">${ikona(D.ik, 'ico')}<span class="kat-t"><span class="kat-n"><b>${esc(D.nazwa)}</b></span><span class="kat-p">${podp}</span></span><span class="kat-ile" aria-hidden="true">›</span></a></li>`; }).filter(Boolean);
   const kotw = {}; P.forEach(p => { kotw['c-' + p.id] = p.dz; kotw['g-' + gid(p.grupa)] = p.dz; });
-  return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">W tym tygodniu</h2>
-${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
+  return zeStylem(`<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">W tym tygodniu</h2>
+${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza, false, mapaHistorii(P))).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
 <p class="cz-tyd"><a href="${baza}/tydzien/${ost ? ost + '/' : ''}">${ikona('calendar', 'tik m')}${ost ? 'Tygodnik: co niedzielę 5 zmian' : `Tygodnik w każdą niedzielę – pierwszy ${dm(TYDZIEN_START)}`} →</a></p>
 </section>
 <section class="card cz-kaf" aria-labelledby="hgr"><h2 id="hgr">Ceny według grup</h2>
 <ul class="kat-lista" style="--wr:${Math.ceil(kafle.length / 2)}">${kafle.join('')}</ul>
 <p class="cz-s cz-kafs">Przy każdej cenie piszemy, kiedy ją sprawdziliśmy. Ceny bez aktualnego odczytu nie wchodzą do zmian tygodnia.</p></section>
-<script>(function(){var K=${JSON.stringify(kotw)},h=location.hash.slice(1);if(h&&K[h])location.replace('${baza}/ceny/'+K[h]+'/#'+h)})()</script>`;
+<script>(function(){var K=${JSON.stringify(kotw)},h=location.hash.slice(1);if(h&&K[h])location.replace('${baza}/ceny/'+K[h]+'/#'+h)})()</script>`);
 }
 
 // /ceny/<dział>/ – zmiany tygodnia w dziale (zdanie ze skutkiem w zł), „Mniej w opakowaniu”, wszystkie ceny z aktualnością i historią
 function trescDzial(D, P, grupy, dzis, baza) {
   const L = P.filter(p => p.dz === D.id), G = grupyDzialu(D, P, grupy), n = L.filter(p => !p.woj).length;
-  const T = top(L, 10), OP = mniejWOpak(L, dzis), otw = G.length === 1 || n <= 30;
+  const T = top(L, 10), OP = mniejWOpak(L, dzis), otw = G.length === 1 || n <= 30, H = mapaHistorii(P);
   const brak = L.filter(p => !p.woj && p.akt && p.akt.st === 'brak').length;
   return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">Zmiany w tym tygodniu</h2>
-${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza)).join('\n')}\n</ol>` : brak === n ? '<p class="pyt">Nie mamy aktualnych odczytów cen w tej grupie – zmian tygodnia nie liczymy. Ostatnie ceny są niżej, z datą odczytu.</p>' : '<p class="pyt">W tym tygodniu ceny w tej grupie się nie zmieniły.</p>'}
+${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza, false, H)).join('\n')}\n</ol>` : brak === n ? '<p class="pyt">Nie mamy aktualnych odczytów cen w tej grupie – zmian tygodnia nie liczymy. Ostatnie ceny są niżej, z datą odczytu.</p>' : '<p class="pyt">W tym tygodniu ceny w tej grupie się nie zmieniły.</p>'}
 ${brak && brak < n ? `<p class="cz-s">Bez aktualnego odczytu: ${lCen(brak)} – takich cen nie liczymy do zmian tygodnia.</p>` : ''}
 </section>
-${sekcjaOpak(OP, baza)}<section class="cz-dz" aria-labelledby="hwsz"><h2 id="hwsz">Wszystkie ceny <span class="cz-dn">${lCen(n)}</span></h2><p class="cz-do">${G.length > 1 && !otw ? 'Dotknij grupy, żeby zobaczyć ceny. ' : ''}Przy każdej cenie: kiedy ją sprawdziliśmy, źródło i zmiany.</p>
+${sekcjaOpak(OP, baza, 'hop', H)}<section class="cz-dz" aria-labelledby="hwsz"><h2 id="hwsz">Wszystkie ceny <span class="cz-dn">${lCen(n)}</span></h2><p class="cz-do">${G.length > 1 && !otw ? 'Dotknij grupy, żeby zobaczyć ceny. ' : ''}Przy każdej cenie: kiedy ją sprawdziliśmy, źródło i zmiany.</p>
 <div class="card cz-dl">
 ${G.map(g => sekcjaGrupy(P, g, dzis, baza, otw)).join('\n')}
 </div></section>
-<style>${CZW_CSS}</style>
+<style>${CZW_CSS}${HL_CSS}</style>
 ${L.some(p => p.woj) ? `<script>${WOJ_JS}</script>` : ''}
 <script>${HASH_JS}</script>`;
 }
@@ -442,16 +482,19 @@ function zrzutJesliBrak(I, P, RANK, dzis) {
   return { nd, plik, nowy: true };
 }
 
-function trescTydzien(Z, baza, okr = '') {   // N234: okr = okruszki (HTML) na górze pierwszej karty
+// N343b: TYDZIEN_LINKI = pierwsze wydanie z linkami „nazwa → historia ceny”; wcześniejsze wydania bez zmian (bajt w bajt)
+const TYDZIEN_LINKI = '2026-12-20';
+function trescTydzien(Z, baza, okr = '', P = null) {   // N234: okr = okruszki (HTML) na górze pierwszej karty; P = pozycje /ceny/ (N343b – linki do historii)
+  const H = P && Z.data >= TYDZIEN_LINKI ? mapaHistorii(P) : null;
   const ok = Z.okazja, por = Z.porada;
-  return `<section class="card rk-glowa">${okr}<p class="cz-data">${Z.probny ? '<span class="cz-pr">Wydanie próbne</span> ' : ''}Niedziela, ${dlugaData(Z.data)}</p><h1>Co <mark>potaniało</mark>, co podrożało?</h1>
+  const html = `<section class="card rk-glowa">${okr}<p class="cz-data">${Z.probny ? '<span class="cz-pr">Wydanie próbne</span> ' : ''}Niedziela, ${dlugaData(Z.data)}</p><h1>Co <mark>potaniało</mark>, co podrożało?</h1>
 <p class="pyt">5 zmian cen z tego tygodnia, jedna dobra okazja i jedna porada. Każda zmiana przeliczona na złotówki.</p></section>
 <section class="card cz-tyg" aria-labelledby="h5"><h2 id="h5">${Z.zmiany.length ? (Z.zmiany.length === 1 ? 'Zmiana tygodnia' : `${Z.zmiany.length} zmian${Z.zmiany.length <= 4 ? 'y' : ''} tygodnia`) : 'Zmiany tygodnia'}</h2>
-${Z.zmiany.length ? `<ol class="cz-tl">\n${Z.zmiany.map(t => zdTop(t, baza, true)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
+${Z.zmiany.length ? `<ol class="cz-tl">\n${Z.zmiany.map(t => zdTop(t, baza, true, H)).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
 ${Z.zmiany.some(t => t.wyk) ? `<p class="cz-s">Wykresy: ostatnie ${WYKRES_DNI} dni.</p>` : ''}
 ${Z.bez_zmian ? `<p class="cz-s">Bez zmian: ${Z.bez_zmian} z ${Z.wszystkie} śledzonych cen.</p>` : ''}
 </section>
-${sekcjaOpak(Z.opak || [], baza, 'hopt')}
+${sekcjaOpak(Z.opak || [], baza, 'hopt', H)}
 ${ok ? `<section class="card cz-x" aria-labelledby="hok"><h2 id="hok">Dobra okazja</h2>
 <div class="rk-g">${ikona(ok.ik, 'tik rk-i')}<div class="rk-tt"><h3 class="rk-t">${esc(ok.t)}</h3><p class="rk-kw ok-zd">${ok.za || ok.zb ? `${ok.za ? esc(ok.za) + ' ' : ''}<b>${ok.kk || kwota(ok.zysk)}</b>${ok.start ? '' : ok.zb ? ' ' + esc(ok.zb) : '.'}` : `<b>${kwota(ok.zysk)}</b> <small>zostaje w kieszeni</small>`}</p>${ok.start && ok.zb && (ok.za || ok.zb) ? `<p class="ok-nc">${esc(ok.zb)}</p>` : ''}</div></div>
 <p class="ok-w"><b>Dla kogo:</b> ${esc(ok.dla)}</p>${ok.do ? `<p class="ok-w"><b>Do kiedy:</b> ${dataPL(ok.do)}</p>` : ''}
@@ -462,6 +505,7 @@ ${por ? `<section class="card cz-x" aria-labelledby="hpo"><h2 id="hpo">Porada ty
 <p class="rk-l"><a href="${baza}${por.url}">${ikona('calculator', 'tik m')}Kalkulator</a><a href="${baza}/oszczednosci/">${ikona('pig-money', 'tik m')}Ranking oszczędności</a></p></section>` : ''}
 <section class="card"><p class="rk-l cz-nav"><a href="${baza}/ceny/">${ikona('receipt', 'tik m')}Wszystkie ceny dziś</a><a href="${baza}/tydzien/">${ikona('calendar', 'tik m')}Poprzednie tygodniki</a></p>
 <p class="pyt rk-st">Stan cen z ${dataPL(Z.zbudowano)}. Zmiany liczymy tylko z potwierdzonych odczytów ze stron sklepów i serwisów. To nie jest porada.</p></section>`;
+  return H ? zeStylem(html) : html;
 }
 
 function trescArchiwum(lista, baza, okr = '') {
@@ -480,4 +524,4 @@ function opisDzialu(D, P) {
   if (o.length > 155) o = `${(kr.split(', ').slice(0, 2).join(', ') + '.').replace(/\.\.$/, '.')} ${lCen(L.length)} ze źródłem i datą.`;
   return o.length > 155 ? o.slice(0, 154).replace(/[ ,]+\S*$/, '') + '.' : o;
 }
-module.exports = { indeksSzukaj, formSzukaj, SYN_CENY, opisDzialu, lCen, DZIALY, trescDzial, aktualnosc, urlPoz, glownaZmiany, swieza, wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
+module.exports = { maHistorie, linkHistorii, malyHistorii, zeStylem, HL_CSS, mapaHistorii, historiaKluczy, TYDZIEN_LINKI, indeksSzukaj, formSzukaj, SYN_CENY, opisDzialu, lCen, DZIALY, trescDzial, aktualnosc, urlPoz, glownaZmiany, swieza, wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };

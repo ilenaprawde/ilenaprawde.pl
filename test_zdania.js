@@ -97,7 +97,7 @@ function przyklad(I, c) {
     const T = I.przykladTab(c);
     if (T) {
       if (!T.zr || !RE_DATA_ZR.test(T.zr)) b.push(`tabela bez źródła i daty pod spodem (zr) – „${T.zr || ''}”`);
-      if (/\{(data|prad|data_pradu|data_paliwa)\}/.test(T.zr + T.w.join(' '))) b.push('nie podstawiony znacznik w tabeli');
+      if (/\{(data|prad|data_pradu|data_paliwa)\}/.test(T.zr + T.w.map(w => w.slice(0, 2).join(' ')).join(' '))) b.push('nie podstawiony znacznik w tabeli');
       const dom = c.in.filter(x => !x.txt && !x.opt && !x.chk).map(x => I.num(x.v)).filter(isFinite);
       P.tab.forEach(([co, x], i) => {
         const w = T.w[i][1];
@@ -144,7 +144,7 @@ function sprawdz(I) {
     }
     if (c.prz) zglos(c.id + ' (Przykład)', I.przykladTekst(c));
     if (c.prz) przyklad(I, c).forEach(e => bledy.push(`${c.id} (Przykład): ${e}`));
-    if (c.prz && I.przykladTab) { const T = I.przykladTab(c); if (T) { T.w.forEach(w => zglos(c.id + ' (tabela przykładu)', w.join(' '))); zglos(c.id + ' (źródło tabeli)', T.zr); } }
+    if (c.prz && I.przykladTab) { const T = I.przykladTab(c); if (T) { T.w.forEach(w => zglos(c.id + ' (tabela przykładu)', w.slice(0, 2).join(' ')));   /* N343b: 3. element = klucz historii ceny (nie tekst) */ zglos(c.id + ' (źródło tabeli)', T.zr); } }
   }
   (I.OKAZJE || []).filter(o => !o.stan).forEach(o => {
     try { const z = I.okazjaZdanie(o); zglos(`okazja ${o.id}`, typeof z === 'string' ? z : JSON.stringify(z)); } catch (e) { /* karta bez zdania – sprawdza test_okazje.py */ }

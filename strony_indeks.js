@@ -121,7 +121,8 @@ function wykresDuzy(W) {
 }
 
 // N270: grupa z cenami ze sklepu internetowego – w podpisie tabeli uczciwie: jeden sklep, nie średnia dla Polski
-function tabela(W, baza) {
+// N343b: H = mapa id → pozycja /ceny/ (tylko nowe wydania – od INDEKS_LINKI): nazwa prowadzi do historii ceny, kalkulator – osobny „Policz →”
+function tabela(W, baza, H = null) {
   const os = osDni(W), zwin = W.pozycje.length > DUZO;   // N284: przy dużym koszyku każda grupa zwinięta (nagłówek + liczba zmian)
   return W.grupy.map(g => {
     const P = W.pozycje.filter(x => x.grupa === g);
@@ -129,18 +130,21 @@ function tabela(W, baza) {
     return (zwin ? `<details class="ix-gr"><summary><b>${esc(g)}</b> <span class="cz-gs">${P.length} ${odm(P.length, 'cena', 'ceny', 'cen')}${zm ? ` · ${zm} ${odm(zm, 'zmiana', 'zmiany', 'zmian')}` : ''}</span></summary>` : '') + `<table class="ix-tab"><caption>${esc(g)}${P.some(x => x.zrodlo === 'frisco.pl') ? '<small class="ix-sk">Ceny z konkretnego sklepu (Frisco.pl), nie średnia dla Polski.</small>' : ''}</caption><thead><tr><th scope="col">Co</th><th scope="col">${dm(W.okres.od)}</th><th scope="col">${dm(W.okres.do)}</th><th scope="col">Zmiana</th></tr></thead><tbody>${P.map(x => {
       const kl = x.proc < 0 ? 'dn' : x.proc > 0 ? 'up' : '';
       const lnk = x.link ? (x.link.startsWith('/') ? baza + x.link : `${baza}/kalkulatory/${x.link}/`) : null;
-      return `<tr><th scope="row">${lnk ? `<a href="${lnk}">${esc(x.krotko)}</a>` : esc(x.krotko)}<small>${esc(x.nazwa)}${x.zrodlo ? ' · ' + esc(x.zrodlo) : ''}</small>${maly(W, x, os)}</th><td>${cena(x.c0, x.j)}</td><td>${cena(x.c1, x.j)}</td><td class="${kl}"><b>${zmPr(x.proc)}</b><small>${zmZl(x.zl, x.j)}</small></td></tr>`;
+      const hp = H && H.get(x.id);
+      const naz = hp ? SC.linkHistorii(hp, baza, esc(x.krotko)) + (lnk ? ` <a class="ix-pl" href="${lnk}">Policz →</a>` : '') : lnk ? `<a href="${lnk}">${esc(x.krotko)}</a>` : esc(x.krotko);
+      return `<tr><th scope="row">${naz}<small>${esc(x.nazwa)}${x.zrodlo ? ' · ' + esc(x.zrodlo) : ''}</small>${maly(W, x, os)}</th><td>${cena(x.c0, x.j)}</td><td>${cena(x.c1, x.j)}</td><td class="${kl}"><b>${zmPr(x.proc)}</b><small>${zmZl(x.zl, x.j)}</small></td></tr>`;
     }).join('')}</tbody></table>` + (zwin ? '</details>' : '');
   }).join('\n');
 }
 
 // N284: zmiany gramatury w miesiącu (indeks.py → W.gramatura) – te pozycje nie są w porównaniu cen (różne opakowania)
-function opakIx(W) {
+function opakIx(W, baza = '', H = null) {
   const G = (W.gramatura || []).filter(g => g.przed && g.po);
   if (!G.length) return '';
   return `<section class="card cz-op" aria-labelledby="ixhop"><h2 id="ixhop">Zmiana wielkości opakowania</h2>
 <p class="cz-s ix-s">Ten sam produkt w innym opakowaniu – nie porównujemy jego ceny z początku i końca miesiąca.</p>
-<ul class="cz-tl">${G.map(g => `<li class="cz-top ${g.po.ilosc < g.przed.ilosc ? 'up' : 'dn'}"><p>${esc(SC.zdOpak(Object.assign({}, g, { pr: g.przed.cena_za && g.po.cena_za ? (g.po.cena_za - g.przed.cena_za) / g.przed.cena_za * 100 : null })))}</p></li>`).join('')}</ul></section>
+<ul class="cz-tl">${G.map(g => { const gg = Object.assign({}, g, { pr: g.przed.cena_za && g.po.cena_za ? (g.po.cena_za - g.przed.cena_za) / g.przed.cena_za * 100 : null }), t = esc(SC.zdOpak(gg)), k = esc(String(g.krotko || '').replace(/ (zł|%)/g, '\u00a0$1')), hp = H && H.get(g.id);
+  return `<li class="cz-top ${g.po.ilosc < g.przed.ilosc ? 'up' : 'dn'}"><p>${hp && t.startsWith(k + ':') ? SC.linkHistorii(hp, baza, k) + t.slice(k.length) : t}</p></li>`; }).join('')}</ul></section>
 `;
 }
 
@@ -161,10 +165,13 @@ function ld(W, url, ORIGIN) {
       ...(osDni(W) ? [plik('text/csv', 'Indeks dzień po dniu (CSV)', `${ORIGIN}/dane/indeks/${W.miesiac}-dni.csv`)] : [])] };
 }
 
-function tresc(W, lista, baza, okr, staly = false) {   // staly: na /indeks/ – link do stałego adresu tego wydania
+// N343b: pierwsze wydanie z linkami do historii ceny (za grudzień 2026, wychodzi 1.01.2027); wcześniejsze wydania bez zmian (bajt w bajt)
+const INDEKS_LINKI = '2026-12';
+function tresc(W, lista, baza, okr, staly = false, P = null) {   // staly: na /indeks/ – link do stałego adresu tego wydania; P = pozycje /ceny/ (N343b)
+  const H = P && W.miesiac >= INDEKS_LINKI ? SC.mapaHistorii(P) : null;
   const pr = W.probny ? `<section class="card ix-pr"><p><span class="cz-pr">Wydanie próbne</span> Historia cen zaczyna się ${dataD(W.start_historii || W.okres.od)}, więc porównujemy ceny z ${dm(W.okres.od)}–${dm(W.okres.do)}, a nie z całego miesiąca. Pierwsze pełne wydanie: za ${MIANOWNIK[+W.miesiac.slice(5) % 12]} ${+W.miesiac.slice(5) === 12 ? +W.miesiac.slice(0, 4) + 1 : W.miesiac.slice(0, 4)}, 1. dnia kolejnego miesiąca.</p></section>` : '';
   const inne = lista.filter(Z => Z.miesiac !== W.miesiac);
-  return `<section class="card rk-glowa">${okr}<p class="cz-data">Indeks Ile Naprawdę · ${esc(nazwaPelna(W))}</p><h1>Co podrożało, co <mark>potaniało</mark> w ${esc(okrK(W))}?</h1>
+  const html = `<section class="card rk-glowa">${okr}<p class="cz-data">Indeks Ile Naprawdę · ${esc(nazwaPelna(W))}</p><h1>Co podrożało, co <mark>potaniało</mark> w ${esc(okrK(W))}?</h1>
 <p class="pyt">${esc(zdanie(W))}</p></section>
 ${pr}${glowne(W).length ? `<section class="card" aria-labelledby="ixh0"><h2 id="ixh0">Jak szły ceny w ${esc(okrK(W))}</h2>
 <p class="pyt ix-wn">${esc(wniosek(W))}</p>
@@ -172,10 +179,10 @@ ${wykresDuzy(W)}</section>
 ` : ''}<section class="card" aria-labelledby="ixh1"><h2 id="ixh1">${W.pozycje.length > DUZO ? `Największe zmiany cen w ${esc(okrD(W))}` : `Zmiana cen w ${esc(okrD(W))}`}</h2>
 ${wykres(W)}
 <p class="cz-s ix-s">Zielone – potaniało, czerwone – podrożało. Ceny z ${dataD(W.okres.od)} i ${dataD(W.okres.do)}.${W.pozycje.length > DUZO ? ` Na wykresie ${doWykresu(W).length} największych zmian – wszystkie ${W.pozycje.length} cen w tabeli niżej.` : ''}</p></section>
-${opakIx(W)}
+${opakIx(W, baza, H)}
 <section class="card" aria-labelledby="ixh2"><h2 id="ixh2">Ceny na początku i na końcu</h2>${osDni(W) ? `
 <p class="cz-s ix-s ix-s0">Pod nazwą – cena dzień po dniu w ${esc(okrD(W))}.</p>` : ''}
-${tabela(W, baza)}</section>
+${tabela(W, baza, H)}</section>
 <section class="card" aria-labelledby="ixh3"><h2 id="ixh3">Pobierz dane</h2>
 ${staly ? `<p class="cz-s ix-s">Stały adres tego wydania (do cytowania): <a href="${baza}/indeks/${W.miesiac}/">ilenaprawde.pl/indeks/${W.miesiac}/</a></p>\n` : ''}<p class="rk-l ix-dl"><a href="/dane/indeks/${W.miesiac}.csv" download>${ikona('download', 'tik m')}Zmiany w zł i % (CSV)</a><a href="/dane/indeks/${W.miesiac}.json" download>${ikona('download', 'tik m')}Plik JSON</a>${osDni(W) ? `<a href="/dane/indeks/${W.miesiac}-dni.csv" download>${ikona('download', 'tik m')}Indeks dzień po dniu (CSV)</a>` : ''}</p>
 <p class="pyt rk-st"><b>${LIC_ZDANIE}</b> W plikach: zmiana każdej ceny w zł i %, zmiana grup w %, wartości indeksu (początek okresu = 100) i metoda. Licencja <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="license noopener" target="_blank">CC BY 4.0</a> – możesz kopiować, cytować, przerabiać i publikować te liczby (także w mediach i komercyjnie), jeśli podasz źródło, np. „Indeks Ile Naprawdę, ${esc(nazwaPelna(W))}, ilenaprawde.pl”. Samych cen ze sklepów i serwisów nie ma w plikach – są w tabeli wyżej, z nazwą źródła.</p></section>
@@ -184,6 +191,7 @@ ${staly ? `<p class="cz-s ix-s">Stały adres tego wydania (do cytowania): <a hre
 <p class="rk-l cz-nav"><a href="${baza}/ceny/">${ikona('receipt', 'tik m')}Ceny dziś</a><a href="${baza}/tydzien/">${ikona('calendar', 'tik m')}Tygodnik</a></p></section>${inne.length ? `
 <section class="card" aria-labelledby="ixh5"><h2 id="ixh5">Poprzednie wydania</h2>
 <ol class="cz-arch">${inne.map(Z => `<li><a href="${baza}/indeks/${Z.miesiac}/"><b>${esc(Z.nazwa)}</b>${niepelne(Z) ? ` <span class="cz-pr">${esc(etykieta(Z))}</span>` : ''}<small>${esc(zdanie(Z))}</small></a></li>`).join('')}</ol></section>` : ''}`;
+  return H ? SC.zeStylem(html) : html;
 }
 
-module.exports = { LIC_ZDANIE, wydania, zdanie, niepelne, etykieta, okrD, okrK, nazwaPelna, zakresDat, wykres, wykresDuzy, daneDuzy, wniosek, tresc, ld };
+module.exports = { INDEKS_LINKI, LIC_ZDANIE, wydania, zdanie, niepelne, etykieta, okrD, okrK, nazwaPelna, zakresDat, wykres, wykresDuzy, daneDuzy, wniosek, tresc, ld };

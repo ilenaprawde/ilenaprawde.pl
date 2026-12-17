@@ -1658,7 +1658,7 @@ const KOSZYK={
   zal:v=>{const R=WIGILIA.licz(v),m=R.ids.length;return `Tylko kolacja wigilijna: ${m} ${m===1?'potrawa':m<5?'potrawy':'potraw'} dla ${R.n} ${R.n===1?'osoby':'osób'} – bez przypraw i bez reszty świąt. Kupujesz całe opakowania, więc część mąki, oleju czy cukru zostanie.`},
   dania:v=>{const R=WIGILIA.licz(v),z7=R.ids.length===7&&R.ids.every(i=>WIGILIA.D.find(d=>d.id===i).z===7);return{t:z7?'7 dań – tyle obejmuje zestaw Flaming Catering:':R.ids.length+' dań:',l:WIGILIA.nazwy(R.ids)}},
   tab:v=>{const R=WIGILIA.licz(v),T=[{t:`Składniki dla ${R.n} ${R.n===1?'osoby':'osób'} (${R.S.length} ${R.S.length===1?'produkt':R.S.length%10>=2&&R.S.length%10<=4&&(R.S.length%100<10||R.S.length%100>=20)?'produkty':'produktów'})`,razem:()=>R.suma,rl:'Razem składniki',
-    poz:R.S.map(x=>[x.ile>1?x.ile+' × '+x.p.op:x.p.op,x.p.n,x.kw,[x.ile>1?'po '+zk(x.c):'',x.p.d,typeof x.p.c==='string'?'Frisco.pl, cena sprawdzana co tydzień':''].filter(Boolean).join(' · ')])}];
+    poz:R.S.map(x=>[x.ile>1?x.ile+' × '+x.p.op:x.p.op,x.p.n,x.kw,[x.ile>1?'po '+zk(x.c):'',x.p.d,typeof x.p.c==='string'?'Frisco.pl, cena sprawdzana co tydzień':''].filter(Boolean).join(' · '),typeof x.p.c==='string'?'@WIGC:'+x.p.c:null])}];
    if(R.C)T.push({t:'Catering Flaming Catering'+(R.C.bez.length?' (bez: '+WIGILIA.nazwy(R.C.bez).join(', ')+')':''),razem:()=>R.C.suma,rl:'Razem catering',
     poz:R.C.poz.map(x=>[x.ile>1?x.ile+' ×':'1',x.nm,x.kw,x.ile>1?'po '+zk(x.c):''])});
    return T},
@@ -1674,11 +1674,11 @@ const KOSZYK={
   zr:'Przepis: imagazine.pl („Najlepsza pizza na świecie”). Ceny regularne Frisco.pl, liczona tylko zużyta część opakowania; ceny sprawdzane co tydzień.'},
  frytki:{zal:'Porcja to pół kilo gotowych frytek na talerzu – bez soli i Twojego czasu.',
   tab:[{t:'Domowe, smażone w garnku',poz:[
-   ['ok. 1,14 kg','Ziemniaki BIAŁUTY na placki i frytki (worek 2 kg)',v=>f2(v.z)+' zł/kg','tyle przed obraniem'],
-   ['ok. 72 ml','Olej rzepakowy KUJAWSKI (butelka 1 l)',v=>f2(v.o)+' zł/l','tylko olej, który wsiąka'],
+   ['ok. 1,14 kg','Ziemniaki BIAŁUTY na placki i frytki (worek 2 kg)',v=>f2(v.z)+' zł/kg','tyle przed obraniem','z'],
+   ['ok. 72 ml','Olej rzepakowy KUJAWSKI (butelka 1 l)',v=>f2(v.o)+' zł/l','tylko olej, który wsiąka','o'],
    ['ok. 24 min','Prąd: płyta elektryczna (szacunek)',v=>f2(v.p)+' zł za kWh']]},
    {t:'Mrożone',poz:[
-   ['ok. 641 g','Frytki AVIKO Original (paczka 750 g)',v=>f2(v.m)+' zł/kg','w piekarniku tracą ok. 22% wagi'],
+   ['ok. 641 g','Frytki AVIKO Original (paczka 750 g)',v=>f2(v.m)+' zł/kg','w piekarniku tracą ok. 22% wagi','m'],
    ['ok. 30 min','Prąd: piekarnik albo airfryer',v=>f2(v.p)+' zł za kWh']]}],
   zr:'Ceny regularne Frisco.pl (sprawdzane co tydzień). Wydajność: USDA, Food Yields (Agriculture Handbook No. 102).'},
  karp:{zal:'Kilogram samego mięsa – z całego karpia zostaje ok. 43%, reszta to głowa, ości, skóra i wnętrzności.',
@@ -1704,12 +1704,12 @@ const KOSZYK={
 };
 // N241: pozycje koszyka z cenami dla wartości domyślnych (KC = dane/koszyk_ceny.json: {„ceny”: {id produktu Frisco: cena opakowania}} – dzisiejsze ceny z automatu)
 const koszyk=(c,KC,v0)=>{const K=KOSZYK[c.id];if(!K)return null;const v=v0||wartosciDomyslne(c),r2=x=>Math.round(x*100+1e-9)/100,fx=x=>typeof x==='function'?x(v):x,ceny=(KC&&KC.ceny)||{};
- const tab=fx(K.tab).map(T=>{const poz=T.poz.map(([il,nm,ce,dop])=>{let cena=fx(ce);if(cena&&typeof cena==='object'){const cp=ceny[cena.fr]!=null?ceny[cena.fr]:cena.c;cena=r2(cena.ile*cp)}return{il:String(fx(il)),nm,cena,dop:dop?String(fx(dop)):''}});
+ const tab=fx(K.tab).map(T=>{const poz=T.poz.map(([il,nm,ce,dop,hk])=>{let cena=fx(ce),h=hk?(String(hk).includes(':')?hk:c.id+':'+hk):null;if(cena&&typeof cena==='object'){h=h||'fr:'+cena.fr;const cp=ceny[cena.fr]!=null?ceny[cena.fr]:cena.c;cena=r2(cena.ile*cp)}return{il:String(fx(il)),nm,cena,dop:dop?String(fx(dop)):'',h}});
   const suma=r2(poz.reduce((s,p)=>s+(typeof p.cena==='number'?p.cena:0),0));return{t:T.t,poz,suma,razem:T.razem?r2(T.razem(v)):null,rl:T.rl||'Razem'}});
  return{zal:fx(K.zal),dania:fx(K.dania)||null,tab,zr:K.zr,dyn:!!K.dyn}};
 // N266: wnętrze sekcji „Co jest w cenie?” (to samo HTML przy budowie strony i w przeglądarce – lista „dyn” zmienia się z polami kalkulatora)
-const koszykHtml=K=>{const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),cn=x=>typeof x==='number'?zl(x):e(x);
- return `\n   <p class="kosz-zal">${e(K.zal)}</p>${K.dania?`\n   <p class="kosz-t">${e(K.dania.t)}</p>\n   <ol class="kosz-dania">${K.dania.l.map(d=>`<li>${e(d)}</li>`).join('')}</ol>`:''}${K.tab.map(T=>`\n   <table class="kosz-tab"><caption>${e(T.t)}</caption><tbody>${T.poz.map(p=>`<tr><td class="kq">${e(p.il)}</td><td>${e(p.nm)}${p.dop?`<small>${e(p.dop)}</small>`:''}</td><td class="kc">${cn(p.cena)}</td></tr>`).join('')}</tbody>${T.razem!=null?`<tfoot><tr><td></td><th scope="row">${e(T.rl)}</th><td class="kc">${zl(T.razem)}</td></tr></tfoot>`:''}</table>`).join('')}\n   <p class="kosz-zr">${e(K.zr)}${K.dyn?'':' Lista dotyczy przykładu – Twoje ceny wpisz niżej.'}</p>\n  `};
+const koszykHtml=(K,H)=>{const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),cn=x=>typeof x==='number'?zl(x):e(x);
+ return `\n   <p class="kosz-zal">${e(K.zal)}</p>${K.dania?`\n   <p class="kosz-t">${e(K.dania.t)}</p>\n   <ol class="kosz-dania">${K.dania.l.map(d=>`<li>${e(d)}</li>`).join('')}</ol>`:''}${K.tab.map(T=>`\n   <table class="kosz-tab"><caption>${e(T.t)}</caption><tbody>${T.poz.map(p=>`<tr><td class="kq">${e(p.il)}</td><td>${e(p.nm)}${H&&p.h&&H[p.h]?` <a class="cz-hm" href="${e(H[p.h])}">historia ceny →</a>`:''}${p.dop?`<small>${e(p.dop)}</small>`:''}</td><td class="kc">${cn(p.cena)}</td></tr>`).join('')}</tbody>${T.razem!=null?`<tfoot><tr><td></td><th scope="row">${e(T.rl)}</th><td class="kc">${zl(T.razem)}</td></tr></tfoot>`:''}</table>`).join('')}\n   <p class="kosz-zr">${e(K.zr)}${K.dyn?'':' Lista dotyczy przykładu – Twoje ceny wpisz niżej.'}</p>\n  `};
 // N214: RANKING OSZCZĘDNOŚCI (/oszczednosci/) – porady z odcinków/kalkulatorów, które może powtarzać każdy (co roku, bez dużego zakupu powyżej ok. 500 zł i bez jednorazowych przypadków).
 // Kwota ROCZNA liczona przy budowie strony TYM SAMYM wzorem co kalkulator (licz(c, zm)) na opisanym przykładzie – po cotygodniowej zmianie cen ranking sam się przelicza.
 // Pola: id, k (kalkulator), nr (odcinek z filmem), ik (ikona: nazwa Tabler z ikony_strona.json), t (porada: proste hasło zrozumiałe bez filmu, konkret, max ok. 8 słów – wzór N214c „Netflix, HBO Max, Disney+: jeden naraz”), zm (pola przykładu; brak = wartości domyślne kalkulatora),
@@ -2037,8 +2037,8 @@ const przykladTekst=c=>przykladPodstaw(c,c.prz.t);
 const przykladCena=(c,x)=>{if(x&&typeof x==='object'&&x.p){const f=c.in.find(y=>y.id===x.p);if(!f)return null;const u=String(f.u||'');return (x.ok?'ok. ':'')+String(f.v).trim()+(u?(/^%/.test(u)?'':' ')+u:'')}
  if(typeof x==='number')return x.toLocaleString('pl-PL',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2})+' zł';return x==null?null:String(x)};
 const przykladTab=c=>{const P=c.prz;if(!P||!P.tab||!P.tab.length||KOSZYK[c.id])return null;
- return {nag:P.nag||'Ceny w przykładzie',kol:/^Kwoty/.test(P.nag||'')?'Kwota':'Cena',w:P.tab.map(([co,x])=>[przykladPodstaw(c,co),przykladCena(c,x)]),zr:przykladPodstaw(c,P.zr||'')}};
-const przykladTabHtml=T=>{const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
- return `<details class="kosz przt" id="przt">\n  <summary><span>${e(T.nag)}</span><i aria-hidden="true">▾</i></summary>\n  <div class="kosz-in">\n   <table class="kosz-tab przt-tab"><thead><tr><th scope="col">Co</th><th scope="col" class="kc">${e(T.kol)}</th></tr></thead><tbody>${T.w.map(([a,b])=>`<tr><td>${e(a)}</td><td class="kc">${e(b)}</td></tr>`).join('')}</tbody></table>\n   <p class="kosz-zr">${e(T.zr)}</p>\n  </div>\n </details>`};
+ return {nag:P.nag||'Ceny w przykładzie',kol:/^Kwoty/.test(P.nag||'')?'Kwota':'Cena',w:P.tab.map(([co,x])=>[przykladPodstaw(c,co),przykladCena(c,x),x&&typeof x==='object'&&x.p?c.id+':'+x.p:null]),zr:przykladPodstaw(c,P.zr||'')}};
+const przykladTabHtml=(T,H)=>{const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ return `<details class="kosz przt" id="przt">\n  <summary><span>${e(T.nag)}</span><i aria-hidden="true">▾</i></summary>\n  <div class="kosz-in">\n   <table class="kosz-tab przt-tab"><thead><tr><th scope="col">Co</th><th scope="col" class="kc">${e(T.kol)}</th></tr></thead><tbody>${T.w.map(([a,b,h])=>`<tr><td>${e(a)}${H&&h&&H[h]?` <a class="cz-hm" href="${e(H[h])}">historia ceny →</a>`:''}</td><td class="kc">${e(b)}</td></tr>`).join('')}</tbody></table>\n   <p class="kosz-zr">${e(T.zr)}</p>\n  </div>\n </details>`};
 window.ILE={URZ,urz,urzW,urzOd,dzisURZ,odDnia,okazjaNormalna,okresNormalny,WIGILIA,WIGC,koszykHtml,GROSZE_ZOSTAJA,OCIEPLENIE,ZALOZENIA,zalozenie,ZAAW,KATEGORIE,KATALOG,SYNONIMY,DZIS,wynikDzis,RANKING,RANKING_POMIN,DOTYCZY,OKAZJE,okazja,OK_RODZAJE,okazjaStart,okazjaZdanie,okazjaOplata,okazjaPotem,okazjaTaSama,RACHUNKI,wrs,PRAD,PALIWO,PRZYKLADY,ZDANIA,KALK,ODCINKI,CATS,STRONY,num,f2,f1,zl,kwh,yrs,LISTA_DOMYSLNA,widoczne,wartosciDomyslne,licz,zlc,zdanie,przykladTekst,przykladTab,przykladTabHtml,przykladCena,KOSZYK,koszyk};
 })();

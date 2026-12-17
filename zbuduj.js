@@ -694,6 +694,7 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
   const CENY = SC.pozycje(window.ILE, CENY_D, SPRAWDZONE, DZIS_C);
   CENY.uwagi.forEach(u => console.log('UWAGA: ' + u));
   const KALK_ZM = SC.kalkZmiany(window.ILE, CENY.P, DZIS_C);
+  const HIST_K = SC.historiaKluczy(window.ILE, CENY.P, BAZA);   // N343b: tabele kalkulatora („Co jest w cenie?”, „Ceny w przykładzie”) → „historia ceny →”
   // N227: „Moje rachunki” – modele pozycji (ten sam wzór co kalkulatory + dzisiejsze ceny + najtańsza oferta z porównywarki abonamentów)
   const RACH = SR.modele(window.ILE, { P: CENY.P, AB: (() => { try { return JSON.parse(fs.readFileSync('dane/abonamenty.json', 'utf8')); } catch (e) { return null; } })(), dzis: DZIS_C });
   RACH.uwagi.forEach(u => console.log('UWAGA: ' + u));
@@ -714,11 +715,13 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
   const KOSZ_C = (() => { try { return JSON.parse(fs.readFileSync('dane/koszyk_ceny.json', 'utf8')); } catch (e) { return null; } })();
   const koszHtml = c => {
     const K = window.ILE.koszyk(c, KOSZ_C); if (!K) return '';
+    // N343b: klucze wierszy z ceną śledzoną automatem → adres historii; lista zmieniana w przeglądarce (dyn) – mapa w data-h (app.js), z kluczami wspólnych stałych (@WIGC…)
+    const H = HIST_K.mapa(K.tab.flatMap(T => T.poz.map(p => p.h)).concat(K.dyn ? CENY.P.filter(p => /^@/.test(p.kalk || '')).map(p => p.kalk + ':' + p.pole) : []));
     const cena = x => typeof x === 'number' ? window.ILE.zl(x) : esc(x);
-    return `<details class="kosz" id="kosz">
+    return `<details class="kosz" id="kosz"${K.dyn && Object.keys(H).length ? ` data-h="${esc(JSON.stringify(H))}"` : ''}>
   <summary><span>Co jest w cenie?</span><i aria-hidden="true">▾</i></summary>
-  <div class="kosz-in">${window.ILE.koszykHtml(K)}  </div>
- </details>`;
+  <div class="kosz-in">${window.ILE.koszykHtml(K, H)}  </div>
+ </details>${Object.keys(H).length ? `<style>${SC.HL_CSS}</style>` : ''}`;
   };
   // N250: klaster „kalkulator zużycia prądu” – pod kalkulatorem-hubem (pole `hub` w dane.js) lista stron konkretnych urządzeń
   // z jednym zdaniem wyniku (to samo zdanie co na stronie urządzenia – ten sam wzór i te same liczby przykładu)
@@ -747,13 +750,13 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
  <div class="wynik" id="wynik" aria-live="polite">${PR.zd}
   <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">${PR.przyk}</p>${(() => { const T = window.ILE.przykladTab(c); return T ? '\n ' + window.ILE.przykladTabHtml(T) : ''; })()}${(c.pw || []).map(x => `
+ <p class="przyk" id="przyk">${PR.przyk}</p>${(() => { const T = window.ILE.przykladTab(c); return T ? '\n ' + SC.zeStylem(window.ILE.przykladTabHtml(T, HIST_K.mapa(T.w.map(w => w[2])))) : ''; })()}${(c.pw || []).map(x => `
  <p class="pw">${esc(x[0])}${x[1] ? ` <a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[2])}</a>` : ''}</p>`).join('')}
  ${koszHtml(c)}
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
  ${SI.linijkaZrodla(c, ZRL_CTX, BAZA)}
  ${zglosBlad(c)}
- <div class="akcje">${udostepnij('class="obr" id="share"', 'class="zap-obr" id="share-zap"', c.ud && c.ud.l ? c.ud.l : 'Udostępnij')}${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${KALK_ZM[c.id] ? `<a class="dorank" href="${SC.urlPoz(CENY.P.find(p => p.id === KALK_ZM[c.id]) || {}, BAZA).replace(/\/ceny\/zywnosc\/#c-undefined$/, '/ceny/')}">Zobacz zmiany cen</a>` : ''}<div class="msg" id="msg" role="status"></div></div>
+ <div class="akcje">${udostepnij('class="obr" id="share"', 'class="zap-obr" id="share-zap"', c.ud && c.ud.l ? c.ud.l : 'Udostępnij')}${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${(() => { const p = CENY.P.find(x => x.id === KALK_ZM[c.id]); return SC.maHistorie(p) ? `<a class="dorank" href="${SC.urlPoz(p, BAZA)}">Zobacz zmiany cen</a>` : ''; })()}<div class="msg" id="msg" role="status"></div></div>
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
@@ -1094,7 +1097,7 @@ ${analityka}
     // aktualna zmiana ceny (ostatnie 30 dni) z /ceny/ – pozycja, która dotyczy kalkulatora z tej kategorii; największy skutek w zł
     const zm = CENY.P.filter(p => p.zmiana && Object.entries(KALK_ZM).some(([id, pid]) => pid === p.id && (KALK.find(x => x.id === id) || {}).cat === i))
       .sort((a, b) => Math.abs(b.zmiana.zl || 0) - Math.abs(a.zmiana.zl || 0) || Math.abs(b.zmiana.pr) - Math.abs(a.zmiana.pr))[0];
-    const cenaHtml = zm ? `<p class="card kat-cena ${zm.zmiana.d > 0 ? 'up' : 'dn'}">${N214.ikona(zm.zmiana.d > 0 ? 'trending-up' : 'trending-down', 'tik')}<span>${esc(SC.zdanie(zm, zm.zmiana))} <a href="${SC.urlPoz(zm, BAZA)}">Ceny dziś →</a></span></p>` : '';
+    const cenaHtml = zm ? `<p class="card kat-cena ${zm.zmiana.d > 0 ? 'up' : 'dn'}">${N214.ikona(zm.zmiana.d > 0 ? 'trending-up' : 'trending-down', 'tik')}<span>${esc(SC.zdanie(zm, zm.zmiana))} ${SC.malyHistorii(zm, BAZA, 'Historia ceny →') || `<a href="${SC.urlPoz(zm, BAZA)}">Ceny dziś →</a>`}</span></p>` : '';
     // pytania – tylko z naszych danych (ranking, filmy, źródła kalkulatorów)
     const faq = [];
     if (rada) faq.push([`Na czym najwięcej zaoszczędzisz w kategorii „${k.nazwa}”?`, `${rada.t}: ok. ${N214.kwota(rada.kw)} na rok. Przykład: ${rada.prz} ${rada.zal} Sprawdź w kalkulatorze na swoich liczbach.`]);
@@ -1603,7 +1606,7 @@ ${analityka}
 <body class="dz-zakupy rkpage czpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Tygodnik', `${+Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}`], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
-${SC.trescTydzien(Z, BAZA, okruszki([['Ceny dziś', '/ceny/'], ['Tygodnik', '/tydzien/'], [`${+Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}.${Z.data.slice(0, 4)}`]], BAZA))}
+${SC.trescTydzien(Z, BAZA, okruszki([['Ceny dziś', '/ceny/'], ['Tygodnik', '/tydzien/'], [`${+Z.data.slice(8, 10)}.${Z.data.slice(5, 7)}.${Z.data.slice(0, 4)}`]], BAZA), CENY.P)}
 ${stopkaN}
 </main>
 ${analityka}
@@ -1641,7 +1644,7 @@ ${analityka}
 <body class="dz-zakupy rkpage czpage ixpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Indeks', nm], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
-${SIX.tresc(W, IX_W, BAZA, okruszki([['Ceny dziś', '/ceny/'], ['Indeks', '/indeks/'], [nm]], BAZA))}
+${SIX.tresc(W, IX_W, BAZA, okruszki([['Ceny dziś', '/ceny/'], ['Indeks', '/indeks/'], [nm]], BAZA), false, CENY.P)}
 ${stopkaN}
 </main>
 ${IXW_SKRYPT}
@@ -1657,7 +1660,7 @@ ${analityka}
 <body class="dz-zakupy rkpage czpage ixpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Indeks', 'co miesiąc'], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
-${W ? SIX.tresc(W, IX_W, BAZA, okruszki([['Ceny dziś', '/ceny/'], ['Indeks']], BAZA), true) : `<section class="card rk-glowa">${okruszki([['Ceny dziś', '/ceny/'], ['Indeks']], BAZA)}<h1>Co podrożało, co <mark>potaniało</mark>?</h1><p class="pyt">Pierwsze wydanie indeksu powstanie 1. dnia miesiąca. Do tego czasu zobacz <a href="${BAZA}/ceny/">ceny dziś</a>.</p></section>`}
+${W ? SIX.tresc(W, IX_W, BAZA, okruszki([['Ceny dziś', '/ceny/'], ['Indeks']], BAZA), true, CENY.P) : `<section class="card rk-glowa">${okruszki([['Ceny dziś', '/ceny/'], ['Indeks']], BAZA)}<h1>Co podrożało, co <mark>potaniało</mark>?</h1><p class="pyt">Pierwsze wydanie indeksu powstanie 1. dnia miesiąca. Do tego czasu zobacz <a href="${BAZA}/ceny/">ceny dziś</a>.</p></section>`}
 ${stopkaN}
 </main>
 ${W ? IXW_SKRYPT : ''}

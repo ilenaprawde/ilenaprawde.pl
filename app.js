@@ -156,7 +156,7 @@ function kalk(c){
  function run(){const {v,bad}=wartosci();$('cerr').hidden=!bad;if(bad)return;
   if(c.lista){try{localStorage.setItem(LK,c.zS(items))}catch(e){}}
   const r=c.f(v);const cl=$('cl');cl.innerHTML='';
-  {const IK=window.ILE,KD=IK.KOSZYK&&IK.KOSZYK[c.id],kin=document.querySelector('#kosz .kosz-in');if(KD&&KD.dyn&&kin){try{kin.innerHTML=IK.koszykHtml(IK.koszyk(c,null,v))}catch(e){}}}   // N266: „Co jest w cenie?” liczone z wyboru (Wigilia: osoby i potrawy)
+  {const IK=window.ILE,KD=IK.KOSZYK&&IK.KOSZYK[c.id],kin=document.querySelector('#kosz .kosz-in');if(KD&&KD.dyn&&kin){try{kin.innerHTML=IK.koszykHtml(IK.koszyk(c,null,v),(function(){try{return JSON.parse(document.getElementById('kosz').dataset.h||'{}')}catch(e){return{}}})())}catch(e){}}}   // N266: „Co jest w cenie?” liczone z wyboru (Wigilia: osoby i potrawy)
   r.l.forEach(([a,b,m])=>{if(/NaN|Infinity|∞/.test(String(b)))b='–';/* N287: zamiast „∞ zł” / „NaN%” */const d=el('div','line');d.appendChild(el('span','l',a));d.appendChild(el('span','fill'));const rr=el('span','r',b);if(m)rr.appendChild(el('small','sub',m));d.appendChild(rr);cl.appendChild(d)});
   const bx=$('bars');if(bx){bx.innerHTML='';const re=c.sl?new RegExp(c.sl):null;
    const B=re?r.l.filter(([a])=>re.test(a)).map(([a,b])=>{const m=/(-?[\d\s\u00a0]+(?:,\d+)?)\s*zł/.exec(String(b));return m?{a,b,v:num(m[1].replace(/[\s\u00a0]/g,''))}:null}).filter(x=>x&&x.v>=0):[];
