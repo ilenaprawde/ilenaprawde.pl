@@ -3,6 +3,8 @@
  "grupy": [
   "Prąd",
   "Gaz",
+  "Opał",
+  "Wywóz śmieci",
   "Paliwa",
   "Komunikacja miejska",
   "Abonamenty na telefon",
@@ -33,11 +35,13 @@
   "zgodne_odczyty": 2
  },
  "kalk_auto": [
+  "@OGRZ_POLA",
   "@PALIWO",
   "@PRAD",
   "@WIGC",
   "abonament",
   "allegro-smart",
+  "bilet-okresowy",
   "docieplenie",
   "dostawa",
   "fajerwerki",
@@ -6962,6 +6966,601 @@
    ],
    "ostatnia_proba": "2026-12-15",
    "ostatni_ok": "2026-12-15",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-warszawa",
+   "nazwa": "Bilet miesięczny w Warszawie – 30 dni, strefa 1 (miasto), wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Warszawie",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "warszawa19115.pl",
+   "miasto": "Warszawa",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "link": "bilet-okresowy",
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://warszawa19115.pl/-/bilety-d%C5%82ugookresowe-w-komunikacji-miejskiej",
+   "odczyty": [
+    [
+     "2026-12-17",
+     110.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-warszawa-mieszkaniec",
+   "nazwa": "Bilet miesięczny w Warszawie – z Kartą Warszawiaka: 30 dni, strefy 1+2, normalny (cena dla mieszkańca)",
+   "krotko": "Bilet miesięczny w Warszawie dla mieszkańca",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "warszawa19115.pl",
+   "miasto": "Warszawa",
+   "mieszkaniec": true,
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://warszawa19115.pl/-/bilety-d%C5%82ugookresowe-w-komunikacji-miejskiej",
+   "odczyty": [
+    [
+     "2026-12-17",
+     98.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-krakow",
+   "nazwa": "Bilet miesięczny w Krakowie – miesięczny, strefa I, wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Krakowie",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mpk.krakow.pl",
+   "miasto": "Kraków",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://mpk.krakow.pl/bilety-kmk",
+   "odczyty": [
+    [
+     "2026-12-17",
+     193.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-krakow-mieszkaniec",
+   "nazwa": "Bilet miesięczny w Krakowie – z biletem Mieszkańca: miesięczny, strefa I, normalny (cena dla mieszkańca)",
+   "krotko": "Bilet miesięczny w Krakowie dla mieszkańca",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mpk.krakow.pl",
+   "miasto": "Kraków",
+   "mieszkaniec": true,
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://mpk.krakow.pl/bilety-kmk",
+   "odczyty": [
+    [
+     "2026-12-17",
+     99.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-poznan",
+   "nazwa": "Bilet miesięczny w Poznaniu – 30 dni, strefa A (Poznań), wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Poznaniu",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "ztm.poznan.pl",
+   "miasto": "Poznań",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+   "odczyty": [
+    [
+     "2026-12-17",
+     199.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-poznan-mieszkaniec",
+   "nazwa": "Bilet miesięczny w Poznaniu – Bilet Metropolitalny (PIT w Poznaniu): 30 dni, strefa A, normalny (cena dla mieszkańca)",
+   "krotko": "Bilet miesięczny w Poznaniu dla mieszkańca",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "ztm.poznan.pl",
+   "miasto": "Poznań",
+   "mieszkaniec": true,
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+   "odczyty": [
+    [
+     "2026-12-17",
+     119.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-gdansk",
+   "nazwa": "Bilet miesięczny w Gdańsku – miesięczny, cały Gdańsk, wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Gdańsku",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "ztm.gda.pl",
+   "miasto": "Gdańsk",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+   "odczyty": [
+    [
+     "2026-12-17",
+     117.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-gdynia",
+   "nazwa": "Bilet miesięczny w Gdyni – miesięczny, cała Gdynia, wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Gdyni",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "zkmgdynia.pl",
+   "miasto": "Gdynia",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+   "odczyty": [],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": null,
+   "bledy": 1
+  },
+  {
+   "id": "bilet-szczecin",
+   "nazwa": "Bilet miesięczny w Szczecinie – miesięczny, wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Szczecinie",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "zditm.szczecin.pl",
+   "miasto": "Szczecin",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+   "odczyty": [
+    [
+     "2026-12-17",
+     140.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-bydgoszcz",
+   "nazwa": "Bilet miesięczny w Bydgoszczy – miesięczny lub 30 dni, strefa I, wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Bydgoszczy",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "zdmikp.bydgoszcz.pl",
+   "miasto": "Bydgoszcz",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+   "odczyty": [
+    [
+     "2026-12-17",
+     112.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-katowice",
+   "nazwa": "Bilet miesięczny w Katowicach – 30 dni, jedno miasto GZM, normalny",
+   "krotko": "Bilet miesięczny w Katowicach",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "metropoliaztm.pl",
+   "miasto": "Katowice",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.metropoliaztm.pl/pl/s/taryfa-przewozu",
+   "odczyty": [
+    [
+     "2026-12-17",
+     119.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-czestochowa",
+   "nazwa": "Bilet miesięczny w Częstochowie – 30 dni, wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Częstochowie",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mpk.czest.pl",
+   "miasto": "Częstochowa",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.mpk.czest.pl/taryfa-oplat-new",
+   "odczyty": [
+    [
+     "2026-12-17",
+     130.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-elblag",
+   "nazwa": "Bilet miesięczny w Elblągu – 30 dni, strefa miejska, normalny",
+   "krotko": "Bilet miesięczny w Elblągu",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "zkm.elblag.com.pl",
+   "miasto": "Elbląg",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.zkm.elblag.com.pl/cennik-biletow-komunikacji-miejskiej-w-elblagu/",
+   "odczyty": [
+    [
+     "2026-12-17",
+     108.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-koszalin",
+   "nazwa": "Bilet miesięczny w Koszalinie – 30 dni, wszystkie autobusy, normalny",
+   "krotko": "Bilet miesięczny w Koszalinie",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mzk.koszalin.pl",
+   "miasto": "Koszalin",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://mzk.koszalin.pl/bilety/cennik-biletow/",
+   "odczyty": [
+    [
+     "2026-12-17",
+     118.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-legnica",
+   "nazwa": "Bilet miesięczny w Legnicy – 30 dni, strefa miejska, wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Legnicy",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mpk.legnica.pl",
+   "miasto": "Legnica",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://mpk.legnica.pl/taryfa-oplat/",
+   "odczyty": [
+    [
+     "2026-12-17",
+     120.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-grudziadz",
+   "nazwa": "Bilet miesięczny w Grudziądzu – 30 dni, wszystkie dni tygodnia, normalny",
+   "krotko": "Bilet miesięczny w Grudziądzu",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mzk.grudziadz.pl",
+   "miasto": "Grudziądz",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://mzk.grudziadz.pl/cenniki-biletow/",
+   "odczyty": [
+    [
+     "2026-12-17",
+     98.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-gorzow",
+   "nazwa": "Bilet miesięczny w Gorzowie Wlkp. – miesięczny, linie w mieście, normalny",
+   "krotko": "Bilet miesięczny w Gorzowie Wlkp.",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mzk-gorzow.com.pl",
+   "miasto": "Gorzów Wlkp.",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.mzk-gorzow.com.pl/cennik.html",
+   "odczyty": [
+    [
+     "2026-12-17",
+     154.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-plock",
+   "nazwa": "Bilet miesięczny w Płocku – 30 dni, strefa miejska, normalny",
+   "krotko": "Bilet miesięczny w Płocku",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "kmplock.eu",
+   "miasto": "Płock",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.kmplock.eu/bilety/cennik-biletow/",
+   "odczyty": [
+    [
+     "2026-12-17",
+     146.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-zielona-gora",
+   "nazwa": "Bilet miesięczny w Zielonej Górze – 30 dni, strefa A (miasto), normalny",
+   "krotko": "Bilet miesięczny w Zielonej Górze",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mzk.zgora.pl",
+   "miasto": "Zielona Góra",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+   "odczyty": [
+    [
+     "2026-12-17",
+     90.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "odpady-warszawa-blok",
+   "nazwa": "Wywóz śmieci w Warszawie – blok (zabudowa wielolokalowa), za gospodarstwo domowe",
+   "krotko": "Wywóz śmieci w Warszawie (blok)",
+   "r": "m",
+   "ik": "home",
+   "grupa": "Wywóz śmieci",
+   "j": "zł/mies.",
+   "zrodlo": "warszawa19115.pl",
+   "film": false,
+   "skutek": {
+    "x": 12,
+    "zal": ""
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://warszawa19115.pl/-/oplata-za-gospodarowanie-odpadami-komunalnymi",
+   "odczyty": [
+    [
+     "2026-12-17",
+     85.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "odpady-warszawa-dom",
+   "nazwa": "Wywóz śmieci w Warszawie – dom jednorodzinny, za gospodarstwo domowe (bez kompostownika)",
+   "krotko": "Wywóz śmieci w Warszawie (dom)",
+   "r": "m",
+   "ik": "home",
+   "grupa": "Wywóz śmieci",
+   "j": "zł/mies.",
+   "zrodlo": "warszawa19115.pl",
+   "film": false,
+   "skutek": {
+    "x": 12,
+    "zal": ""
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://warszawa19115.pl/-/oplata-za-gospodarowanie-odpadami-komunalnymi",
+   "odczyty": [
+    [
+     "2026-12-17",
+     107.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "drewno-gorlice",
+   "nazwa": "Drewno opałowe (sosna, S4) w Nadleśnictwie Gorlice – za 1 m³ z VAT, na składzie w lesie",
+   "krotko": "Drewno opałowe w lesie (Nadleśnictwo Gorlice)",
+   "r": "n",
+   "ik": "flame",
+   "grupa": "Opał",
+   "j": "zł/m³",
+   "zrodlo": "lasy.gov.pl",
+   "film": false,
+   "skutek": {
+    "za": "metr sześcienny"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://gorlice.krakow.lasy.gov.pl/sprzedaz-drewna-choinek-i-sadzonek",
+   "odczyty": [
+    [
+     "2026-12-17",
+     221.4
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
+   "bledy": 0
+  },
+  {
+   "id": "drewno-miechow",
+   "nazwa": "Drewno opałowe (sosna, S4, 0,5–1,5 m) w Nadleśnictwie Miechów – za 1 m³ z VAT, na składzie",
+   "krotko": "Drewno opałowe w lesie (Nadleśnictwo Miechów)",
+   "r": "n",
+   "ik": "flame",
+   "grupa": "Opał",
+   "j": "zł/m³",
+   "zrodlo": "lasy.gov.pl",
+   "film": false,
+   "skutek": {
+    "za": "metr sześcienny"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://miechow.krakow.lasy.gov.pl/documents/688517/53775805/Cennik+detalicznej+sprzeda%C5%BCy+drewna+obowi%C4%85zuj%C4%85cy+od+21.07.2026+r.+.pdf/a7058d56-daff-9322-49f7-8c2cae315d81",
+   "odczyty": [
+    [
+     "2026-12-17",
+     233.7
+    ]
+   ],
+   "ostatnia_proba": "2026-12-17",
+   "ostatni_ok": "2026-12-17",
    "bledy": 0
   },
   {
