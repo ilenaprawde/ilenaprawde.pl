@@ -1,40 +1,39 @@
 {
- "data": "2026-12-16",
+ "data": "2026-12-17",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "drukarka?",
+  "Wigilia?",
   "hot dog za żappsy?",
   "garaż?",
   "pusty pokój?",
-  "plan rodzinny?",
   "żarówka?",
+  "plan rodzinny?",
+  "siłownia?",
   "Allegro Smart?",
-  "tabletka?",
-  "prąd?",
-  "Wigilia?"
+  "drukarka?"
  ],
  "sezon": "Wigilia?",
  "film_wczoraj": {
-  "nr": 35,
-  "id": "drukarka",
-  "slowo": "drukarka?"
+  "nr": 36,
+  "id": "wigilia",
+  "slowo": "Wigilia?"
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-16.json",
-  "yt": "yt_2026-12-16.json"
+  "ruch": "ruch_2026-12-17.json",
+  "yt": "yt_2026-12-17.json"
  },
  "wyniki": {
   "zappsy": {
    "strona": 10,
-   "yt": 294,
-   "razem": 304,
+   "yt": 301,
+   "razem": 311,
    "slowo": "hot dog za żappsy?"
   },
   "garaz": {
    "strona": 10,
-   "yt": 177,
-   "razem": 187,
+   "yt": 192,
+   "razem": 202,
    "slowo": "garaż?"
   },
   "pokoj": {
@@ -43,22 +42,28 @@
    "razem": 44,
    "slowo": "pusty pokój?"
   },
-  "podzial-abonamentu": {
-   "strona": 13,
-   "yt": 25,
-   "razem": 38,
-   "slowo": "plan rodzinny?"
-  },
   "led": {
    "strona": 10,
-   "yt": 13,
-   "razem": 23,
+   "yt": 14,
+   "razem": 24,
    "slowo": "żarówka?"
+  },
+  "podzial-abonamentu": {
+   "strona": 0,
+   "yt": 18,
+   "razem": 18,
+   "slowo": "plan rodzinny?"
+  },
+  "silownia": {
+   "strona": 8,
+   "yt": 9,
+   "razem": 17,
+   "slowo": "siłownia?"
   },
   "allegro-smart": {
    "strona": 0,
-   "yt": 19,
-   "razem": 19,
+   "yt": 13,
+   "razem": 13,
    "slowo": "Allegro Smart?"
   },
   "drukarka": {
@@ -67,23 +72,35 @@
    "razem": 13,
    "slowo": "drukarka?"
   },
-  "lek-dawka": {
-   "strona": 9,
-   "yt": 2,
-   "razem": 11,
-   "slowo": "tabletka?"
-  },
   "g12": {
    "strona": 0,
-   "yt": 10,
-   "razem": 10,
+   "yt": 13,
+   "razem": 13,
    "slowo": "prąd?"
+  },
+  "lek-dawka": {
+   "strona": 9,
+   "yt": 3,
+   "razem": 12,
+   "slowo": "tabletka?"
+  },
+  "wigilia": {
+   "strona": 11,
+   "yt": 0,
+   "razem": 11,
+   "slowo": "Wigilia?"
   },
   "karp": {
    "strona": 10,
    "yt": 0,
    "razem": 10,
    "slowo": "karp?"
+  },
+  "zamiennik": {
+   "strona": 9,
+   "yt": 1,
+   "razem": 10,
+   "slowo": "lek z apteki?"
   },
   "choinka": {
    "strona": 9,
@@ -96,18 +113,6 @@
    "yt": 0,
    "razem": 9,
    "slowo": "1°C w domu?"
-  },
-  "zamiennik": {
-   "strona": 9,
-   "yt": 0,
-   "razem": 9,
-   "slowo": "lek z apteki?"
-  },
-  "silownia": {
-   "strona": 8,
-   "yt": 0,
-   "razem": 8,
-   "slowo": "siłownia?"
   },
   "lampki": {
    "strona": 7,
@@ -133,35 +138,17 @@
    "razem": 4,
    "slowo": "duże opakowanie?"
   },
-  "bnpl": {
-   "strona": 3,
-   "yt": 0,
-   "razem": 3,
-   "slowo": "zakup na raty?"
-  },
-  "czuwanie": {
-   "strona": 0,
-   "yt": 3,
-   "razem": 3,
-   "slowo": "tryb czuwania?"
-  },
   "gwarancja": {
    "strona": 3,
    "yt": 0,
    "razem": 3,
    "slowo": "gwarancja?"
   },
-  "podroz": {
+  "lpg": {
    "strona": 0,
-   "yt": 3,
-   "razem": 3,
-   "slowo": "podróż?"
-  },
-  "akcyza-alkohol": {
-   "strona": 2,
-   "yt": 0,
+   "yt": 2,
    "razem": 2,
-   "slowo": "akcyza?"
+   "slowo": "tankowanie?"
   },
   "ogrzewanie": {
    "strona": 1,
@@ -169,17 +156,11 @@
    "razem": 2,
    "slowo": "ogrzewanie?"
   },
-  "streaming": {
+  "podroz": {
    "strona": 0,
    "yt": 2,
    "razem": 2,
-   "slowo": "Netflix?"
-  },
-  "suszarka": {
-   "strona": 0,
-   "yt": 2,
-   "razem": 2,
-   "slowo": "suszarka?"
+   "slowo": "podróż?"
   },
   "telefon": {
    "strona": 0,
@@ -187,17 +168,23 @@
    "razem": 2,
    "slowo": "ładowanie?"
   },
+  "czuwanie": {
+   "strona": 0,
+   "yt": 1,
+   "razem": 1,
+   "slowo": "tryb czuwania?"
+  },
   "prad-swieta": {
    "strona": 1,
    "yt": 0,
    "razem": 1,
    "slowo": "prąd w święta?"
   },
-  "wigilia": {
-   "strona": 1,
-   "yt": 0,
+  "streaming": {
+   "strona": 0,
+   "yt": 1,
    "razem": 1,
-   "slowo": "Wigilia?"
+   "slowo": "Netflix?"
   }
  }
 }
