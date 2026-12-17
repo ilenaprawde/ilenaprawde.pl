@@ -1531,6 +1531,8 @@ ${banerPremium({ staly: ['Ceny', D.bn], baza: BAZA, menu: 'ceny' })}
 <p class="pyt">${esc(D.pyt)}</p>${CENY.P.some(p => p.dz === D.id && p.wyk.length >= 3) ? `
 <p class="cz-wy">Wykresy: ostatnie ${SC.WYKRES_DNI} dni.</p>` : ''}</section>
 ${SC.trescDzial(D, CENY.P, CENY_D.grupy, DZIS_C, BAZA)}
+<script src="/indeks_wykres.js?v=${V('indeks_wykres.js')}" defer></script>
+<script src="/ceny_wykres.js?v=${V('ceny_wykres.js')}" defer></script>
 <section class="card"><p class="rk-l cz-nav"><a href="${BAZA}/ceny/">${N214.ikona('receipt', 'tik m')}Wszystkie grupy cen</a><a href="${BAZA}/tydzien/">${N214.ikona('calendar', 'tik m')}Tygodnik</a></p>
 <p class="pyt rk-st">Ceny ze stron sklepów, serwisów i porównywarek, sprawdzane automatem. Zmiany liczymy tylko z potwierdzonych odczytów. Skutek w zł liczymy tym samym wzorem co kalkulator. Bez linków partnerskich. To nie jest porada.</p></section>
 ${stopkaN}

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:rzeszow-muzeum-okregowe-niedziela@ilenaprawde.pl
-DTSTAMP:20261216T050000Z
+DTSTAMP:20261217T050000Z
 DTSTART;TZID=Europe/Warsaw:20261220T100000
 DTEND;TZID=Europe/Warsaw:20261220T160000
 SUMMARY:Muzeum Okręgowe w Rzeszowie w niedzielę

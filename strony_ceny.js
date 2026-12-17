@@ -221,6 +221,16 @@ function wykres(pkt, kier, nazwa, j, o = {}) {
 
 // N333: rodzaj liczby przy każdej cenie – średnia podana przez źródło (paliwa: kraj / województwo) / cena w jednym sklepie / cena u źródła
 // (cennik firmy, taryfa) / cena z kalkulatora sprawdzona ręcznie; sam rodzaj, bez ocen
+// N340: co ile dni automat sprawdza cenę (pole co z fabryki) – wykres: przerwa w linii po dłuższej luce, linia schodkowa przy odczytach co tydzień / co miesiąc
+const CO_DNI = co => /codziennie/.test(co || '') ? 1 : /tydzie/.test(co || '') ? 7 : /miesi/.test(co || '') ? 30 : 7;
+// N340: wygląd dużego wykresu w „Historii ceny” (tylko /ceny/<dział>/ – nie w proba.css, żeby /indeks/ i /tydzien/ się nie zmieniały)
+const CZW_CSS = '.cz-h[open]{margin-left:0}.cz-h summary{min-height:44px}.cz-h[open] summary{margin-left:46px}.cz-h ul{margin-left:46px}'
+  + '.czw{margin:4px 0 10px}.czw-z{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}'
+  + '.czw-z button{min-height:44px;padding:0 14px;border:2px solid var(--linia);border-radius:22px;background:var(--karta);color:var(--tekst);font:inherit;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+  + '.czw-z button[aria-pressed=true]{background:var(--tekst);border-color:var(--tekst);color:var(--karta)}.czw-z button:focus-visible,.czw-b:focus-visible{outline:3px solid var(--akc);outline-offset:2px}'
+  + '.czw-wn{margin:0 0 4px;font-size:15px;line-height:1.4;color:var(--tekst)}.czw-b{position:relative;border-radius:8px;padding-left:12px}'
+  + '.czw .ix-d{max-width:none;font-size:12.5px;overflow:visible}.czw .ix-d.czw-g g circle:not(.kon){display:none}.czw .ix-d .czw-gr{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 3}'
+  + '.czw-p{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--mut)}';
 const rodzajCeny = p => p.woj ? 'Średnia w województwie' : /średni/i.test(p.nazwa || '') ? 'Średnia w Polsce' : SKLEP[p.zrodlo] ? 'Cena w jednym sklepie'
   : p.zDanych ? 'Cena sprawdzona ręcznie' : 'Cena u źródła';
 function wiersz(p, baza) {
@@ -230,8 +240,10 @@ function wiersz(p, baza) {
   const zr = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${esc(p.zrodlo || p.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : esc(p.zrodlo || '');
   const bl = p.bledy >= 2 && !(p.akt && p.akt.st === 'brak') ? `<p class="cz-b">Nie udało się sprawdzić ceny ostatnio (${p.bledy} razy z rzędu) – pokazujemy ostatnią potwierdzoną.</p>` : '';
   // N330: historia – zmiany ceny z ostatnich 120 dni (najnowsze pierwsze, do 8), tylko gdy cena się zmieniała
+  // N340: „Historia ceny” przy KAŻDEJ cenie z ≥ 2 odczytami; po rozwinięciu duży wykres z filtrem 30 dni · 90 dni · Rok (ceny_wykres.js,
+  // dane /dane/ceny_historia/<id>.json); bez JS – ta sama lista zmian co dotąd
   const hist = []; (p.odc || []).forEach(o => { if (!hist.length || Math.abs(hist[hist.length - 1].c - o.c) > 1e-9) hist.push(o); });
-  const hi = hist.length >= 2 ? `<details class="cz-h"><summary>Historia ceny</summary><ul>${hist.slice(-8).reverse().map((o, k) => `<li>od ${dm(o.d)}: <b>${cena(o.c, p.j)}</b></li>`).join('')}</ul></details>` : '';
+  const hi = (p.odc || []).length >= 2 ? `<details class="cz-h" data-h="${esc(p.id)}" data-j="${esc(p.j || 'zł')}" data-k="${esc(p.krotko || p.nazwa)}" data-co="${CO_DNI(p.co)}"><summary>Historia ceny</summary><ul>${hist.slice(-8).reverse().map((o, k) => `<li>od ${dm(o.d)}: <b>${cena(o.c, p.j)}</b></li>`).join('')}</ul></details>` : '';
   return `<li class="cz" id="c-${p.id}">
  <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.nazwa)}</h3><p class="cz-c"><b>${cena(p.teraz, p.j)}</b>${p.opak && p.opak.cena_za && p.opak.j !== 'szt.' ? `<small class="cz-op1">${esc(opakT(p.opak))} · ${esc(cena(p.opak.cena_za, p.opak.j_za))}</small>` : ''}${wykres(p.wyk, kl, p.krotko || p.nazwa, p.j)}</p></div></div>
  ${zm}${aktHtml(p.akt)}${bl}${hi}
@@ -354,6 +366,7 @@ ${sekcjaOpak(OP, baza)}<section class="cz-dz" aria-labelledby="hwsz"><h2 id="hws
 <div class="card cz-dl">
 ${G.map(g => sekcjaGrupy(P, g, dzis, baza, otw)).join('\n')}
 </div></section>
+<style>${CZW_CSS}</style>
 ${L.some(p => p.woj) ? `<script>${WOJ_JS}</script>` : ''}
 <script>${HASH_JS}</script>`;
 }
