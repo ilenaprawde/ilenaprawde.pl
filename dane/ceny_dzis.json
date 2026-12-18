@@ -7541,6 +7541,33 @@
    "bledy": 0
   },
   {
+   "id": "bilet-lublin-mieszkaniec",
+   "nazwa": "Bilet miesięczny w Lublinie dla mieszkańca – z Lubelską Kartą Miejską (PIT w Lublinie), 30 dni, strefy 1+2 (bilet bez karty: strefa 1), wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Lublinie z Lubelską Kartą Miejską (PIT w Lublinie), strefy 1+2",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "lubika.zdtm.lublin.eu",
+   "miasto": "Lublin",
+   "mieszkaniec": true,
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+   "odczyty": [
+    [
+     "2026-12-18",
+     96.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
    "id": "bilet-rzeszow",
    "nazwa": "Bilet miesięczny w Rzeszowie – 30 dni, strefa A (miasto), cała sieć, normalny",
    "krotko": "Bilet miesięczny w Rzeszowie",
@@ -7823,6 +7850,33 @@
     [
      "2026-12-18",
      84.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-rybnik-mieszkaniec",
+   "nazwa": "Bilet miesięczny w Rybniku dla mieszkańca – z kartą RYBKA (meldunek stały albo PIT w Rybniku), 30 dni, strefa 0 (Rybnik), normalny",
+   "krotko": "Bilet miesięczny w Rybniku z kartą RYBKA (meldunek albo PIT w Rybniku)",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "km.rybnik.pl",
+   "miasto": "Rybnik",
+   "mieszkaniec": true,
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://km.rybnik.pl/445/cennik-biletow-i-oplat.html",
+   "odczyty": [
+    [
+     "2026-12-18",
+     70.0
     ]
    ],
    "ostatnia_proba": "2026-12-18",
