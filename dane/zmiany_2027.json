@@ -21,9 +21,9 @@
   },
   {
    "id": "prad", "grupa": "kazdy", "ik": "bolt", "t": "Prąd (Tauron)", "dla": "Tauron, 1868 kWh rocznie",
-   "zd": "Prąd: {kw} więcej przez rok – tańsza kilowatogodzina, wyższa opłata stała.", "kw": 4.38, "okres": "rok",
+   "zd": "Prąd: {kw} więcej przez rok – tańsza kilowatogodzina, wyższa opłata stała.", "kw": 4.4, "okres": "rok",
    "krotko": "1868 kWh rocznie, G11, Tauron.",
-   "licz": { "sk": [ { "nowa": 0.9638, "stara": 0.9741, "ile": 1868 }, { "nowa": 8.98, "stara": 7.38, "ile": 12, "vat": 1.23 } ] },
+   "licz": { "sk": [ { "nowa": 0.9638, "stara": 0.9741, "ile": 1868 }, { "nowa": 11.05, "stara": 9.08, "ile": 12 } ] },
    "k": "urzadzenie",
    "zrodla": [
     { "n": "URE, komunikat z 18.12.2026 (taryfy na 2027 r.)", "u": "https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13572,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzila-taryfy-na-sprzedaz-przesyl-i-dys.html" },
@@ -109,7 +109,7 @@
   { "ik": "smoking-no", "t": "Średnia cena paczki papierosów na 2027 r.", "zd": "Ministerstwo Finansów ogłasza ją w grudniu." }
  ],
  "faq": [
-  ["Ile więcej zapłaci typowy dom w 2027 r.?", "Na dziś 52,38 zł: abonament RTV rośnie z 30,50 zł do 34,50 zł miesięcznie (48 zł rocznie), prąd u Tauronu przy 1868 kWh rocznie – 4,38 zł więcej (kilowatogodzina tańsza: 0,9638 zł zamiast 0,9741 zł, ale opłata sieciowa stała 8,98 zł zamiast 7,38 zł netto miesięcznie), a opłata mocowa zostaje bez zmian. Cenę gazu na 2027 r. ustali ustawa, która czeka na podpis Prezydenta."],
+  ["Ile więcej zapłaci typowy dom w 2027 r.?", "Na dziś 52,40 zł: abonament RTV rośnie z 30,50 zł do 34,50 zł miesięcznie (48 zł rocznie), prąd u Tauronu przy 1868 kWh rocznie – 4,40 zł więcej (kilowatogodzina tańsza: 0,9638 zł zamiast 0,9741 zł, ale opłata sieciowa stała 11,05 zł zamiast 9,08 zł miesięcznie z VAT), a opłata mocowa zostaje bez zmian. Cenę gazu na 2027 r. ustali ustawa, która czeka na podpis Prezydenta."],
   ["O ile drożeją papierosy od 1 stycznia 2027 r.?", "Stała część akcyzy rośnie z 414 zł do 476,10 zł za 1000 sztuk. W paczce 20 sztuk to 1,53 zł więcej podatku z VAT, przy paczce dziennie 557,60 zł rocznie. Cenę w sklepie ustala producent."],
   ["Czy benzyna zdrożeje od stycznia?", "Opłata paliwowa rośnie: benzyna z 210,29 zł do 216,39 zł za 1000 litrów, olej napędowy z 453,52 zł do 466,68 zł (z VAT: 7,50 zł i 16,19 zł na 1000 litrów). Auto na benzynę, które przejeżdża 15 000 km rocznie (855 l przy 5,7 l na 100 km), zapłaci 6,42 zł więcej przez rok. Akcyza na paliwa zostaje bez zmian. Cena na stacji zależy głównie od cen ropy."],
   ["Co zmienia się na plus?", "Płaca minimalna rośnie do 4950 zł brutto – na rękę 3703,93 zł, o 98,08 zł więcej niż w 2026 r. Renta wdowia to od stycznia 25% drugiego świadczenia zamiast 15% – ZUS podwyższy ją sam, bez wniosku."]
