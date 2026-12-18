@@ -282,7 +282,7 @@
    "gora": "Do pracy w mieście, rocznie:"
   },
   "57": {
-   "big": "1,95 zł",
+   "big": "1,93 zł",
    "sub": "za godzinę – farelka i grzejnik olejowy tyle samo",
    "gora": "Ile kosztuje godzina grzania (2000 W)?"
   },
@@ -293,7 +293,7 @@
   },
   "59": {
    "big": "17 lat",
-   "sub": "tyle trwa zwrot – 183 zł rocznie",
+   "sub": "tyle trwa zwrot – 181 zł rocznie",
    "gora": "Nowa lodówka tylko dla oszczędności prądu:"
   },
   "60": {
@@ -307,8 +307,8 @@
    "gora": "6 dni ferii w górach, rodzina 2+2:"
   },
   "62": {
-   "big": "1,22 zł",
-   "sub": "woda 77 gr, prąd 45 gr",
+   "big": "1,21 zł",
+   "sub": "woda 77 gr, prąd 44 gr",
    "gora": "Jedno pranie, prąd i woda:"
   },
   "63": {
@@ -317,7 +317,7 @@
    "gora": "Ulga na dwoje dzieci, PIT za 2026:"
   },
   "64": {
-   "big": "1,25 zł",
+   "big": "1,23 zł",
    "sub": "8 godzin na najwyższym ustawieniu",
    "gora": "Koc elektryczny, cała noc:"
   },
@@ -378,7 +378,7 @@
   },
   "76": {
    "big": "21 gr",
-   "sub": "tyle prądu – ferie po 4 godziny dziennie: 11,77 zł",
+   "sub": "tyle prądu – ferie po 4 godziny dziennie: 11,64 zł",
    "gora": "Konsola do gier, godzina grania:"
   },
   "77": {
@@ -417,7 +417,7 @@
    "gora": "Miska płatków codziennie przez rok:"
   },
   "84": {
-   "big": "616 zł",
+   "big": "601 zł",
    "sub": "rocznie mniej za prąd",
    "gora": "5 prostych zmian w domu:"
   },
@@ -493,32 +493,32 @@
   },
   "100": {
    "big": "27 zł",
-   "sub": "rocznie – ceny prądu z grudnia",
+   "sub": "rocznie – taryfy prądu na 2027",
    "gora": "Router włączony na noc:"
   },
   "101": {
    "big": "ile kosztuje?",
-   "sub": "sprawdzamy na cenach prądu z grudnia",
+   "sub": "sprawdzamy na taryfach prądu na 2027",
    "gora": "Komputer włączony całą dobę:"
   },
   "102": {
-   "big": "85 gr",
-   "sub": "rocznie – ceny prądu z grudnia",
+   "big": "84 gr",
+   "sub": "rocznie – taryfy prądu na 2027",
    "gora": "Ładowarka zostawiona w gniazdku:"
   },
   "103": {
    "big": "ile kosztuje?",
-   "sub": "sprawdzamy na cenach prądu z grudnia",
+   "sub": "sprawdzamy na taryfach prądu na 2027",
    "gora": "Wieczór przed telewizorem:"
   },
   "104": {
-   "big": "231 zł",
-   "sub": "za prąd – ceny z grudnia",
+   "big": "228 zł",
+   "sub": "za prąd – taryfy na 2027",
    "gora": "Duża zamrażarka, cały rok:"
   },
   "105": {
    "big": "ile kosztuje?",
-   "sub": "sprawdzamy na cenach z grudnia",
+   "sub": "sprawdzamy na taryfach na 2027",
    "gora": "Jedno mycie w zmywarce:"
   },
   "106": {
@@ -533,36 +533,36 @@
   },
   "108": {
    "big": "6 gr",
-   "sub": "3 minuty – ceny prądu z grudnia",
+   "sub": "3 minuty – taryfy prądu na 2027",
    "gora": "Odgrzanie obiadu w mikrofalówce:"
   },
   "109": {
    "big": "ile kosztuje?",
-   "sub": "sprawdzamy na cenach prądu z grudnia",
+   "sub": "sprawdzamy na taryfach prądu na 2027",
    "gora": "Jedno pieczenie w piekarniku:"
   },
   "110": {
    "big": "51 gr",
-   "sub": "za prąd – ceny z grudnia",
+   "sub": "za prąd – taryfy na 2027",
    "gora": "Kwadrans suszenia włosów:"
   },
   "111": {
    "big": "ile kosztuje?",
-   "sub": "sprawdzamy na cenach prądu z grudnia",
+   "sub": "sprawdzamy na taryfach prądu na 2027",
    "gora": "Grzałka w łazience, 2 godziny dziennie:"
   },
   "112": {
-   "big": "2,34 zł",
-   "sub": "za prąd – ceny z grudnia",
+   "big": "2,31 zł",
+   "sub": "za prąd – taryfy na 2027",
    "gora": "Godzina prasowania:"
   },
   "113": {
    "big": "ile kosztuje?",
-   "sub": "sprawdzamy na cenach prądu z grudnia",
+   "sub": "sprawdzamy na taryfach prądu na 2027",
    "gora": "Godzina odkurzania:"
   },
   "114": {
-   "big": "147 zł",
+   "big": "137 zł",
    "sub": "rocznie mniej z taryfą nocną",
    "gora": "Sprawdź 5 rachunków · 1/5 · prąd"
   },
@@ -585,6 +585,11 @@
    "big": "294 zł",
    "sub": "mniej w sezonie za 1°C",
    "gora": "Sprawdź 5 rachunków · 5/5 · ogrzewanie"
+  },
+  "119": {
+   "big": "10 zł",
+   "sub": "zamiast 150 zł – bilet miesięczny dla mieszkańca",
+   "gora": "Ile kosztuje ten sam bilet miesięczny?"
   }
  }
 }
