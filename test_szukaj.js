@@ -203,7 +203,9 @@ for (const [q, cel, pierwszy] of KAFEL) {
     wojPb.slice(0, 3).forEach(e => CENY.push([`benzyna ${e.w}`, e.u, 1]));
     if (!wojPb.length) console.log('uwaga Szukaj ceny: dziś brak świeżych cen benzyny w województwach – przypadki województw pominięte');
     // N347: bilet miesięczny w mieście – „bilet miesięczny gdańsk” → wiersz tego miasta (dla każdego, nie cena dla mieszkańca) wśród 2 pierwszych
-    [['bilet miesięczny gdańsk', '/ceny/transport/#c-bilet-gdansk'], ['bilet miesięczny kraków', '/ceny/transport/#c-bilet-krakow'], ['bilet miesięczny szczecin', '/ceny/transport/#c-bilet-szczecin']]
+    [['bilet miesięczny gdańsk', '/ceny/transport/#c-bilet-gdansk'], ['bilet miesięczny kraków', '/ceny/transport/#c-bilet-krakow'], ['bilet miesięczny szczecin', '/ceny/transport/#c-bilet-szczecin'],
+     // N348: kolejne miasta (adresy od GPT sprawdzone automatem)
+     ['bilet miesięczny wrocław', '/ceny/transport/#c-bilet-wroclaw'], ['bilet miesięczny lublin', '/ceny/transport/#c-bilet-lublin'], ['bilet miesięczny bielsko-biała', '/ceny/transport/#c-bilet-bielsko']]
       .forEach(([q, u]) => { if (C.e.some(e => e.u === u)) CENY.push([q, u, 2]); else console.log(`uwaga Szukaj ceny: brak pozycji ${u} w indeksie – przypadek „${q}” pominięty`); });
     for (const [q, cel, n = 3] of CENY) {
       const w = znajdzCeny(C, q).map(e => e.u);
