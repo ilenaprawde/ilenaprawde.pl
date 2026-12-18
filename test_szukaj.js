@@ -60,6 +60,8 @@ const PRZYPADKI = [
   ['cena biletu do zoo', '/ceny/atrakcje/'],
   ['indeks cen', '/indeks/', 1],   // N266
   ['co podrożało w listopadzie', '/indeks/', 3],   // N266
+  ['raport bilety miesięczne', '/raporty/bilety-miesieczne-2027-01/', 1],   // N364: dział Raporty
+  ['ranking biletów miesięcznych miasta', '/raporty/bilety-miesieczne-2027-01/', 3],   // N364
   ['co zdrożeje od stycznia', '/ceny/zmiany-2027/', 1],   // N239
   ['podwyżki 2027', '/ceny/zmiany-2027/'],
   ['ogrzewanie gazem', K('ogrzewanie'), 1],

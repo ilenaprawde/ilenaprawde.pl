@@ -70,6 +70,9 @@ const SW = require('./strony_weekend.js');   // N339: „Na weekend w Twoim woje
 const SIX = require('./strony_indeks.js');   // N266: Indeks Ile Naprawdę /indeks/ (co miesiąc, dane z fabryka/silnik/indeks.py)   // N215: /ceny/ (co potaniało, co podrożało) i tygodnik /tydzien/
 const SR = require('./strony_rachunki.js');   // N227: /moje-rachunki/ (modele pozycji z RACHUNKI w dane.js)
 const SZM = require('./strony_zmiany.js');
+const SRP = require('./strony_raporty.js');   // N364: dział Raporty – /raporty/ i /raporty/<id>/ (raporty dla mediów, dane/raporty/*-strona.json z fabryki)
+const RAPORTY = SRP.wczytaj();
+{ const RB = RAPORTY.find(R => R.rodzaj === 'bilety'); if (RB) SC.ustawRaport({ u: SRP.adres(RB), t: RB.tytul }); }   // N364: link z /ceny/transport/
 const SI = require('./strony_info.js');   // N259: /jak-liczymy/, /dla-mediow/, /osadz/<id>/ (kalkulator do wklejenia)   // N239: /ceny/zmiany-RRRR/ – co zdrożeje od 1 stycznia (dane/zmiany_RRRR.json)
 const ZMIANY = SZM.wczytaj();
 const PY = process.platform === 'win32' ? 'python' : 'python3';   // N202: chmura/Actions (Linux) nie mają polecenia `python`
@@ -899,6 +902,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
    ...SW.WOJ.map(([n, w]) => [`/weekend/${w}/`, `Na weekend: ${n}`, 'map-pin', 'co taniej w weekend', `weekend ${n} ${(SW.MIASTA[w] || []).join(' ')} sobota niedziela co robić tanio za darmo z dziećmi basen muzeum lodowisko koncert wydarzenia`]),
    ...SC.DZIALY.filter(D => CENY.P.some(p => p.dz === D.id)).map(D => [`/ceny/${D.id}/`, D.st, D.ik, 'ceny dziś', `ceny ${D.nazwa} ${D.pyt} ${[...new Set(CENY.P.filter(p => p.dz === D.id).map(p => p.grupa))].join(' ')} cena dziś ile kosztuje podrożało potaniało`]),   // N330
    ['/tydzien/', 'Tygodnik: zmiany cen co niedzielę', 'calendar', 'co niedzielę', 'tygodnik niedziela tydzień zmiany cen'],
+   ...RAPORTY.map(R => [SRP.adres(R), 'Raport: bilet miesięczny w miastach', 'bus', R.wydanie, `raport bilet miesięczny 30-dniowy komunikacja miejska ranking miast ${R.miasta.map(x => x.miasto).join(' ')} mzk mpk ztm dane dla mediów`]),   // N364
    ['/indeks/', 'Indeks: co podrożało w miesiącu', 'chart-bar', 'co miesiąc', 'indeks cen inflacja koszyk miesiąc miesięczny co podrożało w listopadzie grudniu drożyzna dane csv'],
    ['/odcinki/', 'Wszystkie odcinki', 'play', 'filmy', 'odcinki filmy film youtube tiktok facebook wideo'],
    ...ZMIANY.map(Z => [Z.adres, `Co zdrożeje od 1 stycznia ${Z.rok}?`, 'trending-up', 'zmiany od stycznia', `co zdrożeje podrożeje podwyżki zmiany od 1 stycznia ${Z.rok} nowy rok ${Z.pozycje.map(p => p.t).join(' ')} akcyza opłata paliwowa`])].forEach(([u, h, ik, w, s]) => { SZ_IK.add(ik); szE.push({ typ: 'strona', u, h, w, ik, dz: 'dz-zakupy', s, waga: -0.3 }); });
@@ -1232,7 +1236,15 @@ ${analityka}
     const JL = SI.jakLiczymy({ I: window.ILE, CD: CENY_D, poprawki: SI.wczytaj(fs), baza: BAZA });
     JL_LASTMOD = JL.lastmod;
     strInfo('jak-liczymy/index.html', JL, [['Jak liczymy']]);
-    strInfo('dla-mediow/index.html', SI.dlaMediow({ I: window.ILE, katUrl, ikona: ik => N214.ikona(ik, 'tik m'), baza: BAZA, CD: CENY_D, sezon: (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })(), dzis: process.env.SEZON_DZIS || dataPL(Date.now()) }), [['Dla mediów']]);   // N268: przykład z sezonu
+    // N364: /dla-mediow/ – Gotowe tematy, Kalendarz zmian cen (60 dni), Wykresy do pobrania (raporty + wykres Indeksu jako SVG z podpisem), Zasady cytowania, Zapytaj o wyliczenie
+    const DM_DODATKI = (() => {
+      const dzisM = dataPL(Date.now()), IXp = SIX.wydania().find(W => !W.probny && !SIX.niepelne(W)) || null;
+      let ixSvg = null;
+      if (IXp) { const plik = `img/wykresy/indeks-${IXp.miesiac}.svg`, t = SRP.indeksSvg(IXp, SIX);
+        if (t) { let st = null; try { st = fs.readFileSync(plik, 'utf8'); } catch (e) {} if (st !== t) zapisz(plik, t); ixSvg = '/' + plik; } }
+      return SRP.mediaSekcje({ RR: RAPORTY, IX: IXp, SIX, IX_SVG: ixSvg, topZm: SC.top(CENY.P.filter(p => SC.swieza(p, DZIS_C)), 3), ZMIANY, dzis: dzisM, baza: BAZA, zglUrl: ZGL_URL, ikona: ik => N214.ikona(ik, 'tik m') });
+    })();
+    strInfo('dla-mediow/index.html', SI.dlaMediow({ I: window.ILE, katUrl, ikona: ik => N214.ikona(ik, 'tik m'), baza: BAZA, CD: CENY_D, sezon: (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })(), dzis: process.env.SEZON_DZIS || dataPL(Date.now()), dodatki: DM_DODATKI }), [['Dla mediów']]);   // N268: przykład z sezonu; N364: dodatki
   }
 
   // ---- N214: /oszczednosci/ – ranking oszczędności (prerender: cała lista w HTML; „Moje” = oszczednosci.js) ----
@@ -1679,6 +1691,33 @@ ${analityka}
 `);
   }
 
+  // ---- N364: dział Raporty – /raporty/ (lista) i /raporty/<id>/ (raport dla mediów; zamrożone dane z fabryki silnik/raport_bilety.py) ----
+  //      Wejście: /dla-mediow/ (Gotowe tematy, Wykresy do pobrania) i /ceny/transport/ (pod biletami w miastach); bez pozycji w menu.
+  if (RAPORTY.length) {
+    const ldBr = okr => ({ '@type': 'BreadcrumbList', itemListElement: okr.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: ORIGIN + u })) });
+    const strR = (plik, title, desc, canonical, ld, html) => zapisz(cel(plik), glowa(head({ title, desc, canonical, ld })) + `
+<body class="dz-zakupy rkpage czpage ixpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Raporty', 'dla mediów'], baza: BAZA })}
+<main class="col nad">
+${html}
+${stopkaN}
+</main>
+${analityka}
+</body>
+</html>
+`);
+    RAPORTY.forEach(R => {
+      const u = SRP.adres(R), nm = R.tytul.split('?')[0] + '?';
+      strR(u.slice(1) + 'index.html', R.tytul + ' | Ile Naprawdę', SRP.opisSeo(R).slice(0, 155), ORIGIN + u,
+        { '@context': 'https://schema.org', '@graph': [ldBr([['Ile Naprawdę', '/'], ['Raporty', '/raporty/'], [nm, u]]), SRP.ld(R, ORIGIN)] },
+        SRP.tresc(R, BAZA, okruszki([['Raporty', '/raporty/'], [nm]], BAZA)));
+    });
+    strR('raporty/index.html', 'Raporty Ile Naprawdę: ceny w liczbach | Ile Naprawdę', `Raporty dla mediów z danymi: ${RAPORTY[0].tytul}. Ceny z oficjalnych źródeł, ranking, pliki CSV na licencji CC BY 4.0.`.slice(0, 155), ORIGIN + '/raporty/',
+      { '@context': 'https://schema.org', '@graph': [ldBr([['Ile Naprawdę', '/'], ['Raporty', '/raporty/']]),
+        { '@type': 'CollectionPage', '@id': ORIGIN + '/raporty/', url: ORIGIN + '/raporty/', name: 'Raporty Ile Naprawdę', inLanguage: 'pl-PL', dateModified: RAPORTY[0].opublikowano, publisher: { '@id': ORIGIN + '/#org' } }] },
+      SRP.lista(RAPORTY, BAZA, okruszki([['Raporty']], BAZA)));
+  }
+
   // ---- N359 (decyzja Pawła 18.12.2026): /o-nas/ – „Co znajdziesz na Ile Naprawdę?” (6. pozycja menu, dział Informacje). Liczby z danych.
   //      Budowa po Indeksie i Tygodniku (linki do istniejących stron). Data zmiany = ostatnia zmiana tekstu (strony_info.js) albo listy kalkulatorów.
   {
@@ -1760,6 +1799,7 @@ const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/prom
   .map(([p, f]) => { const u = ORIGIN + p; return [u, (PLYTKI ? null : plikData(f)) || staraMapa[u] || dzis]; });
 const katurls = KATEGORIE.map((k, i) => [ORIGIN + katUrl(k), kurls.filter((_, j) => KALK[j].cat === i).map(x => x[1]).sort().pop() || naj]);   // N219: data najnowszej zmiany kalkulatora w kategorii
 const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/moje-rachunki/', naj], [ORIGIN + '/okazje/', dzis], [ORIGIN + '/ceny/', dzis], ...CENY_DZ,   // N214, N215, N227, N330
+  ...(RAPORTY.length ? [[ORIGIN + '/raporty/', RAPORTY[0].opublikowano], ...RAPORTY.map(R => [ORIGIN + SRP.adres(R), R.opublikowano])] : []),   // N364
   [ORIGIN + '/jak-liczymy/', JL_LASTMOD || dzis], [ORIGIN + '/dla-mediow/', naj], [ORIGIN + '/o-nas/', ONAS_LASTMOD || dzis],   // N259, N359
   ...ZMIANY.map(Z => { const u = ORIGIN + Z.adres; return [u, (PLYTKI ? null : plikData(Z.plik)) || staraMapa[u] || dzis]; }),   // N239
   ...(IX_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/indeks/', IX_LISTA.find(Z => !Z.probny).zbudowano], ...IX_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/indeks/${Z.miesiac}/`, Z.zbudowano])] : []),   // N266
@@ -1790,6 +1830,7 @@ Disallow: /dane/ceny_dzis.json
 Disallow: /dane/koszyk_ceny.json
 Disallow: /dane/tydzien/
 Disallow: /dane/indeks/*-strona.json
+Disallow: /dane/raporty/*-strona.json
 
 Sitemap: ${ORIGIN}/sitemap.xml
 `);
@@ -1825,7 +1866,7 @@ ${katL.join('\n')}
 - [Ceny dziś](${ORIGIN}/ceny/): co potaniało, co podrożało – ceny ze źródłem i datą odczytu
 - [Indeks Ile Naprawdę](${ORIGIN}/indeks/): miesięczne zmiany cen w złotych i procentach${IX_PUB.length ? `; pliki CSV i JSON (CC BY 4.0, nasze wyliczenia): ${IX_PUB.map(Z => `${ORIGIN}/dane/indeks/${Z.miesiac}.csv`).join(', ')}` : ''}
 - [Tygodnik cen](${ORIGIN}/tydzien/): co niedzielę 5 zmian cen przeliczonych na złotówki
-
+${RAPORTY.map(R => `- [${R.tytul}](${ORIGIN}${SRP.adres(R)}): ranking z oficjalnych cenników; plik CSV (CC BY 4.0, nasze wyliczenia): ${ORIGIN}/dane/raporty/${R.id}.csv\n`).join('')}
 ## Opcjonalne
 
 - [Oszczędności](${ORIGIN}/oszczednosci/): porady z kwotą roczną liczoną kalkulatorem

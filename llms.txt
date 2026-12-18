@@ -31,6 +31,7 @@ Ceny w kalkulatorach w większości sprawdza automat u źródła (sklepy interne
 - [Ceny dziś](https://ilenaprawde.pl/ceny/): co potaniało, co podrożało – ceny ze źródłem i datą odczytu
 - [Indeks Ile Naprawdę](https://ilenaprawde.pl/indeks/): miesięczne zmiany cen w złotych i procentach
 - [Tygodnik cen](https://ilenaprawde.pl/tydzien/): co niedzielę 5 zmian cen przeliczonych na złotówki
+- [Ile kosztuje bilet miesięczny? 30 miast, styczeń 2027](https://ilenaprawde.pl/raporty/bilety-miesieczne-2027-01/): ranking z oficjalnych cenników; plik CSV (CC BY 4.0, nasze wyliczenia): https://ilenaprawde.pl/dane/raporty/bilety-miesieczne-2027-01.csv
 
 ## Opcjonalne
 

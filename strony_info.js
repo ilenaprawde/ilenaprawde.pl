@@ -337,7 +337,7 @@ if(otw&&!p.firstChild){var i=document.createElement('iframe');i.src=a.getAttribu
 addEventListener('message',function(e){var d=e.data;if(e.origin!==location.origin||!d||d.ilenaprawde!=='wysokosc'||!/^[a-z0-9-]+$/.test(d.id))return;
 var i=document.querySelector('iframe[data-pod="'+d.id+'"]');if(i)i.style.height=d.h+'px'})})()</script>`;
 
-function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date().toISOString().slice(0, 10), CD }) {
+function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date().toISOString().slice(0, 10), CD, dodatki = '' }) {   // N364: dodatki = Gotowe tematy, Kalendarz zmian, Wykresy, Zasady cytowania, Zapytaj (strony_raporty.js → mediaSekcje)
   const L = I.KALK.filter(c => !c.bezListy), n = L.length;
   const tytul = 'Darmowy kalkulator kosztów na Twoją stronę';
   const opis = `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')} do wklejenia na bloga lub portal za darmo: prąd, paliwo, zakupy, PIT. Bez reklam i ciasteczek, większość cen aktualizuje się sama.`;
@@ -349,9 +349,10 @@ function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date(
   const pasuje = [prz, ...PM.reszta].map(c => `<li>${PM.temat(c.id) ? `<b>${esc(PM.temat(c.id))}</b> → ` : ''}<a href="${baza}/osadz/${c.id}/">${esc(c.haslo || c.krot)}</a></li>`).join('\n');
   const grupy = I.KATEGORIE.map((k, i) => ({ k, l: L.filter(c => c.cat === i) })).filter(g => g.l.length);
   const html = `<h1>${tytul}</h1>
-<p class="lead">Piszesz o cenach, rachunkach albo oszczędzaniu? Wklej u siebie nasz kalkulator – czytelnik od razu sprawdzi swoją kwotę.</p>
+<p class="lead">Piszesz o cenach, rachunkach albo oszczędzaniu? Weź gotowy temat z liczbami albo wklej u siebie nasz kalkulator – czytelnik od razu sprawdzi swoją kwotę.</p>
 ${zasady5(baza)}
-<h2>Jak wkleić</h2>
+${dodatki}<h2 id="wklej">Kalkulator na Twoją stronę</h2>
+<h3>Jak wkleić</h3>
 <ol class="jl-lista">
 <li>Wybierz kalkulator z listy niżej.</li>
 <li>Kliknij „Kopiuj kod”.</li>

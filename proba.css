@@ -933,6 +933,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .skad{margin:18px 0 6px;padding:2px 16px 6px;border-left:4px solid var(--akc);border-radius:4px}.skad h2{margin-top:12px}
 .wklej{margin:14px 0 0;border-top:1px solid var(--linia);padding-top:10px}
 .wklej>summary,.dm-kat>summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px}
+.dm-kat>summary{font-size:16px}
 .wklej>summary::after,.dm-kat>summary::after{content:'▾';margin-left:auto;transition:transform .3s}
 .wklej[open]>summary::after,.dm-kat[open]>summary::after{transform:rotate(180deg)}
 .kod{display:block;width:100%;box-sizing:border-box;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--tekst);background:var(--tlo);border:1px solid var(--linia);border-radius:10px;padding:8px;resize:vertical;margin:8px 0}
@@ -954,7 +955,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .dm-lista li>a{font-weight:600;color:var(--tekst)}
 .dm-akcje{display:flex;align-items:center;gap:12px}.dm-akcje a{color:var(--akc);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 .dm-akcje .kopiuj{padding:8px 12px;font-size:14px}
-.dm-filtr{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.dm-filtr button{min-height:40px;padding:6px 12px;border:1px solid var(--linia);border-radius:999px;background:transparent;color:var(--tekst);font:inherit;font-size:14px;cursor:pointer}.dm-filtr button[aria-pressed=true]{background:var(--akc);border-color:var(--akc);color:#fff;font-weight:700}
+.dm-filtr{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.dm-filtr button{min-height:44px;padding:8px 14px;border:1px solid var(--linia);border-radius:999px;background:transparent;color:var(--tekst);font:inherit;font-size:16px;cursor:pointer}.dm-filtr button[aria-pressed=true]{background:var(--akc);border-color:var(--akc);color:#fff;font-weight:700}
 .dm-pod{flex-basis:100%;border:1px dashed var(--linia);border-radius:12px;padding:2px;max-width:660px;box-sizing:border-box}.dm-pod iframe{display:block}
 .osadz{background:transparent}
 .os-in{max-width:640px;margin:0 auto;padding:4px;display:flex;flex-direction:column;gap:10px}

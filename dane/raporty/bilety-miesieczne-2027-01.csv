@@ -1,0 +1,32 @@
+"# Ile Naprawdę – bilet miesięczny w 30 miastach, styczeń 2027 (nasze wyliczenia). Nasze wyliczenia (miejsce w rankingu, różnice w zł, oszczędność z biletem dla mieszkańca, zmiana w styczniu) – licencja CC BY 4.0: możesz kopiować, cytować i publikować te liczby (także komercyjnie) z podaniem źródła: Ile Naprawdę, ilenaprawde.pl. Ceny biletów należą do przewoźników i organizatorów komunikacji – nie ma ich w tym pliku; są na stronie raportu z nazwą źródła. Źródło: https://ilenaprawde.pl/raporty/bilety-miesieczne-2027-01/"
+miejsce;miasto;kotwica;roznica_do_najtanszego_zl_mies;roznica_do_najtanszego_zl_rok;roznica_do_sredniej_zl_mies;mieszkaniec_oszczednosc_zl_rok;zmiana_styczen_od;zmiana_styczen_zl_mies;zmiana_styczen_proc;zmiana_styczen_zl_rok
+1;Rybnik;rybnik;0,0;0,0;-40,8;168,0;;;;
+2;Zielona Góra;zielona-gora;6,0;72,0;-34,8;;;;;
+3;Grudziądz;grudziadz;14,0;168,0;-26,8;;;;;
+4;Radom;radom;15,0;180,0;-25,8;;;;;
+5;Jaworzno;jaworzno;16,0;192,0;-24,8;;;;;
+5;Siedlce;siedlce;16,0;192,0;-24,8;;;;;
+7;Słupsk;slupsk;20,0;240,0;-20,8;96,0;;;;
+8;Elbląg;elblag;24,0;288,0;-16,8;;;;;
+9;Warszawa;warszawa;26,0;312,0;-14,8;144,0;;;;
+9;Wrocław;wroclaw;26,0;312,0;-14,8;240,0;;;;
+11;Bydgoszcz;bydgoszcz;28,0;336,0;-12,8;;;;;
+12;Gdynia;gdynia;31,0;372,0;-9,8;;;;;
+13;Gdańsk;gdansk;33,0;396,0;-7,8;;;;;
+14;Koszalin;koszalin;34,0;408,0;-6,8;;;;;
+15;Katowice;katowice;35,0;420,0;-5,8;;2027-01-11;9,0;7,6;108,0
+16;Legnica;legnica;36,0;432,0;-4,8;;;;;
+16;Nowy Sącz;nowy-sacz;36,0;432,0;-4,8;;;;;
+18;Opole;opole;37,0;444,0;-3,8;;;;;
+19;Rzeszów;rzeszow;41,0;492,0;0,2;;;;;
+20;Częstochowa;czestochowa;46,0;552,0;5,2;;;;;
+21;Białystok;bialystok;56,0;672,0;15,2;;;;;
+21;Bielsko-Biała;bielsko;56,0;672,0;15,2;240,0;;;;
+21;Jastrzębie-Zdrój;jastrzebie;56,0;672,0;15,2;;;;;
+21;Szczecin;szczecin;56,0;672,0;15,2;;;;;
+25;Lublin;lublin;58,0;696,0;17,2;552,0;;;;
+26;Płock;plock;62,0;744,0;21,2;;;;;
+27;Tarnów;tarnow;66,0;792,0;25,2;1680,0;;;;
+28;Gorzów Wlkp.;gorzow;70,0;840,0;29,2;;;;;
+29;Kraków;krakow;109,0;1308,0;68,2;1128,0;;;;
+30;Poznań;poznan;115,0;1380,0;74,2;960,0;;;;

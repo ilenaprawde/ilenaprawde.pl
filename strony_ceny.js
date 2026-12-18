@@ -372,9 +372,12 @@ function zdMiasta(M) {
   const a = L[0], b = L[L.length - 1];
   return nbsp(`Bilet miesięczny normalny w ${lMiast(L.length)}: od ${zl0(a.teraz)} (${a.miasto}) do ${zl0(b.teraz)} (${b.miasto}). Ceny z oficjalnych stron przewoźników; okres i zasięg biletu są różne – szczegóły przy cenie.`);
 }
+// N364: link do najnowszego raportu o biletach (dział Raporty) pod zdaniem „od X zł do Y zł” – ustawia zbuduj.js (ustawRaport)
+let RAPORT_B = null;
+const ustawRaport = r => { RAPORT_B = r; };
 const miastaBlok = (M, baza) => `<div class="ok-wf cz-wf"><label for="cz-mia">${ikona('map-pin', 'tik m')}Twoje miasto</label><select id="cz-mia"><option value="">Wybierz miasto</option>${miastaL(M).map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}</select></div>
 <p class="cz-s cz-wfp">${esc(zdMiasta(M))}</p>
-<ul class="cz-l">\n${[...M].sort((a, b) => a.miasto.localeCompare(b.miasto, 'pl') || (a.mieszkaniec ? 1 : 0) - (b.mieszkaniec ? 1 : 0)).map(p => wiersz(p, baza).replace('<li class="cz"', `<li class="cz cz-mia" data-mia="${esc(p.miasto)}" hidden`)).join('\n')}\n</ul>`;
+${RAPORT_B ? `<p class="cz-s cz-rap"><a href="${baza}${RAPORT_B.u}">Raport: ${esc(RAPORT_B.t)} →</a></p>\n` : ''}<ul class="cz-l">\n${[...M].sort((a, b) => a.miasto.localeCompare(b.miasto, 'pl') || (a.mieszkaniec ? 1 : 0) - (b.mieszkaniec ? 1 : 0)).map(p => wiersz(p, baza).replace('<li class="cz"', `<li class="cz cz-mia" data-mia="${esc(p.miasto)}" hidden`)).join('\n')}\n</ul>`;
 const MIA_JS = "(function(){var s=document.getElementById('cz-mia');if(!s)return;var K='ile_ceny_miasto_v1',w='';try{w=localStorage.getItem(K)||''}catch(e){}"
   + "function pokaz(){[].forEach.call(document.querySelectorAll('.cz-mia'),function(l){l.hidden=!w||l.dataset.mia!==w})}"
   + "function zH(){var h=location.hash.slice(1),t=h&&document.getElementById(decodeURIComponent(h));if(t&&t.dataset.mia){w=t.dataset.mia;s.value=w;pokaz()}}"   // wynik „Szukaj ceny” → pokaż to miasto (bez zapisu)
@@ -558,4 +561,4 @@ function opisDzialu(D, P) {
   if (o.length > 155) o = `${(kr.split(', ').slice(0, 2).join(', ') + '.').replace(/\.\.$/, '.')} ${lCen(L.length)} ze źródłem i datą.`;
   return o.length > 155 ? o.slice(0, 154).replace(/[ ,]+\S*$/, '') + '.' : o;
 }
-module.exports = { widokAZ, maHistorie, linkHistorii, malyHistorii, zeStylem, HL_CSS, mapaHistorii, historiaKluczy, TYDZIEN_LINKI, indeksSzukaj, formSzukaj, SYN_CENY, opisDzialu, lCen, DZIALY, trescDzial, aktualnosc, urlPoz, glownaZmiany, swieza, wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };
+module.exports = { ustawRaport, widokAZ, maHistorie, linkHistorii, malyHistorii, zeStylem, HL_CSS, mapaHistorii, historiaKluczy, TYDZIEN_LINKI, indeksSzukaj, formSzukaj, SYN_CENY, opisDzialu, lCen, DZIALY, trescDzial, aktualnosc, urlPoz, glownaZmiany, swieza, wzor, frazaSk, kwotaSk, okSk, mniejWOpak, zdOpak, opakT, wykres, odcinki, dniMiedzy, WYKRES_DNI, TYDZIEN_START, TYDZIEN_PROBNE, pozycje, top, kalkZmiany, trescCeny, niedziela, tygodnikiNaDysku, tydzienZrzut, zrzutJesliBrak, trescTydzien, trescArchiwum, zdanie, cena, dodajDni };

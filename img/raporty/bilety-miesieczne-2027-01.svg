@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1310" width="1080" height="1310" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1080" height="1310" fill="#fffdf7"/>
+<text x="40" y="62" font-size="34" font-weight="700" fill="#1a1a1a">Ile kosztuje bilet miesięczny w 30 miastach?</text>
+<text x="40" y="104" font-size="22" fill="#444">Normalny bilet miesięczny / 30-dniowy w granicach miasta · ceny z 17–18.12.2026</text>
+<text x="218" y="173" font-size="20" text-anchor="end" fill="#1a1a1a">1. Rybnik</text>
+<rect x="230" y="155" width="295.5" height="24" rx="3" fill="#2e7d32"/>
+<text x="535.5" y="173" font-size="20" font-weight="700" fill="#1a1a1a">84 zł</text>
+<line x1="476.2" x2="476.2" y1="152" y2="182" stroke="#ff8f00" stroke-width="4"/>
+<text x="218" y="207" font-size="20" text-anchor="end" fill="#1a1a1a">2. Zielona Góra</text>
+<rect x="230" y="189" width="316.6" height="24" rx="3" fill="#5c6bc0"/>
+<text x="556.6" y="207" font-size="20" font-weight="700" fill="#1a1a1a">90 zł</text>
+<text x="218" y="241" font-size="20" text-anchor="end" fill="#1a1a1a">3. Grudziądz</text>
+<rect x="230" y="223" width="344.7" height="24" rx="3" fill="#5c6bc0"/>
+<text x="584.7" y="241" font-size="20" font-weight="700" fill="#1a1a1a">98 zł</text>
+<text x="218" y="275" font-size="20" text-anchor="end" fill="#1a1a1a">4. Radom</text>
+<rect x="230" y="257" width="348.2" height="24" rx="3" fill="#5c6bc0"/>
+<text x="588.2" y="275" font-size="20" font-weight="700" fill="#1a1a1a">99 zł</text>
+<text x="218" y="309" font-size="20" text-anchor="end" fill="#1a1a1a">5. Jaworzno</text>
+<rect x="230" y="291" width="351.8" height="24" rx="3" fill="#5c6bc0"/>
+<text x="591.8" y="309" font-size="20" font-weight="700" fill="#1a1a1a">100 zł</text>
+<text x="218" y="343" font-size="20" text-anchor="end" fill="#1a1a1a">5. Siedlce</text>
+<rect x="230" y="325" width="351.8" height="24" rx="3" fill="#5c6bc0"/>
+<text x="591.8" y="343" font-size="20" font-weight="700" fill="#1a1a1a">100 zł</text>
+<text x="218" y="377" font-size="20" text-anchor="end" fill="#1a1a1a">7. Słupsk</text>
+<rect x="230" y="359" width="365.8" height="24" rx="3" fill="#5c6bc0"/>
+<text x="605.8" y="377" font-size="20" font-weight="700" fill="#1a1a1a">104 zł</text>
+<line x1="567.7" x2="567.7" y1="356" y2="386" stroke="#ff8f00" stroke-width="4"/>
+<text x="218" y="411" font-size="20" text-anchor="end" fill="#1a1a1a">8. Elbląg</text>
+<rect x="230" y="393" width="379.9" height="24" rx="3" fill="#5c6bc0"/>
+<text x="619.9" y="411" font-size="20" font-weight="700" fill="#1a1a1a">108 zł</text>
+<text x="218" y="445" font-size="20" text-anchor="end" fill="#1a1a1a">9. Warszawa</text>
+<rect x="230" y="427" width="386.9" height="24" rx="3" fill="#5c6bc0"/>
+<text x="626.9" y="445" font-size="20" font-weight="700" fill="#1a1a1a">110 zł</text>
+<line x1="574.7" x2="574.7" y1="424" y2="454" stroke="#ff8f00" stroke-width="4"/>
+<text x="218" y="479" font-size="20" text-anchor="end" fill="#1a1a1a">9. Wrocław</text>
+<rect x="230" y="461" width="386.9" height="24" rx="3" fill="#5c6bc0"/>
+<text x="626.9" y="479" font-size="20" font-weight="700" fill="#1a1a1a">110 zł</text>
+<line x1="546.6" x2="546.6" y1="458" y2="488" stroke="#ff8f00" stroke-width="4"/>
+<text x="218" y="513" font-size="20" text-anchor="end" fill="#1a1a1a">11. Bydgoszcz</text>
+<rect x="230" y="495" width="394.0" height="24" rx="3" fill="#5c6bc0"/>
+<text x="634.0" y="513" font-size="20" font-weight="700" fill="#1a1a1a">112 zł</text>
+<text x="218" y="547" font-size="20" text-anchor="end" fill="#1a1a1a">12. Gdynia</text>
+<rect x="230" y="529" width="404.5" height="24" rx="3" fill="#5c6bc0"/>
+<text x="644.5" y="547" font-size="20" font-weight="700" fill="#1a1a1a">115 zł</text>
+<text x="218" y="581" font-size="20" text-anchor="end" fill="#1a1a1a">13. Gdańsk</text>
+<rect x="230" y="563" width="411.6" height="24" rx="3" fill="#5c6bc0"/>
+<text x="651.6" y="581" font-size="20" font-weight="700" fill="#1a1a1a">117 zł</text>
+<text x="218" y="615" font-size="20" text-anchor="end" fill="#1a1a1a">14. Koszalin</text>
+<rect x="230" y="597" width="415.1" height="24" rx="3" fill="#5c6bc0"/>
+<text x="655.1" y="615" font-size="20" font-weight="700" fill="#1a1a1a">118 zł</text>
+<text x="218" y="649" font-size="20" text-anchor="end" fill="#1a1a1a">15. Katowice</text>
+<rect x="230" y="631" width="418.6" height="24" rx="3" fill="#5c6bc0"/>
+<text x="658.6" y="649" font-size="20" font-weight="700" fill="#1a1a1a">119 zł</text>
+<text x="218" y="683" font-size="20" text-anchor="end" fill="#1a1a1a">16. Legnica</text>
+<rect x="230" y="665" width="422.1" height="24" rx="3" fill="#5c6bc0"/>
+<text x="662.1" y="683" font-size="20" font-weight="700" fill="#1a1a1a">120 zł</text>
+<text x="218" y="717" font-size="20" text-anchor="end" fill="#1a1a1a">16. Nowy Sącz</text>
+<rect x="230" y="699" width="422.1" height="24" rx="3" fill="#5c6bc0"/>
+<text x="662.1" y="717" font-size="20" font-weight="700" fill="#1a1a1a">120 zł</text>
+<text x="218" y="751" font-size="20" text-anchor="end" fill="#1a1a1a">18. Opole</text>
+<rect x="230" y="733" width="425.6" height="24" rx="3" fill="#5c6bc0"/>
+<text x="665.6" y="751" font-size="20" font-weight="700" fill="#1a1a1a">121 zł</text>
+<text x="218" y="785" font-size="20" text-anchor="end" fill="#1a1a1a">19. Rzeszów</text>
+<rect x="230" y="767" width="439.7" height="24" rx="3" fill="#5c6bc0"/>
+<text x="679.7" y="785" font-size="20" font-weight="700" fill="#1a1a1a">125 zł</text>
+<text x="218" y="819" font-size="20" text-anchor="end" fill="#1a1a1a">20. Częstochowa</text>
+<rect x="230" y="801" width="457.3" height="24" rx="3" fill="#5c6bc0"/>
+<text x="697.3" y="819" font-size="20" font-weight="700" fill="#1a1a1a">130 zł</text>
+<text x="218" y="853" font-size="20" text-anchor="end" fill="#1a1a1a">21. Białystok</text>
+<rect x="230" y="835" width="492.5" height="24" rx="3" fill="#5c6bc0"/>
+<text x="732.5" y="853" font-size="20" font-weight="700" fill="#1a1a1a">140 zł</text>
+<text x="218" y="887" font-size="20" text-anchor="end" fill="#1a1a1a">21. Bielsko-Biała</text>
+<rect x="230" y="869" width="492.5" height="24" rx="3" fill="#5c6bc0"/>
+<text x="732.5" y="887" font-size="20" font-weight="700" fill="#1a1a1a">140 zł</text>
+<line x1="652.1" x2="652.1" y1="866" y2="896" stroke="#ff8f00" stroke-width="4"/>
+<text x="218" y="921" font-size="20" text-anchor="end" fill="#1a1a1a">21. Jastrzębie-Zdrój</text>
+<rect x="230" y="903" width="492.5" height="24" rx="3" fill="#5c6bc0"/>
+<text x="732.5" y="921" font-size="20" font-weight="700" fill="#1a1a1a">140 zł</text>
+<text x="218" y="955" font-size="20" text-anchor="end" fill="#1a1a1a">21. Szczecin</text>
+<rect x="230" y="937" width="492.5" height="24" rx="3" fill="#5c6bc0"/>
+<text x="732.5" y="955" font-size="20" font-weight="700" fill="#1a1a1a">140 zł</text>
+<text x="218" y="989" font-size="20" text-anchor="end" fill="#1a1a1a">25. Lublin</text>
+<rect x="230" y="971" width="499.5" height="24" rx="3" fill="#5c6bc0"/>
+<text x="739.5" y="989" font-size="20" font-weight="700" fill="#1a1a1a">142 zł</text>
+<line x1="567.7" x2="567.7" y1="968" y2="998" stroke="#ff8f00" stroke-width="4"/>
+<text x="218" y="1023" font-size="20" text-anchor="end" fill="#1a1a1a">26. Płock</text>
+<rect x="230" y="1005" width="513.6" height="24" rx="3" fill="#5c6bc0"/>
+<text x="753.6" y="1023" font-size="20" font-weight="700" fill="#1a1a1a">146 zł</text>
+<text x="218" y="1057" font-size="20" text-anchor="end" fill="#1a1a1a">27. Tarnów</text>
+<rect x="230" y="1039" width="527.6" height="24" rx="3" fill="#5c6bc0"/>
+<text x="767.6" y="1057" font-size="20" font-weight="700" fill="#1a1a1a">150 zł</text>
+<line x1="265.2" x2="265.2" y1="1036" y2="1066" stroke="#ff8f00" stroke-width="4"/>
+<text x="218" y="1091" font-size="20" text-anchor="end" fill="#1a1a1a">28. Gorzów Wlkp.</text>
+<rect x="230" y="1073" width="541.7" height="24" rx="3" fill="#5c6bc0"/>
+<text x="781.7" y="1091" font-size="20" font-weight="700" fill="#1a1a1a">154 zł</text>
+<text x="218" y="1125" font-size="20" text-anchor="end" fill="#1a1a1a">29. Kraków</text>
+<rect x="230" y="1107" width="678.9" height="24" rx="3" fill="#5c6bc0"/>
+<text x="918.9" y="1125" font-size="20" font-weight="700" fill="#1a1a1a">193 zł</text>
+<line x1="578.2" x2="578.2" y1="1104" y2="1134" stroke="#ff8f00" stroke-width="4"/>
+<text x="218" y="1159" font-size="20" text-anchor="end" fill="#1a1a1a">30. Poznań</text>
+<rect x="230" y="1141" width="700.0" height="24" rx="3" fill="#c62828"/>
+<text x="940.0" y="1159" font-size="20" font-weight="700" fill="#1a1a1a">199 zł</text>
+<line x1="648.6" x2="648.6" y1="1138" y2="1168" stroke="#ff8f00" stroke-width="4"/>
+<line x1="230" x2="256" y1="1200" y2="1200" stroke="#ff8f00" stroke-width="4" transform="rotate(90 243 1200)"/>
+<text x="260" y="1207" font-size="19" fill="#444">cena dla mieszkańca (karta miejska, PIT albo meldunek) – w 9 miastach</text>
+<text x="40" y="1252" font-size="19" fill="#444">Źródło: Ile Naprawdę, ilenaprawde.pl/raporty/bilety-miesieczne-2027-01/</text>
+<text x="40" y="1280" font-size="19" fill="#444">Ceny z oficjalnych cenników przewoźników i organizatorów komunikacji.</text>
+</svg>
