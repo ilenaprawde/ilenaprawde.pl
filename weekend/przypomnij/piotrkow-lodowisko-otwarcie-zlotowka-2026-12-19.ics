@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:piotrkow-lodowisko-otwarcie-zlotowka-2026-12-19@ilenaprawde.pl
+DTSTAMP:20261218T050000Z
+DTSTART;TZID=Europe/Warsaw:20261219T160000
+DTEND;TZID=Europe/Warsaw:20261219T213000
+SUMMARY:Nowe kryte lodowisko w Piotrkowie – w weekend wejście za 1 zł
+LOCATION:Piotrków Trybunalski
+DESCRIPTION:4 zł rodzina 2+2 zamiast 52 zł. Otwarcie nowego krytego lod
+ owiska: pokazy łyżwiarskie\, Mikołaj na tafli\, a przez cały weekend
+  wejście kosztuje złotówkę. Warunki: wypożyczenie łyżew 8 zł za 
+ parę\; przerwy techniczne w weekend 10:30–11\, 14–15 i 17–17:30 S
+ prawdź u organizatora: https://www.piotrkow.pl/nasze-miasto-t70/aktualn
+ osci-a75/w-weekend-otwarcie-miejskiego-lodowiska-przy-ul.-zwirki-niespod
+ zianki-i-wejscie-za-zlotowke-r4776
+URL:https://www.piotrkow.pl/nasze-miasto-t70/aktualnosci-a75/w-weekend-ot
+ warcie-miejskiego-lodowiska-przy-ul.-zwirki-niespodzianki-i-wejscie-za-z
+ lotowke-r4776
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Nowe kryte lodowisko w Piotrkowie – w weekend wejście za 1
+  zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
