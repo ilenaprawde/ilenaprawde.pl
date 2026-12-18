@@ -545,10 +545,10 @@ var t=setTimeout(koniec,2050);function pomin(){clearTimeout(t);el.classList.add(
 el.addEventListener('click',pomin);el.addEventListener('touchstart',pomin,{passive:true});addEventListener('keydown',pomin)})()</script>`;
 // N162 pkt 5: oryginalny awatar przycięty do koła (img/awatar/awatar-N.webp + .png), 1x i 2x
 const awatar = (n, alt = '') => `<picture><source type="image/webp" srcset="/img/awatar/awatar-${n}.webp?v=n175 1x, /img/awatar/awatar-${n * 2}.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-${n}.png?v=n175" srcset="/img/awatar/awatar-${n}.png?v=n175 1x, /img/awatar/awatar-${n * 2}.png?v=n175 2x" width="${n}" height="${n}" alt="${alt}"></picture>`;
-// N234: JEDNO menu – 5 pozycji, ta sama kolejność i nazwy na KAŻDEJ stronie (w nagłówku, pod tytułem).
+// N234: JEDNO menu – 5 pozycji (N359: 6 – „O nas”), ta sama kolejność i nazwy na KAŻDEJ stronie (w nagłówku, pod tytułem).
 // N244 (decyzja Pawła 1.12.2026): także na głównej (pod „Codziennie liczę…”, żadna pozycja nie podświetlona) – zamiast 4 dużych kafelków działów.
 // Działy i ich strony: fabryka docs/MAPA_STRONY.md (kontrola: node test_porzadek.js). Tygodnik = część „Ceny dziś”, odcinki = blok na głównej.
-const MENU_POZ = [['kalk', '/kalkulatory/', 'Kalkulatory', 'calculator'], ['rach', '/moje-rachunki/', 'Moje rachunki', 'wallet'], ['osz', '/oszczednosci/', 'Oszczędności', 'pig-money'], ['oka', '/okazje/', 'Okazje', 'sparkles'], ['ceny', '/ceny/', 'Ceny dziś', 'trending-down']];
+const MENU_POZ = [['kalk', '/kalkulatory/', 'Kalkulatory', 'calculator'], ['rach', '/moje-rachunki/', 'Moje rachunki', 'wallet'], ['osz', '/oszczednosci/', 'Oszczędności', 'pig-money'], ['oka', '/okazje/', 'Okazje', 'sparkles'], ['ceny', '/ceny/', 'Ceny dziś', 'trending-down'], ['onas', '/o-nas/', 'O nas', 'info-circle']];   // N359 (decyzja Pawła 18.12.2026): 6. pozycja „O nas” – co jest na stronie; telefon: 2 rzędy po 3 (proba.css)
 // N265 (decyzja Pawła 2.12.2026): pasek menu poza nagłówkiem, w lepkim bloku .pmw (position: sticky, bez JS) – przy przewijaniu zostaje u góry, nagłówek odjeżdża; .pmz = ciemny odstęp pod paskiem (pod nim zachodzi pierwsza karta)
 const menuGora = (akt, baza = '') => `<div class="pmw"><nav class="pmenu" aria-label="Menu">${MENU_POZ.map(([k, u, n, ik]) => `<a href="${baza}${u}"${k === akt ? ' aria-current="page"' : ''}>${N214.ikona(ik, 'mik')}<span>${n}</span></a>`).join('')}</nav></div><div class="pmz" aria-hidden="true"></div>`;
 // N234: okruszki „Start › Dział › Strona” – ostatnia pozycja = bieżąca strona (bez linku). sc = [[nazwa, adres], …, [nazwa bieżącej]]
@@ -603,6 +603,7 @@ let TYG_LISTA = [];   // N215: wydania tygodnika (sitemap)
 const CENY_DZ = [];   // N330: /ceny/<dział>/ (sitemap)
 let OD_LASTMOD = null;
 let WEEKEND_D = null;   // N339: dane „Na weekend” (sitemap)
+let ONAS_LASTMOD = null;   // N359: /o-nas/ (sitemap, dateModified)
 let JL_LASTMOD = null;   // N259: data ostatniego odczytu cen (lastmod /jak-liczymy/ w sitemap)   // N181: data ostatniego opublikowanego odcinka (lastmod /odcinki/ w sitemap)
 // ---------- N164: nowy wygląd całej strony – na razie pod /proba/ (noindex, poza sitemap); przełączenie: plik nowy_wyglad.json {"wlaczony": true} ----------
 // Silnik kalkulatorów bez zmian (dane.js + app.js); nowy.js dokłada zdanie wyniku, wykres i pasek. Nagłówki SEO (tytuł, opis, canonical, JSON-LD, og:)
@@ -1210,11 +1211,12 @@ ${analityka}
 `);
   }
 
+  let strInfo;   // N359: używana też po Indeksie (/o-nas/)
   // ---- N259: dział Informacje – /jak-liczymy/ (źródła i częstotliwość z eksportu fabryki, ostatnio sprawdzone ceny, rejestr poprawek) i /dla-mediow/ ----
   {
-    const strInfo = (plik, S, okr) => zapisz(cel(plik), glowa(head({ title: S.tytul + ' | Ile Naprawdę', desc: S.opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: S.ld })) + `
+    strInfo = (plik, S, okr, menu = '') => zapisz(cel(plik), glowa(head({ title: S.tytul + ' | Ile Naprawdę', desc: S.opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: S.ld })) + `
 <body class="dz-zakupy doc info" data-baza="${BAZA}">
-${banerPremium({ k: true, stop: 'codzienne życie?', baza: BAZA })}
+${banerPremium({ k: true, stop: 'codzienne życie?', baza: BAZA, menu })}
 <main class="col nad">
 <section class="card tresc">
 ${okruszki(okr, BAZA)}
@@ -1677,6 +1679,17 @@ ${analityka}
 `);
   }
 
+  // ---- N359 (decyzja Pawła 18.12.2026): /o-nas/ – „Co znajdziesz na Ile Naprawdę?” (6. pozycja menu, dział Informacje). Liczby z danych.
+  //      Budowa po Indeksie i Tygodniku (linki do istniejących stron). Data zmiany = ostatnia zmiana tekstu (strony_info.js) albo listy kalkulatorów.
+  {
+    const teraz = Date.now();
+    const odcN = ODCINKI.filter(o => !o.plan && o.yt && o.pa && Date.parse(o.pa) <= teraz && KALK.some(k => k.id === o.id)).length;
+    const zmTxt = (() => { try { if (execFileSync('git', ['status', '--porcelain', '--', 'strony_info.js'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()) return dataPL(teraz); } catch (e) {} return PLYTKI ? null : plikData('strony_info.js'); })();
+    ONAS_LASTMOD = [zmTxt, staraMapa[ORIGIN + '/o-nas/']].filter(Boolean).sort().pop() || null;
+    strInfo('o-nas/index.html', SI.oNas({ I: window.ILE, ikona: ik => N214.ikona(ik, 'tik'), baza: BAZA, rankingN: RANK.pozycje.length, odcinkiN: odcN,
+      dzialyCen: SC.DZIALY.map(d => ({ id: d.id, nazwa: d.nazwa })), wojN: SW.WOJ.length, CD: CENY_D, lastmod: ONAS_LASTMOD, LD_ORG }), [['O nas']], 'onas');
+  }
+
   // stare adresy próby → nowe
   if (!NA_ZYWO) {
     // cofnięcie przełączenia: prywatność i regulamin to pliki statyczne – wracają z kopii źródłowej
@@ -1747,7 +1760,7 @@ const inne = [['/abonamenty/', 'abonamenty.js'], ['/promocje-pizza/', 'dane/prom
   .map(([p, f]) => { const u = ORIGIN + p; return [u, (PLYTKI ? null : plikData(f)) || staraMapa[u] || dzis]; });
 const katurls = KATEGORIE.map((k, i) => [ORIGIN + katUrl(k), kurls.filter((_, j) => KALK[j].cat === i).map(x => x[1]).sort().pop() || naj]);   // N219: data najnowszej zmiany kalkulatora w kategorii
 const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, ...kurls, ...inne, ...(OD_LASTMOD ? [[ORIGIN + '/odcinki/', OD_LASTMOD]] : []), [ORIGIN + '/oszczednosci/', naj], [ORIGIN + '/moje-rachunki/', naj], [ORIGIN + '/okazje/', dzis], [ORIGIN + '/ceny/', dzis], ...CENY_DZ,   // N214, N215, N227, N330
-  [ORIGIN + '/jak-liczymy/', JL_LASTMOD || dzis], [ORIGIN + '/dla-mediow/', naj],   // N259
+  [ORIGIN + '/jak-liczymy/', JL_LASTMOD || dzis], [ORIGIN + '/dla-mediow/', naj], [ORIGIN + '/o-nas/', ONAS_LASTMOD || dzis],   // N259, N359
   ...ZMIANY.map(Z => { const u = ORIGIN + Z.adres; return [u, (PLYTKI ? null : plikData(Z.plik)) || staraMapa[u] || dzis]; }),   // N239
   ...(IX_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/indeks/', IX_LISTA.find(Z => !Z.probny).zbudowano], ...IX_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/indeks/${Z.miesiac}/`, Z.zbudowano])] : []),   // N266
   ...(TYG_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/tydzien/', TYG_LISTA.filter(Z => !Z.probny)[0].data]] : []), ...TYG_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/tydzien/${Z.data}/`, Z.data]),
@@ -1796,6 +1809,7 @@ Ceny w kalkulatorach w większości sprawdza automat u źródła (sklepy interne
 
 ## Jak liczymy
 
+- [O nas](${ORIGIN}/o-nas/): co znajdziesz na stronie – kalkulatory, rachunki, oszczędności, okazje, ceny, filmy
 - [Jak liczymy](${ORIGIN}/jak-liczymy/): skąd są liczby, jak często automat sprawdza ceny, jawne poprawki wzorów, licencja danych
 - [Dla mediów](${ORIGIN}/dla-mediow/): jak cytować i wkleić kalkulator na swojej stronie (bez reklam i ciasteczek), kontakt
 

@@ -6,6 +6,7 @@ Ceny w kalkulatorach w większości sprawdza automat u źródła (sklepy interne
 
 ## Jak liczymy
 
+- [O nas](https://ilenaprawde.pl/o-nas/): co znajdziesz na stronie – kalkulatory, rachunki, oszczędności, okazje, ceny, filmy
 - [Jak liczymy](https://ilenaprawde.pl/jak-liczymy/): skąd są liczby, jak często automat sprawdza ceny, jawne poprawki wzorów, licencja danych
 - [Dla mediów](https://ilenaprawde.pl/dla-mediow/): jak cytować i wkleić kalkulator na swojej stronie (bez reklam i ciasteczek), kontakt
 

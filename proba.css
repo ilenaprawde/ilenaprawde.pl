@@ -1222,3 +1222,34 @@ dialog.przyp::backdrop{background:#0f111580}
 .przyp-g:focus-visible,.przyp-p:focus-visible,.przyp-x:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
 .przyp-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:26px;line-height:1;cursor:pointer;border-radius:10px}
 .przyp-x:hover{color:var(--tekst);background:var(--tlo)}
+
+/* ===== N359 (decyzja Pawła 18.12.2026): menu 6 pozycji z „O nas” =====
+   Komputer/tablet: jeden rząd 6 pozycji (ikona nad napisem, 13 px).
+   Telefon (< 640 px): 2 rzędy po 3 – ikona obok napisu, tekst ≥ 13 px (wcześniej 5 w rzędzie ok. 10 px), każdy przycisk 44 px wysokości.
+   Odzysk wysokości na telefonie: ciemny odstęp pod paskiem (.pmz) niższy, żeby kwota wyniku kalkulatora została na pierwszym ekranie (N225). */
+.pmw .pmenu{grid-template-columns:repeat(6,1fr);max-width:680px;font-size:13px}
+@media(max-width:639px){
+ :root{--pmh:94px}
+ .pmw{padding:2px 4px 3px}
+ .pmw .pmenu{grid-template-columns:repeat(3,1fr);gap:2px 3px;font-size:13.5px;letter-spacing:0}
+ .pmw .pmenu a{flex-direction:row;justify-content:center;gap:5px;padding:0 3px;min-height:44px;white-space:nowrap}
+ .pmw .pmenu .mik{width:18px;height:18px}
+ .pmz{height:26px}
+ .ban.k{padding-top:10px}.ban.k .bh1{margin-top:8px}
+ .card.hero{padding-top:14px}
+}
+@media(max-width:359px){.pmw .pmenu .mik{display:none}.pmw .pmenu{font-size:13px}}
+/* ---------- N359: /o-nas/ – kafelki „Co znajdziesz” (ikona + nazwa + jedno zdanie) ---------- */
+.on-has{font-size:18px;margin:4px 0 14px}
+.on-lista{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
+@media(min-width:720px){.on-lista{grid-template-columns:1fr 1fr}}
+.on-k{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--linia);border-radius:14px;padding:10px 14px 12px;background:#fff}
+.on-ik{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#FFF4C2;color:var(--akc)}
+.on-ik .tik{width:24px;height:24px}
+.on-t{min-width:0}
+.tresc .on-k h2{margin:0;font-size:19px;text-align:left}
+.on-k h2 a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--tekst)}
+.on-k h2 a::after{content:'→';margin-left:6px;color:var(--akc)}
+.on-k h2 a:hover,.on-k h2 a:focus-visible{text-decoration:underline}
+.on-k p{margin:0 0 6px}
+.tresc .on-kat,.tresc .on-dod{color:var(--mut)}

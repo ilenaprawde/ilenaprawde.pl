@@ -11,7 +11,7 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const KOR = __dirname, LISTA = process.argv.includes('--lista');
 const STRONY = ['/', '/kalkulatory/', '/kategoria/prad/', '/kalkulatory/garaz/', '/kalkulatory/wigilia/', '/kalkulatory/promocja-start/', '/oszczednosci/', '/okazje/', '/weekend/', '/weekend/podlaskie/',
-  '/moje-rachunki/', '/ceny/', '/ceny/?q=mleko', '/ceny/?q=xyz', '/ceny/?widok=az', '/ceny/?widok=az&q=mas', '/odcinki/', '/jak-liczymy/'];   // N343: „Szukaj ceny” z wynikami i bez wyniku; N343c: widok A–Z (pełny i zawężony)
+  '/moje-rachunki/', '/o-nas/', '/ceny/', '/ceny/?q=mleko', '/ceny/?q=xyz', '/ceny/?widok=az', '/ceny/?widok=az&q=mas', '/odcinki/', '/jak-liczymy/'];   // N343: „Szukaj ceny” z wynikami i bez wyniku; N343c: widok A–Z (pełny i zawężony)
 // tekst pomocniczy (≥ 13 px): selektory przodków
 const POMOC = ['small', '.small', '.maly', 'sup', 'sub', 'nav.okr', '.okr', 'footer', '.pstop', '.stopka', 'time', '.fh', '.zrl', '.pinf', '.licz', '.zf-f', '.zf-dz',
   '.gl-ok-d', '.kat-p', '.kat-ile', '.kat-s', '.oc-nr', '.oc-kalk', '.ul-t', '.znak', '.zap-obr', '.mono', '.mono-s', '.przyk', '.zrodla', '.wzor', '.zr', '.kod',
@@ -36,7 +36,7 @@ const DOTYK = 'button, .cta, input:not([type=hidden]), select, textarea, summary
       const out = { male: [], glowny: [], dotyk: [] }, pom = POMOC.join(',');
       const widac = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden],[aria-hidden="true"]'); };
       const opis = e => (e.parentElement ? e.parentElement.tagName.toLowerCase() + (e.parentElement.classList.length ? "." + [...e.parentElement.classList].join(".") : "") + ">" : "") + e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList.length ? '.' + [...e.classList].join('.') : '');
-      for (const e of document.querySelectorAll('main *, header *, footer *, body > *')) {
+      for (const e of document.querySelectorAll('main *, header *, footer *, body > *, .pmw *')) {   // N359: także napisy w pasku menu (.pmw – poza header)
         if (/^(SCRIPT|STYLE|NOSCRIPT|OPTION|svg|path)$/i.test(e.tagName) || e.closest('svg')) continue;
         const own = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').replace(/\s+/g, ' ').trim();
         if (!own || !widac(e)) continue;

@@ -1,5 +1,5 @@
 {
-"_licencja": "Tabler Icons 3.53.0 (https://tabler.io/icons) – licencja MIT, tekst: img/LICENCJA_TABLER_ICONS.txt. Kształty skopiowane z fabryka/silnik/grafika/ikony_tabler.json (N214; N219: kategorie i wyszukiwarka). Nowa ikona: dopisz nazwę i ścieżki z tego pliku. N223: „wl-frytki” – ikona własna kanału w stylu Tabler (fabryka/silnik/grafika/ikony_wlasne.json), bez licencji zewnętrznej. N227: wifi, wallet, checklist (strona „Moje rachunki”). N230: horse-toy, heart-handshake (kalkulatory PIT). N245: alert-triangle (kara za brak OC), snowflake (ferie). N247: salad (świeże czy mrożone warzywa), stethoscope (zwolnienie lekarskie). N258: wall (docieplenie ścian). N281: swimming (okazje – atrakcje dla rodzin: parki wodne i termy). N282: map-pin (filtr „Twoje województwo” na /okazje/).",
+"_licencja": "Tabler Icons 3.53.0 (https://tabler.io/icons) – licencja MIT, tekst: img/LICENCJA_TABLER_ICONS.txt. Kształty skopiowane z fabryka/silnik/grafika/ikony_tabler.json (N214; N219: kategorie i wyszukiwarka). Nowa ikona: dopisz nazwę i ścieżki z tego pliku. N223: „wl-frytki” – ikona własna kanału w stylu Tabler (fabryka/silnik/grafika/ikony_wlasne.json), bez licencji zewnętrznej. N227: wifi, wallet, checklist (strona „Moje rachunki”). N230: horse-toy, heart-handshake (kalkulatory PIT). N245: alert-triangle (kara za brak OC), snowflake (ferie). N247: salad (świeże czy mrożone warzywa), stethoscope (zwolnienie lekarskie). N258: wall (docieplenie ścian). N281: swimming (okazje – atrakcje dla rodzin: parki wodne i termy). N282: map-pin (filtr „Twoje województwo” na /okazje/). N359: info-circle (menu „O nas”; Tabler 3.x, MIT).",
 "ikony": {
 "map-pin": [
 "M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0",
@@ -462,6 +462,11 @@
 "M9.172 15.172a4 4 0 0 1 5.656 0",
 "M6.343 12.343a8 8 0 0 1 11.314 0",
 "M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"
+],
+"info-circle": [
+"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0",
+"M12 9h.01",
+"M11 12h1v4h1"
 ],
 "wallet": [
 "M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12",

@@ -5,7 +5,7 @@
 //  • strona bez działu w mapa_strony.json (albo w dwóch), przekierowanie spoza listy „przekierowania”, przekierowanie na nieistniejący adres;
 //  • martwy link wewnętrzny; strona z sitemap bez wejścia z nawigacji (główna, menu, strony działów, kategorie) albo dalej niż 3 kliknięcia od głównej;
 //  • strona-sierota (do indeksu, a żadna inna strona do niej nie linkuje);
-//  • menu: inne na którejś stronie (pozycje, kolejność, nazwy), > 5 pozycji, brak menu na stronie (N244: także na głównej),
+//  • menu: inne na którejś stronie (pozycje, kolejność, nazwy), > 6 pozycji (N359: 6. „O nas”; wcześniej 5), brak menu na stronie (N244: także na głównej),
 //    podświetlona pozycja na głównej, kafelki działów na głównej (N244: usunięte – menu jak wszędzie);
 //  • stopka: inna na którejś stronie (także na głównej);
 //  • okruszki: brak na podstronie, nie zaczynają się od „Start” (/), ostatnia pozycja nie jest bieżącą stroną;
@@ -91,13 +91,13 @@ for (const [u, s] of Object.entries(strony)) if (s.przekier) {
 // ---------- 2. martwe linki ----------
 for (const [u, s] of Object.entries(strony)) s.linki.forEach(l => { if (!istnieje(l)) blad(u, `martwy link: ${l}`); });
 
-// ---------- 3. menu: jedno, takie samo na każdej stronie (N244: także na głównej, bez podświetlenia), ≤ 5 pozycji ----------
+// ---------- 3. menu: jedno, takie samo na każdej stronie (N244: także na głównej, bez podświetlenia), ≤ 6 pozycji (N359) ----------
 const menuNorm = m => m.replace(/ aria-current="page"/g, '');
 const wzorMenu = strony['/kalkulatory/'] && strony['/kalkulatory/'].menu;
 if (!wzorMenu) blad('/kalkulatory/', 'brak menu (wzór do porównania)');
 else {
   const poz = [...wzorMenu.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<span>([^<]+)<\/span><\/a>/g)].map(m => [m[1], odk(m[2])]);
-  if (poz.length > 5) blad('menu', `${poz.length} pozycji (max 5 na telefonie)`);
+  if (poz.length > 6) blad('menu', `${poz.length} pozycji (max 6 – na telefonie 2 rzędy po 3, N359)`);
   MENU = poz;
   for (const u of tresc) {
     const s = strony[u];
@@ -193,10 +193,13 @@ async function pierwszyEkran() {
   const m = await p.evaluate(() => { const d = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().bottom + scrollY) : null; };
     return { menu: d('.pmw .pmenu'), szukaj: d('#szf'), pasek: d('.sezon-pasek'), szer: document.documentElement.scrollWidth }; });
   // N265: pasek menu przyklejony – po przewinięciu zostaje na górze ekranu, wysokość ≤ 56 px (komputer) / ≤ 52 px (telefon)
+  // N359: 6 pozycji – na telefonie 2 rzędy po 3 (przyciski ≥ 44 px, tekst ≥ 13 px) → pasek ≤ 96 px; każda pozycja ≥ 44 px wysokości i tekst ≥ 13 px
   await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(150);
   const lep = await p.evaluate(() => { const e = document.querySelector('.pmw'); if (!e) return null; const r = e.getBoundingClientRect(); return { top: Math.round(r.top), h: Math.round(r.height), poz: getComputedStyle(e).position }; });
   if (!lep || lep.poz !== 'sticky' || lep.top !== 0) blad('/', `N265: pasek menu nie jest przyklejony po przewinięciu (${JSON.stringify(lep)})`);
-  else if (lep.h > 52) blad('/', `N265: przyklejony pasek na telefonie ma ${lep.h} px (ma być ≤ 52)`);
+  else if (lep.h > 96) blad('/', `N265/N359: przyklejony pasek na telefonie ma ${lep.h} px (ma być ≤ 96 – 2 rzędy po 44 px)`);
+  const poz = await p.evaluate(() => [...document.querySelectorAll('.pmw .pmenu a')].map(a => { const r = a.getBoundingClientRect(), t = a.querySelector('span') || a; return { n: a.textContent.trim(), h: Math.round(r.height), fz: parseFloat(getComputedStyle(t).fontSize), w: t.scrollWidth > Math.ceil(t.getBoundingClientRect().width) + 1 }; }));
+  poz.forEach(x => { if (x.h < 44) blad('/', `N359: pozycja menu „${x.n}” ma ${x.h} px wysokości na telefonie (min. 44)`); if (x.fz < 13) blad('/', `N359: pozycja menu „${x.n}” – tekst ${x.fz} px na telefonie (min. 13)`); if (x.w) blad('/', `N359: pozycja menu „${x.n}” – napis ucięty na telefonie`); });
   await b.close(); srv.close();
   const H = 667;
   if (m.menu == null || m.menu > H) blad('/', `telefon 375 × 667: menu w nagłówku poza pierwszym ekranem (${m.menu} px)`);
