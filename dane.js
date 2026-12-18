@@ -1375,7 +1375,7 @@ const KALK=[
 (()=>{const T=TARYFY_2027,g12=KALK.find(c=>c.id==='g12');
  if(g12){const f=id=>g12.in.find(x=>x.id===id);const z=['g','gt','gd'].map(id=>taryfaPole(f(id),T.g12[id]));T.g12_nowa=z.some(Boolean);
   if(T.g12_nowa){for(const id of ['g','gt','gd'])g12.s=g12.s.replace(T.g12[id][0]+' zł/kWh',T.g12[id][1]+' zł/kWh');
-   g12.s=g12.s.replace(/Ceny w polach domyślnych \(stan na [\d.]+\)/,'Ceny w polach domyślnych (stan na 01.01.2027)').replace('(Tauron 2026, brutto z dystrybucją, selectra.pl)','(Tauron 2027, brutto z dystrybucją: taryfy TAURON Sprzedaż i TAURON Dystrybucja zatwierdzone przez Prezesa URE 17.12.2026)')}}
+   g12.s=g12.s.replace(/Ceny w polach domyślnych \(stan na [\d.]+\)/,'Ceny w polach domyślnych (stan na 01.01.2027)').replace(/\(Tauron( 2026)?, brutto z dystrybucją, selectra\.pl\)/,'(Tauron 2027, brutto z dystrybucją: taryfy TAURON Sprzedaż i TAURON Dystrybucja zatwierdzone przez Prezesa URE 17.12.2026)')}}
  if(T.prad_nowa)for(const c of KALK)if(typeof c.s==='string')c.s=c.s.replace(/Cena prądu: Tauron G11 z dystrybucją \(selectra\.pl\)/,'Cena prądu: Tauron G11 z dystrybucją – od 1.01.2027 '+T.prad[1]+' zł/kWh (taryfy TAURON Sprzedaż i TAURON Dystrybucja zatwierdzone przez Prezesa URE 17.12.2026)');
  const og=KALK.find(c=>c.id==='ogrzewanie');
  if(og&&T.gaz_nowa)og.s=og.s.replace(/Ceny w polach domyślnych \(stan na [\d.]+\)/,'Ceny w polach domyślnych (stan na 01.01.2027)').replace(T.gs[0]+' zł/mies.',T.gs[1]+' zł/mies.').replace('(myORLEN i PSG, taryfa W-3.6, obszar warszawski, z VAT)','(myORLEN i PSG, taryfa W-3.6, obszar warszawski, z VAT; opłaty stałe z taryfy PSG nr 15 na 2027 r.; cena paliwa gazowego na 2027 r. czeka na ustawę o cenie gazu)');
