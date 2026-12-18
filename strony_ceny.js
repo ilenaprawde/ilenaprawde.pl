@@ -257,7 +257,7 @@ function wykres(pkt, kier, nazwa, j, o = {}) {
 // N340: co ile dni automat sprawdza cenę (pole co z fabryki) – wykres: przerwa w linii po dłuższej luce, linia schodkowa przy odczytach co tydzień / co miesiąc
 const CO_DNI = co => /codziennie/.test(co || '') ? 1 : /tydzie/.test(co || '') ? 7 : /miesi/.test(co || '') ? 30 : 7;
 // N340: wygląd dużego wykresu w „Historii ceny” (tylko /ceny/<dział>/ – nie w proba.css, żeby /indeks/ i /tydzien/ się nie zmieniały)
-const CZW_CSS = '.cz-h[open]{margin-left:0}.cz-h summary{min-height:44px}.cz-h[open] summary{margin-left:46px}.cz-h ul{margin-left:46px}'
+const CZW_CSS = '.cz-t h3 a.cz-nz{display:inline-block;padding:12px 0;margin:-12px 0;color:inherit}.cz-t h3 a.cz-nz:focus-visible{outline:3px solid var(--akc);outline-offset:2px}.cz-h[open]{margin-left:0}.cz-h summary{min-height:44px}.cz-h[open] summary{margin-left:46px}.cz-h ul{margin-left:46px}'
   + '.czw{margin:4px 0 10px}.czw-z{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}'
   + '.czw-z button{min-height:44px;padding:0 14px;border:2px solid var(--linia);border-radius:22px;background:var(--karta);color:var(--tekst);font:inherit;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}'
   + '.czw-z button[aria-pressed=true]{background:var(--tekst);border-color:var(--tekst);color:var(--karta)}.czw-z button:focus-visible,.czw-b:focus-visible{outline:3px solid var(--akc);outline-offset:2px}'
@@ -266,6 +266,9 @@ const CZW_CSS = '.cz-h[open]{margin-left:0}.cz-h summary{min-height:44px}.cz-h[o
   + '.czw-p{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--mut)}';
 const rodzajCeny = p => p.woj ? 'Średnia w województwie' : /średni/i.test(p.nazwa || '') ? 'Średnia w Polsce' : SKLEP[p.zrodlo] ? 'Cena w jednym sklepie'
   : p.zDanych ? 'Cena sprawdzona ręcznie' : 'Cena u źródła';
+// N351: nazwa produktu na karcie działu = link do jego „Historii ceny” (ten sam adres i HASH_JS co N343b; bez JS – zwykła kotwica na tej samej stronie).
+// Cena w województwie (karta widoczna po wyborze) też – ma własną kartę z historią; < 2 odczyty = zwykły tekst.
+const nazwaHistorii = (p, baza) => linkHistorii(p.woj ? Object.assign({}, p, { woj: '' }) : p, baza, esc(p.nazwa), 'cz-hl cz-nz');
 function wiersz(p, baza) {
   const z = p.zmiana, kl = z ? (z.d < 0 ? 'dn' : 'up') : '';
   const zm = z ? `<p class="cz-z ${kl}"><b>${z.d < 0 ? '▼' : '▲'} ${roznica(z.d, p.j)} (${z.d < 0 ? '−' : '+'}${procent(z.pr)})</b> od ${dm(p.od)}</p>`
@@ -278,7 +281,7 @@ function wiersz(p, baza) {
   const hist = []; (p.odc || []).forEach(o => { if (!hist.length || Math.abs(hist[hist.length - 1].c - o.c) > 1e-9) hist.push(o); });
   const hi = (p.odc || []).length >= 2 ? `<details class="cz-h" data-h="${esc(p.id)}" data-j="${esc(p.j || 'zł')}" data-k="${esc(p.krotko || p.nazwa)}" data-co="${CO_DNI(p.co)}"><summary>Historia ceny</summary><ul>${hist.slice(-8).reverse().map((o, k) => `<li>od ${dm(o.d)}: <b>${cena(o.c, p.j)}</b></li>`).join('')}</ul></details>` : '';
   return `<li class="cz" id="c-${p.id}">
- <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.nazwa)}</h3><p class="cz-c"><b>${cena(p.teraz, p.j)}</b>${p.opak && p.opak.cena_za && p.opak.j !== 'szt.' ? `<small class="cz-op1">${esc(opakT(p.opak))} · ${esc(cena(p.opak.cena_za, p.opak.j_za))}</small>` : ''}${wykres(p.wyk, kl, p.krotko || p.nazwa, p.j)}</p></div></div>
+ <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${nazwaHistorii(p, baza)}</h3><p class="cz-c"><b>${cena(p.teraz, p.j)}</b>${p.opak && p.opak.cena_za && p.opak.j !== 'szt.' ? `<small class="cz-op1">${esc(opakT(p.opak))} · ${esc(cena(p.opak.cena_za, p.opak.j_za))}</small>` : ''}${wykres(p.wyk, kl, p.krotko || p.nazwa, p.j)}</p></div></div>
  ${zm}${aktHtml(p.akt)}${bl}${hi}
  <p class="cz-s">${rodzajCeny(p)} · źródło: ${zr}${p.data ? `, sprawdzone ${dataPL(p.data)}` : ''}${p.zDanych ? ' (cena w kalkulatorze)' : ''}${p.link ? ` · <a href="${baza}${p.link}">${p.link.startsWith('/kalkulatory/') ? 'Kalkulator' : 'Porównaj'}</a>` : ''}</p>
 </li>`;
@@ -391,9 +394,10 @@ ${M.length ? miastaBlok(M, baza) : ''}</details>`;
 }
 // N343: kotwica #c-<id> (też z „Szukaj ceny”) otwiera grupę i od razu „Historię ceny” z wykresem (N340)
 // N343b: też klik w link do ceny na TEJ SAMEJ stronie, gdy adres się nie zmienia (ta sama kotwica, historia zwinięta ręcznie) – wspólne dla wszystkich linków #c-<id>
+// N351: klik w nazwę produktu (i każdy link #c-<id> na tej samej stronie) – bez przeładowania: history.replaceState(#c-<id>) + o(); Ctrl/Cmd/Shift = zwykłe zachowanie przeglądarki.
 const HASH_JS = "(function(){function o(h){h=h||location.hash.slice(1);var e=h&&document.getElementById(decodeURIComponent(h));if(!e)return;var d=e.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}"
   + "var hh=e.classList.contains('cz')&&e.querySelector('.cz-h');if(hh)hh.open=true;e.scrollIntoView()}o();addEventListener('hashchange',function(){o()});"
-  + "document.addEventListener('click',function(v){var a=v.target.closest&&v.target.closest('a[href*=\"#c-\"]');if(!a||a.pathname!==location.pathname||a.hash!==location.hash)return;v.preventDefault();o(a.hash.slice(1))})})()";
+  + "document.addEventListener('click',function(v){var a=v.target.closest&&v.target.closest('a[href*=\"#c-\"]');if(!a||a.pathname!==location.pathname||v.ctrlKey||v.metaKey||v.shiftKey)return;v.preventDefault();if(a.hash!==location.hash)try{history.replaceState(null,'',a.hash)}catch(x){location.hash=a.hash;return}o(a.hash.slice(1))})})()";
 // grupy działu w kolejności z ceny_dzis.json (potem nowe)
 const grupyDzialu = (D, P, grupy) => { const wsz = (grupy || []).concat([...new Set(P.map(p => p.grupa))].filter(g => !(grupy || []).includes(g)));
   const G = wsz.filter(g => P.some(p => p.grupa === g && p.dz === D.id));
