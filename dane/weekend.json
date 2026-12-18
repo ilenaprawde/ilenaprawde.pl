@@ -241,6 +241,43 @@
    "adres": "sala teatralno-widowiskowa MCK Giganty Mocy"
   },
   {
+   "id": "piotrkow-lodowisko-otwarcie-zlotowka-2026-12-19",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Piotrków Trybunalski",
+   "t": "Nowe kryte lodowisko w Piotrkowie – w weekend wejście za 1 zł",
+   "org": "Ośrodek Sportu i Rekreacji w Piotrkowie Trybunalskim",
+   "url": "https://www.piotrkow.pl/nasze-miasto-t70/aktualnosci-a75/w-weekend-otwarcie-miejskiego-lodowiska-przy-ul.-zwirki-niespodzianki-i-wejscie-za-zlotowke-r4776",
+   "kat": "lodowisko",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2026-12-19",
+     "od": "16:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2026-12-20",
+     "od": "08:00",
+     "do": "21:30"
+    }
+   ],
+   "kw": 4,
+   "pod": "rodzina 2+2 zamiast 52 zł",
+   "osz": 48,
+   "za": "rodzina",
+   "co": 1,
+   "cr": 4,
+   "podstawa": "w weekend otwarcia wejście 1 zł; zwykle godzina jazdy 16 zł normalny, 10 zł ulgowy – rodzina 2+2: 2 × 16 zł + 2 × 10 zł = 52 zł",
+   "war": "wypożyczenie łyżew 8 zł za parę; przerwy techniczne w weekend 10:30–11, 14–15 i 17–17:30",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Otwarcie nowego krytego lodowiska: pokazy łyżwiarskie, Mikołaj na tafli, a przez cały weekend wejście kosztuje złotówkę.",
+   "zrd": "2026-12-18",
+   "stala": false,
+   "adres": "ul. Żwirki 8a, Piotrków Trybunalski"
+  },
+  {
    "id": "lodz-ldk-gry-bez-pradu-2026-12-20",
    "woj": "lodzkie",
    "wojN": "łódzkie",
@@ -303,6 +340,43 @@
    "zrd": "2026-12-16",
    "stala": true,
    "adres": ""
+  },
+  {
+   "id": "gorzow-muzeum-lubuskie-willa-weekend",
+   "woj": "lubuskie",
+   "wojN": "lubuskie",
+   "miasto": "Gorzów Wielkopolski",
+   "t": "Muzeum Lubuskie w Gorzowie – willa i ogród, bilet 18 zł",
+   "org": "Muzeum Lubuskie im. Jana Dekierta w Gorzowie Wielkopolskim",
+   "url": "https://muzeumlubuskie.pl/",
+   "kat": "muzeum",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-19",
+     "od": "10:00",
+     "do": "18:00"
+    },
+    {
+     "d": "2026-12-20",
+     "od": "10:00",
+     "do": "18:00"
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 18,
+   "cr": 60,
+   "podstawa": "cennik muzeum: bilet normalny 18 zł, ulgowy 12 zł – rodzina 2+2: 2 × 18 zł + 2 × 12 zł = 60 zł; ogród muzealny bez opłat",
+   "war": "ostatnie wejście godzinę przed zamknięciem; ulgi za okazaniem dokumentu",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zabytkowa willa fabrykanta z wystawami, a obok ogród muzealny, do którego wchodzi się bez biletu.",
+   "zrd": "2026-12-18",
+   "stala": true,
+   "adres": "ul. Warszawska 35, Gorzów Wielkopolski"
   },
   {
    "id": "krakow-stara-synagoga-bilet-rodzinny",
@@ -1303,6 +1377,17 @@
     "kat": "muzeum",
     "rodzaj": "darmo",
     "zrd": "2026-12-16"
+   },
+   {
+    "t": "Muzeum Lubuskie w Gorzowie – willa i ogród, bilet 18 zł",
+    "miasto": "Gorzów Wielkopolski",
+    "org": "Muzeum Lubuskie im. Jana Dekierta w Gorzowie Wielkopolskim",
+    "url": "https://muzeumlubuskie.pl/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-18"
    }
   ],
   "mazowieckie": [
