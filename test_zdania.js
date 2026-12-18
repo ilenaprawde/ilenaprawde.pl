@@ -199,9 +199,9 @@ function strony(KOR) {
     const adres = '/' + p.replace(/index\.html$/, '');
     // wszystko (także zwinięte) – twarde błędy
     tekstHTML(h).split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).forEach(l => { zd++; bledyTekstu(l).forEach(e => bledy.push(`${adres}: ${e} – „${l.slice(0, 160)}”`)); });
-    // wierzch strony: bez <details> – długie zdania i żargon
+    // wierzch strony: bez <details> – długie zdania i żargon (N361: bez listy opcji <select> – to nie zdanie, np. województwa na /weekend/)
     if (BEZ_DLUGICH.test(p)) return;
-    const wierzch = tekstHTML(h.replace(/<details\b[\s\S]*?<\/details>/gi, ' ').replace(/<footer\b[\s\S]*?<\/footer>/gi, ' ').replace(/<[^>]+\bhidden\b[^>]*>[\s\S]*?<\/(div|p|section|li)>/gi, ' '));
+    const wierzch = tekstHTML(h.replace(/<details\b[\s\S]*?<\/details>/gi, ' ').replace(/<footer\b[\s\S]*?<\/footer>/gi, ' ').replace(/<select\b[\s\S]*?<\/select>/gi, ' ').replace(/<[^>]+\bhidden\b[^>]*>[\s\S]*?<\/(div|p|section|li)>/gi, ' '));
     wierzch.split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).forEach(l => {
       if (/^Przykład\b/.test(l)) return;   // linijka „Przykład z odc. #N: …” = przypis ze źródłem (N171, mała czcionka) – długość ocenia człowiek
       zdania(l).forEach(z => { if (slowa(z) > MAX_SLOW) bledy.push(`${adres}: zdanie na wierzchu ma ${slowa(z)} słów (max ${MAX_SLOW}) – „${z.slice(0, 160)}…”`); });

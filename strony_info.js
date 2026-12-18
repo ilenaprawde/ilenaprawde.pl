@@ -123,7 +123,7 @@ ${popr ? `<ul class="jl-popr">\n${popr}\n</ul>` : '<p>Na razie bez poprawek.</p>
 }
 
 // ---------- N359 (decyzja Pawła 18.12.2026): /o-nas/ – „Co znajdziesz na Ile Naprawdę?” – 6. pozycja menu ----------
-// Dla nowej osoby: co jest na stronie, bez klikania w każdą podstronę. Kafelek = ikona, nazwa (link), jedno zdanie.
+// Dla nowej osoby: co jest na stronie, bez klikania w każdą podstronę. N361: wiersz = ikona + nazwa (link) | 1–2 krótkie zdania (lista definicji, bez kafelków).
 // Liczby ZAWSZE z danych (KALK, KATEGORIE, RACHUNKI, ranking, ODCINKI, DZIALY z /ceny/, województwa z /weekend/), nigdy wpisane ręcznie.
 // „Jak działamy” – zdania zgodne z kodem: bez prowizji i linków partnerskich (N252b), automat cen i zgodne odczyty z dane/ceny_dzis.json → reguly (N117, jak skadLiczby),
 // kalkulator liczy w przeglądarce, bez ciasteczek, licznik tylko zdarzeń (N332), poprawki jawne (N259), „Zgłoś błąd” / „Zaproponuj” (N337). Bez nazwiska.
@@ -131,26 +131,29 @@ function oNas({ I, ikona, baza = '', rankingN = 0, odcinkiN = 0, dzialyCen = [],
   const L = I.KALK.filter(c => !c.bezListy), n = L.length, K = I.KATEGORIE, nK = K.length;
   const R = (CD && CD.reguly) || { zgodne_odczyty: 2, zmiana_max_proc: 30 };
   const dwa = R.zgodne_odczyty === 2 ? 'dwa odczyty' : `${R.zgodne_odczyty} odczyty`;
-  const lst = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' i ' + a[a.length - 1] : (a[0] || '');
   const h1 = 'Co znajdziesz na Ile Naprawdę?', tytul = 'O nas: co znajdziesz na tej stronie?';   // tytuł w Google bez podwójnej nazwy („… | Ile Naprawdę”)
   const opis = `${n} ${odm(n, 'darmowy kalkulator', 'darmowe kalkulatory', 'darmowych kalkulatorów')} codziennych kosztów, ceny sprawdzane przez automat, okazje i filmy. Zanim wydasz, sprawdź. Bez prowizji i ciasteczek.`;
-  const przyk = ['czajnik', 'tankowanie', 'ogrzewanie', 'pensja-netto'].map(id => L.find(c => c.id === id)).filter(Boolean);
-  const katL = K.map(k => `<a href="${baza}/kategoria/${k.id}/">${esc(k.nazwa)}</a>`);
-  const kaf = (ik, h, url, tresc, dalej = '') => `<li class="on-k"><span class="on-ik" aria-hidden="true">${ikona(ik)}</span><div class="on-t"><h2><a href="${baza}${url}">${esc(h)}</a></h2>${tresc}${dalej}</div></li>`;
+  const nR = I.RACHUNKI.length;
+  // N361 (Paweł 18.12.2026: „Z lewej moje rachunki, z prawej opis … bardziej czytelnie”): lista definicji – wiersz = nazwa działu (link, ikona) | 1–2 krótkie zdania.
+  // Kolejność jak menu (MENU_POZ), potem reszta. Opisy krótkie: na 375 px kolumna opisu ma ok. 200 px (≤ 6 linii przy 16 px – kontrola w raporcie N361).
+  const w = (ik, nazwa, url, tresc) => `<div class="on-w"><dt><a href="${baza}${url}"><span class="on-ik" aria-hidden="true">${ikona(ik)}</span><span>${esc(nazwa)}</span></a></dt><dd>${tresc}</dd></div>`;
   const html = `<h1>${h1}</h1>
-<p class="lead">Ile Naprawdę to darmowa strona, na której szybko sprawdzisz, ile naprawdę kosztują codzienne rzeczy: prąd, paliwo, zakupy, abonamenty. Wpisujesz swoje liczby i dostajesz kwotę w złotych – ze wzorem i źródłem.</p>
-<p class="on-has"><b>Zanim wydasz, sprawdź.</b></p>
-<ul class="on-lista">
-${kaf('calculator', 'Kalkulatory', '/kalkulatory/', `<p>${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')} w ${nK} ${odm(nK, 'kategorii', 'kategoriach', 'kategoriach')}${przyk.length ? `, na przykład: ${lst(przyk.map(c => `<a href="${baza}/kalkulatory/${c.id}/">${esc(c.krot)}</a>`))}` : ''}. Wynik jednym zdaniem z kwotą.</p>
-<p class="on-kat">Kategorie: ${katL.join(', ')}.</p>`)}
-${kaf('wallet', 'Moje rachunki', '/moje-rachunki/', `<p>Zaznacz, co płacisz (do wyboru ${I.RACHUNKI.length} ${odm(I.RACHUNKI.length, 'rachunek', 'rachunki', 'rachunków')}), wpisz kwoty i zobacz, ile możesz zaoszczędzić w roku.</p>`)}
-${kaf('pig-money', 'Oszczędności', '/oszczednosci/', `<p>${rankingN} ${odm(rankingN, 'porada', 'porady', 'porad')} z kwotą na rok. Zaznacz, co Cię dotyczy, i zrób swoją listę oszczędności.</p>`)}
-${kaf('sparkles', 'Okazje', '/okazje/', `<p>Sprawdzone promocje na codzienne rzeczy – z ceną po promocji i przypomnieniem w kalendarzu.</p>`, `<p class="on-dod"><a href="${baza}/weekend/">Na weekend</a> – darmowe i tanie wyjścia w ${wojN} ${odm(wojN, 'województwie', 'województwach', 'województwach')}, nowe w każdy czwartek.</p>`)}
-${kaf('trending-down', 'Ceny dziś', '/ceny/', `<p>Co potaniało, co podrożało. Przy każdej cenie widać, kiedy ją sprawdzono.</p>${dzialyCen.length ? `\n<p class="on-kat">${lst(dzialyCen.map(d => `<a href="${baza}/ceny/${d.id}/">${esc(d.nazwa)}</a>`))}.</p>` : ''}`)}
-${kaf('chart-bar', 'Tygodnik i Indeks', '/tydzien/', `<p>W niedzielę tygodnik: co zmieniło się w cenach przez tydzień. Pierwszego dnia miesiąca <a href="${baza}/indeks/">Indeks</a> – ceny z całego miesiąca, z plikami do pobrania.</p>`)}
-${kaf('movie', 'Filmy', '/odcinki/', `<p>${odcinkiN} ${odm(odcinkiN, 'krótki film', 'krótkie filmy', 'krótkich filmów')} z rachunkiem na YouTube, TikToku i Facebooku. Do każdego jest kalkulator na Twoje liczby.</p>`)}
-${kaf('share', 'Dla mediów', '/dla-mediow/', `<p>Piszesz o cenach? Wklej nasz kalkulator u siebie za darmo albo zacytuj nasze liczby z podaniem źródła.</p>`)}
-</ul>
+<p class="lead">Ile Naprawdę to darmowa strona, na której sprawdzisz, ile naprawdę kosztują codzienne rzeczy: prąd, paliwo, zakupy, abonamenty. <b>Zanim wydasz, sprawdź.</b></p>
+<dl class="on-tab">
+${[
+  w('calculator', 'Kalkulatory', '/kalkulatory/', `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')} w ${nK} ${odm(nK, 'kategorii', 'kategoriach', 'kategoriach')}. Wpisz swoje liczby – wynik dostaniesz jednym zdaniem z kwotą.`),
+  w('wallet', 'Moje rachunki', '/moje-rachunki/', `Wybierz z ${nR} ${odm(nR, 'rachunku', 'rachunków', 'rachunków')}, wpisz kwoty i zobacz, ile oszczędzisz w roku.`),
+  w('pig-money', 'Oszczędności', '/oszczednosci/', `${rankingN} ${odm(rankingN, 'porada', 'porady', 'porad')} z kwotą na rok. Zaznacz, co Cię dotyczy, i zrób swoją listę.`),
+  w('sparkles', 'Okazje', '/okazje/', 'Sprawdzone promocje – z ceną po promocji i przypomnieniem w kalendarzu.'),
+  w('calendar', 'Na weekend', '/weekend/', `Darmowe i tanie wyjścia w ${wojN} ${odm(wojN, 'województwie', 'województwach', 'województwach')}. Nowe w każdy czwartek.`),
+  w('trending-down', 'Ceny dziś', '/ceny/', 'Co potaniało, a co podrożało. Przy każdej cenie widać, kiedy ją sprawdzono.'),
+  w('receipt', 'Tygodnik', '/tydzien/', 'W każdą niedzielę: co zmieniło się w cenach przez ostatni tydzień.'),
+  w('chart-bar', 'Indeks cen', '/indeks/', 'Raz w miesiącu: jak zmieniły się ceny przez cały miesiąc. Z plikami do pobrania.'),
+  w('movie', 'Odcinki', '/odcinki/', `${odcinkiN} ${odm(odcinkiN, 'krótki film', 'krótkie filmy', 'krótkich filmów')} z rachunkiem. Do każdego jest kalkulator na Twoje liczby.`),
+  w('checklist', 'Jak liczymy', '/jak-liczymy/', 'Skąd bierzemy ceny, jak działa automat i co poprawiliśmy.'),
+  w('share', 'Dla mediów', '/dla-mediow/', 'Piszesz o cenach? Wklej nasz kalkulator u siebie za darmo albo zacytuj nasze liczby.'),
+].join('\n')}
+</dl>
 <h2 id="jak">Jak działamy</h2>
 <ul class="jl-lista">
 <li><b>Nie dostajemy prowizji.</b> Nie mamy linków partnerskich. Okazje wybieramy sami.</li>
@@ -158,7 +161,6 @@ ${kaf('share', 'Dla mediów', '/dla-mediow/', `<p>Piszesz o cenach? Wklej nasz k
 <li><b>Nie zbieramy tego, co wpisujesz.</b> Kalkulator liczy w Twojej przeglądarce. Strona nie używa ciasteczek.</li>
 <li><b>Błędy poprawiamy jawnie</b> – z datą i powodem.</li>
 </ul>
-<p><a href="${baza}/jak-liczymy/">Jak liczymy i skąd ceny →</a></p>
 <h2 id="kontakt">Kontakt</h2>
 <p>Błąd w liczbach? Kliknij „Zgłoś błąd w liczbach” pod wynikiem kalkulatora. Masz pomysł? <a href="${baza}/kalkulatory/#hpom">Zaproponuj, co mamy sprawdzić</a>. Napisz: <a href="mailto:${KONTAKT}">${KONTAKT}</a>.</p>
 <p class="small">Ile Naprawdę to niezależny projekt. Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.</p>`;

@@ -1239,17 +1239,15 @@ dialog.przyp::backdrop{background:#0f111580}
  .card.hero{padding-top:14px}
 }
 @media(max-width:359px){.pmw .pmenu .mik{display:none}.pmw .pmenu{font-size:13px}}
-/* ---------- N359: /o-nas/ – kafelki „Co znajdziesz” (ikona + nazwa + jedno zdanie) ---------- */
-.on-has{font-size:18px;margin:4px 0 14px}
-.on-lista{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
-@media(min-width:720px){.on-lista{grid-template-columns:1fr 1fr}}
-.on-k{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--linia);border-radius:14px;padding:10px 14px 12px;background:#fff}
-.on-ik{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#FFF4C2;color:var(--akc)}
-.on-ik .tik{width:24px;height:24px}
-.on-t{min-width:0}
-.tresc .on-k h2{margin:0;font-size:19px;text-align:left}
-.on-k h2 a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--tekst)}
-.on-k h2 a::after{content:'→';margin-left:6px;color:var(--akc)}
-.on-k h2 a:hover,.on-k h2 a:focus-visible{text-decoration:underline}
-.on-k p{margin:0 0 6px}
-.tresc .on-kat,.tresc .on-dod{color:var(--mut)}
+/* ---------- N359/N361: /o-nas/ – lista definicji „Co znajdziesz”: z lewej nazwa działu (link z ikoną), z prawej 1–2 zdania; wiersze cienką linią, bez kart ---------- */
+.on-tab{margin:18px 0 26px;padding:0;border-bottom:1px solid var(--linia)}
+.on-w{display:grid;grid-template-columns:minmax(0,37%) minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--linia);align-items:start}
+.on-w dt{margin:0;font-size:17px;font-weight:800;line-height:1.25}
+.on-w dt a{display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:var(--tekst)}
+.on-w dt a:hover span:last-child,.on-w dt a:focus-visible span:last-child{text-decoration:underline;text-underline-offset:3px}
+.on-ik{flex:none;display:flex;color:var(--akc)}
+.on-ik .tik{width:22px;height:22px}
+.on-w dd{margin:0;font-size:16px;line-height:1.45;padding-top:10px;color:var(--tekst)}
+@media(min-width:720px){.on-w{grid-template-columns:240px minmax(0,1fr);gap:24px;padding:14px 0}.on-w dt{font-size:18px}.on-ik .tik{width:24px;height:24px}}
+@media(max-width:480px){.on-w{grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:12px}.on-w dt{font-size:16px}.on-w dt a{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:2px 0}.on-ik .tik{width:20px;height:20px}.on-w dd{padding-top:0}}   /* telefon: ikona nad nazwą, żeby „Oszczędności” mieściło się w kolumnie */
+@media(max-width:359px){.on-w{grid-template-columns:minmax(0,1fr);gap:0}.on-w dt a{flex-direction:row;align-items:center;gap:6px}}   /* bardzo wąski telefon (< 360 px): nazwa nad opisem, bo w 2 kolumnach opis > 6 linii */
