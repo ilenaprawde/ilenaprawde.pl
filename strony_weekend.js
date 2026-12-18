@@ -78,7 +78,7 @@ function karta(k, h) {
  ${k.rez ? `<p class="we-w"><b>Rezerwacja:</b> ${esc(k.rez)}</p>` : ''}
  ${k.cr != null && k.podstawa ? `<p class="we-w"><b>Jak liczymy:</b> ${esc(k.podstawa)}</p>` : ''}
  <p class="we-z">Organizator: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">${esc(k.org)}</a> (${esc(dom)}), sprawdzone ${dataKr(k.zrd)}.</p>
- <div class="we-b"><a class="cta we-ics" href="${ics}" download="${k.id}.ics">${ikona('bell', 'tik m')}Ustaw przypomnienie</a>${udostepnij('class="obr we-obr"', 'class="zap-obr we-zap"')}<p class="msg we-msg" role="status"></p></div>
+ <div class="we-b"><a class="cta we-ics" href="${ics}" download="${k.id}.ics" data-g="${esc(require('./przypomnij.js').icsNaGoogle(module.exports.ics(k, '')))}">${ikona('bell', 'tik m')}Ustaw przypomnienie</a>${udostepnij('class="obr we-obr"', 'class="zap-obr we-zap"')}<p class="msg we-msg" role="status"></p></div>
 </li>`;
 }
 

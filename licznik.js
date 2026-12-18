@@ -68,6 +68,7 @@
     var li = t.closest('[data-id]'), idLi = li ? li.getAttribute('data-id') : '';
     if (kalk && t.closest('.kchips')) slij('oblicz', kalk);
     if (t.id === 'ul-gw') { if (t.getAttribute('aria-pressed') !== 'true') slij('ulubione', kalk); return; }
+    if (t.hasAttribute('data-ile-bez')) return;   // N352: „Inny kalendarz (plik)” – to samo kliknięcie już policzone
     if (t.classList.contains('ok-ics') || /\.ics$/.test(t.getAttribute('href') || '')) { slij('przypomnienie', idLi || strona); return; }
     if (t.id === 'share' || t.id === 'mr-obr' || t.classList.contains('rk-obr') || t.classList.contains('ok-obr')) {
       slij('udostepnij', t.id === 'share' ? kalk || strona : t.id === 'mr-obr' ? 'moje-rachunki' : idLi || strona); return; }

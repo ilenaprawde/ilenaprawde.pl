@@ -55,6 +55,7 @@ const katUrl = k => `/kategoria/${k.id}/`;
 
 const ORIGIN = 'https://ilenaprawde.pl';
 const crypto = require('crypto');
+const PRZYP = require('./przypomnij.js');   // N352: „Ustaw przypomnienie” na komputerze – adres Kalendarza Google z tego samego .ics
 const V = f => crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);   // znacznik wersji w adresach plików (omija stare pamięci podręczne)
 const VER = { css: V('strona.css'), dane: V('dane.js'), app: V('app.js'), ab: V('abonamenty.js'), sz: V('szukaj.js') };
 const BEACON = `<!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}try{var q=location.search,ls=window.localStorage,cicho=/[?&]nieliczmnie=cicho(&|$)/.test(q),stop=/[?&]nieliczmnie(=|&|$)/.test(q),wroc=/[?&]liczmnie(=|&|$)/.test(q);function msg(t){if(cicho)return;var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;background:#0F1115;color:#F4EFE3;font:600 14px system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 4px 18px #0006;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}if(wroc){try{ls.removeItem('nie_licz')}catch(e){}msg('Ta przeglądarka jest znów liczona w statystykach.')}else if(stop){try{ls.setItem('nie_licz','1')}catch(e){}msg('Ta przeglądarka nie jest liczona w statystykach.');return}else if(ls.getItem('nie_licz')==='1')return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->`;
@@ -1390,7 +1391,7 @@ ${analityka}
  <p class="ok-w"><b>Do kiedy:</b> ${o.do ? N214.dataPL(o.do) : esc(o.kiedy || 'strona nie podaje terminu')}</p>
  ${o.war ? `<p class="ok-w"><b>Warunek:</b> ${esc(o.war)}</p>` : ''}
  <p class="rk-p">Oferta u źródła: ${zrodlo(o)}, sprawdzone ${N214.dataPL(o.zrd)}.</p>
- <div class="ok-b">${pt ? `<a class="cta ok-ics" href="/okazje/przypomnij/${o.id}.ics" download="${o.id}.ics" data-t="${esc(o.t)}">${N214.ikona('bell', 'tik m')}Ustaw przypomnienie</a>` : ''}${udostepnij('class="obr ok-obr"', 'class="zap-obr ok-zap"')}<p class="msg ok-msg" role="status"></p></div>
+ <div class="ok-b">${pt ? `<a class="cta ok-ics" href="/okazje/przypomnij/${o.id}.ics" download="${o.id}.ics" data-t="${esc(o.t)}" data-g="${esc(PRZYP.icsNaGoogle(N214.ICS.icsTekst(icsO(o), dzisB, icsTeraz)))}">${N214.ikona('bell', 'tik m')}Ustaw przypomnienie</a>` : ''}${udostepnij('class="obr ok-obr"', 'class="zap-obr ok-zap"')}<p class="msg ok-msg" role="status"></p></div>
  ${pt ? `<p class="rk-p ok-pd" data-dzis="${dzisB}">${pt === 'tydz' ? `Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)} (${DNI_TYG[o.tydz]}).` : pt === 'termin' ? `Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, przed terminem wpłaty.` : pt === 'koniec' ? `Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, przed końcem promocji.` : `Zaczniesz dziś? Kalendarz w telefonie przypomni Ci ${N214.dataPL(przyp)}, 3 dni przed końcem ${o.okr || (o.cena > 0 ? 'okresu promocyjnego' : 'darmowego okresu')}.`}</p>` : ''}
  <p class="rk-l">${o.k ? `<a href="${BAZA}/kalkulatory/${o.k}/">${N214.ikona('calculator', 'tik m')}Kalkulator</a>` : ''}${film}</p>
  </div>
@@ -1431,7 +1432,8 @@ var D=${DANE_ICS.replace(/</g, '\\u003c')},dz=new Intl.DateTimeFormat('sv-SE',{t
 var pd=function(s){return s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4)};
 document.querySelectorAll('.ok').forEach(function(a){var d=a.dataset.do;if(d&&d<dz){a.hidden=true;return}n++;
  var p=a.querySelector('.ok-pd');if(p&&p.dataset.dzis!==dz)p.textContent=p.textContent.replace(/\\d{2}\\.\\d{2}\\.\\d{4}/,pd(icsDzien(dz,+a.dataset.dni,+a.dataset.mm,a.dataset.termin,+a.dataset.tydz||0)));
- var b=a.querySelector('.ok-ics');if(b)b.addEventListener('click',function(e){if(p&&p.dataset.dzis===dz)return;var o=D.filter(function(x){return x.id===a.dataset.id})[0];if(!o)return;e.preventDefault();
+ var b=a.querySelector('.ok-ics'),o=D.filter(function(x){return x.id===a.dataset.id})[0];if(b&&o)b._ileIcs=function(){return icsTekst(o,dz,new Date())};   // N352: to samo wydarzenie dla „Kalendarz Google” (przypomnij.js)
+ if(b)b.addEventListener('click',function(e){if(e.defaultPrevented||(p&&p.dataset.dzis===dz))return;if(!o)return;e.preventDefault();
   var u=URL.createObjectURL(new Blob([icsTekst(o,dz,new Date())],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download=o.id+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)})});
 var z=document.getElementById('ok-0');if(z)z.hidden=n>0;
 document.querySelectorAll('.ok-lista').forEach(function(l){if(l.querySelector('.ok:not([hidden])'))return;l.hidden=true;var h=l.previousElementSibling;if(h&&h.classList.contains('ok-sek'))h.hidden=true});   // N278: lista bez aktywnych ofert – bez pustego nagłówka
@@ -1464,6 +1466,7 @@ document.querySelectorAll('.ok-obr,.ok-zap').forEach(function(b){b.addEventListe
 <script src="/lista.js?v=${V('lista.js')}"></script>
 <script>window.ILE_LISTA&&window.ILE_LISTA.zKotwicy(false)</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
+<script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
 ${analityka}
 </body>
 </html>
@@ -1489,6 +1492,7 @@ ${stopkaN}
 </main>
 <script>window.ILE_WEEKEND=${JSON.stringify(SW.daneObrazka(L)).replace(/</g, '\\u003c')};${SW.JS}</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
+<script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
 ${analityka}
 </body>
 </html>
