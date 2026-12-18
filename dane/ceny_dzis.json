@@ -7462,6 +7462,478 @@
    "bledy": 0
   },
   {
+   "id": "bilet-wroclaw",
+   "nazwa": "Bilet miesięczny we Wrocławiu – 30 dni, wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny we Wrocławiu",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "wroclaw.pl",
+   "miasto": "Wrocław",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.wroclaw.pl/nasz-wroclaw/tansze-bilety-z-programem-nasz-wroclaw",
+   "odczyty": [
+    [
+     "2026-12-18",
+     110.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-wroclaw-mieszkaniec",
+   "nazwa": "Bilet miesięczny we Wrocławiu dla mieszkańca – w taryfie Nasz Wrocław (mieszkańcy płacący PIT we Wrocławiu), 30 dni, wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny we Wrocławiu dla mieszkańca",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "wroclaw.pl",
+   "miasto": "Wrocław",
+   "mieszkaniec": true,
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.wroclaw.pl/nasz-wroclaw/tansze-bilety-z-programem-nasz-wroclaw",
+   "odczyty": [
+    [
+     "2026-12-18",
+     90.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-lublin",
+   "nazwa": "Bilet miesięczny w Lublinie – 30 dni, strefa 1 (Lublin), wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Lublinie",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "lubika.zdtm.lublin.eu",
+   "miasto": "Lublin",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+   "odczyty": [
+    [
+     "2026-12-18",
+     142.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-rzeszow",
+   "nazwa": "Bilet miesięczny w Rzeszowie – 30 dni, strefa A (miasto), cała sieć, normalny",
+   "krotko": "Bilet miesięczny w Rzeszowie",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "kartartm.erzeszow.pl",
+   "miasto": "Rzeszów",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://kartartm.erzeszow.pl/Cennik",
+   "odczyty": [
+    [
+     "2026-12-18",
+     125.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-bialystok",
+   "nazwa": "Bilet miesięczny w Białymstoku – 30 dni, strefa 1 (miasto), normalny",
+   "krotko": "Bilet miesięczny w Białymstoku",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "komunikacja.bialystok.pl",
+   "miasto": "Białystok",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+   "odczyty": [
+    [
+     "2026-12-18",
+     140.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-opole",
+   "nazwa": "Bilet miesięczny w Opolu – 30 dni, wszystkie linie miejskie, normalny",
+   "krotko": "Bilet miesięczny w Opolu",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "pop.mzkopole.pl",
+   "miasto": "Opole",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/cennik-biletow/",
+   "odczyty": [
+    [
+     "2026-12-18",
+     121.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-radom",
+   "nazwa": "Bilet miesięczny w Radomiu – 30 dni, wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Radomiu",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mzdik.pl",
+   "miasto": "Radom",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.mzdik.pl/oplaty-za-przewozy",
+   "odczyty": [
+    [
+     "2026-12-18",
+     99.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-bielsko",
+   "nazwa": "Bilet miesięczny w Bielsku-Białej – 30 dni, cała sieć, normalny",
+   "krotko": "Bilet miesięczny w Bielsku-Białej",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mzk.bielsko.pl",
+   "miasto": "Bielsko-Biała",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.mzk.bielsko.pl/index.php/biuro-obslugi-pasazera",
+   "odczyty": [
+    [
+     "2026-12-18",
+     140.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-bielsko-mieszkaniec",
+   "nazwa": "Bilet miesięczny w Bielsku-Białej dla mieszkańca – BBbilet (mieszkający i rozliczający PIT w Bielsku-Białej), 30 dni, normalny",
+   "krotko": "Bilet miesięczny w Bielsku-Białej dla mieszkańca",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mzk.bielsko.pl",
+   "miasto": "Bielsko-Biała",
+   "mieszkaniec": true,
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.mzk.bielsko.pl/index.php/biuro-obslugi-pasazera",
+   "odczyty": [
+    [
+     "2026-12-18",
+     120.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-tarnow",
+   "nazwa": "Bilet miesięczny w Tarnowie – 1 miesiąc, wszystkie linie, normalny",
+   "krotko": "Bilet miesięczny w Tarnowie",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "komunikacja.tarnow.pl",
+   "miasto": "Tarnów",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://komunikacja.tarnow.pl/bilety-okresowe/",
+   "odczyty": [
+    [
+     "2026-12-18",
+     150.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-tarnow-mieszkaniec",
+   "nazwa": "Bilet miesięczny w Tarnowie dla mieszkańca – z Tarnowską Kartą Miejską PREMIUM (podatek i opłata za śmieci w Tarnowie), 1 miesiąc, normalny",
+   "krotko": "Bilet miesięczny w Tarnowie dla mieszkańca",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "komunikacja.tarnow.pl",
+   "miasto": "Tarnów",
+   "mieszkaniec": true,
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://komunikacja.tarnow.pl/bilety-okresowe/",
+   "odczyty": [
+    [
+     "2026-12-18",
+     10.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-slupsk",
+   "nazwa": "Bilet miesięczny w Słupsku – GO30, miesięczny, normalny",
+   "krotko": "Bilet miesięczny w Słupsku",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "zimslupsk.pl",
+   "miasto": "Słupsk",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zimslupsk.pl/cennik-biletow.html",
+   "odczyty": [
+    [
+     "2026-12-18",
+     104.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-slupsk-mieszkaniec",
+   "nazwa": "Bilet miesięczny w Słupsku dla mieszkańca – GO30 ze Słupską Kartą Mieszkańca, miesięczny, normalny",
+   "krotko": "Bilet miesięczny w Słupsku dla mieszkańca",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "zimslupsk.pl",
+   "miasto": "Słupsk",
+   "mieszkaniec": true,
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://zimslupsk.pl/cennik-biletow.html",
+   "odczyty": [
+    [
+     "2026-12-18",
+     96.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-rybnik",
+   "nazwa": "Bilet miesięczny w Rybniku – 30 dni, strefa 0 (Rybnik), normalny",
+   "krotko": "Bilet miesięczny w Rybniku",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "km.rybnik.pl",
+   "miasto": "Rybnik",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://km.rybnik.pl/445/cennik-biletow-i-oplat.html",
+   "odczyty": [
+    [
+     "2026-12-18",
+     84.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-jaworzno",
+   "nazwa": "Bilet miesięczny w Jaworznie – 30 dni, cała sieć PKM, normalny",
+   "krotko": "Bilet miesięczny w Jaworznie",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "pkm.jaworzno.pl",
+   "miasto": "Jaworzno",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
+   "odczyty": [
+    [
+     "2026-12-18",
+     100.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-jastrzebie",
+   "nazwa": "Bilet miesięczny w Jastrzębiu-Zdroju – miesięczny, jedno miasto (S1), normalny",
+   "krotko": "Bilet miesięczny w Jastrzębiu-Zdroju",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mzkjastrzebie.com",
+   "miasto": "Jastrzębie-Zdrój",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://mzkjastrzebie.com/cennik-biletow",
+   "odczyty": [
+    [
+     "2026-12-18",
+     140.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-nowy-sacz",
+   "nazwa": "Bilet miesięczny w Nowym Sączu – miesięczny, strefa miejska, normalny",
+   "krotko": "Bilet miesięczny w Nowym Sączu",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mpk.nowysacz.pl",
+   "miasto": "Nowy Sącz",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://www.mpk.nowysacz.pl/cennik/",
+   "odczyty": [
+    [
+     "2026-12-18",
+     120.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
+   "id": "bilet-siedlce",
+   "nazwa": "Bilet miesięczny w Siedlcach – miesiąc lub 30 dni, strefa I (miasto), normalny",
+   "krotko": "Bilet miesięczny w Siedlcach",
+   "r": "m",
+   "ik": "bus",
+   "grupa": "Komunikacja miejska",
+   "j": "zł/bilet",
+   "zrodlo": "mpk.siedlce.pl",
+   "miasto": "Siedlce",
+   "film": false,
+   "skutek": {
+    "za": "bilet"
+   },
+   "co": "co tydzień (poniedziałek)",
+   "url": "https://mpk.siedlce.pl/bilety/",
+   "odczyty": [
+    [
+     "2026-12-18",
+     100.0
+    ]
+   ],
+   "ostatnia_proba": "2026-12-18",
+   "ostatni_ok": "2026-12-18",
+   "bledy": 0
+  },
+  {
    "id": "odpady-warszawa-blok",
    "nazwa": "Wywóz śmieci w Warszawie – blok (zabudowa wielolokalowa), za gospodarstwo domowe",
    "krotko": "Wywóz śmieci w Warszawie (blok)",
