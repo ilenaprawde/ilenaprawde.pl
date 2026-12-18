@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:katowice-muzeum-slaskie-na-tropie-tomka-2026-12-19@ilenaprawde.pl
-DTSTAMP:20261217T050000Z
+DTSTAMP:20261218T050000Z
 DTSTART;TZID=Europe/Warsaw:20261219T100000
 DTEND;TZID=Europe/Warsaw:20261219T200000
 SUMMARY:„Na tropie Tomka” w Muzeum Śląskim

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gora-sw-anny-muzeum-czynu-powstanczego@ilenaprawde.pl
-DTSTAMP:20261217T050000Z
+DTSTAMP:20261218T050000Z
 DTSTART;TZID=Europe/Warsaw:20261219T090000
 DTEND;TZID=Europe/Warsaw:20261219T160000
 SUMMARY:Muzeum Czynu Powstańczego na Górze Św. Anny – bilet 8 zł
