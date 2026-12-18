@@ -52,7 +52,8 @@ function sprawdz(I, Z) {
     if (p.licz) {   // N239b: litry = to samo założenie co kalkulator (sto-km: spalanie × km ÷ 100 z pól domyślnych), stawka za 1000 l
       const L = p.licz; let ile = L.ile;
       if (L.litry) { const c = I.KALK.find(k => k.id === L.litry); if (!c) bl.push(`${n}: nieznany kalkulator ${L.litry}`); else { const { v } = I.licz(c); ile = v.sp * v.km / 100 / 1000; } }
-      const v = r2((L.nowa - L.stara) * ile * (L.vat || 1)); if (!(Math.abs(v - p.kw) <= 0.006)) bl.push(`${n}: kwota ${p.kw} ≠ rachunek (${v})`);
+      // N356: sk = kilka składników tej samej pozycji (np. prąd: cena za kWh niższa, opłata stała wyższa) – suma (nowa − stara) × ile × vat
+      const v = L.sk ? r2(L.sk.reduce((a, x) => a + (x.nowa - x.stara) * x.ile * (x.vat || 1), 0)) : r2((L.nowa - L.stara) * ile * (L.vat || 1)); if (!(Math.abs(v - p.kw) <= 0.006)) bl.push(`${n}: kwota ${p.kw} ≠ rachunek (${v})`);
     }
     if (p.dla != null && (!String(p.dla).trim() || String(p.dla).trim().split(/\s+/).length > 5)) bl.push(`${n}: „dla” puste albo dłuższe niż 5 słów`);
     if (p.top && !p.dla) bl.push(`${n}: pozycja na obrazku bez „dla” (dla kogo – N239b)`);

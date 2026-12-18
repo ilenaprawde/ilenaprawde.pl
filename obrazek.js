@@ -328,9 +328,9 @@
 
   // ---------- N239: „Co zdrożeje od 1 stycznia RRRR?” – suma „Typowy dom zapłaci X zł więcej” + 3 największe podwyżki roczne (lista w ramce)
   // z = { rok, a, kw (suma), b, kr (założenie sumy), sc (ścieżka strony), lista: [[nazwa, zł rocznie], …] }
-  function zZmian(z, pyt) {
+  function zZmian(z, pyt) {   // N356: kwota sumy poniżej 100 zł z groszami, jak na stronie („52,38 zł”)
     return {
-      pyt: pyt || 'Co zdrożeje od 1 stycznia ' + z.rok + '?', a: z.a, k: kwotaKarty(z.kw), b: z.b, kol: '', zalozenie: z.kr || '',   // k jak suma na stronie („48 zł”; od 100 zł „ok.” bez groszy)
+      pyt: pyt || 'Co zdrożeje od 1 stycznia ' + z.rok + '?', a: z.a, k: (Math.abs(z.kw) < 99.995 && Math.abs(z.kw - Math.round(z.kw)) >= 0.005 ? Math.abs(z.kw).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0zł' : kwotaKarty(z.kw)), b: z.b, kol: '', zalozenie: z.kr || '',   // k jak suma na stronie („48 zł”; od 100 zł „ok.” bez groszy)
       listaTyt: 'Największe podwyżki (rocznie):',
       lista: (z.lista || []).slice(0, 3).map(function (w) { return [w[0], '+' + kwotaKarty(w[1]), 'red', w[2] || '']; }),   // N239b: w[2] = dla kogo („paczka dziennie”)
       adres: DOMENA + String(z.sc).replace(/\/$/, ''), link: pelny(z.sc), plik: 'ile-naprawde-zmiany-' + z.rok + '.png'

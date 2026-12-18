@@ -1,11 +1,11 @@
 {
  "_info": "N239: strona „Co zdrożeje od 1 stycznia RRRR?” (/ceny/zmiany-RRRR/, dział Ceny). Buduje ją zbuduj.js + strony_zmiany.js z KAŻDEGO pliku dane/zmiany_RRRR.json. TYLKO zmiany potwierdzone oficjalnym dokumentem (Dz.U., M.P., URE, ZUS, KRRiT) – każda z linkiem i datą sprawdzenia; czego nie da się potwierdzić → „czekamy” (strona: „Jeszcze nie wiadomo”) albo raport. grupa: kazdy = dotyczy każdego domu (TYLKO te idą do sumy na górze), jesli = „Jeśli Cię dotyczy”, portfel = „Więcej w portfelu” (zmiany na plus, poza sumą). kw = kwota w zł (na „okres”); zd = zdanie z {kw}; krotko = założenie „dla kogo” (≤ 8 słów, N235). Kontrola przy budowie (budowa się przerywa przy rozjeździe): spr = ten sam kalkulator (k, zm = pola, wiersz = wiersz rachunku zamiast wyniku, minus = pola „przed zmianą” → różnica), licz = (nowa − stara) × ile × vat. top = pozycja na obrazku „Udostępnij” (3 największe podwyżki roczne; obr = krótka nazwa na obrazku, gdy inna niż t). dla = krótko „dla kogo” (1–4 słowa) – w nawiasie przy nazwie na karcie i na obrazku (N239b). licz.litry = id kalkulatora (sto-km): litry rocznie = spalanie × km ÷ 100 z jego pól domyślnych (to samo założenie co kalkulator). Na karcie: tytuł t + zdanie zd od dwukropka (kwota na początku); pełne zd idzie do opisu SEO. Co roku w grudniu: nowy plik na kolejny rok (docs/OPERACJE.md → „Co zdrożeje od 1 stycznia”).",
  "rok": 2027,
- "sprawdzono": "2026-11-30",
+ "sprawdzono": "2026-12-18",
  "suma": {
   "zd": "Typowy dom zapłaci {kw} więcej w {rok} r.",
-  "krotko": "Dom z telewizorem, bez auta i papierosów.",
-  "uwaga": "Cen prądu i gazu na 2027 r. jeszcze nie ma – Urząd Regulacji Energetyki zatwierdza je zwykle w drugiej połowie grudnia. Gdy będą, dopiszemy je do sumy."
+  "krotko": "Dom z telewizorem, prąd z Tauronu.",
+  "uwaga": "Prąd liczymy na przykładzie Tauronu (taryfy zatwierdzone przez Prezesa URE 17.12.2026) – u innych sprzedawców i operatorów wyjdzie trochę inaczej. Ceny gazu w sumie nie ma: o cenie na 2027 r. zdecyduje ustawa, która czeka na podpis Prezydenta."
  },
  "pozycje": [
   {
@@ -17,6 +17,18 @@
    "zrodla": [
     { "n": "Dz.U. 2026 poz. 664 (rozporządzenie KRRiT)", "u": "https://api.sejm.gov.pl/eli/acts/DU/2026/664/text.pdf" },
     { "n": "Poczta Polska: opłaty w 2026 i 2027 r.", "u": "https://rtv.poczta-polska.pl/?action=Wysokosc_oplat_2027" }
+   ]
+  },
+  {
+   "id": "prad", "grupa": "kazdy", "ik": "bolt", "t": "Prąd (Tauron)", "dla": "Tauron, 1868 kWh rocznie",
+   "zd": "Prąd: {kw} więcej przez rok – tańsza kilowatogodzina, wyższa opłata stała.", "kw": 4.38, "okres": "rok",
+   "krotko": "1868 kWh rocznie, G11, Tauron.",
+   "licz": { "sk": [ { "nowa": 0.9638, "stara": 0.9741, "ile": 1868 }, { "nowa": 8.98, "stara": 7.38, "ile": 12, "vat": 1.23 } ] },
+   "k": "urzadzenie",
+   "zrodla": [
+    { "n": "URE, komunikat z 18.12.2026 (taryfy na 2027 r.)", "u": "https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13572,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzila-taryfy-na-sprzedaz-przesyl-i-dys.html" },
+    { "n": "Taryfa TAURON Dystrybucja na 2027 r. (Biuletyn Branżowy URE nr 225/2026)", "u": "https://bip.ure.gov.pl/download/3/21397/TauronDystrybucja.pdf" },
+    { "n": "Taryfa TAURON Sprzedaż na 2027 r. (Biuletyn Branżowy URE nr 228/2026)", "u": "https://bip.ure.gov.pl/download/3/21400/TauronSprzedaz.pdf" }
    ]
   },
   {
@@ -92,11 +104,12 @@
   }
  ],
  "czekamy": [
-  { "ik": "bolt", "t": "Ceny prądu i gazu na 2027 r.", "zd": "Taryfy zatwierdza Urząd Regulacji Energetyki – zwykle w drugiej połowie grudnia." },
+  { "ik": "flame", "t": "Cena gazu na 2027 r.", "zd": "Ustawa, która ma zostawić cenę gazu z 2026 r., czeka na podpis Prezydenta. Opłaty za dystrybucję gazu (PSG) spadają średnio o 3,29%." },
+  { "ik": "bolt", "t": "Prąd w Enei i Enerdze", "zd": "Taryf sprzedaży Enei i Energi na 2027 r. URE jeszcze nie zatwierdził – do tego czasu obowiązują stare ceny." },
   { "ik": "smoking-no", "t": "Średnia cena paczki papierosów na 2027 r.", "zd": "Ministerstwo Finansów ogłasza ją w grudniu." }
  ],
  "faq": [
-  ["Ile więcej zapłaci typowy dom w 2027 r.?", "Na dziś 48 zł: abonament RTV rośnie z 30,50 zł do 34,50 zł miesięcznie, a opłata mocowa za prąd zostaje bez zmian. Ceny prądu i gazu na 2027 r. Urząd Regulacji Energetyki zatwierdza zwykle w drugiej połowie grudnia – wtedy dopiszemy je do sumy."],
+  ["Ile więcej zapłaci typowy dom w 2027 r.?", "Na dziś 52,38 zł: abonament RTV rośnie z 30,50 zł do 34,50 zł miesięcznie (48 zł rocznie), prąd u Tauronu przy 1868 kWh rocznie – 4,38 zł więcej (kilowatogodzina tańsza: 0,9638 zł zamiast 0,9741 zł, ale opłata sieciowa stała 8,98 zł zamiast 7,38 zł netto miesięcznie), a opłata mocowa zostaje bez zmian. Cenę gazu na 2027 r. ustali ustawa, która czeka na podpis Prezydenta."],
   ["O ile drożeją papierosy od 1 stycznia 2027 r.?", "Stała część akcyzy rośnie z 414 zł do 476,10 zł za 1000 sztuk. W paczce 20 sztuk to 1,53 zł więcej podatku z VAT, przy paczce dziennie 557,60 zł rocznie. Cenę w sklepie ustala producent."],
   ["Czy benzyna zdrożeje od stycznia?", "Opłata paliwowa rośnie: benzyna z 210,29 zł do 216,39 zł za 1000 litrów, olej napędowy z 453,52 zł do 466,68 zł (z VAT: 7,50 zł i 16,19 zł na 1000 litrów). Auto na benzynę, które przejeżdża 15 000 km rocznie (855 l przy 5,7 l na 100 km), zapłaci 6,42 zł więcej przez rok. Akcyza na paliwa zostaje bez zmian. Cena na stacji zależy głównie od cen ropy."],
   ["Co zmienia się na plus?", "Płaca minimalna rośnie do 4950 zł brutto – na rękę 3703,93 zł, o 98,08 zł więcej niż w 2026 r. Renta wdowia to od stycznia 25% drugiego świadczenia zamiast 15% – ZUS podwyższy ją sam, bez wniosku."]
