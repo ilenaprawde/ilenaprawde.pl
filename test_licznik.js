@@ -46,10 +46,11 @@ const KOR = __dirname;
     const ciala = L.map(x => x.body);
     console.log('  wysłane: ' + JSON.stringify(ciala));
     ok(ciala.includes('oblicz garaz') && ciala.filter(x => x === 'oblicz garaz').length === 1, 'oblicz garaz – raz, mimo kilku wpisów');
+    ok(ciala.filter(x => x === 'wejscie garaz').length === 1, 'N366: wejscie garaz – raz na wizytę');
     ok(ciala.includes('ulubione garaz'), 'ulubione garaz');
     ok(ciala.includes('udostepnij garaz'), 'udostepnij garaz');
     ok(!link || ciala.some(x => /^powiazany [a-z0-9-]+$/.test(x) && x !== 'powiazany garaz'), 'powiazany <inny kalkulator>');
-    ok(ciala.every(x => /^(oblicz|ulubione|przypomnienie|udostepnij|powiazany|dotyczy) [a-z0-9-]{1,48}$/.test(x)), 'tylko „zdarzenie id”');
+    ok(ciala.every(x => /^(wejscie|oblicz|ulubione|przypomnienie|udostepnij|powiazany|dotyczy) [a-z0-9-]{1,48}$/.test(x)), 'tylko „zdarzenie id”');
     ok(!ciala.some(x => /8392|7531|\d{3,}/.test(x)) && !L.some(x => /[?&]/.test(x.url)), 'żadna wpisana liczba ani parametr adresu nie idzie do Workera');
     ok(L.every(x => !x.ciastka), 'bez cookies');
     const ls1 = await p.evaluate(() => Object.keys(localStorage).filter(k => k !== 'ile_ulubione_v1').sort().join(','));
@@ -143,6 +144,17 @@ const KOR = __dirname;
     }
     await p.goto(B + '/ceny/?q=mas%C5%82o', { waitUntil: 'load' }); await p.waitForTimeout(1600);
     ok(L.some(x => x.body === 'szukaj_ceny ceny') && !L.some(x => /mas/.test(x.body)), 'wejście z kafelka /ceny/?q=… → szukaj_ceny ceny (bez zapytania)');
+    await ctx.close();
+  }
+  // 7) N366: sendBeacon odmawia (false) albo go nie ma – przeglądarka w aplikacji → fetch keepalive bez cookies, to samo „zdarzenie id”
+  for (const tryb of ['false', 'brak']) {
+    const { ctx, L, p } = await sesja(false);
+    await ctx.addInitScript(t => { if (t === 'brak') { try { delete Navigator.prototype.sendBeacon; } catch (e) {} navigator.sendBeacon = undefined; } else navigator.sendBeacon = () => false; }, tryb);
+    await p.goto(B + '/kalkulatory/garaz/', { waitUntil: 'load' });
+    const x = await p.$('#cf input:not([type=hidden])'); if (x) await x.fill('9');
+    await p.waitForTimeout(400);
+    const c = L.map(x => x.body);
+    ok(c.includes('wejscie garaz') && c.includes('oblicz garaz') && L.every(x => !x.ciastka), `sendBeacon ${tryb} → fetch: ${JSON.stringify(c)}`);
     await ctx.close();
   }
   await b.close(); srv.close();

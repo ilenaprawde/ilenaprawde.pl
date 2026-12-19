@@ -7,12 +7,14 @@
 // N344: „Szukaj ceny” na /ceny/ i /ceny/<dział>/ – szukaj_ceny (ktoś wpisał zapytanie i przestał pisać / nacisnął szukaj),
 // szukaj_ceny_klik (kliknął wynik), szukaj_ceny_brak (zostało zapytanie bez wyniku); id = dział (ceny, zywnosc, paliwa…).
 // Każde najwyżej raz na wizytę; NIGDY wpisany tekst ani nazwa klikniętej ceny – tylko zdarzenie + dział.
+// N366: wejscie <id kalkulatora> – otwarcie strony kalkulatora (raz na wizytę) = mianownik: ile osób otworzyło kalkulator, a ile z nich
+// coś zmieniło (oblicz). Wysyłka: sendBeacon, a gdy go brak albo odmówi (część przeglądarek w aplikacjach) – fetch keepalive bez cookies.
 // Blokada reklam / brak sendBeacon / błąd = nic się nie dzieje (strona działa bez licznika).
 (function () {
   // jak licznik odwiedzin: bez testów automatycznych (?test=1, webdriver) i bez przeglądarki z wyborem „nie licz mnie” (?nieliczmnie – /prywatnosc/)
   try { if (navigator.webdriver || /[?&]test=1(&|$)/.test(location.search) || localStorage.getItem('nie_licz')) return; } catch (e) { /* brak pamięci = liczymy */ }
   var URL_L = 'https://ilenaprawde-bot.ilenaprawde.workers.dev/l';
-  var ZD = { oblicz: 1, ulubione: 1, przypomnienie: 1, udostepnij: 1, powiazany: 1, dotyczy: 1, szukaj_ceny: 1, szukaj_ceny_klik: 1, szukaj_ceny_brak: 1 };
+  var ZD = { wejscie: 1, oblicz: 1, ulubione: 1, przypomnienie: 1, udostepnij: 1, powiazany: 1, dotyczy: 1, szukaj_ceny: 1, szukaj_ceny_klik: 1, szukaj_ceny_brak: 1 };
   var raz = {};
   var b = document.body || {}, ds = b.dataset || {};
   var kalk = ds.strona === 'kalk' && ds.id ? ds.id : '';
@@ -22,8 +24,13 @@
       id = String(id || '').toLowerCase();
       if (!ZD[z] || !/^[a-z0-9-]{1,48}$/.test(id) || !/[a-z]/.test(id)) return;   // id ze strony, nigdy liczby z pól
       if (raz[z + ' ' + id]) return; raz[z + ' ' + id] = 1;                          // każde zdarzenie najwyżej raz na wizytę
-      if (navigator.sendBeacon) navigator.sendBeacon(URL_L, z + ' ' + id);
+      wyslij(z + ' ' + id);
     } catch (e) { /* licznik nigdy nie psuje strony */ }
+  }
+  // N366: sendBeacon zwraca false (kolejka pełna / przeglądarka w aplikacji odmawia) albo go nie ma → fetch keepalive, bez cookies
+  function wyslij(t) {
+    try { if (navigator.sendBeacon && navigator.sendBeacon(URL_L, t)) return; } catch (e) { /* dalej fetch */ }
+    try { if (window.fetch) fetch(URL_L, { method: 'POST', body: t, keepalive: true, mode: 'no-cors', credentials: 'omit' }).catch(function () {}); } catch (e) { /* nic */ }
   }
   // N333: wejście człowieka z asystenta AI – utm_source w adresie ALBO odsyłacz (domena) – jedno zdarzenie na wejście, nigdy oba.
   // Wysyłamy tylko nazwę asystenta z listy i id strony (bez pełnego adresu, parametrów i odsyłacza). Asystent nierozpoznany = „nieznany”.
@@ -40,9 +47,10 @@
   } catch (e) { /* nic */ }
   function slijAi(a) {
     try { var id = String(strona).toLowerCase(); if (!/^[a-z0-9-]{1,48}$/.test(id) || !/[a-z]/.test(id)) id = 'inna';
-      if (navigator.sendBeacon) navigator.sendBeacon(URL_L, 'wejscie_ai ' + a + ' ' + id); } catch (e) { /* licznik nigdy nie psuje strony */ }
+      wyslij('wejscie_ai ' + a + ' ' + id); } catch (e) { /* licznik nigdy nie psuje strony */ }
   }
   if (kalk) {
+    slij('wejscie', kalk);   // N366: otwarcie kalkulatora (raz na wizytę)
     var pole = function (e) { var t = e.target; if (t && t.closest && t.closest('#cf, .pola2, #zaaw, .kchips')) slij('oblicz', kalk); };
     document.addEventListener('input', pole, true);
     document.addEventListener('change', pole, true);
