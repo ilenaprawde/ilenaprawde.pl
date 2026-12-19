@@ -1,46 +1,52 @@
 {
- "data": "2026-12-18",
+ "data": "2026-12-19",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "promocja?",
+  "wyjazd zimą?",
   "hot dog za żappsy?",
   "garaż?",
-  "pusty pokój?",
-  "drukarka?",
+  "Wigilia?",
   "siłownia?",
+  "drukarka?",
+  "promocja?",
   "tabletka?",
-  "plan rodzinny?",
-  "Wigilia?"
+  "karp?"
  ],
  "sezon": "Wigilia?",
  "film_wczoraj": {
-  "nr": 37,
-  "id": "obnizka",
-  "slowo": "promocja?"
+  "nr": 38,
+  "id": "wyjazd",
+  "slowo": "wyjazd zimą?"
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-18.json",
-  "yt": "yt_2026-12-18.json"
+  "ruch": "ruch_2026-12-19.json",
+  "yt": "yt_2026-12-19.json"
  },
  "wyniki": {
   "zappsy": {
    "strona": 10,
-   "yt": 303,
-   "razem": 313,
+   "yt": 291,
+   "razem": 301,
    "slowo": "hot dog za żappsy?"
   },
   "garaz": {
    "strona": 10,
-   "yt": 193,
-   "razem": 203,
+   "yt": 195,
+   "razem": 205,
    "slowo": "garaż?"
   },
-  "pokoj": {
-   "strona": 13,
-   "yt": 31,
-   "razem": 44,
-   "slowo": "pusty pokój?"
+  "wigilia": {
+   "strona": 11,
+   "yt": 54,
+   "razem": 65,
+   "slowo": "Wigilia?"
+  },
+  "silownia": {
+   "strona": 8,
+   "yt": 24,
+   "razem": 32,
+   "slowo": "siłownia?"
   },
   "drukarka": {
    "strona": 13,
@@ -48,11 +54,11 @@
    "razem": 30,
    "slowo": "drukarka?"
   },
-  "silownia": {
-   "strona": 8,
-   "yt": 19,
-   "razem": 27,
-   "slowo": "siłownia?"
+  "wyjazd": {
+   "strona": 16,
+   "yt": 0,
+   "razem": 16,
+   "slowo": "wyjazd zimą?"
   },
   "obnizka": {
    "strona": 14,
@@ -66,29 +72,17 @@
    "razem": 13,
    "slowo": "tabletka?"
   },
-  "podzial-abonamentu": {
-   "strona": 0,
-   "yt": 11,
-   "razem": 11,
-   "slowo": "plan rodzinny?"
-  },
-  "wigilia": {
-   "strona": 11,
-   "yt": 0,
-   "razem": 11,
-   "slowo": "Wigilia?"
-  },
-  "g12": {
-   "strona": 0,
-   "yt": 10,
-   "razem": 10,
-   "slowo": "prąd?"
-  },
   "karp": {
    "strona": 10,
    "yt": 0,
    "razem": 10,
    "slowo": "karp?"
+  },
+  "podzial-abonamentu": {
+   "strona": 0,
+   "yt": 10,
+   "razem": 10,
+   "slowo": "plan rodzinny?"
   },
   "zamiennik": {
    "strona": 9,
@@ -108,23 +102,17 @@
    "razem": 9,
    "slowo": "1°C w domu?"
   },
+  "g12": {
+   "strona": 0,
+   "yt": 8,
+   "razem": 8,
+   "slowo": "prąd?"
+  },
   "lampki": {
-   "strona": 7,
-   "yt": 0,
+   "strona": 6,
+   "yt": 1,
    "razem": 7,
    "slowo": "oświetlenie?"
-  },
-  "allegro-smart": {
-   "strona": 0,
-   "yt": 6,
-   "razem": 6,
-   "slowo": "Allegro Smart?"
-  },
-  "dostawa": {
-   "strona": 6,
-   "yt": 0,
-   "razem": 6,
-   "slowo": "dostawa?"
   },
   "opony": {
    "strona": 6,
@@ -132,17 +120,17 @@
    "razem": 6,
    "slowo": "komplet opon?"
   },
+  "allegro-smart": {
+   "strona": 0,
+   "yt": 3,
+   "razem": 3,
+   "slowo": "Allegro Smart?"
+  },
   "led": {
    "strona": 0,
-   "yt": 4,
-   "razem": 4,
-   "slowo": "żarówka?"
-  },
-  "ogrzewanie": {
-   "strona": 1,
    "yt": 3,
-   "razem": 4,
-   "slowo": "ogrzewanie?"
+   "razem": 3,
+   "slowo": "żarówka?"
   },
   "lpg": {
    "strona": 0,
@@ -150,11 +138,17 @@
    "razem": 3,
    "slowo": "tankowanie?"
   },
-  "streaming": {
+  "abonament": {
    "strona": 0,
-   "yt": 3,
-   "razem": 3,
-   "slowo": "Netflix?"
+   "yt": 2,
+   "razem": 2,
+   "slowo": "abonament?"
+  },
+  "ogrzewanie": {
+   "strona": 0,
+   "yt": 2,
+   "razem": 2,
+   "slowo": "ogrzewanie?"
   },
   "opakowanie": {
    "strona": 0,
@@ -162,35 +156,29 @@
    "razem": 2,
    "slowo": "duże opakowanie?"
   },
+  "streaming": {
+   "strona": 0,
+   "yt": 2,
+   "razem": 2,
+   "slowo": "Netflix?"
+  },
   "telefon": {
    "strona": 0,
    "yt": 2,
    "razem": 2,
    "slowo": "ładowanie?"
   },
-  "abonament": {
-   "strona": 0,
-   "yt": 1,
+  "akcyza-alkohol": {
+   "strona": 1,
+   "yt": 0,
    "razem": 1,
-   "slowo": "abonament?"
+   "slowo": "akcyza?"
   },
   "czuwanie": {
    "strona": 0,
    "yt": 1,
    "razem": 1,
    "slowo": "tryb czuwania?"
-  },
-  "podroz": {
-   "strona": 0,
-   "yt": 1,
-   "razem": 1,
-   "slowo": "podróż?"
-  },
-  "prad-swieta": {
-   "strona": 1,
-   "yt": 0,
-   "razem": 1,
-   "slowo": "prąd w święta?"
   }
  }
 }
