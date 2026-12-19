@@ -558,7 +558,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-18",
-   "bledy": 1
+   "bledy": 2
   },
   {
    "id": "pb95-kujawsko-pomorskie",
@@ -603,7 +603,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-10",
-   "bledy": 15
+   "bledy": 16
   },
   {
    "id": "pb95-lubelskie",
@@ -721,7 +721,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": null,
-   "bledy": 33
+   "bledy": 34
   },
   {
    "id": "pb95-malopolskie",
@@ -766,7 +766,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-14",
-   "bledy": 10
+   "bledy": 11
   },
   {
    "id": "pb95-mazowieckie",
@@ -811,7 +811,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-06",
-   "bledy": 23
+   "bledy": 24
   },
   {
    "id": "pb95-opolskie",
@@ -839,7 +839,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": null,
-   "bledy": 33
+   "bledy": 34
   },
   {
    "id": "pb95-podkarpackie",
@@ -876,7 +876,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-04",
-   "bledy": 27
+   "bledy": 28
   },
   {
    "id": "pb95-podlaskie",
@@ -913,7 +913,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-04",
-   "bledy": 27
+   "bledy": 28
   },
   {
    "id": "pb95-pomorskie",
@@ -1307,7 +1307,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-17",
-   "bledy": 3
+   "bledy": 4
   },
   {
    "id": "on-dolnoslaskie",
@@ -1421,7 +1421,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-10",
-   "bledy": 15
+   "bledy": 16
   },
   {
    "id": "on-lubelskie",
@@ -1498,7 +1498,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": null,
-   "bledy": 33
+   "bledy": 34
   },
   {
    "id": "on-lodzkie",
@@ -1531,7 +1531,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-03",
-   "bledy": 29
+   "bledy": 30
   },
   {
    "id": "on-malopolskie",
@@ -1559,7 +1559,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": null,
-   "bledy": 33
+   "bledy": 34
   },
   {
    "id": "on-mazowieckie",
@@ -1604,7 +1604,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-06",
-   "bledy": 23
+   "bledy": 24
   },
   {
    "id": "on-opolskie",
@@ -1632,7 +1632,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": null,
-   "bledy": 33
+   "bledy": 34
   },
   {
    "id": "on-podkarpackie",
@@ -1685,7 +1685,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-09",
-   "bledy": 17
+   "bledy": 18
   },
   {
    "id": "on-podlaskie",
@@ -1750,7 +1750,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-16",
-   "bledy": 5
+   "bledy": 6
   },
   {
    "id": "on-pomorskie",
@@ -1848,7 +1848,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-18",
-   "bledy": 1
+   "bledy": 2
   },
   {
    "id": "on-swietokrzyskie",
@@ -2112,7 +2112,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-17",
-   "bledy": 3
+   "bledy": 4
   },
   {
    "id": "lpg-dolnoslaskie",
@@ -2315,7 +2315,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": null,
-   "bledy": 33
+   "bledy": 34
   },
   {
    "id": "lpg-lodzkie",
@@ -2380,7 +2380,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-15",
-   "bledy": 8
+   "bledy": 9
   },
   {
    "id": "lpg-malopolskie",
@@ -2408,7 +2408,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": null,
-   "bledy": 33
+   "bledy": 34
   },
   {
    "id": "lpg-mazowieckie",
@@ -2465,7 +2465,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-09",
-   "bledy": 17
+   "bledy": 18
   },
   {
    "id": "lpg-opolskie",
@@ -2493,7 +2493,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": null,
-   "bledy": 33
+   "bledy": 34
   },
   {
    "id": "lpg-podkarpackie",
@@ -2530,7 +2530,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-04",
-   "bledy": 27
+   "bledy": 28
   },
   {
    "id": "lpg-podlaskie",
@@ -2558,7 +2558,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": null,
-   "bledy": 33
+   "bledy": 34
   },
   {
    "id": "lpg-pomorskie",
@@ -2656,7 +2656,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-18",
-   "bledy": 1
+   "bledy": 2
   },
   {
    "id": "lpg-swietokrzyskie",
@@ -2765,7 +2765,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": null,
-   "bledy": 33
+   "bledy": 34
   },
   {
    "id": "lpg-wielkopolskie",
@@ -2895,7 +2895,7 @@
    ],
    "ostatnia_proba": "2026-12-19",
    "ostatni_ok": "2026-12-17",
-   "bledy": 3
+   "bledy": 4
   },
   {
    "id": "play-s",
@@ -2997,10 +2997,14 @@
     [
      "2026-12-18",
      45.0
+    ],
+    [
+     "2026-12-19",
+     45.0
     ]
    ],
-   "ostatnia_proba": "2026-12-18",
-   "ostatni_ok": "2026-12-18",
+   "ostatnia_proba": "2026-12-19",
+   "ostatni_ok": "2026-12-19",
    "bledy": 0
   },
   {
@@ -3103,10 +3107,14 @@
     [
      "2026-12-18",
      20.0
+    ],
+    [
+     "2026-12-19",
+     20.0
     ]
    ],
-   "ostatnia_proba": "2026-12-18",
-   "ostatni_ok": "2026-12-18",
+   "ostatnia_proba": "2026-12-19",
+   "ostatni_ok": "2026-12-19",
    "bledy": 0
   },
   {
@@ -3205,10 +3213,14 @@
     [
      "2026-12-18",
      31.0
+    ],
+    [
+     "2026-12-19",
+     31.0
     ]
    ],
-   "ostatnia_proba": "2026-12-18",
-   "ostatni_ok": "2026-12-18",
+   "ostatnia_proba": "2026-12-19",
+   "ostatni_ok": "2026-12-19",
    "bledy": 0
   },
   {
@@ -3311,10 +3323,14 @@
     [
      "2026-12-18",
      40.0
+    ],
+    [
+     "2026-12-19",
+     40.0
     ]
    ],
-   "ostatnia_proba": "2026-12-18",
-   "ostatni_ok": "2026-12-18",
+   "ostatnia_proba": "2026-12-19",
+   "ostatni_ok": "2026-12-19",
    "bledy": 0
   },
   {
@@ -3405,10 +3421,14 @@
     [
      "2026-12-18",
      75.0
+    ],
+    [
+     "2026-12-19",
+     75.0
     ]
    ],
-   "ostatnia_proba": "2026-12-18",
-   "ostatni_ok": "2026-12-18",
+   "ostatnia_proba": "2026-12-19",
+   "ostatni_ok": "2026-12-19",
    "bledy": 0
   },
   {
@@ -3511,10 +3531,14 @@
     [
      "2026-12-18",
      30.0
+    ],
+    [
+     "2026-12-19",
+     30.0
     ]
    ],
-   "ostatnia_proba": "2026-12-18",
-   "ostatni_ok": "2026-12-18",
+   "ostatnia_proba": "2026-12-19",
+   "ostatni_ok": "2026-12-19",
    "bledy": 0
   },
   {
@@ -11554,7 +11578,7 @@
   },
   {
    "id": "pomarancze",
-   "nazwa": "Pomarańcze siatka FRISCO FRESH 1 kg (Frisco.pl)",
+   "nazwa": "Pomarańcze 4-7 szt. (800g-1200g) FRISCO FRESH (Frisco.pl)",
    "krotko": "Pomarańcze",
    "r": "mn",
    "ik": "salad",
@@ -11567,52 +11591,13 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [
-    [
-     "2026-12-03",
-     6.29
-    ],
-    [
-     "2026-12-04",
-     6.29
-    ],
-    [
-     "2026-12-05",
-     6.29
-    ],
-    [
-     "2026-12-06",
-     6.29
-    ],
-    [
-     "2026-12-07",
-     6.29
-    ],
-    [
-     "2026-12-08",
-     6.29
-    ],
-    [
-     "2026-12-09",
-     6.29
-    ],
-    [
-     "2026-12-10",
-     6.29
-    ]
-   ],
-   "ostatnia_proba": "2026-12-19",
-   "ostatni_ok": "2026-12-10",
-   "bledy": 10,
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0,
    "fr": [
-    "141215"
-   ],
-   "opak": {
-    "ilosc": 1.0,
-    "j": "kg",
-    "cena_za": 6.29,
-    "j_za": "zł/kg"
-   }
+    "82135"
+   ]
   },
   {
    "id": "mandarynki",
@@ -11682,7 +11667,7 @@
   },
   {
    "id": "cytryny",
-   "nazwa": "Cytryna siatka FRISCO FRESH 500 g (Frisco.pl)",
+   "nazwa": "Cytryny 3-7szt (400g-600g) FRISCO FRESH (Frisco.pl)",
    "krotko": "Cytryny",
    "r": "mn",
    "ik": "salad",
@@ -11695,56 +11680,13 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [
-    [
-     "2026-12-03",
-     5.89
-    ],
-    [
-     "2026-12-04",
-     5.89
-    ],
-    [
-     "2026-12-05",
-     5.89
-    ],
-    [
-     "2026-12-06",
-     5.89
-    ],
-    [
-     "2026-12-07",
-     5.89
-    ],
-    [
-     "2026-12-08",
-     5.89
-    ],
-    [
-     "2026-12-09",
-     5.89
-    ],
-    [
-     "2026-12-10",
-     5.89
-    ],
-    [
-     "2026-12-11",
-     5.89
-    ]
-   ],
-   "ostatnia_proba": "2026-12-19",
-   "ostatni_ok": "2026-12-11",
-   "bledy": 9,
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0,
    "fr": [
-    "141207"
-   ],
-   "opak": {
-    "ilosc": 0.5,
-    "j": "kg",
-    "cena_za": 11.78,
-    "j_za": "zł/kg"
-   }
+    "4086"
+   ]
   },
   {
    "id": "gruszki",
