@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:elblag-galeria-el-wystawy@ilenaprawde.pl
-DTSTAMP:20261218T050000Z
+DTSTAMP:20261219T050000Z
 DTSTART;TZID=Europe/Warsaw:20261219T100000
 DTEND;TZID=Europe/Warsaw:20261219T170000
 SUMMARY:Galeria EL w Elblągu – bilet rodzinny 25 zł
