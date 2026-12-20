@@ -32,6 +32,8 @@ function miastaWoj(s) {   // -> {m: [...], g: [...]}
   const x = MIASTA_D[s], ok = a => Array.isArray(a) ? a.filter(v => typeof v === 'string' && v.length <= 60) : [];
   return x && ok(x.m).length ? { m: ok(x.m), g: ok(x.g) } : { m: MIASTA[s] || [], g: [] };
 }
+// N375: lista miast zwinięta (długie zdanie na wierzchu – test_zdania, max 30 słów)
+const miastaZwin = (s, esc) => `<details class="zgl we-mst"><summary>W jakich miastach szukamy?</summary><p class="pyt">${esc(miastaTekst(s))}.</p></details>`;
 const miastaTekst = s => { const x = miastaWoj(s); return x.m.join(', ') + (x.g.length ? `; gminy podmiejskie: ${x.g.join(', ')}` : ''); };
 // N370 (decyzja Pawła 20.12.2026): „Znasz darmowe albo tanie miejsce na weekend? Daj znać” – zwinięty formularz pod listą kart;
 // Worker POST /zgloszenie (rodzaj miejsce: woj, miasto, nazwa, link albo opis) → stan/zgloszenia.json + 📨 Od ludzi. Bez imienia, maila i cookies.
@@ -224,7 +226,7 @@ ${wyroznione(s, D, h)}${L.length ? `<div id="we-lista">${listaKart(L, h)}</div>
 <section class="card" id="we-past" hidden><p class="pyt">${sw ? 'Te propozycje już minęły.' : 'Ten weekend już minął.'} Nowe propozycje w czwartek.</p></section>
 ${!L.length && stale.length ? `<section class="card" aria-labelledby="hst"><h2 id="hst">Stałe niedrogie miejsca w ${esc(wMiejscowniku(n))}</h2><ul class="we-st">${stale.map(x => `<li><b>${x.kw === 0 ? '0\u00a0zł' : kwota(x.kw)}</b> ${esc(x.pod || '')} – <a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.t)}</a> (${esc(x.miasto)}; cennik sprawdzony ${dataKr(x.zrd)} – dzień i godziny sprawdź u organizatora)</li>`).join('')}</ul></section>` : ''}
 ${zglosMiejsce(s, h)}
-<section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE_KIEDY(D)}</b></p><p class="pyt rk-st">${esc(NOTA)}</p><p class="pyt">Szukamy w miastach: ${esc(miastaTekst(s))}. Inne województwa: ${WOJ.filter(w => w[1] !== s).map(([wn, ws]) => `<a href="${h.baza}/weekend/${ws}/">${esc(wn)}</a>`).join(', ')}.</p></section>`;
+<section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE_KIEDY(D)}</b></p><p class="pyt rk-st">${esc(NOTA)}</p><p class="pyt">Inne województwa: ${WOJ.filter(w => w[1] !== s).map(([wn, ws]) => `<a href="${h.baza}/weekend/${ws}/">${esc(wn)}</a>`).join(', ')}.</p>${miastaZwin(s, esc)}</section>`;
 }
 
 // strona /weekend/ – wybór województwa
@@ -333,4 +335,4 @@ if (require.main === module) {
   process.exit(bl.length ? 1 : 0);
 }
 
-module.exports = { filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, DLA, SEK, okresW, okresNazwa, MIASTA_OD: MIASTO_OD, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };
+module.exports = { miastaZwin, filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, DLA, SEK, okresW, okresNazwa, MIASTA_OD: MIASTO_OD, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };

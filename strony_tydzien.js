@@ -54,7 +54,7 @@ ${przerwaHtml(D, s, h)}${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista"
     : `<section class="card"><p class="pyt">Na najbliższe dni powszednie nie mamy jeszcze sprawdzonych propozycji w ${esc(wMiejscowniku(n))}. Wolimy pokazać dwie dobre niż pięć przypadkowych. Zajrzyj też do zakładki <a href="${h.baza}/weekend/${s}/">Na weekend</a>.</p></section>`}
 <section class="card" id="we-past" hidden><p class="pyt">Te propozycje już minęły. Nowe dochodzą codziennie.</p></section>
 ${SW.zglosMiejsce(s, h).replace('Znasz darmowe albo tanie miejsce na weekend?', 'Znasz darmowe albo tanie miejsce?')}
-<section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE_T}</b></p><p class="pyt rk-st">${esc(NOTA_T)}</p><p class="pyt">Szukamy w miastach: ${esc(SW.miastaTekst(s))}. Inne województwa: ${WOJ.filter(w => w[1] !== s).map(([wn, ws]) => `<a href="${h.baza}${SC}/${ws}/">${esc(wn)}</a>`).join(', ')}.</p></section>`;
+<section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE_T}</b></p><p class="pyt rk-st">${esc(NOTA_T)}</p><p class="pyt">Inne województwa: ${WOJ.filter(w => w[1] !== s).map(([wn, ws]) => `<a href="${h.baza}${SC}/${ws}/">${esc(wn)}</a>`).join(', ')}.</p>${SW.miastaZwin(s, esc)}</section>`;
 }
 
 function stronaWybor(D, h) {
