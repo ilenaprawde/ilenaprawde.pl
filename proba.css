@@ -1260,12 +1260,12 @@ dialog.przyp::backdrop{background:#0f111580}
 @media(max-width:359px){.pmw .pmenu .mik{display:none}.pmw .pmenu{font-size:13px}}
 /* N375b: menu nigdy nie poszerza strony (test_rachunki w Actions: „Oszczędności” w szerszej czcionce systemowej – DejaVu Sans – wystawało 7 px
    poza 375 px; na Androidzie 360 px z Roboto brakowało ok. 4 px). Kolumny nie rosną od treści (minmax(0,1fr)), mniejszy odstęp ikony,
-   przy 360–374 px ikona 16 px; gdy czcionka i tak jest za szeroka – napis kończy się wielokropkiem zamiast przewijania strony w bok. */
+   przy 360–374 px ikona 16 px; gdy czcionka i tak jest za szeroka – napis przechodzi pod ikonę (jak na komputerze), cały, bez ucinania
+   i bez przewijania strony w bok (test_porzadek: napis menu nie może być ucięty). */
 @media(max-width:639px){
  .pmw .pmenu{grid-template-columns:repeat(3,minmax(0,1fr))}
- .pmw .pmenu a{min-width:0;gap:4px;padding:0 1px}
+ .pmw .pmenu a{min-width:0;gap:0 4px;padding:0 1px;flex-wrap:wrap;align-content:center}
  .pmw .pmenu .mik{flex-shrink:0}
- .pmw .pmenu a span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 }
 @media(max-width:374px) and (min-width:360px){.pmw .pmenu .mik{width:16px;height:16px}}
 /* ---------- N359/N361: /o-nas/ – lista definicji „Co znajdziesz”: z lewej nazwa działu (link z ikoną), z prawej 1–2 zdania; wiersze cienką linią, bez kart ---------- */
