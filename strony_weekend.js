@@ -3,6 +3,7 @@
 // ręcznie nie edytuj. Karty minionego weekendu znikają same (przy budowie i w przeglądarce); karta z błędnymi danymi jest POMIJANA (budowa strony
 // nigdy nie pada przez dane weekendu – kontrola: node strony_weekend.js --sprawdz dane/weekend.json, krok w fabryce przed zapisem).
 // Trzy rodzaje kart (uczciwe, bez fikcyjnych oszczędności): Za darmo · Taniej niż zwykle · Niedroga atrakcja. Cena przed opisem.
+// N368: karta `reczna: true` = strona organizatora blokuje automaty – sprawdził właściciel (zrd = data potwierdzenia) → „sprawdzone ręcznie DD.MM”.
 'use strict';
 
 const WOJ = [['dolnośląskie', 'dolnoslaskie'], ['kujawsko-pomorskie', 'kujawsko-pomorskie'], ['lubelskie', 'lubelskie'], ['lubuskie', 'lubuskie'],
@@ -77,7 +78,7 @@ function karta(k, h) {
  ${k.war ? `<p class="we-w"><b>Warunki:</b> ${esc(k.war)}</p>` : ''}
  ${k.rez ? `<p class="we-w"><b>Rezerwacja:</b> ${esc(k.rez)}</p>` : ''}
  ${k.cr != null && k.podstawa ? `<p class="we-w"><b>Jak liczymy:</b> ${esc(k.podstawa)}</p>` : ''}
- <p class="we-z">Organizator: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">${esc(k.org)}</a> (${esc(dom)}), sprawdzone ${dataKr(k.zrd)}.</p>
+ <p class="we-z">Organizator: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">${esc(k.org)}</a> (${esc(dom)}), ${k.reczna ? 'sprawdzone ręcznie' : 'sprawdzone'} ${dataKr(k.zrd)}.</p>
  <div class="we-b"><a class="cta we-ics" href="${ics}" download="${k.id}.ics" data-g="${esc(require('./przypomnij.js').icsNaGoogle(module.exports.ics(k, '')))}">${ikona('bell', 'tik m')}Ustaw przypomnienie</a>${udostepnij('class="obr we-obr"', 'class="zap-obr we-zap"')}<p class="msg we-msg" role="status"></p></div>
 </li>`;
 }
