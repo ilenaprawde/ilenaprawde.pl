@@ -129,12 +129,16 @@ async function przegladarka() {
   const wpisz = async (id, t) => { if (await p.getAttribute(`.mr-k[data-id="${id}"]`, 'aria-pressed') !== 'true') await p.click(`.mr-k[data-id="${id}"]`); await p.fill('#i-' + id, t); };
   const suma = async () => (await p.textContent('#mr-zd b').catch(() => '') || '').replace(/[^\d]/g, '');
   const oczek = lista => String(R.podsumuj(lista.map(([id, x]) => R.policz(M(id), x))).suma);
+  // N375b: przy błędzie „wystaje w bok” – które elementy wychodzą poza 375 px (do logu Actions)
+  const wystaje = async opis => { const w = await p.evaluate(() => document.documentElement.scrollWidth); if (w <= 375) return true;
+    const kto = await p.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > 375.5).slice(-8).map(e => `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : ''} prawa=${Math.round(e.getBoundingClientRect().right)} „${(e.textContent || '').trim().slice(0, 40)}”`));
+    console.log(`  ${opis}: scrollWidth=${w}; wystają: ${kto.join(' | ') || '(brak elementu – pseudo-element / cień?)'}`); return false; };
   try {
     // 1. wejście: kafelki są, wyniku jeszcze nie ma, nic nie zapisano
     await p.goto(URL_, { waitUntil: 'load' });
     ok(await p.isVisible('#mr-wyb') && (await p.$$('.mr-k')).length === poz.length, 'kafelki „Co płacisz?” niewidoczne albo w złej liczbie');
     ok(!(await p.isVisible('#mr-wynik')) && !(await p.isVisible('#mr-zapis')), 'wynik / zapis widoczny przed wpisaniem czegokolwiek');
-    ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 375, 'strona wystaje w bok (375 px)');
+    ok(await wystaje('wejście'), 'strona wystaje w bok (375 px)');
     ok(await p.evaluate(() => [...document.querySelectorAll('.mr-k')].every(k => { const r = k.getBoundingClientRect(); return r.width >= 44 && r.height >= 44; })), 'kafelek mniejszy niż 44 × 44 px (palec)');
     // 2. jedna kwota → wynik od razu; bez kliknięcia „Zapisz” pamięć przeglądarki pusta
     await wpisz('telefon', '45');
@@ -154,7 +158,7 @@ async function przegladarka() {
     await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(350);
     const dol = await p.evaluate(() => Math.round(document.querySelector('#mr-zd b').getBoundingClientRect().bottom));
     ok(dol <= 640, `kwota wyniku kończy się na ${dol} px (max 640 przy 375 × 667)`);
-    ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 375, 'strona z wynikami wystaje w bok');
+    ok(await wystaje('wyniki'), 'strona z wynikami wystaje w bok');
     console.log(`  ekran moje-rachunki: kwota do ${dol} px`);
     await zrzut('1_wynik');
     await p.evaluate(() => document.getElementById('p-telefon').scrollIntoView({ block: 'start' })); await p.evaluate(() => window.scrollBy(0, -8)); await p.waitForTimeout(350); await zrzut('2_pozycje');
