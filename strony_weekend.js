@@ -3,6 +3,7 @@
 // ręcznie nie edytuj. Karty minionego weekendu znikają same (przy budowie i w przeglądarce); karta z błędnymi danymi jest POMIJANA (budowa strony
 // nigdy nie pada przez dane weekendu – kontrola: node strony_weekend.js --sprawdz dane/weekend.json, krok w fabryce przed zapisem).
 // Trzy rodzaje kart (uczciwe, bez fikcyjnych oszczędności): Za darmo · Taniej niż zwykle · Niedroga atrakcja. Cena przed opisem.
+// N371: karta `bg: true` (+ `dop`, np. „codziennie”) = miejsce stałe bez godzin na stronie organizatora → „Godziny i ewentualne zamknięcia sprawdź przed wyjściem”.
 // N368: karta `reczna: true` = strona organizatora blokuje automaty – sprawdził właściciel (zrd = data potwierdzenia) → „sprawdzone ręcznie DD.MM”.
 'use strict';
 
@@ -62,6 +63,9 @@ function blKarty(k) {
   if (typeof k.kw !== 'number' || k.kw < 0 || (k.rodzaj === 'darmo' && k.kw !== 0)) bl.push('kw');
   if (!Array.isArray(k.dni) || !k.dni.length || k.dni.some(d => !d || !/^\d{4}-\d{2}-\d{2}$/.test(d.d) || (d.od && !/^\d{1,2}:\d{2}$/.test(d.od)) || (d.do && !/^\d{1,2}:\d{2}$/.test(d.do)))) bl.push('dni');
   if (k.zrd && !/^\d{4}-\d{2}-\d{2}$/.test(k.zrd)) bl.push('zrd');
+  if (k.bg !== undefined && typeof k.bg !== 'boolean') bl.push('bg');
+  if (k.dop !== undefined && (typeof k.dop !== 'string' || k.dop.length > 40)) bl.push('dop');
+  if (Array.isArray(k.dni) && !k.bg && k.dni.some(d => d && !d.od)) bl.push('dni bez godziny (tylko karta bg – N371)');
   return bl;
 }
 
@@ -81,7 +85,9 @@ function wczytaj(fs, dzis, log = () => {}) {
 
 // ---------- HTML ----------
 function godziny(d) { return d.od ? (d.do ? `${d.od}–${d.do}` : `od ${d.od}`) : ''; }
-function kiedy(k) { return k.dni.map(d => `${dzienTyg(d.d)} ${dataKr(d.d)}${godziny(d) ? ', ' + godziny(d) : ''}`).join(' · '); }
+function kiedy(k) { return (k.bg && k.dop ? k.dop + ': ' : '') + k.dni.map(d => `${dzienTyg(d.d)} ${dataKr(d.d)}${godziny(d) ? ', ' + godziny(d) : ''}`).join(' · '); }
+// N371 (decyzja właściciela 20.12.2026): miejsce stałe/sezonowe bez godzin na stronie organizatora (bg: true) – zamiast godzin jedna linijka z linkiem
+const BEZ_GODZIN = 'Godziny i ewentualne zamknięcia sprawdź przed wyjściem';
 
 function karta(k, h) {
   const { esc, ikona, udostepnij } = h;
@@ -93,7 +99,7 @@ function karta(k, h) {
  <p class="we-r we-${k.rodzaj}">${esc(RODZAJ[k.rodzaj])}${k.dzieci ? ' · z dziećmi' : ''}</p>
  <h3 class="we-t">${esc(k.t)}</h3>
  <p class="we-g">${ikona('map-pin', 'tik m')}${esc(k.miasto)} · ${esc(kiedy(k))}</p>
- <p class="we-o">${esc(k.opis)}</p>
+ <p class="we-o">${esc(k.opis)}</p>${k.bg ? `\n <p class="we-w we-bg">${BEZ_GODZIN}: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">strona organizatora</a>.</p>` : ''}
  ${k.osz ? `<p class="we-w"><b>Taniej o:</b> ${kwota(k.osz)} ${k.za === 'rodzina' ? 'na rodzinę 2+2' : 'na osobę'}.</p>` : ''}
  ${k.war ? `<p class="we-w"><b>Warunki:</b> ${esc(k.war)}</p>` : ''}
  ${k.rez ? `<p class="we-w"><b>Rezerwacja:</b> ${esc(k.rez)}</p>` : ''}
@@ -179,10 +185,13 @@ function ics(k, teraz) {
   const kon = d.do || (d.od ? String((+d.od.split(':')[0] + 2) % 24).padStart(2, '0') + ':' + d.od.split(':')[1] : '12:00');
   const e = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
   const zawin = l => { const out = []; let s = l; while (Buffer.byteLength(s, 'utf8') > 73) { let i = 73; while (Buffer.byteLength(s.slice(0, i), 'utf8') > 73) i--; out.push(s.slice(0, i)); s = ' ' + s.slice(i); } out.push(s); return out.join('\r\n'); };
-  const opis = `${k.kw === 0 ? '0 zł' : kwota(k.kw).replace('\u00a0', ' ')} ${k.pod || ''}. ${k.opis}${k.war ? ' Warunki: ' + k.war : ''} Sprawdź u organizatora: ${k.url}`;
+  const opis = `${k.kw === 0 ? '0 zł' : kwota(k.kw).replace('\u00a0', ' ')} ${k.pod || ''}. ${k.opis}${k.war ? ' Warunki: ' + k.war : ''}${k.bg ? ' ' + BEZ_GODZIN + '.' : ''} Sprawdź u organizatora: ${k.url}`;
+  // N371: karta bez godzin = wydarzenie całodniowe w pierwszym dniu weekendu z karty (zwykle sobota), przypomnienie o 8:00 tego dnia
+  const nast = iso => { const x = new Date(iso + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10).replace(/-/g, ''); };
+  const czas = k.bg ? [`DTSTART;VALUE=DATE:${d.d.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${nast(d.d)}`] : [`DTSTART;TZID=Europe/Warsaw:${dt(d.d, d.od)}`, `DTEND;TZID=Europe/Warsaw:${dt(d.d, kon)}`];
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ile Naprawde//Na weekend//PL', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:${k.id}@ilenaprawde.pl`,
-    `DTSTAMP:${teraz}`, `DTSTART;TZID=Europe/Warsaw:${dt(d.d, d.od)}`, `DTEND;TZID=Europe/Warsaw:${dt(d.d, kon)}`, `SUMMARY:${e(k.t)}`, `LOCATION:${e(k.miasto)}`,
-    `DESCRIPTION:${e(opis)}`, `URL:${k.url}`, 'BEGIN:VALARM', 'TRIGGER:-PT3H', 'ACTION:DISPLAY', `DESCRIPTION:${e(k.t)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR']
+    `DTSTAMP:${teraz}`, ...czas, `SUMMARY:${e(k.t)}`, `LOCATION:${e(k.miasto)}`,
+    `DESCRIPTION:${e(opis)}`, `URL:${k.url}`, 'BEGIN:VALARM', k.bg ? 'TRIGGER:PT8H' : 'TRIGGER:-PT3H', 'ACTION:DISPLAY', `DESCRIPTION:${e(k.t)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR']
     .map(zawin).join('\r\n') + '\r\n';
 }
 
