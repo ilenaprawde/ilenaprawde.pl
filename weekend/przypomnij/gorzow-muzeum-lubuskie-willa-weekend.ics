@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gorzow-muzeum-lubuskie-willa-weekend@ilenaprawde.pl
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261220T050000Z
 DTSTART;TZID=Europe/Warsaw:20261219T100000
 DTEND;TZID=Europe/Warsaw:20261219T180000
 SUMMARY:Muzeum Lubuskie w Gorzowie – willa i ogród\, bilet 18 zł

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-wroclawskie-koledowanie-2026-12-20@ilenaprawde.pl
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261220T050000Z
 DTSTART;TZID=Europe/Warsaw:20261220T180000
 DTEND;TZID=Europe/Warsaw:20261220T200000
 SUMMARY:Wrocławskie Kolędowanie w Hali Stulecia – za darmo

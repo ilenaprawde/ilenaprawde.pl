@@ -1,0 +1,454 @@
+{
+ "_info": "N215: tygodnik – zrzut danych z dnia wydania (generuje zbuduj.js w niedzielę; nie zmienia się później). Nie edytuj ręcznie.",
+ "data": "2026-12-20",
+ "zbudowano": "2026-12-20",
+ "probny": false,
+ "zmiany": [
+  {
+   "id": "kawa-ziarnista",
+   "ik": "coffee",
+   "zd": "Kawa ziarnista 1 kg podrożała o 31% – 24 zł drożej za kilogram.",
+   "link": null,
+   "zl": 23.5,
+   "gora": true,
+   "krotko": "Kawa ziarnista 1 kg",
+   "r": "z",
+   "pr": 30.7,
+   "t": "kilogram",
+   "w": "j",
+   "j": "zł/opak.",
+   "stara": 76.49,
+   "nowa": 99.99,
+   "od": "2026-12-13",
+   "wyk": [
+    [
+     "2026-12-03",
+     76.49
+    ],
+    [
+     "2026-12-04",
+     76.49
+    ],
+    [
+     "2026-12-05",
+     76.49
+    ],
+    [
+     "2026-12-06",
+     76.49
+    ],
+    [
+     "2026-12-07",
+     76.49
+    ],
+    [
+     "2026-12-08",
+     76.49
+    ],
+    [
+     "2026-12-09",
+     76.49
+    ],
+    [
+     "2026-12-10",
+     76.49
+    ],
+    [
+     "2026-12-11",
+     76.49
+    ],
+    [
+     "2026-12-12",
+     76.49
+    ],
+    [
+     "2026-12-13",
+     76.49
+    ],
+    [
+     "2026-12-19",
+     99.99
+    ]
+   ]
+  },
+  {
+   "id": "nan-2",
+   "ik": "horse-toy",
+   "zd": "Mleko modyfikowane NAN 2 podrożało o 20% – przy jednej puszce co dwa tygodnie to ok. 22 zł więcej w miesiącu.",
+   "link": null,
+   "zl": 21.67,
+   "gora": true,
+   "krotko": "Mleko modyfikowane NAN 2",
+   "r": "n",
+   "pr": 20,
+   "t": "przy jednej puszce co dwa tygodnie",
+   "w": "m",
+   "ok": true,
+   "j": "zł/opak.",
+   "stara": 49.99,
+   "nowa": 59.99,
+   "od": "2026-12-13",
+   "wyk": [
+    [
+     "2026-12-03",
+     49.99
+    ],
+    [
+     "2026-12-04",
+     49.99
+    ],
+    [
+     "2026-12-05",
+     49.99
+    ],
+    [
+     "2026-12-06",
+     49.99
+    ],
+    [
+     "2026-12-07",
+     49.99
+    ],
+    [
+     "2026-12-08",
+     49.99
+    ],
+    [
+     "2026-12-09",
+     49.99
+    ],
+    [
+     "2026-12-10",
+     49.99
+    ],
+    [
+     "2026-12-11",
+     49.99
+    ],
+    [
+     "2026-12-12",
+     49.99
+    ],
+    [
+     "2026-12-13",
+     49.99
+    ],
+    [
+     "2026-12-14",
+     49.99
+    ],
+    [
+     "2026-12-15",
+     49.99
+    ],
+    [
+     "2026-12-16",
+     49.99
+    ],
+    [
+     "2026-12-17",
+     59.99
+    ],
+    [
+     "2026-12-18",
+     59.99
+    ],
+    [
+     "2026-12-19",
+     59.99
+    ]
+   ]
+  },
+  {
+   "id": "pieluchy-huggies",
+   "ik": "horse-toy",
+   "zd": "Pieluchy Huggies podrożały o 15% – przy jednej paczce co dwa tygodnie to ok. 18 zł więcej w miesiącu.",
+   "link": null,
+   "zl": 18.42,
+   "gora": true,
+   "krotko": "Pieluchy Huggies",
+   "r": "mn",
+   "pr": 14.7,
+   "t": "przy jednej paczce co dwa tygodnie",
+   "w": "m",
+   "ok": true,
+   "j": "zł/opak.",
+   "stara": 57.99,
+   "nowa": 66.49,
+   "od": "2026-12-13",
+   "wyk": [
+    [
+     "2026-12-03",
+     57.99
+    ],
+    [
+     "2026-12-04",
+     57.99
+    ],
+    [
+     "2026-12-05",
+     57.99
+    ],
+    [
+     "2026-12-06",
+     57.99
+    ],
+    [
+     "2026-12-07",
+     57.99
+    ],
+    [
+     "2026-12-08",
+     57.99
+    ],
+    [
+     "2026-12-09",
+     57.99
+    ],
+    [
+     "2026-12-10",
+     57.99
+    ],
+    [
+     "2026-12-11",
+     57.99
+    ],
+    [
+     "2026-12-12",
+     57.99
+    ],
+    [
+     "2026-12-13",
+     57.99
+    ],
+    [
+     "2026-12-14",
+     57.99
+    ],
+    [
+     "2026-12-15",
+     57.99
+    ],
+    [
+     "2026-12-16",
+     57.99
+    ],
+    [
+     "2026-12-17",
+     66.49
+    ],
+    [
+     "2026-12-18",
+     66.49
+    ],
+    [
+     "2026-12-19",
+     66.49
+    ]
+   ]
+  },
+  {
+   "id": "szynka",
+   "ik": "tools-kitchen-2",
+   "zd": "Szynka potaniała o 20% – przy 2 opakowaniach tygodniowo to ok. 17 zł mniej w miesiącu.",
+   "link": null,
+   "zl": -17.33,
+   "gora": false,
+   "krotko": "Szynka",
+   "r": "z",
+   "pr": -20,
+   "t": "przy 2 opakowaniach tygodniowo",
+   "w": "m",
+   "ok": true,
+   "j": "zł/opak.",
+   "stara": 9.99,
+   "nowa": 7.99,
+   "od": "2026-12-13",
+   "wyk": [
+    [
+     "2026-12-02",
+     8.89
+    ],
+    [
+     "2026-12-03",
+     8.89
+    ],
+    [
+     "2026-12-04",
+     8.89
+    ],
+    [
+     "2026-12-05",
+     9.99
+    ],
+    [
+     "2026-12-06",
+     9.99
+    ],
+    [
+     "2026-12-07",
+     9.99
+    ],
+    [
+     "2026-12-08",
+     9.99
+    ],
+    [
+     "2026-12-09",
+     9.99
+    ],
+    [
+     "2026-12-10",
+     9.99
+    ],
+    [
+     "2026-12-11",
+     9.99
+    ],
+    [
+     "2026-12-12",
+     9.99
+    ],
+    [
+     "2026-12-13",
+     9.99
+    ],
+    [
+     "2026-12-14",
+     9.99
+    ],
+    [
+     "2026-12-15",
+     7.99
+    ],
+    [
+     "2026-12-16",
+     7.99
+    ],
+    [
+     "2026-12-17",
+     7.99
+    ],
+    [
+     "2026-12-18",
+     7.99
+    ],
+    [
+     "2026-12-19",
+     7.99
+    ]
+   ]
+  },
+  {
+   "id": "bebilon-2",
+   "ik": "horse-toy",
+   "zd": "Mleko modyfikowane Bebilon 2 podrożało o 8,4% – przy jednej puszce co dwa tygodnie to ok. 14 zł więcej w miesiącu.",
+   "link": null,
+   "zl": 14.08,
+   "gora": true,
+   "krotko": "Mleko modyfikowane Bebilon 2",
+   "r": "n",
+   "pr": 8.4,
+   "t": "przy jednej puszce co dwa tygodnie",
+   "w": "m",
+   "ok": true,
+   "j": "zł/opak.",
+   "stara": 77.49,
+   "nowa": 83.99,
+   "od": "2026-12-13",
+   "wyk": [
+    [
+     "2026-12-03",
+     77.49
+    ],
+    [
+     "2026-12-04",
+     77.49
+    ],
+    [
+     "2026-12-05",
+     77.49
+    ],
+    [
+     "2026-12-06",
+     77.49
+    ],
+    [
+     "2026-12-07",
+     77.49
+    ],
+    [
+     "2026-12-08",
+     77.49
+    ],
+    [
+     "2026-12-09",
+     77.49
+    ],
+    [
+     "2026-12-10",
+     77.49
+    ],
+    [
+     "2026-12-11",
+     77.49
+    ],
+    [
+     "2026-12-12",
+     77.49
+    ],
+    [
+     "2026-12-13",
+     77.49
+    ],
+    [
+     "2026-12-14",
+     77.49
+    ],
+    [
+     "2026-12-15",
+     77.49
+    ],
+    [
+     "2026-12-16",
+     77.49
+    ],
+    [
+     "2026-12-17",
+     83.99
+    ],
+    [
+     "2026-12-18",
+     83.99
+    ],
+    [
+     "2026-12-19",
+     83.99
+    ]
+   ]
+  }
+ ],
+ "bez_zmian": 270,
+ "wszystkie": 327,
+ "okazja": {
+  "id": "legendia-bilet-sezonowy-2027",
+  "t": "Legendia (Chorzów): bilet sezonowy lato 2027 od 149 zł",
+  "ik": "ticket",
+  "zysk": 240,
+  "dla": "Rodziny 2+2, które jeżdżą kilka razy.",
+  "do": "2027-01-10",
+  "rodzaj": "zakup",
+  "za": "",
+  "kk": "240 zł",
+  "zb": "taniej niż zwykle.",
+  "start": false
+ },
+ "porada": {
+  "id": "pit-razem",
+  "t": "PIT razem z mężem lub żoną",
+  "ik": "heart-handshake",
+  "kw": 2011.8,
+  "zal": "Zależy od zarobków: zyskujecie, gdy jedno zarabia dużo mniej albo bardzo dużo (ponad 120 000 zł rocznie). Tylko małżeństwa ze wspólnością majątkową.",
+  "url": "/kalkulatory/wspolne-rozliczenie/"
+ }
+}

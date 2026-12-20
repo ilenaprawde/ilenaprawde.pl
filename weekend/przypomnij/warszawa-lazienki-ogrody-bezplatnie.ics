@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-lazienki-ogrody-bezplatnie@ilenaprawde.pl
-DTSTAMP:20261219T050000Z
+DTSTAMP:20261220T050000Z
 DTSTART;TZID=Europe/Warsaw:20261219T060000
 DTEND;TZID=Europe/Warsaw:20261219T210000
 SUMMARY:Spacer po ogrodach Łazienek Królewskich – wstęp bezpłatny
