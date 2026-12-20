@@ -1003,14 +1003,17 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       const okres = okresTeraz.find(o => o.trwa);
       // N245: miesiąc z „przed_okresem”: true wygrywa z trwającym okresem (np. „Na styczeń/luty” – kara za brak OC, ferie – w trakcie sezonu PIT)
       const zr = (mies && mies.przed_okresem && Array.isArray(mies.kalkulatory) ? mies : null) || okres || (mies && Array.isArray(mies.kalkulatory) ? mies : null);
-      const weDzien = (() => { const wd = new Date((process.env.SEZON_DZIS || dataPL(Date.now())) + 'T12:00:00Z').getUTCDay(); return wd === 0 || wd >= 4; })();   // N339
-      if (!zr) return weDzien ? `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}Teraz</h2><div class="sz-g"><a class="sz-c dz-abonamenty" href="${BAZA}/weekend/">${N214.ikona('calendar', 'tik')}<span>Na weekend</span></a></div></section>` : '';
+      // N373: wydanie specjalne („Na święta i Nowy Rok”) – przycisk codziennie do końca okresu, z krótką nazwą „Na święta”
+      const weSw = (() => { try { const W = JSON.parse(fs.readFileSync('dane/weekend.json', 'utf8')).weekend; const d = process.env.SEZON_DZIS || dataPL(Date.now()); return !!(W && W.swieta && W.nd >= d); } catch (e) { return false; } })();
+      const weNazwa = weSw ? 'Na święta' : 'Na weekend';
+      const weDzien = weSw || (() => { const wd = new Date((process.env.SEZON_DZIS || dataPL(Date.now())) + 'T12:00:00Z').getUTCDay(); return wd === 0 || wd >= 4; })();   // N339
+      if (!zr) return weDzien ? `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}Teraz</h2><div class="sz-g"><a class="sz-c dz-abonamenty" href="${BAZA}/weekend/">${N214.ikona('calendar', 'tik')}<span>${weNazwa}</span></a></div></section>` : '';
       // N239: strony sezonowe (dane/sezon.json → strony: adres, krótka nazwa, ikona, od–do RRRR-MM-DD) – przycisk PRZED kalkulatorami w tym samym pasku
       // (np. „Co zdrożeje” 15.12–31.01 obok świątecznych kalkulatorów i PIT); razem najwyżej 4 przyciski
       const dzisS = process.env.SEZON_DZIS || dataPL(Date.now());
       const strS = ((SEZ && SEZ.strony) || []).filter(x => x && x.u && x.n && x.od <= dzisS && dzisS <= x.do).filter(x => { const ok = ZMIANY.some(Z => Z.adres === x.u) || fs.existsSync('.' + x.u + 'index.html'); if (!ok) console.log('UWAGA: dane/sezon.json (strony) – nie ma strony ' + x.u); return ok; }).slice(0, 2);
       // N339: od czwartku do niedzieli pierwszy przycisk paska = „Na weekend” (nowe propozycje w czwartek; /weekend/ nie ma innego linku na głównej)
-      { if (weDzien) strS.unshift({ u: '/weekend/', n: 'Na weekend', ik: 'calendar', dz: 'dz-abonamenty' }); strS.splice(2); }
+      { if (weDzien) strS.unshift({ u: '/weekend/', n: weNazwa, ik: 'calendar', dz: 'dz-abonamenty' }); strS.splice(2); }
       // N314: kalkulator, który ma już kafelek w „Nowe odcinki” (ten sam adres), nie wchodzi do paska – ten sam link na głównej najwyżej raz (N234)
       const wFilmach = new Set(ostatnie.map(o => o.id));
       const ids = zr.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok && !wFilmach.has(id); }).slice(0, 4 - strS.length);
@@ -1504,14 +1507,14 @@ ${banerPremium({ staly: ['Na', 'weekend'], baza: BAZA, menu: 'oka' })}
 ${tresc}
 ${stopkaN}
 </main>
-<script>window.ILE_WEEKEND=${JSON.stringify(SW.daneObrazka(L)).replace(/</g, '\\u003c')};${SW.JS}</script>
+<script>window.ILE_WEEKEND=${JSON.stringify(SW.daneObrazka(L, !!(D.weekend && D.weekend.swieta))).replace(/</g, '\\u003c')};${SW.JS}</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
 ${analityka}
 </body>
 </html>
 `);
-    const opisW = D.karty.length ? `Za darmo albo niedrogo: ${D.karty.length} pomysłów na weekend ${SW.zakresWeekendu(D.weekend)} w 16 województwach – baseny, muzea, koncerty. Sprawdzone u organizatora.` : 'Za darmo albo do 20 zł na osobę: pomysły na weekend w 16 województwach – baseny, muzea, koncerty. Nowe w każdy czwartek, sprawdzone u organizatora.';
+    const opisW = D.karty.length ? `Za darmo albo niedrogo: ${D.karty.length} pomysłów ${D.weekend.swieta ? 'na święta i Nowy Rok (' + SW.zakresWeekendu(D.weekend) + ')' : 'na weekend ' + SW.zakresWeekendu(D.weekend)} w 16 województwach – baseny, muzea, koncerty. Sprawdzone u organizatora.` : 'Za darmo albo do 20 zł na osobę: pomysły na weekend w 16 województwach – baseny, muzea, koncerty. Nowe w każdy czwartek, sprawdzone u organizatora.';
     strona('weekend/index.html', 'Co taniej w ten weekend? Pomysły | Ile Naprawdę', opisW.slice(0, 155), [['Okazje', '/okazje/'], ['Na weekend', '/weekend/']],
       SW.stronaWybor(D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['Na weekend']], BAZA) }, h)), []);
     SW.WOJ.forEach(([n, s]) => {

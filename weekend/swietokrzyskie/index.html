@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=fde495e6">
+<link rel="stylesheet" href="/proba.css?v=c4d98686">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="dz-abonamenty rkpage okpage wepage" data-baza="">
@@ -69,9 +69,12 @@ if(s)s.addEventListener('change',function(){if(!s.value)return;try{localStorage.
 var z=document.getElementById('we-zap');if(z){var w='';try{w=localStorage.getItem(K)||''}catch(e){}var o=s&&[].filter.call(s.options,function(x){return x.value===w})[0];if(o){z.innerHTML='';var a=document.createElement('a');a.href=(s.dataset.baza||'')+'/weekend/'+w+'/';a.textContent='Twoje województwo: '+o.textContent.replace(/ \(\d+\)$/,'')+' →';z.appendChild(a);z.hidden=false}}
 var L=[].slice.call(document.querySelectorAll('.we-k')),n=0;L.forEach(function(k){if(k.dataset.nd<dz)k.hidden=true;else n++});
 var past=document.getElementById('we-past');if(past&&L.length&&!n)past.hidden=false;
-var f=[].slice.call(document.querySelectorAll('#we-f button')),z0=document.getElementById('we-0f');
-f.forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.f,m=0;f.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
- L.forEach(function(k){var ok=k.dataset.nd>=dz&&(!v||(v==='darmo'&&k.dataset.rodzaj==='darmo')||(v==='dzieci'&&k.dataset.dzieci==='1'));k.hidden=!ok;if(ok)m++});if(z0)z0.hidden=m>0})});
+var f=[].slice.call(document.querySelectorAll('#we-f button')),z0=document.getElementById('we-0f'),ms=document.getElementById('we-msc'),fv='';
+function pokaz(){var m=0,mi=ms?ms.value:'';L.forEach(function(k){var d=k.dataset.dla||'',ok=k.dataset.nd>=dz&&(!mi||k.dataset.miasto===mi)&&(!fv||(fv==='darmo'&&k.dataset.rodzaj==='darmo')||(fv==='taniej'&&k.dataset.rodzaj==='taniej')||
+ (fv==='dzieci'&&(k.dataset.dzieci==='1'||d==='dzieci'))||(fv==='znajomi'&&(d==='znajomi'||d==='wszyscy')));k.hidden=!ok;if(ok)m++});
+ [].forEach.call(document.querySelectorAll('.we-sek'),function(s){s.hidden=!s.querySelector('.we-k:not([hidden])')});if(z0)z0.hidden=m>0}
+f.forEach(function(b){b.addEventListener('click',function(){fv=b.dataset.f;f.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});pokaz()})});
+if(ms)ms.addEventListener('change',pokaz);
 var fw=document.getElementById('fwe');if(fw){var t0=Date.now(),g=function(i){return document.getElementById(i)},ms=g('we-ms'),bt=g('we-bt');
 fw.addEventListener('submit',function(e){e.preventDefault();var d={rodzaj:'miejsce',woj:fw.dataset.woj||'',miasto:g('we-mi').value.trim(),nazwa:g('we-na').value.trim(),link:g('we-ln').value.trim(),opis:g('we-op').value.trim(),strona:location.origin+location.pathname,www:g('we-www').value,ms:Date.now()-t0};
  var zle=!d.miasto?['Wpisz miasto albo gminę.','we-mi']:!d.nazwa?['Wpisz nazwę miejsca.','we-na']:(!d.link&&!d.opis)?['Dodaj link albo krótki opis.','we-op']:null;

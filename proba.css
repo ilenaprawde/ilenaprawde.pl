@@ -1190,6 +1190,11 @@ html:not(.js) .ix-b{cursor:default}
 .we-st{margin:0;padding-left:18px;font-size:16px;line-height:1.5}
 .we-zap a{font-weight:700}
 .we-t{text-transform:none;letter-spacing:0;font-family:inherit}
+/* N373: filtry w 2 rzędach na telefonie, sekcje Najlepsze / Wydarzenia i promocje / Stałe miejsca */
+.we-f{flex-wrap:wrap}
+.we-sek{margin:0 0 14px}
+.we-sek[hidden]{display:none}
+.we-sh{font-size:18px;margin:6px 4px 8px;color:var(--tekst)}
 /* N343: „Szukaj ceny” na /ceny/ i /ceny/<dział>/ (pole jak „Czego szukasz?”) */
 .czs-n{margin:0 0 8px;font-size:16px;color:var(--mut)}
 .czs-l{list-style:none;margin:0;padding:0}
