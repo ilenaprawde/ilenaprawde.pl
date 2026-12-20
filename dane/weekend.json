@@ -1596,5 +1596,221 @@
    }
   ]
  },
- "aktualizacja": "2026-12-18"
+ "aktualizacja": "2026-12-18",
+ "miasta": {
+  "dolnoslaskie": {
+   "m": [
+    "Wrocław",
+    "Wałbrzych",
+    "Legnica",
+    "Jelenia Góra",
+    "Lubin",
+    "Głogów",
+    "Świdnica"
+   ],
+   "g": [
+    "Kąty Wrocławskie",
+    "Siechnice",
+    "Kobierzyce",
+    "Długołęka",
+    "Oleśnica",
+    "Oława"
+   ]
+  },
+  "kujawsko-pomorskie": {
+   "m": [
+    "Bydgoszcz",
+    "Toruń",
+    "Włocławek",
+    "Grudziądz",
+    "Inowrocław"
+   ],
+   "g": []
+  },
+  "lubelskie": {
+   "m": [
+    "Lublin",
+    "Zamość",
+    "Chełm",
+    "Biała Podlaska",
+    "Puławy"
+   ],
+   "g": []
+  },
+  "lubuskie": {
+   "m": [
+    "Zielona Góra",
+    "Gorzów Wielkopolski"
+   ],
+   "g": []
+  },
+  "lodzkie": {
+   "m": [
+    "Łódź",
+    "Piotrków Trybunalski",
+    "Pabianice",
+    "Tomaszów Mazowiecki",
+    "Bełchatów",
+    "Zgierz"
+   ],
+   "g": [
+    "Aleksandrów Łódzki",
+    "Konstantynów Łódzki",
+    "Ozorków",
+    "Brzeziny"
+   ]
+  },
+  "malopolskie": {
+   "m": [
+    "Kraków",
+    "Tarnów",
+    "Nowy Sącz"
+   ],
+   "g": [
+    "Wieliczka",
+    "Niepołomice",
+    "Skawina",
+    "Zielonki",
+    "Zabierzów"
+   ]
+  },
+  "mazowieckie": {
+   "m": [
+    "Warszawa",
+    "Radom",
+    "Płock",
+    "Siedlce",
+    "Ostrołęka"
+   ],
+   "g": [
+    "Pruszków",
+    "Piaseczno",
+    "Legionowo",
+    "Otwock",
+    "Ząbki",
+    "Marki",
+    "Łomianki",
+    "Konstancin-Jeziorna",
+    "Raszyn",
+    "Józefów",
+    "Grodzisk Mazowiecki",
+    "Wołomin"
+   ]
+  },
+  "opolskie": {
+   "m": [
+    "Opole",
+    "Kędzierzyn-Koźle"
+   ],
+   "g": []
+  },
+  "podkarpackie": {
+   "m": [
+    "Rzeszów",
+    "Przemyśl",
+    "Stalowa Wola",
+    "Mielec"
+   ],
+   "g": []
+  },
+  "podlaskie": {
+   "m": [
+    "Białystok",
+    "Suwałki",
+    "Łomża"
+   ],
+   "g": []
+  },
+  "pomorskie": {
+   "m": [
+    "Gdańsk",
+    "Gdynia",
+    "Słupsk",
+    "Tczew"
+   ],
+   "g": [
+    "Sopot",
+    "Rumia",
+    "Reda",
+    "Pruszcz Gdański",
+    "Żukowo",
+    "Wejherowo"
+   ]
+  },
+  "slaskie": {
+   "m": [
+    "Katowice",
+    "Częstochowa",
+    "Sosnowiec",
+    "Gliwice",
+    "Zabrze",
+    "Bielsko-Biała",
+    "Bytom",
+    "Rybnik",
+    "Ruda Śląska",
+    "Tychy",
+    "Dąbrowa Górnicza",
+    "Chorzów",
+    "Jaworzno",
+    "Jastrzębie-Zdrój",
+    "Mysłowice",
+    "Siemianowice Śląskie",
+    "Żory",
+    "Tarnowskie Góry",
+    "Piekary Śląskie",
+    "Będzin",
+    "Racibórz"
+   ],
+   "g": [
+    "Mikołów",
+    "Czeladź",
+    "Knurów",
+    "Bieruń",
+    "Pyskowice"
+   ]
+  },
+  "swietokrzyskie": {
+   "m": [
+    "Kielce",
+    "Ostrowiec Świętokrzyski"
+   ],
+   "g": []
+  },
+  "warminsko-mazurskie": {
+   "m": [
+    "Olsztyn",
+    "Elbląg",
+    "Ełk",
+    "Giżycko"
+   ],
+   "g": []
+  },
+  "wielkopolskie": {
+   "m": [
+    "Poznań",
+    "Kalisz",
+    "Konin",
+    "Piła",
+    "Ostrów Wielkopolski",
+    "Gniezno",
+    "Leszno"
+   ],
+   "g": [
+    "Swarzędz",
+    "Luboń",
+    "Komorniki",
+    "Tarnowo Podgórne",
+    "Suchy Las",
+    "Czerwonak"
+   ]
+  },
+  "zachodniopomorskie": {
+   "m": [
+    "Szczecin",
+    "Koszalin",
+    "Stargard"
+   ],
+   "g": []
+  }
+ }
 }

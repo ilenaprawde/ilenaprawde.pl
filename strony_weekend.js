@@ -15,6 +15,26 @@ const MIASTA = { dolnoslaskie: ['Wrocław', 'Wałbrzych'], 'kujawsko-pomorskie':
   lodzkie: ['Łódź', 'Piotrków Trybunalski'], malopolskie: ['Kraków', 'Tarnów'], mazowieckie: ['Warszawa', 'Radom'], opolskie: ['Opole', 'Kędzierzyn-Koźle'],
   podkarpackie: ['Rzeszów', 'Przemyśl'], podlaskie: ['Białystok', 'Suwałki'], pomorskie: ['Gdańsk', 'Gdynia'], slaskie: ['Katowice', 'Częstochowa'],
   swietokrzyskie: ['Kielce', 'Ostrowiec Świętokrzyski'], 'warminsko-mazurskie': ['Olsztyn', 'Elbląg'], wielkopolskie: ['Poznań', 'Kalisz'], zachodniopomorskie: ['Szczecin', 'Koszalin'] };
+// N370: od 20.12.2026 lista miast przychodzi z danych (dane/weekend.json → miasta: {woj: {m: miasta, g: gminy podmiejskie}}); MIASTA = zapas
+let MIASTA_D = null;
+function miastaWoj(s) {   // -> {m: [...], g: [...]}
+  if (MIASTA_D === null) { try { const D = JSON.parse(require('fs').readFileSync('dane/weekend.json', 'utf8')); MIASTA_D = D && D.miasta && typeof D.miasta === 'object' ? D.miasta : {}; } catch (e) { MIASTA_D = {}; } }
+  const x = MIASTA_D[s], ok = a => Array.isArray(a) ? a.filter(v => typeof v === 'string' && v.length <= 60) : [];
+  return x && ok(x.m).length ? { m: ok(x.m), g: ok(x.g) } : { m: MIASTA[s] || [], g: [] };
+}
+const miastaTekst = s => { const x = miastaWoj(s); return x.m.join(', ') + (x.g.length ? `; gminy podmiejskie: ${x.g.join(', ')}` : ''); };
+// N370 (decyzja Pawła 20.12.2026): „Znasz darmowe albo tanie miejsce na weekend? Daj znać” – zwinięty formularz pod listą kart;
+// Worker POST /zgloszenie (rodzaj miejsce: woj, miasto, nazwa, link albo opis) → stan/zgloszenia.json + 📨 Od ludzi. Bez imienia, maila i cookies.
+function zglosMiejsce(s, h) {
+  const { esc } = h, url = esc(h.zglUrl || 'https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie');
+  return `<details class="zgl we-zgl" id="we-zgl"><summary>Znasz darmowe albo tanie miejsce na weekend? Daj znać</summary>
+<form id="fwe" data-woj="${esc(s)}" data-url="${url}" novalidate><label for="we-mi">Miasto albo gmina</label><input type="text" id="we-mi" maxlength="60" autocomplete="off" placeholder="Np. Łomianki">
+<label for="we-na">Nazwa miejsca</label><input type="text" id="we-na" maxlength="100" autocomplete="off" placeholder="Np. lodowisko miejskie, basen MOSiR">
+<label for="we-ln">Link do strony organizatora (jeśli znasz)</label><input type="text" id="we-ln" maxlength="200" inputmode="url" autocomplete="off" placeholder="https://…">
+<label for="we-op">Co tam jest i ile kosztuje? (krótko)</label><textarea id="we-op" maxlength="300" rows="2" placeholder="Np. wstęp wolny w weekendy, łyżwy płatne"></textarea>
+<input class="sr" tabindex="-1" autocomplete="off" id="we-www" aria-hidden="true"><button class="cta" type="submit" id="we-bt">Wyślij</button>
+<p class="pmsg" id="we-ms" role="status" aria-live="polite"></p><p class="pinf">Nie wpisuj danych osobowych ani maila. Sprawdzimy miejsce u organizatora.</p></form></details>`;
+}
 const RODZAJ = { darmo: 'Za darmo', taniej: 'Taniej niż zwykle', niedroga: 'Niedroga atrakcja' };
 const KAT = { basen: ['Basen', 'swimming'], muzeum: ['Muzeum', 'building-bank'], lodowisko: ['Lodowisko', 'ice-skating'], dom_kultury: ['Dom kultury', 'masks-theater'],
   wydarzenie: ['Wydarzenie', 'confetti'], kino: ['Kino', 'movie'], teatr: ['Teatr i muzyka', 'masks-theater'], zoo: ['Zoo i nauka', 'trees'], biblioteka: ['Biblioteka', 'books'] };
@@ -108,7 +128,8 @@ ${L.length ? `<ol class="we-l" id="we-l">\n${L.map(k => karta(k, h)).join('\n')}
     : `<section class="card"><p class="pyt">W tym tygodniu nie mamy jeszcze sprawdzonych propozycji w ${esc(wMiejscowniku(n))}. Wolimy pokazać dwie dobre niż pięć przypadkowych.</p></section>`}
 <section class="card" id="we-past" hidden><p class="pyt">Ten weekend już minął. Nowe propozycje w czwartek.</p></section>
 ${!L.length && stale.length ? `<section class="card" aria-labelledby="hst"><h2 id="hst">Stałe niedrogie miejsca w ${esc(wMiejscowniku(n))}</h2><ul class="we-st">${stale.map(x => `<li><b>${x.kw === 0 ? '0\u00a0zł' : kwota(x.kw)}</b> ${esc(x.pod || '')} – <a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.t)}</a> (${esc(x.miasto)}; cennik sprawdzony ${dataKr(x.zrd)} – dzień i godziny sprawdź u organizatora)</li>`).join('')}</ul></section>` : ''}
-<section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>Nowe propozycje w każdy czwartek.</b></p><p class="pyt rk-st">${esc(NOTA)}</p><p class="pyt">Szukamy w miastach: ${esc((MIASTA[s] || []).join(', '))}. Inne województwa: ${WOJ.filter(w => w[1] !== s).map(([wn, ws]) => `<a href="${h.baza}/weekend/${ws}/">${esc(wn)}</a>`).join(', ')}.</p></section>`;
+${zglosMiejsce(s, h)}
+<section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>Nowe propozycje w każdy czwartek.</b></p><p class="pyt rk-st">${esc(NOTA)}</p><p class="pyt">Szukamy w miastach: ${esc(miastaTekst(s))}. Inne województwa: ${WOJ.filter(w => w[1] !== s).map(([wn, ws]) => `<a href="${h.baza}/weekend/${ws}/">${esc(wn)}</a>`).join(', ')}.</p></section>`;
 }
 
 // strona /weekend/ – wybór województwa
@@ -122,6 +143,7 @@ function stronaWybor(D, h) {
 ${wyborWoj(D, h.baza, '', esc)}
 <p class="pyt we-zap" id="we-zap" hidden></p></section>
 <section class="card" aria-labelledby="hwl"><h2 id="hwl">Województwa</h2><ul class="we-wl">${WOJ.map(([n, s]) => `<li><a href="${h.baza}/weekend/${s}/">${ikona('map-pin', 'tik m')}<span>${esc(n)}</span><small>${D.weekend ? (ile(s) ? `${ile(s)} ${ile(s) === 1 ? 'pomysł' : ile(s) < 5 ? 'pomysły' : 'pomysłów'}` : 'w czwartek') : 'w czwartek'}</small></a></li>`).join('')}</ul></section>
+${zglosMiejsce('', h)}
 <section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>Nowe propozycje w każdy czwartek.</b></p><p class="pyt rk-st">${esc(NOTA)}</p></section>`;
 }
 
@@ -134,6 +156,13 @@ var past=document.getElementById('we-past');if(past&&L.length&&!n)past.hidden=fa
 var f=[].slice.call(document.querySelectorAll('#we-f button')),z0=document.getElementById('we-0f');
 f.forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.f,m=0;f.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
  L.forEach(function(k){var ok=k.dataset.nd>=dz&&(!v||(v==='darmo'&&k.dataset.rodzaj==='darmo')||(v==='dzieci'&&k.dataset.dzieci==='1'));k.hidden=!ok;if(ok)m++});if(z0)z0.hidden=m>0})});
+var fw=document.getElementById('fwe');if(fw){var t0=Date.now(),g=function(i){return document.getElementById(i)},ms=g('we-ms'),bt=g('we-bt');
+fw.addEventListener('submit',function(e){e.preventDefault();var d={rodzaj:'miejsce',woj:fw.dataset.woj||'',miasto:g('we-mi').value.trim(),nazwa:g('we-na').value.trim(),link:g('we-ln').value.trim(),opis:g('we-op').value.trim(),strona:location.origin+location.pathname,www:g('we-www').value,ms:Date.now()-t0};
+ var zle=!d.miasto?['Wpisz miasto albo gminę.','we-mi']:!d.nazwa?['Wpisz nazwę miejsca.','we-na']:(!d.link&&!d.opis)?['Dodaj link albo krótki opis.','we-op']:null;
+ if(zle){ms.textContent=zle[0];ms.className='pmsg zle';g(zle[1]).focus();return}bt.disabled=true;ms.className='pmsg';ms.textContent='Wysyłam…';
+ fetch(fw.dataset.url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return{ok:false}})})
+ .then(function(j){ms.textContent=j.tekst||(j.ok?'Dzięki! Sprawdzimy to miejsce.':'Nie udało się wysłać.');ms.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)['we-mi','we-na','we-ln','we-op'].forEach(function(i){g(i).value=''});bt.disabled=false})
+ .catch(function(){ms.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';ms.className='pmsg zle';bt.disabled=false})})}
 document.querySelectorAll('.we-obr,.we-zap').forEach(function(b){b.addEventListener('click',function(){var k=b.closest('.we-k'),d=(window.ILE_WEEKEND||{})[k.dataset.id];if(!d||!window.ILE_OBRAZ)return;
  var o=window.ILE_OBRAZ.zWeekendu(d),m={msg:k.querySelector('.we-msg'),tekst:'Na weekend:'};if(b.classList.contains('we-zap'))window.ILE_OBRAZ.zapisz(o,m);else window.ILE_OBRAZ.wyslij(o,m)})})})()`;
 
@@ -163,8 +192,8 @@ function seoWoj(s, D) {
   const t = `Co taniej w ten weekend w ${wm}? | Ile Naprawdę`;
   const darmo = L.filter(k => k.rodzaj === 'darmo').length;
   const naj = L.length ? Math.min(...L.map(k => k.kw)) : null;
-  let d = L.length ? `${darmo ? `Za darmo: ${darmo} z ${L.length}` : `Od ${kwota(naj).replace('\u00a0', ' ')}`} – pomysły na weekend ${zakresWeekendu(D.weekend)} w ${wm}: ${(MIASTA[s] || []).join(', ')}. Ceny i godziny sprawdzone u organizatora.`
-    : `Za darmo albo do 20 zł na osobę – pomysły na weekend w ${wm} (${(MIASTA[s] || []).join(', ')}). Nowe w każdy czwartek, sprawdzone u organizatora.`;
+  let d = L.length ? `${darmo ? `Za darmo: ${darmo} z ${L.length}` : `Od ${kwota(naj).replace('\u00a0', ' ')}`} – pomysły na weekend ${zakresWeekendu(D.weekend)} w ${wm}: ${miastaWoj(s).m.slice(0, 4).join(', ')}. Ceny i godziny sprawdzone u organizatora.`
+    : `Za darmo albo do 20 zł na osobę – pomysły na weekend w ${wm} (${miastaWoj(s).m.slice(0, 4).join(', ')}). Nowe w każdy czwartek, sprawdzone u organizatora.`;
   if (d.length > 155) d = d.slice(0, 152).replace(/\s+\S*$/, '') + '…';
   return { t, d };
 }
@@ -183,4 +212,4 @@ if (require.main === module) {
   process.exit(bl.length ? 1 : 0);
 }
 
-module.exports = { WOJ, MIASTA, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };
+module.exports = { WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };

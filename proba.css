@@ -1156,6 +1156,9 @@ html:not(.js) .ix-b{cursor:default}
 .zgl form{text-align:left;margin:4px 0 8px}
 .zgl label{display:block;font-size:16px;margin:0 0 6px}
 .zgl textarea{display:block;width:100%;font:inherit;font-size:16px;line-height:1.45;padding:12px 14px;border:1.5px solid var(--linia);border-radius:12px;background:#FBFAF7;color:var(--tekst);resize:vertical;min-height:84px;margin:0 0 10px}
+.we-zgl input[type=text]{display:block;width:100%;font:inherit;font-size:16px;min-height:44px;padding:10px 14px;border:1.5px solid var(--linia);border-radius:12px;background:#FBFAF7;color:var(--tekst);margin:0 0 10px}
+.we-zgl input[type=text]:focus{outline:none;border-color:var(--tekst);box-shadow:0 0 0 3px #FFE04A}
+.we-zgl{margin:12px auto;font-size:16px}
 .zgl textarea:focus{outline:none;border-color:var(--tekst);box-shadow:0 0 0 3px #FFE04A}
 .zgl .cta{width:100%;border:0;cursor:pointer;font-family:inherit}
 .zgl .cta:disabled{opacity:.6;cursor:wait}
