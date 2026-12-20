@@ -66,7 +66,8 @@ const { execFileSync } = require('child_process');
 const prerender = require('./prerender.js');   // N185
 const N214 = require('./strony_n214.js');   // N214: /oszczednosci/, /okazje/, „Wynik z filmu”, ikony
 const SC = require('./strony_ceny.js');
-const SW = require('./strony_weekend.js');   // N339: „Na weekend w Twoim województwie” (/weekend/, /weekend/<woj>/; dane/weekend.json z fabryki)
+const SW = require('./strony_weekend.js');
+const ST = require('./strony_tydzien.js');   // N375: „W tygodniu” (/w-tygodniu/, /w-tygodniu/<woj>/; dane/w_tygodniu.json z fabryki)   // N339: „Na weekend w Twoim województwie” (/weekend/, /weekend/<woj>/; dane/weekend.json z fabryki)
 const SIX = require('./strony_indeks.js');   // N266: Indeks Ile Naprawdę /indeks/ (co miesiąc, dane z fabryka/silnik/indeks.py)   // N215: /ceny/ (co potaniało, co podrożało) i tygodnik /tydzien/
 const SR = require('./strony_rachunki.js');   // N227: /moje-rachunki/ (modele pozycji z RACHUNKI w dane.js)
 const SZM = require('./strony_zmiany.js');
@@ -605,7 +606,8 @@ let IX_LISTA = [];   // N266: wydania indeksu (sitemap)
 let TYG_LISTA = [];   // N215: wydania tygodnika (sitemap)
 const CENY_DZ = [];   // N330: /ceny/<dział>/ (sitemap)
 let OD_LASTMOD = null;
-let WEEKEND_D = null;   // N339: dane „Na weekend” (sitemap)
+let WEEKEND_D = null;
+let TYDZIEN_D = null;   // N375: dane „W tygodniu” (sitemap)   // N339: dane „Na weekend” (sitemap)
 let ONAS_LASTMOD = null;   // N359: /o-nas/ (sitemap, dateModified)
 let JL_LASTMOD = null;   // N259: data ostatniego odczytu cen (lastmod /jak-liczymy/ w sitemap)   // N181: data ostatniego opublikowanego odcinka (lastmod /odcinki/ w sitemap)
 // ---------- N164: nowy wygląd całej strony – na razie pod /proba/ (noindex, poza sitemap); przełączenie: plik nowy_wyglad.json {"wlaczony": true} ----------
@@ -899,6 +901,8 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
    ['/oszczednosci/', 'Ile możesz zaoszczędzić w ciągu roku', 'pig-money', 'ranking porad', 'oszczędności oszczędzanie oszczędzać ranking porady jak oszczędzić'],
    ['/okazje/', 'Dobre okazje teraz', 'sparkles', 'sprawdzone oferty', 'okazje okazja oferty za darmo za 0 zł promocje teraz'],
    ['/weekend/', 'Co taniej w ten weekend?', 'calendar', 'na weekend', 'weekend sobota niedziela co robić gdzie iść tanio za darmo darmowe wydarzenia z dziećmi basen muzeum lodowisko koncert kino teatr wolny wstęp'],   // N339
+   ['/w-tygodniu/', 'Co taniej w tygodniu?', 'calendar', 'w tygodniu', 'w tygodniu dni powszednie poniedziałek wtorek środa czwartek piątek tani wtorek tańszy poniedziałek kręgle kręgielnia gokarty kino bilard tanio za darmo promocja happy hours'],   // N375
+   ...SW.WOJ.map(([n, w]) => [`/w-tygodniu/${w}/`, `W tygodniu: ${n}`, 'map-pin', 'co taniej w tygodniu', `w tygodniu ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} poniedziałek wtorek środa czwartek piątek kręgle gokarty kino tanio promocja`]),
    ...SW.WOJ.map(([n, w]) => [`/weekend/${w}/`, `Na weekend: ${n}`, 'map-pin', 'co taniej w weekend', `weekend ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} sobota niedziela co robić tanio za darmo z dziećmi basen muzeum lodowisko koncert wydarzenia`]),
    ...SC.DZIALY.filter(D => CENY.P.some(p => p.dz === D.id)).map(D => [`/ceny/${D.id}/`, D.st, D.ik, 'ceny dziś', `ceny ${D.nazwa} ${D.pyt} ${[...new Set(CENY.P.filter(p => p.dz === D.id).map(p => p.grupa))].join(' ')} cena dziś ile kosztuje podrożało potaniało`]),   // N330
    ['/tydzien/', 'Tygodnik: zmiany cen co niedzielę', 'calendar', 'co niedzielę', 'tygodnik niedziela tydzień zmiany cen'],
@@ -1007,13 +1011,16 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       const weSw = (() => { try { const W = JSON.parse(fs.readFileSync('dane/weekend.json', 'utf8')).weekend; const d = process.env.SEZON_DZIS || dataPL(Date.now()); return !!(W && W.swieta && W.nd >= d); } catch (e) { return false; } })();
       const weNazwa = weSw ? 'Na święta' : 'Na weekend';
       const weDzien = weSw || (() => { const wd = new Date((process.env.SEZON_DZIS || dataPL(Date.now())) + 'T12:00:00Z').getUTCDay(); return wd === 0 || wd >= 4; })();   // N339
+      // N375: pon.–śr. (poza weekendem i wydaniem specjalnym) przycisk „W tygodniu”, tylko gdy są karty z dniem od dziś
+      const wtDzien = !weDzien && (() => { try { const d = process.env.SEZON_DZIS || dataPL(Date.now()), wd = new Date(d + 'T12:00:00Z').getUTCDay(); if (wd < 1 || wd > 3) return false; const T = JSON.parse(fs.readFileSync('dane/w_tygodniu.json', 'utf8')); return (T.karty || []).some(k => k && !k.ukryta && (k.dni || []).some(x => x && x.d >= d)); } catch (e) { return false; } })();
+      if (!zr && wtDzien) return `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}Teraz</h2><div class="sz-g"><a class="sz-c dz-abonamenty" href="${BAZA}/w-tygodniu/">${N214.ikona('calendar', 'tik')}<span>W tygodniu</span></a></div></section>`;
       if (!zr) return weDzien ? `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}Teraz</h2><div class="sz-g"><a class="sz-c dz-abonamenty" href="${BAZA}/weekend/">${N214.ikona('calendar', 'tik')}<span>${weNazwa}</span></a></div></section>` : '';
       // N239: strony sezonowe (dane/sezon.json → strony: adres, krótka nazwa, ikona, od–do RRRR-MM-DD) – przycisk PRZED kalkulatorami w tym samym pasku
       // (np. „Co zdrożeje” 15.12–31.01 obok świątecznych kalkulatorów i PIT); razem najwyżej 4 przyciski
       const dzisS = process.env.SEZON_DZIS || dataPL(Date.now());
       const strS = ((SEZ && SEZ.strony) || []).filter(x => x && x.u && x.n && x.od <= dzisS && dzisS <= x.do).filter(x => { const ok = ZMIANY.some(Z => Z.adres === x.u) || fs.existsSync('.' + x.u + 'index.html'); if (!ok) console.log('UWAGA: dane/sezon.json (strony) – nie ma strony ' + x.u); return ok; }).slice(0, 2);
       // N339: od czwartku do niedzieli pierwszy przycisk paska = „Na weekend” (nowe propozycje w czwartek; /weekend/ nie ma innego linku na głównej)
-      { if (weDzien) strS.unshift({ u: '/weekend/', n: weNazwa, ik: 'calendar', dz: 'dz-abonamenty' }); strS.splice(2); }
+      { if (weDzien) strS.unshift({ u: '/weekend/', n: weNazwa, ik: 'calendar', dz: 'dz-abonamenty' }); else if (wtDzien) strS.unshift({ u: '/w-tygodniu/', n: 'W tygodniu', ik: 'calendar', dz: 'dz-abonamenty' }); strS.splice(2); }
       // N314: kalkulator, który ma już kafelek w „Nowe odcinki” (ten sam adres), nie wchodzi do paska – ten sam link na głównej najwyżej raz (N234)
       const wFilmach = new Set(ostatnie.map(o => o.id));
       const ids = zr.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok && !wFilmach.has(id); }).slice(0, 4 - strS.length);
@@ -1523,6 +1530,40 @@ ${analityka}
         SW.stronaWoj(s, D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['Na weekend', '/weekend/'], [n]], BAZA) }, h)), L);
     });
   }
+  // ---- N375: „W tygodniu” – /w-tygodniu/ (wybór województwa) i /w-tygodniu/<woj>/ (16 stron); trzecia zakładka obok „Okazje” i „Na weekend”
+  //   (bez pozycji w menu); karty jak „Na weekend” (strony_weekend.js), .ics w /w-tygodniu/przypomnij/, obrazek „Udostępnij” z adresem /w-tygodniu/<woj>
+  {
+    const dzisB = dataPL(Date.now());
+    const D = ST.wczytaj(fs, dzisB, console.log);
+    TYDZIEN_D = D;
+    const h = { esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL };
+    fs.mkdirSync('w-tygodniu/przypomnij', { recursive: true });
+    const teraz = dzisB.replace(/-/g, '') + 'T050000Z', zost = new Set();
+    D.karty.forEach(k => { const f = `w-tygodniu/przypomnij/${k.id}.ics`, t = SW.ics(k, teraz); zost.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
+    fs.readdirSync('w-tygodniu/przypomnij').forEach(n => { const f = 'w-tygodniu/przypomnij/' + n; if (!zost.has(f)) fs.rmSync(f); });
+    const strona = (plik, tytul, opis, okr, tresc, L) => zapisz(cel(plik), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: ldOkr(okr, ORIGIN + '/' + plik.replace(/index\.html$/, ''), bezSuf(tytul), opis) })) + `
+<body class="dz-abonamenty rkpage okpage wepage tkpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['W', 'tygodniu'], baza: BAZA, menu: 'oka' })}
+<main class="col nad">
+${tresc}
+${stopkaN}
+</main>
+<script>window.ILE_WEEKEND=${JSON.stringify(SW.daneObrazka(L, false, '/w-tygodniu/', dzisB)).replace(/</g, '\\u003c')};${SW.JS}</script>
+<script src="/obrazek.js?v=${VN.obr}"></script>
+<script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
+${analityka}
+</body>
+</html>
+`);
+    const SWy = ST.seoWybor(D);
+    strona('w-tygodniu/index.html', SWy.t, SWy.d, [['Okazje', '/okazje/'], ['W tygodniu', '/w-tygodniu/']],
+      ST.stronaWybor(D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['W tygodniu']], BAZA) }, h)), []);
+    SW.WOJ.forEach(([n, s]) => {
+      const S = ST.seoWoj(s, D), L = D.karty.filter(k => k.woj === s);
+      strona(`w-tygodniu/${s}/index.html`, S.t, S.d, [['Okazje', '/okazje/'], ['W tygodniu', '/w-tygodniu/'], [n, `/w-tygodniu/${s}/`]],
+        ST.stronaWoj(s, D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['W tygodniu', '/w-tygodniu/'], [n]], BAZA) }, h)), L);
+    });
+  }
   const IX_W = SIX.wydania(), IX_NAJ = IX_W[0] || null;   // N266: wydania indeksu (najnowsze pierwsze)
   // ---- N215: /ceny/ – co potaniało, co podrożało (prerender: cała lista w HTML, bez JS) ----
   {
@@ -1807,7 +1848,8 @@ const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, 
   ...ZMIANY.map(Z => { const u = ORIGIN + Z.adres; return [u, (PLYTKI ? null : plikData(Z.plik)) || staraMapa[u] || dzis]; }),   // N239
   ...(IX_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/indeks/', IX_LISTA.find(Z => !Z.probny).zbudowano], ...IX_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/indeks/${Z.miesiac}/`, Z.zbudowano])] : []),   // N266
   ...(TYG_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/tydzien/', TYG_LISTA.filter(Z => !Z.probny)[0].data]] : []), ...TYG_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/tydzien/${Z.data}/`, Z.data]),
-  ...(() => { const lm = (WEEKEND_D && WEEKEND_D.wydanie && WEEKEND_D.wydanie <= dzis ? WEEKEND_D.wydanie : null) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm])]; })()];   // N339
+  ...(() => { const lm = (WEEKEND_D && WEEKEND_D.wydanie && WEEKEND_D.wydanie <= dzis ? WEEKEND_D.wydanie : null) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm])]; })(),
+  ...(() => { const lm = (TYDZIEN_D && TYDZIEN_D.wydanie && TYDZIEN_D.wydanie <= dzis ? TYDZIEN_D.wydanie : null) || staraMapa[ORIGIN + '/w-tygodniu/'] || dzis; return [[ORIGIN + '/w-tygodniu/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/w-tygodniu/${w}/`, lm])]; })()];   // N339, N375
 // N185: wpisy wideo (video sitemap) – tylko OPUBLIKOWANE odcinki (film + data publikacji minęła), przy stronie kalkulatora odcinka
 const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 let LICZBA_WIDEO = 0;

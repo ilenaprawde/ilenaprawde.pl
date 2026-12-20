@@ -165,6 +165,8 @@ const PRZYPADKI = [
   ['basen białystok weekend', '/weekend/podlaskie/', 1],   // N339: Na weekend w województwie
   ['co robić w weekend za darmo', '/weekend/', 3],
   ['weekend kraków z dziećmi', '/weekend/malopolskie/', 2],
+  ['kręgle taniej w tygodniu', '/w-tygodniu/', 3],   // N375: W tygodniu
+  ['co taniej w tygodniu mazowieckie', '/w-tygodniu/mazowieckie/', 2],
   ['3 za 2', K('cena-jednostkowa'), 1],             // liczby w zwykłym pytaniu dalej szukają normalnie
   ['999', 'brak'],
   ['pies', 'brak'],

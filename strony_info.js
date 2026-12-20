@@ -146,6 +146,7 @@ ${[
   w('pig-money', 'Oszczędności', '/oszczednosci/', `${rankingN} ${odm(rankingN, 'porada', 'porady', 'porad')} z kwotą na rok. Zaznacz, co Cię dotyczy, i zrób swoją listę.`),
   w('sparkles', 'Okazje', '/okazje/', 'Sprawdzone promocje – z ceną po promocji i przypomnieniem w kalendarzu.'),
   w('calendar', 'Na weekend', '/weekend/', `Darmowe i tanie wyjścia w ${wojN} ${odm(wojN, 'województwie', 'województwach', 'województwach')}. Nowe w każdy czwartek.`),
+  w('calendar', 'W tygodniu', '/w-tygodniu/', 'Taniej od poniedziałku do piątku: kręgle, gokarty, kino, wydarzenia. Nowe codziennie.'),   // N375
   w('trending-down', 'Ceny dziś', '/ceny/', 'Co potaniało, a co podrożało. Przy każdej cenie widać, kiedy ją sprawdzono.'),
   w('receipt', 'Tygodnik', '/tydzien/', 'W każdą niedzielę: co zmieniło się w cenach przez ostatni tydzień.'),
   w('chart-bar', 'Indeks cen', '/indeks/', 'Raz w miesiącu: jak zmieniły się ceny przez cały miesiąc. Z plikami do pobrania.'),

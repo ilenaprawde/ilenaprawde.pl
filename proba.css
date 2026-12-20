@@ -1195,6 +1195,14 @@ html:not(.js) .ix-b{cursor:default}
 .we-sek{margin:0 0 14px}
 .we-sek[hidden]{display:none}
 .we-sh{font-size:18px;margin:6px 4px 8px;color:var(--tekst)}
+/* N375: filtr dni – jeden rząd przycisków, przewijany w poziomie (strona bez poziomego przewijania); zakładki Okazje · Na weekend · W tygodniu */
+.okpage .we-dni,.we-dni{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;max-width:100%}
+.we-dni button{flex:none;white-space:nowrap}
+.we-dni[hidden],.we-dni button[hidden]{display:none}
+.we-tab{flex-wrap:wrap;gap:5px}
+.we-tab a{padding:6px 11px;font-size:14px}
+.we-siec a{font-weight:700}
+.we-przerwa{border-left:4px solid var(--akc)}
 /* N343: „Szukaj ceny” na /ceny/ i /ceny/<dział>/ (pole jak „Czego szukasz?”) */
 .czs-n{margin:0 0 8px;font-size:16px;color:var(--mut)}
 .czs-l{list-style:none;margin:0;padding:0}

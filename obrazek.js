@@ -312,8 +312,8 @@
   function zWeekendu(o) {
     return {
       pyt: String(o.t || ''), a: '', k: String(o.kk || '0 zł').replace(/ /g, '\u00a0'), b: o.pod || '', kol: 'green', zalozenie: '',
-      rada: o.gdzie || '', termin: o.rodzaj || 'Na weekend', pasek: 'SPRAWDŹ',
-      adres: DOMENA + '/weekend/' + o.woj, link: pelny('/weekend/' + o.woj + '/') + '#w-' + o.id, plik: 'ile-naprawde-weekend-' + o.id + '.png'
+      rada: o.gdzie || '', termin: o.rodzaj || 'Na weekend', pasek: 'SPRAWDŹ',   // N375: o.sc = '/w-tygodniu/' (zakładka W tygodniu)
+      adres: DOMENA + (o.sc || '/weekend/') + o.woj, link: pelny((o.sc || '/weekend/') + o.woj + '/') + '#w-' + o.id, plik: 'ile-naprawde-' + (o.sc === '/w-tygodniu/' ? 'tydzien-' : 'weekend-') + o.id + '.png'
     };
   }
   // ---------- N233: porada z /oszczednosci/ → obrazek jak z kalkulatora: pytanie kalkulatora, „Zaoszczędzisz ok. X zł rocznie.”,

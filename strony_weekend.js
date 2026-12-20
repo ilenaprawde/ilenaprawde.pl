@@ -9,6 +9,11 @@
 // → filtry Wszystkie · Za darmo · Promocje · Z dziećmi · Ze znajomymi; karta `taniej` z `zw` + `proc` → „180 zł zamiast 260 zł (−30%)”; bez limitu kart,
 // kolejność sekcji (`sek`): Najlepsze → Wydarzenia i promocje → Stałe miejsca; przy dużej liczbie kart wybór miasta. Wydanie specjalne
 // (weekend.swieta + nazwa, np. „Na święta i Nowy Rok” 26.12–6.01): nagłówki z nazwą, daty z dniem tygodnia („29.12 (wtorek)”), dopisywanie codziennie.
+// N375 (decyzje właściciela 20.12.2026): FILTRY DNI – wydanie świąteczne: przyciski z datami („Sob 26.12”, „Pon 28.12” … – tylko dni z kartami),
+// wiele naraz, domyślnie „Dziś” (gdy dziś w okresie i są karty), inaczej najbliższy dzień z kartami; zwykły weekend: Sobota · Niedziela (domyślnie
+// wszystkie dni); zakładka „W tygodniu” (strony_tydzien.js): Dziś · Jutro · najbliższe dni powszednie (domyślnie Dziś, w weekend najbliższy poniedziałek).
+// Filtry dni działają razem z miastem i rodzajem; wybór dnia NIE jest zapisywany. Sieci (pole `siec`): w województwie pierwszy lokal widać od razu,
+// pozostałe po wyborze miasta albo kliknięciu „także w: …” (sieć nie zalewa listy). Karta stała „co tydzień” (`tyg`) – najbliższa data + „co tydzień”.
 'use strict';
 
 const WOJ = [['dolnośląskie', 'dolnoslaskie'], ['kujawsko-pomorskie', 'kujawsko-pomorskie'], ['lubelskie', 'lubelskie'], ['lubuskie', 'lubuskie'],
@@ -107,6 +112,13 @@ function kiedy(k, sw) {
   }
   return dz + k.dni.map(d => `${dzienTyg(d.d)} ${dataKr(d.d)}${godziny(d) ? ', ' + godziny(d) : ''}`).join(' · ');
 }
+// N375: karta stała „co tydzień” (zakładka W tygodniu) – najbliższa data z dniem tygodnia + „co tydzień” (przeglądarka przestawia ją co dzień)
+const DUZE = s => s.charAt(0).toUpperCase() + s.slice(1);
+function kiedyTyg(k, dzis) {
+  const L = k.dni.map(d => d.d).sort(), d0 = L.find(d => d >= (dzis || '')) || L[0], x = k.dni.find(d => d.d === d0);
+  const g = k.bg ? (k.dop || '') : godziny(x);
+  return `${DUZE(dzienTyg(d0))} ${dataKr(d0)}${g ? ', ' + g : ''} · co tydzień`;
+}
 const dlaK = k => (k.dla && DLA[k.dla] !== undefined) ? k.dla : (k.dzieci ? 'dzieci' : 'wszyscy');
 const sekK = k => [0, 1, 2].includes(k.sek) ? k.sek : (k.stala ? 2 : (k.rodzaj === 'darmo' ? 0 : 1));
 // N371 (decyzja właściciela 20.12.2026): miejsce stałe/sezonowe bez godzin na stronie organizatora (bg: true) – zamiast godzin jedna linijka z linkiem
@@ -116,17 +128,18 @@ function karta(k, h) {
   const { esc, ikona, udostepnij } = h;
   const [katN, katIk] = KAT[k.kat];
   const dom = k.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
-  const ics = `/weekend/przypomnij/${k.id}.ics`;
-  const dla = dlaK(k), sw = !!h.swieta;
+  const ics = `${h.sc || '/weekend'}/przypomnij/${k.id}.ics`;
+  const dla = dlaK(k), sw = !!h.swieta, dniS = k.dni.map(d => d.d).sort();
+  const inne = (h.siecInne || {})[k.id] || [];   // N375: ta sama promocja sieci w innych miastach województwa
   // N373: promocja – „180 zł zamiast 260 zł (−30%)”, pod spodem za co (np. za tor na godzinę, do 6 osób)
   const zaCo = (k.pod || '').replace(/\s*zamiast .*$/, '');
   const pod = k.zw != null ? `zamiast ${kwota(k.zw)}${k.proc ? ` (−${k.proc}%)` : ''}${zaCo ? ' · ' + esc(zaCo) : ''}` : esc(k.pod || (k.rodzaj === 'darmo' ? 'wstęp wolny' : ''));
-  return `<li class="we-k" id="w-${k.id}" data-id="${k.id}" data-rodzaj="${k.rodzaj}" data-dzieci="${dla === 'dzieci' || (dla === 'wszyscy' && k.dzieci) ? 1 : 0}" data-dla="${dla}" data-miasto="${esc(k.miasto)}" data-nd="${k.dni.map(d => d.d).sort().pop()}">
+  return `<li class="we-k" id="w-${k.id}" data-id="${k.id}" data-rodzaj="${k.rodzaj}" data-dzieci="${dla === 'dzieci' || (dla === 'wszyscy' && k.dzieci) ? 1 : 0}" data-dla="${dla}" data-miasto="${esc(k.miasto)}" data-nd="${dniS[dniS.length - 1]}" data-dni="${dniS.join(' ')}"${(h.siec2 || new Set()).has(k.id) ? ' data-siec2="1"' : ''}${k.tyg ? ` data-tyg="1" data-g="${esc(k.bg ? (k.dop || '') : godziny(k.dni[0]))}"` : ''}>
  <p class="we-kw"><b>${k.kw === 0 ? '0\u00a0zł' : kwota(k.kw)}</b><span>${pod}</span></p>
  <p class="we-r we-${k.rodzaj}">${esc(RODZAJ[k.rodzaj])}${DLA[dla] ? ' · ' + DLA[dla] : (k.dzieci ? ' · z dziećmi' : '')}</p>
  <h3 class="we-t">${esc(k.t)}</h3>
- <p class="we-g">${ikona('map-pin', 'tik m')}${esc(k.miasto)} · ${esc(kiedy(k, sw))}</p>
- <p class="we-o">${esc(k.opis)}</p>${k.bg ? `\n <p class="we-w we-bg">${BEZ_GODZIN}: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">strona organizatora</a>.</p>` : ''}
+ <p class="we-g">${ikona('map-pin', 'tik m')}${esc(k.miasto)} · <span class="we-kd">${esc(k.tyg ? kiedyTyg(k, h.dzis) : kiedy(k, sw))}</span></p>
+ <p class="we-o">${esc(k.opis)}</p>${k.bg ? (k.rep ? `\n <p class="we-w we-bg">Godziny seansów sprawdź w repertuarze: <a href="${esc(k.rep)}" target="_blank" rel="noopener nofollow">repertuar kina</a>.</p>` : `\n <p class="we-w we-bg">${BEZ_GODZIN}: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">strona organizatora</a>.</p>`) : ''}${inne.length ? `\n <p class="we-w we-siec">Ta sama promocja także w: ${inne.map(([id, m]) => `<a href="#w-${id}" data-pokaz="${id}">${esc(m)}</a>`).join(', ')}.</p>` : ''}
  ${k.osz ? `<p class="we-w"><b>Taniej o:</b> ${kwota(k.osz)} ${k.za === 'rodzina' ? 'na rodzinę 2+2' : k.za === 'grupa' ? 'na grupę' : 'na osobę'}.</p>` : ''}
  ${k.war ? `<p class="we-w"><b>Warunki:</b> ${esc(k.war)}</p>` : ''}
  ${k.rez ? `<p class="we-w"><b>Rezerwacja:</b> ${esc(k.rez)}</p>` : ''}
@@ -136,13 +149,14 @@ function karta(k, h) {
 </li>`;
 }
 
-function zakladki(akt, baza) {
-  return `<nav class="we-tab" aria-label="Okazje"><a href="${baza}/okazje/"${akt === 'okazje' ? ' aria-current="page"' : ''}>Okazje</a><a href="${baza}/weekend/"${akt === 'weekend' ? ' aria-current="page"' : ''}>Na weekend</a></nav>`;
+function zakladki(akt, baza) {   // N375: trzecia zakładka „W tygodniu” (bez nowej pozycji w menu)
+  const z = [['okazje', '/okazje/', 'Okazje'], ['weekend', '/weekend/', 'Na weekend'], ['tydzien', '/w-tygodniu/', 'W tygodniu']];
+  return `<nav class="we-tab" aria-label="Okazje">${z.map(([id, u, n]) => `<a href="${baza}${u}"${akt === id ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
 }
 
-function wyborWoj(D, baza, akt, esc) {
+function wyborWoj(D, baza, akt, esc, sc) {
   const ile = s => D.karty.filter(k => k.woj === s).length;
-  return `<div class="we-wf"><label for="we-woj">Twoje województwo</label><select id="we-woj" data-baza="${baza}"><option value="">Wybierz…</option>${WOJ.map(([n, s]) => `<option value="${s}"${s === akt ? ' selected' : ''}>${esc(n)}${D.weekend ? ` (${ile(s)})` : ''}</option>`).join('')}</select></div>`;
+  return `<div class="we-wf"><label for="we-woj">Twoje województwo</label><select id="we-woj" data-baza="${baza}" data-sc="${sc || '/weekend/'}"><option value="">Wybierz…</option>${WOJ.map(([n, s]) => `<option value="${s}"${s === akt ? ' selected' : ''}>${esc(n)}${D.weekend || D.okres ? ` (${ile(s)})` : ''}</option>`).join('')}</select></div>`;
 }
 
 const NOTA = 'Propozycje wybieramy sami, bez prowizji. Cenę, dzień i godziny sprawdzamy na stronie organizatora. Rodzina 2+2 = dwoje dorosłych i dzieci w wieku 7 i 10 lat, ulgi z cennika. Województwo to nie odległość – sprawdź dojazd. Przed wyjściem zajrzyj na stronę organizatora.';
@@ -159,6 +173,24 @@ function filtry(L) {
     ['dzieci', 'Z dziećmi', L.some(k => ['dzieci', 'wszyscy'].includes(dlaK(k)))], ['znajomi', 'Ze znajomymi', L.some(k => ['znajomi', 'wszyscy'].includes(dlaK(k)))]].filter(f => f[2]);
   return L.length > 1 && F.length > 1 ? `<div class="ok-sort we-f" id="we-f" role="group" aria-label="Pokaż">${F.map(([v, n], i) => `<button type="button" data-f="${v}" aria-pressed="${i ? 'false' : 'true'}">${n}</button>`).join('')}</div>` : '';
 }
+// N375: filtr dni – tryb weekend (Sobota · Niedziela), swieta (daty „Sob 26.12”), tydzien (Dziś · Jutro · najbliższe dni powszednie);
+// przyciski tylko dla dni z kartami; przeszłe dni, „Dziś/Jutro” i domyślny wybór ustawia przeglądarka (strona jest statyczna)
+const DKR = ['Nd', 'Pon', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob'];
+function filtrDni(L, tryb) {
+  const D = [...new Set([].concat(...L.map(k => k.dni.map(d => d.d))))].sort();
+  if (D.length < 2) return '';
+  const et = d => { const w = new Date(d + 'T12:00:00Z').getUTCDay(); return tryb === 'weekend' ? (w === 6 ? 'Sobota' : w === 0 ? 'Niedziela' : DUZE(DNI[w])) : `${DKR[w]} ${dataKr(d)}`; };
+  return `<div class="ok-sort we-f we-dni" id="we-dni" role="group" aria-label="Dzień" data-tryb="${tryb}"><button type="button" data-d="" aria-pressed="true">Wszystkie dni</button>${D.map(d => `<button type="button" data-d="${d}" aria-pressed="false">${et(d)}</button>`).join('')}</div>`;
+}
+// N375: sieci (pole `siec`, np. MK Bowling, Crazy Carts) – w liście województwa pierwszy lokal sieci widać od razu, pozostałe po wyborze miasta
+// albo po kliknięciu „Ta sama promocja także w: …” → {siecInne: {id: [[id, miasto], …]}, siec2: Set(id lokali schowanych)}
+function sieci(L) {
+  const G = {};
+  L.forEach(k => { if (k.siec) (G[k.siec] = G[k.siec] || []).push(k); });
+  const siecInne = {}, siec2 = new Set();
+  Object.values(G).filter(g => g.length > 1).forEach(g => { siecInne[g[0].id] = g.slice(1).map(k => [k.id, k.miasto]); g.slice(1).forEach(k => siec2.add(k.id)); });
+  return { siecInne, siec2 };
+}
 // wybór miasta (N373) – przy ≥ MIASTO_OD kartach i ≥ 2 miastach; nic nie zapisujemy
 function wyborMiasta(L, esc) {
   const M = [...new Set(L.map(k => k.miasto))].sort((a, b) => a.localeCompare(b, 'pl'));
@@ -169,8 +201,8 @@ function wyborMiasta(L, esc) {
 // zmiana zdania „Okazje wybieramy sami. Nie dostajemy prowizji.”). Dziś funkcja zwraca pusty tekst – żadnych płatnych wpisów.
 function wyroznione() { return ''; }
 // lista kart w sekcjach (N373): Najlepsze → Wydarzenia i promocje → Stałe miejsca; pusta sekcja się nie pokazuje
-function listaKart(L, h) {
-  const { esc } = h;
+function listaKart(L, h0) {
+  const h = Object.assign({}, h0, sieci(L)), { esc } = h;
   const sek = SEK.map(([id, n], i) => [id, n, L.filter(k => sekK(k) === i)]).filter(x => x[2].length);
   if (sek.length === 1) return `<ol class="we-l" id="we-l">\n${sek[0][2].map(k => karta(k, h)).join('\n')}\n</ol>`;
   return sek.map(([id, n, K]) => `<section class="we-sek" id="we-s-${id}" aria-labelledby="hws-${id}"><h2 class="we-sh" id="hws-${id}">${esc(n)}</h2><ol class="we-l">\n${K.map(k => karta(k, h)).join('\n')}\n</ol></section>`).join('\n');
@@ -185,7 +217,7 @@ function stronaWoj(s, D, h0) {
   return `<section class="card rk-glowa">${h.okruszki}${zakladki('weekend', h.baza)}
 <h1>${sw ? `Co taniej ${esc(okresW(D.weekend))} w ${esc(wMiejscowniku(n))}?` : `Co taniej w ten weekend w ${esc(wMiejscowniku(n))}?`}</h1>
 <p class="pyt we-d">${D.weekend ? `${sw ? esc(zakresWeekendu(D.weekend)) : `Weekend ${esc(zakresWeekendu(D.weekend))}`}: ${L.length ? `${L.length} ${odmPom(L.length)} za darmo, w promocji albo niedrogo` : 'jeszcze bez sprawdzonych propozycji'}.` : 'Nowe propozycje w każdy czwartek.'}</p>
-${wyborWoj(D, h.baza, s, esc)}${wyborMiasta(L, esc)}${filtry(L)}</section>
+${wyborWoj(D, h.baza, s, esc)}${wyborMiasta(L, esc)}${filtrDni(L, sw ? 'swieta' : 'weekend')}${filtry(L)}</section>
 ${wyroznione(s, D, h)}${L.length ? `<div id="we-lista">${listaKart(L, h)}</div>
 <section class="card" id="we-0f" hidden><p class="pyt">Brak propozycji w tym filtrze – wybierz „Wszystkie”.</p></section>`
     : `<section class="card"><p class="pyt">${sw ? 'Na ten okres' : 'W tym tygodniu'} nie mamy jeszcze sprawdzonych propozycji w ${esc(wMiejscowniku(n))}. Wolimy pokazać dwie dobre niż pięć przypadkowych.</p></section>`}
@@ -210,18 +242,37 @@ ${zglosMiejsce('', h)}
 <section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE_KIEDY(D)}</b></p><p class="pyt rk-st">${esc(NOTA)}</p></section>`;
 }
 
-// skrypt przeglądarki: wybór województwa (zapis TYLKO po wyborze), filtry, karty po weekendzie znikają, „Udostępnij”
+// skrypt przeglądarki: wybór województwa (zapis TYLKO po wyborze), filtry (rodzaj, miasto, N375: dni – bez zapisu), sieci, karty po terminie znikają, „Udostępnij”
+// N375: poprawka – formularz nadpisywał zmienną wyboru miasta (ms), przez co filtr miasta nie działał (teraz msc)
 const JS = `(function(){var K='ile_weekend_woj_v1',s=document.getElementById('we-woj'),dz=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date());
-if(s)s.addEventListener('change',function(){if(!s.value)return;try{localStorage.setItem(K,s.value)}catch(e){}location.href=(s.dataset.baza||'')+'/weekend/'+s.value+'/'});
-var z=document.getElementById('we-zap');if(z){var w='';try{w=localStorage.getItem(K)||''}catch(e){}var o=s&&[].filter.call(s.options,function(x){return x.value===w})[0];if(o){z.innerHTML='';var a=document.createElement('a');a.href=(s.dataset.baza||'')+'/weekend/'+w+'/';a.textContent='Twoje województwo: '+o.textContent.replace(/ \\(\\d+\\)$/,'')+' →';z.appendChild(a);z.hidden=false}}
+var SC=s&&s.dataset.sc||'/weekend/';
+if(s)s.addEventListener('change',function(){if(!s.value)return;try{localStorage.setItem(K,s.value)}catch(e){}location.href=(s.dataset.baza||'')+SC+s.value+'/'});
+var z=document.getElementById('we-zap');if(z){var w='';try{w=localStorage.getItem(K)||''}catch(e){}var o=s&&[].filter.call(s.options,function(x){return x.value===w})[0];if(o){z.innerHTML='';var a=document.createElement('a');a.href=(s.dataset.baza||'')+SC+w+'/';a.textContent='Twoje województwo: '+o.textContent.replace(/ \\(\\d+\\)$/,'')+' →';z.appendChild(a);z.hidden=false}}
 var L=[].slice.call(document.querySelectorAll('.we-k')),n=0;L.forEach(function(k){if(k.dataset.nd<dz)k.hidden=true;else n++});
 var past=document.getElementById('we-past');if(past&&L.length&&!n)past.hidden=false;
-var f=[].slice.call(document.querySelectorAll('#we-f button')),z0=document.getElementById('we-0f'),ms=document.getElementById('we-msc'),fv='';
-function pokaz(){var m=0,mi=ms?ms.value:'';L.forEach(function(k){var d=k.dataset.dla||'',ok=k.dataset.nd>=dz&&(!mi||k.dataset.miasto===mi)&&(!fv||(fv==='darmo'&&k.dataset.rodzaj==='darmo')||(fv==='taniej'&&k.dataset.rodzaj==='taniej')||
+var DN=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];function kr(d){return +d.slice(8,10)+'.'+d.slice(5,7)}
+function nast(d){var x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+1);return x.toISOString().slice(0,10)}
+L.forEach(function(k){if(!k.dataset.tyg)return;var d=(k.dataset.dni||'').split(' ').filter(function(x){return x>=dz})[0],e=k.querySelector('.we-kd');if(!d||!e)return;var t=DN[new Date(d+'T12:00:00Z').getUTCDay()];e.textContent=t.charAt(0).toUpperCase()+t.slice(1)+' '+kr(d)+(k.dataset.g?', '+k.dataset.g:'')+' · co tydzień'});
+var f=[].slice.call(document.querySelectorAll('#we-f button')),z0=document.getElementById('we-0f'),msc=document.getElementById('we-msc'),fv='',dS={},odk={};
+function dAkt(){for(var x in dS)if(dS[x])return true;return false}
+function maD(k){if(!dAkt())return true;var a=(k.dataset.dni||'').split(' ');for(var i=0;i<a.length;i++)if(dS[a[i]]&&a[i]>=dz)return true;return false}
+function pokaz(){var m=0,mi=msc?msc.value:'';L.forEach(function(k){var d=k.dataset.dla||'',ok=k.dataset.nd>=dz&&(!mi||k.dataset.miasto===mi)&&maD(k)&&!(k.dataset.siec2==='1'&&!mi&&!odk[k.dataset.id])&&(!fv||(fv==='darmo'&&k.dataset.rodzaj==='darmo')||(fv==='taniej'&&k.dataset.rodzaj==='taniej')||
  (fv==='dzieci'&&(k.dataset.dzieci==='1'||d==='dzieci'))||(fv==='znajomi'&&(d==='znajomi'||d==='wszyscy')));k.hidden=!ok;if(ok)m++});
- [].forEach.call(document.querySelectorAll('.we-sek'),function(s){s.hidden=!s.querySelector('.we-k:not([hidden])')});if(z0)z0.hidden=m>0}
+ [].forEach.call(document.querySelectorAll('.we-sek'),function(s){s.hidden=!s.querySelector('.we-k:not([hidden])')});if(z0)z0.hidden=m>0||!n}
 f.forEach(function(b){b.addEventListener('click',function(){fv=b.dataset.f;f.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});pokaz()})});
-if(ms)ms.addEventListener('change',pokaz);
+if(msc)msc.addEventListener('change',pokaz);
+[].forEach.call(document.querySelectorAll('[data-pokaz]'),function(a){a.addEventListener('click',function(e){var id=a.dataset.pokaz;odk[id]=1;pokaz();var el=document.getElementById('w-'+id);if(el&&!el.hidden){e.preventDefault();el.scrollIntoView({block:'start'})}})});
+var dn=document.getElementById('we-dni');if(dn){var tr=dn.dataset.tryb,jt=nast(dz),B=[].slice.call(dn.querySelectorAll('button')),sn={},ile=0;
+ var ma=function(d){return L.some(function(k){return k.dataset.nd>=dz&&(' '+k.dataset.dni+' ').indexOf(' '+d+' ')>=0})};
+ B.forEach(function(b){var d=b.dataset.d;if(!d)return;if(d<dz||!ma(d)){b.hidden=true;return}
+  if(tr==='tydzien'){var w=new Date(d+'T12:00:00Z').getUTCDay();if(sn[w]||ile>=5){b.hidden=true;return}sn[w]=1;ile++}
+  if(tr!=='weekend'){if(d===dz)b.textContent='Dziś '+kr(d);else if(d===jt)b.textContent='Jutro '+kr(d)}});
+ var V=B.filter(function(b){return b.dataset.d&&!b.hidden});
+ if(V.length<2)dn.hidden=true;
+ if(tr!=='weekend'&&V.length){var b0=V.filter(function(b){return b.dataset.d===dz})[0]||V[0];dS[b0.dataset.d]=true}
+ var odsw=function(){B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.d?(dS[b.dataset.d]?'true':'false'):(dAkt()?'false':'true'))})};
+ B.forEach(function(b){b.addEventListener('click',function(){var d=b.dataset.d;if(!d)dS={};else dS[d]=!dS[d];odsw();pokaz()})});odsw()}
+pokaz();
 var fw=document.getElementById('fwe');if(fw){var t0=Date.now(),g=function(i){return document.getElementById(i)},ms=g('we-ms'),bt=g('we-bt');
 fw.addEventListener('submit',function(e){e.preventDefault();var d={rodzaj:'miejsce',woj:fw.dataset.woj||'',miasto:g('we-mi').value.trim(),nazwa:g('we-na').value.trim(),link:g('we-ln').value.trim(),opis:g('we-op').value.trim(),strona:location.origin+location.pathname,www:g('we-www').value,ms:Date.now()-t0};
  var zle=!d.miasto?['Wpisz miasto albo gminę.','we-mi']:!d.nazwa?['Wpisz nazwę miejsca.','we-na']:(!d.link&&!d.opis)?['Dodaj link albo krótki opis.','we-op']:null;
@@ -230,12 +281,12 @@ fw.addEventListener('submit',function(e){e.preventDefault();var d={rodzaj:'miejs
  .then(function(j){ms.textContent=j.tekst||(j.ok?'Dzięki! Sprawdzimy to miejsce.':'Nie udało się wysłać.');ms.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)['we-mi','we-na','we-ln','we-op'].forEach(function(i){g(i).value=''});bt.disabled=false})
  .catch(function(){ms.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';ms.className='pmsg zle';bt.disabled=false})})}
 document.querySelectorAll('.we-obr,.we-zap').forEach(function(b){b.addEventListener('click',function(){var k=b.closest('.we-k'),d=(window.ILE_WEEKEND||{})[k.dataset.id];if(!d||!window.ILE_OBRAZ)return;
- var o=window.ILE_OBRAZ.zWeekendu(d),m={msg:k.querySelector('.we-msg'),tekst:'Na weekend:'};if(b.classList.contains('we-zap'))window.ILE_OBRAZ.zapisz(o,m);else window.ILE_OBRAZ.wyslij(o,m)})})})()`;
+ var o=window.ILE_OBRAZ.zWeekendu(d),m={msg:k.querySelector('.we-msg'),tekst:d.sc==='/w-tygodniu/'?'W tygodniu:':'Na weekend:'};if(b.classList.contains('we-zap'))window.ILE_OBRAZ.zapisz(o,m);else window.ILE_OBRAZ.wyslij(o,m)})})})()`;
 
 // dane do obrazka „Udostępnij” (bez liczb użytkownika – tylko to, co na karcie)
-function daneObrazka(L, sw) {
+function daneObrazka(L, sw, sc, dzis) {
   const o = {};
-  L.forEach(k => { o[k.id] = { id: k.id, t: k.t, kk: k.kw === 0 ? '0 zł' : kwota(k.kw).replace('\u00a0', ' '), pod: k.zw != null ? `zamiast ${kwota(k.zw).replace('\u00a0', ' ')}${k.proc ? ` (−${k.proc}%)` : ''}` : (k.pod || ''), rodzaj: RODZAJ[k.rodzaj], gdzie: `${k.miasto} · ${kiedy(k, sw)}`, woj: k.woj }; });
+  L.forEach(k => { o[k.id] = { id: k.id, ...(sc ? { sc } : {}), t: k.t, kk: k.kw === 0 ? '0 zł' : kwota(k.kw).replace('\u00a0', ' '), pod: k.zw != null ? `zamiast ${kwota(k.zw).replace('\u00a0', ' ')}${k.proc ? ` (−${k.proc}%)` : ''}` : (k.pod || ''), rodzaj: RODZAJ[k.rodzaj], gdzie: `${k.miasto} · ${k.tyg ? kiedyTyg(k, dzis) : kiedy(k, sw)}`, woj: k.woj }; });
   return o;
 }
 
@@ -282,4 +333,4 @@ if (require.main === module) {
   process.exit(bl.length ? 1 : 0);
 }
 
-module.exports = { DLA, SEK, okresW, okresNazwa, MIASTA_OD: MIASTO_OD, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };
+module.exports = { filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, DLA, SEK, okresW, okresNazwa, MIASTA_OD: MIASTO_OD, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };
