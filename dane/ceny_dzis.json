@@ -647,7 +647,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-10",
-   "bledy": 20
+   "bledy": 21
   },
   {
    "id": "pb95-lubelskie",
@@ -781,7 +781,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": null,
-   "bledy": 38
+   "bledy": 39
   },
   {
    "id": "pb95-malopolskie",
@@ -826,7 +826,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-14",
-   "bledy": 15
+   "bledy": 16
   },
   {
    "id": "pb95-mazowieckie",
@@ -871,7 +871,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-06",
-   "bledy": 28
+   "bledy": 29
   },
   {
    "id": "pb95-opolskie",
@@ -899,7 +899,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": null,
-   "bledy": 38
+   "bledy": 39
   },
   {
    "id": "pb95-podkarpackie",
@@ -936,7 +936,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-04",
-   "bledy": 32
+   "bledy": 33
   },
   {
    "id": "pb95-podlaskie",
@@ -973,7 +973,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-04",
-   "bledy": 32
+   "bledy": 33
   },
   {
    "id": "pb95-pomorskie",
@@ -1026,7 +1026,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-20",
-   "bledy": 2
+   "bledy": 3
   },
   {
    "id": "pb95-slaskie",
@@ -1099,7 +1099,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-20",
-   "bledy": 2
+   "bledy": 3
   },
   {
    "id": "pb95-swietokrzyskie",
@@ -1241,7 +1241,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-20",
-   "bledy": 2
+   "bledy": 3
   },
   {
    "id": "pb95-wielkopolskie",
@@ -1306,7 +1306,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-19",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "pb95-zachodniopomorskie",
@@ -1387,7 +1387,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-17",
-   "bledy": 8
+   "bledy": 9
   },
   {
    "id": "on-dolnoslaskie",
@@ -1509,7 +1509,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-10",
-   "bledy": 20
+   "bledy": 21
   },
   {
    "id": "on-lubelskie",
@@ -1594,7 +1594,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": null,
-   "bledy": 38
+   "bledy": 39
   },
   {
    "id": "on-lodzkie",
@@ -1627,7 +1627,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-03",
-   "bledy": 34
+   "bledy": 35
   },
   {
    "id": "on-malopolskie",
@@ -1655,7 +1655,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": null,
-   "bledy": 38
+   "bledy": 39
   },
   {
    "id": "on-mazowieckie",
@@ -1700,7 +1700,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-06",
-   "bledy": 28
+   "bledy": 29
   },
   {
    "id": "on-opolskie",
@@ -1728,7 +1728,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": null,
-   "bledy": 38
+   "bledy": 39
   },
   {
    "id": "on-podkarpackie",
@@ -1781,7 +1781,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-09",
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "on-podlaskie",
@@ -1846,7 +1846,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-16",
-   "bledy": 10
+   "bledy": 11
   },
   {
    "id": "on-pomorskie",
@@ -1899,7 +1899,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-20",
-   "bledy": 2
+   "bledy": 3
   },
   {
    "id": "on-slaskie",
@@ -1948,7 +1948,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-18",
-   "bledy": 6
+   "bledy": 7
   },
   {
    "id": "on-swietokrzyskie",
@@ -2029,7 +2029,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-19",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "on-warminsko-mazurskie",
@@ -2139,7 +2139,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-19",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "on-zachodniopomorskie",
@@ -2220,7 +2220,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-17",
-   "bledy": 8
+   "bledy": 9
   },
   {
    "id": "lpg-dolnoslaskie",
@@ -2447,7 +2447,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": null,
-   "bledy": 38
+   "bledy": 39
   },
   {
    "id": "lpg-lodzkie",
@@ -2512,7 +2512,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-15",
-   "bledy": 13
+   "bledy": 14
   },
   {
    "id": "lpg-malopolskie",
@@ -2540,7 +2540,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": null,
-   "bledy": 38
+   "bledy": 39
   },
   {
    "id": "lpg-mazowieckie",
@@ -2597,7 +2597,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-09",
-   "bledy": 22
+   "bledy": 23
   },
   {
    "id": "lpg-opolskie",
@@ -2625,7 +2625,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": null,
-   "bledy": 38
+   "bledy": 39
   },
   {
    "id": "lpg-podkarpackie",
@@ -2662,7 +2662,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-04",
-   "bledy": 32
+   "bledy": 33
   },
   {
    "id": "lpg-podlaskie",
@@ -2690,7 +2690,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": null,
-   "bledy": 38
+   "bledy": 39
   },
   {
    "id": "lpg-pomorskie",
@@ -2743,7 +2743,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-20",
-   "bledy": 2
+   "bledy": 3
   },
   {
    "id": "lpg-slaskie",
@@ -2792,7 +2792,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-18",
-   "bledy": 6
+   "bledy": 7
   },
   {
    "id": "lpg-swietokrzyskie",
@@ -2873,7 +2873,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-19",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "lpg-warminsko-mazurskie",
@@ -2901,7 +2901,7 @@
    "odczyty": [],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": null,
-   "bledy": 38
+   "bledy": 39
   },
   {
    "id": "lpg-wielkopolskie",
@@ -2950,7 +2950,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-19",
-   "bledy": 4
+   "bledy": 5
   },
   {
    "id": "lpg-zachodniopomorskie",
@@ -3031,7 +3031,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-17",
-   "bledy": 8
+   "bledy": 9
   },
   {
    "id": "play-s",
@@ -3605,7 +3605,7 @@
    ],
    "ostatnia_proba": "2026-12-21",
    "ostatni_ok": "2026-12-21",
-   "bledy": 0
+   "bledy": 1
   },
   {
    "id": "redbull",
@@ -12995,7 +12995,7 @@
   },
   {
    "id": "ogorki",
-   "nazwa": "Ogórki krótkie 2-4 szt. (480g-720g) FRISCO FRESH (Frisco.pl)",
+   "nazwa": "Ogórki gruntowe (480g-720g) FRISCO FRESH (Frisco.pl)",
    "krotko": "Ogórki",
    "r": "mn",
    "ik": "salad",
@@ -13008,32 +13008,13 @@
    },
    "co": "codziennie",
    "url": "https://www.frisco.pl",
-   "odczyty": [
-    [
-     "2026-12-19",
-     10.99
-    ],
-    [
-     "2026-12-20",
-     10.99
-    ],
-    [
-     "2026-12-21",
-     10.99
-    ]
-   ],
-   "ostatnia_proba": "2026-12-21",
-   "ostatni_ok": "2026-12-21",
-   "bledy": 1,
+   "odczyty": [],
+   "ostatnia_proba": null,
+   "ostatni_ok": null,
+   "bledy": 0,
    "fr": [
-    "95329"
-   ],
-   "opak": {
-    "ilosc": 0.6,
-    "j": "kg",
-    "cena_za": 18.32,
-    "j_za": "zł/kg"
-   }
+    "4001"
+   ]
   },
   {
    "id": "papryka",

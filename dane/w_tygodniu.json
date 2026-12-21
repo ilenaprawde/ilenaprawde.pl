@@ -10,6 +10,1787 @@
   "nazwa": "Na święta i Nowy Rok"
  },
  "wydanie": "2026-12-21",
- "karty": [],
+ "karty": [
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 800,
+   "proc": 40,
+   "id": "lasertag-nyska-wroclaw-happy-hours-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Wrocław",
+   "t": "Laser Tag Nyska Wrocław: arena na 2 h 40% taniej w południe",
+   "org": "Laser Tag Nyska",
+   "url": "https://lasertagnyska.pl/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "12:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "12:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "12:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "12:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-14",
+     "od": "12:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "12:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "12:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-20",
+     "od": "12:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 480,
+   "pod": "za wejście 2-godzinne dla grupy do 18 osób zamiast 800 zł",
+   "osz": 320,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik Laser Tag Nyska: wejście 2-godzinne pon.–czw. 800 zł, HAPPY HOURS −40% w godz. 12:00–15:00; 800 zł − 40% = 480 zł (wyliczenie Ile Naprawdę); grupa do 18 osób",
+   "war": "wynajem areny na 2 godziny dla grupy do 18 osób; przed grą kaucja zwrotna 200 zł; podczas imprez integracyjnych inne ceny; rezerwacja przez formularz albo telefon",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Laser tag dla ekipy we Wrocławiu. Od poniedziałku do czwartku w południe dwie godziny na arenie o 40% taniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "ul. Nyska 61A",
+   "tyg": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-jelenia-gora-nowy-rynek-tani-wtorek-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Jelenia Góra",
+   "t": "Crazy Carts Nowy Rynek: Tani Wtorek – 10 min jazdy za 25 zł",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/jelenia-gora-nowy-rynek",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "10:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts Nowy Rynek: jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-walbrzych-galeria-victoria-tani-wtorek-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Wałbrzych",
+   "t": "Crazy Carts Galeria Victoria: Tani Wtorek – 10 min jazdy za 25 zł",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/walbrzych-galeria-victoria",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "10:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts Galeria Victoria: jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-wroclaw-auchan-bielany-tani-wtorek-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Kobierzyce",
+   "t": "Crazy Carts Auchan Bielany (Bielany Wrocławskie): Tani Wtorek – 10 min",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/wroclaw-auchan-bielany",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "09:30",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "09:30",
+     "do": "21:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts Auchan Bielany (Bielany Wrocławskie): jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "znajomi",
+   "sek": 2,
+   "zw": 89,
+   "proc": 22,
+   "id": "mkbowling-torun-tani-poniedzialek-tydzien",
+   "woj": "kujawsko-pomorskie",
+   "wojN": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "t": "MK Bowling Toruń: Tani Poniedziałek na kręglach",
+   "org": "MK Bowling",
+   "url": "https://www.mkbowling.pl/torun/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "12:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "12:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 69,
+   "pod": "za tor na godzinę (dla 4 osób; na torze do 6) zamiast 89 zł",
+   "osz": 20,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik MK Bowling Toruń: poniedziałek 69 zł za tor na godzinę (Tani Poniedziałek), cena regularna 89 zł (w nawiasie w cenniku); na torze do 6 osób; różnica 20 zł – przy 4 osobach 5.0 zł mniej na osobę",
+   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
+   "rez": "online na stronie MK Bowling albo telefonicznie",
+   "dzieci": false,
+   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ],
+   "siec": "mk-bowling"
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 129,
+   "proc": 31,
+   "id": "grakula-lodz-poniedzialek-tydzien",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Łódź",
+   "t": "Grakula Łódź: kręgle w poniedziałek po 89 zł za tor",
+   "org": "Kręgielnia Grakula",
+   "url": "https://grakula.pl/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "16:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "16:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 89,
+   "pod": "za tor na godzinę 16–22 (dla 8 osób; na torze do 9) zamiast 129 zł",
+   "osz": 40,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik Grakuli (sala główna): poniedziałek 16–22 – 89 zł za tor na godzinę (promocja poniedziałkowa); ten sam tor wt–czw 16–22 – 129 zł; różnica 40 zł – przy 8 osobach 5 zł mniej na osobę",
+   "war": "promocja nie łączy się z innymi i nie dotyczy sali VIP; o promocji powiedz przed zakupem; rezerwacja zalecana",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Kręgle w Manufakturze. W poniedziałek tor na godzinę kosztuje mniej niż od wtorku do czwartku.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-lodz-nowa-sukcesja-tani-wtorek-tydzien",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Łódź",
+   "t": "Crazy Carts Nowa Sukcesja: Tani Wtorek – 10 min jazdy za 25 zł",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/lodz-nowa-sukcesja",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "13:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts Nowa Sukcesja: jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-lublin-vivo-tani-wtorek-tydzien",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Lublin",
+   "t": "Crazy Carts Vivo!: Tani Wtorek – 10 min jazdy za 25 zł",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/lublin-vivo",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "11:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "11:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts Vivo!: jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 26,
+   "proc": 26,
+   "id": "kino-bajka-lublin-tani-poniedzialek",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Lublin",
+   "t": "Kino Bajka: Tani poniedziałek – każdy seans za 19 zł",
+   "org": "Kino Bajka",
+   "url": "https://kinobajka.pl/cennik/",
+   "kat": "kino",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-18",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 19,
+   "pod": "za osobę zamiast 26 zł",
+   "osz": 7,
+   "za": "osoba",
+   "co": 19,
+   "cr": null,
+   "podstawa": "cennik Kina Bajka: bilet normalny 26 zł; Tani poniedziałek – każdy seans repertuarowy 19 zł",
+   "war": "każdy seans repertuarowy w poniedziałek (bez pokazów specjalnych); godziny seansów w repertuarze kina",
+   "rez": "bilety w kasie i online na kinobajka.pl",
+   "dzieci": false,
+   "opis": "Kameralne kino w Lublinie. W poniedziałek bilet na każdy seans z repertuaru taniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "każdy seans",
+   "tyg": [
+    1
+   ],
+   "rep": "https://kinobajka.pl/repertuar/"
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 45,
+   "proc": 44,
+   "id": "spincity-warszawa-bilardowy-wtorek-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Spin City Warszawa: Bilardowe Wtorki – stół za 25 zł",
+   "org": "Spin City",
+   "url": "https://spincity.pl/atrakcje/bilard/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "10:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-19",
+     "od": "10:00",
+     "do": ""
+    }
+   ],
+   "kw": 25,
+   "pod": "za stół na godzinę (2 pierwsze godziny) zamiast 45 zł",
+   "osz": 20,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik bilarda Spin City: w inne dni 1 godz. 45 zł; we wtorek 1. i 2. godzina po 25 zł, trzecia i kolejne 45 zł",
+   "war": "cena promocyjna tylko na 2 pierwsze godziny; czynne pon.–czw. 10:00–00:00; strona klubu ma bramkę 18+ – osoby niepełnoletnie niech zapytają klub",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Bilard na Bemowie. We wtorek pierwsze dwie godziny gry przy stole są dużo tańsze.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "ul. Powstańców Śląskich 126A (Bemowo)",
+   "tyg": [
+    2
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 55,
+   "proc": 36,
+   "id": "galla-warszawa-wieczorny-relaks-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Galla Klub & Sauna: „Wieczorny Relaks” po 20:00 za 35 zł",
+   "org": "Galla Klub & Sauna",
+   "url": "https://saunagalla.pl/cennik",
+   "kat": "spa",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "20:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-08",
+     "od": "20:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-11",
+     "od": "20:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-12",
+     "od": "20:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-13",
+     "od": "20:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-14",
+     "od": "20:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-15",
+     "od": "20:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-18",
+     "od": "20:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-19",
+     "od": "20:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-20",
+     "od": "20:00",
+     "do": ""
+    }
+   ],
+   "kw": 35,
+   "pod": "za osobę zamiast 55 zł",
+   "osz": 20,
+   "za": "osoba",
+   "co": 35,
+   "cr": null,
+   "podstawa": "cennik Galli: wstęp jednorazowy pon.–pt. 55 zł (weekendy i święta 60 zł); oferta „Wieczorny Relaks” – wstęp jednorazowy po 20:00 dla wszystkich 35 zł; porównanie do niższej ceny (55 zł)",
+   "war": "od poniedziałku do piątku sauna tylko dla mężczyzn (koedukacyjna w niedziele); tylko dla pełnoletnich; ręcznik i klapki w cenie; godziny zimowe sprawdź przed wyjściem",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Sauna w centrum Warszawy. Wejście po 20:00 tańsze, czas pobytu bez limitu. Niedziela koedukacyjna, inne dni męskie.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "ul. Ptasia 2 (wejście od ul. Przechodniej)",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 120,
+   "proc": 33,
+   "id": "mkbowling-warszawa-tani-poniedzialek-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "MK Bowling Warszawa: Tani Poniedziałek na kręglach",
+   "org": "MK Bowling",
+   "url": "https://www.mkbowling.pl/warszawa/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "17:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "17:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 80,
+   "pod": "za tor na godzinę po 17:00, do 6 osób zamiast 120 zł",
+   "osz": 40,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik MK Bowling Warszawa: poniedziałek po 17:00 80 zł za tor na godzinę (Tani Poniedziałek), cena regularna 120 zł (w nawiasie w cenniku); na torze do 6 osób",
+   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
+   "rez": "online na stronie MK Bowling albo telefonicznie",
+   "dzieci": false,
+   "opis": "Tor do kręgli na godzinę w poniedziałek wieczorem taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ],
+   "siec": "mk-bowling"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 0,
+   "zw": 26,
+   "proc": 30,
+   "id": "kinoteka-warszawa-filmowy-poniedzialek",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Kinoteka: Filmowe Poniedziałki – każdy seans za 18 zł",
+   "org": "Kinoteka",
+   "url": "https://kinoteka.pl/o-nas/cennik/",
+   "kat": "kino",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-18",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę zamiast 26 zł",
+   "osz": 8,
+   "za": "osoba",
+   "co": 18,
+   "cr": null,
+   "podstawa": "cennik Kinoteki: bilet normalny we wtorek i czwartek 26 zł, Filmowy poniedziałek 18 zł (tabela cen); przy zakupie online opłata 1,50 zł",
+   "war": "wszystkie seanse poza wydarzeniami specjalnymi i festiwalami; online doliczana opłata 1,50 zł; godziny seansów w repertuarze",
+   "rez": "kasa kina albo bilety.kinoteka.pl",
+   "dzieci": false,
+   "opis": "Kino w Pałacu Kultury i Nauki. W poniedziałek bilet na każdy zwykły seans taniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "każdy seans",
+   "tyg": [
+    1
+   ],
+   "rep": "https://kinoteka.pl/repertuar/"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-warszawa-reduta-tani-wtorek-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Crazy Carts Reduta: Tani Wtorek – 10 min jazdy za 25 zł",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/warszawa-reduta",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "11:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "11:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts Reduta: jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 26,
+   "proc": 26,
+   "id": "kinoteka-warszawa-filmowa-sroda",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Kinoteka: Filmowe Środy – każdy seans za 19 zł",
+   "org": "Kinoteka",
+   "url": "https://kinoteka.pl/o-nas/cennik/",
+   "kat": "kino",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-13",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-20",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 19,
+   "pod": "za osobę zamiast 26 zł",
+   "osz": 7,
+   "za": "osoba",
+   "co": 19,
+   "cr": null,
+   "podstawa": "cennik Kinoteki: bilet normalny we wtorek i czwartek 26 zł, Filmowa środa 19 zł (tabela cen); przy zakupie online opłata 1,50 zł",
+   "war": "wszystkie seanse poza wydarzeniami specjalnymi i festiwalami; online doliczana opłata 1,50 zł; godziny seansów w repertuarze",
+   "rez": "kasa kina albo bilety.kinoteka.pl",
+   "dzieci": false,
+   "opis": "Kino w Pałacu Kultury i Nauki. W środę bilet na każdy zwykły seans taniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "każdy seans",
+   "tyg": [
+    3
+   ],
+   "rep": "https://kinoteka.pl/repertuar/"
+  },
+  {
+   "dla": "znajomi",
+   "sek": 2,
+   "zw": 90,
+   "proc": 22,
+   "id": "galaktyka-rzeszow-pon-wt-tydzien",
+   "woj": "podkarpackie",
+   "wojN": "podkarpackie",
+   "miasto": "Rzeszów",
+   "t": "Galaktyka Rzeszów: kręgle po 70 zł za godzinę (pon.–wt.)",
+   "org": "Kręgielnia Galaktyka",
+   "url": "https://galaktyka.rzeszow.pl/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "18:00",
+     "do": "23:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "18:00",
+     "do": "23:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "18:00",
+     "do": "23:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "18:00",
+     "do": "23:00"
+    }
+   ],
+   "kw": 70,
+   "pod": "za tor na godzinę od 18:00, przy zakupie 2 godzin (dla 4 osób; na torze do 7) zamiast 90 zł",
+   "osz": 20,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik Galaktyki: poniedziałek–wtorek od 18:00 – 90 zł za tor na godzinę; promocja pon.–wt.: 70 zł za godzinę przy zakupie 2 godzin naraz (140 zł zamiast 180 zł); przy 4 osobach 5 zł mniej na osobę za godzinę",
+   "war": "trzeba kupić od razu 2 godziny; tylko klienci indywidualni, promocje się nie łączą; obuwie gratis; czynne pon.–śr. 15:00–23:00",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Kręgielnia w Rzeszowie. W poniedziałek i wtorek wieczorem godzina gry jest tańsza, gdy bierzecie dwie godziny.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 89,
+   "proc": 33,
+   "id": "mkbowling-gdansk-tani-poniedzialek-tydzien",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Gdańsk",
+   "t": "MK Bowling Gdańsk: Tani Poniedziałek na kręglach",
+   "org": "MK Bowling",
+   "url": "https://www.mkbowling.pl/gdansk/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "12:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "12:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 59,
+   "pod": "za tor na godzinę, do 6 osób zamiast 89 zł",
+   "osz": 30,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik MK Bowling Gdańsk: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 89 zł (w nawiasie w cenniku); na torze do 6 osób",
+   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
+   "rez": "online na stronie MK Bowling albo telefonicznie",
+   "dzieci": false,
+   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ],
+   "siec": "mk-bowling"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-gdansk-ch-osowa-tani-wtorek-tydzien",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Gdańsk",
+   "t": "Crazy Carts C.H. Osowa: Tani Wtorek – 10 min jazdy za 25 zł",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/gdansk-ch-osowa",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "12:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "12:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts C.H. Osowa: jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 60,
+   "proc": 50,
+   "id": "pinkbowling-ruda-sroda-bilard-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Ruda Śląska",
+   "t": "Pink Bowling Ruda Śląska: bilard w środę, druga godzina gratis",
+   "org": "Pink Bowling Ruda Śląska",
+   "url": "https://pinkbowling.pl/ruda/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-13",
+     "od": "16:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-20",
+     "od": "16:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 30,
+   "pod": "za 2 godziny przy stole po 16:00 zamiast 60 zł",
+   "osz": 30,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "strona Pink Bowling: w środę przy zakupie min. 1 h gry w bilard druga godzina gratis (do 22:00); cennik bilarda pon.–czw. po 16:00 – 30 zł za godzinę; 2 h za 30 zł zamiast 60 zł (wyliczenie Ile Naprawdę); przy 4 osobach przy stole 7,50 zł mniej na osobę",
+   "war": "kup minimum 1 godzinę – druga gratis; promocja w środy do 22:00; nie dotyczy grup zorganizowanych",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Bilard w Ruda Śląska Plaza. W środę płacisz za godzinę, a grasz dwie.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "CH Ruda Śląska Plaza, ul. 1 Maja 310",
+   "tyg": [
+    3
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 100,
+   "proc": 40,
+   "id": "pinkbowling-ruda-wtorek-kregle-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Ruda Śląska",
+   "t": "Pink Bowling Ruda Śląska: kręgle we wtorek 40% taniej",
+   "org": "Pink Bowling Ruda Śląska",
+   "url": "https://pinkbowling.pl/ruda/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "16:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "16:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 60,
+   "pod": "za tor na godzinę po 16:00 (do 8 osób) zamiast 100 zł",
+   "osz": 40,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "strona Pink Bowling: we wtorek 40% zniżki przy zakupie min. 1 h gry w kręgle (do 22:00); cennik pon.–czw. po 16:00 – 100 zł za tor na godzinę; 100 zł − 40% = 60 zł (wyliczenie Ile Naprawdę); tor dla grupy do 8 osób – 5 zł mniej na osobę",
+   "war": "minimum 1 godzina gry; promocja do 22:00, dla klientów indywidualnych; przed 16:00 tor kosztuje 85 zł, po zniżce 51 zł",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Kręgle w Ruda Śląska Plaza. We wtorek godzina na torze jest o 40% tańsza.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "CH Ruda Śląska Plaza, ul. 1 Maja 310",
+   "tyg": [
+    2
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 109,
+   "proc": 35,
+   "id": "mkbowling-katowice-tani-poniedzialek-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Katowice",
+   "t": "MK Bowling Katowice: Tani Poniedziałek na kręglach",
+   "org": "MK Bowling",
+   "url": "https://www.mkbowling.pl/katowice/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "17:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "17:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 70,
+   "pod": "za tor na godzinę po 17:00, do 6 osób zamiast 109 zł",
+   "osz": 39,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik MK Bowling Katowice: poniedziałek po 17:00 70 zł za tor na godzinę (Tani Poniedziałek), cena regularna 109 zł (w nawiasie w cenniku); na torze do 6 osób",
+   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
+   "rez": "online na stronie MK Bowling albo telefonicznie",
+   "dzieci": false,
+   "opis": "Tor do kręgli na godzinę w poniedziałek wieczorem taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ],
+   "siec": "mk-bowling"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-bytom-m1-tani-wtorek-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Bytom",
+   "t": "Crazy Carts M1: Tani Wtorek – 10 min jazdy za 25 zł",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/bytom-m1",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "13:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts M1: jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-zory-auchan-zory-tani-wtorek-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Żory",
+   "t": "Crazy Carts Auchan Żory: Tani Wtorek – 10 min jazdy za 25 zł",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/zory-auchan-zory",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "11:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "11:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts Auchan Żory: jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "zw": 25,
+   "proc": 20,
+   "id": "kraina-alicji-katowice-happy-hours-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Katowice",
+   "t": "Kraina Alicji Katowice: Happy Hours w sali zabaw",
+   "org": "Kraina Alicji – Sala Zabaw",
+   "url": "https://www.kraina-alicji.pl/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "12:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "12:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "12:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "12:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "12:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-14",
+     "od": "12:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-15",
+     "od": "12:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "12:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "12:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-20",
+     "od": "12:00",
+     "do": "14:00"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę zamiast 25 zł",
+   "osz": 5,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "cennik Krainy Alicji: bilet 1 godzina (pon.–pt.) 25 zł; Happy Hours 12:00–14:00 (pon.–pt.) 20 zł za 1 godzinę",
+   "war": "tylko od poniedziałku do piątku 12:00–14:00, bilet na 1 godzinę",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Sala zabaw dla dzieci. W południe w dni powszednie godzina zabawy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "ul. Zawiszy Czarnego 7a",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 89,
+   "proc": 33,
+   "id": "mkbowling-kielce-tani-poniedzialek-tydzien",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "MK Bowling Kielce: Tani Poniedziałek na kręglach",
+   "org": "MK Bowling",
+   "url": "https://www.mkbowling.pl/kielce/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "10:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-18",
+     "od": "10:00",
+     "do": ""
+    }
+   ],
+   "kw": 59,
+   "pod": "za tor na godzinę, do 6 osób zamiast 89 zł",
+   "osz": 30,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik MK Bowling Kielce: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 89 zł (w nawiasie w cenniku); na torze do 6 osób",
+   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
+   "rez": "online na stronie MK Bowling albo telefonicznie",
+   "dzieci": false,
+   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ],
+   "siec": "mk-bowling"
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 125,
+   "proc": 32,
+   "id": "olsztyn-bowling-tor-w-dzien-tydzien",
+   "woj": "warminsko-mazurskie",
+   "wojN": "warmińsko-mazurskie",
+   "miasto": "Olsztyn",
+   "t": "Kręgle w dzień: tor na godzinę taniej",
+   "org": "Olsztyńskie Centrum Bowlingu",
+   "url": "http://www.bowling.olsztyn.pl/mobile/cennik",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "12:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "12:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "12:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "12:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-14",
+     "od": "12:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "12:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "12:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-20",
+     "od": "12:00",
+     "do": "16:00"
+    }
+   ],
+   "kw": 85,
+   "pod": "za tor na godzinę, do 6 osób zamiast 125 zł",
+   "osz": 40,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik kręgielni: pon.–czw. 12:00–16:00 – 85 zł za tor na godzinę; ten sam tor pon.–czw. 22:00–24:00 – 125 zł; na torze max 6 osób",
+   "war": "obuwie 3 zł od pary; rezerwacja telefoniczna od 12:00",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Ekipa do sześciu osób na jednym torze. W dzień, od poniedziałku do czwartku, godzina kosztuje mniej niż wieczorem.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 129,
+   "proc": 38,
+   "id": "mkbowling-poznan-tani-poniedzialek-tydzien",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Poznań",
+   "t": "MK Bowling Poznań: Tani Poniedziałek na kręglach",
+   "org": "MK Bowling",
+   "url": "https://www.mkbowling.pl/poznan/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "17:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "17:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 79,
+   "pod": "za tor na godzinę po 17:00, do 6 osób zamiast 129 zł",
+   "osz": 50,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik MK Bowling Poznań: poniedziałek po 17:00 79 zł za tor na godzinę (Tani Poniedziałek), cena regularna 129 zł (w nawiasie w cenniku); na torze do 6 osób",
+   "war": "obowiązkowe wypożyczenie obuwia 5 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
+   "rez": "online na stronie MK Bowling albo telefonicznie",
+   "dzieci": false,
+   "opis": "Tor do kręgli na godzinę w poniedziałek wieczorem taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ],
+   "siec": "mk-bowling"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 0,
+   "zw": 24,
+   "proc": 33,
+   "id": "poznan-lodowisko-malta-dni-powszednie-tydzien",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Poznań",
+   "t": "Lodowisko Malta – tańsze ślizgawki w dzień",
+   "org": "Poznańskie Ośrodki Sportu i Rekreacji (POSiR)",
+   "url": "https://posir.poznan.pl/aktualnosci/zapraszamy-na-sezonowe-lodowiska-w-poznaniu",
+   "kat": "lodowisko",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "08:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "08:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "08:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "08:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "08:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-14",
+     "od": "08:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-15",
+     "od": "08:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "08:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "08:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-20",
+     "od": "08:00",
+     "do": "15:30"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę zamiast 24 zł",
+   "osz": 8,
+   "za": "osoba",
+   "co": 16,
+   "cr": null,
+   "podstawa": "bilet normalny 60 minut: dni powszednie do 15:30 – 16 zł; po 15:30 oraz w soboty, niedziele i święta – 24 zł (ten sam obiekt)",
+   "war": "tylko pon.–pt. do 15:30 (bez świąt); łyżwy z wypożyczalni dodatkowo; bilet ulgowy 11 zł zamiast 19 zł",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Ślizgawka nad Maltą. Od poniedziałku do piątku do 15:30 bilet jest tańszy niż wieczorem i w weekend.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 89,
+   "proc": 33,
+   "id": "mkbowling-pila-tani-poniedzialek-tydzien",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Piła",
+   "t": "MK Bowling Piła: Tani Poniedziałek na kręglach",
+   "org": "MK Bowling",
+   "url": "https://www.mkbowling.pl/pila/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "12:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "12:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 59,
+   "pod": "za tor na godzinę, do 6 osób zamiast 89 zł",
+   "osz": 30,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik MK Bowling Piła: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 89 zł (w nawiasie w cenniku); na torze do 6 osób",
+   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
+   "rez": "online na stronie MK Bowling albo telefonicznie",
+   "dzieci": false,
+   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ],
+   "siec": "mk-bowling"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-kalisz-tecza-tani-wtorek-tydzien",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Kalisz",
+   "t": "Crazy Carts Tęcza: Tani Wtorek – 10 min jazdy za 25 zł",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/kalisz-tecza",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "14:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "14:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts Tęcza: jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-pila-galeria-kasztanowa-tani-wtorek-tydzien",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Piła",
+   "t": "Crazy Carts Galeria Kasztanowa: Tani Wtorek – 10 min jazdy za 25 zł",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/pila-galeria-kasztanowa",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "11:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "11:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts Galeria Kasztanowa: jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 34.99,
+   "proc": 28,
+   "id": "crazycarts-poznan-panorama-tani-wtorek-tydzien",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Poznań",
+   "t": "Crazy Carts Panorama: Tani Wtorek – 10 min jazdy za 25 zł",
+   "org": "Crazy Carts",
+   "url": "https://crazycarts.pl/pl/lokalizacje/poznan-panorama",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "13:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-19",
+     "od": "13:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 34,99 zł",
+   "osz": 9.99,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "strona toru Crazy Carts Panorama: jazda 10 minut 34,99 zł online (39,99 zł na miejscu); w każdy wtorek 10 minut jazdy 25 zł; porównanie do tańszej ceny online",
+   "war": "tylko z rezerwacją online (najpóźniej 3 godziny wcześniej, przedpłata); dzieci od 4 lat, jeśli sięgają stopą pedałów; kierowca do 90 kg",
+   "rez": "online na crazycarts.pl",
+   "dzieci": true,
+   "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ],
+   "siec": "crazy-carts"
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 99,
+   "proc": 40,
+   "id": "mkbowling-szczecin-galaxy-tani-poniedzialek-tydzien",
+   "woj": "zachodniopomorskie",
+   "wojN": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "t": "MK Bowling Szczecin Galaxy: Tani Poniedziałek na kręglach",
+   "org": "MK Bowling",
+   "url": "https://www.mkbowling.pl/szczecin/galaxy/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "10:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "10:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 59,
+   "pod": "za tor na godzinę, do 6 osób zamiast 99 zł",
+   "osz": 40,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik MK Bowling Szczecin Galaxy: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 99 zł (w nawiasie w cenniku); na torze do 6 osób",
+   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą; tylko przy rezerwacji online",
+   "rez": "online na stronie MK Bowling albo telefonicznie",
+   "dzieci": false,
+   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ],
+   "siec": "mk-bowling"
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 99,
+   "proc": 40,
+   "id": "mkbowling-szczecin-hit-2-fit-tani-poniedzialek-tydzien",
+   "woj": "zachodniopomorskie",
+   "wojN": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "t": "MK Bowling Szczecin Hit2Fit: Tani Poniedziałek na kręglach",
+   "org": "MK Bowling",
+   "url": "https://www.mkbowling.pl/szczecin/hit-2-fit/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "15:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "15:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 59,
+   "pod": "za tor na godzinę, do 6 osób zamiast 99 zł",
+   "osz": 40,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik MK Bowling Szczecin Hit2Fit: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 99 zł (w nawiasie w cenniku); na torze do 6 osób",
+   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
+   "rez": "online na stronie MK Bowling albo telefonicznie",
+   "dzieci": false,
+   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ],
+   "siec": "mk-bowling"
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 89,
+   "proc": 33,
+   "id": "mkbowling-koszalin-tani-poniedzialek-tydzien",
+   "woj": "zachodniopomorskie",
+   "wojN": "zachodniopomorskie",
+   "miasto": "Koszalin",
+   "t": "MK Bowling Koszalin: Tani Poniedziałek na kręglach",
+   "org": "MK Bowling",
+   "url": "https://www.mkbowling.pl/koszalin/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "12:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-18",
+     "od": "12:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 59,
+   "pod": "za tor na godzinę, do 6 osób zamiast 89 zł",
+   "osz": 30,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik MK Bowling Koszalin: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 89 zł (w nawiasie w cenniku); na torze do 6 osób",
+   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
+   "rez": "online na stronie MK Bowling albo telefonicznie",
+   "dzieci": false,
+   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
+   "zrd": "2026-12-21",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ],
+   "siec": "mk-bowling"
+  }
+ ],
  "aktualizacja": "2026-12-21"
 }
