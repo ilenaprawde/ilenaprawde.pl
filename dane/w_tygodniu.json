@@ -1,0 +1,15 @@
+{
+ "_info": "N375: „W tygodniu” – dane strony (/w-tygodniu/, /w-tygodniu/<woj>/). Zapisuje automat fabryki (silnik/tydzien.py) – ręcznie nie edytuj.",
+ "okres": {
+  "od": "2027-01-07",
+  "do": "2027-01-20"
+ },
+ "przerwa": {
+  "od": "2026-12-26",
+  "do": "2027-01-06",
+  "nazwa": "Na święta i Nowy Rok"
+ },
+ "wydanie": "2026-12-21",
+ "karty": [],
+ "aktualizacja": "2026-12-21"
+}
