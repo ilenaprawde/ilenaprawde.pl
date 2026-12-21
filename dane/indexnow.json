@@ -1,7 +1,7 @@
 {
  "data": "2026-12-21",
- "commit": "33ed2e82bef996bd344f2832e0c34fb63eb3478a",
- "wyslano": 0,
- "wynik": "nic do zgłoszenia",
+ "commit": "a8700dd60a8a594caaf4062e423f64669c465417",
+ "wyslano": 12,
+ "wynik": "HTTP 200",
  "bledy_z_rzedu": 0
 }
