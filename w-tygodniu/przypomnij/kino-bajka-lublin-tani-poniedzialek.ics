@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kino-bajka-lublin-tani-poniedzialek@ilenaprawde.pl
+DTSTAMP:20261221T050000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Kino Bajka: Tani poniedziałek – każdy seans za 19 zł
+LOCATION:Lublin
+DESCRIPTION:19 zł za osobę zamiast 26 zł. Kameralne kino w Lublinie. W
+  poniedziałek bilet na każdy seans z repertuaru taniej. Warunki: każd
+ y seans repertuarowy w poniedziałek (bez pokazów specjalnych)\; godzin
+ y seansów w repertuarze kina Godziny i ewentualne zamknięcia sprawdź 
+ przed wyjściem. Sprawdź u organizatora: https://kinobajka.pl/cennik/
+URL:https://kinobajka.pl/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino Bajka: Tani poniedziałek – każdy seans za 19 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

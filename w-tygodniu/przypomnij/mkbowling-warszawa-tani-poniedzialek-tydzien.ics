@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mkbowling-warszawa-tani-poniedzialek-tydzien@ilenaprawde.pl
+DTSTAMP:20261221T050000Z
+DTSTART;TZID=Europe/Warsaw:20270111T170000
+DTEND;TZID=Europe/Warsaw:20270111T220000
+SUMMARY:MK Bowling Warszawa: Tani Poniedziałek na kręglach
+LOCATION:Warszawa
+DESCRIPTION:80 zł za tor na godzinę po 17:00\, do 6 osób zamiast 120 z
+ ł. Tor do kręgli na godzinę w poniedziałek wieczorem taniej niż zwy
+ kle. Ekipa do sześciu osób na jednym torze. Warunki: obowiązkowe wypo
+ życzenie obuwia 4 zł za parę (osobno)\; tylko klienci indywidualni\; 
+ promocje się nie łączą Sprawdź u organizatora: https://www.mkbowlin
+ g.pl/warszawa/cennik/
+URL:https://www.mkbowling.pl/warszawa/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:MK Bowling Warszawa: Tani Poniedziałek na kręglach
+END:VALARM
+END:VEVENT
+END:VCALENDAR

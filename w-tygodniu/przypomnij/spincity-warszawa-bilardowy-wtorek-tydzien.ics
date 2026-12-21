@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:spincity-warszawa-bilardowy-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261221T050000Z
+DTSTART;TZID=Europe/Warsaw:20270112T100000
+DTEND;TZID=Europe/Warsaw:20270112T120000
+SUMMARY:Spin City Warszawa: Bilardowe Wtorki – stół za 25 zł
+LOCATION:Warszawa
+DESCRIPTION:25 zł za stół na godzinę (2 pierwsze godziny) zamiast 45 
+ zł. Bilard na Bemowie. We wtorek pierwsze dwie godziny gry przy stole s
+ ą dużo tańsze. Warunki: cena promocyjna tylko na 2 pierwsze godziny\;
+  czynne pon.–czw. 10:00–00:00\; strona klubu ma bramkę 18+ – osob
+ y niepełnoletnie niech zapytają klub Sprawdź u organizatora: https://
+ spincity.pl/atrakcje/bilard/
+URL:https://spincity.pl/atrakcje/bilard/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Spin City Warszawa: Bilardowe Wtorki – stół za 25 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

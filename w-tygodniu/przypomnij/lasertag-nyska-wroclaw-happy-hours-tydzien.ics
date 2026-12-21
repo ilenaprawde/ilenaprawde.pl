@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lasertag-nyska-wroclaw-happy-hours-tydzien@ilenaprawde.pl
+DTSTAMP:20261221T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T120000
+DTEND;TZID=Europe/Warsaw:20270107T150000
+SUMMARY:Laser Tag Nyska Wrocław: arena na 2 h 40% taniej w południe
+LOCATION:Wrocław
+DESCRIPTION:480 zł za wejście 2-godzinne dla grupy do 18 osób zamiast 
+ 800 zł. Laser tag dla ekipy we Wrocławiu. Od poniedziałku do czwartku
+  w południe dwie godziny na arenie o 40% taniej. Warunki: wynajem areny
+  na 2 godziny dla grupy do 18 osób\; przed grą kaucja zwrotna 200 zł\
+ ; podczas imprez integracyjnych inne ceny\; rezerwacja przez formularz a
+ lbo telefon Sprawdź u organizatora: https://lasertagnyska.pl/cennik/
+URL:https://lasertagnyska.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Laser Tag Nyska Wrocław: arena na 2 h 40% taniej w południe
+END:VALARM
+END:VEVENT
+END:VCALENDAR

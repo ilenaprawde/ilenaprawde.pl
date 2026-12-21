@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kraina-alicji-katowice-happy-hours-tydzien@ilenaprawde.pl
+DTSTAMP:20261221T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T120000
+DTEND;TZID=Europe/Warsaw:20270107T140000
+SUMMARY:Kraina Alicji Katowice: Happy Hours w sali zabaw
+LOCATION:Katowice
+DESCRIPTION:20 zł za osobę zamiast 25 zł. Sala zabaw dla dzieci. W po
+ łudnie w dni powszednie godzina zabawy kosztuje mniej. Warunki: tylko o
+ d poniedziałku do piątku 12:00–14:00\, bilet na 1 godzinę Sprawdź 
+ u organizatora: https://www.kraina-alicji.pl/cennik/
+URL:https://www.kraina-alicji.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kraina Alicji Katowice: Happy Hours w sali zabaw
+END:VALARM
+END:VEVENT
+END:VCALENDAR

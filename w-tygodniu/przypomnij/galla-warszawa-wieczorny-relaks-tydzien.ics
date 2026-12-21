@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:galla-warszawa-wieczorny-relaks-tydzien@ilenaprawde.pl
+DTSTAMP:20261221T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T200000
+DTEND;TZID=Europe/Warsaw:20270107T220000
+SUMMARY:Galla Klub & Sauna: „Wieczorny Relaks” po 20:00 za 35 zł
+LOCATION:Warszawa
+DESCRIPTION:35 zł za osobę zamiast 55 zł. Sauna w centrum Warszawy. We
+ jście po 20:00 tańsze\, czas pobytu bez limitu. Niedziela koedukacyjna
+ \, inne dni męskie. Warunki: od poniedziałku do piątku sauna tylko dl
+ a mężczyzn (koedukacyjna w niedziele)\; tylko dla pełnoletnich\; ręc
+ znik i klapki w cenie\; godziny zimowe sprawdź przed wyjściem Sprawdź
+  u organizatora: https://saunagalla.pl/cennik
+URL:https://saunagalla.pl/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Galla Klub & Sauna: „Wieczorny Relaks” po 20:00 za 35 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kinoteka-warszawa-filmowy-poniedzialek@ilenaprawde.pl
+DTSTAMP:20261221T050000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Kinoteka: Filmowe Poniedziałki – każdy seans za 18 zł
+LOCATION:Warszawa
+DESCRIPTION:18 zł za osobę zamiast 26 zł. Kino w Pałacu Kultury i Nau
+ ki. W poniedziałek bilet na każdy zwykły seans taniej. Warunki: wszys
+ tkie seanse poza wydarzeniami specjalnymi i festiwalami\; online dolicza
+ na opłata 1\,50 zł\; godziny seansów w repertuarze Godziny i ewentual
+ ne zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora: https:
+ //kinoteka.pl/o-nas/cennik/
+URL:https://kinoteka.pl/o-nas/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kinoteka: Filmowe Poniedziałki – każdy seans za 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
