@@ -1,35 +1,29 @@
 {
- "data": "2026-12-20",
+ "data": "2026-12-21",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "abonament?",
-  "hot dog za żappsy?",
+  "karp?",
   "Wigilia?",
   "promocja?",
-  "garaż?",
   "siłownia?",
   "drukarka?",
   "wyjazd zimą?",
-  "plan rodzinny?"
+  "garaż?",
+  "prąd?",
+  "hot dog za żappsy?"
  ],
  "sezon": "Wigilia?",
  "film_wczoraj": {
-  "nr": 39,
-  "id": "abonament",
-  "slowo": "abonament?"
+  "nr": 40,
+  "id": "karp",
+  "slowo": "karp?"
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-20.json",
-  "yt": "yt_2026-12-20.json"
+  "ruch": "ruch_2026-12-21.json",
+  "yt": "yt_2026-12-21.json"
  },
  "wyniki": {
-  "zappsy": {
-   "strona": 10,
-   "yt": 291,
-   "razem": 301,
-   "slowo": "hot dog za żappsy?"
-  },
   "wigilia": {
    "strona": 11,
    "yt": 55,
@@ -42,16 +36,10 @@
    "razem": 53,
    "slowo": "promocja?"
   },
-  "garaz": {
-   "strona": 3,
-   "yt": 47,
-   "razem": 50,
-   "slowo": "garaż?"
-  },
   "silownia": {
    "strona": 8,
-   "yt": 31,
-   "razem": 39,
+   "yt": 39,
+   "razem": 47,
    "slowo": "siłownia?"
   },
   "drukarka": {
@@ -62,9 +50,33 @@
   },
   "wyjazd": {
    "strona": 16,
+   "yt": 14,
+   "razem": 30,
+   "slowo": "wyjazd zimą?"
+  },
+  "garaz": {
+   "strona": 3,
+   "yt": 21,
+   "razem": 24,
+   "slowo": "garaż?"
+  },
+  "karp": {
+   "strona": 16,
    "yt": 0,
    "razem": 16,
-   "slowo": "wyjazd zimą?"
+   "slowo": "karp?"
+  },
+  "g12": {
+   "strona": 0,
+   "yt": 12,
+   "razem": 12,
+   "slowo": "prąd?"
+  },
+  "zappsy": {
+   "strona": 0,
+   "yt": 12,
+   "razem": 12,
+   "slowo": "hot dog za żappsy?"
   },
   "abonament": {
    "strona": 9,
@@ -74,33 +86,21 @@
   },
   "podzial-abonamentu": {
    "strona": 0,
-   "yt": 10,
-   "razem": 10,
+   "yt": 9,
+   "razem": 9,
    "slowo": "plan rodzinny?"
   },
-  "g12": {
+  "lek-dawka": {
    "strona": 0,
-   "yt": 7,
-   "razem": 7,
-   "slowo": "prąd?"
-  },
-  "karp": {
-   "strona": 3,
-   "yt": 0,
-   "razem": 3,
-   "slowo": "karp?"
+   "yt": 4,
+   "razem": 4,
+   "slowo": "tabletka?"
   },
   "led": {
    "strona": 0,
    "yt": 3,
    "razem": 3,
    "slowo": "żarówka?"
-  },
-  "lek-dawka": {
-   "strona": 0,
-   "yt": 3,
-   "razem": 3,
-   "slowo": "tabletka?"
   },
   "lpg": {
    "strona": 0,
@@ -120,12 +120,6 @@
    "razem": 2,
    "slowo": "ogrzewanie?"
   },
-  "opakowanie": {
-   "strona": 0,
-   "yt": 2,
-   "razem": 2,
-   "slowo": "duże opakowanie?"
-  },
   "streaming": {
    "strona": 0,
    "yt": 2,
@@ -138,23 +132,35 @@
    "razem": 1,
    "slowo": "akcyza?"
   },
-  "allegro-smart": {
-   "strona": 0,
-   "yt": 1,
-   "razem": 1,
-   "slowo": "Allegro Smart?"
-  },
   "lampki": {
    "strona": 0,
    "yt": 1,
    "razem": 1,
    "slowo": "oświetlenie?"
   },
+  "opakowanie": {
+   "strona": 0,
+   "yt": 1,
+   "razem": 1,
+   "slowo": "duże opakowanie?"
+  },
+  "opony": {
+   "strona": 0,
+   "yt": 1,
+   "razem": 1,
+   "slowo": "komplet opon?"
+  },
   "podroz": {
    "strona": 0,
    "yt": 1,
    "razem": 1,
    "slowo": "podróż?"
+  },
+  "telefon": {
+   "strona": 0,
+   "yt": 1,
+   "razem": 1,
+   "slowo": "ładowanie?"
   },
   "zamiennik": {
    "strona": 0,
