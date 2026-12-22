@@ -1,14 +1,10 @@
 {
  "_info": "N375: „W tygodniu” – dane strony (/w-tygodniu/, /w-tygodniu/<woj>/). Zapisuje automat fabryki (silnik/tydzien.py) – ręcznie nie edytuj.",
  "okres": {
-  "od": "2027-01-07",
-  "do": "2027-01-20"
+  "od": "2026-12-22",
+  "do": "2027-01-08"
  },
- "przerwa": {
-  "od": "2026-12-26",
-  "do": "2027-01-06",
-  "nazwa": "Na święta i Nowy Rok"
- },
+ "przerwa": null,
  "wydanie": "2026-12-21",
  "karty": [
   {
@@ -27,42 +23,17 @@
    "rodzaj": "taniej",
    "dni": [
     {
+     "d": "2026-12-22",
+     "od": "12:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-23",
+     "od": "12:00",
+     "do": "15:00"
+    },
+    {
      "d": "2027-01-07",
-     "od": "12:00",
-     "do": "15:00"
-    },
-    {
-     "d": "2027-01-11",
-     "od": "12:00",
-     "do": "15:00"
-    },
-    {
-     "d": "2027-01-12",
-     "od": "12:00",
-     "do": "15:00"
-    },
-    {
-     "d": "2027-01-13",
-     "od": "12:00",
-     "do": "15:00"
-    },
-    {
-     "d": "2027-01-14",
-     "od": "12:00",
-     "do": "15:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "12:00",
-     "do": "15:00"
-    },
-    {
-     "d": "2027-01-19",
-     "od": "12:00",
-     "do": "15:00"
-    },
-    {
-     "d": "2027-01-20",
      "od": "12:00",
      "do": "15:00"
     }
@@ -104,12 +75,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "10:00",
-     "do": "21:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "10:00",
      "do": "21:00"
     }
@@ -149,12 +115,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "10:00",
-     "do": "21:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "10:00",
      "do": "21:00"
     }
@@ -194,12 +155,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "09:30",
-     "do": "21:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "09:30",
      "do": "21:00"
     }
@@ -224,95 +180,6 @@
    "siec": "crazy-carts"
   },
   {
-   "dla": "znajomi",
-   "sek": 2,
-   "zw": 89,
-   "proc": 22,
-   "id": "mkbowling-torun-tani-poniedzialek-tydzien",
-   "woj": "kujawsko-pomorskie",
-   "wojN": "kujawsko-pomorskie",
-   "miasto": "Toruń",
-   "t": "MK Bowling Toruń: Tani Poniedziałek na kręglach",
-   "org": "MK Bowling",
-   "url": "https://www.mkbowling.pl/torun/cennik/",
-   "kat": "rozrywka",
-   "rodzaj": "taniej",
-   "dni": [
-    {
-     "d": "2027-01-11",
-     "od": "12:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "12:00",
-     "do": "22:00"
-    }
-   ],
-   "kw": 69,
-   "pod": "za tor na godzinę (dla 4 osób; na torze do 6) zamiast 89 zł",
-   "osz": 20,
-   "za": "grupa",
-   "co": null,
-   "cr": null,
-   "podstawa": "cennik MK Bowling Toruń: poniedziałek 69 zł za tor na godzinę (Tani Poniedziałek), cena regularna 89 zł (w nawiasie w cenniku); na torze do 6 osób; różnica 20 zł – przy 4 osobach 5.0 zł mniej na osobę",
-   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
-   "rez": "online na stronie MK Bowling albo telefonicznie",
-   "dzieci": false,
-   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-21",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1
-   ],
-   "siec": "mk-bowling"
-  },
-  {
-   "dla": "znajomi",
-   "sek": 0,
-   "zw": 129,
-   "proc": 31,
-   "id": "grakula-lodz-poniedzialek-tydzien",
-   "woj": "lodzkie",
-   "wojN": "łódzkie",
-   "miasto": "Łódź",
-   "t": "Grakula Łódź: kręgle w poniedziałek po 89 zł za tor",
-   "org": "Kręgielnia Grakula",
-   "url": "https://grakula.pl/cennik/",
-   "kat": "rozrywka",
-   "rodzaj": "taniej",
-   "dni": [
-    {
-     "d": "2027-01-11",
-     "od": "16:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "16:00",
-     "do": "22:00"
-    }
-   ],
-   "kw": 89,
-   "pod": "za tor na godzinę 16–22 (dla 8 osób; na torze do 9) zamiast 129 zł",
-   "osz": 40,
-   "za": "grupa",
-   "co": null,
-   "cr": null,
-   "podstawa": "cennik Grakuli (sala główna): poniedziałek 16–22 – 89 zł za tor na godzinę (promocja poniedziałkowa); ten sam tor wt–czw 16–22 – 129 zł; różnica 40 zł – przy 8 osobach 5 zł mniej na osobę",
-   "war": "promocja nie łączy się z innymi i nie dotyczy sali VIP; o promocji powiedz przed zakupem; rezerwacja zalecana",
-   "rez": "",
-   "dzieci": false,
-   "opis": "Kręgle w Manufakturze. W poniedziałek tor na godzinę kosztuje mniej niż od wtorku do czwartku.",
-   "zrd": "2026-12-21",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1
-   ]
-  },
-  {
    "dla": "wszyscy",
    "sek": 2,
    "zw": 34.99,
@@ -328,12 +195,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "13:00",
-     "do": "21:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "13:00",
      "do": "21:00"
     }
@@ -373,12 +235,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "11:00",
-     "do": "21:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "11:00",
      "do": "21:00"
     }
@@ -418,12 +275,12 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-11",
+     "d": "2026-12-28",
      "od": "",
      "do": ""
     },
     {
-     "d": "2027-01-18",
+     "d": "2027-01-04",
      "od": "",
      "do": ""
     }
@@ -465,12 +322,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "10:00",
-     "do": ""
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "10:00",
      "do": ""
     }
@@ -509,52 +361,22 @@
    "rodzaj": "taniej",
    "dni": [
     {
+     "d": "2026-12-22",
+     "od": "20:00",
+     "do": ""
+    },
+    {
+     "d": "2026-12-23",
+     "od": "20:00",
+     "do": ""
+    },
+    {
      "d": "2027-01-07",
      "od": "20:00",
      "do": ""
     },
     {
      "d": "2027-01-08",
-     "od": "20:00",
-     "do": ""
-    },
-    {
-     "d": "2027-01-11",
-     "od": "20:00",
-     "do": ""
-    },
-    {
-     "d": "2027-01-12",
-     "od": "20:00",
-     "do": ""
-    },
-    {
-     "d": "2027-01-13",
-     "od": "20:00",
-     "do": ""
-    },
-    {
-     "d": "2027-01-14",
-     "od": "20:00",
-     "do": ""
-    },
-    {
-     "d": "2027-01-15",
-     "od": "20:00",
-     "do": ""
-    },
-    {
-     "d": "2027-01-18",
-     "od": "20:00",
-     "do": ""
-    },
-    {
-     "d": "2027-01-19",
-     "od": "20:00",
-     "do": ""
-    },
-    {
-     "d": "2027-01-20",
      "od": "20:00",
      "do": ""
     }
@@ -582,51 +404,6 @@
    ]
   },
   {
-   "dla": "znajomi",
-   "sek": 0,
-   "zw": 120,
-   "proc": 33,
-   "id": "mkbowling-warszawa-tani-poniedzialek-tydzien",
-   "woj": "mazowieckie",
-   "wojN": "mazowieckie",
-   "miasto": "Warszawa",
-   "t": "MK Bowling Warszawa: Tani Poniedziałek na kręglach",
-   "org": "MK Bowling",
-   "url": "https://www.mkbowling.pl/warszawa/cennik/",
-   "kat": "rozrywka",
-   "rodzaj": "taniej",
-   "dni": [
-    {
-     "d": "2027-01-11",
-     "od": "17:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "17:00",
-     "do": "22:00"
-    }
-   ],
-   "kw": 80,
-   "pod": "za tor na godzinę po 17:00, do 6 osób zamiast 120 zł",
-   "osz": 40,
-   "za": "grupa",
-   "co": null,
-   "cr": null,
-   "podstawa": "cennik MK Bowling Warszawa: poniedziałek po 17:00 80 zł za tor na godzinę (Tani Poniedziałek), cena regularna 120 zł (w nawiasie w cenniku); na torze do 6 osób",
-   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
-   "rez": "online na stronie MK Bowling albo telefonicznie",
-   "dzieci": false,
-   "opis": "Tor do kręgli na godzinę w poniedziałek wieczorem taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-21",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1
-   ],
-   "siec": "mk-bowling"
-  },
-  {
    "dla": "wszyscy",
    "sek": 0,
    "zw": 26,
@@ -642,12 +419,12 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-11",
+     "d": "2026-12-28",
      "od": "",
      "do": ""
     },
     {
-     "d": "2027-01-18",
+     "d": "2027-01-04",
      "od": "",
      "do": ""
     }
@@ -689,12 +466,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "11:00",
-     "do": "21:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "11:00",
      "do": "21:00"
     }
@@ -734,12 +506,12 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-13",
+     "d": "2026-12-23",
      "od": "",
      "do": ""
     },
     {
-     "d": "2027-01-20",
+     "d": "2026-12-30",
      "od": "",
      "do": ""
     }
@@ -781,22 +553,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-11",
-     "od": "18:00",
-     "do": "23:00"
-    },
-    {
-     "d": "2027-01-12",
-     "od": "18:00",
-     "do": "23:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "18:00",
-     "do": "23:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "18:00",
      "do": "23:00"
     }
@@ -821,51 +578,6 @@
    ]
   },
   {
-   "dla": "znajomi",
-   "sek": 0,
-   "zw": 89,
-   "proc": 33,
-   "id": "mkbowling-gdansk-tani-poniedzialek-tydzien",
-   "woj": "pomorskie",
-   "wojN": "pomorskie",
-   "miasto": "Gdańsk",
-   "t": "MK Bowling Gdańsk: Tani Poniedziałek na kręglach",
-   "org": "MK Bowling",
-   "url": "https://www.mkbowling.pl/gdansk/cennik/",
-   "kat": "rozrywka",
-   "rodzaj": "taniej",
-   "dni": [
-    {
-     "d": "2027-01-11",
-     "od": "12:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "12:00",
-     "do": "22:00"
-    }
-   ],
-   "kw": 59,
-   "pod": "za tor na godzinę, do 6 osób zamiast 89 zł",
-   "osz": 30,
-   "za": "grupa",
-   "co": null,
-   "cr": null,
-   "podstawa": "cennik MK Bowling Gdańsk: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 89 zł (w nawiasie w cenniku); na torze do 6 osób",
-   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
-   "rez": "online na stronie MK Bowling albo telefonicznie",
-   "dzieci": false,
-   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-21",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1
-   ],
-   "siec": "mk-bowling"
-  },
-  {
    "dla": "wszyscy",
    "sek": 2,
    "zw": 34.99,
@@ -881,12 +593,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "12:00",
-     "do": "21:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "12:00",
      "do": "21:00"
     }
@@ -926,12 +633,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-13",
-     "od": "16:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-20",
+     "d": "2026-12-23",
      "od": "16:00",
      "do": "22:00"
     }
@@ -970,12 +672,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "16:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "16:00",
      "do": "22:00"
     }
@@ -999,51 +696,6 @@
    ]
   },
   {
-   "dla": "znajomi",
-   "sek": 0,
-   "zw": 109,
-   "proc": 35,
-   "id": "mkbowling-katowice-tani-poniedzialek-tydzien",
-   "woj": "slaskie",
-   "wojN": "śląskie",
-   "miasto": "Katowice",
-   "t": "MK Bowling Katowice: Tani Poniedziałek na kręglach",
-   "org": "MK Bowling",
-   "url": "https://www.mkbowling.pl/katowice/cennik/",
-   "kat": "rozrywka",
-   "rodzaj": "taniej",
-   "dni": [
-    {
-     "d": "2027-01-11",
-     "od": "17:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "17:00",
-     "do": "22:00"
-    }
-   ],
-   "kw": 70,
-   "pod": "za tor na godzinę po 17:00, do 6 osób zamiast 109 zł",
-   "osz": 39,
-   "za": "grupa",
-   "co": null,
-   "cr": null,
-   "podstawa": "cennik MK Bowling Katowice: poniedziałek po 17:00 70 zł za tor na godzinę (Tani Poniedziałek), cena regularna 109 zł (w nawiasie w cenniku); na torze do 6 osób",
-   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
-   "rez": "online na stronie MK Bowling albo telefonicznie",
-   "dzieci": false,
-   "opis": "Tor do kręgli na godzinę w poniedziałek wieczorem taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-21",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1
-   ],
-   "siec": "mk-bowling"
-  },
-  {
    "dla": "wszyscy",
    "sek": 2,
    "zw": 34.99,
@@ -1059,12 +711,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "13:00",
-     "do": "21:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "13:00",
      "do": "21:00"
     }
@@ -1104,12 +751,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "11:00",
-     "do": "21:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "11:00",
      "do": "21:00"
     }
@@ -1149,52 +791,22 @@
    "rodzaj": "taniej",
    "dni": [
     {
+     "d": "2026-12-22",
+     "od": "12:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2026-12-23",
+     "od": "12:00",
+     "do": "14:00"
+    },
+    {
      "d": "2027-01-07",
      "od": "12:00",
      "do": "14:00"
     },
     {
      "d": "2027-01-08",
-     "od": "12:00",
-     "do": "14:00"
-    },
-    {
-     "d": "2027-01-11",
-     "od": "12:00",
-     "do": "14:00"
-    },
-    {
-     "d": "2027-01-12",
-     "od": "12:00",
-     "do": "14:00"
-    },
-    {
-     "d": "2027-01-13",
-     "od": "12:00",
-     "do": "14:00"
-    },
-    {
-     "d": "2027-01-14",
-     "od": "12:00",
-     "do": "14:00"
-    },
-    {
-     "d": "2027-01-15",
-     "od": "12:00",
-     "do": "14:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "12:00",
-     "do": "14:00"
-    },
-    {
-     "d": "2027-01-19",
-     "od": "12:00",
-     "do": "14:00"
-    },
-    {
-     "d": "2027-01-20",
      "od": "12:00",
      "do": "14:00"
     }
@@ -1224,51 +836,6 @@
   {
    "dla": "znajomi",
    "sek": 0,
-   "zw": 89,
-   "proc": 33,
-   "id": "mkbowling-kielce-tani-poniedzialek-tydzien",
-   "woj": "swietokrzyskie",
-   "wojN": "świętokrzyskie",
-   "miasto": "Kielce",
-   "t": "MK Bowling Kielce: Tani Poniedziałek na kręglach",
-   "org": "MK Bowling",
-   "url": "https://www.mkbowling.pl/kielce/cennik/",
-   "kat": "rozrywka",
-   "rodzaj": "taniej",
-   "dni": [
-    {
-     "d": "2027-01-11",
-     "od": "10:00",
-     "do": ""
-    },
-    {
-     "d": "2027-01-18",
-     "od": "10:00",
-     "do": ""
-    }
-   ],
-   "kw": 59,
-   "pod": "za tor na godzinę, do 6 osób zamiast 89 zł",
-   "osz": 30,
-   "za": "grupa",
-   "co": null,
-   "cr": null,
-   "podstawa": "cennik MK Bowling Kielce: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 89 zł (w nawiasie w cenniku); na torze do 6 osób",
-   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
-   "rez": "online na stronie MK Bowling albo telefonicznie",
-   "dzieci": false,
-   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-21",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1
-   ],
-   "siec": "mk-bowling"
-  },
-  {
-   "dla": "znajomi",
-   "sek": 0,
    "zw": 125,
    "proc": 32,
    "id": "olsztyn-bowling-tor-w-dzien-tydzien",
@@ -1282,42 +849,17 @@
    "rodzaj": "taniej",
    "dni": [
     {
+     "d": "2026-12-22",
+     "od": "12:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2026-12-23",
+     "od": "12:00",
+     "do": "16:00"
+    },
+    {
      "d": "2027-01-07",
-     "od": "12:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-11",
-     "od": "12:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-12",
-     "od": "12:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-13",
-     "od": "12:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-14",
-     "od": "12:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "12:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-19",
-     "od": "12:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-20",
      "od": "12:00",
      "do": "16:00"
     }
@@ -1344,51 +886,6 @@
    ]
   },
   {
-   "dla": "znajomi",
-   "sek": 0,
-   "zw": 129,
-   "proc": 38,
-   "id": "mkbowling-poznan-tani-poniedzialek-tydzien",
-   "woj": "wielkopolskie",
-   "wojN": "wielkopolskie",
-   "miasto": "Poznań",
-   "t": "MK Bowling Poznań: Tani Poniedziałek na kręglach",
-   "org": "MK Bowling",
-   "url": "https://www.mkbowling.pl/poznan/cennik/",
-   "kat": "rozrywka",
-   "rodzaj": "taniej",
-   "dni": [
-    {
-     "d": "2027-01-11",
-     "od": "17:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "17:00",
-     "do": "22:00"
-    }
-   ],
-   "kw": 79,
-   "pod": "za tor na godzinę po 17:00, do 6 osób zamiast 129 zł",
-   "osz": 50,
-   "za": "grupa",
-   "co": null,
-   "cr": null,
-   "podstawa": "cennik MK Bowling Poznań: poniedziałek po 17:00 79 zł za tor na godzinę (Tani Poniedziałek), cena regularna 129 zł (w nawiasie w cenniku); na torze do 6 osób",
-   "war": "obowiązkowe wypożyczenie obuwia 5 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
-   "rez": "online na stronie MK Bowling albo telefonicznie",
-   "dzieci": false,
-   "opis": "Tor do kręgli na godzinę w poniedziałek wieczorem taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-21",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1
-   ],
-   "siec": "mk-bowling"
-  },
-  {
    "dla": "wszyscy",
    "sek": 0,
    "zw": 24,
@@ -1404,52 +901,22 @@
    "rodzaj": "taniej",
    "dni": [
     {
+     "d": "2026-12-22",
+     "od": "08:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2026-12-23",
+     "od": "08:00",
+     "do": "15:30"
+    },
+    {
      "d": "2027-01-07",
      "od": "08:00",
      "do": "15:30"
     },
     {
      "d": "2027-01-08",
-     "od": "08:00",
-     "do": "15:30"
-    },
-    {
-     "d": "2027-01-11",
-     "od": "08:00",
-     "do": "15:30"
-    },
-    {
-     "d": "2027-01-12",
-     "od": "08:00",
-     "do": "15:30"
-    },
-    {
-     "d": "2027-01-13",
-     "od": "08:00",
-     "do": "15:30"
-    },
-    {
-     "d": "2027-01-14",
-     "od": "08:00",
-     "do": "15:30"
-    },
-    {
-     "d": "2027-01-15",
-     "od": "08:00",
-     "do": "15:30"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "08:00",
-     "do": "15:30"
-    },
-    {
-     "d": "2027-01-19",
-     "od": "08:00",
-     "do": "15:30"
-    },
-    {
-     "d": "2027-01-20",
      "od": "08:00",
      "do": "15:30"
     }
@@ -1477,51 +944,6 @@
    ]
   },
   {
-   "dla": "znajomi",
-   "sek": 0,
-   "zw": 89,
-   "proc": 33,
-   "id": "mkbowling-pila-tani-poniedzialek-tydzien",
-   "woj": "wielkopolskie",
-   "wojN": "wielkopolskie",
-   "miasto": "Piła",
-   "t": "MK Bowling Piła: Tani Poniedziałek na kręglach",
-   "org": "MK Bowling",
-   "url": "https://www.mkbowling.pl/pila/cennik/",
-   "kat": "rozrywka",
-   "rodzaj": "taniej",
-   "dni": [
-    {
-     "d": "2027-01-11",
-     "od": "12:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "12:00",
-     "do": "22:00"
-    }
-   ],
-   "kw": 59,
-   "pod": "za tor na godzinę, do 6 osób zamiast 89 zł",
-   "osz": 30,
-   "za": "grupa",
-   "co": null,
-   "cr": null,
-   "podstawa": "cennik MK Bowling Piła: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 89 zł (w nawiasie w cenniku); na torze do 6 osób",
-   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
-   "rez": "online na stronie MK Bowling albo telefonicznie",
-   "dzieci": false,
-   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-21",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1
-   ],
-   "siec": "mk-bowling"
-  },
-  {
    "dla": "wszyscy",
    "sek": 2,
    "zw": 34.99,
@@ -1537,12 +959,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "14:00",
-     "do": "20:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "14:00",
      "do": "20:00"
     }
@@ -1582,12 +999,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "11:00",
-     "do": "21:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "11:00",
      "do": "21:00"
     }
@@ -1627,12 +1039,7 @@
    "rodzaj": "taniej",
    "dni": [
     {
-     "d": "2027-01-12",
-     "od": "13:00",
-     "do": "20:00"
-    },
-    {
-     "d": "2027-01-19",
+     "d": "2026-12-22",
      "od": "13:00",
      "do": "20:00"
     }
@@ -1655,142 +1062,7 @@
     2
    ],
    "siec": "crazy-carts"
-  },
-  {
-   "dla": "znajomi",
-   "sek": 0,
-   "zw": 99,
-   "proc": 40,
-   "id": "mkbowling-szczecin-galaxy-tani-poniedzialek-tydzien",
-   "woj": "zachodniopomorskie",
-   "wojN": "zachodniopomorskie",
-   "miasto": "Szczecin",
-   "t": "MK Bowling Szczecin Galaxy: Tani Poniedziałek na kręglach",
-   "org": "MK Bowling",
-   "url": "https://www.mkbowling.pl/szczecin/galaxy/cennik/",
-   "kat": "rozrywka",
-   "rodzaj": "taniej",
-   "dni": [
-    {
-     "d": "2027-01-11",
-     "od": "10:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "10:00",
-     "do": "22:00"
-    }
-   ],
-   "kw": 59,
-   "pod": "za tor na godzinę, do 6 osób zamiast 99 zł",
-   "osz": 40,
-   "za": "grupa",
-   "co": null,
-   "cr": null,
-   "podstawa": "cennik MK Bowling Szczecin Galaxy: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 99 zł (w nawiasie w cenniku); na torze do 6 osób",
-   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą; tylko przy rezerwacji online",
-   "rez": "online na stronie MK Bowling albo telefonicznie",
-   "dzieci": false,
-   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-21",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1
-   ],
-   "siec": "mk-bowling"
-  },
-  {
-   "dla": "znajomi",
-   "sek": 0,
-   "zw": 99,
-   "proc": 40,
-   "id": "mkbowling-szczecin-hit-2-fit-tani-poniedzialek-tydzien",
-   "woj": "zachodniopomorskie",
-   "wojN": "zachodniopomorskie",
-   "miasto": "Szczecin",
-   "t": "MK Bowling Szczecin Hit2Fit: Tani Poniedziałek na kręglach",
-   "org": "MK Bowling",
-   "url": "https://www.mkbowling.pl/szczecin/hit-2-fit/cennik/",
-   "kat": "rozrywka",
-   "rodzaj": "taniej",
-   "dni": [
-    {
-     "d": "2027-01-11",
-     "od": "15:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "15:00",
-     "do": "22:00"
-    }
-   ],
-   "kw": 59,
-   "pod": "za tor na godzinę, do 6 osób zamiast 99 zł",
-   "osz": 40,
-   "za": "grupa",
-   "co": null,
-   "cr": null,
-   "podstawa": "cennik MK Bowling Szczecin Hit2Fit: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 99 zł (w nawiasie w cenniku); na torze do 6 osób",
-   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
-   "rez": "online na stronie MK Bowling albo telefonicznie",
-   "dzieci": false,
-   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-21",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1
-   ],
-   "siec": "mk-bowling"
-  },
-  {
-   "dla": "znajomi",
-   "sek": 0,
-   "zw": 89,
-   "proc": 33,
-   "id": "mkbowling-koszalin-tani-poniedzialek-tydzien",
-   "woj": "zachodniopomorskie",
-   "wojN": "zachodniopomorskie",
-   "miasto": "Koszalin",
-   "t": "MK Bowling Koszalin: Tani Poniedziałek na kręglach",
-   "org": "MK Bowling",
-   "url": "https://www.mkbowling.pl/koszalin/cennik/",
-   "kat": "rozrywka",
-   "rodzaj": "taniej",
-   "dni": [
-    {
-     "d": "2027-01-11",
-     "od": "12:00",
-     "do": "22:00"
-    },
-    {
-     "d": "2027-01-18",
-     "od": "12:00",
-     "do": "22:00"
-    }
-   ],
-   "kw": 59,
-   "pod": "za tor na godzinę, do 6 osób zamiast 89 zł",
-   "osz": 30,
-   "za": "grupa",
-   "co": null,
-   "cr": null,
-   "podstawa": "cennik MK Bowling Koszalin: poniedziałek 59 zł za tor na godzinę (Tani Poniedziałek), cena regularna 89 zł (w nawiasie w cenniku); na torze do 6 osób",
-   "war": "obowiązkowe wypożyczenie obuwia 4 zł za parę (osobno); tylko klienci indywidualni; promocje się nie łączą",
-   "rez": "online na stronie MK Bowling albo telefonicznie",
-   "dzieci": false,
-   "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-21",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1
-   ],
-   "siec": "mk-bowling"
   }
  ],
- "aktualizacja": "2026-12-21"
+ "aktualizacja": "2026-12-22"
 }
