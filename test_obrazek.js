@@ -31,6 +31,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   let chromium; try { ({ chromium } = require('playwright')); } catch (e) { console.log('Brak modułu playwright – test pominięty.'); process.exit(0); }
   global.window = {}; require(path.join(KOR, 'dane.js'));
   const ids = window.ILE.KALK.map(c => c.id);
+  const PAP_OB = `ok. ${Math.round(window.ILE.licz(window.ILE.KALK.find(c => c.id === 'papierosy'), {}).r.sv)}\u00a0zł`;   // N379: cena paczki wg dnia (7530 zł w 2026, 8957 zł od 1.01.2027)
   const a = process.argv.slice(2), iz = a.indexOf('--zapisz'), ZAP = iz >= 0 ? a[iz + 1] : null, ZAP_IDS = iz >= 0 ? a.slice(iz + 2) : [];
   if (ZAP) fs.mkdirSync(ZAP, { recursive: true });
   const srv = http.createServer((q, r) => {
@@ -103,7 +104,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     }, id);
     if (w.wym[0] !== 1080 || w.wym[1] !== 1350) bledy.push(`${id}: obrazek ${w.wym.join('×')} zamiast 1080×1350`);
     sprawdzUklad(id, w.u);
-    if (id === 'papierosy' && (w.u.linie.find(l => l.kwota) || {}).t !== 'ok. 7530\u00a0zł') bledy.push(`papierosy: kwota na obrazku „${(w.u.linie.find(l => l.kwota) || {}).t}” zamiast „ok. 7530 zł”`);
+    if (id === 'papierosy' && (w.u.linie.find(l => l.kwota) || {}).t !== PAP_OB) bledy.push(`papierosy: kwota na obrazku „${(w.u.linie.find(l => l.kwota) || {}).t}” zamiast „${PAP_OB}”`);
     if (w.lp > 3) bledy.push(`${id}: pytanie w ${w.lp} liniach (max 3)`);
     if (w.lr > 2) bledy.push(`${id}: „co zmienić” w ${w.lr} liniach (max 2)`);
     // N235: założenie pod kwotą – tylko kalkulatory z ZALOZENIA, zawsze 1 linia

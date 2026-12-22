@@ -40,7 +40,7 @@
   { "zamiar": "Widziałem film, chcę kalkulator z filmu", "cel": "/odcinki/", "max": 1, "droga": "Nowe odcinki › Wszystkie odcinki (albo numer filmu w wyszukiwarce)" },
   { "zamiar": "PIT", "cel": "/kalkulatory/ulga-na-dziecko/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Pensja i podatki" },
   { "zamiar": "Emerytura, renta, zasiłek z ZUS", "cel": "/kalkulatory/trzynasta-emerytura/", "max": 2, "droga": "Kalkulatory › Świadczenia i emerytury › kalkulator (N257)" },
-  { "zamiar": "Co zdrożeje od stycznia?", "cel": "/ceny/zmiany-2027/", "max": 2, "droga": "menu › Ceny dziś › Co zdrożeje od 1 stycznia (od 15.12 też pasek sezonu)" },
+  { "zamiar": "Co drożeje od stycznia?", "cel": "/ceny/zmiany-2027/", "max": 2, "droga": "menu › Ceny dziś › Co drożeje od stycznia (15.12–15.01 też pasek sezonu)" },
   { "zamiar": "Święta", "cel": "/kalkulatory/wigilia/", "max": 2, "droga": "pasek sezonu (gdy trwa) albo Kalkulatory › Święta i okazje" },
   { "zamiar": "Skąd bierzecie ceny? (zaufanie)", "cel": "/jak-liczymy/", "max": 1, "droga": "stopka › Jak liczymy (N259)" },
   { "zamiar": "Chcę wkleić kalkulator na swoją stronę", "cel": "/dla-mediow/", "max": 1, "droga": "stopka › Dla mediów (N259)" },

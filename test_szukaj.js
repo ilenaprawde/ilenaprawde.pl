@@ -63,6 +63,7 @@ const PRZYPADKI = [
   ['raport bilety miesięczne', '/raporty/bilety-miesieczne-2027-01/', 1],   // N364: dział Raporty
   ['ranking biletów miesięcznych miasta', '/raporty/bilety-miesieczne-2027-01/', 3],   // N364
   ['co zdrożeje od stycznia', '/ceny/zmiany-2027/', 1],   // N239
+  ['co drożeje od stycznia 2027', '/ceny/zmiany-2027/', 1],   // N379
   ['podwyżki 2027', '/ceny/zmiany-2027/'],
   ['ogrzewanie gazem', K('ogrzewanie'), 1],
   ['ocieplenie domu koszt', K('docieplenie'), 1],   // N258

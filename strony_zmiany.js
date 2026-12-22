@@ -1,7 +1,9 @@
-// Ile Naprawdę – N239: „Co zdrożeje od 1 stycznia RRRR? Ile to Cię kosztuje” (/ceny/zmiany-RRRR/, dział Ceny). Używa zbuduj.js.
+// Ile Naprawdę – N239, N379: „Co drożeje od stycznia RRRR?” (do N379: „Co zdrożeje od 1 stycznia RRRR?”) (/ceny/zmiany-RRRR/, dział Ceny). Używa zbuduj.js.
 // Dane: dane/zmiany_RRRR.json – TYLKO zmiany potwierdzone oficjalnym dokumentem (link + data sprawdzenia). Na górze suma „Typowy dom
 // zapłaci X zł więcej” – WYŁĄCZNIE z pozycji grupy „kazdy” (dotyczą każdego domu); reszta osobno („Jeśli Cię dotyczy”, „Więcej w portfelu”).
 // Kwoty sprawdzamy przy budowie tym samym kalkulatorem (spr) albo prostym rachunkiem (licz) – rozjazd = budowa się przerywa.
+// N379: przy każdej pozycji „Było → Będzie” (bylo, bedzie) i skutek w zł na MIESIĄC (N286; liczy strona: kwota roczna ÷ 12) – albo na butelce / jednorazowo;
+//   od = inna data niż 1 stycznia (RRRR-MM-DD), kd = krótki dopisek zamiast skutku miesięcznego (np. zwrot podatku raz w roku).
 //  • wczytaj()            – lista plików dane/zmiany_RRRR.json (rok → dane)
 //  • sprawdz(I, Z)        – kontrola danych i kwot (zwraca listę błędów)
 //  • licz(Z)              – suma „każdy dom”, 3 największe podwyżki roczne (obrazek), opis SEO
@@ -17,7 +19,9 @@ const r2 = x => Math.round(x * 100 + 1e-9) / 100;
 const zl = x => { const v = r2(Math.abs(x)); const t = Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ','); return (t.split(',')[0].length > 4 ? t.replace(/\B(?=(\d{3})+(?!\d))/, ' ') : t) + ' zł'; };
 const adres = rok => `/ceny/zmiany-${rok}/`;
 const GRUPY = [['kazdy', 'Każdy dom', 'home'], ['jesli', 'Jeśli Cię dotyczy', 'list'], ['portfel', 'Więcej w portfelu', 'coins']];
-const OKRES = { rok: 'rocznie', 'miesiąc': 'co miesiąc', butelka: 'na butelce' };
+const OKRES = { rok: 'rocznie', 'miesiąc': 'co miesiąc', butelka: 'na butelce', raz: 'jednorazowo' };
+const zlGr = x => { const v = r2(Math.abs(x)); return v > 0 && v < 1 ? Math.round(v * 100) + ' gr' : zl(v); };   // N379: poniżej złotówki w groszach („44 gr”)
+const TYTUL = rok => `Co drożeje od stycznia ${rok}?`;   // N379: jedno miejsce – H1, tytuł, wyszukiwarka, link z /ceny/, /dla-mediow/
 
 function wczytaj() {
   let pl = [];
@@ -44,6 +48,8 @@ function sprawdz(I, Z) {
     if (!/\{kw\}/.test(p.zd || '')) bl.push(`${n}: zdanie bez {kw}`);
     if (!(p.kw >= 0)) bl.push(`${n}: brak kwoty`);
     if (!OKRES[p.okres]) bl.push(`${n}: zły okres „${p.okres}”`);
+    if (!p.bylo || !p.bedzie) bl.push(`${n}: brak „bylo” albo „bedzie” (N379)`);
+    if (p.od && !(new RegExp(`^${Z.rok}-01-\\d{2}$`)).test(p.od)) bl.push(`${n}: „od” poza styczniem ${Z.rok}`);
     if (!p.krotko || p.krotko.trim().split(/\s+/).length > 8) bl.push(`${n}: krotko puste albo > 8 słów (N235)`);
     if (!(p.zrodla || []).length || p.zrodla.some(z => !z.n || !/^https:\/\//.test(z.u || ''))) bl.push(`${n}: brak oficjalnego źródła z linkiem`);
     if (p.k && !I.KALK.some(k => k.id === p.k)) bl.push(`${n}: nieznany kalkulator ${p.k}`);
@@ -79,15 +85,19 @@ function licz(Z) {
 
 // na karcie: zdanie od dwukropka (tytuł karty już mówi, co się zmienia) – kwota na początku zdania
 const zdKarty = p => { const t = p.zd.includes(': ') ? p.zd.slice(p.zd.indexOf(': ') + 2) : p.zd; return t[0].toUpperCase() + t.slice(1); };
-const zdanieHtml = p => esc(zdKarty(p)).replace('{kw}', `<b>${zl(p.kw).replace(' ', '&nbsp;')}</b>`);
+const nb = t => t.replace(/ (?=zł|gr$)/g, '&nbsp;');
+// N379: skutek na miesiąc („4 zł więcej co miesiąc (48 zł przez rok).”); pozycje bez kwoty rocznej albo z „kd” – zdanie z danych
+const zdanieHtml = p => p.okres === 'rok' && p.kw > 0 && !p.kd ? `<b>${nb(zlGr(p.kw / 12))}</b> więcej ${p.czego ? esc(p.czego) + ' ' : ''}co miesiąc (${nb(zl(p.kw))} przez rok).` : esc(zdKarty(p)).replace('{kw}', `<b>${nb(zl(p.kw))}</b>`);
+const byloHtml = p => p.bylo === p.bedzie ? `Bez zmian: ${esc(p.bedzie)}.` : `Było: ${esc(p.bylo)} → <b>będzie: ${esc(p.bedzie)}</b>${p.od ? ` (od ${dataPL(p.od)})` : ''}.`;
 const zrodlaHtml = (p, Z) => p.zrodla.map(z => `<a href="${esc(z.u)}" target="_blank" rel="noopener nofollow">${esc(z.n)}</a>`).join(', ') + `, sprawdzone ${dataPL(p.sprawdzono || Z.sprawdzono)}`;
 
 function karta(p, Z, baza) {
   const kl = p.grupa === 'portfel' ? 'dn' : p.kw > 0 ? 'up' : '';
   return `<li class="cz zm ${kl}" id="z-${p.id}">
  <div class="cz-g">${ikona(p.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(p.t)}${p.dla ? ` <small class="zm-dla">(${esc(p.dla)})</small>` : ''}</h3><p class="zm-zd">${zdanieHtml(p)}</p></div></div>
+ <p class="zm-bb">${byloHtml(p)}</p>
  <p class="cz-s zm-prz">Przykład: ${esc(p.krotko)}</p>
- <p class="cz-s">Źródło: ${zrodlaHtml(p, Z)}${p.k ? ` · <a href="${baza}/kalkulatory/${p.k}/">Sprawdź swoje →</a>` : ''}</p>
+ <p class="cz-s">Źródło: ${zrodlaHtml(p, Z)}${p.k ? ` · <a href="${baza}/kalkulatory/${p.k}/">Sprawdź swoje →</a>` : p.link ? ` · <a href="${baza}${p.link[1]}">${esc(p.link[0])} →</a>` : ''}</p>
 </li>`;
 }
 
@@ -104,13 +114,14 @@ ${w.map(p => karta(p, Z, baza)).join('\n')}
 </ul></section>`;
   }).join('\n');
   const czek = (Z.czekamy || []).length ? `<section class="card zm-gr" aria-labelledby="zg-czek"><h2 id="zg-czek">Jeszcze nie wiadomo</h2>
+<p class="cz-s zm-dop">Czekamy na urzędową decyzję. Dopiszemy kwoty, gdy zostanie ogłoszona.</p>
 <ul class="cz-l">
 ${Z.czekamy.map(c => `<li class="cz"><div class="cz-g">${ikona(c.ik, 'tik cz-i')}<div class="cz-t"><h3>${esc(c.t)}</h3><p class="cz-s zm-cz">${esc(c.zd)}</p></div></div></li>`).join('\n')}
 </ul></section>` : '';
-  return `<section class="card rk-glowa zm-glowa" aria-labelledby="h1">${okr}<h1 id="h1">Co zdrożeje od 1&nbsp;stycznia <mark>${Z.rok}</mark>?</h1>
-<p class="pyt">Zmiany cen i opłat od 1 stycznia ${Z.rok} r. przeliczone na złotówki. Tylko to, co potwierdza oficjalny dokument.</p>
+  return `<section class="card rk-glowa zm-glowa" aria-labelledby="h1">${okr}<h1 id="h1">Co drożeje od stycznia <mark>${Z.rok}</mark>?</h1>
+<p class="pyt">Ile było, ile będzie i ile to złotych miesięcznie. Tylko zmiany od 1 stycznia ${Z.rok} r. z oficjalnych dokumentów.</p>
 <div class="zm-suma"><p class="mr-zd" id="zm-zd">${esc(W.sumaZd).replace(zl(W.suma), `<b>${zl(W.suma).replace(' ', '&nbsp;')}</b>`)}</p>
-<p class="mr-zp zm-prz">Przykład: ${esc(Z.suma.krotko)}</p>
+<p class="mr-zp zm-prz">To ok. ${nb(zlGr(W.suma / 12))} miesięcznie. Przykład: ${esc(Z.suma.krotko)}</p>
 <p class="mr-zp">${esc(Z.suma.uwaga)}</p>
 <div class="akcje mr-akcje">${udostepnij('class="obr" id="zm-obr"', 'class="zap-obr" id="zm-zap"')}<p class="msg" id="zm-msg" role="status"></p></div></div></section>
 ${sekcje}
@@ -126,4 +137,4 @@ ${Z.faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p><
 const obrazekDane = (Z, W) => ({ rok: Z.rok, a: 'Typowy dom zapłaci', kw: W.suma, b: `więcej w ${Z.rok} r.`, kr: Z.suma.krotko, sc: Z.adres,
   lista: W.top.map(p => [p.obr || p.t, p.kw, p.dla || '']) });
 
-module.exports = { wczytaj, sprawdz, licz, tresc, obrazekDane, adres, zl };
+module.exports = { TYTUL, wczytaj, sprawdz, licz, tresc, obrazekDane, adres, zl };

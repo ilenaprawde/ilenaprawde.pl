@@ -909,7 +909,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
    ...RAPORTY.map(R => [SRP.adres(R), 'Raport: bilet miesięczny w miastach', 'bus', R.wydanie, `raport bilet miesięczny 30-dniowy komunikacja miejska ranking miast ${R.miasta.map(x => x.miasto).join(' ')} mzk mpk ztm dane dla mediów`]),   // N364
    ['/indeks/', 'Indeks: co podrożało w miesiącu', 'chart-bar', 'co miesiąc', 'indeks cen inflacja koszyk miesiąc miesięczny co podrożało w listopadzie grudniu drożyzna dane csv'],
    ['/odcinki/', 'Wszystkie odcinki', 'play', 'filmy', 'odcinki filmy film youtube tiktok facebook wideo'],
-   ...ZMIANY.map(Z => [Z.adres, `Co zdrożeje od 1 stycznia ${Z.rok}?`, 'trending-up', 'zmiany od stycznia', `co zdrożeje podrożeje podwyżki zmiany od 1 stycznia ${Z.rok} nowy rok ${Z.pozycje.map(p => p.t).join(' ')} akcyza opłata paliwowa`])].forEach(([u, h, ik, w, s]) => { SZ_IK.add(ik); szE.push({ typ: 'strona', u, h, w, ik, dz: 'dz-zakupy', s, waga: -0.3 }); });
+   ...ZMIANY.map(Z => [Z.adres, SZM.TYTUL(Z.rok), 'trending-up', 'zmiany od stycznia', `co zdrożeje drożeje podrożeje podwyżki zmiany od 1 stycznia ${Z.rok} nowy rok ${Z.pozycje.map(p => p.t).join(' ')} akcyza opłata paliwowa`])].forEach(([u, h, ik, w, s]) => { SZ_IK.add(ik); szE.push({ typ: 'strona', u, h, w, ik, dz: 'dz-zakupy', s, waga: -0.3 }); });
   // N234: numer filmu w wyszukiwarce → kalkulator z odcinka (ten sam cel co krótki adres /N, ale bez znacznika ?z=film)
   ODCINKI.filter(o => !o.plan && o.yt && o.pa && (o.href || KALK.some(k => k.id === o.id))).forEach(o => {
     const c = KALK.find(k => k.id === o.id), q = o.params && Object.keys(o.params).length ? '?' + new URLSearchParams(o.params).toString() : '';
@@ -1578,7 +1578,7 @@ ${banerPremium({ staly: ['Ceny', 'dziś'], baza: BAZA, menu: 'ceny' })}
 <main class="col nad">
 <section class="card rk-glowa">${okruszki([['Ceny dziś']], BAZA)}<h1>Co potaniało, co <mark>podrożało</mark>?</h1>
 <p class="pyt">Najważniejsze zmiany tygodnia. Każda przeliczona na złotówki. Wszystkie ceny – w grupach niżej.</p>${ZM_NAJ ? `
-${linkIk(BAZA + ZM_NAJ.adres, 'calendar', `Co zdrożeje od 1 stycznia ${ZM_NAJ.rok}?`)}` : ''}${IX_NAJ ? `
+${linkIk(BAZA + ZM_NAJ.adres, 'calendar', SZM.TYTUL(ZM_NAJ.rok))}` : ''}${IX_NAJ ? `
 ${linkIk(BAZA + '/indeks/', 'chart-bar', `Indeks: co zdrożało w ${SIX.okrK(IX_NAJ)}?`)}` : ''}</section>
 ${CZ_FORM}
 ${SC.widokAZ()}
@@ -1625,7 +1625,7 @@ ${analityka}
   // ---- N239: /ceny/zmiany-RRRR/ – co zdrożeje od 1 stycznia (dane/zmiany_RRRR.json; tylko zmiany z oficjalnym źródłem; suma tylko z pozycji „każdy dom”) ----
   ZMIANY.forEach(Z => {
     const W = Z.W, url = ORIGIN + Z.adres, nazwa = `Zmiany ${Z.rok}`;
-    const tytul = `Co zdrożeje od 1 stycznia ${Z.rok}? | Ile Naprawdę`;
+    const tytul = `${SZM.TYTUL(Z.rok)} | Ile Naprawdę`;
     if (W.sd.length > 155 || !/\d zł/.test(W.sd.slice(0, 60))) throw new Error(`${Z.plik}: zły opis SEO – ${W.sd}`);
     const ld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Ceny dziś', item: ORIGIN + '/ceny/' }, { '@type': 'ListItem', position: 3, name: nazwa, item: url }] },

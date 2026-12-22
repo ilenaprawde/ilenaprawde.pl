@@ -906,6 +906,7 @@ html{scrollbar-gutter:stable}   /* N166: krótka strona (404) bez paska przewija
 .zm-zd b{font-family:var(--mono);white-space:nowrap}
 .zm.up .zm-zd b{color:var(--czerwony)}.zm.dn .zm-zd b{color:var(--zielony)}
 .zm-prz{color:var(--tekst)}
+.zm-bb{margin:6px 0 0 46px;font-size:16px;line-height:1.4;color:var(--tekst)}   /* N379: było → będzie */
 .zm-cz{margin:2px 0 0!important}
 .zm-link{margin:10px 0 0;text-wrap:balance}   /* N290: ikona w linii tekstu (nie flex) – przy łamaniu zostaje przy pierwszym słowie, linki wyglądają tak samo */
 .zm-link a{display:inline}

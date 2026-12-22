@@ -115,7 +115,7 @@
   ]
  },
  "strony": [
-  { "id": "zmiany-2027", "u": "/ceny/zmiany-2027/", "n": "Co zdrożeje", "ik": "trending-up", "dz": "dz-zakupy", "od": "2026-12-15", "do": "2027-01-31" }
+  { "id": "zmiany-2027", "u": "/ceny/zmiany-2027/", "n": "Co drożeje", "ik": "trending-up", "dz": "dz-zakupy", "od": "2026-12-15", "do": "2027-01-15" }
  ],
  "okresy": [
   {

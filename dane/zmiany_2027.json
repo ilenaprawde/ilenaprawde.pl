@@ -1,117 +1,36 @@
 {
- "_info": "N239: strona „Co zdrożeje od 1 stycznia RRRR?” (/ceny/zmiany-RRRR/, dział Ceny). Buduje ją zbuduj.js + strony_zmiany.js z KAŻDEGO pliku dane/zmiany_RRRR.json. TYLKO zmiany potwierdzone oficjalnym dokumentem (Dz.U., M.P., URE, ZUS, KRRiT) – każda z linkiem i datą sprawdzenia; czego nie da się potwierdzić → „czekamy” (strona: „Jeszcze nie wiadomo”) albo raport. grupa: kazdy = dotyczy każdego domu (TYLKO te idą do sumy na górze), jesli = „Jeśli Cię dotyczy”, portfel = „Więcej w portfelu” (zmiany na plus, poza sumą). kw = kwota w zł (na „okres”); zd = zdanie z {kw}; krotko = założenie „dla kogo” (≤ 8 słów, N235). Kontrola przy budowie (budowa się przerywa przy rozjeździe): spr = ten sam kalkulator (k, zm = pola, wiersz = wiersz rachunku zamiast wyniku, minus = pola „przed zmianą” → różnica), licz = (nowa − stara) × ile × vat. top = pozycja na obrazku „Udostępnij” (3 największe podwyżki roczne; obr = krótka nazwa na obrazku, gdy inna niż t). dla = krótko „dla kogo” (1–4 słowa) – w nawiasie przy nazwie na karcie i na obrazku (N239b). licz.litry = id kalkulatora (sto-km): litry rocznie = spalanie × km ÷ 100 z jego pól domyślnych (to samo założenie co kalkulator). Na karcie: tytuł t + zdanie zd od dwukropka (kwota na początku); pełne zd idzie do opisu SEO. Co roku w grudniu: nowy plik na kolejny rok (docs/OPERACJE.md → „Co zdrożeje od 1 stycznia”).",
+ "_info": "N239: strona „Co zdrożeje od 1 stycznia RRRR?” (/ceny/zmiany-RRRR/, dział Ceny). Buduje ją zbuduj.js + strony_zmiany.js z KAŻDEGO pliku dane/zmiany_RRRR.json. TYLKO zmiany potwierdzone oficjalnym dokumentem (Dz.U., M.P., URE, ZUS, KRRiT) – każda z linkiem i datą sprawdzenia; czego nie da się potwierdzić → „czekamy” (strona: „Jeszcze nie wiadomo”) albo raport. grupa: kazdy = dotyczy każdego domu (TYLKO te idą do sumy na górze), jesli = „Jeśli Cię dotyczy”, portfel = „Więcej w portfelu” (zmiany na plus, poza sumą). kw = kwota w zł (na „okres”); zd = zdanie z {kw}; krotko = założenie „dla kogo” (≤ 8 słów, N235). Kontrola przy budowie (budowa się przerywa przy rozjeździe): spr = ten sam kalkulator (k, zm = pola, wiersz = wiersz rachunku zamiast wyniku, minus = pola „przed zmianą” → różnica), licz = (nowa − stara) × ile × vat. top = pozycja na obrazku „Udostępnij” (3 największe podwyżki roczne; obr = krótka nazwa na obrazku, gdy inna niż t). dla = krótko „dla kogo” (1–4 słowa) – w nawiasie przy nazwie na karcie i na obrazku (N239b). licz.litry = id kalkulatora (sto-km): litry rocznie = spalanie × km ÷ 100 z jego pól domyślnych (to samo założenie co kalkulator). Na karcie: tytuł t + zdanie zd od dwukropka (kwota na początku); pełne zd idzie do opisu SEO. Co roku w grudniu: nowy plik na kolejny rok (docs/OPERACJE.md → „Co zdrożeje od 1 stycznia”). N379: bylo / bedzie = „Było → będzie” na karcie (obowiązkowe; równe = „Bez zmian”); skutek na miesiąc liczy strona (kw ÷ 12 przy okres: rok), kd:true = zostaje zdanie zd (np. zwrot podatku raz w roku); okres raz = jednorazowo; od = inna data w styczniu; link = [napis, adres] zamiast kalkulatora; raport:true = pozycja jest już w kalendarzu z raportu (/dla-mediow/ nie powtarza).",
  "rok": 2027,
- "sprawdzono": "2026-12-18",
+ "sprawdzono": "2026-12-22",
  "suma": {
-  "zd": "Typowy dom zapłaci {kw} więcej w {rok} r.",
-  "krotko": "Dom z telewizorem, prąd z Tauronu.",
-  "uwaga": "Prąd liczymy na przykładzie Tauronu (taryfy zatwierdzone przez Prezesa URE 17.12.2026) – u innych sprzedawców i operatorów wyjdzie trochę inaczej. Ceny gazu w sumie nie ma: o cenie na 2027 r. zdecyduje ustawa, która czeka na podpis Prezydenta."
+   "zd": "Typowy dom zapłaci {kw} więcej w {rok} r.",
+   "krotko": "Dom z telewizorem, prąd z Tauronu.",
+   "uwaga": "Prąd liczymy na przykładzie Tauronu (taryfy zatwierdzone przez Prezesa URE 17.12.2026) – u innych wyjdzie trochę inaczej. W sumie nie ma gazu ani paliwa: czekają na urzędowe decyzje (niżej: „Jeszcze nie wiadomo”)."
  },
  "pozycje": [
-  {
-   "id": "rtv", "grupa": "kazdy", "ik": "device-tv", "t": "Abonament RTV", "dla": "telewizor",
-   "zd": "Abonament RTV: {kw} więcej przez cały rok.", "kw": 48, "okres": "rok", "top": true,
-   "krotko": "Telewizor: 34,50 zł zamiast 30,50 zł miesięcznie.",
-   "licz": { "nowa": 34.5, "stara": 30.5, "ile": 12 },
-   "k": "abonament-rtv",
-   "zrodla": [
-    { "n": "Dz.U. 2026 poz. 664 (rozporządzenie KRRiT)", "u": "https://api.sejm.gov.pl/eli/acts/DU/2026/664/text.pdf" },
-    { "n": "Poczta Polska: opłaty w 2026 i 2027 r.", "u": "https://rtv.poczta-polska.pl/?action=Wysokosc_oplat_2027" }
-   ]
-  },
-  {
-   "id": "prad", "grupa": "kazdy", "ik": "bolt", "t": "Prąd (Tauron)", "dla": "Tauron, 1868 kWh rocznie",
-   "zd": "Prąd: {kw} więcej przez rok – tańsza kilowatogodzina, wyższa opłata stała.", "kw": 4.4, "okres": "rok",
-   "krotko": "1868 kWh rocznie, G11, Tauron.",
-   "licz": { "sk": [ { "nowa": 0.9638, "stara": 0.9741, "ile": 1868 }, { "nowa": 11.05, "stara": 9.08, "ile": 12 } ] },
-   "k": "urzadzenie",
-   "zrodla": [
-    { "n": "URE, komunikat z 18.12.2026 (taryfy na 2027 r.)", "u": "https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13572,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzila-taryfy-na-sprzedaz-przesyl-i-dys.html" },
-    { "n": "Taryfa TAURON Dystrybucja na 2027 r. (Biuletyn Branżowy URE nr 225/2026)", "u": "https://bip.ure.gov.pl/download/3/21397/TauronDystrybucja.pdf" },
-    { "n": "Taryfa TAURON Sprzedaż na 2027 r. (Biuletyn Branżowy URE nr 228/2026)", "u": "https://bip.ure.gov.pl/download/3/21400/TauronSprzedaz.pdf" }
-   ]
-  },
-  {
-   "id": "mocowa", "grupa": "kazdy", "ik": "bolt", "t": "Opłata mocowa za prąd", "dla": "każdy dom",
-   "zd": "Opłata mocowa za prąd: {kw} różnicy – stawki bez zmian.", "kw": 0, "okres": "rok",
-   "krotko": "Każdy próg zużycia, stawki z 2026 r.",
-   "licz": { "nowa": 24.05, "stara": 24.05, "ile": 12, "vat": 1.23 },
-   "k": "oplata-mocowa",
-   "zrodla": [
-    { "n": "Informacja Prezesa URE nr 51/2026", "u": "https://www.ure.gov.pl/download/9/16549/InformacjaPUREstawkioplmocowej2027.pdf" }
-   ]
-  },
-  {
-   "id": "papierosy", "grupa": "jesli", "ik": "smoking-no", "t": "Papierosy", "dla": "paczka dziennie",
-   "zd": "Paczka papierosów dziennie: {kw} więcej podatku przez rok.", "kw": 557.6, "okres": "rok", "top": true,
-   "krotko": "Paczka dziennie, 1,53 zł więcej w paczce.",
-   "spr": { "k": "papierosy", "wiersz": "Wyższa akcyza przez rok" },
-   "k": "papierosy",
-   "zrodla": [
-    { "n": "Ustawa o podatku akcyzowym, art. 99 i 165a (Dz.U. 2026 poz. 412)", "u": "https://api.sejm.gov.pl/eli/acts/DU/2026/412/text.pdf" }
-   ]
-  },
-  {
-   "id": "paliwo", "grupa": "jesli", "ik": "gas-station", "t": "Benzyna", "dla": "auto, ok. 15 000 km/rok",
-   "zd": "Benzyna: {kw} więcej przez rok (opłata paliwowa).", "kw": 6.42, "okres": "rok", "top": true,
-   "krotko": "Ok. 15 000 km rocznie, 855 l benzyny.",
-   "licz": { "nowa": 216.39, "stara": 210.29, "vat": 1.23, "litry": "sto-km" },
-   "k": "tankowanie",
-   "zrodla": [
-    { "n": "M.P. 2026 poz. 1132 (stawki na 2027 r.)", "u": "https://monitorpolski.gov.pl/MP/2026/1132" },
-    { "n": "M.P. 2025 poz. 1238 (stawki na 2026 r.)", "u": "https://eli.gov.pl/api/acts/MP/2025/1238/text/O/M20251238.pdf" }
-   ]
-  },
-  {
-   "id": "alkohol", "grupa": "jesli", "ik": "glass-champagne", "t": "Butelka wódki 0,5 l",
-   "zd": "Butelka wódki 0,5 l: {kw} więcej podatku.", "kw": 4.23, "okres": "butelka",
-   "krotko": "Piwo 0,5 l +0,17 zł, wino +0,44 zł.",
-   "spr": { "k": "akcyza-alkohol", "zm": { "r": "3" } },
-   "k": "akcyza-alkohol",
-   "zrodla": [
-    { "n": "Dz.U. 2026 poz. 1540 (ustawa z 22.10.2026)", "u": "https://dziennikustaw.gov.pl/D2026000154001.pdf" }
-   ]
-  },
-  {
-   "id": "internet", "grupa": "jesli", "ik": "wifi", "t": "Ulga na internet znika",
-   "zd": "Ulga na internet znika: do {kw} mniej zwrotu podatku.", "kw": 91.2, "okres": "rok",
-   "krotko": "Kto nie odliczał jej za 2026 r.",
-   "spr": { "k": "ulga-internet" },
-   "k": "ulga-internet",
-   "zrodla": [
-    { "n": "Dz.U. 2026 poz. 1541 (ustawa z 22.10.2026)", "u": "https://dziennikustaw.gov.pl/D2026000154101.pdf" }
-   ]
-  },
-  {
-   "id": "placa", "grupa": "portfel", "ik": "coins", "t": "Płaca minimalna", "dla": "pełny etat",
-   "zd": "Płaca minimalna: {kw} więcej na rękę co miesiąc.", "kw": 98.08, "okres": "miesiąc",
-   "krotko": "4950 zł brutto, umowa o pracę.",
-   "spr": { "k": "pensja-netto", "minus": { "b": "4806" } },
-   "k": "pensja-netto",
-   "zrodla": [
-    { "n": "Dz.U. 2026 poz. 1213 (rozporządzenie Rady Ministrów)", "u": "https://dziennikustaw.gov.pl/D2026000121301.pdf" }
-   ]
-  },
-  {
-   "id": "renta", "grupa": "portfel", "ik": "old", "t": "Renta wdowia",
-   "zd": "Renta wdowia: {kw} więcej co miesiąc.", "kw": 366.25, "okres": "miesiąc",
-   "krotko": "Przykład na średnich emeryturach z ZUS.",
-   "spr": { "k": "renta-wdowia" },
-   "k": "renta-wdowia",
-   "zrodla": [
-    { "n": "ZUS, komunikat z 16.10.2026", "u": "https://www.zus.pl/-/renta-wdowia-od-1-stycznia-2027-r.-wy%C5%BCsza-kwota-drugiego-%C5%9Bwiadczenia-bez-wniosku" }
-   ]
-  }
+  {"id": "rtv", "grupa": "kazdy", "ik": "device-tv", "t": "Abonament RTV", "dla": "telewizor", "zd": "Abonament RTV: {kw} więcej przez cały rok.", "kw": 48, "okres": "rok", "top": true, "krotko": "Telewizor: 34,50 zł zamiast 30,50 zł miesięcznie.", "licz": {"nowa": 34.5, "stara": 30.5, "ile": 12}, "k": "abonament-rtv", "zrodla": [{"n": "Dz.U. 2026 poz. 664 (rozporządzenie KRRiT)", "u": "https://api.sejm.gov.pl/eli/acts/DU/2026/664/text.pdf"}, {"n": "Poczta Polska: opłaty w 2026 i 2027 r.", "u": "https://rtv.poczta-polska.pl/?action=Wysokosc_oplat_2027"}], "bylo": "30,50 zł miesięcznie", "bedzie": "34,50 zł miesięcznie", "sprawdzono": "2026-12-18"},
+  {"id": "prad", "grupa": "kazdy", "ik": "bolt", "t": "Prąd (Tauron)", "dla": "Tauron, 1868 kWh rocznie", "zd": "Prąd: {kw} więcej przez rok – tańsza kilowatogodzina, wyższa opłata stała.", "kw": 4.4, "okres": "rok", "krotko": "1868 kWh rocznie, G11, Tauron.", "licz": {"sk": [{"nowa": 0.9638, "stara": 0.9741, "ile": 1868}, {"nowa": 11.05, "stara": 9.08, "ile": 12}]}, "k": "urzadzenie", "zrodla": [{"n": "URE, komunikat z 18.12.2026 (taryfy na 2027 r.)", "u": "https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13572,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzila-taryfy-na-sprzedaz-przesyl-i-dys.html"}, {"n": "Taryfa TAURON Dystrybucja na 2027 r. (Biuletyn Branżowy URE nr 225/2026)", "u": "https://bip.ure.gov.pl/download/3/21397/TauronDystrybucja.pdf"}, {"n": "Taryfa TAURON Sprzedaż na 2027 r. (Biuletyn Branżowy URE nr 228/2026)", "u": "https://bip.ure.gov.pl/download/3/21400/TauronSprzedaz.pdf"}], "bylo": "0,9741 zł za kWh i 9,08 zł opłaty stałej miesięcznie", "bedzie": "0,9638 zł za kWh i 11,05 zł miesięcznie", "sprawdzono": "2026-12-18"},
+  {"id": "mocowa", "grupa": "kazdy", "ik": "bolt", "t": "Opłata mocowa za prąd", "dla": "każdy dom", "zd": "Opłata mocowa za prąd: {kw} różnicy – stawki bez zmian.", "kw": 0, "okres": "rok", "krotko": "Każdy próg zużycia, stawki z 2026 r.", "licz": {"nowa": 24.05, "stara": 24.05, "ile": 12, "vat": 1.23}, "k": "oplata-mocowa", "zrodla": [{"n": "Informacja Prezesa URE nr 51/2026", "u": "https://www.ure.gov.pl/download/9/16549/InformacjaPUREstawkioplmocowej2027.pdf"}], "bylo": "od 5,28 zł do 29,58 zł miesięcznie z VAT", "bedzie": "od 5,28 zł do 29,58 zł miesięcznie z VAT", "sprawdzono": "2026-12-18"},
+  {"id": "papierosy", "czego": "podatku", "grupa": "jesli", "ik": "smoking-no", "t": "Papierosy", "dla": "paczka dziennie", "zd": "Paczka papierosów dziennie: {kw} więcej podatku przez rok.", "kw": 557.6, "okres": "rok", "top": true, "krotko": "Paczka dziennie, 1,53 zł więcej w paczce.", "spr": {"k": "papierosy", "wiersz": "Wyższa akcyza przez rok"}, "k": "papierosy", "zrodla": [{"n": "Ustawa o podatku akcyzowym, art. 99 i 165a (Dz.U. 2026 poz. 412)", "u": "https://api.sejm.gov.pl/eli/acts/DU/2026/412/text.pdf"}], "bylo": "10,18 zł stałej części podatku w paczce", "bedzie": "11,71 zł"},
+  {"id": "paliwo", "czego": "opłaty", "grupa": "jesli", "ik": "gas-station", "t": "Benzyna – opłata paliwowa", "obr": "Opłata paliwowa", "dla": "auto, ok. 15 000 km/rok", "zd": "Opłata paliwowa w benzynie: {kw} więcej przez rok (bez VAT).", "kw": 5.22, "okres": "rok", "top": true, "krotko": "15 000 km rocznie, 855 l, bez VAT.", "licz": {"nowa": 216.39, "stara": 210.29, "vat": 1, "litry": "sto-km"}, "k": "tankowanie", "zrodla": [{"n": "M.P. 2026 poz. 1132 (stawki na 2027 r.)", "u": "https://api.sejm.gov.pl/eli/acts/MP/2026/1132/text.pdf"}, {"n": "M.P. 2025 poz. 1238 (stawki na 2026 r.)", "u": "https://eli.gov.pl/api/acts/MP/2025/1238/text/O/M20251238.pdf"}], "bylo": "210,29 zł opłaty na 1000 litrów", "bedzie": "216,39 zł na 1000 litrów"},
+  {"id": "alkohol", "grupa": "jesli", "ik": "glass-champagne", "t": "Butelka wódki 0,5 l", "zd": "Butelka wódki 0,5 l: {kw} więcej podatku.", "kw": 4.23, "okres": "butelka", "krotko": "Piwo 0,5 l +0,17 zł, wino +0,44 zł.", "spr": {"k": "akcyza-alkohol", "zm": {"r": "3"}}, "k": "akcyza-alkohol", "zrodla": [{"n": "Dz.U. 2026 poz. 1540 (ustawa z 22.10.2026)", "u": "https://dziennikustaw.gov.pl/D2026000154001.pdf"}], "bylo": "20,64 zł podatku w butelce", "bedzie": "24,87 zł"},
+  {"id": "eplyn", "grupa": "jesli", "ik": "smoking-no", "t": "Płyn do e-papierosów 10 ml", "zd": "Płyn do e-papierosów 10 ml: {kw} więcej podatku.", "kw": 9.35, "okres": "butelka", "krotko": "Butelka 10 ml, podatek z VAT.", "licz": {"nowa": 2.2, "stara": 1.44, "ile": 10, "vat": 1.23}, "bylo": "1,44 zł akcyzy za mililitr", "bedzie": "2,20 zł za mililitr", "zrodla": [{"n": "Dz.U. 2026 poz. 1398 (ustawa z 18.09.2026)", "u": "https://api.sejm.gov.pl/eli/acts/DU/2026/1398/text.pdf"}, {"n": "Dz.U. 2026 poz. 412 (stawka na 2026 r.)", "u": "https://api.sejm.gov.pl/eli/acts/DU/2026/412/text.pdf"}]},
+  {"id": "oc", "grupa": "jesli", "ik": "car", "t": "Kara za brak OC", "dla": "auto osobowe", "zd": "Kara za brak OC: {kw} więcej jednorazowo.", "kw": 290, "okres": "raz", "krotko": "Auto bez OC ponad 14 dni.", "licz": {"nowa": 9900, "stara": 9610, "ile": 1}, "bylo": "9610 zł", "bedzie": "9900 zł", "k": "kara-oc", "zrodla": [{"n": "Dz.U. 2026 poz. 1213 (płaca minimalna 4950 zł, od niej liczy się karę)", "u": "https://dziennikustaw.gov.pl/D2026000121301.pdf"}]},
+  {"id": "bilet-katowice", "grupa": "jesli", "ik": "bus", "t": "Bilet miesięczny w Katowicach", "dla": "jedno miasto GZM", "zd": "Bilet miesięczny w Katowicach: {kw} więcej co miesiąc.", "kw": 9, "okres": "miesiąc", "krotko": "Bilet normalny „Miasto 30”.", "licz": {"nowa": 128, "stara": 119, "ile": 1}, "bylo": "119 zł", "bedzie": "128 zł", "od": "2027-01-11", "raport": true, "sprawdzono": "2026-12-18", "link": ["Bilety w 30 miastach", "/raporty/bilety-miesieczne-2027-01/"], "zrodla": [{"n": "Transport GZM, komunikat z 15.12.2026", "u": "https://transportgzm.pl/aktualnosci"}]},
+  {"id": "internet", "grupa": "jesli", "ik": "wifi", "t": "Ulga na internet znika", "zd": "Ulga na internet znika: do {kw} mniej zwrotu podatku.", "kw": 91.2, "okres": "rok", "krotko": "Kto nie odliczał jej za 2026 r.", "spr": {"k": "ulga-internet"}, "k": "ulga-internet", "zrodla": [{"n": "Dz.U. 2026 poz. 1541 (ustawa z 22.10.2026)", "u": "https://dziennikustaw.gov.pl/D2026000154101.pdf"}], "bylo": "do 91,20 zł zwrotu w roku", "bedzie": "0 zł", "sprawdzono": "2026-12-22", "kd": true},
+  {"id": "placa", "grupa": "portfel", "ik": "coins", "t": "Płaca minimalna", "dla": "pełny etat", "zd": "Płaca minimalna: {kw} więcej na rękę co miesiąc.", "kw": 98.08, "okres": "miesiąc", "krotko": "4950 zł brutto, umowa o pracę.", "spr": {"k": "pensja-netto", "minus": {"b": "4806"}}, "k": "pensja-netto", "zrodla": [{"n": "Dz.U. 2026 poz. 1213 (rozporządzenie Rady Ministrów)", "u": "https://dziennikustaw.gov.pl/D2026000121301.pdf"}], "bylo": "3605,85 zł na rękę (4806 zł brutto)", "bedzie": "3703,93 zł na rękę (4950 zł brutto)", "sprawdzono": "2026-12-22"},
+  {"id": "renta", "grupa": "portfel", "ik": "old", "t": "Renta wdowia", "zd": "Renta wdowia: {kw} więcej co miesiąc.", "kw": 366.25, "okres": "miesiąc", "krotko": "Średnie emerytury z ZUS.", "spr": {"k": "renta-wdowia"}, "k": "renta-wdowia", "zrodla": [{"n": "ZUS, komunikat z 16.10.2026", "u": "https://www.zus.pl/-/renta-wdowia-od-1-stycznia-2027-r.-wy%C5%BCsza-kwota-drugiego-%C5%9Bwiadczenia-bez-wniosku"}], "bylo": "15% drugiego świadczenia", "bedzie": "25% drugiego świadczenia", "sprawdzono": "2026-12-18"}
  ],
  "czekamy": [
-  { "ik": "flame", "t": "Cena gazu na 2027 r.", "zd": "Ustawa, która ma zostawić cenę gazu z 2026 r., czeka na podpis Prezydenta. Opłaty za dystrybucję gazu (PSG) spadają średnio o 3,29%." },
-  { "ik": "bolt", "t": "Prąd w Enei i Enerdze", "zd": "Taryf sprzedaży Enei i Energi na 2027 r. URE jeszcze nie zatwierdził – do tego czasu obowiązują stare ceny." },
-  { "ik": "smoking-no", "t": "Średnia cena paczki papierosów na 2027 r.", "zd": "Ministerstwo Finansów ogłasza ją w grudniu." }
+  {"ik": "gas-station", "t": "Podatki w cenie paliwa", "zd": "Do 31 grudnia 2026 r. VAT i akcyza na benzynę i olej napędowy są obniżone (Dz.U. 2026 poz. 1288 i 1289). Na styczeń nie ma jeszcze nowego rozporządzenia. Bez niego podatek w litrze wzrośnie."},
+  {"ik": "flame", "t": "Cena gazu na 2027 r.", "zd": "Ustawa, która ma zostawić cenę gazu z 2026 r., czeka na podpis Prezydenta (stan na 22.12.2026). Bez niej gaz zdrożeje. Opłaty za dystrybucję gazu (PSG) spadają średnio o 3,29%."},
+  {"ik": "bolt", "t": "Prąd w Enei i Enerdze", "zd": "Taryfy Enei na 2027 r. URE jeszcze nie zatwierdził. Taryfa Energi jest zatwierdzona 21 grudnia i zacznie działać dopiero w styczniu, najwcześniej po 14 dniach od ogłoszenia."}
  ],
  "faq": [
   ["Ile więcej zapłaci typowy dom w 2027 r.?", "Na dziś 52,40 zł: abonament RTV rośnie z 30,50 zł do 34,50 zł miesięcznie (48 zł rocznie), prąd u Tauronu przy 1868 kWh rocznie – 4,40 zł więcej (kilowatogodzina tańsza: 0,9638 zł zamiast 0,9741 zł, ale opłata sieciowa stała 11,05 zł zamiast 9,08 zł miesięcznie z VAT), a opłata mocowa zostaje bez zmian. Cenę gazu na 2027 r. ustali ustawa, która czeka na podpis Prezydenta."],
-  ["O ile drożeją papierosy od 1 stycznia 2027 r.?", "Stała część akcyzy rośnie z 414 zł do 476,10 zł za 1000 sztuk. W paczce 20 sztuk to 1,53 zł więcej podatku z VAT, przy paczce dziennie 557,60 zł rocznie. Cenę w sklepie ustala producent."],
-  ["Czy benzyna zdrożeje od stycznia?", "Opłata paliwowa rośnie: benzyna z 210,29 zł do 216,39 zł za 1000 litrów, olej napędowy z 453,52 zł do 466,68 zł (z VAT: 7,50 zł i 16,19 zł na 1000 litrów). Auto na benzynę, które przejeżdża 15 000 km rocznie (855 l przy 5,7 l na 100 km), zapłaci 6,42 zł więcej przez rok. Akcyza na paliwa zostaje bez zmian. Cena na stacji zależy głównie od cen ropy."],
-  ["Co zmienia się na plus?", "Płaca minimalna rośnie do 4950 zł brutto – na rękę 3703,93 zł, o 98,08 zł więcej niż w 2026 r. Renta wdowia to od stycznia 25% drugiego świadczenia zamiast 15% – ZUS podwyższy ją sam, bez wniosku."]
+  ["O ile drożeją papierosy od 1 stycznia 2027 r.?", "Stała część akcyzy rośnie z 414 zł do 476,10 zł za 1000 sztuk. W paczce 20 sztuk to 1,53 zł więcej podatku z VAT, przy paczce dziennie 557,60 zł rocznie. Cenę w sklepie ustala producent. Średnia cena paczki, którą Ministerstwo Finansów ogłosiło na 2027 r., to 24,54 zł (na 2026 r.: 20,63 zł)."],
+  ["Czy benzyna zdrożeje od stycznia?", "Tego jeszcze nie wiadomo. Opłata paliwowa rośnie tylko trochę: benzyna z 210,29 zł do 216,39 zł za 1000 litrów, olej napędowy z 453,52 zł do 466,68 zł (bez VAT). Ważniejsze są podatki: obniżony VAT (8%) i niższa akcyza na benzynę i olej napędowy obowiązują do 31 grudnia 2026 r. Rozporządzenia na styczeń jeszcze nie ma (stan na 22.12.2026)."],
+  ["Co zmienia się na plus?", "Płaca minimalna rośnie do 4950 zł brutto – na rękę 3703,93 zł, o 98,08 zł więcej niż w 2026 r. Renta wdowia to od stycznia 25% drugiego świadczenia zamiast 15% – ZUS podwyższy ją sam, bez wniosku."],
+  ["Co się nie zmienia od stycznia 2027 r.?", "Skala podatku PIT zostaje: 12% do 120 000 zł rocznie i 32% powyżej – Prezydent zawetował nowe progi 22 listopada 2026 r., a Sejm weta nie odrzucił (stan na 22.12.2026). Stawki opłaty mocowej są takie same jak w 2026 r. Emerytury i dodatek pielęgnacyjny zmieniają się dopiero 1 marca."]
  ]
 }

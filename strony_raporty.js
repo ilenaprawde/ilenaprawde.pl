@@ -150,12 +150,12 @@ function mediaSekcje({ RR = [], IX = null, SIX = null, IX_SVG = null, topZm = []
   if (IX && SIX) T.push({ ik: 'chart-bar', t: `Indeks cen: co podrożało w ${SIX.okrK(IX)}?`, zd: SIX.zdanie(IX), u: `/indeks/${IX.miesiac}/`, l: 'Indeks z danymi CSV' });
   if (topZm.length) T.push({ ik: 'trending-up', t: 'Co zmieniło się w cenach w tym tygodniu?', zd: topZm.slice(0, 2).map(t => t.zd).join(' ') + (topZm.slice(0, 2).some(t => /^koszyk-/.test(t.id)) ? ' Ceny zakupów z konkretnego sklepu, nie średnia dla Polski.' : ''), u: '/ceny/', l: 'Ceny dziś' });
   const Zr = ZMIANY.filter(Z => dzis <= `${Z.rok}-01-31` && Z.W).pop();
-  if (Zr) T.push({ ik: 'calendar', t: `Co zdrożeje od 1 stycznia ${Zr.rok}?`, zd: Zr.W.sumaZd + ' ' + Zr.pozycje.filter(p => p.grupa !== 'kazdy' && p.kw > 0 && p.top).slice(0, 1).map(p => p.zd.replace('{kw}', zl(p.kw))).join(''), u: Zr.adres, l: 'Lista zmian ze źródłami' });
+  if (Zr) T.push({ ik: 'calendar', t: `Co drożeje od stycznia ${Zr.rok}?`, zd: Zr.W.sumaZd + ' ' + Zr.pozycje.filter(p => p.grupa !== 'kazdy' && p.kw > 0 && p.top).slice(0, 1).map(p => p.zd.replace('{kw}', zl(p.kw))).join(''), u: Zr.adres, l: 'Lista zmian ze źródłami' });
   const tematy = T.slice(0, 6).map(x => `<li class="dm-tem"><h3>${ik(x.ik)}${esc(x.t)}</h3><p>${esc(x.zd)}</p><p class="rk-l"><a href="${baza}${x.u}">${esc(x.l)} →</a></p></li>`).join('\n');
   // kalendarz zmian: najbliższe 60 dni – tylko z danych o zmianach z datą (dane/zmiany_RRRR.json, raporty); nic nie dopisujemy ręcznie
   const do60 = new Date(Date.parse(dzis + 'T12:00:00Z') + 60 * 864e5).toISOString().slice(0, 10);
   const K = [];
-  ZMIANY.forEach(Z => { const d = `${Z.rok}-01-01`; if (d >= dzis && d <= do60) Z.pozycje.filter(p => p.kw).forEach(p => K.push({ d, t: p.zd.replace('{kw}', zl(p.kw)), u: Z.adres + '#z-' + p.id, n: 'Źródło i wyliczenie' })); });
+  ZMIANY.forEach(Z => { Z.pozycje.filter(p => p.kw && !p.raport).forEach(p => { const d = p.od || `${Z.rok}-01-01`; if (d >= dzis && d <= do60) K.push({ d, t: p.zd.replace('{kw}', zl(p.kw)), u: Z.adres + '#z-' + p.id, n: 'Źródło i wyliczenie' }); }); });
   RR.forEach(Rp => Rp.miasta.forEach(x => {
     if (x.zmiana && x.zmiana.od >= dzis && x.zmiana.od <= do60) K.push({ d: x.zmiana.od, t: `Bilet miesięczny ${x.w}: ${zl(x.zmiana.cena)} zamiast ${zl(x.cena)}.`, u: adres(Rp) + '#' + x.slug, n: 'Źródło w raporcie' });
     const p = x.mieszkaniec && x.mieszkaniec.pozniej; if (p && p.od >= dzis && p.od <= do60) K.push({ d: p.od, t: `Bilet dla mieszkańca ${x.w}: ${zl(p.cena)} zamiast ${zl(x.mieszkaniec.cena)}.`, u: adres(Rp) + '#' + x.slug, n: 'Źródło w raporcie' });

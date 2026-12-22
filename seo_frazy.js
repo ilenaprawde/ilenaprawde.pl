@@ -199,7 +199,7 @@ const FRAZY = [
  ['ile przepłacam za rachunki', '/moje-rachunki/'],   // N227
  ['ulga na dziecko 2026', '/kalkulatory/ulga-na-dziecko/'],   // N230: sezon PIT
  ['czy opłaca się wspólne rozliczenie', '/kalkulatory/wspolne-rozliczenie/'],   // N230
- ['co zdrożeje od 1 stycznia 2027', '/ceny/zmiany-2027/'],   // N239: strona sezonowa (rok w tytule), opis z danymi – dane/zmiany_2027.json
+ ['co drożeje od stycznia 2027', '/ceny/zmiany-2027/'],   // N239, N379 (było „co zdrożeje od 1 stycznia 2027”): strona sezonowa (rok w tytule), opis z danymi – dane/zmiany_2027.json
  ['kara za brak OC 2027', '/kalkulatory/kara-oc/'],   // N245: sezon styczeń (nowe stawki od 1.01)
  ['ile kosztują ferie w górach', '/kalkulatory/ferie/'],   // N245: ferie 18.01–28.02.2027
  ['kawa z kapsułek czy mielona', '/kalkulatory/kawa/'],   // N247 (#60)

@@ -15,7 +15,7 @@ const naDzien = (d, fn) => { const s = w.ILE_DZIS; w.ILE_DZIS = d; try { return 
 const kalk = (id) => I.KALK.find((k) => k.id === id);
 const wynik = (id, zm) => { const r = I.licz(kalk(id), zm || {}); return JSON.stringify({ svt: r.r.svt, l: r.r.l, z: r.r.z }); };
 // które kalkulatory biorą kwotę z URZ (opis źródeł `s` musi ją zawierać)
-const UZYCIE = { placa_min: ['zwolnienie-lekarskie'], najnizsza_emerytura: ['renta-wdowia', 'trzynasta-emerytura'], dodatek_pielegnacyjny: ['dodatek-pielegnacyjny'], zasilek_pielegnacyjny: ['dodatek-pielegnacyjny'], zasilek_pogrzebowy: ['zasilek-pogrzebowy'] };
+const UZYCIE = { placa_min: ['zwolnienie-lekarskie'], najnizsza_emerytura: ['renta-wdowia', 'trzynasta-emerytura'], dodatek_pielegnacyjny: ['dodatek-pielegnacyjny'], zasilek_pielegnacyjny: ['dodatek-pielegnacyjny'], zasilek_pogrzebowy: ['zasilek-pogrzebowy'], cena_paczki: ['papierosy'] };
 const kw = (v) => String(v).replace('.', ',');
 
 // (1) tabela
@@ -39,6 +39,14 @@ const l4d = [naDzien(S, () => wynik('zwolnienie-lekarskie')), naDzien(N, () => w
 if (l4d[0] !== l4d[1]) zle('L4 – przykład z odc. #66 (4950 zł) zmienia się na przełomie roku'); else ok('L4 – przykład z odc. #66 (4950 zł) bez zmian: 157,41 zł');
 const ak = [naDzien(S, () => I.licz(kalk('akcyza-alkohol'), {}).r.z.a), naDzien(N, () => I.licz(kalk('akcyza-alkohol'), {}).r.z.a)];
 if (ak[0] !== 'Podatek rośnie o' || ak[1] !== 'Podatek wzrósł o') zle(`akcyza – zdanie: „${ak[0]}” / „${ak[1]}”`); else ok('akcyza: „Podatek rośnie o” do 31.12, „Podatek wzrósł o” od 1.01');
+// N379: papierosy – cena paczki w polu i teksty przełączają się przy wczytaniu dane.js (jak TARYFY_2027), dlatego wczytujemy dwa razy
+{ const kod = fs.readFileSync(path.join(__dirname, 'dane.js'), 'utf8');
+  const dnia = (d) => { const x = { ILE_DZIS: d }; vm.runInNewContext(kod, { window: x, Intl, Date, Math, Number, String, Object, Array, JSON, RegExp, console, parseFloat, isNaN }); const J = x.ILE, c = J.KALK.find((k) => k.id === 'papierosy'); return { v: c.in[0].v, r: J.licz(c, {}).r.sv, t: [c.sd, JSON.stringify(c.faq), J.przykladTekst(c), J.RANKING.find((r) => r.id === 'papierosy').prz].join(' '), film: J.wynikDzis(J.ODCINKI.find((o) => o.nr === 53)) }; };
+  const a = dnia(S), b = dnia(N);
+  if (a.v !== '20,63' || a.r !== 7529.95 || b.v !== '24,54' || b.r !== 8957.1) zle(`papierosy: 31.12 ${a.v} zł / ${a.r}, 1.01 ${b.v} zł / ${b.r} (oczekiwane 20,63 / 7529,95 i 24,54 / 8957,1)`);
+  else if (/24,54|8957/.test(a.t) || /20,63|7529|1273/.test(b.t) || !/24,54/.test(b.t)) zle('papierosy: teksty (sd, FAQ, przykład, ranking) nie zgadzają się z ceną dnia');
+  else if (a.film !== 7529.95 || b.film !== 7529.95) zle(`papierosy: wynik filmu #53 zmienia się (${a.film} / ${b.film})`);
+  else ok('papierosy: 31.12.2026 → 20,63 zł (7529,95 zł/rok), 1.01.2027 → 24,54 zł (8957,10 zł/rok); wynik filmu #53 bez zmian'); }
 // pozostałe kalkulatory: na przełomie roku liczą tak samo (zmiana w przepisach od 1.01 jest już w nich wpisana jako porównanie 2026/2027)
 let rozne = [];
 for (const c of I.KALK) { if (['zwolnienie-lekarskie', 'akcyza-alkohol'].includes(c.id)) continue; const a = naDzien(S, () => wynik(c.id)), b = naDzien(N, () => wynik(c.id)); if (a !== b) rozne.push(c.id); }
