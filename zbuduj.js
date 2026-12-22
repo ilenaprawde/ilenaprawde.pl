@@ -1504,34 +1504,40 @@ ${analityka}
 </html>
 `);
   }
+  let plPlikW = null;
   // ---- N339: „Na weekend w Twoim województwie” – /weekend/ (wybór województwa) i /weekend/<woj>/ (16 stron, zawsze – bez kart: uczciwy komunikat + stałe niedrogie miejsca);
   //   zakładka „Na weekend” obok „Okazje” (bez nowej pozycji w menu – N234/N244); „Ustaw przypomnienie” = .ics na dzień wydarzenia; „Udostępnij” = obrazek (obrazek.js zWeekendu)
   {
     const dzisB = dataPL(Date.now());
     const D = SW.wczytaj(fs, dzisB, console.log);
     WEEKEND_D = D;
-    const h = { esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL };   // N370: formularz „Znasz miejsce na weekend?” → Worker /zgloszenie
+    const DT = ST.wczytaj(fs, dzisB);   // N391: strona bez ofert linkuje do „W tygodniu” z liczbą ofert
+    const h = { tyg: s => SW.ileOfert(DT.karty.filter(k => !s || k.woj === s)), esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL };   // N370: formularz „Znasz miejsce na weekend?” → Worker /zgloszenie
     fs.mkdirSync('weekend/przypomnij', { recursive: true });
     const teraz = dzisB.replace(/-/g, '') + 'T050000Z', zost = new Set();
     SW.wszystkieKarty(D).forEach(k => { const f = `weekend/przypomnij/${k.id}.ics`, t = SW.ics(k, teraz); zost.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
     fs.readdirSync('weekend/przypomnij').forEach(n => { const f = 'weekend/przypomnij/' + n; if (!zost.has(f)) fs.rmSync(f); });
-    const strona = (plik, tytul, opis, okr, tresc, L, sw) => zapisz(cel(plik), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: ldOkr(okr, ORIGIN + '/' + plik.replace(/index\.html$/, ''), bezSuf(tytul), opis) })) + `
+    // N391: „Cała Polska” – treść kart poza pierwszą dwunastką w osobnym pliku, pobieranym dopiero po „Pokaż więcej” / filtrze (skrót wszystkich kart jest w HTML)
+    const plPlik = (P, plik) => { if (!P) { fs.rmSync(plik, { force: true }); return null; } const t = JSON.stringify(P.plik); let st = null; try { st = fs.readFileSync(plik, 'utf8'); } catch (e) {} if (st !== t) zapisz(plik, t); return Object.assign({ u: `${BAZA}/${plik}?v=${crypto.createHash('md5').update(t).digest('hex').slice(0, 8)}` }, P.skrot); };
+    plPlikW = plPlik;
+    const strona = (plik, tytul, opis, okr, tresc, L, sw, pl) => zapisz(cel(plik), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: ldOkr(okr, ORIGIN + '/' + plik.replace(/index\.html$/, ''), bezSuf(tytul), opis) })) + `
 <body class="dz-abonamenty rkpage okpage wepage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Na', 'weekend'], baza: BAZA, menu: 'oka' })}
 <main class="col nad">
 ${tresc}
 ${stopkaN}
 </main>
-<script>window.ILE_WEEKEND=${JSON.stringify(SW.daneObrazka(L, !!sw)).replace(/</g, '\\u003c')};${SW.JS}</script>
+<script>window.ILE_WEEKEND=${pl ? SW.wSkrypt(Object.fromEntries(L.map(k => [k.id, pl.plik[k.id][1]]))) + ';window.ILE_KARTY=' + SW.wSkrypt(pl.sk) : SW.wSkrypt(SW.daneObrazka(L, !!sw))};${SW.JS}</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
 ${analityka}
 </body>
 </html>
 `);
-    const opisW = D.karty.length ? `Za darmo albo niedrogo: ${D.karty.length} pomysłów ${D.weekend.swieta ? 'na święta i Nowy Rok (' + SW.zakresWeekendu(D.weekend) + ')' : 'na weekend ' + SW.zakresWeekendu(D.weekend)} w 16 województwach – baseny, muzea, koncerty. Sprawdzone u organizatora.` : 'Za darmo albo do 20 zł na osobę: pomysły na weekend w 16 województwach – baseny, muzea, koncerty. Nowe w każdy czwartek, sprawdzone u organizatora.';
+    const opisW = D.karty.length ? `Za darmo albo niedrogo: ${D.karty.length} pomysłów ${D.weekend.swieta ? 'na święta i Nowy Rok (' + SW.zakresWeekendu(D.weekend) + ')' : 'na weekend ' + SW.zakresWeekendu(D.weekend)} w 16 województwach – baseny, muzea, koncerty. Sprawdzone u organizatora.` : 'Za darmo albo do 20 zł na osobę: pomysły na weekend w 16 województwach – baseny, muzea, koncerty. Nowe oferty co tydzień, sprawdzone u organizatora.';
+    const PW = SW.polskaDane(D, h); if (PW) PW.sk = plPlik(PW, 'weekend/karty.json'); else plPlik(null, 'weekend/karty.json');
     strona('weekend/index.html', 'Co taniej w ten weekend? Pomysły | Ile Naprawdę', opisW.slice(0, 155), [['Okazje', '/okazje/'], ['Na weekend', '/weekend/']],
-      SW.stronaWybor(D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['Na weekend']], BAZA) }, h)), []);
+      SW.stronaWybor(D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['Na weekend']], BAZA), pl: PW }, h)), PW ? PW.pierwsze : [], false, PW);
     SW.WOJ.forEach(([n, s]) => {
       const S = SW.seoWoj(s, D), V = SW.widok(s, D), L = V.karty;   // N382: ferie województwa = wydanie „Na ferie”
       strona(`weekend/${s}/index.html`, S.t, S.d, [['Okazje', '/okazje/'], ['Na weekend', '/weekend/'], [n, `/weekend/${s}/`]],
@@ -1544,19 +1550,19 @@ ${analityka}
     const dzisB = dataPL(Date.now());
     const D = ST.wczytaj(fs, dzisB, console.log);
     TYDZIEN_D = D;
-    const h = { esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL };
+    const wK = SW.wszystkieKarty(WEEKEND_D), h = { wk: { D: WEEKEND_D, ile: s => SW.ileOfert(wK.filter(k => !s || k.woj === s)) }, esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL };
     fs.mkdirSync('w-tygodniu/przypomnij', { recursive: true });
     const teraz = dzisB.replace(/-/g, '') + 'T050000Z', zost = new Set();
     D.karty.forEach(k => { const f = `w-tygodniu/przypomnij/${k.id}.ics`, t = SW.ics(k, teraz); zost.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
     fs.readdirSync('w-tygodniu/przypomnij').forEach(n => { const f = 'w-tygodniu/przypomnij/' + n; if (!zost.has(f)) fs.rmSync(f); });
-    const strona = (plik, tytul, opis, okr, tresc, L) => zapisz(cel(plik), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: ldOkr(okr, ORIGIN + '/' + plik.replace(/index\.html$/, ''), bezSuf(tytul), opis) })) + `
+    const strona = (plik, tytul, opis, okr, tresc, L, pl) => zapisz(cel(plik), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: ldOkr(okr, ORIGIN + '/' + plik.replace(/index\.html$/, ''), bezSuf(tytul), opis) })) + `
 <body class="dz-abonamenty rkpage okpage wepage tkpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['W', 'tygodniu'], baza: BAZA, menu: 'oka' })}
 <main class="col nad">
 ${tresc}
 ${stopkaN}
 </main>
-<script>window.ILE_WEEKEND=${JSON.stringify(SW.daneObrazka(L, false, '/w-tygodniu/', dzisB)).replace(/</g, '\\u003c')};${SW.JS}</script>
+<script>window.ILE_WEEKEND=${pl ? SW.wSkrypt(Object.fromEntries(L.map(k => [k.id, pl.plik[k.id][1]]))) + ';window.ILE_KARTY=' + SW.wSkrypt(pl.sk) : SW.wSkrypt(SW.daneObrazka(L, false, '/w-tygodniu/', dzisB))};${SW.JS}</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
 ${analityka}
@@ -1564,8 +1570,9 @@ ${analityka}
 </html>
 `);
     const SWy = ST.seoWybor(D);
+    const PT = ST.polskaDane(D, h); if (PT) PT.sk = plPlikW(PT, 'w-tygodniu/karty.json'); else plPlikW(null, 'w-tygodniu/karty.json');
     strona('w-tygodniu/index.html', SWy.t, SWy.d, [['Okazje', '/okazje/'], ['W tygodniu', '/w-tygodniu/']],
-      ST.stronaWybor(D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['W tygodniu']], BAZA) }, h)), []);
+      ST.stronaWybor(D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['W tygodniu']], BAZA), pl: PT }, h)), PT ? PT.pierwsze : [], PT);
     SW.WOJ.forEach(([n, s]) => {
       const S = ST.seoWoj(s, D), L = D.karty.filter(k => k.woj === s);
       strona(`w-tygodniu/${s}/index.html`, S.t, S.d, [['Okazje', '/okazje/'], ['W tygodniu', '/w-tygodniu/'], [n, `/w-tygodniu/${s}/`]],

@@ -1,0 +1,6 @@
+{
+ "_info": "N391: wydania specjalne „Na weekend” dla całej Polski (fabryka: silnik/weekend.py → WYDANIA_SPECJALNE bez pola woj) – strona liczy z nich, kiedy pojawią się następne oferty. Nowe wydanie w fabryce = ten sam wpis tutaj (pilnuje test_filtry.js, gdy obok jest repo fabryki). Ferie: dane/ferie.json → terminy.",
+ "wydania": [
+  { "od": "2026-12-26", "do": "2027-01-06", "pub": "2026-12-24", "nazwa": "Na święta i Nowy Rok" }
+ ]
+}

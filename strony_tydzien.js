@@ -43,36 +43,45 @@ function przerwaHtml(D, s, h) {
   return `<p class="pyt we-przerwa">${ikona('calendar', 'tik m')}<a href="${h.baza}/weekend/${s ? s + '/' : ''}">${n}</a>: propozycje na każdy dzień ${dataSl(p.od)} – ${dataSl(p.do)}.</p>`;
 }
 
-const NOTA_T = 'Propozycje wybieramy sami, bez prowizji. Cenę, dzień i godziny sprawdzamy na stronie organizatora. Stałe promocje („co tydzień”) sprawdzamy co tydzień, w święta i ferie codziennie – firmy potrafią je wyłączyć. Województwo to nie odległość – sprawdź dojazd.';
-const NOWE_T = 'Nowe propozycje dochodzą codziennie, karta znika po swoim dniu.';
+const NOTA_T = 'Propozycje wybieramy sami, bez prowizji. Cenę, dzień i godziny sprawdzamy na stronie organizatora. ' + SW.NIEDROGIE + ' Stałe promocje („co tydzień”) sprawdzamy co tydzień, w święta i ferie codziennie – firmy potrafią je wyłączyć. Województwo to nie odległość – sprawdź dojazd.';
+const NOWE_T = 'Nowe oferty codziennie po 10:00. Karta znika po swoim dniu.';
+
+// N391: strona bez ofert – kiedy będą i link do „Na weekend” (z liczbą) albo zapowiedź najbliższego wydania; h.wk = {D, ile(s)} z zbuduj.js
+function pustoHtml(s, h) {
+  const n = h.wk ? h.wk.ile(s) : 0, W = h.wk && h.wk.D.weekend && h.wk.D.weekend.swieta ? h.wk.D.weekend.nazwa || 'Na święta i Nowy Rok' : 'Na weekend';
+  const gdzie = s ? 'w ' + h.esc(wMiejscowniku(wojNazwa(s))) : 'w całej Polsce';
+  return `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert ${gdzie}. <b>Nowe oferty codziennie po 10:00.</b></p>${n ? `<p class="we-teraz"><a class="cta" href="${h.baza}/weekend/${s ? s + '/' : ''}">${h.esc(W)} ${gdzie}: ${n} ${SW.odmOf(n)} →</a></p>` : h.wk ? `<p class="pyt">${SW.zapHtml(s, h.wk.D, h.esc)}</p>` : ''}`;
+}
+const MINELY = '<section class="card" id="we-past" hidden><p class="pyt">Te oferty już minęły. Nowe codziennie po 10:00.</p></section>';
 
 function stronaWoj(s, D, h0) {
   const h = Object.assign({}, h0, { swieta: false, sc: SC, dzis: D.dzis });
-  const { esc, ikona } = h, n = wojNazwa(s), L = D.karty.filter(k => k.woj === s);
+  const { esc, ikona } = h, n = wojNazwa(s), L = D.karty.filter(k => k.woj === s), ile = SW.ileOfert(L);
   return `<section class="card rk-glowa">${h.okruszki}${SW.zakladki('tydzien', h.baza)}
 <h1>Co taniej w tygodniu w ${esc(wMiejscowniku(n))}?</h1>
-<p class="pyt we-d">${L.length ? `${L.length} ${SW.odmPom(L.length)} od poniedziałku do piątku.` : 'Od poniedziałku do piątku – jeszcze bez sprawdzonych propozycji.'}</p>
+${L.length ? SW.glowaDla(`${ile} ${SW.odmOf(ile)}, pon.–pt.`, L) : pustoHtml(s, h)}
 ${przerwaHtml(D, s, h)}<div class="we-sel">${SW.wyborWoj(D, h.baza, s, esc, SC + '/')}${SW.wyborMiasta(L, esc, s)}</div>${SW.filtrDni(L, 'tydzien')}${SW.filtry(L)}${SW.INFO}</section>
 ${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista">${SW.listaKart(L, h)}</div>
-${SW.PUSTO}`
-    : `<section class="card"><p class="pyt">Na najbliższe dni powszednie nie mamy jeszcze sprawdzonych propozycji w ${esc(wMiejscowniku(n))}. Wolimy pokazać dwie dobre niż pięć przypadkowych. Zajrzyj też do zakładki <a href="${h.baza}/weekend/${s}/">Na weekend</a>.</p></section>`}
-<section class="card" id="we-past" hidden><p class="pyt">Te propozycje już minęły. Nowe dochodzą codziennie.</p></section>
+${SW.PUSTO}
+${MINELY}` : ''}
 ${SW.zglosMiejsce(s, h).replace('Znasz darmowe albo tanie miejsce na weekend?', 'Znasz darmowe albo tanie miejsce?')}
-<section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE_T}</b></p><p class="pyt rk-st">${esc(NOTA_T)}</p><p class="pyt">Inne województwa: ${WOJ.filter(w => w[1] !== s).map(([wn, ws]) => `<a href="${h.baza}${SC}/${ws}/">${esc(wn)}</a>`).join(', ')}.</p>${SW.miastaZwin(s, esc)}</section>`;
+<section class="card">${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE_T}</b></p>` : ''}<p class="pyt rk-st">${esc(NOTA_T)}</p><p class="pyt">Inne województwa: <a href="${h.baza}${SC}/">Cała Polska</a>, ${WOJ.filter(w => w[1] !== s).map(([wn, ws]) => `<a href="${h.baza}${SC}/${ws}/">${esc(wn)}</a>`).join(', ')}.</p>${SW.miastaZwin(s, esc)}</section>`;
 }
 
+// strona /w-tygodniu/ – N391: „Cała Polska” (ta sama lista i filtry), niżej linki do 16 województw; h.pl = wynik polskaDane
+const polskaDane = (D, h) => D.karty.length ? Object.assign({ L: D.karty, tryb: 'tydzien' }, SW.polska(D.karty, Object.assign({}, h, { swieta: false, sc: SC, dzis: D.dzis }), 'tydzien', () => false)) : null;
 function stronaWybor(D, h) {
-  const { esc, ikona } = h;
-  const ile = s => D.karty.filter(k => k.woj === s).length;
-  const darmo = D.karty.filter(k => k.rodzaj === 'darmo').length;
+  const { esc, ikona } = h, L = D.karty, ile = SW.ileOfert(L);
   return `<section class="card rk-glowa">${h.okruszki}${SW.zakladki('tydzien', h.baza)}
 <h1>Co taniej w tygodniu?</h1>
-<p class="pyt we-d">${D.karty.length ? `Od poniedziałku do piątku: ${D.karty.length} ${SW.odmPom(D.karty.length)} w ${new Set(D.karty.map(k => k.woj)).size} województwach${darmo ? `, w tym ${darmo} za darmo` : ''}.` : 'Tańsze kręgle, gokarty i kino w dni powszednie, darmowe wydarzenia.'} Wybierz województwo.</p>
-${SW.wyborWoj(D, h.baza, '', esc, SC + '/')}
-${przerwaHtml(D, '', h)}<p class="pyt we-zap" id="we-zap" hidden></p></section>
-<section class="card" aria-labelledby="hwl"><h2 id="hwl">Województwa</h2><ul class="we-wl">${WOJ.map(([n, s]) => `<li><a href="${h.baza}${SC}/${s}/">${ikona('map-pin', 'tik m')}<span>${esc(n)}</span><small>${ile(s) ? `${ile(s)} ${SW.odmPom(ile(s))}` : 'wkrótce'}</small></a></li>`).join('')}</ul></section>
+${L.length ? SW.glowaDla(`${ile} ${SW.odmOf(ile)}, pon.–pt.`, L) : pustoHtml('', h)}
+${przerwaHtml(D, '', h)}<div class="we-sel">${SW.wyborWoj(D, h.baza, '', esc, SC + '/')}${SW.wyborMiastaPL(L, esc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${SW.filtrDni(L, 'tydzien')}${SW.filtry(L)}${SW.INFO}</section>
+${SW.wyroznione('', D, h)}${h.pl ? `<div id="we-lista">${h.pl.html}</div>
+${SW.PUSTO}
+${MINELY}
+` : ''}<section class="card" aria-labelledby="hwl"><h2 id="hwl">Województwa</h2><ul class="we-wl">${WOJ.map(([n, s]) => { const c = SW.ileOfert(L.filter(k => k.woj === s)); return `<li><a href="${h.baza}${SC}/${s}/">${ikona('map-pin', 'tik m')}<span>${esc(n)}</span><small>${c ? `${c} ${SW.odmOf(c)}` : 'wkrótce'}</small></a></li>`; }).join('')}</ul></section>
 ${SW.zglosMiejsce('', h).replace('Znasz darmowe albo tanie miejsce na weekend?', 'Znasz darmowe albo tanie miejsce?')}
-<section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE_T}</b></p><p class="pyt rk-st">${esc(NOTA_T)}</p></section>`;
+<section class="card">${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE_T}</b></p>` : ''}<p class="pyt rk-st">${esc(NOTA_T)}</p></section>`;
 }
 
 // SEO (N226): tytuł = pytanie, opis zaczyna się od odpowiedzi z kwotą
@@ -115,4 +124,4 @@ if (require.main === module) {
   process.exit(bl.length ? 1 : 0);
 }
 
-module.exports = { PLIK, SC, wczytaj, stronaWoj, stronaWybor, seoWoj, seoWybor, przerwaHtml };
+module.exports = { PLIK, SC, wczytaj, polskaDane, stronaWoj, stronaWybor, seoWoj, seoWybor, przerwaHtml };

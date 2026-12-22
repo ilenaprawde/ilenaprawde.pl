@@ -1582,3 +1582,23 @@ mark,.tresc mark{background:linear-gradient(transparent 68%,#FFE04A 68%);color:i
  .col .we-sh.we-sh{margin:0 0 8px;padding-top:8px;padding-bottom:8px}
 }
 @media(min-width:720px){.we-sel{grid-template-columns:260px 300px}.okpage .we-dni,.okpage .we-rz{margin-top:10px}}
+/* =====================================================================================================================
+   N391 (22.12.2026): trzy kategorie (telefon: cztery równe przyciski w jednym rzędzie, liczba pod nazwą), „Dla kogo” obok zdania z liczbą
+   ofert, znaczek kategorii na karcie (słowo + kolor), jedna lista bez sekcji, strona bez ofert, „Cała Polska” dociągana z pliku.
+   ===================================================================================================================== */
+.we-gd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 0}
+.wepage .rk-glowa .we-gd .we-d{margin:0;flex:1 1 auto;min-width:0}
+.we-dla{flex:none;width:150px;min-height:44px;font:inherit;font-size:16px;padding:6px 4px 6px 8px;border:1px solid var(--obrys);border-radius:8px;background-color:#fff;color:var(--tekst)}
+.we-nied{margin:6px 0 0}.we-nied[hidden]{display:none}
+.we-zn{display:inline-block;padding:2px 9px;border-radius:6px;font-size:15px;line-height:1.4;font-weight:700;margin-right:2px}
+.we-zn.we-darmo{background:#DFF3E4;color:#14532B}.we-zn.we-taniej{background:#FFE9C7;color:#6B3F00}.we-zn.we-niedroga{background:#E6EBF7;color:#26407A}
+.we-k .we-r,.we-k .we-r.we-r{display:block;margin:0 0 6px;padding:0;background:none;font-size:15px;font-weight:500;color:var(--mut)}
+.we-lad{opacity:.55}
+.we-teraz{margin:8px 0 4px}.we-teraz .cta{margin-left:0;text-align:left;font-size:16px!important}
+@media(max-width:719px){
+ .we-sel{grid-template-columns:minmax(0,166px) minmax(0,1fr)}.we-sel .we-wf select{padding-left:8px!important;padding-right:0!important}
+ .okpage .we-rz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;overflow:visible}
+ .okpage .we-rz button{display:block;width:100%;padding-left:0!important;padding-right:0!important;line-height:1.15;font-size:13px;letter-spacing:-.1px;text-align:center;white-space:nowrap}
+ .okpage .we-rz button i{display:block;font-size:13px}
+}
+@media(min-width:720px){.we-gd{justify-content:flex-start;gap:16px}.we-gd .we-d{flex:0 1 auto!important}}

@@ -3,6 +3,8 @@
 //   node test_filtry.js      (Playwright, 375 px; karty PRÓBNE tworzone w pamięci – dat i plików strony nie zmienia; kod 1 = błąd)
 // Sprawdza: pole „Miasto lub gmina” (kolejność, liczby, okolice tylko z listy gmin), dni i rodzaj razem z miastem, „także w: …”, link #miasto=…,
 // błędne miasto, pusty wynik, „Pokaż więcej”, link #w-<karta> z obrazka, przeplatanie miast, przypomnienie i „Udostępnij”, brak zapisu w przeglądarce.
+// N391: kategorie (Wszystkie = Za darmo + Promocje + Niedrogie), „Dla kogo”, link #miasto=…&rodzaj=…&dla=…, „Cała Polska” (karty dociągane z pliku), strona bez ofert
+// (zapowiedź liczona na dany dzień i godzinę) i zgodność dane/weekend_wydania.json z fabryką (gdy repo fabryki jest obok).
 'use strict';
 const fs = require('fs'), path = require('path');
 const SW = require('./strony_weekend.js'), ST = require('./strony_tydzien.js');
@@ -35,6 +37,33 @@ ok(reszta.join() === reszta.slice().sort((a, b) => a.localeCompare(b, 'pl')).joi
 ok(!SW.miejscowosci(L.filter(x => ['Białystok', 'Łomża'].includes(x.miasto)), 'podlaskie').some(o => / i okolice/.test(o.n)), 'okolice tylko, gdy ofertę ma gmina podmiejska');
 ok(SW.wyborMiasta(L.slice(0, 9), esc, 'podlaskie') === '', 'jedna miejscowość = bez pola miasta');
 
+// ---------- N391: kategorie, dla kogo, kolejność, zapowiedź wydania ----------
+const n1 = k('Łomża', [2], { rodzaj: 'niedroga', kw: 15, pod: 'za osobę', osz: 10 }), hN = { esc, ikona: () => '', udostepnij: () => '', baza: '' };
+ok(/we-zn we-niedroga">Niedrogo</.test(SW.karta(n1, hN)) && !/Taniej o|zamiast/.test(SW.karta(n1, hN)), 'karta „Niedrogo” nie sugeruje oszczędności');
+ok(/we-taniej">Promocja −50%</.test(SW.karta(L[0], hN)) && /we-darmo">Za darmo</.test(SW.karta(L[3], hN)), 'znaczki „Promocja −50%” i „Za darmo”');
+const dk = (w, z, a, o) => { const x = Object.assign({}, L[3], w); ok(SW.zDziecmi(x) === z && SW.zeZnajomymi(x) === a, 'dla kogo: ' + o, [SW.zDziecmi(x), SW.zeZnajomymi(x)]); };
+dk({}, true, true, 'oferta dla wszystkich pasuje do obu'); dk({ war: 'Tylko dla osób 18+.' }, false, true, '18+'); dk({ war: 'Tylko dla osób od 60 lat, weź dokument.' }, false, true, 'tylko seniorzy');
+dk({ war: 'Dla dzieci, uczniów, studentów do 25 lat, emerytów i rencistów.' }, true, true, 'ulgowy'); dk({ war: 'Tylko dla osób od 8 do 26 lat.' }, true, true, '8–26 lat'); dk({ war: 'Dzieci od 7 do 18 lat.' }, true, false, 'bilet dziecięcy');
+dk({ war: 'Dzieci do 7 lat wchodzą za darmo.' }, true, true, 'dopisek o małych dzieciach'); dk({ dla: 'dzieci' }, true, false, 'dla dzieci'); dk({ dla: 'znajomi' }, false, true, 'dla znajomych'); dk({ t: 'Wykład o mózgu seniora', war: 'Dla każdego, nie tylko seniorów.' }, true, true, 'nie tylko seniorzy');
+const wR = SW.uloz(SW.bazowa([n1].concat(L)), SW.grupaK, x => x.miasto, 2); ok(wR[wR.length - 1] === n1 && wR.length === 25, 'kolejność: niedrogie na końcu');
+const FP = { terminy: [{ od: '2027-01-18', do: '2027-01-31', pub: '2027-01-14', nazwa: 'Na ferie', woj: ['podlaskie'] }], karty: [] }, WS = [{ od: '2026-12-26', do: '2027-01-06', pub: '2026-12-24', nazwa: 'Na święta i Nowy Rok' }];
+const zp = (s, d, g, w) => SW.zapowiedz(SW.planWydan(s, { dzis: w || d, wydania: WS.filter(x => x.do >= (w || d)), ferie: FP }), d, g);
+[['podlaskie', '2026-12-22', 16, 'Oferty na święta i Nowy Rok pojawią się w czwartek 24.12 po 10:00.'], ['podlaskie', '2026-12-24', 8, 'Oferty na święta i Nowy Rok pojawią się dziś po 10:00.'], ['podlaskie', '2026-12-24', 14, 'Nowe oferty na święta i Nowy Rok dochodzą codziennie po 10:00.'],
+  ['podlaskie', '2026-12-31', 9, 'Nowe oferty na święta i Nowy Rok dochodzą codziennie po 10:00.', '2026-12-22'], ['podlaskie', '2027-01-07', 9, 'Oferty na weekend 9–10 stycznia pojawią się dziś po 10:00.', '2026-12-22'], ['podlaskie', '2027-01-07', 15, 'Oferty na ferie pojawią się w czwartek 14.01 po 10:00.'],
+  ['mazowieckie', '2027-01-07', 15, 'Oferty na weekend 16–17 stycznia pojawią się w czwartek 14.01 po 10:00.'], ['podlaskie', '2027-01-25', 9, 'Nowe oferty na ferie dochodzą codziennie po 10:00.'], ['', '2027-01-20', 9, 'Oferty na weekend 23–24 stycznia pojawią się w czwartek 21.01 po 10:00.'],
+  ['podlaskie', '2027-06-01', 9, 'Nowe oferty na weekend pojawiają się w czwartki po 10:00.', '2026-12-22']].forEach(([s, d, g, t, w]) => ok(zp(s, d, g, w) === t, `zapowiedź ${s || 'Cała Polska'} ${d} ${g}:00${w ? ' (strona zbudowana ' + w + ')' : ''}`, zp(s, d, g, w)));
+{
+  const D0 = { weekend: null, karty: [], stale: {}, ferie: FP, wydania: WS, dzis: '2026-12-22' }, h0 = Object.assign({ okruszki: '', tyg: s => s ? 24 : 438 }, hN), t = SW.stronaWoj('podlaskie', D0, h0), p = SW.stronaWybor(D0, h0);
+  ok(/w czwartek 24\.12 po 10:00/.test(t) && /href="\/w-tygodniu\/podlaskie\/">W tygodniu w podlaskim: 24 oferty →/.test(t) && !/id="we-f"/.test(t), 'strona bez ofert: data wydania i link do W tygodniu z liczbą');
+  ok(/w czwartek 24\.12 po 10:00/.test(p) && /W tygodniu w całej Polsce: 438 ofert →/.test(p), 'Cała Polska bez ofert: data i link');
+  const T0 = { okres: null, karty: [], przerwa: null, ferie: FP, dzis: '2026-12-22' };
+  ok(/Nowe oferty codziennie po 10:00/.test(ST.stronaWoj('podlaskie', T0, Object.assign({}, h0, { wk: { D: D0, ile: () => 0 } }))) && /Na weekend w podlaskim: 3 oferty →/.test(ST.stronaWoj('podlaskie', T0, Object.assign({}, h0, { wk: { D: D0, ile: () => 3 } }))), 'W tygodniu bez ofert: codziennie po 10:00 i link do Na weekend');
+  ['strony_weekend.js', 'strony_tydzien.js'].forEach(f => ok(!/przypadkowych/.test(fs.readFileSync(f, 'utf8')), f + ': bez zdania o dwóch dobrych i pięciu przypadkowych'));
+  const fw = path.join(__dirname, '..', 'fabryka', 'silnik', 'weekend.py');   // te same wydania co w fabryce
+  if (fs.existsSync(fw)) { const src = fs.readFileSync(fw, 'utf8'), b = src.slice(src.indexOf('WYDANIA_SPECJALNE = ['), src.indexOf('FERIE_ZRODLO')), F = [...b.matchAll(/\{"od": "([\d-]+)", "do": "([\d-]+)", "publikacja": "([\d-]+)",(?: "zbieranie": "[\d-]+",)? "nazwa": "([^"]+)"[^}]*\}/g)].filter(m => !/"woj"/.test(m[0])).map(m => m.slice(1, 5).join('|'));
+    const J = JSON.parse(fs.readFileSync('dane/weekend_wydania.json', 'utf8')).wydania.map(x => [x.od, x.do, x.pub, x.nazwa].join('|')); ok(F.length && F.join() === J.join(), 'dane/weekend_wydania.json = WYDANIA_SPECJALNE fabryki', { F, J }); }
+}
+
 (async () => {
   let chromium; try { ({ chromium } = require('playwright')); } catch (e) { console.log('test_filtry: brak modułu playwright – część w przeglądarce pominięta'); process.exit(bl.length ? 1 : 0); }
   const h = { esc, ikona: () => '', udostepnij: (a, b) => `<button type="button" ${a}>Udostępnij</button><button type="button" ${b}>Zapisz</button>`, baza: '', okruszki: '' };
@@ -53,7 +82,7 @@ ok(SW.wyborMiasta(L.slice(0, 9), esc, 'podlaskie') === '', 'jedna miejscowość 
     const idz = async hash => { await p.goto('about:blank'); await p.goto('https://proba.test' + adr + (hash || '')); };
     const st = () => p.evaluate(() => { const W = [...document.querySelectorAll('.we-k')].filter(e => e.getClientRects().length), g = i => document.getElementById(i), wid = e => !!(e && e.getClientRects().length);
       return { m: W.map(e => e.dataset.miasto), id: W.map(e => e.dataset.id), y: W[0] ? W[0].getBoundingClientRect().top + scrollY : 0, pusto: wid(g('we-0f')), wiec: wid(g('we-wiec')) ? g('we-wiec').textContent : '', inf: wid(g('we-inf')) ? g('we-inf').textContent : '',
-        opc: [...g('we-msc').options].map(o => o.textContent), msc: g('we-msc').value, dzien: [...document.querySelectorAll('#we-dni [aria-pressed=true]')].map(e => e.textContent).join(), rodz: [...document.querySelectorAll('#we-f button')].map(e => e.textContent).join('|'), hash: location.hash, poziom: document.documentElement.scrollWidth, ls: localStorage.length + sessionStorage.length }; });
+        opc: [...g('we-msc').options].map(o => o.textContent), msc: g('we-msc').value, dzien: [...document.querySelectorAll('#we-dni [aria-pressed=true]')].map(e => e.textContent).join(), rodz: [...document.querySelectorAll('#we-f button')].map(e => e.textContent).join('|'), suma: [...document.querySelectorAll('#we-f i')].map(e => +e.textContent.slice(1, -1)), dla: g('we-dla') ? [...g('we-dla').options].map(o => o.textContent).join('|') : '', r: W.map(e => e.dataset.rodzaj), zap: g('we-zap') && !g('we-zap').hidden ? g('we-zap').textContent : '', hash: location.hash, poziom: document.documentElement.scrollWidth, ls: localStorage.length + sessionStorage.length }; });
     const N = t => adr + ' ' + t;
     await idz(); let s = await st();
     ok(/^Dziś/.test(s.dzien) && s.m.length === 5, N('na wejściu „Dziś”: 5 kart (drugi lokal sieci pod „także w”)'), s);
@@ -69,8 +98,15 @@ ok(SW.wyborMiasta(L.slice(0, 9), esc, 'podlaskie') === '', 'jedna miejscowość 
     await p.selectOption('#we-msc', 'augustow'); s = await st(); ok(s.m.length === 0 && s.pusto, N('pusty wynik = komunikat'), s);
     await p.click('#we-wsz'); s = await st();
     ok(!s.pusto && s.m.length === 12 && s.msc === '' && s.hash === '' && s.wiec === 'Pokaż więcej (11)', N('„Pokaż wszystkie” → 12 kart + „Pokaż więcej (11)”'), s);
-    ok(s.m.slice(4).every((m, i) => m !== s.m[i + 3]), N('kolejność: w „Stałych miejscach” dwie karty z rzędu nigdy z jednego miasta'), s.m);
+    ok(s.m.slice(4).every((m, i) => m !== s.m[i + 3]), N('kolejność: dwie karty z rzędu nigdy z jednego miasta'), s.m);
+    ok(s.suma[0] === 23 && s.suma[1] + s.suma[2] + s.suma[3] === 23, N('suma trzech kategorii = Wszystkie'), s.suma);
     await p.click('#we-wiec button'); s = await st(); ok(s.m.length === 23 && !s.wiec, N('„Pokaż więcej” → reszta'), s.m.length);
+    await p.click('#we-f [data-f=taniej]'); await p.selectOption('#we-dla', 'dzieci'); s = await st();
+    ok(s.pusto && s.hash === '#rodzaj=promocje&dla=dzieci', N('kategoria i „Dla kogo” łączą się i są w adresie'), s);
+    await p.click('#we-f [data-f=darmo]'); s = await st(); ok(s.r.every(x => x === 'darmo') && /Wszystkie \(19\)\|Za darmo \(19\)\|Promocje \(0\)/.test(s.rodz), N('Za darmo + Z dziećmi: także oferty dla wszystkich'), s);
+    await idz('#miasto=bialystok&rodzaj=darmo'); s = await st(); ok(s.m.length === 6 && s.msc === 'bialystok' && s.r.every(x => x === 'darmo') && /Wszystkie \(9\)/.test(s.rodz), N('link #miasto=bialystok&rodzaj=darmo'), s);
+    await idz('#rodzaj=promocje&miasto=bialystok&dla=znajomi'); s = await st(); ok(s.m.length === 3 && s.r.every(x => x === 'taniej'), N('link: miasto + rodzaj + dla'), s);
+    await idz('#rodzaj=bzdura'); s = await st(); ok(s.suma[0] > 0 && !s.pusto, N('nieznany rodzaj w linku = wszystkie'), s);
     await idz('#miasto=bialystok-okolice'); s = await st();
     ok(s.m.length === 12 && s.wiec === 'Pokaż więcej (1)' && s.m.every(m => ['Białystok', 'Wasilków', 'Choroszcz', 'Supraśl'].includes(m)), N('link okolice: miasto i gminy podmiejskie, wszystkie dni'), s);
     await idz('#miasto=suprasl'); s = await st(); ok(s.m.join() === 'Supraśl', N('link: gmina bez oferty dziś i tak ją pokazuje'), s.m);
@@ -85,6 +121,43 @@ ok(SW.wyborMiasta(L.slice(0, 9), esc, 'podlaskie') === '', 'jedna miejscowość 
     await p.evaluate(() => { location.hash = '#miasto=hajnowka'; }); await p.waitForTimeout(80); s = await st(); ok(s.m.join() === 'Hajnówka,Hajnówka', N('zmiana adresu po # na otwartej stronie'), s.m);
     ok(s.ls === 0, N('wybór miasta nie zapisuje się w przeglądarce'), s.ls);
     await p.close();
+  }
+  // ---------- N391: „Cała Polska” ----------
+  const miasta = { podlaskie: 'Białystok', mazowieckie: 'Warszawa', malopolskie: 'Kraków', slaskie: 'Katowice', pomorskie: 'Gdańsk', lodzkie: 'Łódź', lubelskie: 'Lublin', opolskie: 'Opole', wielkopolskie: 'Poznań', dolnoslaskie: 'Wrocław' };
+  const PLK = [];
+  Object.entries(miasta).forEach(([w, m]) => { PLK.push(k(m, [0, 2], Object.assign({}, T, { woj: w, siec: w === 'opolskie' || w === 'lubelskie' ? 'siec-pl' : undefined })), k(m, [0], { woj: w }), k(m, [2], { woj: w, rodzaj: 'niedroga', kw: 15, pod: 'za osobę' }), k(m === 'Białystok' ? 'Supraśl' : m, [2], { woj: w, dla: 'dzieci', dzieci: true })); });
+  PLK.forEach(x => { if (!x.siec) delete x.siec; });
+  const tyg = PLK.map(x => Object.assign({}, x, { tyg: [1, 2, 3, 4, 5] })), Dt = { okres: { od: dz, do: plus(9) }, karty: tyg, przerwa: null, ferie, dzis: dz }, Dw = { weekend: { sob: dz, nd: plus(9), swieta: true, nazwa: 'Na święta i Nowy Rok' }, wydanie: dz, karty: PLK, stale: {}, ferie, dzis: dz };
+  const Pt = ST.polskaDane(Dt, h), Pw = SW.polskaDane(Dw, h), pl = (tresc, P, u) => strona(tresc, Object.fromEntries(P.pierwsze.map(x => [x.id, P.plik[x.id][1]]))).replace('window.UD=[]', () => 'window.ILE_KARTY=' + SW.wSkrypt(Object.assign({ u }, P.skrot)) + ';window.UD=[]');
+  const C = { '/w-tygodniu/': pl(ST.stronaWybor(Dt, Object.assign({ pl: Pt }, h)), Pt, '/w-tygodniu/karty.json'), '/weekend/': pl(SW.stronaWybor(Dw, Object.assign({ pl: Pw }, h)), Pw, '/weekend/karty.json') };
+  const J = { '/w-tygodniu/karty.json': Pt.plik, '/weekend/karty.json': Pw.plik }; let pobr = 0, awaria = false;
+  const c2 = await b.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
+  await c2.route('**/*', r => { const u = new URL(r.request().url()).pathname; if (J[u]) { pobr++; return awaria ? r.abort() : r.fulfill({ contentType: 'application/json', body: JSON.stringify(J[u]) }); }
+    return r.fulfill({ contentType: 'text/html; charset=utf-8', body: C[u] || S[u] || '<!doctype html><title>x</title>' }); });
+  for (const adr of Object.keys(C)) {
+    const N = t => 'Cała Polska ' + adr + ' ' + t, p = await c2.newPage(); p.on('pageerror', e => ok(false, N('błąd JS ' + e.message)));
+    const st = async () => { await p.waitForFunction(() => !document.querySelector('.we-lad')); return p.evaluate(() => { const W = [...document.querySelectorAll('.we-k')].filter(e => e.getClientRects().length), g = i => document.getElementById(i), wid = e => !!(e && e.getClientRects().length);
+      return { id: W.map(e => e.dataset.id), m: W.map(e => e.dataset.miasto), gdzie: W.map(e => e.querySelector('.we-g').textContent), r: W.map(e => e.dataset.rodzaj), suma: [...document.querySelectorAll('#we-f i')].map(e => +e.textContent.slice(1, -1)), woj: g('we-woj').options[0].textContent, wybr: g('we-woj').value, inf: wid(g('we-inf')) ? g('we-inf').textContent : '', wiec: wid(g('we-wiec')) ? g('we-wiec').textContent : '', zap: wid(g('we-zap')) ? g('we-zap').textContent : '',
+        opc: [...g('we-msc').options].map(o => o.textContent), hash: location.hash, ls: localStorage.getItem('ile_weekend_woj_v1'), sw: document.documentElement.scrollWidth, y: W[0] ? W[0].getBoundingClientRect().top + scrollY : 0 }; }); };
+    pobr = 0; await p.goto('https://proba.test' + adr); let s = await st();
+    ok((C[adr].match(/<li class="we-k"/g) || []).length === 12 && s.id.length === 12 && pobr === 0, N('12 kart w HTML, nic nie dociąga na wejściu'), [s.id.length, pobr]);
+    ok(s.woj === 'Cała Polska (39)' && s.wybr === 'polska' && s.suma[0] === 19 && s.suma[1] + s.suma[2] + s.suma[3] === 19 && !s.zap, N('pierwsza pozycja z liczbą (sieć raz), suma kategorii'), s);
+    ok(new Set(s.m.slice(0, 9)).size === 9 && /, (podlaskie|mazowieckie|malopolskie|małopolskie|śląskie|pomorskie|łódzkie|lubelskie|opolskie|wielkopolskie|dolnośląskie) · /.test(s.gdzie[0]), N('karty z różnych województw, na karcie miasto i województwo'), s.gdzie);
+    ok(s.sw <= 375 && s.y < 480, N('niskie filtry, bez przewijania w bok'), [s.y, s.sw]);
+    ok(s.opc.includes('Białystok (3)') && !s.opc.some(o => /Supraśl/.test(o)), N('tylko większe miasta'), s.opc);
+    await p.click('#we-wiec button'); s = await st(); ok(s.id.length === 19 && pobr === 1 && !s.wiec, N('„Pokaż więcej” dociąga resztę jednym plikiem'), [s.id.length, pobr]);
+    await p.click('#we-dni button'); await p.click('#we-f [data-f=niedroga]'); s = await st(); ok(s.id.length === 10 && s.r.every(x => x === 'niedroga') && s.suma[0] === 39 && pobr === 1, N('wszystkie dni + Niedrogie'), s.suma);
+    await p.selectOption('#we-dla', 'znajomi'); s = await st(); ok(s.suma[0] === 29 && s.hash === '#rodzaj=niedrogie&dla=znajomi', N('+ Ze znajomymi'), s);
+    await p.click('#we-f [data-f=darmo]'); await p.selectOption('#we-dla', 'dzieci'); s = await st(); const nw = s.id.find(i => !Pt.pierwsze.concat(Pw.pierwsze).some(x => x.id === i));
+    await p.click('#w-' + nw + ' .we-obr'); ok((await p.evaluate(() => UD.join())) === nw, N('„Udostępnij” działa na dociągniętej karcie'), nw);
+    await p.goto('about:blank'); await p.goto('https://proba.test' + adr + '#miasto=bialystok&rodzaj=darmo'); s = await st(); ok(s.id.length === 1 && s.m[0] === 'Białystok', N('link miasto + rodzaj'), s);
+    await p.goto('about:blank'); await p.goto('https://proba.test' + adr + '#miasto=suprasl'); s = await st(); ok(s.id.length === 12 && /Wybierz województwo/.test(s.inf), N('link z małą miejscowością'), s.inf);
+    awaria = true; await p.goto('about:blank'); await p.goto('https://proba.test' + adr); await p.click('#we-wiec button'); s = await st(); ok(s.id.length === 12 && /Nie udało się wczytać/.test(s.inf) && s.wiec === 'Spróbuj jeszcze raz', N('brak internetu: komunikat i przycisk'), s);
+    awaria = false; await p.click('#we-wiec button'); s = await st(); ok(s.id.length === 19 && !s.inf, N('ponowienie po błędzie'), [s.id.length, s.inf]);
+    await p.click('#we-f [data-f=darmo]'); await p.selectOption('#we-woj', 'podlaskie'); await p.waitForURL('**' + adr + 'podlaskie/#rodzaj=darmo'); ok(await p.evaluate(() => localStorage.getItem('ile_weekend_woj_v1')) === 'podlaskie', N('wybór województwa zapamiętany, kategoria przechodzi'));
+    await p.goto('https://proba.test' + adr); s = await st(); ok(/^Twoje województwo: podlaskie/.test(s.zap), N('link do zapamiętanego województwa'), s.zap);
+    await p.goto('https://proba.test' + adr + 'podlaskie/'); await p.selectOption('#we-woj', 'polska'); await p.waitForURL('https://proba.test' + adr); s = await st(); ok(s.ls === 'polska' && !s.zap, N('„Cała Polska” też się zapamiętuje'), s);
+    await p.evaluate(() => localStorage.clear()); await p.close();
   }
   await b.close();
   console.log(`test_filtry: ${ile} sprawdzeń, błędów ${bl.length}`);
