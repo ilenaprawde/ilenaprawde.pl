@@ -45,8 +45,8 @@ if (ak[0] !== 'Podatek rośnie o' || ak[1] !== 'Podatek wzrósł o') zle(`akcyza
   const a = dnia(S), b = dnia(N);
   if (a.v !== '20,63' || a.r !== 7529.95 || b.v !== '24,54' || b.r !== 8957.1) zle(`papierosy: 31.12 ${a.v} zł / ${a.r}, 1.01 ${b.v} zł / ${b.r} (oczekiwane 20,63 / 7529,95 i 24,54 / 8957,1)`);
   else if (/24,54|8957/.test(a.t) || /20,63|7529|1273/.test(b.t) || !/24,54/.test(b.t)) zle('papierosy: teksty (sd, FAQ, przykład, ranking) nie zgadzają się z ceną dnia');
-  else if (a.film !== 7529.95 || b.film !== 7529.95) zle(`papierosy: wynik filmu #53 zmienia się (${a.film} / ${b.film})`);
-  else ok('papierosy: 31.12.2026 → 20,63 zł (7529,95 zł/rok), 1.01.2027 → 24,54 zł (8957,10 zł/rok); wynik filmu #53 bez zmian'); }
+  else if (a.film !== 8957.1 || b.film !== 8957.1) zle(`papierosy: wynik filmu #53 zmienia się (${a.film} / ${b.film})`);
+  else ok('papierosy: 31.12.2026 → 20,63 zł (7529,95 zł/rok), 1.01.2027 → 24,54 zł (8957,10 zł/rok); wynik filmu #53 (cena 2027, N383) bez zmian'); }
 // pozostałe kalkulatory: na przełomie roku liczą tak samo (zmiana w przepisach od 1.01 jest już w nich wpisana jako porównanie 2026/2027)
 let rozne = [];
 for (const c of I.KALK) { if (['zwolnienie-lekarskie', 'akcyza-alkohol'].includes(c.id)) continue; const a = naDzien(S, () => wynik(c.id)), b = naDzien(N, () => wynik(c.id)); if (a !== b) rozne.push(c.id); }
