@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:crazycarts-gdansk-ch-osowa-tani-wtorek-tydzien@ilenaprawde.pl
-DTSTAMP:20261221T050000Z
-DTSTART;TZID=Europe/Warsaw:20270112T120000
-DTEND;TZID=Europe/Warsaw:20270112T210000
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T210000
 SUMMARY:Crazy Carts C.H. Osowa: Tani Wtorek – 10 min jazdy za 25 zł
 LOCATION:Gdańsk
 DESCRIPTION:25 zł za osobę zamiast 34\,99 zł. Gokarty elektryczne do d

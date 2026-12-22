@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:galaktyka-rzeszow-pon-wt-tydzien@ilenaprawde.pl
-DTSTAMP:20261221T050000Z
-DTSTART;TZID=Europe/Warsaw:20270111T180000
-DTEND;TZID=Europe/Warsaw:20270111T230000
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T180000
+DTEND;TZID=Europe/Warsaw:20261222T230000
 SUMMARY:Galaktyka Rzeszów: kręgle po 70 zł za godzinę (pon.–wt.)
 LOCATION:Rzeszów
 DESCRIPTION:70 zł za tor na godzinę od 18:00\, przy zakupie 2 godzin (d

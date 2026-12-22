@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kino-bajka-lublin-tani-poniedzialek@ilenaprawde.pl
-DTSTAMP:20261221T050000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270112
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
 SUMMARY:Kino Bajka: Tani poniedziałek – każdy seans za 19 zł
 LOCATION:Lublin
 DESCRIPTION:19 zł za osobę zamiast 26 zł. Kameralne kino w Lublinie. W

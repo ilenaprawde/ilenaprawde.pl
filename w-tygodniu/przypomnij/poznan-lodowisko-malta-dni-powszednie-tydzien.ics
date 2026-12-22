@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:poznan-lodowisko-malta-dni-powszednie-tydzien@ilenaprawde.pl
-DTSTAMP:20261221T050000Z
-DTSTART;TZID=Europe/Warsaw:20270107T080000
-DTEND;TZID=Europe/Warsaw:20270107T153000
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T153000
 SUMMARY:Lodowisko Malta – tańsze ślizgawki w dzień
 LOCATION:Poznań
 DESCRIPTION:16 zł za osobę zamiast 24 zł. Ślizgawka nad Maltą. Od po

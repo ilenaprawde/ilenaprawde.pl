@@ -5,9 +5,9 @@ CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:crazycarts-walbrzych-galeria-victoria-tani-wtorek-tydzien@ilenaprawde
  .pl
-DTSTAMP:20261221T050000Z
-DTSTART;TZID=Europe/Warsaw:20270112T100000
-DTEND;TZID=Europe/Warsaw:20270112T210000
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T210000
 SUMMARY:Crazy Carts Galeria Victoria: Tani Wtorek – 10 min jazdy za 25 
  zł
 LOCATION:Wałbrzych

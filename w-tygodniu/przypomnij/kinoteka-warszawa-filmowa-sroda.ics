@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kinoteka-warszawa-filmowa-sroda@ilenaprawde.pl
-DTSTAMP:20261221T050000Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
 SUMMARY:Kinoteka: Filmowe Środy – każdy seans za 19 zł
 LOCATION:Warszawa
 DESCRIPTION:19 zł za osobę zamiast 26 zł. Kino w Pałacu Kultury i Nau
