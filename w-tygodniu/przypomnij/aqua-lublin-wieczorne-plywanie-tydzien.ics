@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:aqua-lublin-wieczorne-plywanie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T203000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:Aqua Lublin: wieczorne pływanie za 20 zł
+LOCATION:Lublin
+DESCRIPTION:20 zł za osobę. Tańsze wejście na koniec dnia\, od 20:30.
+  Warunki: Bilet kupisz tylko przez internet. Basen czynny do 22:00. Spra
+ wdź u organizatora: https://mosir.lublin.pl/obiekty/aqua-lublin/promocj
+ e/
+URL:https://mosir.lublin.pl/obiekty/aqua-lublin/promocje/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aqua Lublin: wieczorne pływanie za 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

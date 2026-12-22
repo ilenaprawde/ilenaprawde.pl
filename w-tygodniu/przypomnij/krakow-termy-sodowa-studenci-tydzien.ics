@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-termy-sodowa-studenci-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T160000
+DTEND;TZID=Europe/Warsaw:20261222T230000
+SUMMARY:Termy Krakowskie Sodowa: student 2 godziny za 40 zł
+LOCATION:Kraków
+DESCRIPTION:40 zł za osobę zamiast 80 zł. Kilka saun\, łaźnia i base
+ n do schładzania przy ul. Sodowej 7. Warunki: Tylko dla studentów. Do 
+ saun wchodzi się bez stroju kąpielowego. Ręcznik na miejscu 15 zł. S
+ prawdź u organizatora: https://www.termykrakowskie.pl/cennik-sodowa/
+URL:https://www.termykrakowskie.pl/cennik-sodowa/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Termy Krakowskie Sodowa: student 2 godziny za 40 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

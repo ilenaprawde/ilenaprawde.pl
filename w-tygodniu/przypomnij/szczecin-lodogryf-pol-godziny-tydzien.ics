@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-lodogryf-pol-godziny-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T150000
+DTEND;TZID=Europe/Warsaw:20270108T210000
+SUMMARY:Lodowisko Lodogryf w Szczecinie – pół godziny za 16 zł
+LOCATION:Szczecin
+DESCRIPTION:16 zł za osobę. Krótka ślizgawka po szkole albo po pracy.
+  Dzieci i studenci płacą 15 zł. Warunki: Dolicz 1 zł za wejście na 
+ obiekt. Łyżwy z wypożyczalni 15 zł. Sprawdź u organizatora: https:/
+ /www.lodowisko.szczecin.pl/cennik/
+URL:https://www.lodowisko.szczecin.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Lodogryf w Szczecinie – pół godziny za 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

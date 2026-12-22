@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:torun-muzeum-piernika-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Toruńskiego Piernika – we wtorek za darmo
+LOCATION:Toruń
+DESCRIPTION:0 zł wstęp wolny. Historia piernika w dawnej fabryce przy u
+ l. Strumykowej. We wtorek wystawy bez biletu. Warunki: Warsztaty wypieku
+  piernika są płatne. Sprawdź u organizatora: https://muzeum.torun.pl/
+ en/the-museum-of-torun-gingerbread/
+URL:https://muzeum.torun.pl/en/the-museum-of-torun-gingerbread/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Toruńskiego Piernika – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

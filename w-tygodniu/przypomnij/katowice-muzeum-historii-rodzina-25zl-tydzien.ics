@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:katowice-muzeum-historii-rodzina-25zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T180000
+SUMMARY:Muzeum Historii Katowic – 15 zł\, rodzina 25 zł
+LOCATION:Katowice
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 25 zł. Wystawy o historii m
+ iasta przy ul. Szafranka 9. We wtorek wstęp jest za darmo. Warunki: Cen
+ a za wystawy stałe. Sprawdź u organizatora: https://mhk.katowice.pl/mu
+ zeum/budynek-glowny/godziny-otwarcia-cennik-adresy/
+URL:https://mhk.katowice.pl/muzeum/budynek-glowny/godziny-otwarcia-cennik
+ -adresy/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Historii Katowic – 15 zł\, rodzina 25 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

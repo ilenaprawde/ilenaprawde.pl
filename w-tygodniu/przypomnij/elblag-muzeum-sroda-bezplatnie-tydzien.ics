@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:elblag-muzeum-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T090000
+DTEND;TZID=Europe/Warsaw:20261230T153000
+SUMMARY:Muzeum w Elblągu – w środę 100 darmowych wejściówek
+LOCATION:Elbląg
+DESCRIPTION:0 zł wstęp wolny. Wystawy o wikińskim porcie Truso i dawny
+ m Elblągu. Przyjdź wcześnie\, zwykle bilet kosztuje 40 zł. Warunki: 
+ Tylko 100 wejściówek dziennie\, dla osób zwiedzających samodzielnie.
+  Gdy się skończą\, wstęp jest płatny. Sprawdź u organizatora: http
+ s://muzeum.elblag.pl/bilety/
+URL:https://muzeum.elblag.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Elblągu – w środę 100 darmowych wejściówek
+END:VALARM
+END:VEVENT
+END:VCALENDAR

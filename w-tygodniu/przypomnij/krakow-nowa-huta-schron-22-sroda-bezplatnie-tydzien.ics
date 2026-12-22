@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-nowa-huta-schron-22-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T170000
+SUMMARY:Schrony w Nowej Hucie\, os. Szkolne 22 – w środę za darmo
+LOCATION:Kraków
+DESCRIPTION:0 zł wstęp wolny. Wystawa o schronach z czasów zimnej wojn
+ y w prawdziwym schronie. W środę bez opłat. Warunki: Liczba miejsc og
+ raniczona. Ostatnie wejście pół godziny przed zamknięciem. Sprawdź 
+ u organizatora: https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Schrony w Nowej Hucie\, os. Szkolne 22 – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

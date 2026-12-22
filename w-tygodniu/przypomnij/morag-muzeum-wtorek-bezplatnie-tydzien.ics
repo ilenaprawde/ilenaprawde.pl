@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:morag-muzeum-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum w Morągu – we wtorek za darmo
+LOCATION:Morąg
+DESCRIPTION:0 zł wstęp wolny. Pałac Dohnów z portretami i dawnymi wn
+ ętrzami. We wtorek wystawy stałe bez biletu. Warunki: Za darmo wystawy
+  stałe\, czasowe są płatne. Kasa zamyka się pół godziny wcześniej
+ . Sprawdź u organizatora: https://morag.muzeum.olsztyn.pl/1102\,Ceny-bi
+ letow-Muzeum-w-Moragu.html
+URL:https://morag.muzeum.olsztyn.pl/1102,Ceny-biletow-Muzeum-w-Moragu.htm
+ l
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Morągu – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

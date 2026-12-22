@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-slowianka-basen-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T060000
+DTEND;TZID=Europe/Warsaw:20261222T214500
+SUMMARY:Basen Słowianka w Gorzowie – 20 zł za godzinę w tygodniu
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:20 zł za osobę. Basen sportowy o wymiarach olimpijskich. Uc
+ zniowie\, studenci i emeryci płacą 16 zł. Warunki: Basen rekreacyjny 
+ jest nieczynny od 13 grudnia\, działa sportowy. Dopłata za dłuższy p
+ obyt 0\,35 zł za minutę. Sprawdź u organizatora: https://slowianka.pl
+ /cennik-test/
+URL:https://slowianka.pl/cennik-test/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Słowianka w Gorzowie – 20 zł za godzinę w tygodniu
+END:VALARM
+END:VEVENT
+END:VCALENDAR

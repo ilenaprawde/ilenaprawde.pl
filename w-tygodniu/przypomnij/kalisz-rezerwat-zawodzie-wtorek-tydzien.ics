@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kalisz-rezerwat-zawodzie-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T153000
+SUMMARY:Rezerwat Archeologiczny w Kaliszu – wtorek za darmo
+LOCATION:Kalisz
+DESCRIPTION:0 zł wstęp wolny. Rekonstrukcje średniowiecznych budowli n
+ a terenie dawnego grodu. We wtorek bez biletu. Warunki: Ostatnie wejści
+ e pół godziny przed zamknięciem. Sprawdź u organizatora: https://www
+ .muzeumwkaliszu.pl/muzeum/oddzialy/rezerwat-archeologiczny-w-kaliszu-zaw
+ odziu/zwiedzanie-rezerwatu-archeologicznego-kalisz-zawodzie/
+URL:https://www.muzeumwkaliszu.pl/muzeum/oddzialy/rezerwat-archeologiczny
+ -w-kaliszu-zawodziu/zwiedzanie-rezerwatu-archeologicznego-kalisz-zawodzi
+ e/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Rezerwat Archeologiczny w Kaliszu – wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

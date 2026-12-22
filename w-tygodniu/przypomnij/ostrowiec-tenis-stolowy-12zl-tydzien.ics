@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostrowiec-tenis-stolowy-12zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T150000
+DTEND;TZID=Europe/Warsaw:20261228T183000
+SUMMARY:Ping-pong w hali KSZO w Ostrowcu – godzina za 12 zł
+LOCATION:Ostrowiec Świętokrzyski
+DESCRIPTION:12 zł za osobę. Stół do ping-ponga na godzinę. Warunki: 
+ Cena za cały stół. Hala KSZO\, ul. Świętokrzyska 11. Zadzwoń i spr
+ awdź wolny stół: 41 24-75-557. Sprawdź u organizatora: https://mosir
+ .ostrowiec.pl/cennik/zespol-obiektow-sportowych-kszo
+URL:https://mosir.ostrowiec.pl/cennik/zespol-obiektow-sportowych-kszo
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Ping-pong w hali KSZO w Ostrowcu – godzina za 12 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

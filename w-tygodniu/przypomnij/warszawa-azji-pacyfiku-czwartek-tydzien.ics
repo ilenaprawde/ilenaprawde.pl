@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-azji-pacyfiku-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T180000
+SUMMARY:Muzeum Azji i Pacyfiku – w czwartek za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Wystawy o Azji i Oceanii przy ul. Solec 2
+ 4. Warunki: Do 28 grudnia muzeum jest zamknięte. Ostatnie wejście pó
+ ł godziny przed zamknięciem. Sprawdź u organizatora: https://www.muze
+ umazji.pl/maip/uploads/2026/09/zalacznik-nr-1-regulamin-zwiedzania-maip.
+ pdf
+URL:https://www.muzeumazji.pl/maip/uploads/2026/09/zalacznik-nr-1-regulam
+ in-zwiedzania-maip.pdf
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Azji i Pacyfiku – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

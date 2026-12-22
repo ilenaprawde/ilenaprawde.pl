@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ruda-aquadrom-godzina-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T220000
+SUMMARY:Aquadrom w Rudzie Śląskiej – godzina w tygodniu taniej niż w
+  weekend
+LOCATION:Ruda Śląska
+DESCRIPTION:28 zł za osobę zamiast 38 zł. Park wodny z częścią rekr
+ eacyjną i sportową. Porównujemy z ceną weekendową. Warunki: Do 15:0
+ 0 godzina kosztuje 27 zł. Bilet ulgowy 21–25 zł. W długie weekendy 
+ mogą obowiązywać ceny weekendowe. Sprawdź u organizatora: https://aq
+ uadrom.pl/cennik-ogolny
+URL:https://aquadrom.pl/cennik-ogolny
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aquadrom w Rudzie Śląskiej – godzina w tygodniu taniej ni
+ ż w weekend
+END:VALARM
+END:VEVENT
+END:VCALENDAR

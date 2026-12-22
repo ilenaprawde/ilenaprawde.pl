@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-strefa-gier-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Strefa Gier w bibliotece w Opolu – planszówki za darmo
+LOCATION:Opole
+DESCRIPTION:0 zł wstęp wolny. Możesz przyjść samemu albo z ekipą. P
+ racownicy pokażą gry i wytłumaczą zasady. Warunki: Potrzebna karta b
+ iblioteczna. Godziny i ewentualne zamknięcia sprawdź przed wyjściem. 
+ Sprawdź u organizatora: https://www.opole.pl/dla-mieszkanca/aktualnosc/
+ planszowki-na-swiateczny-czas-wywiad
+URL:https://www.opole.pl/dla-mieszkanca/aktualnosc/planszowki-na-swiatecz
+ ny-czas-wywiad
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Strefa Gier w bibliotece w Opolu – planszówki za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

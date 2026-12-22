@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-muzeum-armii-poznan-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Armii Poznań – we wtorek za darmo
+LOCATION:Poznań
+DESCRIPTION:0 zł wstęp wolny. Oddział Wielkopolskiego Muzeum Niepodleg
+ łości o żołnierzach Armii Poznań. We wtorek bez biletu. Warunki: Zw
+ iedzanie bez przewodnika. Przewodnik jest płatny osobno. Sprawdź u org
+ anizatora: https://www.wmn.poznan.pl/ceny-biletow/
+URL:https://www.wmn.poznan.pl/ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Armii Poznań – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lomianki-icds-basen-do-15-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T060000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:Basen w Łomiankach do 15:00 – 13 zł\, rodzina 43 zł
+LOCATION:Łomianki
+DESCRIPTION:13 zł za osobę · rodzina 2+2: 43 zł. 45 minut na krytej p
+ ływalni przy ul. Staszica 2. Warunki: Każda następna minuta 0\,35 zł
+  (ulgowy 0\,25 zł). W święta i ferie sprawdź godziny. Sprawdź u org
+ anizatora: https://icds.pl/page/cennik
+URL:https://icds.pl/page/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen w Łomiankach do 15:00 – 13 zł\, rodzina 43 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

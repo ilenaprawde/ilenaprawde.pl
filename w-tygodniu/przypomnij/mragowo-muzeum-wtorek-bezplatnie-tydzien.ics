@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mragowo-muzeum-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum w Mrągowie – we wtorek za darmo
+LOCATION:Mrągowo
+DESCRIPTION:0 zł wstęp wolny. Muzeum przy ul. Ratuszowej 5. W inne dni 
+ bilet kosztuje 15 zł. Warunki: Za darmo wystawy stałe\, czasowe kosztu
+ ją 8 zł. Kasa zamyka się pół godziny wcześniej. Sprawdź u organiz
+ atora: https://mragowo.muzeum.olsztyn.pl/1103\,Ceny-biletow-Muzeum-w-Mra
+ gowie.html
+URL:https://mragowo.muzeum.olsztyn.pl/1103,Ceny-biletow-Muzeum-w-Mragowie
+ .html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Mrągowie – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-historia-miasta-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T083000
+DTEND;TZID=Europe/Warsaw:20261222T153000
+SUMMARY:Muzeum Historii Miasta Rzeszowa – we wtorek za darmo
+LOCATION:Rzeszów
+DESCRIPTION:0 zł wstęp wolny. Historia Rzeszowa w kamienicy przy Rynku 
+ 12. We wtorek bez biletu. Warunki: Za darmo wystawy stałe. Ostatnie wej
+ ście pół godziny przed zamknięciem. Sprawdź u organizatora: http://
+ mhmr.muzeum.rzeszow.pl/godziny-otwarcia-i-ceny-biletow/
+URL:http://mhmr.muzeum.rzeszow.pl/godziny-otwarcia-i-ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Historii Miasta Rzeszowa – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

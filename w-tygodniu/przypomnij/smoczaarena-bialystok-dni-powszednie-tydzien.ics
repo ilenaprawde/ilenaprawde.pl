@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:smoczaarena-bialystok-dni-powszednie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T203000
+SUMMARY:Smocza Arena: godzina zabawy w tygodniu taniej
+LOCATION:Białystok
+DESCRIPTION:45 zł za osobę zamiast 59 zł. Duża sala zabaw przy ul. Ja
+ śminowej. Opiekun wchodzi z dzieckiem bez biletu. Warunki: Cena online 
+ za dziecko\; w recepcji 49 zł. Skarpetki antypoślizgowe swoje albo kup
+ ione na miejscu. Sprawdź u organizatora: https://www.smoczaarena.pl/cen
+ nik/
+URL:https://www.smoczaarena.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Smocza Arena: godzina zabawy w tygodniu taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

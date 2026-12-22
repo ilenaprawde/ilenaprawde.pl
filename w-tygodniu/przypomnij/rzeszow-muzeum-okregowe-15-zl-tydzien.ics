@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-muzeum-okregowe-15-zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T083000
+DTEND;TZID=Europe/Warsaw:20270107T153000
+SUMMARY:Muzeum Okręgowe w Rzeszowie – 15 zł\, rodzina 54 zł
+LOCATION:Rzeszów
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 54 zł. Malarstwo europejski
+ e\, rzemiosło i pamiątki żołnierzy przy ul. 3 Maja 19. Warunki: We w
+ torek wystawy stałe są za darmo. Sprawdź u organizatora: https://www.
+ muzeum.rzeszow.pl/pl/godziny-otwarcia-i-ceny-biletow/
+URL:https://www.muzeum.rzeszow.pl/pl/godziny-otwarcia-i-ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Okręgowe w Rzeszowie – 15 zł\, rodzina 54 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

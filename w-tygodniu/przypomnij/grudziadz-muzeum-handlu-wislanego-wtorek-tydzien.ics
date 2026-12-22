@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:grudziadz-muzeum-handlu-wislanego-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Handlu Wiślanego w Grudziądzu – wtorek za darmo
+LOCATION:Grudziądz
+DESCRIPTION:0 zł wstęp wolny. Muzeum przy ul. Spichrzowej 33-35 pokazuj
+ e\, jak kiedyś handlowano na Wiśle. Warunki: Za darmo wystawa stała. 
+ Warsztaty są płatne osobno. Sprawdź u organizatora: https://muzeum.gr
+ udziadz.pl/strona-3038-cennik_muzeum_handlu_wislanego.html
+URL:https://muzeum.grudziadz.pl/strona-3038-cennik_muzeum_handlu_wislaneg
+ o.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Handlu Wiślanego w Grudziądzu – wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

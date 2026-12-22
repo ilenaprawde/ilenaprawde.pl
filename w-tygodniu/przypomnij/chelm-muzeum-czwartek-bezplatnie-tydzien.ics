@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:chelm-muzeum-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Muzeum w Chełmie – w czwartek za darmo
+LOCATION:Chełm
+DESCRIPTION:0 zł wstęp wolny. Historia\, przyroda\, sztuka i archeologi
+ a. Zwiedzanie całości zajmuje około 3 godzin. Warunki: Ostatnie wejś
+ cie o 15:30. Muzeum ma cztery budynki w centrum. Sprawdź u organizatora
+ : https://mzch.pl/dla-zwiedzajacych/
+URL:https://mzch.pl/dla-zwiedzajacych/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Chełmie – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

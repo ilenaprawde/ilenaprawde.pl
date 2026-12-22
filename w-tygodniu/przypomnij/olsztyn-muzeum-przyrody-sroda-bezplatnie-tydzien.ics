@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olsztyn-muzeum-przyrody-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T090000
+DTEND;TZID=Europe/Warsaw:20261230T160000
+SUMMARY:Muzeum Przyrody w Olsztynie – w środę za darmo
+LOCATION:Olsztyn
+DESCRIPTION:0 zł wstęp wolny. Zwierzęta i przyroda Warmii i Mazur – 
+ dobre z dziećmi. W środę wystawy stałe bez biletu. Warunki: Za darmo
+  wystawy stałe\, czasowe są płatne. Kasa zamyka się pół godziny wc
+ ześniej. Sprawdź u organizatora: https://przyroda.muzeum.olsztyn.pl/11
+ 06\,Ceny-biletow-w-Muzeum-Przyrody-w-Olsztynie.html
+URL:https://przyroda.muzeum.olsztyn.pl/1106,Ceny-biletow-w-Muzeum-Przyrod
+ y-w-Olsztynie.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Przyrody w Olsztynie – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

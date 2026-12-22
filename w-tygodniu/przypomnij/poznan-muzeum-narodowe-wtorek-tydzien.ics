@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-muzeum-narodowe-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Narodowe w Poznaniu – we wtorek 0 zł
+LOCATION:Poznań
+DESCRIPTION:0 zł wstęp wolny. Galeria Malarstwa i Rzeźby przy Alejach 
+ Marcinkowskiego. We wtorek wszyscy wchodzą bez opłaty. Warunki: Histor
+ yczny gmach jest teraz zamknięty. Kasa kończy pracę pół godziny wcz
+ eśniej. Sprawdź u organizatora: https://mnp.art.pl/profile/wizyta-gale
+ ria-malarstwa-i-rzezby
+URL:https://mnp.art.pl/profile/wizyta-galeria-malarstwa-i-rzezby
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Narodowe w Poznaniu – we wtorek 0 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-zoo-bilet-zimowy-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Zoo w Poznaniu zimą – 20 zł\, rodzina 35 zł
+LOCATION:Poznań
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 35 zł. Nowe i Stare Zoo są
+  czynne codziennie. Zimą bilety są dużo tańsze niż latem. Warunki: 
+ Kasy Nowego Zoo pracują do 15:00. Dzieci do 3 lat wchodzą za darmo. Sp
+ rawdź u organizatora: https://zoo.poznan.pl/
+URL:https://zoo.poznan.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zoo w Poznaniu zimą – 20 zł\, rodzina 35 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

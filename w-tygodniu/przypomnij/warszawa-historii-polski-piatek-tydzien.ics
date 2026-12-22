@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-historii-polski-piatek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T100000
+DTEND;TZID=Europe/Warsaw:20270108T180000
+SUMMARY:Muzeum Historii Polski – w piątek za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Wystawy czasowe na Cytadeli. Przy dobrej 
+ pogodzie jest też taras z widokiem na Warszawę. Warunki: Bezpłatne we
+ jściówki tylko w kasie. Otwarte są wystawy czasowe\, stała jest jesz
+ cze w budowie. Sprawdź u organizatora: https://muzhp.pl/zaplanuj-wizyte
+URL:https://muzhp.pl/zaplanuj-wizyte
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Historii Polski – w piątek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

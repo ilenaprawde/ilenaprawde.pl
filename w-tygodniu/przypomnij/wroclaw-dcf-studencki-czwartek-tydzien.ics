@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-dcf-studencki-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Kino DCF Wrocław: w czwartek studenci płacą 16 zł
+LOCATION:Wrocław
+DESCRIPTION:16 zł za osobę. Kino przy ul. Piłsudskiego. Warunki: Tylko
+  dla studentów\, na zwykłe seanse z repertuaru. Godziny i ewentualne z
+ amknięcia sprawdź przed wyjściem. Sprawdź u organizatora: https://dc
+ f.wroclaw.pl/cennik/ceny-biletow/
+URL:https://dcf.wroclaw.pl/cennik/ceny-biletow/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino DCF Wrocław: w czwartek studenci płacą 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

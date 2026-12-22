@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-zamek-wieza-dzwonow-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T180000
+SUMMARY:Wieża Dzwonów na zamku w Szczecinie – 10 zł\, rodzina 34 zł
+LOCATION:Szczecin
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 34 zł. Punkt widokowy na wi
+ eży zamku. Wejście od ul. Korsarzy. Warunki: Ostatnie wejście pół g
+ odziny przed zamknięciem. Przy złej pogodzie wieża bywa zamknięta. S
+ prawdź u organizatora: https://zamek.szczecin.pl/zwiedzanie-indywidualn
+ e/
+URL:https://zamek.szczecin.pl/zwiedzanie-indywidualne/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wieża Dzwonów na zamku w Szczecinie – 10 zł\, rodzina 34
+  zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:chorzow-skansen-spacer-10zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Skansen w Chorzowie – zimowy spacer za 10 zł
+LOCATION:Chorzów
+DESCRIPTION:10 zł za osobę. Spacer wśród starych śląskich chałup. 
+ W poniedziałek wstęp jest za darmo. Warunki: Wnętrza większości cha
+ łup są zimą zamknięte. Wejście do 15:00. Sprawdź u organizatora: h
+ ttp://muzeumgpe-chorzow.pl/pl/od-listopada-zmiany-funkcjonowania-muzeum-
+ 3/
+URL:http://muzeumgpe-chorzow.pl/pl/od-listopada-zmiany-funkcjonowania-muz
+ eum-3/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Skansen w Chorzowie – zimowy spacer za 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

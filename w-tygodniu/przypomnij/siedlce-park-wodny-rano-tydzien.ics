@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:siedlce-park-wodny-rano-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T060000
+DTEND;TZID=Europe/Warsaw:20261222T080000
+SUMMARY:Park Wodny Siedlce: rano do 8:00 za 11 zł
+LOCATION:Siedlce
+DESCRIPTION:11 zł za osobę. Pływanie przed pracą w basenie sportowym 
+ albo rekreacyjnym. Warunki: Za każde dodatkowe 6 minut 1\,10 zł. Spraw
+ dź u organizatora: https://arm.siedlce.pl/pl/hala-basenowa
+URL:https://arm.siedlce.pl/pl/hala-basenowa
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Park Wodny Siedlce: rano do 8:00 za 11 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

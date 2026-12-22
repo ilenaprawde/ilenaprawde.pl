@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-apteka-pod-orlem-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261223T090000
+DTEND;TZID=Europe/Warsaw:20261223T170000
+SUMMARY:Apteka pod Orłem – w środę za darmo
+LOCATION:Kraków
+DESCRIPTION:0 zł wstęp wolny. Mała poruszająca wystawa na placu Bohat
+ erów Getta. W środę bez opłat. Warunki: Bilet na zero złotych odbie
+ rasz online albo w kasie\, liczba miejsc ograniczona. Sprawdź u organiz
+ atora: https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Apteka pod Orłem – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:walbrzych-sowa-rodzinny-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T083000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Centrum Nauki SOWA w Wałbrzychu – rodzina 70 zł
+LOCATION:Wałbrzych
+DESCRIPTION:70 zł rodzina 2+2 zamiast 90 zł. Małe centrum nauki\, w kt
+ órym dzieci same sprawdzają\, jak coś działa. Warunki: W tygodniu by
+ wają też grupy szkolne – zadzwoń przed wizytą: 74 667 09 11. Spraw
+ dź u organizatora: https://starakopalnia.pl/bilety/
+URL:https://starakopalnia.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Centrum Nauki SOWA w Wałbrzychu – rodzina 70 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

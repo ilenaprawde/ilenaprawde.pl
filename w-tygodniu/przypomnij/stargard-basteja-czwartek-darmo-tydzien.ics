@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:stargard-basteja-czwartek-darmo-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Basteja w Stargardzie – w czwartek za darmo
+LOCATION:Stargard
+DESCRIPTION:0 zł wstęp wolny. Oddział muzeum w Stargardzie. W czwartek
+  wejście bez biletu. Warunki: Czwartek od 10:00 do 16:00. Sprawdź u or
+ ganizatora: https://www.muzeum-stargard.pl/godziny_otwarcia.html
+URL:https://www.muzeum-stargard.pl/godziny_otwarcia.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basteja w Stargardzie – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

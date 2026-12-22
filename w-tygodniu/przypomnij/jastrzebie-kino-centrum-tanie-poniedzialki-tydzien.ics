@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:jastrzebie-kino-centrum-tanie-poniedzialki-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Kino Centrum w Jastrzębiu – w poniedziałek bilet 20 zł
+LOCATION:Jastrzębie-Zdrój
+DESCRIPTION:20 zł za osobę. Każdy film na Małej Sali w poniedziałek 
+ kosztuje tyle samo. Warunki: Tylko seanse na Małej Sali. Godziny i ewen
+ tualne zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora: ht
+ tps://mok.jastrzebie.pl/wydarzenia/
+URL:https://mok.jastrzebie.pl/wydarzenia/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino Centrum w Jastrzębiu – w poniedziałek bilet 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

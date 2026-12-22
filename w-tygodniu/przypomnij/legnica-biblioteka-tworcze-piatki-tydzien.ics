@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:legnica-biblioteka-tworcze-piatki-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T130000
+DTEND;TZID=Europe/Warsaw:20270108T150000
+SUMMARY:Legnica: zajęcia plastyczne dla dzieci za darmo
+LOCATION:Legnica
+DESCRIPTION:0 zł wstęp wolny. „Twórcze piątki” w bibliotece – z
+ ajęcia dla dzieci\, które lubią rysować i tworzyć. Warunki: Filia n
+ r 11 biblioteki. Sprawdź u organizatora: https://biblioteka.legnica.eu/
+ a\,286\,kalendarz-imprez
+URL:https://biblioteka.legnica.eu/a,286,kalendarz-imprez
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Legnica: zajęcia plastyczne dla dzieci za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

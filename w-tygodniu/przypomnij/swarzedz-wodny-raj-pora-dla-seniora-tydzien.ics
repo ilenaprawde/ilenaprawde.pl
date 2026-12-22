@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:swarzedz-wodny-raj-pora-dla-seniora-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T063000
+DTEND;TZID=Europe/Warsaw:20261222T140000
+SUMMARY:Wodny Raj w Swarzędzu: od 60 lat – basen za 18 zł
+LOCATION:Swarzędz
+DESCRIPTION:18 zł za osobę. Godzina pływania rano albo przed południe
+ m\, taniej niż na zwykłym bilecie. Warunki: Tylko dla osób od 60 lat\
+ , weź dokument. Bilet nie działa w święta. Sprawdź u organizatora: 
+ https://scsir.swarzedz.pl/index.php?option=com_content&view=article&id=1
+ 74&Itemid=2450
+URL:https://scsir.swarzedz.pl/index.php?option=com_content&view=article&i
+ d=174&Itemid=2450
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wodny Raj w Swarzędzu: od 60 lat – basen za 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

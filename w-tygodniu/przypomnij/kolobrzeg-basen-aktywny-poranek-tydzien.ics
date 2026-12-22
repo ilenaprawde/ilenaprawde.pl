@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kolobrzeg-basen-aktywny-poranek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T090000
+DTEND;TZID=Europe/Warsaw:20270104T130000
+SUMMARY:Basen Milenium w Kołobrzegu: rano 2 godziny za 22 zł
+LOCATION:Kołobrzeg
+DESCRIPTION:22 zł za osobę zamiast 32 zł. Dłuższe pływanie przed po
+ łudniem\, od poniedziałku do czwartku. Warunki: Bilet kup do 11:30. Ni
+ e działa w święta i w czasie ferii zimowych w Polsce. Sprawdź u orga
+ nizatora: https://sport.kolobrzeg.pl/strona-3369-cennik.html
+URL:https://sport.kolobrzeg.pl/strona-3369-cennik.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Milenium w Kołobrzegu: rano 2 godziny za 22 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

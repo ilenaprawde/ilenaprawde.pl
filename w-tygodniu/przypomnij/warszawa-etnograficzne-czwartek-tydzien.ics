@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-etnograficzne-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T180000
+SUMMARY:Muzeum Etnograficzne w Warszawie – w czwartek za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Wystawy stałe i wystawa familijna\, czyl
+ i dla rodzin z dziećmi. Warunki: Za darmo wystawy stałe i familijna\, 
+ czasowe są płatne. Trwa remont budynku. Ostatnie wejście o 17:30. Spr
+ awdź u organizatora: https://ethnomuseum.pl/wizyta/cennik/
+URL:https://ethnomuseum.pl/wizyta/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Etnograficzne w Warszawie – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

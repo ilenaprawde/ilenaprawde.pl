@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kielce-dialog-kultur-13zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Dialogu Kultur w Kielcach – wszystkie wystawy stałe za 
+ 13 zł
+LOCATION:Kielce
+DESCRIPTION:13 zł za osobę. Kilka stałych wystaw na jednym bilecie. Wa
+ runki: Sama wystawa „Od różnorodności do dialogu” kosztuje 8 zł.
+  Sprawdź u organizatora: https://mnki.pl/pl/muzeum-dialogu-kultur/godzi
+ ny-otwarcia-muzeum-dialogu-kultur
+URL:https://mnki.pl/pl/muzeum-dialogu-kultur/godziny-otwarcia-muzeum-dial
+ ogu-kultur
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Dialogu Kultur w Kielcach – wszystkie wystawy stałe
+  za 13 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

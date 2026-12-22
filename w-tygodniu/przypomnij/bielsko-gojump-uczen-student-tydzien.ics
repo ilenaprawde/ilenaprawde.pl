@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bielsko-gojump-uczen-student-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T150000
+SUMMARY:GOjump Bielsko-Biała – trampoliny dla uczniów i studentów za
+  37 zł
+LOCATION:Bielsko-Biała
+DESCRIPTION:37 zł za osobę zamiast 45 zł. Godzina skakania w parku tra
+ mpolin przy ul. Legionów. Warunki: Dla uczniów i studentów z ważną 
+ legitymacją\, w dni szkolne do 15:00. Skarpetki antypoślizgowe 8 zł. 
+ Niepełnoletni potrzebują zgody rodzica. Sprawdź u organizatora: https
+ ://bielsko.gojump.pl/cennik/
+URL:https://bielsko.gojump.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:GOjump Bielsko-Biała – trampoliny dla uczniów i studentó
+ w za 37 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

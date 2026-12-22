@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:katowice-rialto-tani-poniedzialek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Kinoteatr Rialto w Katowicach – w poniedziałek bilet 18 zł
+LOCATION:Katowice
+DESCRIPTION:18 zł za osobę zamiast 25 zł. Kino przy ul. św. Jana 24. 
+ W poniedziałek każdy płaci tyle samo. Warunki: Przez internet jeszcze
+  taniej: 16\,50 zł. Bez pokazów specjalnych i przedpremierowych. Godzi
+ ny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u organiz
+ atora: https://rialto.katowice.pl/cennik/
+URL:https://rialto.katowice.pl/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kinoteatr Rialto w Katowicach – w poniedziałek bilet 18 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

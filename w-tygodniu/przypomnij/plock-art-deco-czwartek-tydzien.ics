@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:plock-art-deco-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Wystawa art déco w Płocku – w czwartek za darmo
+LOCATION:Płock
+DESCRIPTION:0 zł wstęp wolny. Sztuka z lat międzywojennych w kamienicy
+  przy ul. Kolegialnej. Warunki: Kasa zamyka się 45 minut wcześniej. Sp
+ rawdź u organizatora: https://muzeumplock.eu/dla-zwiedzajacych/bilety-i
+ -cennik/
+URL:https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wystawa art déco w Płocku – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

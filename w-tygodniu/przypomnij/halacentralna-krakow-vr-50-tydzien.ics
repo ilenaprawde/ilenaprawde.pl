@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:halacentralna-krakow-vr-50-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T153000
+DTEND;TZID=Europe/Warsaw:20261222T173000
+SUMMARY:Wirtualna rzeczywistość w Hali Centralnej −50%
+LOCATION:Kraków
+DESCRIPTION:34\,50 zł za osobę zamiast 69 zł. Gry w goglach albo wspó
+ lny escape room w wirtualnym świecie. Promocja tylko do końca grudnia.
+  Warunki: Cena dla wejść do 17:30\, później 39\,50 zł. Od 10 lat. N
+ ie dotyczy areny na wyłączność. Sprawdź u organizatora: https://hal
+ acentralna.pl/promocje
+URL:https://halacentralna.pl/promocje
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wirtualna rzeczywistość w Hali Centralnej −50%
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:jurgow-zagroda-soltysow-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Zagroda Sołtysów w Jurgowie – w czwartek za darmo
+LOCATION:Jurgów
+DESCRIPTION:0 zł wstęp wolny. Dawna wiejska zagroda\, filia Muzeum Tatr
+ zańskiego. W czwartek bez biletu. Warunki: Ostatnie wejście pół godz
+ iny przed zamknięciem. Sprawdź u organizatora: https://muzeumtatrzansk
+ ie.pl/zwiedzanie/godziny-otwarcia/
+URL:https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zagroda Sołtysów w Jurgowie – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

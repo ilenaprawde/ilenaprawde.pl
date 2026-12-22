@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-mocak-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T110000
+DTEND;TZID=Europe/Warsaw:20270107T190000
+SUMMARY:MOCAK – w czwartek bilet za 15 zł
+LOCATION:Kraków
+DESCRIPTION:15 zł za osobę zamiast 25 zł. Wystawy sztuki współczesne
+ j przy ul. Lipowej 4. Warunki: Darmowe czwartki są teraz zawieszone. Ka
+ sa działa do 18:30. Sprawdź u organizatora: https://www.mocak.pl/bilet
+ y
+URL:https://www.mocak.pl/bilety
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:MOCAK – w czwartek bilet za 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

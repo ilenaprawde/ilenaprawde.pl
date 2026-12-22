@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-wojska-polskiego-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T180000
+SUMMARY:Muzeum Wojska Polskiego – w czwartek za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Wystawa „1000 lat chwały oręża polsk
+ iego” na Cytadeli. Warunki: Ostatnie wejście o 17:20. Sprawdź u orga
+ nizatora: https://muzeumwp.pl/wizyta/
+URL:https://muzeumwp.pl/wizyta/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Wojska Polskiego – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

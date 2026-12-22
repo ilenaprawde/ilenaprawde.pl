@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-hydropolis-rodzinny-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T180000
+SUMMARY:Hydropolis Wrocław w tygodniu – rodzina 130 zł
+LOCATION:Wrocław
+DESCRIPTION:130 zł rodzina 2+2 zamiast 162 zł. Multimedialna wystawa o 
+ wodzie\, ze strefą dla dzieci. Zwiedzanie trwa około 2 godzin. Warunki
+ : Ostatnie wejście o 17:00. Sprawdź u organizatora: https://hydropolis
+ .pl/
+URL:https://hydropolis.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Hydropolis Wrocław w tygodniu – rodzina 130 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:biala-podlaska-muzeum-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T160000
+SUMMARY:Muzeum w Białej Podlaskiej – w poniedziałek za darmo
+LOCATION:Biała Podlaska
+DESCRIPTION:0 zł wstęp wolny. Wieża i wieżyczka w dawnym zespole zamk
+ owym Radziwiłłów. W poniedziałek wystawy stałe bez biletu. Warunki:
+  Za darmo wystawy stałe\, czasowe są płatne. Ostatnie wejście o 15:0
+ 0. Sprawdź u organizatora: https://muzeumbiala.pl/dla-zwiedzajacych/cen
+ nik-biletow/
+URL:https://muzeumbiala.pl/dla-zwiedzajacych/cennik-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Białej Podlaskiej – w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

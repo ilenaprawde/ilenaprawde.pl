@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kino-lumiere-suwalki-tanie-poniedzialki@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Cinema Lumiere Suwałki: Tanie poniedziałki – 20 zł
+LOCATION:Suwałki
+DESCRIPTION:20 zł za osobę zamiast 26 zł. Kino w Suwałki Plaza. W pon
+ iedziałek każdy płaci za film 2D tyle samo: 20 zł. Warunki: Seanse 2
+ D. Pokazy specjalne mogą mieć inną cenę. Godziny i ewentualne zamkni
+ ęcia sprawdź przed wyjściem. Sprawdź u organizatora: https://cinema-
+ lumiere.pl/suwalki/cennik-biletow/
+URL:https://cinema-lumiere.pl/suwalki/cennik-biletow/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Cinema Lumiere Suwałki: Tanie poniedziałki – 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

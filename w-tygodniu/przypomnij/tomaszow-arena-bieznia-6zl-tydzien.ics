@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tomaszow-arena-bieznia-6zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T080000
+DTEND;TZID=Europe/Warsaw:20270104T210000
+SUMMARY:Arena Lodowa w Tomaszowie – bieganie pod dachem za 6 zł
+LOCATION:Tomaszów Mazowiecki
+DESCRIPTION:6 zł za osobę. Bieżnia w środku hali – dobra\, gdy na d
+ worze ślisko i ciemno. Warunki: Bieżnia jest dostępna w godzinach otw
+ arcia Areny. Sprawdź u organizatora: https://www.tcstomaszow.pl/cennik/
+URL:https://www.tcstomaszow.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Arena Lodowa w Tomaszowie – bieganie pod dachem za 6 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:plock-x-wiekow-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:X wieków Płocka: wystawa o historii miasta – w czwartek za da
+ rmo
+LOCATION:Płock
+DESCRIPTION:0 zł wstęp wolny. Wystawa o tysiącu lat Płocka przy ul. T
+ umskiej. Warunki: Kasa zamyka się 45 minut wcześniej. Sprawdź u organ
+ izatora: https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+URL:https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:X wieków Płocka: wystawa o historii miasta – w czwartek z
+ a darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

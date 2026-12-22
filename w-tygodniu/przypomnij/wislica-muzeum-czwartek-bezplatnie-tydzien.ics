@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wislica-muzeum-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T080000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Muzeum w Wiślicy – w czwartek za darmo
+LOCATION:Wiślica
+DESCRIPTION:0 zł wstęp wolny. Muzeum o dawnych dziejach Wiślicy. Zwied
+ za się z przewodnikiem albo audioprzewodnikiem\, bez dopłaty. Warunki:
+  Wejścia w grupach co 30 minut. Ubierz się ciepło\, w środku jest 18
+ °C. Sprawdź u organizatora: https://mnki.pl/pl/muzeum-archeologiczne-w
+ -wislicy/godziny-otwarcia-muzeum-archeologicznego-w-wislicy
+URL:https://mnki.pl/pl/muzeum-archeologiczne-w-wislicy/godziny-otwarcia-m
+ uzeum-archeologicznego-w-wislicy
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Wiślicy – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

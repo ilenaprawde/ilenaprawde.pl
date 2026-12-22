@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:leszno-lodowisko-uczniowie-studenci-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T210000
+SUMMARY:Lodowisko w Lesznie: uczniowie i studenci – 20 zł
+LOCATION:Leszno
+DESCRIPTION:20 zł za osobę. Miejskie lodowisko przy ul. 17 Stycznia\, d
+ obre na wypad po lekcjach. Jedno wejście trwa 50 minut. Warunki: Doroś
+ li płacą 25 zł. Łyżwy dla uczniów i studentów 15 zł. Przerwy 14:
+ 00–15:00 i 18:00–19:00. Sprawdź u organizatora: https://mosirleszno
+ .pl/obiekty/sztuczne-lodowisko/
+URL:https://mosirleszno.pl/obiekty/sztuczne-lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Lesznie: uczniowie i studenci – 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

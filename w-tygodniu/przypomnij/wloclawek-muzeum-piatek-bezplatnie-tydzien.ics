@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wloclawek-muzeum-piatek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T100000
+DTEND;TZID=Europe/Warsaw:20270108T160000
+SUMMARY:Muzeum we Włocławku – w piątek za darmo
+LOCATION:Włocławek
+DESCRIPTION:0 zł wstęp wolny. Fajans włocławski\, sztuka i historia m
+ iasta w kilku budynkach. W piątek bez biletu. Warunki: Dotyczy zwiedzan
+ ia bez przewodnika. Ostatnie wejście godzinę przed zamknięciem. Spraw
+ dź u organizatora: https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wizy
+ te/bilety-do-muzeow
+URL:https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wizyte/bilety-do-muze
+ ow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum we Włocławku – w piątek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

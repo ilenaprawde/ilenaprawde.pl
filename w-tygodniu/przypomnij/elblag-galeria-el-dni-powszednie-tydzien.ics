@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:elblag-galeria-el-dni-powszednie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Galeria EL w Elblągu – 15 zł\, rodzina 25 zł
+LOCATION:Elbląg
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 25 zł. Sztuka współczesna
+  w zabytkowym kościele przy ul. Kuśnierskiej. Otwarte też w poniedzia
+ łek. Warunki: W poniedziałek galeria może zamykać się o 16:00\, w i
+ nne dni o 17:00. Sprawdź u organizatora: https://galeria-el.pl/cennik/
+URL:https://galeria-el.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Galeria EL w Elblągu – 15 zł\, rodzina 25 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

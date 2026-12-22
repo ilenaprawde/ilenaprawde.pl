@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:chorzow-skansen-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T090000
+DTEND;TZID=Europe/Warsaw:20261228T160000
+SUMMARY:Skansen w Chorzowie – w poniedziałek za darmo
+LOCATION:Chorzów
+DESCRIPTION:0 zł wstęp wolny. Spacer wśród starych śląskich chałup
+ . Warunki: To spacer po skansenie\, wnętrza chałup są zamknięte. Wej
+ ście do 15:00. Sprawdź u organizatora: http://muzeumgpe-chorzow.pl/pl/
+ od-listopada-zmiany-funkcjonowania-muzeum-3/
+URL:http://muzeumgpe-chorzow.pl/pl/od-listopada-zmiany-funkcjonowania-muz
+ eum-3/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Skansen w Chorzowie – w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

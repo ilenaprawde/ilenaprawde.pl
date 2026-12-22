@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kielce-palac-biskupow-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T110000
+DTEND;TZID=Europe/Warsaw:20261222T190000
+SUMMARY:Pałac Biskupów w Kielcach – we wtorek za darmo
+LOCATION:Kielce
+DESCRIPTION:0 zł wstęp wolny. Zabytkowe wnętrza i galeria malarstwa na
+  placu Zamkowym. We wtorek bez biletu. Warunki: Za darmo wystawy stałe\
+ , czasowe są płatne. Ostatnie wejście godzinę przed zamknięciem. Sp
+ rawdź u organizatora: https://mnki.pl/dawny-palac-biskupow-krakowskich/
+ godziny-otwarcia-dawnego-palacu-biskupow-krakowskich
+URL:https://mnki.pl/dawny-palac-biskupow-krakowskich/godziny-otwarcia-daw
+ nego-palacu-biskupow-krakowskich
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałac Biskupów w Kielcach – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

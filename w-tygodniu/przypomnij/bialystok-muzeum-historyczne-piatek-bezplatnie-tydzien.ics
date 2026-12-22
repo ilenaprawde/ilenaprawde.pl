@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bialystok-muzeum-historyczne-piatek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T100000
+DTEND;TZID=Europe/Warsaw:20270108T170000
+SUMMARY:Muzeum Historyczne w Białymstoku – w piątek za darmo
+LOCATION:Białystok
+DESCRIPTION:0 zł wstęp wolny. Historia Białegostoku przy ul. Warszawsk
+ iej. W piątek wystawy stałe bez biletu. Warunki: Za darmo tylko wystaw
+ y stałe. Ostatnie wejście godzinę przed zamknięciem. Sprawdź u orga
+ nizatora: https://muzeumpodlaskie.pl/oddzialy/muzeum-historyczne-w-bialy
+ mstoku/
+URL:https://muzeumpodlaskie.pl/oddzialy/muzeum-historyczne-w-bialymstoku/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Historyczne w Białymstoku – w piątek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

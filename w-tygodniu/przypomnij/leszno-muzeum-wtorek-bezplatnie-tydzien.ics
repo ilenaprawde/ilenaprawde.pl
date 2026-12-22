@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:leszno-muzeum-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:Muzeum w Lesznie – we wtorek za darmo
+LOCATION:Leszno
+DESCRIPTION:0 zł wstęp wolny. Historia Leszna od XVI do XX wieku w nowe
+ j siedzibie muzeum. Warunki: Wystawy przy ul. Narutowicza 31. Wejście n
+ ajpóźniej pół godziny przed zamknięciem. Sprawdź u organizatora: h
+ ttps://muzeum.leszno.pl/zaplanuj-wizyte
+URL:https://muzeum.leszno.pl/zaplanuj-wizyte
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Lesznie – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

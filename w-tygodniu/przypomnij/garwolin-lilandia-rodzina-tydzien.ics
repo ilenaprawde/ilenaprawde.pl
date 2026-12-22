@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:garwolin-lilandia-rodzina-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T200000
+SUMMARY:Lilandia w Garwolinie: godzina zabawy dwojga dzieci za 50 zł
+LOCATION:Garwolin
+DESCRIPTION:50 zł rodzina 2+2. Sala zabaw z kawiarnią dla rodziców. Wa
+ runki: Każde kolejne 10 minut 4 zł za dziecko. Bez limitu czasu 45 zł
+  za dziecko. Sprawdź u organizatora: https://salazabawlilandia.pl/cenni
+ k/
+URL:https://salazabawlilandia.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lilandia w Garwolinie: godzina zabawy dwojga dzieci za 50 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

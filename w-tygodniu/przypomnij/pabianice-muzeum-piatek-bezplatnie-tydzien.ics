@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:pabianice-muzeum-piatek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T100000
+DTEND;TZID=Europe/Warsaw:20270108T180000
+SUMMARY:Muzeum w Pabianicach – w piątek za darmo
+LOCATION:Pabianice
+DESCRIPTION:0 zł wstęp wolny. Muzeum przy Starym Rynku. W piątek jest 
+ otwarte najdłużej\, do 18:00. Warunki: Przewodnik jest płatny osobno.
+  Sprawdź u organizatora: https://muzeum.pabianice.pl/godziny-otwarcia/
+URL:https://muzeum.pabianice.pl/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Pabianicach – w piątek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

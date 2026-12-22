@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-kids-arena-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T190000
+SUMMARY:Kids Arena w Szczecinie: cały dzień zabawy w tygodniu taniej
+LOCATION:Szczecin
+DESCRIPTION:39 zł za osobę zamiast 70 zł. Duży park zabaw pod dachem 
+ przy ul. Staszica. Wszystkie atrakcje w cenie biletu. Warunki: Rodzic lu
+ b opiekun płaci 5 zł. W święta obowiązuje cennik weekendowy. Sprawd
+ ź u organizatora: https://kidsarena.pl/cennik/
+URL:https://kidsarena.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kids Arena w Szczecinie: cały dzień zabawy w tygodniu tanie
+ j
+END:VALARM
+END:VEVENT
+END:VCALENDAR

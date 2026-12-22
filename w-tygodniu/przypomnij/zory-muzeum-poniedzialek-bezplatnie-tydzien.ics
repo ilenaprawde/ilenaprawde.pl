@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zory-muzeum-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T120000
+DTEND;TZID=Europe/Warsaw:20261228T173000
+SUMMARY:Muzeum w Żorach – w poniedziałek za darmo
+LOCATION:Żory
+DESCRIPTION:0 zł wstęp wolny. Muzeum z kącikami\, w których dzieci gr
+ ają\, malują i rozwiązują zagadki. Warunki: Ul. Muzealna 1/2. Nie do
+ tyczy grup. Sprawdź u organizatora: https://muzeum.zory.pl/ceny-biletow
+ /
+URL:https://muzeum.zory.pl/ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Żorach – w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

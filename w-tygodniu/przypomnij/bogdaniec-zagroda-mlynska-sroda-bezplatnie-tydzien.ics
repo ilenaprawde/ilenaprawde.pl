@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bogdaniec-zagroda-mlynska-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261223T080000
+DTEND;TZID=Europe/Warsaw:20261223T160000
+SUMMARY:Zagroda Młyńska w Bogdańcu – w środę za darmo
+LOCATION:Bogdaniec
+DESCRIPTION:0 zł wstęp wolny. Dawny młyn pod Gorzowem zamieniony w muz
+ eum. W środę bez biletu. Warunki: Ostatnie wejście godzinę przed zam
+ knięciem. Sprawdź u organizatora: https://muzeumlubuskie.pl/godziny-ot
+ warcia-bilety/
+URL:https://muzeumlubuskie.pl/godziny-otwarcia-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zagroda Młyńska w Bogdańcu – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

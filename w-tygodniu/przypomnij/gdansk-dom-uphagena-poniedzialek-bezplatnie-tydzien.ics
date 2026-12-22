@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-dom-uphagena-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T160000
+SUMMARY:Dom Uphagena w Gdańsku – w poniedziałek za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Kamienica bogatego kupca z salonem i jada
+ lnią sprzed wieków. W inne dni bilet kosztuje 26 zł. Warunki: Wejdź 
+ najpóźniej pół godziny przed zamknięciem. Sprawdź u organizatora: 
+ https://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/
+URL:https://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dom Uphagena w Gdańsku – w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

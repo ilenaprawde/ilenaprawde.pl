@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:przemysl-dzwony-fajki-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Dzwonów i Fajek – we wtorek za darmo
+LOCATION:Przemyśl
+DESCRIPTION:0 zł wstęp wolny. Nietypowe muzeum w Wieży Zegarowej w Prz
+ emyślu. We wtorek bez biletu. Warunki: Ostatnie wejście 45 minut przed
+  zamknięciem. Sprawdź u organizatora: https://mnzp.pl/godziny-otwarcia
+ -i-oplaty
+URL:https://mnzp.pl/godziny-otwarcia-i-oplaty
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Dzwonów i Fajek – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

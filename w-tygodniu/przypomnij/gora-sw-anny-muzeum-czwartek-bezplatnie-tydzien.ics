@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gora-sw-anny-muzeum-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Muzeum na Górze św. Anny – w czwartek za darmo
+LOCATION:Góra Świętej Anny
+DESCRIPTION:0 zł wstęp wolny. Muzeum Czynu Powstańczego pod znanym san
+ ktuarium. W czwartek bez biletu. Warunki: Zimą muzeum jest nieczynne w 
+ niedziele. Sprawdź u organizatora: https://muzeum.opole.pl/godziny-otwa
+ rcia
+URL:https://muzeum.opole.pl/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum na Górze św. Anny – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

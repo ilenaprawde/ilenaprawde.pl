@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czestochowa-muzeum-gornictwa-15zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T153000
+SUMMARY:Muzeum Górnictwa Rud Żelaza w Częstochowie – 15 zł\, rodzin
+ a 35 zł
+LOCATION:Częstochowa
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 35 zł. Oddział Muzeum Czę
+ stochowskiego w parku Staszica. W środę wystawy stałe są za darmo. W
+ arunki: Od 24 do 28 oraz 31 grudnia nieczynne. Ostatnie wejście pół g
+ odziny przed zamknięciem. Sprawdź u organizatora: https://muzeumczesto
+ chowa.pl/dzial/bilety
+URL:https://muzeumczestochowa.pl/dzial/bilety
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Górnictwa Rud Żelaza w Częstochowie – 15 zł\, ro
+ dzina 35 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

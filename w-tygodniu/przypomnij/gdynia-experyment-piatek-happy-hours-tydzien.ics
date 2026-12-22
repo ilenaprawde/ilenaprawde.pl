@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdynia-experyment-piatek-happy-hours-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T150000
+DTEND;TZID=Europe/Warsaw:20270108T180000
+SUMMARY:Experyment w Gdyni – w piątek po 15:00 bilet za 15 zł
+LOCATION:Gdynia
+DESCRIPTION:15 zł za osobę zamiast 35 zł. Centrum nauki\, w którym ws
+ zystko można dotknąć i wypróbować. Dobre z dziećmi. Warunki: Kasa 
+ zamyka się godzinę wcześniej. Zwiedzanie trwa około 2 godzin. Sprawd
+ ź u organizatora: https://experyment.gdynia.pl/cennik/
+URL:https://experyment.gdynia.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Experyment w Gdyni – w piątek po 15:00 bilet za 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

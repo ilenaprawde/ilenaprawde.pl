@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-kino-pionier-sroda-13-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261223T130000
+DTEND;TZID=Europe/Warsaw:20261223T150000
+SUMMARY:Kino Pionier w Szczecinie: środa o 13:00 – 18 zł
+LOCATION:Szczecin
+DESCRIPTION:18 zł za osobę zamiast 25 zł. Wczesny seans w środę\, do
+ bry dla seniorów i osób z wolnym popołudniem. Warunki: Tytuł filmu s
+ prawdź w repertuarze kina. Sprawdź u organizatora: https://pionier1907
+ .pl/cennik/
+URL:https://pionier1907.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino Pionier w Szczecinie: środa o 13:00 – 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

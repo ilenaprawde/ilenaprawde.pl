@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-muzeum-slaska-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T093000
+DTEND;TZID=Europe/Warsaw:20270107T170000
+SUMMARY:Muzeum Śląska Opolskiego – w czwartek za darmo
+LOCATION:Opole
+DESCRIPTION:0 zł wstęp wolny. Gmach główny przy Małym Rynku\, a do t
+ ego Kamienica Czynszowa i galeria przy Ozimskiej. Warunki: Za darmo wyst
+ awy stałe\, czasowe są płatne. Ostatnie wejście 15 minut przed zamkn
+ ięciem. Sprawdź u organizatora: https://muzeum.opole.pl/godziny-otwarc
+ ia
+URL:https://muzeum.opole.pl/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Śląska Opolskiego – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

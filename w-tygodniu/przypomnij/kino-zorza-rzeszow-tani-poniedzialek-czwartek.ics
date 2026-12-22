@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kino-zorza-rzeszow-tani-poniedzialek-czwartek@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Kino Zorza: tani poniedziałek i czwartek – 18 zł
+LOCATION:Rzeszów
+DESCRIPTION:18 zł za osobę zamiast 23 zł. Kino studyjne przy ul. 3 Maj
+ a. W poniedziałek i czwartek każdy płaci 18 zł. Warunki: Porównanie
+  dla dużej sali widowiskowej. W salach studyjnych zwykły bilet kosztuj
+ e 21 zł. Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Spr
+ awdź u organizatora: https://kinozorza.pl/cennik
+URL:https://kinozorza.pl/cennik
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino Zorza: tani poniedziałek i czwartek – 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

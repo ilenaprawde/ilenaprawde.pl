@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:pabianice-basen-20zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T063000
+DTEND;TZID=Europe/Warsaw:20270104T213000
+SUMMARY:Basen w Pabianicach – 20 zł za godzinę
+LOCATION:Pabianice
+DESCRIPTION:20 zł za osobę. Kryty basen 25 metrów z sześcioma torami.
+  Do biletu masz 15 minut na przebranie się. Warunki: Między 8:30 a 14:
+ 45 tory bywają zajęte – sprawdź harmonogram. Ostatnie wejście o 20
+ :15. Sprawdź u organizatora: https://mosir.pabianice.pl/plywalnia-kryta
+ /
+URL:https://mosir.pabianice.pl/plywalnia-kryta/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen w Pabianicach – 20 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

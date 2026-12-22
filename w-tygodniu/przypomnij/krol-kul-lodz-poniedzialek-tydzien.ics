@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krol-kul-lodz-poniedzialek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T160000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:Król Kul Łódź: kręgle w poniedziałek po 89 zł za tor
+LOCATION:Łódź
+DESCRIPTION:89 zł za tor na godzinę zamiast 119 zł. Kręgle przy alei 
+ Politechniki 1. W poniedziałek wieczorem tor kosztuje mniej niż w nast
+ ępne dni. Warunki: Cena za godzinę na torze. Stół do bilardu płatny
+  osobno. Sprawdź u organizatora: https://krolkul.pl/cennik/
+URL:https://krolkul.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Król Kul Łódź: kręgle w poniedziałek po 89 zł za tor
+END:VALARM
+END:VEVENT
+END:VCALENDAR

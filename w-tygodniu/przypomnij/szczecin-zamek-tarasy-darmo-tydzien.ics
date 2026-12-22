@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-zamek-tarasy-darmo-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T060000
+DTEND;TZID=Europe/Warsaw:20261222T230000
+SUMMARY:Tarasy zamku w Szczecinie – spacer za darmo
+LOCATION:Szczecin
+DESCRIPTION:0 zł wstęp wolny. Darmowy spacer po tarasach Zamku Książ
+ ąt Pomorskich. Warunki: Bezpłatne są same tarasy. Taras Książęcy\,
+  wieża i wystawy mają osobne bilety. Sprawdź u organizatora: https://
+ zamek.szczecin.pl/zwiedzanie-indywidualne/
+URL:https://zamek.szczecin.pl/zwiedzanie-indywidualne/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Tarasy zamku w Szczecinie – spacer za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

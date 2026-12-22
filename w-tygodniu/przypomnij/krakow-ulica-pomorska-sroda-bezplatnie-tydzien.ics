@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-ulica-pomorska-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261223T100000
+DTEND;TZID=Europe/Warsaw:20261223T170000
+SUMMARY:Muzeum Ulica Pomorska – w środę za darmo
+LOCATION:Kraków
+DESCRIPTION:0 zł wstęp wolny. Dawna siedziba gestapo i wystawa o krakow
+ ianach w czasie wojny. Warunki: Bilet na zero złotych odbierasz online 
+ albo w kasie\, liczba miejsc ograniczona. Sprawdź u organizatora: https
+ ://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Ulica Pomorska – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:torun-dom-kopernika-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Dom Mikołaja Kopernika w Toruniu – czwartek za darmo
+LOCATION:Toruń
+DESCRIPTION:0 zł wstęp wolny. Muzeum Mikołaja Kopernika przy ul. Koper
+ nika 15/17. W czwartek nie płacisz za bilet\, który kosztuje 33 zł. W
+ arunki: Za darmo wystawy stałe. Film 3D jest płatny. Ostatnie wejście
+  pół godziny przed zamknięciem. Sprawdź u organizatora: https://muze
+ um.torun.pl/dom-mikolaja-kopernika/
+URL:https://muzeum.torun.pl/dom-mikolaja-kopernika/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dom Mikołaja Kopernika w Toruniu – czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-aquapark-zakrzow-senior-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T060000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:Aquapark Zakrzów dla seniorów – 2 godziny za 34 zł
+LOCATION:Wrocław
+DESCRIPTION:34 zł za osobę zamiast 52 zł. Basen i siłownia w jednym b
+ ilecie na wrocławskim osiedlu. Warunki: Tylko dla osób powyżej 60 lat
+ \, od poniedziałku do piątku do 15:00. Sauny otwierają o 14:00. Spraw
+ dź u organizatora: https://aquapark.wroc.pl/pl/cennik-saunarium-zakrzow
+URL:https://aquapark.wroc.pl/pl/cennik-saunarium-zakrzow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aquapark Zakrzów dla seniorów – 2 godziny za 34 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

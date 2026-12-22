@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-palac-herbsta-1zl-mlodzi-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T110000
+DTEND;TZID=Europe/Warsaw:20261230T170000
+SUMMARY:Pałac Herbsta w Łodzi – 1 zł dla osób od 8 do 26 lat
+LOCATION:Łódź
+DESCRIPTION:1 zł za osobę zamiast 10 zł. Dom bogatej rodziny fabrykant
+ ów z ogrodem przy ul. Przędzalnianej. Tani pomysł dla uczniów i stud
+ entów. Warunki: Tylko dla osób w wieku 8–26 lat\, na wystawy stałe 
+ i do ogrodu. Kasa zamyka się 30 minut wcześniej. Sprawdź u organizato
+ ra: https://msl.org.pl/muzeum-palac-herbsta
+URL:https://msl.org.pl/muzeum-palac-herbsta
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałac Herbsta w Łodzi – 1 zł dla osób od 8 do 26 lat
+END:VALARM
+END:VEVENT
+END:VCALENDAR

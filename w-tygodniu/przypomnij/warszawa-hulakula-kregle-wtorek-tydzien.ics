@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-hulakula-kregle-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T170000
+DTEND;TZID=Europe/Warsaw:20261222T230000
+SUMMARY:Hulakula: kręgle we wtorek wieczorem taniej
+LOCATION:Warszawa
+DESCRIPTION:89 zł za godzinę\, tor dla 4 osób zamiast 109 zł. 28 tor
+ ów przy ul. Jagiellońskiej. We wtorek cena jest taka sama przez cały 
+ dzień. Warunki: Cena za cały tor. Najlepiej zarezerwować wcześniej. 
+ Sprawdź u organizatora: https://www.hulakula.com.pl/oferta/kregle/
+URL:https://www.hulakula.com.pl/oferta/kregle/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Hulakula: kręgle we wtorek wieczorem taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kielce-oblegorek-10zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Pałacyk Sienkiewicza w Oblęgorku – 10 zł w tygodniu
+LOCATION:Kielce
+DESCRIPTION:10 zł za osobę. Muzeum w pałacyku pisarza Henryka Sienkiew
+ icza. Warunki: Ostatnie wejście godzinę przed zamknięciem. W poniedzi
+ ałek nieczynne. Sprawdź u organizatora: https://mnki.pl/pl/palacyk-hen
+ ryka-sienkiewicza-w-oblegorku/godziny-otwarcia-palacyku-henryka-sienkiew
+ icza-w-oblegorku
+URL:https://mnki.pl/pl/palacyk-henryka-sienkiewicza-w-oblegorku/godziny-o
+ twarcia-palacyku-henryka-sienkiewicza-w-oblegorku
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałacyk Sienkiewicza w Oblęgorku – 10 zł w tygodniu
+END:VALARM
+END:VEVENT
+END:VCALENDAR

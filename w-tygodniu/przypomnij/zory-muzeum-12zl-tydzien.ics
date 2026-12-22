@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zory-muzeum-12zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T153000
+SUMMARY:Muzeum w Żorach – 12 zł\, rodzina 30 zł
+LOCATION:Żory
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 30 zł. Muzeum z kącikami\,
+  w których dzieci grają\, malują i rozwiązują zagadki. Warunki: Wys
+ tawa czasowa kosztuje 7 zł. W czwartek otwarte od 12:00 do 19:30. Spraw
+ dź u organizatora: https://muzeum.zory.pl/ceny-biletow/
+URL:https://muzeum.zory.pl/ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Żorach – 12 zł\, rodzina 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

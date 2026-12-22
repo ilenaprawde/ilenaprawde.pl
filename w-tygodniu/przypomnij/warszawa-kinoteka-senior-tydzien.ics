@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-kinoteka-senior-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Kinoteka: seniorzy we wtorek i czwartek za 18 zł
+LOCATION:Warszawa
+DESCRIPTION:18 zł za osobę zamiast 24 zł. Regularne seanse przez cały
+  dzień w Pałacu Kultury i Nauki. Warunki: Potrzebna legitymacja emeryt
+ a. Nie dotyczy festiwali i wydarzeń specjalnych. Przez internet 1\,50 z
+ ł więcej. Godziny i ewentualne zamknięcia sprawdź przed wyjściem. S
+ prawdź u organizatora: https://kinoteka.pl/o-nas/cennik/
+URL:https://kinoteka.pl/o-nas/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kinoteka: seniorzy we wtorek i czwartek za 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

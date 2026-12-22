@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:stargard-rynek-czwartek-darmo-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Muzeum przy Rynku w Stargardzie – w czwartek za darmo
+LOCATION:Stargard
+DESCRIPTION:0 zł wstęp wolny. Gmach główny muzeum archeologii i histo
+ rii przy Rynku Staromiejskim. W czwartek wejście bez biletu. Warunki: C
+ zwartek od 10:00 do 16:00. Sprawdź u organizatora: https://www.muzeum-s
+ targard.pl/godziny_otwarcia.html
+URL:https://www.muzeum-stargard.pl/godziny_otwarcia.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum przy Rynku w Stargardzie – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

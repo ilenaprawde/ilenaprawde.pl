@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:aqua-lublin-happy-hours-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Aqua Lublin do 16:00: drugie 75 minut gratis
+LOCATION:Lublin
+DESCRIPTION:39 zł za osobę zamiast 78 zł. Aquapark i basen olimpijski.
+  Zamiast 75 minut pływasz 150 minut w tej samej cenie. Warunki: Promocj
+ a działa do 16:00. Nie obowiązuje w dni świąteczne. Sprawdź u organ
+ izatora: https://mosir.lublin.pl/obiekty/aqua-lublin/promocje/
+URL:https://mosir.lublin.pl/obiekty/aqua-lublin/promocje/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aqua Lublin do 16:00: drugie 75 minut gratis
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostroleka-mauzoleum-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:Mauzoleum bitwy pod Ostrołęką – 12 zł\, rodzina 30 zł
+LOCATION:Ostrołęka
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 30 zł. Pomnik i wystawa o b
+ itwie z 1831 roku. Warunki: W niedzielę wstęp jest wolny. Sprawdź u o
+ rganizatora: https://muzeum.ostroleka.pl/?page_id=1446
+URL:https://muzeum.ostroleka.pl/?page_id=1446
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Mauzoleum bitwy pod Ostrołęką – 12 zł\, rodzina 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

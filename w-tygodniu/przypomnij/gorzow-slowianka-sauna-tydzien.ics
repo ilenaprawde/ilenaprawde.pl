@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-slowianka-sauna-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T060000
+DTEND;TZID=Europe/Warsaw:20261222T214500
+SUMMARY:Sauny w Słowiance w Gorzowie – pół godziny za 19 zł
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:19 zł za osobę. Krótka wizyta w saunach na rozgrzanie w zi
+ mowy dzień. Warunki: Dopłata za dłuższy pobyt 0\,55 zł za minutę. 
+ Sprawdź u organizatora: https://slowianka.pl/cennik-strefa-saun/
+URL:https://slowianka.pl/cennik-strefa-saun/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sauny w Słowiance w Gorzowie – pół godziny za 19 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

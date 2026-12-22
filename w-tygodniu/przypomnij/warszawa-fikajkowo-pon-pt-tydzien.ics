@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-fikajkowo-pon-pt-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T110000
+DTEND;TZID=Europe/Warsaw:20261222T190000
+SUMMARY:Fikajkowo: zabawa bez limitu w tygodniu za 45 zł
+LOCATION:Warszawa
+DESCRIPTION:45 zł za osobę zamiast 65 zł. Sala zabaw w Aninie: zjeżd
+ żalnie\, tyrolka i baseny z kulkami. Warunki: Cena za dziecko. Godzina 
+ kosztuje 32 zł zamiast 42 zł. Sprawdź u organizatora: https://www.fik
+ ajkowo.pl/
+URL:https://www.fikajkowo.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Fikajkowo: zabawa bez limitu w tygodniu za 45 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

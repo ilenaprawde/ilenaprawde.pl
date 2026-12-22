@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-kuchnia-od-kuchni-20-zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T180000
+SUMMARY:Wystawa „Kuchnia od kuchni” – 20 zł\, rodzina 55 zł
+LOCATION:Kraków
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 55 zł. Wystawa czasowa w da
+ wnej zajezdni przy ul. św. Wawrzyńca 15. Warunki: Ostatnie wejście o 
+ 17:00. Sprawdź u organizatora: https://www.mit.krakow.pl/godziny-otwarc
+ ia-ceny-biletow-i-znizki/
+URL:https://www.mit.krakow.pl/godziny-otwarcia-ceny-biletow-i-znizki/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wystawa „Kuchnia od kuchni” – 20 zł\, rodzina 55 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-mkbowling-dart-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T220000
+SUMMARY:Dart w MK Bowling Gdańsk – 20 zł za godzinę
+LOCATION:Gdańsk
+DESCRIPTION:20 zł za osobę. Rzutki dla znajomych w C.H. Manhattan. Pła
+ cicie za godzinę gry. Warunki: Najlepiej zarezerwuj online. W piątek g
+ odzina kosztuje 25 zł. Sprawdź u organizatora: https://www.mkbowling.p
+ l/cennik-gdansk/1127-cennik
+URL:https://www.mkbowling.pl/cennik-gdansk/1127-cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dart w MK Bowling Gdańsk – 20 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

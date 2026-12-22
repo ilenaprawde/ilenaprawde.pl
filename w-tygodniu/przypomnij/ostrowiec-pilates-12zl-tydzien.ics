@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostrowiec-pilates-12zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T183000
+DTEND;TZID=Europe/Warsaw:20261222T203000
+SUMMARY:Pilates w Ostrowcu we wtorek i czwartek – 12 zł za zajęcia
+LOCATION:Ostrowiec Świętokrzyski
+DESCRIPTION:12 zł za osobę. Zajęcia pilatesu w hali sportowej. Warunki
+ : Hala KSZO\, ul. Świętokrzyska 11. Bilet jednorazowy\, bez karnetu. W
+  dni meczów zajęcia mogą być odwołane. Sprawdź u organizatora: htt
+ ps://mosir.ostrowiec.pl/cennik/zespol-obiektow-sportowych-kszo
+URL:https://mosir.ostrowiec.pl/cennik/zespol-obiektow-sportowych-kszo
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pilates w Ostrowcu we wtorek i czwartek – 12 zł za zajęci
+ a
+END:VALARM
+END:VEVENT
+END:VCALENDAR

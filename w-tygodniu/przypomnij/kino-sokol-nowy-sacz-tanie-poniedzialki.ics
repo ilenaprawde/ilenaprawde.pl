@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kino-sokol-nowy-sacz-tanie-poniedzialki@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Kino Sokół w Nowym Sączu: Tanie poniedziałki
+LOCATION:Nowy Sącz
+DESCRIPTION:16 zł za osobę. Miejskie kino w centrum. W poniedziałek na
+  każdy seans bilet w cenie ulgowej. Warunki: Każdy płaci cenę ulgow
+ ą. Cennik podaje dziś 17 zł za bilet ulgowy 2D – sprawdź w kasie. 
+ Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u or
+ ganizatora: https://www.kino-sokol.pl/27\,105\,tanie-poniedzialki-.html
+URL:https://www.kino-sokol.pl/27,105,tanie-poniedzialki-.html
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino Sokół w Nowym Sączu: Tanie poniedziałki
+END:VALARM
+END:VEVENT
+END:VCALENDAR

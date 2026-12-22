@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zamenhof-bialystok-sala-gier-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T100000
+DTEND;TZID=Europe/Warsaw:20270108T170000
+SUMMARY:Sala Gier i Zabaw w Centrum Zamenhofa – 10 zł
+LOCATION:Białystok
+DESCRIPTION:10 zł za osobę. Gry i zabawy dla dziecka z opiekunem przy u
+ l. Warszawskiej. Warunki: Cena za dziecko z opiekunem. Potrzebne zapisy:
+  85 67 67 367. Dziecko do 2 lat za darmo. Sprawdź u organizatora: https
+ ://centrumzamenhofa.pl/p\,95\,bilety
+URL:https://centrumzamenhofa.pl/p,95,bilety
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sala Gier i Zabaw w Centrum Zamenhofa – 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

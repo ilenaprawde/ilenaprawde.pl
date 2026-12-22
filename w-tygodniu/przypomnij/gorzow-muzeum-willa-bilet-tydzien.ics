@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-muzeum-willa-bilet-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T180000
+SUMMARY:Willa muzeum w Gorzowie – 18 zł\, rodzina 60 zł
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 60 zł. Zabytkowa willa z da
+ wnymi wnętrzami przy ul. Warszawskiej. Warunki: W środę wstęp jest b
+ ezpłatny. Ostatnie wejście godzinę przed zamknięciem. Sprawdź u org
+ anizatora: https://muzeumlubuskie.pl/godziny-otwarcia-bilety/
+URL:https://muzeumlubuskie.pl/godziny-otwarcia-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Willa muzeum w Gorzowie – 18 zł\, rodzina 60 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

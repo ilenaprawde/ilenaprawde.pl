@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-szydelko-dla-dzieci-2027-01-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T170000
+DTEND;TZID=Europe/Warsaw:20270104T190000
+SUMMARY:Szydełkowanie dla dzieci w Gorzowie – 10 zł za cały styczeń
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:10 zł za osobę. Nauka szydełkowania w klubie Zodiak przy u
+ l. Słonecznej 62a. Warunki: Dzieci od 8 lat. Zapisy: 785 187 282\, licz
+ ba miejsc ograniczona. Płatność gotówką. Sprawdź u organizatora: h
+ ttps://mckgorzow.pl/event/przygoda-z-szydelkiem-warsztaty-dla-dzieci-12/
+URL:https://mckgorzow.pl/event/przygoda-z-szydelkiem-warsztaty-dla-dzieci
+ -12/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Szydełkowanie dla dzieci w Gorzowie – 10 zł za cały styc
+ zeń
+END:VALARM
+END:VEVENT
+END:VCALENDAR

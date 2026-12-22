@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:hajnowka-park-wodny-dni-powszednie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Park Wodny w Hajnówce – 18 zł za godzinę w tygodniu
+LOCATION:Hajnówka
+DESCRIPTION:18 zł za osobę. Baseny i zjeżdżalnia przy Puszczy Białow
+ ieskiej. W tygodniu bilet kosztuje mniej niż w weekend. Warunki: Po god
+ zinie dopłata 0\,30 zł za minutę (ulgowy 0\,25 zł). Godziny i ewentu
+ alne zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora: http
+ s://parkwodny.hajnowka.pl/cennik
+URL:https://parkwodny.hajnowka.pl/cennik
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Park Wodny w Hajnówce – 18 zł za godzinę w tygodniu
+END:VALARM
+END:VEVENT
+END:VCALENDAR

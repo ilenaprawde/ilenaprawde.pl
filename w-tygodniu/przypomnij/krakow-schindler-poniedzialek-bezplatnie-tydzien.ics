@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-schindler-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T150000
+SUMMARY:Fabryka Schindlera – w poniedziałek za darmo
+LOCATION:Kraków
+DESCRIPTION:0 zł wstęp wolny. Znane muzeum o Krakowie w czasie wojny. W
+  poniedziałek bilet nic nie kosztuje. Warunki: Bez rezerwacji\, liczba 
+ biletów ograniczona – przyjdź wcześniej. Ostatnie wejście 1\,5 god
+ ziny przed zamknięciem. Sprawdź u organizatora: https://muzeumkrakowa.
+ pl/godziny-otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Fabryka Schindlera – w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

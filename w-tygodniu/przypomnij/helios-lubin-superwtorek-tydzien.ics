@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:helios-lubin-superwtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Kino Helios: we wtorek film za 19\,90 zł
+LOCATION:Lubin
+DESCRIPTION:19\,90 zł za osobę. We wtorek bilet kosztuje tyle samo\, na
+ wet gdy kupisz go w dniu seansu. Warunki: Zwykłe seanse z repertuaru. P
+ rzez internet dopłata 1\,50 zł\, pokazy specjalne kosztują więcej. G
+ odziny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u org
+ anizatora: https://helios.pl/lubin/kino-helios/cennik
+URL:https://helios.pl/lubin/kino-helios/cennik
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino Helios: we wtorek film za 19\,90 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-muzeum-inzynierii-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T180000
+SUMMARY:Muzeum Inżynierii i Techniki – we wtorek za darmo
+LOCATION:Kraków
+DESCRIPTION:0 zł wstęp wolny. Wystawa o mieście i technice w dawnej za
+ jezdni przy ul. św. Wawrzyńca 15. Warunki: Za darmo wystawa stała. Li
+ czba miejsc ograniczona – wejściówkę pobierz wcześniej w kasie alb
+ o na stronie. Sprawdź u organizatora: https://www.mit.krakow.pl/godziny
+ -otwarcia-ceny-biletow-i-znizki/
+URL:https://www.mit.krakow.pl/godziny-otwarcia-ceny-biletow-i-znizki/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Inżynierii i Techniki – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

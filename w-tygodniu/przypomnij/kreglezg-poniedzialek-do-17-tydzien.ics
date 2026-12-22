@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kreglezg-poniedzialek-do-17-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T150000
+DTEND;TZID=Europe/Warsaw:20261228T170000
+SUMMARY:Kręgle w Zielonej Górze: poniedziałek do 17:00 taniej
+LOCATION:Zielona Góra
+DESCRIPTION:65 zł za tor na godzinę (do 6 osób) zamiast 85 zł. Najta
+ ńsza godzina tygodnia w kręgielni przy ul. Zacisze. Tor dla ekipy do s
+ ześciu osób. Warunki: Obuwie i skarpety 4 zł za parę osobno. Od wtor
+ ku do czwartku do 17:00 tor kosztuje 75 zł. Sprawdź u organizatora: ht
+ tps://kreglezg.pl/ceny/
+URL:https://kreglezg.pl/ceny/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kręgle w Zielonej Górze: poniedziałek do 17:00 taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

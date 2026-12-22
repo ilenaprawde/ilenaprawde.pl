@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sosnowiec-lodowisko-7zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:Lodowisko w Sosnowcu – do 15:00 za 7 zł
+LOCATION:Sosnowiec
+DESCRIPTION:7 zł za osobę. Lodowisko przy ul. 11 Listopada\, na tafli d
+ o 45 osób naraz. Warunki: Weź własne łyżwy\, wypożyczalni nie ma. 
+ Po 16:00 wejście kosztuje 10 zł. Dziecko do 7 lat wchodzi z opiekunem 
+ bez biletu. Sprawdź u organizatora: https://www.mosir.sosnowiec.pl/obie
+ kty-mosir/lodowisko-przy-ul-11-listopada.html
+URL:https://www.mosir.sosnowiec.pl/obiekty-mosir/lodowisko-przy-ul-11-lis
+ topada.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Sosnowcu – do 15:00 za 7 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

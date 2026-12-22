@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-muzeum-narodowe-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T180000
+SUMMARY:Muzeum Narodowe w Krakowie – we wtorek za darmo
+LOCATION:Kraków
+DESCRIPTION:0 zł wstęp wolny. Gmach Główny\, Sukiennice\, Muzeum Czar
+ toryskich i inne oddziały – we wtorek bez biletu. Warunki: Za darmo w
+ ystawy stałe\, czasowe są płatne. Muzeum Wyspiańskiego we wtorek czy
+ nne do 16:00. Sprawdź u organizatora: https://mnk.pl/informacje-praktyc
+ zne/cenniki-i-bilety/
+URL:https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Narodowe w Krakowie – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

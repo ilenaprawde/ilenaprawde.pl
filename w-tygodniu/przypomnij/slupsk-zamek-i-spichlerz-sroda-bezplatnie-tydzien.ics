@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:slupsk-zamek-i-spichlerz-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T120000
+DTEND;TZID=Europe/Warsaw:20261230T160000
+SUMMARY:Zamek i Biały Spichlerz w Słupsku – w środę za darmo
+LOCATION:Słupsk
+DESCRIPTION:0 zł wstęp wolny. W Białym Spichlerzu zobaczysz obrazy Wit
+ kacego. W inne dni bilet do spichlerza kosztuje 30 zł. Warunki: Za darm
+ o wystawy stałe\, czasowe są wtedy zamknięte. Sprawdź u organizatora
+ : https://muzeum.slupsk.pl/dla-zwiedzajacych/godziny-otwarcia/
+URL:https://muzeum.slupsk.pl/dla-zwiedzajacych/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zamek i Biały Spichlerz w Słupsku – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

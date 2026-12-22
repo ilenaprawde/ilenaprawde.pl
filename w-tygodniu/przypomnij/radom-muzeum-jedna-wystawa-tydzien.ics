@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:radom-muzeum-jedna-wystawa-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum w Radomiu – jedna wystawa za 15 zł
+LOCATION:Radom
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Do wyboru między in
+ nymi obrazy Malczewskiego\, przyroda albo zabawki świata. Warunki: W so
+ botę wystawy stałe są za darmo. Ostatnie wejście godzinę przed zamk
+ nięciem. Sprawdź u organizatora: https://www.muzeum.edu.pl/pl/radom/ce
+ nnik-wystaw\,12.htm
+URL:https://www.muzeum.edu.pl/pl/radom/cennik-wystaw,12.htm
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Radomiu – jedna wystawa za 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

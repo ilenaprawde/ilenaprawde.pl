@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ossow-bitwa-warszawska-sroda-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261223T100000
+DTEND;TZID=Europe/Warsaw:20261223T180000
+SUMMARY:Muzeum Bitwy Warszawskiej w Ossowie – w środę za darmo
+LOCATION:Ossów
+DESCRIPTION:0 zł wstęp wolny. Broń\, mundury i pamiątki z 1920 r. War
+ unki: Ostatnie wejście pół godziny przed zamknięciem. Sprawdź u org
+ anizatora: https://muzeumwp.pl/muzeum-bitwy-warszawskiej/
+URL:https://muzeumwp.pl/muzeum-bitwy-warszawskiej/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Bitwy Warszawskiej w Ossowie – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

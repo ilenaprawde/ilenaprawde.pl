@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-enea-lodowisko-ulgowy-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T170000
+DTEND;TZID=Europe/Warsaw:20270107T210000
+SUMMARY:Lodowisko przy Enea Arenie – uczeń\, student\, emeryt 17 zł
+LOCATION:Szczecin
+DESCRIPTION:17 zł za osobę. Popołudniowa godzina na lodzie przy hali E
+ nea Arena. Warunki: Weź legitymację. Łyżwy z wypożyczalni 17 zł. W
+ e wtorek i środę czynne od 17:00. Sprawdź u organizatora: https://ene
+ aarena.pl/lodowisko/
+URL:https://eneaarena.pl/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko przy Enea Arenie – uczeń\, student\, emeryt 17 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

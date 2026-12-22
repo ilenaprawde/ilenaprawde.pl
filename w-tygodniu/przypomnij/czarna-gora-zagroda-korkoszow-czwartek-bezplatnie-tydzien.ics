@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czarna-gora-zagroda-korkoszow-czwartek-bezplatnie-tydzien@ilenaprawde
+ .pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Zagroda Korkoszów w Czarnej Górze – w czwartek za darmo
+LOCATION:Czarna Góra
+DESCRIPTION:0 zł wstęp wolny. Dawna wiejska zagroda\, filia Muzeum Tatr
+ zańskiego. W czwartek wystawa stała bez biletu. Warunki: Za darmo wyst
+ awy stałe\, czasowe są płatne osobno. Sprawdź u organizatora: https:
+ //muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+URL:https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zagroda Korkoszów w Czarnej Górze – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

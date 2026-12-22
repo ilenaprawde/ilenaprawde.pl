@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-kregielnia-agh-pon-czw-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T140000
+DTEND;TZID=Europe/Warsaw:20261222T223000
+SUMMARY:Kręgielnia AGH: tor od pon. do czw. za 80 zł
+LOCATION:Kraków
+DESCRIPTION:80 zł za tor na 55 minut zamiast 100 zł. Dwa tory przy ul. 
+ Buszka 4. Na miejscu także bilard i piłkarzyki. Warunki: Cena za tor n
+ a 55 minut. Rezerwacja z zaliczką w kasie\, tel. 12 617 48 35. Sprawdź
+  u organizatora: https://basen.agh.edu.pl/kregielnia
+URL:https://basen.agh.edu.pl/kregielnia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kręgielnia AGH: tor od pon. do czw. za 80 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

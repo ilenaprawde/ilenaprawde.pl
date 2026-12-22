@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:turosn-muzeum-wolkowa-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:Muzeum Fotografii Wiktora Wołkowa – we wtorek za darmo
+LOCATION:Turośń Kościelna
+DESCRIPTION:0 zł wstęp wolny. Zdjęcia podlaskiej przyrody i wsi\, blis
+ ko Białegostoku. We wtorek wystawy stałe bez biletu. Warunki: Za darmo
+  tylko wystawy stałe. Ostatnie wejście 30 minut przed zamknięciem. Sp
+ rawdź u organizatora: https://muzeumpodlaskie.pl/oddzialy/muzeum-fotogr
+ afii-wiktora-wolkowa-w-turosni-koscielnej/
+URL:https://muzeumpodlaskie.pl/oddzialy/muzeum-fotografii-wiktora-wolkowa
+ -w-turosni-koscielnej/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Fotografii Wiktora Wołkowa – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

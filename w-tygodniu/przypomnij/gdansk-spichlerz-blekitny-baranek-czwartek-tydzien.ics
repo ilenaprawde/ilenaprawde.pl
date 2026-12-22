@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-spichlerz-blekitny-baranek-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T083000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Spichlerz Błękitny Baranek w Gdańsku – w czwartek za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Muzeum o życiu dawnego Gdańska w starym
+  spichlerzu. W inne dni bilet kosztuje 14 zł. Warunki: W poniedziałek 
+ nieczynne. Sprawdź u organizatora: https://archeologia.pl/bilety/
+URL:https://archeologia.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Spichlerz Błękitny Baranek w Gdańsku – w czwartek za dar
+ mo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

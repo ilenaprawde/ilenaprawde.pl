@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zakopane-galeria-kobiercow-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T140000
+DTEND;TZID=Europe/Warsaw:20270107T190000
+SUMMARY:Galeria Kobierców Wschodnich – w czwartek za darmo
+LOCATION:Zakopane
+DESCRIPTION:0 zł wstęp wolny. Kobierce z kolekcji Kulczyckich przy Drod
+ ze na Koziniec 8. W czwartek bez biletu. Warunki: Za darmo wystawa stał
+ a. Sprawdź u organizatora: https://muzeumtatrzanskie.pl/zwiedzanie/godz
+ iny-otwarcia/
+URL:https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Galeria Kobierców Wschodnich – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecinek-raban-2-za-1-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T140000
+DTEND;TZID=Europe/Warsaw:20261228T160000
+SUMMARY:Raban w Szczecinku: poniedziałek i środa – 2 godziny za 27 z
+ ł
+LOCATION:Szczecinek
+DESCRIPTION:27 zł za osobę zamiast 47 zł. Małpi gaj\, trampoliny i to
+ r ninja dla dzieci do 12 lat przy ul. Armii Krajowej. Warunki: Trzeba we
+ jść przed 16:00. Opiekun bawiący się z dzieckiem wchodzi za darmo. S
+ prawdź u organizatora: https://rabanszczecinek.pl/
+URL:https://rabanszczecinek.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Raban w Szczecinku: poniedziałek i środa – 2 godziny za 2
+ 7 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:santok-muzeum-grodu-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261223T100000
+DTEND;TZID=Europe/Warsaw:20261223T170000
+SUMMARY:Muzeum Grodu Santok – w środę za darmo
+LOCATION:Santok
+DESCRIPTION:0 zł wstęp wolny. Historia grodu u ujścia Noteci do Warty.
+  W środę bez biletu. Warunki: Ostatnie wejście godzinę przed zamkni
+ ęciem. Sprawdź u organizatora: https://muzeumlubuskie.pl/godziny-otwar
+ cia-bilety/
+URL:https://muzeumlubuskie.pl/godziny-otwarcia-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Grodu Santok – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

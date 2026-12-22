@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:torun-ksiaznica-koncert-koled-2027-01-08@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T170000
+DTEND;TZID=Europe/Warsaw:20270108T190000
+SUMMARY:Koncert kolęd w bibliotece w Toruniu – za darmo
+LOCATION:Toruń
+DESCRIPTION:0 zł wstęp wolny. Znane kolędy śpiewa Towarzystwo Śpiewa
+ cze Lutnia. Warunki: Koncert w Mediatece Raszei. Sprawdź u organizatora
+ : https://www.ksiaznica.torun.pl/8-stycznia-koncert-koled-w-wykonaniu-to
+ warzystwa-spiewaczego-lutnia
+URL:https://www.ksiaznica.torun.pl/8-stycznia-koncert-koled-w-wykonaniu-t
+ owarzystwa-spiewaczego-lutnia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Koncert kolęd w bibliotece w Toruniu – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

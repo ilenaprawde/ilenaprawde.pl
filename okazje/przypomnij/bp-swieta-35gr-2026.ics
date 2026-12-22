@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Dobre okazje//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:okazja-bp-swieta-35gr-2026-20261222@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T171500Z
+SUMMARY:Kończy się promocja – BP: paliwo 35 gr/l taniej w aplikacji BPm
+ e
+DESCRIPTION:Promocja trwa do 06.01.2027. Ostatnie dni\, żeby skorzystać.\
+ nAktywuj kupon w aplikacji BPme i zapłać nią przy tankowaniu PB95 lub O
+ N – 14 zł mniej przy 40 l\, nowy kupon co tydzień.\nSzczegóły: ilena
+ prawde.pl/okazje/#o-bp-swieta-35gr-2026
+URL:https://ilenaprawde.pl/okazje/#o-bp-swieta-35gr-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:BP: paliwo 35 gr/l taniej w aplikacji BPme
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

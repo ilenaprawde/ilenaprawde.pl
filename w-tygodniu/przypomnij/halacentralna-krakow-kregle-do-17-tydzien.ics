@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:halacentralna-krakow-kregle-do-17-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T153000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:Hala Centralna: kręgle do 17:00 taniej
+LOCATION:Kraków
+DESCRIPTION:139 zł za godzinę toru zamiast 169 zł. Godzina na torze dl
+ a całej ekipy. Przed 17:00 jest o 30 zł taniej niż wieczorem. Warunki
+ : Na jednym torze gra do 8 osób. Buty w cenie. Sprawdź u organizatora:
+  https://halacentralna.pl/kregle
+URL:https://halacentralna.pl/kregle
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Hala Centralna: kręgle do 17:00 taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

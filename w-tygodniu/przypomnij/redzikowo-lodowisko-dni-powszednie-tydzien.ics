@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:redzikowo-lodowisko-dni-powszednie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T160000
+DTEND;TZID=Europe/Warsaw:20270107T210000
+SUMMARY:Kryte lodowisko w Redzikowie – 20 zł za godzinę
+LOCATION:Redzikowo
+DESCRIPTION:20 zł za osobę. Duże lodowisko pod dachem koło Słupska. 
+ Uczniowie i studenci płacą 17 zł. Warunki: Łyżwy 10 zł za parę\, 
+ kask za darmo. W ferie i święta drożej. Sprawdź u organizatora: http
+ s://360redzikowo.pl/lodowisko/cennik
+URL:https://360redzikowo.pl/lodowisko/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kryte lodowisko w Redzikowie – 20 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

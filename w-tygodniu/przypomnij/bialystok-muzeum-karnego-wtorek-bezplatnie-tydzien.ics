@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bialystok-muzeum-karnego-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:Muzeum Rzeźby Alfonsa Karnego – we wtorek za darmo
+LOCATION:Białystok
+DESCRIPTION:0 zł wstęp wolny. Rzeźby w drewnianej willi przy ul. Świ
+ ętojańskiej. We wtorek wystawy stałe bez biletu. Warunki: Za darmo ty
+ lko wystawy stałe. Ostatnie wejście godzinę przed zamknięciem. Spraw
+ dź u organizatora: https://muzeumpodlaskie.pl/oddzialy/muzeum-rzezby-al
+ fonsa-karnego/
+URL:https://muzeumpodlaskie.pl/oddzialy/muzeum-rzezby-alfonsa-karnego/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Rzeźby Alfonsa Karnego – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

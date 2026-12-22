@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-nowa-huta-schron-37-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T170000
+SUMMARY:Schron „Stan zagrożenia”\, os. Szkolne 37 – w środę za d
+ armo
+LOCATION:Kraków
+DESCRIPTION:0 zł wstęp wolny. Wystawa „Stan zagrożenia” w nowohuck
+ im schronie. W środę bez opłat. Warunki: Liczba miejsc ograniczona. O
+ statnie wejście pół godziny przed zamknięciem. Sprawdź u organizato
+ ra: https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Schron „Stan zagrożenia”\, os. Szkolne 37 – w środę 
+ za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

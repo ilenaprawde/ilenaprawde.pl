@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-kino-muza-tani-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Kino Muza w Poznaniu: w czwartek bilet za 16 zł
+LOCATION:Poznań
+DESCRIPTION:16 zł za osobę zamiast 22 zł. Kino przy ul. Święty Marci
+ n 30. W czwartki każdy kupi tańszy bilet. Warunki: Na te seanse kino n
+ ie przyjmuje rezerwacji. Seanse specjalne mogą mieć inne ceny. Godziny
+  i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u organizat
+ ora: https://www.kinomuza.pl/bilety/
+URL:https://www.kinomuza.pl/bilety/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino Muza w Poznaniu: w czwartek bilet za 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

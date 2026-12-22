@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czestochowa-muzeum-zydow-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T110000
+DTEND;TZID=Europe/Warsaw:20261230T173000
+SUMMARY:Muzeum Żydów Częstochowian – w środę za darmo
+LOCATION:Częstochowa
+DESCRIPTION:0 zł wstęp wolny. Oddział Muzeum Częstochowskiego przy ul
+ . Katedralnej 8. Warunki: Za darmo są wystawy stałe. Od 24 do 28 oraz 
+ 31 grudnia nieczynne. Sprawdź u organizatora: https://muzeumczestochowa
+ .pl/dzial/bilety
+URL:https://muzeumczestochowa.pl/dzial/bilety
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Żydów Częstochowian – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

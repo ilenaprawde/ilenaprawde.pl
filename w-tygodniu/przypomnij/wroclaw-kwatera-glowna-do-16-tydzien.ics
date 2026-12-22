@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-kwatera-glowna-do-16-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Laser tag Kwatera Główna: arena do 16:00 za 740 zł
+LOCATION:Wrocław
+DESCRIPTION:740 zł za 2 godziny dla grupy do 28 osób zamiast 880 zł. A
+ rena tylko dla Waszej ekipy na 2 godziny. Warunki: Rezerwacja i zadatek 
+ 100 zł. Sprawdź u organizatora: https://kwateraglowna.pl/cennik/
+URL:https://kwateraglowna.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Laser tag Kwatera Główna: arena do 16:00 za 740 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

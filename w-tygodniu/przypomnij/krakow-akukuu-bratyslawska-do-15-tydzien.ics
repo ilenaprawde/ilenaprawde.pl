@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-akukuu-bratyslawska-do-15-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:Akukuu Bratysławska: godzina zabawy do 15:00 za 20 zł
+LOCATION:Kraków
+DESCRIPTION:20 zł za osobę zamiast 35 zł. Duża sala zabaw z trampolin
+ ami i torem gokartowym dla dzieci do 14 lat. Warunki: Cena za dziecko\, 
+ opiekun wchodzi za darmo. Dwie godziny do 15:00 kosztują 30 zł. Potrze
+ bne skarpetki. Sprawdź u organizatora: https://akukuu.pl/bratyslawska/
+URL:https://akukuu.pl/bratyslawska/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Akukuu Bratysławska: godzina zabawy do 15:00 za 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

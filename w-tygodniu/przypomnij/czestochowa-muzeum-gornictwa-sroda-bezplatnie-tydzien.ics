@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czestochowa-muzeum-gornictwa-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T110000
+DTEND;TZID=Europe/Warsaw:20261230T173000
+SUMMARY:Muzeum Górnictwa Rud Żelaza w Częstochowie – w środę za da
+ rmo
+LOCATION:Częstochowa
+DESCRIPTION:0 zł wstęp wolny. Oddział Muzeum Częstochowskiego w parku
+  Staszica. Warunki: Za darmo są wystawy stałe. Od 24 do 28 oraz 31 gru
+ dnia nieczynne. Sprawdź u organizatora: https://muzeumczestochowa.pl/dz
+ ial/bilety
+URL:https://muzeumczestochowa.pl/dzial/bilety
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Górnictwa Rud Żelaza w Częstochowie – w środę z
+ a darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

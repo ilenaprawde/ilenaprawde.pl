@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:torun-lodowisko-sezonowe-dni-powszednie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T210000
+SUMMARY:Lodowisko w Toruniu – godzina 18 zł\, rodzina 50 zł
+LOCATION:Toruń
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 50 zł. Miejskie lodowisko p
+ od gołym niebem przy ul. Przy Skarpie\, czynne do końca lutego. Warunk
+ i: Bilet na godzinę. Łyżwy z wypożyczalni 15 zł. Sprawdź u organiz
+ atora: https://www.mosirtorun.pl/component/dpcalendar/event/2379.html?ca
+ lid=16
+URL:https://www.mosirtorun.pl/component/dpcalendar/event/2379.html?calid=
+ 16
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Toruniu – godzina 18 zł\, rodzina 50 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

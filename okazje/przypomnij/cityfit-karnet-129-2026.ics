@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Dobre okazje//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:okazja-cityfit-karnet-129-2026-20261222@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T171500Z
+SUMMARY:Kończy się promocja – CityFit: siłownia za 129 zł miesięczni
+ e\, bez umowy na rok
+DESCRIPTION:Promocja trwa do 28.12.2026. Ostatnie dni\, żeby skorzystać.\
+ n129 zł zamiast 169\,95 zł miesięcznie i wpisowe 39\,98 zł zamiast 79\
+ ,95 zł\; cena stała do końca umowy\, wypowiedzenie 1 miesiąc.\nSzczeg
+ óły: ilenaprawde.pl/okazje/#o-cityfit-karnet-129-2026
+URL:https://ilenaprawde.pl/okazje/#o-cityfit-karnet-129-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CityFit: siłownia za 129 zł miesięcznie\, bez umowy na rok
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

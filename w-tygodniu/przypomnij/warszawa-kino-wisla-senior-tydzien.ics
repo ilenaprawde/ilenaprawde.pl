@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-kino-wisla-senior-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T140000
+SUMMARY:Kino Wisła: seans dla seniorów we wtorek o 12:00 – 15 zł
+LOCATION:Warszawa
+DESCRIPTION:15 zł za osobę. Film w południe w stałej\, niskiej cenie.
+  Tytuł sprawdź w repertuarze. Warunki: Bilet dla osób od 60 lat i eme
+ rytów. Jeden seans w tygodniu. Sprawdź u organizatora: https://www.nov
+ ekino.pl/kina/wisla/cennik.php
+URL:https://www.novekino.pl/kina/wisla/cennik.php
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino Wisła: seans dla seniorów we wtorek o 12:00 – 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sosnowiec-palac-schoena-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T190000
+SUMMARY:Pałac Schoena w Sosnowcu – w czwartek za darmo
+LOCATION:Sosnowiec
+DESCRIPTION:0 zł wstęp wolny. Pałac Ernsta Schoena z wystawami przy ul
+ . Chemicznej 12. Warunki: Nie dotyczy wystaw specjalnych. Sprawdź u org
+ anizatora: https://www.muzeum.org.pl/bilety/
+URL:https://www.muzeum.org.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałac Schoena w Sosnowcu – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

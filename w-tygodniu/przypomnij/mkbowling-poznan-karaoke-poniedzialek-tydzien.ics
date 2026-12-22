@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mkbowling-poznan-karaoke-poniedzialek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T120000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:MK Bowling Poznań: karaoke w poniedziałek taniej
+LOCATION:Poznań
+DESCRIPTION:59 zł za salę na godzinę\, do 8 osób zamiast 80 zł. Wła
+ sna sala do śpiewania dla paczki znajomych. W poniedziałek godzina kos
+ ztuje mniej. Warunki: Tylko dla klientów indywidualnych. Nie działa w 
+ święta i dzień przed świętem. Sprawdź u organizatora: https://www.
+ mkbowling.pl/poznan/cennik/
+URL:https://www.mkbowling.pl/poznan/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:MK Bowling Poznań: karaoke w poniedziałek taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

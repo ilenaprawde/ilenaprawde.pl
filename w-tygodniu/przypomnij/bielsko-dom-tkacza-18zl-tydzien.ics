@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bielsko-dom-tkacza-18zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T150000
+SUMMARY:Dom Tkacza w Bielsku-Białej – 18 zł od środy do piątku
+LOCATION:Bielsko-Biała
+DESCRIPTION:18 zł za osobę. Oddział Muzeum Historycznego w Bielsku-Bia
+ łej. We wtorek wstęp jest za darmo. Warunki: Bilet ulgowy 10 zł. Osta
+ tnie wejście pół godziny przed zamknięciem. Sprawdź u organizatora:
+  https://muzeum.bielsko.pl/pl/bilety
+URL:https://muzeum.bielsko.pl/pl/bilety
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dom Tkacza w Bielsku-Białej – 18 zł od środy do piątku
+END:VALARM
+END:VEVENT
+END:VCALENDAR

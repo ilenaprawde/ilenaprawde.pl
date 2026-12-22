@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lazienki-iluminacja-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Świąteczna iluminacja w Łazienkach Królewskich – za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Wieczorny spacer wśród kilkumetrowych 
+ świecących postaci w dawnych strojach. Warunki: Od zmroku do 21:00\, w
+  Alei Chińskiej między ul. Agrykola a ul. Gagarina. Godziny i ewentual
+ ne zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora: https:
+ //www.lazienki-krolewskie.pl/pl/aktualnosci/swiateczna-iluminacja-w-lazi
+ enkach-krolewskich
+URL:https://www.lazienki-krolewskie.pl/pl/aktualnosci/swiateczna-iluminac
+ ja-w-lazienkach-krolewskich
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Świąteczna iluminacja w Łazienkach Królewskich – za dar
+ mo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

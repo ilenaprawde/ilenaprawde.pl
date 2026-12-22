@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:halacentralna-krakow-karaoke-pon-sr-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T153000
+DTEND;TZID=Europe/Warsaw:20261222T223000
+SUMMARY:Hala Centralna: pokój karaoke od poniedziałku do środy
+LOCATION:Kraków
+DESCRIPTION:79 zł za pokój na godzinę zamiast 139 zł. Własny pokój 
+ do śpiewania dla ekipy znajomych. Na początku tygodnia dużo taniej. W
+ arunki: Tylko od poniedziałku do środy. Sprawdź u organizatora: https
+ ://halacentralna.pl/promocje
+URL:https://halacentralna.pl/promocje
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Hala Centralna: pokój karaoke od poniedziałku do środy
+END:VALARM
+END:VEVENT
+END:VCALENDAR

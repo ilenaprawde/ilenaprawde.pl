@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:jelenia-gora-karkonoskie-sroda-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T090000
+DTEND;TZID=Europe/Warsaw:20261230T160000
+SUMMARY:Muzeum Karkonoskie w Jeleniej Górze – w środę za darmo
+LOCATION:Jelenia Góra
+DESCRIPTION:0 zł wstęp wolny. Wystawy stałe w muzeum przy ul. Matejki.
+  Warunki: Za darmo wystawy stałe\, czasowa 10 zł. Ostatnie wejście o 
+ 15:30. Sprawdź u organizatora: https://muzeumkarkonoskie.pl/dla-zwiedza
+ jacych/
+URL:https://muzeumkarkonoskie.pl/dla-zwiedzajacych/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Karkonoskie w Jeleniej Górze – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

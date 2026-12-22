@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-icemania-dni-powszednie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T091500
+DTEND;TZID=Europe/Warsaw:20261222T173000
+SUMMARY:Lodowisko Icemania w Lublinie – 19 zł\, rodzina 60 zł
+LOCATION:Lublin
+DESCRIPTION:19 zł za osobę · rodzina 2+2: 60 zł. Lodowisko przy Aleja
+ ch Zygmuntowskich. W dni powszednie bilet jest tańszy niż w weekend. W
+ arunki: Cena za godzinę jazdy. Wejścia o stałych porach\, wieczorem n
+ ie w każdy dzień. Łyżwy wypożyczysz za 12 zł. Sprawdź u organizat
+ ora: https://mosir.lublin.pl/obiekty/lodowisko-icemania/cennik/
+URL:https://mosir.lublin.pl/obiekty/lodowisko-icemania/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Icemania w Lublinie – 19 zł\, rodzina 60 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

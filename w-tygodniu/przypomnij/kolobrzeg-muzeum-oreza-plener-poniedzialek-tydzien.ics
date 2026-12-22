@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kolobrzeg-muzeum-oreza-plener-poniedzialek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T090000
+DTEND;TZID=Europe/Warsaw:20261228T150000
+SUMMARY:Czołgi i samoloty w Kołobrzegu – w poniedziałek 10 zł
+LOCATION:Kołobrzeg
+DESCRIPTION:10 zł za osobę. Pojazdy bojowe\, działa i samoloty pod go
+ łym niebem przy ul. Gierczak 5. Warunki: W poniedziałek czynna jest ty
+ lko wystawa na zewnątrz. Bilet w automacie przy bramce. Sprawdź u orga
+ nizatora: http://www.muzeum.kolobrzeg.pl/pl/cennik-2025/
+URL:http://www.muzeum.kolobrzeg.pl/pl/cennik-2025/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Czołgi i samoloty w Kołobrzegu – w poniedziałek 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

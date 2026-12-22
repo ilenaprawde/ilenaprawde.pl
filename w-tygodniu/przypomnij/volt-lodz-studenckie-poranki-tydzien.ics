@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:volt-lodz-studenckie-poranki-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:Volt Łódź: ścianka dla studentów za 20 zł we wt. i czw.
+LOCATION:Łódź
+DESCRIPTION:20 zł za osobę zamiast 25 zł. Wspinanie bez liny na niskic
+ h ścianach. Dobre na przerwę między zajęciami. Warunki: Tylko dla st
+ udentów do 26 lat z legitymacją. Buty do wspinania wypożyczysz za 15 
+ zł. Sprawdź u organizatora: https://voltboulderownia.pl/scianka-wspina
+ czkowa-lodz-cennik/
+URL:https://voltboulderownia.pl/scianka-wspinaczkowa-lodz-cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Volt Łódź: ścianka dla studentów za 20 zł we wt. i czw.
+END:VALARM
+END:VEVENT
+END:VCALENDAR

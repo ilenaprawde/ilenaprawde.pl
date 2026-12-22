@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mkbowling-katowice-przed-17-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:MK Bowling Katowice – kręgle przed 17:00 taniej
+LOCATION:Katowice
+DESCRIPTION:89 zł za godzinę na torze\, liczymy 4 osoby zamiast 109 zł
+ . Godzina gry na jednym torze od wtorku do czwartku. Po 17:00 jest droż
+ ej. Warunki: Na torze może grać do 6 osób dorosłych. Buty 4 zł za p
+ arę. Liczy się godzina gry\, nie zakupu. Sprawdź u organizatora: http
+ s://www.mkbowling.pl/katowice/cennik/
+URL:https://www.mkbowling.pl/katowice/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:MK Bowling Katowice – kręgle przed 17:00 taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

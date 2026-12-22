@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-muzeum-santok-bilet-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T170000
+SUMMARY:Muzeum Grodu Santok – 14 zł\, rodzina 44 zł
+LOCATION:Santok
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 44 zł. Małe muzeum o dawny
+ m grodzie w Santoku. Warunki: W środę wstęp jest bezpłatny. Ostatnie
+  wejście godzinę przed zamknięciem. Sprawdź u organizatora: https://
+ muzeumlubuskie.pl/godziny-otwarcia-bilety/
+URL:https://muzeumlubuskie.pl/godziny-otwarcia-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Grodu Santok – 14 zł\, rodzina 44 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wiaczemin-skansen-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Skansen w Wiączeminie Polskim – w czwartek za darmo
+LOCATION:Wiączemin Polski
+DESCRIPTION:0 zł wstęp wolny. Dawna wieś osadników olenderskich nad W
+ isłą. Warunki: Kasa zamyka się 45 minut wcześniej. Sprawdź u organi
+ zatora: https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+URL:https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Skansen w Wiączeminie Polskim – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

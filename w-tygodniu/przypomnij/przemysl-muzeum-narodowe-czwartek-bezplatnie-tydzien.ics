@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:przemysl-muzeum-narodowe-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Muzeum Narodowe w Przemyślu – w czwartek za darmo
+LOCATION:Przemyśl
+DESCRIPTION:0 zł wstęp wolny. Główny budynek muzeum: ikony\, archeolo
+ gia i historia regionu. W czwartek bez biletu. Warunki: Ostatnie wejści
+ e 45 minut przed zamknięciem. Sprawdź u organizatora: https://mnzp.pl/
+ godziny-otwarcia-i-oplaty
+URL:https://mnzp.pl/godziny-otwarcia-i-oplaty
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Narodowe w Przemyślu – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

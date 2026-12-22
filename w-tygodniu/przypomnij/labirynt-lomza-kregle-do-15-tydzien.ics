@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:labirynt-lomza-kregle-do-15-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:Kręgle w Łomży do 15:00 – 20 zł za godzinę
+LOCATION:Łomża
+DESCRIPTION:20 zł za godzinę gry zamiast 30 zł. Mała kręgielnia przy
+  ul. Sikorskiego. Do 15:00 godzina gry kosztuje najmniej. Warunki: Są t
+ ylko 2 tory – zadzwoń przed przyjazdem: 602 827 908. Sprawdź u organ
+ izatora: https://labirynt-lomza.pl/kregielnia/
+URL:https://labirynt-lomza.pl/kregielnia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kręgle w Łomży do 15:00 – 20 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

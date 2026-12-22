@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:siedlce-park-wodny-rodzina-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T214500
+SUMMARY:Park Wodny Siedlce: rodzina 58 zł za godzinę w tygodniu
+LOCATION:Siedlce
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 58 zł. Basen z rwącą rzek
+ ą\, zjeżdżalniami\, brodzikiem i jacuzzi. Warunki: Za każde dodatkow
+ e 6 minut 5\,80 zł. Bilet normalny 20 zł. Sprawdź u organizatora: htt
+ ps://arm.siedlce.pl/pl/hala-basenowa
+URL:https://arm.siedlce.pl/pl/hala-basenowa
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Park Wodny Siedlce: rodzina 58 zł za godzinę w tygodniu
+END:VALARM
+END:VEVENT
+END:VCALENDAR

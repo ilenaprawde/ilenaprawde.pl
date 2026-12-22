@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-muzeum-techniki-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T180000
+SUMMARY:Narodowe Muzeum Techniki – we wtorek za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Wystawy stałe o technice\, wejście od p
+ lacu Defilad. Warunki: Wejściówkę trzeba odebrać w kasie. Ostatnie w
+ ejście o 17:15. Sprawdź u organizatora: https://nmt.waw.pl/dla-zwiedza
+ jacych/
+URL:https://nmt.waw.pl/dla-zwiedzajacych/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Narodowe Muzeum Techniki – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:swidnica-lodowisko-ulgowy-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Lodowisko w Świdnicy: uczniowie i seniorzy 14 zł za godzinę
+LOCATION:Świdnica
+DESCRIPTION:14 zł za osobę. Kryte lodowisko. Kask dla dziecka jest w ce
+ nie biletu. Warunki: Dla dzieci\, uczniów\, studentów do 25 lat\, emer
+ ytów i rencistów. Normalny 21 zł. Łyżwy 11 zł. Godziny i ewentualn
+ e zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora: https:/
+ /www.osir.swidnica.pl/wp-content/uploads/2026/09/cennik-Lodowisko.pdf
+URL:https://www.osir.swidnica.pl/wp-content/uploads/2026/09/cennik-Lodowi
+ sko.pdf
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Świdnicy: uczniowie i seniorzy 14 zł za godzin
+ ę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

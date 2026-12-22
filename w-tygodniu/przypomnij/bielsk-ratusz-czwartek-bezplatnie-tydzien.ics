@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bielsk-ratusz-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T100000
+DTEND;TZID=Europe/Warsaw:20261231T170000
+SUMMARY:Muzeum w ratuszu w Bielsku Podlaskim – czwartek za darmo
+LOCATION:Bielsk Podlaski
+DESCRIPTION:0 zł wstęp wolny. Muzeum Obojga Narodów w ratuszu. W czwar
+ tek wystawy stałe bez biletu. Warunki: Za darmo tylko wystawy stałe. O
+ statnie wejście godzinę przed zamknięciem. Sprawdź u organizatora: h
+ ttps://muzeumpodlaskie.pl/oddzialy/muzeum-obojga-narodow-w-bielsku-podla
+ skim/
+URL:https://muzeumpodlaskie.pl/oddzialy/muzeum-obojga-narodow-w-bielsku-p
+ odlaskim/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w ratuszu w Bielsku Podlaskim – czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

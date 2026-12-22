@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:piotrkow-lodowisko-zwirki-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T213000
+SUMMARY:Kryte lodowisko w Piotrkowie – 16 zł za godzinę
+LOCATION:Piotrków Trybunalski
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 52 zł. Nowe kryte lodowisko
+  przy ul. Żwirki. Są chodziki do nauki jazdy dla dzieci. Warunki: Ły
+ żwy z wypożyczalni 8 zł. Przerwy 14:00–15:00 i 17:00–17:30\, osta
+ tnie wejście o 20:30. Sprawdź u organizatora: https://www.piotrkow.pl/
+ nasze-miasto-t70/aktualnosci-a75/w-weekend-otwarcie-miejskiego-lodowiska
+ -przy-ul.-zwirki-niespodzianki-i-wejscie-za-zlotowke-r4776
+URL:https://www.piotrkow.pl/nasze-miasto-t70/aktualnosci-a75/w-weekend-ot
+ warcie-miejskiego-lodowiska-przy-ul.-zwirki-niespodzianki-i-wejscie-za-z
+ lotowke-r4776
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kryte lodowisko w Piotrkowie – 16 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

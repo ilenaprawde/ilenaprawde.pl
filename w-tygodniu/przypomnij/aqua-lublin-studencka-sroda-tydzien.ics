@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:aqua-lublin-studencka-sroda-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T160000
+DTEND;TZID=Europe/Warsaw:20261230T220000
+SUMMARY:Aqua Lublin: w środę studenci płacą 30% mniej
+LOCATION:Lublin
+DESCRIPTION:21\,70 zł za osobę zamiast 31 zł. Aquapark i basen olimpij
+ ski w środowe popołudnie i wieczór. Warunki: Cena za 75 minut. Tylko 
+ dla studentów do 26 lat z legitymacją. Nie obowiązuje w dni świątec
+ zne. Sprawdź u organizatora: https://mosir.lublin.pl/obiekty/aqua-lubli
+ n/promocje/
+URL:https://mosir.lublin.pl/obiekty/aqua-lublin/promocje/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aqua Lublin: w środę studenci płacą 30% mniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

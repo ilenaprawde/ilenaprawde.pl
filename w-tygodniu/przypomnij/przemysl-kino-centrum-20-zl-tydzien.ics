@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:przemysl-kino-centrum-20-zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Kino Centrum w Przemyślu – bilet 20 zł
+LOCATION:Przemyśl
+DESCRIPTION:20 zł za osobę. Kino w Centrum Kulturalnym przy ul. Konarsk
+ iego 9. Ta sama cena każdego dnia. Warunki: Filmy 3D 25 zł\, transmisj
+ e oper 40 zł. Zobacz w repertuarze\, w które dni są seanse. Godziny i
+  ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u organizator
+ a: https://ck.przemysl.pl/kino-centrum/cennik
+URL:https://ck.przemysl.pl/kino-centrum/cennik
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino Centrum w Przemyślu – bilet 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

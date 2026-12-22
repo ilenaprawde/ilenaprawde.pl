@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-enea-lodowisko-rodzina-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T170000
+DTEND;TZID=Europe/Warsaw:20270107T210000
+SUMMARY:Lodowisko przy Enea Arenie – rodzina z łyżwami za 100 zł
+LOCATION:Szczecin
+DESCRIPTION:100 zł rodzina 2+2 zamiast 138 zł. Dwoje dorosłych i dwoje
+  dzieci\, łyżwy z wypożyczalni w cenie. Warunki: Od poniedziałku do 
+ piątku\, bez świąt i ferii. We wtorek i środę czynne od 17:00. Spra
+ wdź u organizatora: https://eneaarena.pl/lodowisko/
+URL:https://eneaarena.pl/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko przy Enea Arenie – rodzina z łyżwami za 100 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

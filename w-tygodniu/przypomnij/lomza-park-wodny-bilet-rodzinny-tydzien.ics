@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lomza-park-wodny-bilet-rodzinny-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Park Wodny w Łomży – rodzina 60 zł za godzinę
+LOCATION:Łomża
+DESCRIPTION:60 zł rodzina 2+2. Miejski park wodny. W tygodniu bilet rodz
+ inny kosztuje mniej niż w weekend. Warunki: Dzieci do 3 lat bezpłatnie
+ . Dopłata 0\,30 zł od osoby za każdą minutę ponad czas. Godziny i e
+ wentualne zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora:
+  https://mosir.lomza.pl/index.php/cenniki/46-cennik-parku-wodnego
+URL:https://mosir.lomza.pl/index.php/cenniki/46-cennik-parku-wodnego
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Park Wodny w Łomży – rodzina 60 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

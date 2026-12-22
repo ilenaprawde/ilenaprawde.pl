@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-nowe-horyzonty-poniedzialek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Kino Nowe Horyzonty Wrocław: tani poniedziałek – 18 zł
+LOCATION:Wrocław
+DESCRIPTION:18 zł za osobę zamiast 25 zł. W poniedziałek taniej dla k
+ ażdego\, bez kart i legitymacji. Warunki: Nie obowiązuje w dni świąt
+ eczne. Na pokazy specjalne mogą być inne ceny. Godziny i ewentualne za
+ mknięcia sprawdź przed wyjściem. Sprawdź u organizatora: https://www
+ .kinonh.pl/program.s
+URL:https://www.kinonh.pl/program.s
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino Nowe Horyzonty Wrocław: tani poniedziałek – 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

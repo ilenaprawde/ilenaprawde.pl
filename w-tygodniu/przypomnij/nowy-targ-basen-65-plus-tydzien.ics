@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nowy-targ-basen-65-plus-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T063000
+DTEND;TZID=Europe/Warsaw:20261222T120000
+SUMMARY:Basen w Nowym Targu dla osób 65+ do 12:00 – 11 zł
+LOCATION:Nowy Targ
+DESCRIPTION:11 zł za osobę zamiast 19 zł. Godzina i 10 minut na Pływa
+ lni Miejskiej przy placu Evry 4. Warunki: Potrzebny dokument z datą uro
+ dzenia. Dopłata za każdą minutę po czasie 0\,30 zł. Sprawdź u orga
+ nizatora: https://basen.nowytarg.pl/pl/cennik
+URL:https://basen.nowytarg.pl/pl/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen w Nowym Targu dla osób 65+ do 12:00 – 11 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-dcf-tania-sroda-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Kino DCF Wrocław: Tania Środa – 18 zł
+LOCATION:Wrocław
+DESCRIPTION:18 zł za osobę zamiast 23 zł. W środę każdy ogląda fil
+ m taniej\, bez legitymacji i kart. Warunki: Dotyczy zwykłych seansów z
+  repertuaru. Godziny i ewentualne zamknięcia sprawdź przed wyjściem. 
+ Sprawdź u organizatora: https://dcf.wroclaw.pl/cennik/tania-sroda/
+URL:https://dcf.wroclaw.pl/cennik/tania-sroda/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino DCF Wrocław: Tania Środa – 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

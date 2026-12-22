@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kielce-oblegorek-1zl-do-26-lat-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Pałacyk Sienkiewicza w Oblęgorku – do 26 lat za 1 zł
+LOCATION:Kielce
+DESCRIPTION:1 zł za osobę. Muzeum w pałacyku pisarza Henryka Sienkiewi
+ cza. Warunki: Tylko dla osób od 8 do 26 lat. Weź dokument z datą urod
+ zenia. Sprawdź u organizatora: https://mnki.pl/pl/palacyk-henryka-sienk
+ iewicza-w-oblegorku/godziny-otwarcia-palacyku-henryka-sienkiewicza-w-obl
+ egorku
+URL:https://mnki.pl/pl/palacyk-henryka-sienkiewicza-w-oblegorku/godziny-o
+ twarcia-palacyku-henryka-sienkiewicza-w-oblegorku
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałacyk Sienkiewicza w Oblęgorku – do 26 lat za 1 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-kinematograf-zakazane-piosenki-8-stycznia@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T170000
+DTEND;TZID=Europe/Warsaw:20270108T190000
+SUMMARY:Kino Kinematograf w Łodzi – „Zakazane piosenki” za 19 zł
+LOCATION:Łódź
+DESCRIPTION:19 zł za osobę. Klasyk polskiego kina puszczany z prawdziwe
+ j taśmy filmowej\, 80 lat po premierze. Warunki: Przed seansem krótkie
+  wprowadzenie. Sprawdź u organizatora: https://muzeumkinematografii.pl/
+URL:https://muzeumkinematografii.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino Kinematograf w Łodzi – „Zakazane piosenki” za 19 
+ zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:grudziadz-lodowisko-park-miejski-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T194500
+SUMMARY:Lodowisko w Grudziądzu – 12 zł\, rodzina 42 zł
+LOCATION:Grudziądz
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 42 zł. Miejska ślizgawka w
+  Parku Miejskim\, czynna codziennie do końca lutego. Warunki: Wejście 
+ na 45 minut. Przerwa 14:00–16:00. Łyżwy z wypożyczalni 10 zł. Spra
+ wdź u organizatora: https://moriw.pl/cenniki-regulaminy/cenniki-i-regul
+ aminy-lodowisko
+URL:https://moriw.pl/cenniki-regulaminy/cenniki-i-regulaminy-lodowisko
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Grudziądzu – 12 zł\, rodzina 42 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

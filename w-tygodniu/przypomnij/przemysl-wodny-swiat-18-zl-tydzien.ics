@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:przemysl-wodny-swiat-18-zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T063000
+DTEND;TZID=Europe/Warsaw:20261222T213000
+SUMMARY:Basen Wodny Świat w Przemyślu – 18 zł za godzinę
+LOCATION:Przemyśl
+DESCRIPTION:18 zł za osobę. Kryte baseny przy ul. Sanockiej 12\, czynne
+  od rana do wieczora. Warunki: Do godziny dostajesz 15 minut gratis. W w
+ eekend i święta 22 zł. Sprawdź u organizatora: https://wodnyswiat.po
+ sir.pl/cennik/
+URL:https://wodnyswiat.posir.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Wodny Świat w Przemyślu – 18 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

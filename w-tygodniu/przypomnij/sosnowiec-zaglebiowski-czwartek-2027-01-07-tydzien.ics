@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sosnowiec-zaglebiowski-czwartek-2027-01-07-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T170000
+DTEND;TZID=Europe/Warsaw:20270107T190000
+SUMMARY:Zagłębiowski Czwartek w Sosnowcu – spotkanie za darmo
+LOCATION:Sosnowiec
+DESCRIPTION:0 zł wstęp wolny. Spotkanie z autorką książki o obozie w
+  Łagiszy i z regionalistą Adamem Szydłowskim. Warunki: Zagłębiowska
+  Mediateka\, ul. Kościelna 11. Sprawdź u organizatora: https://www.sos
+ nowiec.pl/category/kultura/
+URL:https://www.sosnowiec.pl/category/kultura/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zagłębiowski Czwartek w Sosnowcu – spotkanie za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

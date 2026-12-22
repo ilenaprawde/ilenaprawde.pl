@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:pila-muzeum-staszica-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Staszica w Pile – za darmo od pon. do pt.
+LOCATION:Piła
+DESCRIPTION:0 zł wstęp wolny. Dom rodzinny Stanisława Staszica i galer
+ ia ze sztuką i fotografią. Warunki: Muzeum jest przy ul. Browarnej 18.
+  Wstęp wolny. Sprawdź u organizatora: https://muzeumstaszica.pl/
+URL:https://muzeumstaszica.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Staszica w Pile – za darmo od pon. do pt.
+END:VALARM
+END:VEVENT
+END:VCALENDAR

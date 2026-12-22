@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wrzesnia-plywalnia-popoludnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T140000
+DTEND;TZID=Europe/Warsaw:20261222T210000
+SUMMARY:Pływalnia we Wrześni – 20 zł za godzinę
+LOCATION:Września
+DESCRIPTION:20 zł za osobę. Kryty basen przy ul. Koszarowej\, czynny po
+  południu i wieczorem. Małe dzieci pływają bez opłaty. Warunki: Pot
+ em dopłata 30 groszy za minutę. Można też wejść rano od 7:15 do 8:
+ 00. Sprawdź u organizatora: https://plywalnia.wrzesnia.pl/cennik
+URL:https://plywalnia.wrzesnia.pl/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia we Wrześni – 20 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

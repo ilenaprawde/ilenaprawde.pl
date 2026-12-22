@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-dcf-dkf-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T183000
+DTEND;TZID=Europe/Warsaw:20261222T203000
+SUMMARY:Kino DCF Wrocław: klub filmowy we wtorek za 16 zł
+LOCATION:Wrocław
+DESCRIPTION:16 zł za osobę. Dyskusyjny klub filmowy: seans we wtorek wi
+ eczorem. Warunki: Jeden seans w tygodniu – tytuł sprawdź w repertuar
+ ze. Sprawdź u organizatora: https://dcf.wroclaw.pl/cennik/ceny-biletow/
+URL:https://dcf.wroclaw.pl/cennik/ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino DCF Wrocław: klub filmowy we wtorek za 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

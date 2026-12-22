@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-ratusz-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T160000
+SUMMARY:Ratusz Głównego Miasta w Gdańsku – w poniedziałek za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Jedna z najpiękniejszych sal renesansowy
+ ch w tej części Europy. W inne dni bilet kosztuje 26 zł. Warunki: Cz
+ ęść wystaw czasowych może być wtedy niedostępna. Wejdź najpóźni
+ ej 45 minut przed zamknięciem. Sprawdź u organizatora: https://muzeumg
+ dansk.pl/wizyta-w-muzeum-gdanska/oddzialy/
+URL:https://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Ratusz Głównego Miasta w Gdańsku – w poniedziałek za da
+ rmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

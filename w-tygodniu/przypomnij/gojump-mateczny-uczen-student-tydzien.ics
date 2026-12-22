@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gojump-mateczny-uczen-student-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T100000
+DTEND;TZID=Europe/Warsaw:20270104T150000
+SUMMARY:GOjump Mateczny: uczeń i student do 15:00 – 39 zł
+LOCATION:Kraków
+DESCRIPTION:39 zł za osobę zamiast 46 zł. Godzina skakania w parku tra
+ mpolin. Taniej dla uczniów i studentów. Warunki: Bilet tylko w kasie\,
+  z ważną legitymacją. Nie w dni wolne od szkoły. Skarpetki 8 zł. Sp
+ rawdź u organizatora: https://krakow.mateczny.gojump.pl/cennik/
+URL:https://krakow.mateczny.gojump.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:GOjump Mateczny: uczeń i student do 15:00 – 39 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

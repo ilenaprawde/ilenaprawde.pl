@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tychy-wodna-akademia-17zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T190000
+SUMMARY:Wodna Akademia w Tychach – 17 zł bez limitu czasu
+LOCATION:Tychy
+DESCRIPTION:17 zł za osobę. Sucha strefa edukacyjna w Wodnym Parku Tych
+ y. Warunki: Bez limitu czasu. Bilet nie obejmuje basenów. W weekend 21 
+ zł. Sprawdź u organizatora: https://wodnypark.tychy.pl/cennik
+URL:https://wodnypark.tychy.pl/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wodna Akademia w Tychach – 17 zł bez limitu czasu
+END:VALARM
+END:VEVENT
+END:VCALENDAR

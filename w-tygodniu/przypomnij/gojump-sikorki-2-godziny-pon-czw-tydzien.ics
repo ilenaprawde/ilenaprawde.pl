@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gojump-sikorki-2-godziny-pon-czw-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T100000
+DTEND;TZID=Europe/Warsaw:20270104T210000
+SUMMARY:GOjump Sikorki: 2 godziny skakania od pon. do czw. taniej
+LOCATION:Kraków
+DESCRIPTION:66 zł za osobę zamiast 79 zł. Dwie godziny w dwóch strefa
+ ch parku trampolin. Dla dzieci i dorosłych. Warunki: Nie w ferie i dni 
+ wolne od szkoły. Na miejscu 69 zł. Skarpetki 8 zł. Opiekun z dzieckie
+ m do 6 lat wchodzi na jednym bilecie. Sprawdź u organizatora: https://k
+ rakow.gojump.pl/cennik/
+URL:https://krakow.gojump.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:GOjump Sikorki: 2 godziny skakania od pon. do czw. taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

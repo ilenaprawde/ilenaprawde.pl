@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:suprasl-muzeum-ikon-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T100000
+DTEND;TZID=Europe/Warsaw:20261231T170000
+SUMMARY:Muzeum Ikon w Supraślu – w czwartek za darmo
+LOCATION:Supraśl
+DESCRIPTION:0 zł wstęp wolny. Duża kolekcja ikon obok klasztoru w Supr
+ aślu. W czwartek wystawy stałe bez biletu. Warunki: Za darmo tylko wys
+ tawy stałe. Ostatnie wejście godzinę przed zamknięciem. Sprawdź u o
+ rganizatora: https://muzeumpodlaskie.pl/oddzialy/muzeum-ikon-w-supraslu/
+URL:https://muzeumpodlaskie.pl/oddzialy/muzeum-ikon-w-supraslu/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Ikon w Supraślu – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

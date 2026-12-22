@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sopot-galeria-sztuki-rodzina-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:Państwowa Galeria Sztuki w Sopocie – 20 zł\, rodzina 30 zł
+LOCATION:Sopot
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 30 zł. Wystawy sztuki przy 
+ placu Zdrojowym. Uczniowie i studenci płacą 10 zł. Warunki: Bilet kup
+  najpóźniej pół godziny przed zamknięciem. Sprawdź u organizatora:
+  https://pgs.pl/ceny-biletow/
+URL:https://pgs.pl/ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Państwowa Galeria Sztuki w Sopocie – 20 zł\, rodzina 30 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-muzeum-dobranocek-16-zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T170000
+SUMMARY:Muzeum Dobranocek – 16 zł\, rodzina 52 zł
+LOCATION:Rzeszów
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 52 zł. Muzeum o dawnych baj
+ kach na dobranoc przy ul. Mickiewicza 13. Warunki: Dzieci do 3 lat za da
+ rmo. We wtorek wstęp jest bezpłatny dla wszystkich. Sprawdź u organiz
+ atora: https://www.muzeumdobranocek.pl/bilety-i-godziny-zwiedzania/
+URL:https://www.muzeumdobranocek.pl/bilety-i-godziny-zwiedzania/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Dobranocek – 16 zł\, rodzina 52 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:plock-spichlerz-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Spichlerz w Płocku – w czwartek za darmo
+LOCATION:Płock
+DESCRIPTION:0 zł wstęp wolny. Dział etnografii muzeum\, czyli wystawy 
+ o dawnym życiu na wsi. Warunki: Przyjdź najpóźniej 45 minut przed za
+ mknięciem. Sprawdź u organizatora: https://muzeumplock.eu/dla-zwiedzaj
+ acych/bilety-i-cennik/
+URL:https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Spichlerz w Płocku – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-kregielnia-tb-piatek-noc-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T230000
+DTEND;TZID=Europe/Warsaw:20270108T010000
+SUMMARY:Kręgielnia TB: w piątek po 23:00 tor za 80 zł
+LOCATION:Warszawa
+DESCRIPTION:80 zł za godzinę\, tor dla 4 osób zamiast 155 zł. Nocne k
+ ręgle na Gładkiej\, Ochocie\, Ursynowie i Gocławiu. Warunki: Cena za 
+ cały tor\, buty w cenie. Przed wyjściem zapytaj\, do której dany loka
+ l jest otwarty. Sprawdź u organizatora: https://www.kregielnia-tb.pl/ce
+ nnik/
+URL:https://www.kregielnia-tb.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kręgielnia TB: w piątek po 23:00 tor za 80 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

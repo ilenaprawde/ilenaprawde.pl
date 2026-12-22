@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kalisz-muzeum-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T180000
+SUMMARY:Muzeum w Kaliszu – we wtorek za darmo
+LOCATION:Kalisz
+DESCRIPTION:0 zł wstęp wolny. Historia Kalisza i okolic na kilku wystaw
+ ach. We wtorek bez biletu. Warunki: Muzeum przy ul. Kościuszki 12. Osta
+ tnie wejście pół godziny przed zamknięciem. Sprawdź u organizatora:
+  https://www.muzeumwkaliszu.pl/muzeum/oddzialy/muzeum-okregowe-ziemi-kal
+ iskiej-w-kaliszu/zwiedzanie-muzeum-okregowego-ziemi-kaliskiej/
+URL:https://www.muzeumwkaliszu.pl/muzeum/oddzialy/muzeum-okregowe-ziemi-k
+ aliskiej-w-kaliszu/zwiedzanie-muzeum-okregowego-ziemi-kaliskiej/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Kaliszu – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

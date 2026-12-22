@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-mcn-taras-widokowy-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T180000
+SUMMARY:Taras widokowy Morskiego Centrum Nauki w Szczecinie – 10 zł
+LOCATION:Szczecin
+DESCRIPTION:10 zł za osobę. Sam taras widokowy\, bez zwiedzania wystawy
+ . Sama wystawa kosztuje 45 zł. Warunki: Z biletem na wystawę albo do p
+ lanetarium taras jest bezpłatny. Sprawdź u organizatora: https://centr
+ umnauki.eu/cennik-mcn/
+URL:https://centrumnauki.eu/cennik-mcn/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Taras widokowy Morskiego Centrum Nauki w Szczecinie – 10 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

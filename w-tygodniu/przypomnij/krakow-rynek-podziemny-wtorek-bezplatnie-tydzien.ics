@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-rynek-podziemny-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:Rynek Podziemny – we wtorek za darmo
+LOCATION:Kraków
+DESCRIPTION:0 zł wstęp wolny. Podziemne muzeum pod Rynkiem Głównym. W
+ e wtorek bez opłat\, zwykły bilet kosztuje 45 zł. Warunki: Bilety tyl
+ ko w kasie\, w dniu zwiedzania. Ostatnie wejście 75 minut przed zamkni
+ ęciem. Sprawdź u organizatora: https://muzeumkrakowa.pl/godziny-otwarc
+ ia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Rynek Podziemny – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

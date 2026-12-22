@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olsztyn-muzeum-przyrody-bilet-rodzinny-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Przyrody w Olsztynie – 19 zł\, rodzina 58 zł
+LOCATION:Olsztyn
+DESCRIPTION:19 zł za osobę · rodzina 2+2: 58 zł. Zwierzęta i przyrod
+ a Warmii i Mazur. W środę wystawy stałe są za darmo. Warunki: Kasa z
+ amyka się pół godziny wcześniej. W poniedziałek nieczynne. Sprawdź
+  u organizatora: https://przyroda.muzeum.olsztyn.pl/1106\,Ceny-biletow-w
+ -Muzeum-Przyrody-w-Olsztynie.html
+URL:https://przyroda.muzeum.olsztyn.pl/1106,Ceny-biletow-w-Muzeum-Przyrod
+ y-w-Olsztynie.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Przyrody w Olsztynie – 19 zł\, rodzina 58 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

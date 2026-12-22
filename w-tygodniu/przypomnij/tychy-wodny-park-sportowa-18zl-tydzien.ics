@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tychy-wodny-park-sportowa-18zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T060000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:Wodny Park Tychy – pływanie do 15:00 za 18 zł
+LOCATION:Tychy
+DESCRIPTION:18 zł za osobę. Godzina pływania na basenie sportowym. War
+ unki: Cena za samą strefę sportową. Do biletu 10 minut gratis. Po 15:
+ 00 godzina kosztuje 21 zł. Sprawdź u organizatora: https://wodnypark.t
+ ychy.pl/cennik
+URL:https://wodnypark.tychy.pl/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wodny Park Tychy – pływanie do 15:00 za 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

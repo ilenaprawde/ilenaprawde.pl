@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-termy-maltanskie-senior-rano-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T120000
+SUMMARY:Termy Maltańskie: seniorzy do 12:00 – basen za 12 zł
+LOCATION:Poznań
+DESCRIPTION:12 zł za osobę. Poranne pływanie na basenach sportowych. B
+ ilet dla seniora wystarcza na półtorej godziny. Warunki: Tylko bilet d
+ la seniora. Od jakiego wieku\, zapytaj w kasie. W aquaparku taki bilet k
+ osztuje 19 zł\, od 9:00. Sprawdź u organizatora: https://termymaltansk
+ ie.com.pl/cenniki/
+URL:https://termymaltanskie.com.pl/cenniki/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Termy Maltańskie: seniorzy do 12:00 – basen za 12 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

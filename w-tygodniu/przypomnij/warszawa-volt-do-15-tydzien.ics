@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-volt-do-15-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:VOLT Boulderownia: wspinanie do 15:00 za 35 zł
+LOCATION:Warszawa
+DESCRIPTION:35 zł za osobę zamiast 45 zł. Ścianka wspinaczkowa z grub
+ ymi materacami. Instruktor nie jest potrzebny. Warunki: Buty można wypo
+ życzyć za 15 zł. Sprawdź u organizatora: https://voltboulderownia.pl
+ /scianka-wspinaczkowa-warszawa-cennik/
+URL:https://voltboulderownia.pl/scianka-wspinaczkowa-warszawa-cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:VOLT Boulderownia: wspinanie do 15:00 za 35 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

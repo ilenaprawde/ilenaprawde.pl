@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-hulapark-pon-czw-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T200000
+SUMMARY:Hulapark: godzina zabawy od pon. do czw. za 30 zł
+LOCATION:Warszawa
+DESCRIPTION:30 zł za osobę zamiast 40 zł. Sala zabaw z osobnymi strefa
+ mi dla dzieci do 2 lat\, od 3 do 5 i od 6 do 12 lat. Warunki: Dzieci baw
+ ią się z opiekunem. Dwie godziny kosztują 40 zł zamiast 50 zł. Spra
+ wdź u organizatora: https://www.hulakula.com.pl/oferta/sala-zabaw/
+URL:https://www.hulakula.com.pl/oferta/sala-zabaw/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Hulapark: godzina zabawy od pon. do czw. za 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

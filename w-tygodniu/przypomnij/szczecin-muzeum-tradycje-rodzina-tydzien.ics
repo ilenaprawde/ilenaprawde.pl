@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-muzeum-tradycje-rodzina-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T180000
+SUMMARY:Muzeum Tradycji Regionalnych w Szczecinie – rodzina 48 zł
+LOCATION:Szczecin
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 48 zł. Oddział Muzeum Naro
+ dowego przy ul. Staromłyńskiej 27. Dorosły bez dzieci płaci 20 zł. 
+ Warunki: Cena za wystawy stałe w jednym budynku. We wtorek krócej\, 10
+ :00–16:00. Sprawdź u organizatora: https://muzeum.szczecin.pl/bilety-
+ godziny-otwarcia.html
+URL:https://muzeum.szczecin.pl/bilety-godziny-otwarcia.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Tradycji Regionalnych w Szczecinie – rodzina 48 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

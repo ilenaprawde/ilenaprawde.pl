@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-comcom-prokocim-bilet-poranny-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T063000
+DTEND;TZID=Europe/Warsaw:20261222T140000
+SUMMARY:Basen Com-Com Zone Prokocim do 14:00 – 30 zł
+LOCATION:Kraków
+DESCRIPTION:30 zł za osobę zamiast 38 zł. Godzina na basenie przy ul. 
+ Kurczaba 29. Dzieci do 3 lat wchodzą za darmo. Warunki: Tylko w dni rob
+ ocze. Sauna w cenie\, ale rano jest zamknięta (czynna od 14:00). Dopła
+ ta po czasie 0\,90 zł za minutę. Sprawdź u organizatora: https://comc
+ omzone.pl/zona/prokocim/cennik
+URL:https://comcomzone.pl/zona/prokocim/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Com-Com Zone Prokocim do 14:00 – 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

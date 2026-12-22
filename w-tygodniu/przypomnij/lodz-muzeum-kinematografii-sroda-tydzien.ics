@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-muzeum-kinematografii-sroda-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T090000
+DTEND;TZID=Europe/Warsaw:20261230T160000
+SUMMARY:Muzeum Kinematografii w Łodzi – w środę za darmo
+LOCATION:Łódź
+DESCRIPTION:0 zł wstęp wolny. Historia polskiego filmu w pałacu Scheib
+ lerów przy placu Zwycięstwa. Warunki: Wejdź najpóźniej 45 minut prz
+ ed zamknięciem. Seanse w kinie są płatne osobno. Sprawdź u organizat
+ ora: https://muzeumkinematografii.pl/wizyta/cennik/
+URL:https://muzeumkinematografii.pl/wizyta/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Kinematografii w Łodzi – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

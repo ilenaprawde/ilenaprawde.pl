@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-misterium-slonca-instalacja-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T170000
+SUMMARY:Lublin: wielkie świecące słońce na Starym Mieście za darmo
+LOCATION:Lublin
+DESCRIPTION:0 zł wstęp wolny. Podświetlona kula o średnicy 5 metrów 
+ z sześcioma twarzami. Stoi w patio przy ul. Grodzkiej 7. Warunki: Insta
+ lacja świeci mocnym światłem. Wystawa trwa do 29 stycznia. Sprawdź u
+  organizatora: https://warsztatykultury.pl/pl/wydarzenia/katarzyna-lyszk
+ owska-misterium-slonca-wystawa-sztuka-wrazliwosci/
+URL:https://warsztatykultury.pl/pl/wydarzenia/katarzyna-lyszkowska-mister
+ ium-slonca-wystawa-sztuka-wrazliwosci/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lublin: wielkie świecące słońce na Starym Mieście za dar
+ mo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

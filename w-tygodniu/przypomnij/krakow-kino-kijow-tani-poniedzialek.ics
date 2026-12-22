@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-kino-kijow-tani-poniedzialek@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Kino Kijów: tani poniedziałek – 21 zł
+LOCATION:Kraków
+DESCRIPTION:21 zł za osobę zamiast 26 zł. W poniedziałek bilet do ka
+ żdej sali kosztuje 21 zł. Warunki: W Sali Klubowej bilet kosztuje 21 z
+ ł każdego dnia. Godziny i ewentualne zamknięcia sprawdź przed wyjśc
+ iem. Sprawdź u organizatora: https://kijow.pl/cennik/
+URL:https://kijow.pl/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino Kijów: tani poniedziałek – 21 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:konin-muzeum-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T180000
+SUMMARY:Muzeum w Koninie – we wtorek za darmo
+LOCATION:Konin
+DESCRIPTION:0 zł wstęp wolny. Zamek i spichlerz z wystawami\, teraz tak
+ że obrazy Beksińskiego. We wtorek bez biletu. Warunki: Muzeum jest prz
+ y ul. Muzealnej 6. W święta nieczynne. Sprawdź u organizatora: https:
+ //muzeum.com.pl/category/wystawy-czasowe/
+URL:https://muzeum.com.pl/category/wystawy-czasowe/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Koninie – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

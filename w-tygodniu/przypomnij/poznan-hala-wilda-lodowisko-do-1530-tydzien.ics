@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-hala-wilda-lodowisko-do-1530-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T153000
+SUMMARY:Lodowisko Wilda w Poznaniu – do 15:30 taniej
+LOCATION:Poznań
+DESCRIPTION:16 zł za osobę zamiast 24 zł. Kryte lodowisko obok Chwiał
+ ki. W dni powszednie przed 15:30 godzina jazdy kosztuje mniej. Warunki: 
+ Bilet na godzinę\, łyżwy z wypożyczalni 18 zł. Przerwy na czyszczen
+ ie lodu: 10:30 i 13:00. Sprawdź u organizatora: https://posir.poznan.pl
+ /obiekty/chwialka/lodowisko-hala-wilda/cennik
+URL:https://posir.poznan.pl/obiekty/chwialka/lodowisko-hala-wilda/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Wilda w Poznaniu – do 15:30 taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

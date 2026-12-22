@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdynia-muzeum-emigracji-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T180000
+SUMMARY:Muzeum Emigracji w Gdyni – w środę za darmo
+LOCATION:Gdynia
+DESCRIPTION:0 zł wstęp wolny. Historia Polaków\, którzy wyjeżdżali 
+ w świat. Muzeum mieści się w dawnym Dworcu Morskim. Warunki: Odbierz 
+ bezpłatny bilet w kasie. Ostatnie wejście godzinę przed zamknięciem.
+  Sprawdź u organizatora: https://polska1.pl/wizyta/bilety/
+URL:https://polska1.pl/wizyta/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Emigracji w Gdyni – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

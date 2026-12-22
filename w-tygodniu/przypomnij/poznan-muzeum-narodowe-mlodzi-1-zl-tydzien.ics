@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-muzeum-narodowe-mlodzi-1-zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T160000
+SUMMARY:Muzeum Narodowe w Poznaniu: od 8 do 26 lat za 1 zł
+LOCATION:Poznań
+DESCRIPTION:1 zł za osobę. Tani pomysł na popołudnie ze znajomymi: ma
+ larstwo i rzeźba w centrum miasta. Warunki: Cena tylko dla osób od 8 d
+ o 26 lat. W czwartek czynne do 18:00\, w piątek do 20:00. Sprawdź u or
+ ganizatora: https://mnp.art.pl/profile/wizyta-galeria-malarstwa-i-rzezby
+URL:https://mnp.art.pl/profile/wizyta-galeria-malarstwa-i-rzezby
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Narodowe w Poznaniu: od 8 do 26 lat za 1 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

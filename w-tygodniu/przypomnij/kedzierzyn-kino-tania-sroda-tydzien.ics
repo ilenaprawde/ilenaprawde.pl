@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kedzierzyn-kino-tania-sroda-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Kino Chemik i Twierdza: Tania Środa – 16 zł
+LOCATION:Kędzierzyn-Koźle
+DESCRIPTION:16 zł za osobę. Dwa miejskie kina. W środę każdy ogląda
+  film za 16 zł. Warunki: Do filmów 3D okulary za 5 zł. Godziny i ewen
+ tualne zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora: ht
+ tps://kino.mok.com.pl/cennik
+URL:https://kino.mok.com.pl/cennik
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino Chemik i Twierdza: Tania Środa – 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

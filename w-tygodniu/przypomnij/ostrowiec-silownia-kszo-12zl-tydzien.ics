@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostrowiec-silownia-kszo-12zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T150000
+DTEND;TZID=Europe/Warsaw:20261230T210000
+SUMMARY:Siłownia w hali KSZO w Ostrowcu – 12 zł za trening
+LOCATION:Ostrowiec Świętokrzyski
+DESCRIPTION:12 zł za osobę. Popołudniowy i wieczorny trening w środę
+  i w piątek. Warunki: Hala KSZO\, ul. Świętokrzyska 11. W dni meczów
+  ligowych nieczynna. Sprawdź u organizatora: https://mosir.ostrowiec.pl
+ /cennik/zespol-obiektow-sportowych-kszo
+URL:https://mosir.ostrowiec.pl/cennik/zespol-obiektow-sportowych-kszo
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Siłownia w hali KSZO w Ostrowcu – 12 zł za trening
+END:VALARM
+END:VEVENT
+END:VCALENDAR

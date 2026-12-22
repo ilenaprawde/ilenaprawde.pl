@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:inowroclaw-dom-kasprowicza-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T150000
+SUMMARY:Dom Kasprowicza w Inowrocławiu – czwartek za darmo
+LOCATION:Inowrocław
+DESCRIPTION:0 zł wstęp wolny. Rodzinny dom poety Jana Kasprowicza. W cz
+ wartek bez biletu. Warunki: Dom stoi w Szymborzu\, części Inowrocławi
+ a. Ostatnie wejście pół godziny przed zamknięciem. Sprawdź u organi
+ zatora: https://www.muzeum-inowroclaw.pl/o-muzeum
+URL:https://www.muzeum-inowroclaw.pl/o-muzeum
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dom Kasprowicza w Inowrocławiu – czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

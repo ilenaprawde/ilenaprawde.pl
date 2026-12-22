@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tykocin-synagoga-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T100000
+DTEND;TZID=Europe/Warsaw:20261231T170000
+SUMMARY:Synagoga w Tykocinie – w czwartek za darmo
+LOCATION:Tykocin
+DESCRIPTION:0 zł wstęp wolny. Zabytkowa synagoga i Dom Talmudyczny. W c
+ zwartek wystawy stałe bez biletu. Warunki: Za darmo tylko wystawy stał
+ e. Ostatnie wejście godzinę przed zamknięciem. Sprawdź u organizator
+ a: https://muzeumpodlaskie.pl/oddzialy/muzeum-w-tykocinie/
+URL:https://muzeumpodlaskie.pl/oddzialy/muzeum-w-tykocinie/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Synagoga w Tykocinie – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

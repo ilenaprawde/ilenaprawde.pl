@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:halacentralna-krakow-pixel-50-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T153000
+DTEND;TZID=Europe/Warsaw:20261222T173000
+SUMMARY:Pixel w Hali Centralnej: gra na świecącej podłodze −50%
+LOCATION:Kraków
+DESCRIPTION:17\,50 zł za osobę zamiast 35 zł. Światła\, dźwięk i 2
+ 2 gry ruchowe. Promocja tylko do końca grudnia. Warunki: Cena dla wejś
+ ć do 17:30\, później 20 zł. Od 2 do 8 osób. Skarpetki antypoślizgo
+ we własne albo 10 zł. Sprawdź u organizatora: https://halacentralna.p
+ l/promocje
+URL:https://halacentralna.pl/promocje
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pixel w Hali Centralnej: gra na świecącej podłodze −50%
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdynia-gcf-tanie-poniedzialki-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Gdyńskie Centrum Filmowe – w poniedziałek kino za 17 zł
+LOCATION:Gdynia
+DESCRIPTION:17 zł za osobę zamiast 25 zł. Kino studyjne w centrum Gdyn
+ i\, pl. Grunwaldzki 2. Warunki: Wydarzenia specjalne mogą mieć inną c
+ enę. Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawd
+ ź u organizatora: https://gcf.org.pl/kino-studyjne/cennik/
+URL:https://gcf.org.pl/kino-studyjne/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Gdyńskie Centrum Filmowe – w poniedziałek kino za 17 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

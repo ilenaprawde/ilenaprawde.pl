@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gora-sw-anny-muzeum-czynu-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum na Górze św. Anny – 8 zł\, rodzina 26 zł
+LOCATION:Góra Świętej Anny
+DESCRIPTION:8 zł za osobę · rodzina 2+2: 26 zł. Muzeum o powstaniach 
+ śląskich. Warunki: W czwartki wstęp jest bezpłatny. Sprawdź u organ
+ izatora: https://muzeum.opole.pl/godziny-otwarcia
+URL:https://muzeum.opole.pl/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum na Górze św. Anny – 8 zł\, rodzina 26 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

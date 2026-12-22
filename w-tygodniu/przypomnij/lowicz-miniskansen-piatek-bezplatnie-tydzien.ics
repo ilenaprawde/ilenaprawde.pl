@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lowicz-miniskansen-piatek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T100000
+DTEND;TZID=Europe/Warsaw:20270108T160000
+SUMMARY:Łowicz: mały skansen przy muzeum w piątek za darmo
+LOCATION:Łowicz
+DESCRIPTION:0 zł wstęp wolny. Krótki spacer po małym skansenie tuż p
+ rzy muzeum w Łowiczu. Warunki: Zimą skansen oglądasz tylko z zewnątr
+ z. Nie dotyczy świąt i długich weekendów. Sprawdź u organizatora: h
+ ttp://muzeumlowicz.pl/godziny-otwarcia/
+URL:http://muzeumlowicz.pl/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Łowicz: mały skansen przy muzeum w piątek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

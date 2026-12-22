@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:jelenia-gora-termy-rano-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T090000
+SUMMARY:Termy Cieplickie: wejście o 8:00 – 2 godziny za 27 zł
+LOCATION:Jelenia Góra
+DESCRIPTION:27 zł za osobę zamiast 48 zł. Poranne pływanie i ciepła 
+ woda termalna w uzdrowisku Cieplice. Warunki: Wejdź między 8:00 a 9:00
+ . Rano działają tylko basen pływacki i basen termalny Norweski. Spraw
+ dź u organizatora: https://www.termycieplickie.pl/cennik-indywidualny
+URL:https://www.termycieplickie.pl/cennik-indywidualny
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Termy Cieplickie: wejście o 8:00 – 2 godziny za 27 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

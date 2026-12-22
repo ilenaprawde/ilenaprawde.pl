@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-wodna-nuta-do-14-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T060000
+DTEND;TZID=Europe/Warsaw:20261222T140000
+SUMMARY:Basen Wodna Nuta w Opolu do 14:00 – 18 zł za godzinę
+LOCATION:Opole
+DESCRIPTION:18 zł za osobę. Basen sportowy i rekreacyjny z jacuzzi i rw
+ ącą rzeką. Warunki: Po godzinie dopłacasz za każdą minutę. Sauna 
+ płatna osobno. Sprawdź u organizatora: https://mosir.opole.pl/wp-conte
+ nt/uploads/2026/06/cennik-kp-wodna-nuta-2026.pdf
+URL:https://mosir.opole.pl/wp-content/uploads/2026/06/cennik-kp-wodna-nut
+ a-2026.pdf
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Wodna Nuta w Opolu do 14:00 – 18 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

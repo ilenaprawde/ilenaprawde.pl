@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-kino-kameralne-seniora-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T120000
+DTEND;TZID=Europe/Warsaw:20270108T140000
+SUMMARY:Kino Kameralne w Gdańsku – seanse dla seniorów za 15 zł
+LOCATION:Gdańsk
+DESCRIPTION:15 zł za osobę zamiast 25 zł. Małe kino studyjne z kawiar
+ nią\, ul. Lektykarska 4. Zwykły bilet kosztuje co najmniej 25 zł. War
+ unki: Tylko seans o 12:00 w środę i w piątek. Film sprawdź na stroni
+ e kina. Sprawdź u organizatora: https://www.kinokameralnecafe.pl/bilety
+ -do-kina/
+URL:https://www.kinokameralnecafe.pl/bilety-do-kina/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino Kameralne w Gdańsku – seanse dla seniorów za 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

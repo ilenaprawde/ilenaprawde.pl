@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-muzeum-powstania-wielkopolskiego-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Powstania Wielkopolskiego – we wtorek za darmo
+LOCATION:Poznań
+DESCRIPTION:0 zł wstęp wolny. Muzeum o Powstaniu Wielkopolskim z lat 19
+ 18–1919. We wtorek bez biletu. Warunki: Zwiedzanie bez przewodnika. Pr
+ zewodnik jest płatny osobno. Sprawdź u organizatora: https://www.wmn.p
+ oznan.pl/ceny-biletow/
+URL:https://www.wmn.poznan.pl/ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Powstania Wielkopolskiego – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

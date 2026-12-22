@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bialystok-park-militarny-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T093000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:Park Militarny w Białymstoku – we wtorek za darmo
+LOCATION:Białystok
+DESCRIPTION:0 zł wstęp wolny. Czołgi i sprzęt wojskowy pod gołym nie
+ bem przy ul. Węglowej. Warunki: Ostatnie wejście o 16:30. Wystawy w g
+ łównym budynku muzeum są zamknięte. Sprawdź u organizatora: https:/
+ /mwb.com.pl/mwb2017/bilety/
+URL:https://mwb.com.pl/mwb2017/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Park Militarny w Białymstoku – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

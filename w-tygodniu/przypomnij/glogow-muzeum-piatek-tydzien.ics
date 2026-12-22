@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:glogow-muzeum-piatek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T100000
+DTEND;TZID=Europe/Warsaw:20270108T170000
+SUMMARY:Muzeum w zamku w Głogowie – w piątek za darmo
+LOCATION:Głogów
+DESCRIPTION:0 zł wstęp wolny. Zamek Książąt Głogowskich: dawne skar
+ by i historia obrony Głogowa. Warunki: Trwa remont: wejście od ul. Zam
+ kowej\, przed wizytą zadzwoń: 76 834 10 81. Niektóre wystawy mogą by
+ ć zamknięte. Sprawdź u organizatora: https://www.muzeum.glogow.pl/p\,
+ 91\,godziny-pracy-i-cennik
+URL:https://www.muzeum.glogow.pl/p,91,godziny-pracy-i-cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w zamku w Głogowie – w piątek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

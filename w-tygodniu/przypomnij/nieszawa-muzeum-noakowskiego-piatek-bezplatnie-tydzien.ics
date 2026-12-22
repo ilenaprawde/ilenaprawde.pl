@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nieszawa-muzeum-noakowskiego-piatek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T100000
+DTEND;TZID=Europe/Warsaw:20270108T160000
+SUMMARY:Muzeum Noakowskiego w Nieszawie – w piątek za darmo
+LOCATION:Nieszawa
+DESCRIPTION:0 zł wstęp wolny. Muzeum Stanisława Noakowskiego\, oddzia
+ ł muzeum z Włocławka. W piątek bez biletu. Warunki: Ostatnie wejści
+ e godzinę przed zamknięciem. W święta nieczynne. Sprawdź u organiza
+ tora: https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wizyte/bilety-do-m
+ uzeow
+URL:https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wizyte/bilety-do-muze
+ ow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Noakowskiego w Nieszawie – w piątek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

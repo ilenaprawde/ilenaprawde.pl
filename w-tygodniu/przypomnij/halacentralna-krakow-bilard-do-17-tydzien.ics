@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:halacentralna-krakow-bilard-do-17-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T153000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:Hala Centralna: bilard do 17:00 – 40 zł za godzinę
+LOCATION:Kraków
+DESCRIPTION:40 zł za godzinę stołu zamiast 50 zł. Godzina przy stole 
+ bilardowym. Po 17:00 kosztuje 50 zł. Warunki: Cena za stół\, nie za o
+ sobę. Sprawdź u organizatora: https://halacentralna.pl/bilard
+URL:https://halacentralna.pl/bilard
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Hala Centralna: bilard do 17:00 – 40 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

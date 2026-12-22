@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kutno-aquapark-rano-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T060000
+DTEND;TZID=Europe/Warsaw:20261222T080000
+SUMMARY:Aquapark Kutno: rano do 8:00 za 18 zł zamiast 26 zł
+LOCATION:Kutno
+DESCRIPTION:18 zł za osobę zamiast 26 zł. Poranne pływanie przed prac
+ ą. Bilet ulgowy rano kosztuje 15 zł. Warunki: Cena za godzinę\, 10 mi
+ nut dostajesz gratis. W cenie zjeżdżalnie\, sauna i jacuzzi. Sprawdź 
+ u organizatora: http://www.mosir.kutno.pl/wp-content/uploads/2025/12/CEN
+ NIK_1sty2026.pdf
+URL:http://www.mosir.kutno.pl/wp-content/uploads/2025/12/CENNIK_1sty2026.
+ pdf
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aquapark Kutno: rano do 8:00 za 18 zł zamiast 26 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

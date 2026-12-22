@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-architektura-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T170000
+SUMMARY:Muzeum Architektury we Wrocławiu – w środę za darmo
+LOCATION:Wrocław
+DESCRIPTION:0 zł wstęp wolny. Muzeum o budynkach i miastach\, przy ul. 
+ Bernardyńskiej. Warunki: Kasa działa do 15 minut przed zamknięciem. S
+ prawdź u organizatora: https://ma.wroc.pl/pl/informacje/
+URL:https://ma.wroc.pl/pl/informacje/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Architektury we Wrocławiu – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

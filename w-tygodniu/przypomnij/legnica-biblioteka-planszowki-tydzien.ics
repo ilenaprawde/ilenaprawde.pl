@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:legnica-biblioteka-planszowki-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T150000
+DTEND;TZID=Europe/Warsaw:20270107T183000
+SUMMARY:Legnica: planszówki w bibliotece za darmo
+LOCATION:Legnica
+DESCRIPTION:0 zł wstęp wolny. Cotygodniowe spotkania przy grach. Na mie
+ jscu czeka kilkadziesiąt planszówek. Warunki: Gry głównie dla nastol
+ atków\, młodzieży i dorosłych. Sprawdź u organizatora: https://bibl
+ ioteka.legnica.eu/a\,286\,kalendarz-imprez
+URL:https://biblioteka.legnica.eu/a,286,kalendarz-imprez
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Legnica: planszówki w bibliotece za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

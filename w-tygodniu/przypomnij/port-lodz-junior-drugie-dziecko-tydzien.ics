@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:port-lodz-junior-drugie-dziecko-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T140000
+SUMMARY:Port Łódź Junior: drugie dziecko za 15 zł zamiast 25 zł
+LOCATION:Łódź
+DESCRIPTION:15 zł za osobę zamiast 25 zł. Sala zabaw w centrum handlow
+ ym: basen z kulkami\, statek i zjeżdżalnie. Zwykły bilet za 25 zł je
+ st na dwie godziny. Warunki: Pierwsze dziecko płaci 25 zł\, razem 40 z
+ ł. Dla dzieci od 3 do 10 lat. Sprawdź u organizatora: https://www.port
+ lodz.pl/pl/port-lodz-junior
+URL:https://www.portlodz.pl/pl/port-lodz-junior
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Port Łódź Junior: drugie dziecko za 15 zł zamiast 25 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

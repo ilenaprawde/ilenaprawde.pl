@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kolobrzeg-lodowisko-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T091500
+DTEND;TZID=Europe/Warsaw:20261222T220000
+SUMMARY:Lodowisko Milenium w Kołobrzegu – 20 zł za 75 minut
+LOCATION:Kołobrzeg
+DESCRIPTION:20 zł za osobę. Siedem lub osiem sesji dziennie. Kask dziec
+ ięcy i chodzik do nauki są bezpłatne. Warunki: Łyżwy z wypożyczaln
+ i 10 zł. Wejścia o stałych godzinach sesji. Ostatniej sesji nie ma we
+  wtorki i czwartki. Sprawdź u organizatora: https://sport.kolobrzeg.pl/
+ strona-3343-lodowisko.html
+URL:https://sport.kolobrzeg.pl/strona-3343-lodowisko.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Milenium w Kołobrzegu – 20 zł za 75 minut
+END:VALARM
+END:VEVENT
+END:VCALENDAR

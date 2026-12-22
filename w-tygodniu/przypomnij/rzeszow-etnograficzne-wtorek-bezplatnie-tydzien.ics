@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-etnograficzne-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T083000
+DTEND;TZID=Europe/Warsaw:20261222T153000
+SUMMARY:Muzeum Etnograficzne w Rzeszowie – we wtorek za darmo
+LOCATION:Rzeszów
+DESCRIPTION:0 zł wstęp wolny. Muzeum kultury ludowej przy Rynku 6. We w
+ torek wystawy stałe bez biletu. Warunki: Za darmo wystawy stałe\, czas
+ owe 8 zł. Sprawdź u organizatora: http://www.muzeumetnograficzne.rzesz
+ ow.pl/cennik/
+URL:http://www.muzeumetnograficzne.rzeszow.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Etnograficzne w Rzeszowie – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

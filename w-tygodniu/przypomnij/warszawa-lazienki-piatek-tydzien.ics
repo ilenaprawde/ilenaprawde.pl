@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lazienki-piatek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T100000
+DTEND;TZID=Europe/Warsaw:20270108T180000
+SUMMARY:Łazienki Królewskie – w piątek pałac za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Pałac na Wyspie\, Pałac Myślewicki i S
+ tara Oranżeria bez biletu. Warunki: W Pałacu na Wyspie otwarty jest ty
+ lko parter. Bez rezerwacji\, tylko zwiedzanie indywidualne. Ostatnie wej
+ ście pół godziny przed zamknięciem. Sprawdź u organizatora: https:/
+ /www.lazienki-krolewskie.pl/pl/zwiedzanie/godziny-otwarcia
+URL:https://www.lazienki-krolewskie.pl/pl/zwiedzanie/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Łazienki Królewskie – w piątek pałac za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-historia-miasta-10-zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T083000
+DTEND;TZID=Europe/Warsaw:20270107T153000
+SUMMARY:Muzeum Historii Miasta Rzeszowa – bilet 10 zł
+LOCATION:Rzeszów
+DESCRIPTION:10 zł za osobę. Historia Rzeszowa w kamienicy przy Rynku 12
+ . Warunki: Ostatnie wejście pół godziny przed zamknięciem. We wtorek
+  wstęp jest bezpłatny. Sprawdź u organizatora: http://mhmr.muzeum.rze
+ szow.pl/godziny-otwarcia-i-ceny-biletow/
+URL:http://mhmr.muzeum.rzeszow.pl/godziny-otwarcia-i-ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Historii Miasta Rzeszowa – bilet 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

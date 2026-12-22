@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-orbita-sauna-senior-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T140000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:Sauna Orbita Wrocław dla seniorów – godzina za 17\,50 zł
+LOCATION:Wrocław
+DESCRIPTION:17\,50 zł za osobę zamiast 35 zł. Sauny przy miejskiej pł
+ ywalni. W tygodniu po otwarciu seniorzy płacą połowę. Warunki: Tylko
+  dla seniorów. W środę sauna jest tylko dla kobiet. Każda minuta dł
+ użej kosztuje 70 groszy. Sprawdź u organizatora: https://spartan.wroc.
+ pl/plywalniaorbita/sauna
+URL:https://spartan.wroc.pl/plywalniaorbita/sauna
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sauna Orbita Wrocław dla seniorów – godzina za 17\,50 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

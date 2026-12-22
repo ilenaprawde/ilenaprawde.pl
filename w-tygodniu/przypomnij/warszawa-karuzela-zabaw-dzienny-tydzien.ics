@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-karuzela-zabaw-dzienny-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T200000
+SUMMARY:Karuzela Zabaw w Wilanowie: cały dzień w tygodniu za 70 zł
+LOCATION:Warszawa
+DESCRIPTION:70 zł za osobę zamiast 85 zł. Sala zabaw z kawiarnią dla 
+ dzieci od 1 do 6 lat. Warunki: Cena za dziecko\, opiekun wchodzi za darm
+ o. Czasem zamknięte na prywatne przyjęcia – sprawdź grafik. Sprawd
+ ź u organizatora: https://karuzelazabaw.pl/
+URL:https://karuzelazabaw.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Karuzela Zabaw w Wilanowie: cały dzień w tygodniu za 70 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

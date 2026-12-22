@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-radogoszcz-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T170000
+SUMMARY:Muzeum na Radogoszczu w Łodzi – w środę za darmo
+LOCATION:Łódź
+DESCRIPTION:0 zł wstęp wolny. Miejsce pamięci w dawnym więzieniu z cz
+ asów wojny przy ul. Zgierskiej 147. Warunki: Dotyczy zwiedzania bez gru
+ py. Sprawdź u organizatora: https://muzeumtradycji.pl/oddzial-martylolo
+ gi-radogoszcz/
+URL:https://muzeumtradycji.pl/oddzial-martylologi-radogoszcz/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum na Radogoszczu w Łodzi – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

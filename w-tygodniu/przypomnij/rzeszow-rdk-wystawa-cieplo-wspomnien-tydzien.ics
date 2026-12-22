@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-rdk-wystawa-cieplo-wspomnien-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T130000
+DTEND;TZID=Europe/Warsaw:20270107T200000
+SUMMARY:Wystawa obrazów w Domu Kultury Pobitno – za darmo
+LOCATION:Rzeszów
+DESCRIPTION:0 zł wstęp wolny. Miejskie obrazy Patrycji Węgrzyn „Ciep
+ ło wspomnień” przy ul. Konfederatów Barskich 43a. Warunki: Ostatni 
+ dzień wystawy to 7 stycznia. Sprawdź u organizatora: https://rdk.rzesz
+ ow.pl/11-grudnia-2026-do-7-stycznia-2027-wystawa-malarstwa-patrycji-wegr
+ zyn-cieplo-wspomnien/
+URL:https://rdk.rzeszow.pl/11-grudnia-2026-do-7-stycznia-2027-wystawa-mal
+ arstwa-patrycji-wegrzyn-cieplo-wspomnien/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wystawa obrazów w Domu Kultury Pobitno – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

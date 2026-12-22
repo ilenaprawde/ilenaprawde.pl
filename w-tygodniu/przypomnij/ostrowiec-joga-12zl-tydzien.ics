@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostrowiec-joga-12zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T183000
+DTEND;TZID=Europe/Warsaw:20261228T203000
+SUMMARY:Joga w Ostrowcu w poniedziałek i środę – 12 zł za zajęcia
+LOCATION:Ostrowiec Świętokrzyski
+DESCRIPTION:12 zł za osobę. Zajęcia jogi w grupie ogólnej. Warunki: H
+ ala KSZO\, ul. Świętokrzyska 11. Bilet jednorazowy\, bez karnetu. W dn
+ i meczów zajęcia mogą być odwołane. Sprawdź u organizatora: https:
+ //mosir.ostrowiec.pl/cennik/zespol-obiektow-sportowych-kszo
+URL:https://mosir.ostrowiec.pl/cennik/zespol-obiektow-sportowych-kszo
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Joga w Ostrowcu w poniedziałek i środę – 12 zł za zaję
+ cia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

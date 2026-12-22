@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bialystok-sybir-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261223T093000
+DTEND;TZID=Europe/Warsaw:20261223T170000
+SUMMARY:Muzeum Pamięci Sybiru – w środę za darmo
+LOCATION:Białystok
+DESCRIPTION:0 zł wstęp wolny. Duża nowoczesna wystawa o losach zesła
+ ńców. Zwiedzanie trwa około dwóch godzin. Warunki: Dla osób indywid
+ ualnych\, bez przewodnika. Ostatnie wejście o 16:00. Sprawdź u organiz
+ atora: https://sybir.bialystok.pl/zaplanuj-wizyte/bilety/
+URL:https://sybir.bialystok.pl/zaplanuj-wizyte/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Pamięci Sybiru – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

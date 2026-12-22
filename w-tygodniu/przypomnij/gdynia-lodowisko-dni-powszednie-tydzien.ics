@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdynia-lodowisko-dni-powszednie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T210000
+SUMMARY:Gdyńskie lodowisko – 16 zł\, uczniowie 10 zł
+LOCATION:Gdynia
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 52 zł. Duże lodowisko mię
+ dzy Polsat Plus Areną a Centrum Riviera. Warunki: Łyżwy i kask wypoż
+ yczysz na miejscu za dopłatą. Lodowisko działa do końca lutego. Spra
+ wdź u organizatora: https://www.gdynia.pl/mieszkaniec/numer-biezacy\,80
+ 66/gdynskie-lodowisko-rozpoczelo-nowy-sezon\,600142
+URL:https://www.gdynia.pl/mieszkaniec/numer-biezacy,8066/gdynskie-lodowis
+ ko-rozpoczelo-nowy-sezon,600142
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Gdyńskie lodowisko – 16 zł\, uczniowie 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:katowice-muzeum-slaskie-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T200000
+SUMMARY:Muzeum Śląskie w Katowicach – we wtorek za darmo
+LOCATION:Katowice
+DESCRIPTION:0 zł wstęp wolny. Muzeum przy ul. Dobrowolskiego 1. We wtor
+ ek wstęp jest za darmo dla każdego. Warunki: Wstęp za darmo dla wszys
+ tkich\, nie tylko z ulgą. Sprawdź u organizatora: https://muzeumslaski
+ e.pl/bilety/
+URL:https://muzeumslaskie.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Śląskie w Katowicach – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

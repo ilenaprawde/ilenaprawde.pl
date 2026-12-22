@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wislica-muzeum-20zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum w Wiślicy – 20 zł\, z przewodnikiem w cenie
+LOCATION:Wiślica
+DESCRIPTION:20 zł za osobę. Muzeum o dawnych dziejach Wiślicy. Zwiedza
+  się z przewodnikiem albo audioprzewodnikiem\, bez dopłaty. Warunki: W
+ ejścia w grupach co 30 minut. W czwartek wstęp jest za darmo. Sprawdź
+  u organizatora: https://mnki.pl/pl/muzeum-archeologiczne-w-wislicy/godz
+ iny-otwarcia-muzeum-archeologicznego-w-wislicy
+URL:https://mnki.pl/pl/muzeum-archeologiczne-w-wislicy/godziny-otwarcia-m
+ uzeum-archeologicznego-w-wislicy
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Wiślicy – 20 zł\, z przewodnikiem w cenie
+END:VALARM
+END:VEVENT
+END:VCALENDAR

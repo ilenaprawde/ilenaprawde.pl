@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-comcom-kozlowek-bilet-poranny-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T060000
+DTEND;TZID=Europe/Warsaw:20261222T140000
+SUMMARY:Basen Com-Com Zone Kozłówek do 14:00 – 30 zł
+LOCATION:Kraków
+DESCRIPTION:30 zł za osobę zamiast 39 zł. Godzina na basenie przy ul. 
+ Facimiech 32. Dzieci do 3 lat wchodzą za darmo. Warunki: Tylko w dni ro
+ bocze. Sauna w cenie biletu. Dopłata za każdą minutę po czasie 0\,90
+  zł. Sprawdź u organizatora: https://comcomzone.pl/zona/kozlowek/ofert
+ a/plywalnia
+URL:https://comcomzone.pl/zona/kozlowek/oferta/plywalnia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Com-Com Zone Kozłówek do 14:00 – 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bielsk-lodowisko-dzieci-do-15-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T150000
+SUMMARY:Lodowisko w Bielsku Podlaskim – dzieci do 15:00 za darmo
+LOCATION:Bielsk Podlaski
+DESCRIPTION:0 zł wstęp wolny. Świąteczne lodowisko czynne do końca s
+ tycznia. Przed 15:00 dzieci i młodzież jeżdżą bez biletu. Warunki: 
+ Tylko dzieci i młodzież\; pierwszeństwo mają grupy szkolne. Łyżwy 
+ z wypożyczalni 10 zł. Dzieci do 7 lat z dorosłym. Sprawdź u organiza
+ tora: https://umbielskpodlaski.pl/zapraszamy-na-swiateczne-lodowisko-w-b
+ ielsku-podlaskim/
+URL:https://umbielskpodlaski.pl/zapraszamy-na-swiateczne-lodowisko-w-biel
+ sku-podlaskim/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Bielsku Podlaskim – dzieci do 15:00 za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

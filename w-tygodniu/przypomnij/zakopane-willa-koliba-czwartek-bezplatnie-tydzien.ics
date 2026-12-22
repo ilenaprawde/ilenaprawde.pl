@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zakopane-willa-koliba-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T170000
+SUMMARY:Willa Koliba w Zakopanem – w czwartek za darmo
+LOCATION:Zakopane
+DESCRIPTION:0 zł wstęp wolny. Muzeum Stylu Zakopiańskiego przy ul. Ko
+ ścieliskiej 18. W czwartek wystawa stała bez biletu. Warunki: Za darmo
+  wystawy stałe\, czasowe są płatne osobno. Sprawdź u organizatora: h
+ ttps://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+URL:https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Willa Koliba w Zakopanem – w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

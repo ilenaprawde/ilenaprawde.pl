@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:siedlce-kregle-pon-czw-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T170000
+DTEND;TZID=Europe/Warsaw:20261222T190000
+SUMMARY:Kręgle w Siedlcach od pon. do czw. po 17:00 – tor za 36 zł
+LOCATION:Siedlce
+DESCRIPTION:36 zł za godzinę\, tor dla 4 osób zamiast 65 zł. Kręgiel
+ nia w Parku Wodnym. Z biletem na basen kupionym tego samego dnia jest 20
+ % zniżki. Warunki: Cena za cały tor. Do 17:00 tor kosztuje 30 zł. Spr
+ awdź u organizatora: https://arm.siedlce.pl/tiny_files/cenniki/Park%20W
+ odny%20Siedlce%20-%20cennik%20-%20kr%C4%99gielnia%20i%20bilard.pdf
+URL:https://arm.siedlce.pl/tiny_files/cenniki/Park%20Wodny%20Siedlce%20-%
+ 20cennik%20-%20kr%C4%99gielnia%20i%20bilard.pdf
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kręgle w Siedlcach od pon. do czw. po 17:00 – tor za 36 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

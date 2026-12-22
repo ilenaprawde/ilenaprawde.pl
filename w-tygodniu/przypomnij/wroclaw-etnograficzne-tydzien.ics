@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-etnograficzne-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Etnograficzne we Wrocławiu – 10 zł\, rodzina 20 zł
+LOCATION:Wrocław
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 20 zł. Oddział Muzeum Naro
+ dowego przy ul. Traugutta. Warunki: Cena za wystawę stałą. Kasa zamyk
+ a się pół godziny wcześniej. Sprawdź u organizatora: https://pawilo
+ nczterechkopul.pl/oddzialy/muzeum-etnograficzne/informacje-praktyczne/
+URL:https://pawilonczterechkopul.pl/oddzialy/muzeum-etnograficzne/informa
+ cje-praktyczne/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Etnograficzne we Wrocławiu – 10 zł\, rodzina 20 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

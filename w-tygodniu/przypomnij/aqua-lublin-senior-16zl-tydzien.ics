@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:aqua-lublin-senior-16zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Aqua Lublin: osoby 60+ do 16:00 za 16 zł
+LOCATION:Lublin
+DESCRIPTION:16 zł za osobę zamiast 31 zł. Aquapark i basen olimpijski 
+ dla seniorów w spokojniejszych godzinach. Warunki: Tylko dla osób od 6
+ 0 lat. Weź dowód. Bez sauny\, nie obowiązuje w dni świąteczne. Spra
+ wdź u organizatora: https://mosir.lublin.pl/obiekty/aqua-lublin/promocj
+ e/
+URL:https://mosir.lublin.pl/obiekty/aqua-lublin/promocje/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aqua Lublin: osoby 60+ do 16:00 za 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kino-charlie-lodz-tani-poniedzialek@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Kino Charlie w Łodzi: Tani Poniedziałek – film za 14–16 zł
+LOCATION:Łódź
+DESCRIPTION:16 zł za osobę. Kino przy ul. Piotrkowskiej 203/205. W poni
+ edziałek niska cena jest na każdy film. Warunki: Cena zależy od sali:
+  16 zł albo 14 zł. Godziny i ewentualne zamknięcia sprawdź przed wyj
+ ściem. Sprawdź u organizatora: https://www.charlie.pl/index.php?i=w973
+URL:https://www.charlie.pl/index.php?i=w973
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kino Charlie w Łodzi: Tani Poniedziałek – film za 14–16
+  zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

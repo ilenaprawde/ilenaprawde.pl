@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:plock-podolanka-basen-spa-wieczor-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T200000
+DTEND;TZID=Europe/Warsaw:20261222T220000
+SUMMARY:Płock\, Podolanka: basen i sauny po 20:00 za 22 zł
+LOCATION:Płock
+DESCRIPTION:22 zł za osobę zamiast 30 zł. Godzina na basenie i w stref
+ ie SPA przy ul. Czwartaków 6. Wieczorem taniej niż po południu. Warun
+ ki: Strefa SPA tylko dla pełnoletnich. Z wody wychodzi się do 21:30. S
+ prawdź u organizatora: https://mosirplock.pl/obiekty/plywalnia-podolank
+ a/
+URL:https://mosirplock.pl/obiekty/plywalnia-podolanka/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Płock\, Podolanka: basen i sauny po 20:00 za 22 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:myslowice-muzeum-8zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T093000
+DTEND;TZID=Europe/Warsaw:20261222T153000
+SUMMARY:Muzeum Miasta Mysłowice – 8 zł w tygodniu
+LOCATION:Mysłowice
+DESCRIPTION:8 zł za osobę. Historia miasta i dawne śląskie wnętrza: 
+ kuchnia\, sypialnia i salon. Warunki: Uczniowie\, seniorzy i renciści p
+ łacą 5 zł. Bilety do godziny przed zamknięciem. Sprawdź u organizat
+ ora: https://nowastrona.muzeummyslowic.pl/o-muzeum/godziny-otwarcia-i-ce
+ ny-biletow/
+URL:https://nowastrona.muzeummyslowic.pl/o-muzeum/godziny-otwarcia-i-ceny
+ -biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Miasta Mysłowice – 8 zł w tygodniu
+END:VALARM
+END:VEVENT
+END:VCALENDAR

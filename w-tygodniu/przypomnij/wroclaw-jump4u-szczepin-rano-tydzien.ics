@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-jump4u-szczepin-rano-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T150000
+SUMMARY:Jump4U Wrocław: trampoliny do 15:00 za 29 zł
+LOCATION:Wrocław
+DESCRIPTION:29 zł za osobę zamiast 38 zł. Godzina skakania w parku tra
+ mpolin blisko Rynku. Warunki: Nie działa w dni wolne od szkoły. Skarpe
+ tki antypoślizgowe za 10 zł. Sprawdź u organizatora: https://jump4u.p
+ l/wroclaw/cennik-parku-trampolin-jump4u/
+URL:https://jump4u.pl/wroclaw/cennik-parku-trampolin-jump4u/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Jump4U Wrocław: trampoliny do 15:00 za 29 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

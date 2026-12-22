@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-palac-krolewski-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T110000
+DTEND;TZID=Europe/Warsaw:20261230T170000
+SUMMARY:Pałac Królewski we Wrocławiu – wystawy stałe za darmo
+LOCATION:Wrocław
+DESCRIPTION:0 zł wstęp wolny. Tysiąc lat historii Wrocławia i komnaty
+  królewskie. Warunki: Za darmo tylko wystawy stałe. W poniedziałki i 
+ wtorki nieczynne. Sprawdź u organizatora: https://muzeum.miejskie.wrocl
+ aw.pl/en/tickets-information/
+URL:https://muzeum.miejskie.wroclaw.pl/en/tickets-information/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałac Królewski we Wrocławiu – wystawy stałe za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

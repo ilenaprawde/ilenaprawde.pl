@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tychy-wodny-park-rekreacja-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:Wodny Park Tychy – godzina w tygodniu taniej niż w weekend
+LOCATION:Tychy
+DESCRIPTION:29 zł za osobę zamiast 39 zł. Baseny rekreacyjne\, brodzik
+ i i zjeżdżalnie. Porównujemy z ceną weekendową. Warunki: Do 15:00 g
+ odzina kosztuje 28 zł. Do biletu czasowego 10 minut gratis. Strefa ma p
+ rzerwę do 26 grudnia. Sprawdź u organizatora: https://wodnypark.tychy.
+ pl/cennik
+URL:https://wodnypark.tychy.pl/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wodny Park Tychy – godzina w tygodniu taniej niż w weekend
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:choroszcz-palac-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261223T100000
+DTEND;TZID=Europe/Warsaw:20261223T170000
+SUMMARY:Pałac w Choroszczy – w środę za darmo
+LOCATION:Choroszcz
+DESCRIPTION:0 zł wstęp wolny. Dawna letnia rezydencja Branickich. W śr
+ odę wystawy stałe bez biletu. Warunki: Za darmo tylko wystawy stałe. 
+ Ostatnie wejście godzinę przed zamknięciem. Sprawdź u organizatora: 
+ https://muzeumpodlaskie.pl/oddzialy/muzeum-wnetrz-palacowych-w-choroszcz
+ y/
+URL:https://muzeumpodlaskie.pl/oddzialy/muzeum-wnetrz-palacowych-w-choros
+ zczy/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałac w Choroszczy – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

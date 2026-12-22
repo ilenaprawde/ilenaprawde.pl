@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-muzeum-ii-wojny-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum II Wojny Światowej w Gdańsku – we wtorek za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Wielka wystawa o wojnie\, a obok osobna w
+ ystawa dla dzieci. W inne dni bilet kosztuje 33 zł. Warunki: Bilet odbi
+ erz w kasie\, czynnej od 9:30 do 14:30. We wtorek wchodzi najwyżej 2500
+  osób. Sprawdź u organizatora: https://www.muzeum1939.pl/wizyta/wizyta
+ -miiws/bilety-i-cennik
+URL:https://www.muzeum1939.pl/wizyta/wizyta-miiws/bilety-i-cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum II Wojny Światowej w Gdańsku – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

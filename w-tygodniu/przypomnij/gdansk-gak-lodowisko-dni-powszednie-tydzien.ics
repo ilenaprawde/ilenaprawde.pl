@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-gak-lodowisko-dni-powszednie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T143000
+DTEND;TZID=Europe/Warsaw:20261222T163000
+SUMMARY:Lodowisko na Placu Zebrań Ludowych – rodzina 75 zł
+LOCATION:Gdańsk
+DESCRIPTION:75 zł rodzina 2+2 zamiast 100 zł. Lodowisko w środku Gdań
+ ska. Rodzina z dwójką dzieci płaci mniej niż za osobne bilety. Warun
+ ki: Łyżwy 20 zł osobno\, kask za darmo. W poniedziałek nieczynne. Sp
+ rawdź u organizatora: https://sportgdansk.pl/gak-lodowisko-na-placu-zeb
+ ran-ludowych-rozpoczyna-sezon-cennik-i-godziny-otwarcia/
+URL:https://sportgdansk.pl/gak-lodowisko-na-placu-zebran-ludowych-rozpocz
+ yna-sezon-cennik-i-godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko na Placu Zebrań Ludowych – rodzina 75 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

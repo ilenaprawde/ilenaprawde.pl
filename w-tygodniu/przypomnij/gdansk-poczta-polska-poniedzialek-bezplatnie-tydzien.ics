@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-poczta-polska-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T180000
+SUMMARY:Muzeum Poczty Polskiej w Gdańsku – w poniedziałek za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Nowe muzeum o obrońcach Poczty Polskiej 
+ z września 1939 r. W inne dni bilet kosztuje 15 zł. Warunki: Wystawa m
+ oże wywoływać silne emocje. Dzieci wchodzą z opiekunem. Sprawdź u o
+ rganizatora: https://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/
+URL:https://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Poczty Polskiej w Gdańsku – w poniedziałek za darm
+ o
+END:VALARM
+END:VEVENT
+END:VCALENDAR

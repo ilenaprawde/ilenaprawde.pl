@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:galaktyka-rzeszow-czwartek-studenci-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T180000
+DTEND;TZID=Europe/Warsaw:20270107T230000
+SUMMARY:Kręgle dla uczniów i studentów w czwartek – 80 zł
+LOCATION:Rzeszów
+DESCRIPTION:80 zł za godzinę toru zamiast 100 zł. Na torze gra do 7 os
+ ób. Buty do gry są za darmo. Warunki: Tylko z ważną legitymacją szk
+ olną albo studencką. Promocje się nie łączą. Sprawdź u organizato
+ ra: https://galaktyka.rzeszow.pl/
+URL:https://galaktyka.rzeszow.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kręgle dla uczniów i studentów w czwartek – 80 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

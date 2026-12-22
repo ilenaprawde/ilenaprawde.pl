@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:epi-centrum-bialystok-strefa-malego-odkrywcy-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T083000
+DTEND;TZID=Europe/Warsaw:20270107T153000
+SUMMARY:Epi-Centrum Nauki: Strefa Małego Odkrywcy za 18 zł
+LOCATION:Białystok
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 54 zł. Sala doświadczeń d
+ la najmłodszych. Od wtorku do piątku bilet jest tańszy niż w weekend
+ . Warunki: Wejścia o stałych godzinach: 8:30\, 10:20\, 12:10 i 14:00. 
+ Wystawa Główna ma osobny bilet. Sprawdź u organizatora: https://epi-c
+ entrum.bialystok.pl/oferta/
+URL:https://epi-centrum.bialystok.pl/oferta/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Epi-Centrum Nauki: Strefa Małego Odkrywcy za 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

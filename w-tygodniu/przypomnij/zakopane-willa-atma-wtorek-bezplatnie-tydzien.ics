@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zakopane-willa-atma-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:Willa Atma w Zakopanem – we wtorek za darmo
+LOCATION:Zakopane
+DESCRIPTION:0 zł wstęp wolny. Dom kompozytora Karola Szymanowskiego prz
+ y ul. Kasprusie. We wtorek bez biletu. Warunki: Za darmo wystawy stałe.
+  Sprawdź u organizatora: https://mnk.pl/informacje-praktyczne/cenniki-i
+ -bilety/
+URL:https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Willa Atma w Zakopanem – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

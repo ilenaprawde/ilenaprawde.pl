@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tychy-wodny-park-sauny-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T150000
+DTEND;TZID=Europe/Warsaw:20261222T220000
+SUMMARY:Sauny Książęce w Tychach – godzina w tygodniu za 40 zł
+LOCATION:Tychy
+DESCRIPTION:40 zł za osobę zamiast 50 zł. Godzina w strefie saun Wodne
+ go Parku. Porównujemy z ceną weekendową. Warunki: Tylko dla dorosłyc
+ h\, bez strojów kąpielowych. Wypożyczenie ręcznika 15 zł. Sprawdź 
+ u organizatora: https://wodnypark.tychy.pl/cennik
+URL:https://wodnypark.tychy.pl/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sauny Książęce w Tychach – godzina w tygodniu za 40 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

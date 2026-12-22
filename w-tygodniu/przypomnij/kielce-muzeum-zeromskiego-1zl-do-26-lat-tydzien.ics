@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kielce-muzeum-zeromskiego-1zl-do-26-lat-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T080000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Żeromskiego w Kielcach – do 26 lat za 1 zł
+LOCATION:Kielce
+DESCRIPTION:1 zł za osobę. Wystawa stała w muzeum Stefana Żeromskiego
+ . Warunki: Tylko dla osób od 8 do 26 lat. Weź dokument z datą urodzen
+ ia. Sprawdź u organizatora: https://mnki.pl/pl/muzeum-stefana-zeromskie
+ go/godziny-pracy-omz
+URL:https://mnki.pl/pl/muzeum-stefana-zeromskiego/godziny-pracy-omz
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Żeromskiego w Kielcach – do 26 lat za 1 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

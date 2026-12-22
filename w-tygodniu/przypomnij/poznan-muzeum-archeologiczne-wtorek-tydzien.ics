@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-muzeum-archeologiczne-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum Archeologiczne w Poznaniu – we wtorek za darmo
+LOCATION:Poznań
+DESCRIPTION:0 zł wstęp wolny. Pradzieje Wielkopolski i archeologia Suda
+ nu w Pałacu Górków. Warunki: Dotyczy muzeum przy ul. Wodnej 27. Ostat
+ nie wejście pół godziny przed zamknięciem. Sprawdź u organizatora: 
+ https://nowa.muzarp.poznan.pl/pl/bilety
+URL:https://nowa.muzarp.poznan.pl/pl/bilety
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Archeologiczne w Poznaniu – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

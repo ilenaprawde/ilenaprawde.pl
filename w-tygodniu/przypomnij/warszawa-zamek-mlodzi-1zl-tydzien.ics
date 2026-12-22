@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-zamek-mlodzi-1zl-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:Zamek Królewski w Warszawie – od 8 do 26 lat za 1 zł
+LOCATION:Warszawa
+DESCRIPTION:1 zł za osobę. Trasa Królewska z Salą Tronową albo Trasa
+  Muzealna z obrazami Matejki. Warunki: Weź dokument z datą urodzenia. 
+ Cena bez audioprzewodnika. Ostatnie wejście o 15:30. Sprawdź u organiz
+ atora: https://www.zamek-krolewski.pl/godziny-otwarcia-i-ceny-biletow
+URL:https://www.zamek-krolewski.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zamek Królewski w Warszawie – od 8 do 26 lat za 1 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-pawilon-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Pawilon Czterech Kopuł we Wrocławiu – we wtorek za darmo
+LOCATION:Wrocław
+DESCRIPTION:0 zł wstęp wolny. Kolekcja sztuki współczesnej w pawiloni
+ e przy Hali Stulecia. Warunki: Za darmo wystawa stała\, czasowe są pł
+ atne. Kasa zamyka się pół godziny wcześniej. Sprawdź u organizatora
+ : https://pawilonczterechkopul.pl/oddzialy/pawilon-czterech-kopul/inform
+ acje-praktyczne/
+URL:https://pawilonczterechkopul.pl/oddzialy/pawilon-czterech-kopul/infor
+ macje-praktyczne/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pawilon Czterech Kopuł we Wrocławiu – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

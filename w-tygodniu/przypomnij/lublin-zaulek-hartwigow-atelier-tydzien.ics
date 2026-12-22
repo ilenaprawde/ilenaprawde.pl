@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-zaulek-hartwigow-atelier-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T115000
+DTEND;TZID=Europe/Warsaw:20270107T155000
+SUMMARY:Lublin: atelier fotografa sprzed 100 lat za darmo
+LOCATION:Lublin
+DESCRIPTION:0 zł wstęp wolny. Fotograf pokazuje\, jak robiono zdjęcia 
+ na przełomie XIX i XX wieku. Warunki: Zwiedzanie 7–8\, 14–15 i 21
+ –22 stycznia. Warsztaty robienia zdjęć są osobno. Sprawdź u organi
+ zatora: https://warsztatykultury.pl/pl/warsztat-fotograficzny-styczen-20
+ 27/
+URL:https://warsztatykultury.pl/pl/warsztat-fotograficzny-styczen-2027/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lublin: atelier fotografa sprzed 100 lat za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

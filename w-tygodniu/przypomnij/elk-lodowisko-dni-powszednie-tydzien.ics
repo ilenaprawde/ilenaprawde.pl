@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:elk-lodowisko-dni-powszednie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Lodowisko w Ełku w tygodniu – 15 zł\, rodzina 54 zł
+LOCATION:Ełk
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 54 zł. Lodowisko przy stadi
+ onie miejskim. W dni powszednie jest taniej niż w weekend. Warunki: W w
+ eekend bilet kosztuje 17 zł. O godziny zapytaj: 87 610 38 38. Godziny i
+  ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u organizator
+ a: https://mosir.elk.pl/oferty-i-promocje/aktywny-elk/cennik-lodowiska/
+URL:https://mosir.elk.pl/oferty-i-promocje/aktywny-elk/cennik-lodowiska/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Ełku w tygodniu – 15 zł\, rodzina 54 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

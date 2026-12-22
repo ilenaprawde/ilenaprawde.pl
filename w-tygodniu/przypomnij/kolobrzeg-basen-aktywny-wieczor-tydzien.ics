@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kolobrzeg-basen-aktywny-wieczor-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T210000
+DTEND;TZID=Europe/Warsaw:20270104T220000
+SUMMARY:Basen Milenium w Kołobrzegu: ostatnia godzina za 15 zł
+LOCATION:Kołobrzeg
+DESCRIPTION:15 zł za osobę zamiast 20 zł. Wieczorne pływanie\, od pon
+ iedziałku do czwartku. Warunki: Bilet kup od 20:30. Nie działa w świ
+ ęta i w czasie ferii zimowych w Polsce. Sprawdź u organizatora: https:
+ //sport.kolobrzeg.pl/strona-3369-cennik.html
+URL:https://sport.kolobrzeg.pl/strona-3369-cennik.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Milenium w Kołobrzegu: ostatnia godzina za 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

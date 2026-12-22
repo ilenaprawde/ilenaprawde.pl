@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:uniejow-termy-w-tygodniu-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T220000
+SUMMARY:Termy Uniejów: 2 godziny w tygodniu za 69 zł zamiast 99 zł
+LOCATION:Uniejów
+DESCRIPTION:69 zł za osobę zamiast 99 zł. Kąpiel w termach w dzień p
+ owszedni. Do biletu dostajesz 15 minut na przygotowanie się. Warunki: B
+ ez sauny. Dzieci do 7 lat wchodzą za darmo\, rodzina 2+2 płaci 245 zł
+ . Sprawdź u organizatora: https://termyuniejow.pl/cennik/cennik-strefa-
+ basenowa/
+URL:https://termyuniejow.pl/cennik/cennik-strefa-basenowa/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Termy Uniejów: 2 godziny w tygodniu za 69 zł zamiast 99 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-incaplay-2h-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T110000
+DTEND;TZID=Europe/Warsaw:20261222T200000
+SUMMARY:Inca Play: 2 godziny zabawy od pon. do czw. za 45 zł
+LOCATION:Warszawa
+DESCRIPTION:45 zł za osobę zamiast 60 zł. Sala zabaw z atrakcjami weso
+ łego miasteczka w cenie biletu. Warunki: Cena za dziecko. Opiekun płac
+ i od poniedziałku do czwartku 5 zł. Godzina kosztuje 35 zł zamiast 45
+  zł. Sprawdź u organizatora: https://incaplay.pl/bilety-i-oferta/
+URL:https://incaplay.pl/bilety-i-oferta/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Inca Play: 2 godziny zabawy od pon. do czw. za 45 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:malbork-zamek-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T160000
+SUMMARY:Zamek w Malborku – w poniedziałek za darmo
+LOCATION:Malbork
+DESCRIPTION:0 zł wstęp wolny. Spacer po dziedzińcach\, tarasach i fosa
+ ch zamku krzyżackiego. W inne dni kosztuje 35 zł. Warunki: Odbierz bil
+ et w kasie\, najpóźniej o 14:30. Bez komnat i wystaw. Sprawdź u organ
+ izatora: https://bilety.zamek.malbork.pl/
+URL:https://bilety.zamek.malbork.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zamek w Malborku – w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

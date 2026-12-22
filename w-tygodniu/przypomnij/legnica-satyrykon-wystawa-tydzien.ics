@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:legnica-satyrykon-wystawa-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270105T110000
+DTEND;TZID=Europe/Warsaw:20270105T180000
+SUMMARY:Galeria Satyrykon w Legnicy – wystawa zdjęć za darmo
+LOCATION:Legnica
+DESCRIPTION:0 zł wstęp wolny. Zabawne i zaskakujące fotografie legnick
+ iego fotoreportera Piotra Krzyżanowskiego. Warunki: Wystawa od 5 styczn
+ ia do 27 lutego 2027. Sprawdź u organizatora: https://www.lck.art.pl/ak
+ tualnosci/wystawa-piotra-krzyzanowskiego-w-obiektywie
+URL:https://www.lck.art.pl/aktualnosci/wystawa-piotra-krzyzanowskiego-w-o
+ biektywie
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Galeria Satyrykon w Legnicy – wystawa zdjęć za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

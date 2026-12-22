@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ochla-skansen-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T150000
+SUMMARY:Skansen w Ochli – w poniedziałek za darmo
+LOCATION:Zielona Góra
+DESCRIPTION:0 zł wstęp wolny. Około 80 drewnianych budynków i wiatrak
+ i – dobry zimowy spacer. Warunki: Za darmo spacer po terenie. W ponied
+ ziałek wnętrza chat są zamknięte. Z terenu wychodzi się do 16:00. S
+ prawdź u organizatora: https://muzeumochla.pl/zwiedzanie/pytania-i-odpo
+ wiedz-faq/
+URL:https://muzeumochla.pl/zwiedzanie/pytania-i-odpowiedz-faq/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Skansen w Ochli – w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-dcf-seniorzy-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T140000
+SUMMARY:Kino DCF Wrocław: klub filmowy seniorów – 16 zł
+LOCATION:Wrocław
+DESCRIPTION:16 zł za osobę. We wtorek w południe seans dla seniorów. 
+ Warunki: Dla seniorów. Tytuł sprawdź w repertuarze. Sprawdź u organi
+ zatora: https://dcf.wroclaw.pl/cennik/ceny-biletow/
+URL:https://dcf.wroclaw.pl/cennik/ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino DCF Wrocław: klub filmowy seniorów – 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

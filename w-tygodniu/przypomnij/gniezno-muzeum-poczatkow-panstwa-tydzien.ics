@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gniezno-muzeum-poczatkow-panstwa-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T160000
+SUMMARY:Muzeum w Gnieźnie – 20 zł\, rodzina 60 zł
+LOCATION:Gniezno
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 60 zł. Wystawy o początkac
+ h Polski i historii Gniezna\, czynne także w poniedziałki. Warunki: Ka
+ sa kończy sprzedaż kwadrans przed zamknięciem. Obok muzeum jest bezp
+ łatny parking. Sprawdź u organizatora: https://www.muzeumgniezno.pl/st
+ rona\,12\,zwiedzanie-i-cennik.html
+URL:https://www.muzeumgniezno.pl/strona,12,zwiedzanie-i-cennik.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Gnieźnie – 20 zł\, rodzina 60 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

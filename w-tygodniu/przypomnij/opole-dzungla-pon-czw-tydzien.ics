@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-dzungla-pon-czw-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T190000
+SUMMARY:Dżungla Opole: godzina zabawy od poniedziałku do czwartku 24 z
+ ł
+LOCATION:Opole
+DESCRIPTION:24 zł za osobę zamiast 29 zł. Sala zabaw dla dzieci. Maluc
+ hy do pierwszych urodzin wchodzą za darmo. Warunki: Cena za dziecko. Po
+  godzinie płacisz 30 groszy za każdą minutę. Sprawdź u organizatora
+ : https://dzungla.com.pl/cennik-opole/
+URL:https://dzungla.com.pl/cennik-opole/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dżungla Opole: godzina zabawy od poniedziałku do czwartku 2
+ 4 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

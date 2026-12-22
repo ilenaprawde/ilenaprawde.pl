@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-muzeum-narodowe-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:Muzeum Narodowe w Gdańsku – we wtorek za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Dawna sztuka w klasztorze pofranciszkańs
+ kim przy ul. Toruńskiej. W inne dni bilet kosztuje 25 zł. Warunki: Dot
+ yczy Oddziału Sztuki Dawnej przy ul. Toruńskiej 1. Sprawdź u organiza
+ tora: https://mng.gda.pl/zwiedzanie/
+URL:https://mng.gda.pl/zwiedzanie/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Narodowe w Gdańsku – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

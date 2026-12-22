@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-muzeum-warszawy-czwartek-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T190000
+SUMMARY:Muzeum Warszawy – w czwartek wystawa stała za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Wystawa „Rzeczy warszawskie” w kamien
+ icach przy Rynku Starego Miasta. W czwartek otwarte do 19:00. Warunki: W
+ ystawa czasowa w czwartek kosztuje 1 zł. 24 i 31 grudnia muzeum jest za
+ mknięte. Sprawdź u organizatora: https://muzeumwarszawy.pl/
+URL:https://muzeumwarszawy.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Warszawy – w czwartek wystawa stała za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

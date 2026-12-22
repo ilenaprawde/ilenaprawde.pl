@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostroleka-muzeum-kurpiowskie-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T170000
+SUMMARY:Muzeum Kultury Kurpiowskiej w Ostrołęce – 12 zł\, rodzina 30
+  zł
+LOCATION:Ostrołęka
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 30 zł. Kurpiowskie stroje i
+  wystawa ozdób sufitowych. Warunki: W niedzielę wstęp jest wolny. W p
+ oniedziałek nieczynne. Sprawdź u organizatora: https://muzeum.ostrolek
+ a.pl/
+URL:https://muzeum.ostroleka.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Kultury Kurpiowskiej w Ostrołęce – 12 zł\, rodzin
+ a 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

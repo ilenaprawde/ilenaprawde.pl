@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:grakula-lodz-kregle-do-14-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T100000
+DTEND;TZID=Europe/Warsaw:20261222T140000
+SUMMARY:Grakula Łódź: kręgle do 14:00 – 89 zł za tor
+LOCATION:Łódź
+DESCRIPTION:89 zł za tor na godzinę zamiast 129 zł. Kręgle w Manufakt
+ urze. Przed 14:00 tor kosztuje mniej niż wieczorem. Warunki: Cena za go
+ dzinę na torze w sali głównej\, najwyżej 9 osób. Nie dotyczy sali V
+ IP. Sprawdź u organizatora: https://grakula.pl/cennik/
+URL:https://grakula.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Grakula Łódź: kręgle do 14:00 – 89 zł za tor
+END:VALARM
+END:VEVENT
+END:VCALENDAR

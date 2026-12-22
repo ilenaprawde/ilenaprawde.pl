@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ruda-aquadrom-sauny-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T120000
+DTEND;TZID=Europe/Warsaw:20261222T220000
+SUMMARY:Aquadrom w Rudzie Śląskiej – sauny w tygodniu taniej
+LOCATION:Ruda Śląska
+DESCRIPTION:40 zł za osobę zamiast 49 zł. Godzina w strefie saun. Por
+ ównujemy z ceną weekendową. Warunki: W czwartek i piątek sauny dzia
+ łają już od 10:00. W długie weekendy mogą obowiązywać ceny weeken
+ dowe. Sprawdź u organizatora: https://aquadrom.pl/cennik-ogolny
+URL:https://aquadrom.pl/cennik-ogolny
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aquadrom w Rudzie Śląskiej – sauny w tygodniu taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-muzeum-wyklad-seniorzy-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T120000
+SUMMARY:Muzeum w Opolu: wykład o malarstwie dla seniorów za darmo
+LOCATION:Opole
+DESCRIPTION:0 zł wstęp wolny. Ks. Wojciech Lippa opowie\, jak czytać s
+ ymbole na dawnych obrazach. Warunki: Dla seniorów i młodzieży szkół
+  średnich. Liczba miejsc: 60. Sprawdź u organizatora: https://muzeum.o
+ pole.pl/wszystkie-drogi-prowadza-do-muzeum-o-symbolu-i-symbolizmie-w-mal
+ arstwie-europejskim-wyklad-ks
+URL:https://muzeum.opole.pl/wszystkie-drogi-prowadza-do-muzeum-o-symbolu-
+ i-symbolizmie-w-malarstwie-europejskim-wyklad-ks
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Opolu: wykład o malarstwie dla seniorów za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

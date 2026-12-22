@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kraina-alicji-katowice-pon-czw-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T130000
+DTEND;TZID=Europe/Warsaw:20261222T193000
+SUMMARY:Kraina Alicji: godzina zabawy od poniedziałku do czwartku taniej
+LOCATION:Katowice
+DESCRIPTION:30 zł za osobę zamiast 36 zł. Sala zabaw dla dzieci przy u
+ l. Zawiszy Czarnego. Warunki: Płacisz za czas na sali. Cały dzień od 
+ poniedziałku do czwartku kosztuje najwyżej 65 zł. Sprawdź u organiza
+ tora: https://www.kraina-alicji.pl/cennik/
+URL:https://www.kraina-alicji.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kraina Alicji: godzina zabawy od poniedziałku do czwartku ta
+ niej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

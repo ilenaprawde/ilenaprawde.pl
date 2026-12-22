@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:maxfun-olsztyn-pon-czw-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261222T090000
+DTEND;TZID=Europe/Warsaw:20261222T210000
+SUMMARY:Max Fun Olsztyn: cały dzień zabawy od pon. do czw. taniej
+LOCATION:Olsztyn
+DESCRIPTION:45 zł za osobę zamiast 55 zł. Sala zabaw z trampolinami i 
+ automatami przy ul. Tuwima. Warunki: Cena za dziecko\, dwoje opiekunów 
+ wchodzi za darmo. VR i gokarty płatne osobno. Sprawdź u organizatora: 
+ https://maxfun.pl/
+URL:https://maxfun.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Max Fun Olsztyn: cały dzień zabawy od pon. do czw. taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

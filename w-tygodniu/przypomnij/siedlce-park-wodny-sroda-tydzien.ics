@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:siedlce-park-wodny-sroda-tydzien@ilenaprawde.pl
+DTSTAMP:20261222T050000Z
+DTSTART;TZID=Europe/Warsaw:20261223T080000
+DTEND;TZID=Europe/Warsaw:20261223T214500
+SUMMARY:Park Wodny Siedlce: w środę godzina za 14 zł
+LOCATION:Siedlce
+DESCRIPTION:14 zł za osobę zamiast 20 zł. Basen z rwącą rzeką\, zje
+ żdżalniami\, brodzikiem i jacuzzi. Warunki: Ulgowy w środę 11 zł. Z
+ a każde dodatkowe 6 minut 1\,40 zł. Sprawdź u organizatora: https://a
+ rm.siedlce.pl/pl/hala-basenowa
+URL:https://arm.siedlce.pl/pl/hala-basenowa
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Park Wodny Siedlce: w środę godzina za 14 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
