@@ -112,10 +112,10 @@ const SEO = {
  opakowanie: { sd: x => { const w = x.r.l.filter(l => /: cena za sztukę$/.test(l[0])); if (w.length < 2) throw new Error('brak cen za sztukę');
    return [`${w.slice(0, 2).map(l => `${l[0].split(':')[0]}: ${l[1]} za sztukę`).join(', ')}.`, 'Porównaj cenę za sztukę, kg lub litr i zobacz, ile zostaje rocznie.']; } },
  'lek-dawka': { sd: x => { const w = x.r.l.filter(l => /: za 1 szt\.$/.test(l[0])); if (w.length < 2) throw new Error('brak cen za sztukę');
-   return [`Ten sam lek, różna cena za tabletkę: ${w.map(l => `${l[0].split(':')[0]} ${l[1]}`).join(', ')}.`, 'Wpisz ceny i liczbę sztuk ze swojej apteki.']; } },
+   return [`Paracetamol 500 mg, cena za sztukę: ${w.map(l => `${l[0].split(':')[0].toLowerCase()} ${l[1]}`).join(', ')}.`, 'Wpisz swoje ceny i liczbę sztuk.']; } },
  // N259 (Search Console 2.12.2026: „ile kosztuje zamiennik”, poz. 5,4, 5 wyświetleń, 0 kliknięć) – tytuł = pytanie z Google, opis od kwoty; było: „Tańszy zamiennik leku: ile oszczędzisz?”
- zamiennik: { st: 'Ile kosztuje zamiennik leku?', h1: 'Ile kosztuje tańszy zamiennik leku?',
-  sd: x => [`${zl(x.v.z)} zamiast ${zl(x.v.m)} – tyle kosztuje tańszy zamiennik leku z tą samą substancją i dawką (taniej o ${x.w('Taniej o')}).`, 'Wpisz ceny ze swojej apteki i zobacz, ile zostaje rocznie.'] },
+ zamiennik: { st: 'Ile kosztuje zamiennik leku?', h1: 'Ile kosztuje zamiennik leku?',   // N394: neutralnie, bez „oszczędzisz” i bez marek
+  sd: x => [`Od ${zl(x.v.z)} do ${zl(x.v.m)} za ibuprofen 200 mg, 50 tabletek. Różnica w cenie: ${x.w('Różnica za opakowanie')} za opakowanie.`, 'Wpisz swoje ceny i sprawdź różnicę w roku.'] },
  // ---------- Abonamenty i serwisy ----------
  // N259 (Search Console 2.12.2026: poz. 6,3, 10 wyświetleń, 0 kliknięć) – tytuł jak pytanie w Google, opis od kwoty rocznej; było: „Netflix, HBO Max, Disney+: ile kosztują?”
  streaming: { st: 'Ile kosztuje Netflix, HBO Max i Disney+?',
@@ -215,7 +215,7 @@ const FRAZY = [
  ['ile prądu zużywa farelka', '/kalkulatory/farelka/'],   // N250: klaster „kalkulator zużycia prądu” (#57)
  ['ile prądu zużywa koc elektryczny', '/kalkulatory/koc-elektryczny/'],   // N250 (#64)
  ['przedłużenie gwarancji czy się opłaca', '/kalkulatory/gwarancja/'],   // N250: fraza z Search Console (poz. 26,5)
- ['tańszy zamiennik leku', '/kalkulatory/zamiennik/'],   // N250: „ile kosztuje zamiennik” (poz. 3–11)
+ ['ile kosztuje zamiennik leku', '/kalkulatory/zamiennik/'],   // N394: fraza z Search Console (poz. 3–11; było N250 „tańszy zamiennik leku”)
  ['ile wynosi zasiłek pogrzebowy', '/kalkulatory/zasilek-pogrzebowy/'],   // N255 (#70)
  ['komu należy się dodatek pielęgnacyjny', '/kalkulatory/dodatek-pielegnacyjny/'],   // N255 (#71)
  ['13 i 14 emerytura na rękę', '/kalkulatory/trzynasta-emerytura/'],   // N255 (#72): sezon marzec–kwiecień, sierpień–wrzesień

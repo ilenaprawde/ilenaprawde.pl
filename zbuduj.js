@@ -772,7 +772,7 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
- <div id="cf" class="pola2"></div>
+ <div id="cf" class="pola2"></div>${SI.KALK_LEKI.has(c.id) ? SI.notaLeki(N214.ikona) : ''}
 </section>${IN ? IN.html : ''}${hubHtml(c)}
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
@@ -811,7 +811,7 @@ ${analityka}
 </html>
 `);
     // N259: wersja do wklejenia (iframe) – te same pola i wynik, noindex, canonical do kalkulatora; z zewnątrz tylko licznik Cloudflare (jak wszędzie)
-    zapisz(cel(`osadz/${c.id}/index.html`), SI.osadz({ c, PR, css: VN.css, dz: DZ[c.cat], zrl: SI.linijkaZrodla(c, ZRL_CTX, ''), skrypty: `<script src="/dane.js?v=${VER.dane}"></script>
+    zapisz(cel(`osadz/${c.id}/index.html`), SI.osadz({ c, PR, nota: SI.KALK_LEKI.has(c.id) ? SI.notaLeki(N214.ikona) : '', css: VN.css, dz: DZ[c.cat], zrl: SI.linijkaZrodla(c, ZRL_CTX, ''), skrypty: `<script src="/dane.js?v=${VER.dane}"></script>
 <script src="/nowy.js?v=${VN.js}"></script>
 <script src="/app.js?v=${VER.app}"></script>
 ${analityka}` }));   // N259 (dopisek Pawła): licznik Cloudflare Web Analytics jak na całej stronie – wyświetlenia ramek per kalkulator + domena z Referer; bez cookies
@@ -1127,7 +1127,8 @@ ${analityka}
     const cenaHtml = zm ? `<p class="card kat-cena ${zm.zmiana.d > 0 ? 'up' : 'dn'}">${N214.ikona(zm.zmiana.d > 0 ? 'trending-up' : 'trending-down', 'tik')}<span>${esc(SC.zdanie(zm, zm.zmiana))} ${SC.malyHistorii(zm, BAZA, 'Historia ceny →') || `<a href="${SC.urlPoz(zm, BAZA)}">Ceny dziś →</a>`}</span></p>` : '';
     // pytania – tylko z naszych danych (ranking, filmy, źródła kalkulatorów)
     const faq = [];
-    if (rada) faq.push([`Na czym najwięcej zaoszczędzisz w kategorii „${k.nazwa}”?`, `${rada.t}: ok. ${N214.kwota(rada.kw)} na rok. Przykład: ${rada.prz} ${rada.zal} Sprawdź w kalkulatorze na swoich liczbach.`]);
+    if (rada && k.id === 'apteka') faq.push(['Jaka jest różnica w cenie przy tej samej substancji?', `W przykładzie ok. ${N214.kwota(rada.kw)} na rok. ${rada.prz} ${rada.zal}`]);   // N394: leki – neutralnie, bez „zaoszczędzisz”
+    else if (rada) faq.push([`Na czym najwięcej zaoszczędzisz w kategorii „${k.nazwa}”?`, `${rada.t}: ok. ${N214.kwota(rada.kw)} na rok. Przykład: ${rada.prz} ${rada.zal} Sprawdź w kalkulatorze na swoich liczbach.`]);
     const filmy = ODCINKI.filter(o => !o.plan && opubB(o) && kk.some(c => c.id === o.id) && (typeof o.kwota === 'number' || o.procent != null || o.razy != null)).sort((a, b) => b.nr - a.nr).slice(0, 3);
     if (filmy.length) faq.push([filmy.length > 1 ? 'Ile wyszło w filmach?' : 'Ile wyszło w filmie?', filmy.map(o => `Odc. #${o.nr} (${o.nazwa || o.tytul}): ${wynikSlowami(o)}`).join('. ') + '. To wyniki dla przykładów z filmów – w kalkulatorze wpiszesz swoje liczby.']);
     const dom = [...new Set(kk.flatMap(c => (String(c.s || '').match(/\b(?:[a-z0-9-]+\.)+(?:com\.pl|pl|com|eu|org)\b/gi) || []).map(d => d.toLowerCase())))].filter(d => !/ilenaprawde/.test(d)).slice(0, 5);
@@ -1150,7 +1151,7 @@ ${banerPremium({ staly: ['Kategoria', k.nazwa], baza: BAZA, menu: 'kalk' })}
 ${okresTeraz.filter(o => o.kategoria === k.id).map((o, j) => okresHtml(o, 'hsw' + j)).join('')}
 ${cenaHtml}
 ${radaHtml}
-<section class="card" aria-labelledby="hkk"><h2 id="hkk">${N214.ikona('calculator', 'tik')}Kalkulatory</h2><div class="kt-grid">${kk.map(kafelek).join('')}</div></section>${s.length ? `\n<section class="card" aria-labelledby="hks"><h2 id="hks">${N214.ikona('info-circle', 'tik')}Przydatne też</h2><div class="kt-grid">${s.map(kafelekStrony).join('')}</div></section>` : ''}
+<section class="card" aria-labelledby="hkk"><h2 id="hkk">${N214.ikona('calculator', 'tik')}Kalkulatory</h2><div class="kt-grid">${kk.map(kafelek).join('')}</div>${k.id === 'apteka' ? SI.notaLeki(N214.ikona) : ''}</section>${s.length ? `\n<section class="card" aria-labelledby="hks"><h2 id="hks">${N214.ikona('info-circle', 'tik')}Przydatne też</h2><div class="kt-grid">${s.map(kafelekStrony).join('')}</div></section>` : ''}
 <section class="card" aria-labelledby="hj"><h2 id="hj">Jak liczymy</h2><p class="pyt">Każdy kalkulator liczy prostym wzorem, który pokazujemy pod wynikiem. W polach jest prawdziwy przykład z filmu albo z cennika – wpisz swoje liczby, a wynik zmieni się od razu. Liczymy w Twojej przeglądarce, nic nie wysyłamy.</p></section>
 <section class="card faq" aria-labelledby="hf"><h2 id="hf">Pytania</h2>
 ${faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}

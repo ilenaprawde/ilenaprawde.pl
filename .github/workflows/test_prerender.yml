@@ -47,6 +47,7 @@ jobs:
       - run: node test_strzalki.js
       # N388: filtry „Na weekend” i „W tygodniu” (miasto lub gmina, okolice, „także w”, link #miasto=…, pusty wynik, „Pokaż więcej”) na kartach próbnych
       - run: node test_przyklady.js   # N393: „Inne przykłady” – kwota w wierszu = kwota po „Wstaw”, świeżość, nazwy i data
+      - run: node test_leki.js   # N394: leki bez nazw handlowych, notatka przy kalkulatorach leków
       - run: node test_filtry.js
       # N332: liczniki użycia (licznik.js) – do Workera idzie tylko „zdarzenie id”, nigdy wartości pól; ?test=1 / „nie licz mnie” = nic
       - run: node test_licznik.js

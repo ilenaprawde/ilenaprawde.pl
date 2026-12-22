@@ -62,10 +62,15 @@ function sklepyHist(CD) {
   }
   if (A.length) {
     const od = A.map(s => s.od).sort()[0], n = Math.min(...A.map(s => s.produkty));
-    h += `<p class="small">Od ${dmy(od)} automat zapisuje codziennie ceny ${odm(n, 'leku', 'leków', 'leków')} bez recepty – to samo opakowanie ${A.length > 1 ? 'w aptekach internetowych' : 'w aptece internetowej'} ${lst(A.map(link))}. Na razie tylko do historii. Podajemy tylko ceny, nie porady.</p>`;
+    h += `<p class="small">Od ${dmy(od)} automat zapisuje codziennie ceny ${odm(n, 'leku', 'leków', 'leków')} bez recepty – to samo opakowanie ${A.length > 1 ? `w ${A.length} aptekach internetowych` : 'w aptece internetowej'}. Na razie tylko do historii. Podajemy tylko ceny, nie porady.</p>`;
   }
   return h;
 }
+
+// N394 (tekst zatwierdzony przez Pawła 22.12.2026 – nie zmieniać): notatka przy kalkulatorach leków, na stronie kategorii Apteka i w wersji do wklejenia
+const NOTA_LEKI = 'Nie podajemy marek ze względu na przepisy o reklamie leków. O tańszy odpowiednik zapytaj farmaceutę.';
+const KALK_LEKI = new Set(['zamiennik', 'lek-dawka']);
+const notaLeki = ikona => `<p class="nota-l">${ikona('info-circle', 'tik')}<span>${NOTA_LEKI}</span></p>`;
 
 function jakLiczymy({ I, CD, poprawki, baza = '' }) {
   const Z = zrodla(CD), R = CD.reguly || { zgodne_odczyty: 2, zmiana_max_proc: 30 };
@@ -218,7 +223,7 @@ function skadLiczby(baza = '', R) {
 // dla wspólnej ceny prądu/paliwa – data z kalkulatora g12/tankowanie, inaczej pierwsza data w opisie źródeł.
 const URZ_KAT = new Set(['pensja-i-podatki', 'swiadczenia-i-emerytury']);
 const URZEDOWE = new Set(['akcyza-alkohol', 'abonament-rtv', 'papierosy', 'oplata-mocowa', 'kara-oc', 'bnpl']);
-const CZESC = new Set(['ogrzewanie', 'pizza', 'wigilia', 'podroz', 'auto-czy-bilet', 'promocja-start', 'lek-dawka']);   // promocja-start: oferty z OFERTY_START sprawdza automat okazji (fabryka okazje.json), jedną ręcznie; lek-dawka (N317): Zentiva automat, Apap/Efferalgan ręcznie; ogrzewanie (N347): gaz i prąd automat, ekogroszek/pellet/drewno ręcznie
+const CZESC = new Set(['ogrzewanie', 'pizza', 'wigilia', 'podroz', 'auto-czy-bilet', 'promocja-start', 'lek-dawka']);   // promocja-start: oferty z OFERTY_START sprawdza automat okazji (fabryka okazje.json), jedną ręcznie; lek-dawka (N317): tabletki zwykłe automat, powlekane i musujące ręcznie; ogrzewanie (N347): gaz i prąd automat, ekogroszek/pellet/drewno ręcznie
 const RE_STAN = /(?:Ceny|Kwoty) w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const RE_D1 = /(?:odczyt\w*(?:\s+[a-ząćęłńóśźż]+){0,2}|sprawdzon\w*|ceny z|z|stan na)\s+(\d{1,2})\.(\d{1,2})\.(20\d\d)\b/i;   // data odczytu („odczyt 29.11.2026”, „z 15.11.2026”) – nie daty przepisów („od 1.01.2023”)
 const MIES_M = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
@@ -434,7 +439,7 @@ function s(){var h=Math.ceil(m.getBoundingClientRect().bottom+window.scrollY)+12
 if('ResizeObserver' in window)new ResizeObserver(s).observe(m);addEventListener('load',s);setTimeout(s,400)})()</script>
 <script>(function(){var r='';try{r=new URL(document.referrer).hostname}catch(e){}if(!/(^|\\.)ilenaprawde\\.pl$/.test(r))return;
 document.querySelectorAll('a[href*="?z=osadz"]').forEach(function(a){a.href=a.href.replace('?z=osadz','')})})()</script>`;
-function osadz({ c, PR, css, skrypty, dz, zrl }) {
+function osadz({ c, PR, css, skrypty, dz, zrl, nota = '' }) {
   const t = c.h1 || c.st || c.t, kalkUrl = `${ORIGIN}/kalkulatory/${c.id}/`;
   return `<!doctype html>
 <html lang="pl">
@@ -465,7 +470,7 @@ function osadz({ c, PR, css, skrypty, dz, zrl }) {
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
- <div id="cf" class="pola2"></div>
+ <div id="cf" class="pola2"></div>${nota}
 </section>
 <p class="os-link"><a href="${kalkUrl}?z=osadz">Sprawdź więcej na ilenaprawde.pl →</a></p>
 <p class="os-pod">Wzór, źródła cen i film: ilenaprawde.pl · bez reklam i ciasteczek</p>
@@ -479,4 +484,4 @@ ${WYSOKOSC_JS}
 `;
 }
 
-module.exports = { oNas, zasady5, kontekstLiczb, jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };
+module.exports = { NOTA_LEKI, KALK_LEKI, notaLeki, oNas, zasady5, kontekstLiczb, jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };

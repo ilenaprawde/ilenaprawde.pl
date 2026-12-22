@@ -10,9 +10,9 @@ virgin-s,Virgin Mobile S (abonament),Abonamenty na telefon,zł/mies.,2026-11-28,
 nju-mono,nju mobile – abonament mono,Abonamenty na telefon,zł/mies.,2026-11-28,2026-11-30,0.0,0.0,100.0,njumobile.pl
 redbull,Red Bull MOBILE (subskrypcja),Abonamenty na telefon,zł/mies.,2026-11-28,2026-11-30,0.0,0.0,100.0,redbullmobile.pl
 spotify-family,Spotify Premium Family (do 6 kont),Serwisy i subskrypcje,zł/mies.,2026-11-29,2026-11-30,0.0,0.0,100.0,spotify.com
-apap,"Apap 500 mg, 24 tabl. (najtaniej, gdziepolek.pl)",Apteka,zł/opak.,2026-11-29,2026-11-30,0.0,0.0,100.0,gdziepolek.pl
-efferalgan,"Efferalgan 500 mg, 16 tabl. musujących (najtaniej, gdziepolek.pl)",Apteka,zł/opak.,2026-11-29,2026-11-30,0.0,0.0,100.0,gdziepolek.pl
-zentiva,"Paracetamol Zentiva 500 mg, 20 szt. (DOZ.pl)",Apteka,zł/opak.,2026-11-29,2026-11-30,0.0,0.0,100.0,doz.pl
+paracetamol-24,"Paracetamol 500 mg, 24 tabletki powlekane (najniższa cena)",Apteka,zł/opak.,2026-11-29,2026-11-30,0.0,0.0,100.0,apteki internetowe
+paracetamol-16,"Paracetamol 500 mg, 16 tabletek musujących (najniższa cena)",Apteka,zł/opak.,2026-11-29,2026-11-30,0.0,0.0,100.0,apteki internetowe
+paracetamol-20,"Paracetamol 500 mg, 20 tabletek zwykłych",Apteka,zł/opak.,2026-11-29,2026-11-30,0.0,0.0,100.0,apteki internetowe
 
 # Zmiana grup w % (średnia zmian % pozycji w grupie)
 grupa,pozycje,podrozalo,potanialo,bez_zmian,zmiana_proc

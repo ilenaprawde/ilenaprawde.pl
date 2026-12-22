@@ -6,13 +6,14 @@
 // Nowy kalkulator z sekcją: wpis w DEF + usuń z niego `pre`, wiersz w WARIANTY (prerender.js) i `tab` w PRZYKLADY. Test: node test_przyklady.js.
 'use strict';
 const SC = require('./strony_ceny.js');
+const fs = require('fs');
 const MAX = 8, WIDOCZNE = 4;   // najwyżej 8 razem; do 4 bez „Więcej”, przy większej liczbie widać 3 (żappsy: 4)
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const dpl = iso => iso.split('-').reverse().join('.');
 const pole = n => String(n).replace('.', ',');
 const dodaj = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 
-function wiersze(I, CD, dzis) {
+function wiersze(I, CD, dzis, LEKI = JSON.parse(fs.readFileSync(__dirname + '/dane/leki_przyklady.json', 'utf8'))) {
   const K = id => I.KALK.find(k => k.id === id), zl2 = x => I.zl(x);
   // cena z aktualnym odczytem albo null
   const cena = id => {
@@ -76,7 +77,18 @@ function wiersze(I, CD, dzis) {
   const gr = x => x < 0.995 ? `${Math.round(x * 100)} gr` : zl2(Math.round(x * 100) / 100), zap = (nazwa, kwTxt, op) => ZAP_DO >= dzis ? { nazwa, op, kwTxt, pod: '', do: ZAP_DO } : null;
   const hd = K('zappsy').in.find(x => x.id === 'p').v, zapZl = n => zap(`${n} żappsów`, 'ok. ' + gr(I.zappsZl(n)), [`dostaniesz je za zakupy za ${n / 4} zł`]);
 
+  // ---- N394 (decyzja Pawła 22.12.2026): leki tylko jako substancja, dawka, postać i liczba sztuk – bez nazw handlowych i bez nazwy apteki; dane/leki_przyklady.json ----
+  const lek = p => {
+    if (!(p.od > 0 && p.do > p.od && p.sztuk > 0)) return null;   // brak jednej z dwóch cen = całego wiersza nie ma
+    const wazna = dodaj(p.odczyt, SC.LIMIT_DNI('ręcznie')); if (wazna < dzis) return null;
+    const c = K('zamiennik'), n = I.num(c.in.find(x => x.id === 'n').v), co = `${p.sztuk} ${p.postac}`, zal = `${n} opakowania w roku`, S = p.substancja[0].toUpperCase() + p.substancja.slice(1);
+    const set = { m: pole(p.do.toFixed(2)), z: pole(p.od.toFixed(2)) };
+    return { nazwa: `${S} ${p.dawka}`, op: [co, `od ${zl2(p.od)} do ${zl2(p.do)}`, zal], pod: 'różnicy rocznie', do: wazna, odczyt: p.odczyt, kw: () => Math.abs(I.licz(c, set).r.sv),
+      zrl: `Ceny ze źródła, sprawdzone ręcznie · stan na ${dpl(p.odczyt)}`, w: { set, prz: `Przykład: ${p.substancja} ${p.dawka}, ${co}, ${zal} (apteki internetowe, ${dpl(p.odczyt)}).` } };
+  };
+
   return {
+    zamiennik: { W: LEKI.pary.map(lek), st: W => `Ceny z aptek internetowych, ${[...new Set(W.map(w => dpl(w.odczyt)))].join(' i ')}. W innych aptekach mogą być inne.` },
     zappsy: { h: 'Ile to zł: 100, 500, 1000 żappsów?', lnk: 'zobacz, ile to 100, 500 i 1000 żappsów ↓', op: 'Liczymy z hot doga: 1390 żappsów w aplikacji albo 6,99 zł w kasie.', wid: 4,
       W: [zap('1 zł', `ok. ${Math.round(1 / I.zappsZl(1))} żappsów`, ['tyle żappsów jest warta złotówka']), zapZl(100), zapZl(500), zapZl(1000), zap(`${hd} żappsów`, zl2(I.zappsZl(hd)), ['hot dog']), zap('Zakupy za 1 zł', 'ok. ' + gr(I.zappsZl(4)), ['4 żappsy'])],
       st: () => 'Źródło: subiektywnieofinansach.pl, 3.11.2026 (odczyt 29.11.2026). Żabka nie podaje stałego kursu.' },
@@ -102,7 +114,7 @@ function wiersze(I, CD, dzis) {
   };
 }
 
-const IDS = ['zappsy', 'farelka', 'urzadzenie', 'opakowanie', 'podzial-abonamentu'];
+const IDS = ['zappsy', 'farelka', 'urzadzenie', 'opakowanie', 'podzial-abonamentu', 'zamiennik'];
 // gotowa sekcja: { html, lnk } albo null (mniej niż 2 aktualne wiersze)
 function sekcja(D, I) {
   if (!D) return null;

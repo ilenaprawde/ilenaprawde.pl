@@ -288,17 +288,6 @@
    "krotko": "Jedno starsze urządzenie, cały rok."
   },
   {
-   "id": "zamiennik",
-   "porada": "Tańszy zamiennik leku – ta sama substancja",
-   "zl_rok": 76.4,
-   "grupa": null,
-   "kalkulator": "zamiennik",
-   "odcinek": 3,
-   "zalezy": "Zależy od tego, ile leków kupujesz.",
-   "przyklad": "Ibuprofen 200 mg, 50 tabletek, 2 opakowania w roku.",
-   "krotko": "2 opakowania leku w roku."
-  },
-  {
    "id": "smart",
    "porada": "Allegro Smart! zamiast płacenia za każdą paczkę",
    "zl_rok": 71.5,
@@ -341,6 +330,17 @@
    "zalezy": "Zależy od liczby żarówek – tyle daje każda.",
    "przyklad": "1 żarówka 8,5 W zamiast 60 W, 3 godziny dziennie.",
    "krotko": "1 żarówka, 3 godziny dziennie."
+  },
+  {
+   "id": "zamiennik",
+   "porada": "Tańszy zamiennik leku – ta sama substancja",
+   "zl_rok": 50.6,
+   "grupa": null,
+   "kalkulator": "zamiennik",
+   "odcinek": 3,
+   "zalezy": "Zależy od tego, ile leków kupujesz.",
+   "przyklad": "Ibuprofen 200 mg, 50 tabletek, 2 opakowania w roku.",
+   "krotko": "2 opakowania leku w roku."
   },
   {
    "id": "zappsy",

@@ -21,6 +21,11 @@ const ile = D => D.W.filter(Boolean).length, nazwy = D => D.W.filter(Boolean).ma
   const sp = n => ile(swieze(p => { p('spotify-family').ostatni_ok = plus(-n); })['podzial-abonamentu']);
   wym(sp(9) === 4 && sp(10) === 0, 'cena cotygodniowa: 9 dni – jest, 10 dni – znika');
   const Z = d => ile(IP.wiersze(I, CD, d).zappsy); wym(Z('2027-01-13') > 0 && Z('2027-01-14') === 0, 'odczyt ręczny żappsów (29.11.2026): 45 dni – jest, 46 – znika');
+  { // N394: leki – odczyt ręczny 45 dni od daty w danych, brak jednej ceny = całego wiersza nie ma, para zgodna w 4 cechach, bez nazw handlowych (test_leki.js)
+    const LK = JSON.parse(fs.readFileSync('dane/leki_przyklady.json', 'utf8')), po = (n, f) => { const L = JSON.parse(JSON.stringify(LK)); L.pary.forEach(p => { p.odczyt = plus(-n); }); if (f) f(L.pary); return ile(IP.wiersze(I, CD, dzis, L).zamiennik); };
+    wym(po(0) === LK.pary.length && po(45) === LK.pary.length && po(46) === 0, 'leki: 45 dni – są, 46 – znikają');
+    wym(po(0, P => { delete P[1].od; }) === LK.pary.length - 1 && po(0, P => { P[1].do = P[1].od; }) === LK.pary.length - 1, 'leki: brak jednej z dwóch cen – wiersz znika');
+    wym(new Set(LK.pary.map(p => [p.substancja, p.dawka, p.postac, p.sztuk].join())).size === LK.pary.length, 'leki: każda para inna'); }
   wym(ile(swieze((p, d) => { d.pozycje = d.pozycje.filter(x => x.id !== 'pieluchy-huggies'); }).opakowanie) === 3, 'produkt wycofany bez zamiennika – wiersz znika');
   const zam = swieze(p => { p('bryza-proszek').nazwa = 'Proszek do prania koloru 60 prań VIZIR 3,3 kg (Frisco.pl)'; p('bryza-proszek').opak = { ilosc: 3.3, j: 'kg' }; }).opakowanie.W[0];
   wym(zam && zam.w.p.b.includes('Vizir') && !/Bryza/.test(JSON.stringify(zam)), 'zamiennik tego samego rodzaju – nowa nazwa i ilość');

@@ -1,0 +1,9 @@
+{
+ "_info": "N394: „Inne przykłady” w kalkulatorze zamiennik. Tylko substancja, dawka, postać i liczba sztuk – NIGDY nazwy handlowe (które produkty to są: fabryka plan/PRZYKLADY_KALKULATORY.md). Para = ta sama substancja, dawka, postać i liczba sztuk, obie ceny z tej samej apteki i dnia. Odczyt ręczny: wiersz znika sam po 45 dniach od daty odczytu. Pierwsza para = wartości domyślne pól w dane.js.",
+ "pary": [
+  {"substancja": "ibuprofen", "dawka": "200 mg", "postac": "tabletek powlekanych", "sztuk": 50, "od": 9.19, "do": 34.49, "odczyt": "2026-12-22"},
+  {"substancja": "paracetamol", "dawka": "500 mg", "postac": "tabletek powlekanych", "sztuk": 50, "od": 11.59, "do": 24.99, "odczyt": "2026-12-22"},
+  {"substancja": "ibuprofen", "dawka": "400 mg", "postac": "tabletki powlekane", "sztuk": 24, "od": 8.99, "do": 21.69, "odczyt": "2026-12-22"},
+  {"substancja": "ibuprofen", "dawka": "400 mg", "postac": "kapsułek miękkich", "sztuk": 20, "od": 7.49, "do": 19.49, "odczyt": "2026-12-22"}
+ ]
+}

@@ -1624,3 +1624,6 @@ mark,.tresc mark{background:linear-gradient(transparent 68%,#FFE04A 68%);color:i
 @media(min-width:900px){.inne .l{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.inne .l details{grid-column:1/-1}}
 @media(hover:hover){.inne button.w:hover u{text-decoration-thickness:2px}}
 .dorank[hidden],.zfilmu[hidden]{display:none!important}
+
+/* ---------- N394: notatka przy kalkulatorach leków (NOTA_LEKI w strony_info.js) ---------- */
+.nota-l{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;font-size:14px;line-height:1.45;color:var(--mut)}.nota-l svg{flex:none;width:18px;height:18px;margin-top:1px}

@@ -16,7 +16,7 @@ Ceny w kalkulatorach w większości sprawdza automat u źródła (sklepy interne
 - [Prąd](https://ilenaprawde.pl/kategoria/prad/): Ile kosztuje prąd dla czajnika, lodówki czy telewizora – w zł. (14 kalkulatorów)
 - [Ogrzewanie i dom](https://ilenaprawde.pl/kategoria/ogrzewanie-i-dom/): Ile kosztuje ogrzewanie i ile da się na nim oszczędzić. (7 kalkulatorów)
 - [Zakupy i jedzenie](https://ilenaprawde.pl/kategoria/zakupy-i-jedzenie/): Czy promocja naprawdę się opłaca i gdzie przepłacasz. (13 kalkulatorów)
-- [Apteka](https://ilenaprawde.pl/kategoria/apteka/): Ile płacisz za tabletkę i ile zostaje przy zamienniku. (2 kalkulatory)
+- [Apteka](https://ilenaprawde.pl/kategoria/apteka/): Ile kosztuje jedna tabletka i jaka jest różnica w cenie przy tej samej substancji. (2 kalkulatory)
 - [Abonamenty i serwisy](https://ilenaprawde.pl/kategoria/abonamenty-i-serwisy/): Ile naprawdę płacisz za serwisy, telefon i karnety. (7 kalkulatorów)
 - [Paczki i dostawy](https://ilenaprawde.pl/kategoria/paczki-i-dostawy/): Jak taniej wysłać paczkę i zamówić z dostawą. (3 kalkulatory)
 - [Auto i podróże](https://ilenaprawde.pl/kategoria/auto-i-podroze/): Ile kosztuje paliwo, auto i podróż. (10 kalkulatorów)

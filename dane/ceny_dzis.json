@@ -69,17 +69,17 @@
    "rodzaj": "sklep"
   },
   {
-   "sklep": "gemini",
-   "nazwa": "Gemini",
-   "url": "https://gemini.pl",
+   "sklep": "apteka-g",
+   "nazwa": "apteka internetowa",
+   "url": null,
    "produkty": 30,
    "od": "2026-12-18",
    "rodzaj": "apteka"
   },
   {
-   "sklep": "wapteka",
-   "nazwa": "Wapteka.pl",
-   "url": "https://www.wapteka.pl",
+   "sklep": "apteka-w",
+   "nazwa": "apteka internetowa",
+   "url": null,
    "produkty": 30,
    "od": "2026-12-18",
    "rodzaj": "apteka"
@@ -5120,14 +5120,14 @@
    "bledy": 0
   },
   {
-   "id": "zentiva",
-   "nazwa": "Paracetamol Zentiva 500 mg, 20 szt. (DOZ.pl)",
-   "krotko": "Paracetamol Zentiva",
+   "id": "paracetamol-20",
+   "nazwa": "Paracetamol 500 mg, 20 tabletek zwykłych",
+   "krotko": "Paracetamol zwykły",
    "r": "m",
    "ik": "pill",
    "grupa": "Apteka",
    "j": "zł/opak.",
-   "zrodlo": "doz.pl",
+   "zrodlo": "apteki internetowe",
    "kalk": "lek-dawka",
    "pole": "ac",
    "link": "lek-dawka",
@@ -5135,7 +5135,7 @@
     "za": "opakowanie"
    },
    "co": "co tydzień (poniedziałek)",
-   "url": "https://www.doz.pl/apteka/p165072-Paracetamol_Zentiva_500_mg_tabletki_20_szt.",
+   "url": null,
    "odczyty": [
     [
      "2026-11-29",
@@ -5159,14 +5159,14 @@
    "bledy": 0
   },
   {
-   "id": "apap",
-   "nazwa": "Apap 500 mg, 24 tabl. (najtaniej, gdziepolek.pl)",
-   "krotko": "Apap",
+   "id": "paracetamol-24",
+   "nazwa": "Paracetamol 500 mg, 24 tabletki powlekane (najniższa cena)",
+   "krotko": "Paracetamol powlekany",
    "r": "m",
    "ik": "pill",
    "grupa": "Apteka",
    "j": "zł/opak.",
-   "zrodlo": "gdziepolek.pl",
+   "zrodlo": "apteki internetowe",
    "kalk": "lek-dawka",
    "pole": "bc",
    "link": "lek-dawka",
@@ -5174,7 +5174,7 @@
     "za": "opakowanie"
    },
    "co": "ręcznie",
-   "url": "https://www.gdziepolek.pl/produkty/5684/apap-tabletki-powlekane/apteki",
+   "url": null,
    "odczyty": [
     [
      "2026-11-29",
@@ -5190,14 +5190,14 @@
    "bledy": 0
   },
   {
-   "id": "efferalgan",
-   "nazwa": "Efferalgan 500 mg, 16 tabl. musujących (najtaniej, gdziepolek.pl)",
-   "krotko": "Efferalgan",
+   "id": "paracetamol-16",
+   "nazwa": "Paracetamol 500 mg, 16 tabletek musujących (najniższa cena)",
+   "krotko": "Paracetamol musujący",
    "r": "m",
    "ik": "pill",
    "grupa": "Apteka",
    "j": "zł/opak.",
-   "zrodlo": "gdziepolek.pl",
+   "zrodlo": "apteki internetowe",
    "kalk": "lek-dawka",
    "pole": "cc",
    "link": "lek-dawka",
@@ -5205,7 +5205,7 @@
     "za": "opakowanie"
    },
    "co": "ręcznie",
-   "url": "https://www.gdziepolek.pl/produkty/26254/efferalgan-tabletki-musujace/apteki",
+   "url": null,
    "odczyty": [
     [
      "2026-11-29",
