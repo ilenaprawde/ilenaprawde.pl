@@ -1204,7 +1204,7 @@ html:not(.js) .ix-b{cursor:default}
 .we-siec a{font-weight:700}
 .we-mst{text-align:left;margin:6px 0 0;font-size:16px}
 .we-mst summary{font-size:16px;padding:0}
-.we-przerwa{border-left:4px solid var(--akc)}
+.we-przerwa{margin:4px auto 12px}.we-przerwa a{font-weight:600}
 /* N343: „Szukaj ceny” na /ceny/ i /ceny/<dział>/ (pole jak „Czego szukasz?”) */
 .czs-n{margin:0 0 8px;font-size:16px;color:var(--mut)}
 .czs-l{list-style:none;margin:0;padding:0}
