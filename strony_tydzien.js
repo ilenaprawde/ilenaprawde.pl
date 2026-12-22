@@ -49,13 +49,12 @@ const NOWE_T = 'Nowe propozycje dochodzą codziennie, karta znika po swoim dniu.
 function stronaWoj(s, D, h0) {
   const h = Object.assign({}, h0, { swieta: false, sc: SC, dzis: D.dzis });
   const { esc, ikona } = h, n = wojNazwa(s), L = D.karty.filter(k => k.woj === s);
-  const naj = L.length ? Math.min(...L.map(k => k.kw)) : null;
   return `<section class="card rk-glowa">${h.okruszki}${SW.zakladki('tydzien', h.baza)}
 <h1>Co taniej w tygodniu w ${esc(wMiejscowniku(n))}?</h1>
-<p class="pyt we-d">${L.length ? `Od poniedziałku do piątku: ${L.length} ${SW.odmPom(L.length)} ${naj === 0 ? 'za darmo, ' : ''}w promocji albo niedrogo – kręgle, gokarty, kino, wydarzenia.` : 'Od poniedziałku do piątku – jeszcze bez sprawdzonych propozycji.'}</p>
-${przerwaHtml(D, s, h)}${SW.wyborWoj(D, h.baza, s, esc, SC + '/')}${SW.wyborMiasta(L, esc)}${SW.filtrDni(L, 'tydzien')}${SW.filtry(L)}</section>
+<p class="pyt we-d">${L.length ? `${L.length} ${SW.odmPom(L.length)} od poniedziałku do piątku.` : 'Od poniedziałku do piątku – jeszcze bez sprawdzonych propozycji.'}</p>
+${przerwaHtml(D, s, h)}<div class="we-sel">${SW.wyborWoj(D, h.baza, s, esc, SC + '/')}${SW.wyborMiasta(L, esc, s)}</div>${SW.filtrDni(L, 'tydzien')}${SW.filtry(L)}${SW.INFO}</section>
 ${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista">${SW.listaKart(L, h)}</div>
-<section class="card" id="we-0f" hidden><p class="pyt">Brak propozycji w tym filtrze – wybierz inny dzień albo „Wszystkie dni”.</p></section>`
+${SW.PUSTO}`
     : `<section class="card"><p class="pyt">Na najbliższe dni powszednie nie mamy jeszcze sprawdzonych propozycji w ${esc(wMiejscowniku(n))}. Wolimy pokazać dwie dobre niż pięć przypadkowych. Zajrzyj też do zakładki <a href="${h.baza}/weekend/${s}/">Na weekend</a>.</p></section>`}
 <section class="card" id="we-past" hidden><p class="pyt">Te propozycje już minęły. Nowe dochodzą codziennie.</p></section>
 ${SW.zglosMiejsce(s, h).replace('Znasz darmowe albo tanie miejsce na weekend?', 'Znasz darmowe albo tanie miejsce?')}

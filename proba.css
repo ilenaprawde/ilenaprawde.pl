@@ -1554,3 +1554,31 @@ mark,.tresc mark{background:linear-gradient(transparent 68%,#FFE04A 68%);color:i
 @media(min-width:960px){.dzh+.kt-grid>.kt:nth-child(-n+3):not(.dzk:not(:last-child) *),h2+.kt-grid>.kt:nth-child(-n+3){border-top-color:transparent}}
 .col .card.card.moje{padding:var(--cy) var(--cx);background:var(--karta);border:0;border-radius:var(--r)}
 @media(min-width:640px) and (max-width:959px){h2+.kt-grid>.kt:nth-child(2){border-top-color:transparent}}
+/* =====================================================================================================================
+   N388 (22.12.2026): „Na weekend” i „W tygodniu” przy 20–40 kartach – niskie filtry: województwo i „Miasto lub gmina” obok siebie,
+   dni i rodzaj po jednym rzędzie (telefon: przewijane w bok), węższe odstępy, „Pokaż więcej” po 12 kartach.
+   ===================================================================================================================== */
+.we-sel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px;margin:6px 0 0}
+.we-sel .we-wf{display:block;margin:0;min-width:0}
+.we-sel .we-wf:only-child{grid-column:1/-1}
+.we-sel .we-wf label{display:block;font-size:14px;line-height:1.3;margin:0 0 2px}
+.we-sel .we-wf select{width:100%;padding:6px 4px 6px 8px;text-overflow:ellipsis}
+.okpage .we-dni,.okpage .we-rz{margin-top:6px;padding-bottom:0;scrollbar-width:none}
+.we-dni::-webkit-scrollbar,.we-rz::-webkit-scrollbar{display:none}
+.we-f button i{font-style:normal;font-weight:500}
+.ok-sort button.we-zero{--bk:var(--mut);opacity:.75}
+.we-inf[hidden],.we-wiec[hidden]{display:none}
+.we-inf{margin:8px 0 0}
+.we-wiec{margin:14px 0}
+#we-0f .cta{margin-left:0}
+.wepage .rk-glowa .we-d{margin:4px 0 0}
+.we-k:focus{outline:none}
+@media(max-width:719px){
+ .okpage .we-rz{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ .we-rz button{flex:none;white-space:nowrap}
+ .wepage .rk-glowa{padding-bottom:10px}
+ .wepage .rk-glowa .we-tab{margin-bottom:10px}
+ .wepage .rk-glowa h1{margin-bottom:0}
+ .col .we-sh.we-sh{margin:0 0 8px;padding-top:8px;padding-bottom:8px}
+}
+@media(min-width:720px){.we-sel{grid-template-columns:260px 300px}.okpage .we-dni,.okpage .we-rz{margin-top:10px}}

@@ -253,7 +253,18 @@
     "Długołęka",
     "Oleśnica",
     "Oława"
-   ]
+   ],
+   "a": {
+    "Wrocław": [
+     "Wrocław",
+     "Kąty Wrocławskie",
+     "Siechnice",
+     "Kobierzyce",
+     "Długołęka",
+     "Oleśnica",
+     "Oława"
+    ]
+   }
   },
   "kujawsko-pomorskie": {
    "m": [
@@ -289,20 +300,44 @@
     "Pabianice",
     "Tomaszów Mazowiecki",
     "Bełchatów",
-    "Zgierz"
+    "Zgierz",
+    "Tum",
+    "Ksawerów",
+    "Skierniewice",
+    "Radomsko",
+    "Kutno",
+    "Sieradz",
+    "Łowicz",
+    "Uniejów"
    ],
    "g": [
     "Aleksandrów Łódzki",
     "Konstantynów Łódzki",
     "Ozorków",
     "Brzeziny"
-   ]
+   ],
+   "a": {
+    "Łódź": [
+     "Łódź",
+     "Aleksandrów Łódzki",
+     "Konstantynów Łódzki",
+     "Ozorków",
+     "Brzeziny"
+    ]
+   }
   },
   "malopolskie": {
    "m": [
     "Kraków",
     "Tarnów",
-    "Nowy Sącz"
+    "Nowy Sącz",
+    "Zakopane",
+    "Białka Tatrzańska",
+    "Bukowina Tatrzańska",
+    "Nowy Targ",
+    "Oświęcim",
+    "Chrzanów",
+    "Bochnia"
    ],
    "g": [
     "Wieliczka",
@@ -310,7 +345,17 @@
     "Skawina",
     "Zielonki",
     "Zabierzów"
-   ]
+   ],
+   "a": {
+    "Kraków": [
+     "Kraków",
+     "Wieliczka",
+     "Niepołomice",
+     "Skawina",
+     "Zielonki",
+     "Zabierzów"
+    ]
+   }
   },
   "mazowieckie": {
    "m": [
@@ -333,12 +378,31 @@
     "Józefów",
     "Grodzisk Mazowiecki",
     "Wołomin"
-   ]
+   ],
+   "a": {
+    "Warszawa": [
+     "Warszawa",
+     "Pruszków",
+     "Piaseczno",
+     "Legionowo",
+     "Otwock",
+     "Ząbki",
+     "Marki",
+     "Łomianki",
+     "Konstancin-Jeziorna",
+     "Raszyn",
+     "Józefów",
+     "Grodzisk Mazowiecki",
+     "Wołomin"
+    ]
+   }
   },
   "opolskie": {
    "m": [
     "Opole",
-    "Kędzierzyn-Koźle"
+    "Kędzierzyn-Koźle",
+    "Kąty Opolskie",
+    "Brzeg"
    ],
    "g": []
   },
@@ -347,7 +411,8 @@
     "Rzeszów",
     "Przemyśl",
     "Stalowa Wola",
-    "Mielec"
+    "Mielec",
+    "Krosno"
    ],
    "g": []
   },
@@ -355,22 +420,44 @@
    "m": [
     "Białystok",
     "Suwałki",
-    "Łomża"
+    "Łomża",
+    "Augustów",
+    "Hajnówka",
+    "Bielsk Podlaski",
+    "Zambrów"
    ],
    "g": [
     "Wasilków",
     "Choroszcz",
     "Supraśl",
     "Juchnowiec Kościelny",
-    "Zabłudów"
-   ]
+    "Zabłudów",
+    "Tykocin",
+    "Turośń Kościelna"
+   ],
+   "a": {
+    "Białystok": [
+     "Białystok",
+     "Wasilków",
+     "Choroszcz",
+     "Supraśl",
+     "Juchnowiec Kościelny",
+     "Zabłudów",
+     "Tykocin",
+     "Turośń Kościelna"
+    ]
+   }
   },
   "pomorskie": {
    "m": [
     "Gdańsk",
     "Gdynia",
     "Słupsk",
-    "Tczew"
+    "Tczew",
+    "Redzikowo",
+    "Starogard Gdański",
+    "Malbork",
+    "Gniew"
    ],
    "g": [
     "Sopot",
@@ -379,7 +466,19 @@
     "Pruszcz Gdański",
     "Żukowo",
     "Wejherowo"
-   ]
+   ],
+   "a": {
+    "Trójmiasto": [
+     "Gdańsk",
+     "Gdynia",
+     "Sopot",
+     "Rumia",
+     "Reda",
+     "Pruszcz Gdański",
+     "Żukowo",
+     "Wejherowo"
+    ]
+   }
   },
   "slaskie": {
    "m": [
@@ -404,7 +503,9 @@
     "Piekary Śląskie",
     "Będzin",
     "Racibórz",
-    "Lubliniec"
+    "Lubliniec",
+    "Cieszyn",
+    "Żywiec"
    ],
    "g": [
     "Mikołów",
@@ -412,12 +513,24 @@
     "Knurów",
     "Bieruń",
     "Pyskowice"
-   ]
+   ],
+   "a": {
+    "Katowice": [
+     "Katowice",
+     "Mikołów",
+     "Czeladź",
+     "Knurów",
+     "Bieruń",
+     "Pyskowice"
+    ]
+   }
   },
   "swietokrzyskie": {
    "m": [
     "Kielce",
-    "Ostrowiec Świętokrzyski"
+    "Ostrowiec Świętokrzyski",
+    "Wiślica",
+    "Starachowice"
    ],
    "g": []
   },
@@ -426,7 +539,10 @@
     "Olsztyn",
     "Elbląg",
     "Ełk",
-    "Giżycko"
+    "Giżycko",
+    "Lidzbark Warmiński",
+    "Szczytno",
+    "Mrągowo"
    ],
    "g": []
   },
@@ -438,7 +554,14 @@
     "Piła",
     "Ostrów Wielkopolski",
     "Gniezno",
-    "Leszno"
+    "Leszno",
+    "Kórnik",
+    "Lednogóra",
+    "Śrem",
+    "Krotoszyn",
+    "Września",
+    "Jarocin",
+    "Turek"
    ],
    "g": [
     "Swarzędz",
@@ -447,13 +570,27 @@
     "Tarnowo Podgórne",
     "Suchy Las",
     "Czerwonak"
-   ]
+   ],
+   "a": {
+    "Poznań": [
+     "Poznań",
+     "Swarzędz",
+     "Luboń",
+     "Komorniki",
+     "Tarnowo Podgórne",
+     "Suchy Las",
+     "Czerwonak"
+    ]
+   }
   },
   "zachodniopomorskie": {
    "m": [
     "Szczecin",
     "Koszalin",
-    "Stargard"
+    "Stargard",
+    "Gryfice",
+    "Szczecinek",
+    "Kołobrzeg"
    ],
    "g": []
   }
