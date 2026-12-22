@@ -903,7 +903,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
    ['/weekend/', 'Co taniej w ten weekend?', 'calendar', 'na weekend', 'weekend sobota niedziela co robić gdzie iść tanio za darmo darmowe wydarzenia z dziećmi basen muzeum lodowisko koncert kino teatr wolny wstęp'],   // N339
    ['/w-tygodniu/', 'Co taniej w tygodniu?', 'calendar', 'w tygodniu', 'w tygodniu dni powszednie poniedziałek wtorek środa czwartek piątek tani wtorek tańszy poniedziałek kręgle kręgielnia gokarty kino bilard tanio za darmo promocja happy hours'],   // N375
    ...SW.WOJ.map(([n, w]) => [`/w-tygodniu/${w}/`, `W tygodniu: ${n}`, 'map-pin', 'co taniej w tygodniu', `w tygodniu ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} poniedziałek wtorek środa czwartek piątek kręgle gokarty kino tanio promocja`]),
-   ...SW.WOJ.map(([n, w]) => [`/weekend/${w}/`, `Na weekend: ${n}`, 'map-pin', 'co taniej w weekend', `weekend ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} sobota niedziela co robić tanio za darmo z dziećmi basen muzeum lodowisko koncert wydarzenia`]),
+   ...SW.WOJ.map(([n, w]) => [`/weekend/${w}/`, `Na weekend: ${n}`, 'map-pin', 'co taniej w weekend', `weekend ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} sobota niedziela co robić tanio za darmo z dziećmi basen muzeum lodowisko koncert wydarzenia na ferie zajęcia w ferie`]),
    ...SC.DZIALY.filter(D => CENY.P.some(p => p.dz === D.id)).map(D => [`/ceny/${D.id}/`, D.st, D.ik, 'ceny dziś', `ceny ${D.nazwa} ${D.pyt} ${[...new Set(CENY.P.filter(p => p.dz === D.id).map(p => p.grupa))].join(' ')} cena dziś ile kosztuje podrożało potaniało`]),   // N330
    ['/tydzien/', 'Tygodnik: zmiany cen co niedzielę', 'calendar', 'co niedzielę', 'tygodnik niedziela tydzień zmiany cen'],
    ...RAPORTY.map(R => [SRP.adres(R), 'Raport: bilet miesięczny w miastach', 'bus', R.wydanie, `raport bilet miesięczny 30-dniowy komunikacja miejska ranking miast ${R.miasta.map(x => x.miasto).join(' ')} mzk mpk ztm dane dla mediów`]),   // N364
@@ -1006,11 +1006,15 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       const mies = SEZ && ((SEZ.sezony || {})[`${rr}-${mm}`] || (SEZ.sezony || {})[mm]);
       const okres = okresTeraz.find(o => o.trwa);
       // N245: miesiąc z „przed_okresem”: true wygrywa z trwającym okresem (np. „Na styczeń/luty” – kara za brak OC, ferie – w trakcie sezonu PIT)
-      const zr = (mies && mies.przed_okresem && Array.isArray(mies.kalkulatory) ? mies : null) || okres || (mies && Array.isArray(mies.kalkulatory) ? mies : null);
+      // N382: „paski” = pasek na zakres dni (pełne daty) – wygrywa z miesiącem, np. „Ferie i PIT” w drugiej połowie stycznia
+      const pas = ((SEZ && SEZ.paski) || []).find(x => x && x.od <= md && md <= x.do && Array.isArray(x.kalkulatory));
+      const zr = pas || (mies && mies.przed_okresem && Array.isArray(mies.kalkulatory) ? mies : null) || okres || (mies && Array.isArray(mies.kalkulatory) ? mies : null);
       // N373: wydanie specjalne („Na święta i Nowy Rok”) – przycisk codziennie do końca okresu, z krótką nazwą „Na święta”
       const weSw = (() => { try { const W = JSON.parse(fs.readFileSync('dane/weekend.json', 'utf8')).weekend; const d = process.env.SEZON_DZIS || dataPL(Date.now()); return !!(W && W.swieta && W.nd >= d); } catch (e) { return false; } })();
-      const weNazwa = weSw ? 'Na święta' : 'Na weekend';
-      const weDzien = weSw || (() => { const wd = new Date((process.env.SEZON_DZIS || dataPL(Date.now())) + 'T12:00:00Z').getUTCDay(); return wd === 0 || wd >= 4; })();   // N339
+      // N382: od publikacji I tury do końca III tury ferii (dane/ferie.json) – ten sam przycisk codziennie, nazwa „Ferie i weekend”
+      const weFe = !weSw && (() => { try { const d = process.env.SEZON_DZIS || dataPL(Date.now()), T = JSON.parse(fs.readFileSync('dane/ferie.json', 'utf8')).terminy || []; return T.some(t => t.pub <= d && d <= t.do); } catch (e) { return false; } })();
+      const weNazwa = weSw ? 'Na święta' : weFe ? 'Ferie i weekend' : 'Na weekend';
+      const weDzien = weSw || weFe || (() => { const wd = new Date((process.env.SEZON_DZIS || dataPL(Date.now())) + 'T12:00:00Z').getUTCDay(); return wd === 0 || wd >= 4; })();   // N339
       // N375: pon.–śr. (poza weekendem i wydaniem specjalnym) przycisk „W tygodniu”, tylko gdy są karty z dniem od dziś
       const wtDzien = !weDzien && (() => { try { const d = process.env.SEZON_DZIS || dataPL(Date.now()), wd = new Date(d + 'T12:00:00Z').getUTCDay(); if (wd < 1 || wd > 3) return false; const T = JSON.parse(fs.readFileSync('dane/w_tygodniu.json', 'utf8')); return (T.karty || []).some(k => k && !k.ukryta && (k.dni || []).some(x => x && x.d >= d)); } catch (e) { return false; } })();
       if (!zr && wtDzien) return `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}Teraz</h2><div class="sz-g"><a class="sz-c dz-abonamenty" href="${BAZA}/w-tygodniu/">${N214.ikona('calendar', 'tik')}<span>W tygodniu</span></a></div></section>`;
@@ -1505,16 +1509,16 @@ ${analityka}
     const h = { esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL };   // N370: formularz „Znasz miejsce na weekend?” → Worker /zgloszenie
     fs.mkdirSync('weekend/przypomnij', { recursive: true });
     const teraz = dzisB.replace(/-/g, '') + 'T050000Z', zost = new Set();
-    D.karty.forEach(k => { const f = `weekend/przypomnij/${k.id}.ics`, t = SW.ics(k, teraz); zost.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
+    SW.wszystkieKarty(D).forEach(k => { const f = `weekend/przypomnij/${k.id}.ics`, t = SW.ics(k, teraz); zost.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
     fs.readdirSync('weekend/przypomnij').forEach(n => { const f = 'weekend/przypomnij/' + n; if (!zost.has(f)) fs.rmSync(f); });
-    const strona = (plik, tytul, opis, okr, tresc, L) => zapisz(cel(plik), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: ldOkr(okr, ORIGIN + '/' + plik.replace(/index\.html$/, ''), bezSuf(tytul), opis) })) + `
+    const strona = (plik, tytul, opis, okr, tresc, L, sw) => zapisz(cel(plik), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: ldOkr(okr, ORIGIN + '/' + plik.replace(/index\.html$/, ''), bezSuf(tytul), opis) })) + `
 <body class="dz-abonamenty rkpage okpage wepage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Na', 'weekend'], baza: BAZA, menu: 'oka' })}
 <main class="col nad">
 ${tresc}
 ${stopkaN}
 </main>
-<script>window.ILE_WEEKEND=${JSON.stringify(SW.daneObrazka(L, !!(D.weekend && D.weekend.swieta))).replace(/</g, '\\u003c')};${SW.JS}</script>
+<script>window.ILE_WEEKEND=${JSON.stringify(SW.daneObrazka(L, !!sw)).replace(/</g, '\\u003c')};${SW.JS}</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
 ${analityka}
@@ -1525,9 +1529,9 @@ ${analityka}
     strona('weekend/index.html', 'Co taniej w ten weekend? Pomysły | Ile Naprawdę', opisW.slice(0, 155), [['Okazje', '/okazje/'], ['Na weekend', '/weekend/']],
       SW.stronaWybor(D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['Na weekend']], BAZA) }, h)), []);
     SW.WOJ.forEach(([n, s]) => {
-      const S = SW.seoWoj(s, D), L = D.karty.filter(k => k.woj === s);
+      const S = SW.seoWoj(s, D), V = SW.widok(s, D), L = V.karty;   // N382: ferie województwa = wydanie „Na ferie”
       strona(`weekend/${s}/index.html`, S.t, S.d, [['Okazje', '/okazje/'], ['Na weekend', '/weekend/'], [n, `/weekend/${s}/`]],
-        SW.stronaWoj(s, D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['Na weekend', '/weekend/'], [n]], BAZA) }, h)), L);
+        SW.stronaWoj(s, D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['Na weekend', '/weekend/'], [n]], BAZA) }, h)), L, V.weekend && V.weekend.swieta);
     });
   }
   // ---- N375: „W tygodniu” – /w-tygodniu/ (wybór województwa) i /w-tygodniu/<woj>/ (16 stron); trzecia zakładka obok „Okazje” i „Na weekend”

@@ -17,7 +17,8 @@ const SC = '/w-tygodniu';
 function wczytaj(fs, dzis, log = () => {}) {
   let D = null;
   try { D = JSON.parse(fs.readFileSync(PLIK, 'utf8')); } catch (e) { D = null; }
-  const pusto = { okres: null, wydanie: null, karty: [], przerwa: null };
+  const ferie = SW.wczytajFerie(fs, dzis);   // N382: linijka z linkiem do wydania „Na ferie” województwa
+  const pusto = { okres: null, wydanie: null, karty: [], przerwa: null, ferie, dzis };
   if (!D) return pusto;
   const ok = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
   const okres = D.okres && ok(D.okres.od) && ok(D.okres.do) ? D.okres : null;
@@ -28,12 +29,15 @@ function wczytaj(fs, dzis, log = () => {}) {
     return true;
   }).map(k => Object.assign({}, k, { dni: k.dni.filter(d => d.d >= dzis).sort((a, b) => a.d < b.d ? -1 : 1) })).filter(k => k.dni.length);
   const przerwa = D.przerwa && ok(D.przerwa.od) && ok(D.przerwa.do) && D.przerwa.do >= dzis && (!ok(D.przerwa.pub) || D.przerwa.pub <= dzis) ? D.przerwa : null;
-  return { okres, wydanie: D.wydanie || null, karty, przerwa, dzis };
+  return { okres, wydanie: D.wydanie || null, karty, przerwa, dzis, ferie };
 }
 
 // N377: „Na święta i Nowy Rok” (od publikacji 24.12 do 6.01) – mała linijka z linkiem do wydania; karty dni powszednich zostają tutaj
 function przerwaHtml(D, s, h) {
-  const p = D.przerwa;
+  const p = D.przerwa || (() => {   // N382: „Na ferie” – tylko na stronie województwa, które ma już karty na ferie
+    const t = s && SW.terminFerii(s, D);
+    return t && t.pub <= D.dzis && D.ferie.karty.some(k => k.woj === s) ? t : null;
+  })();
   if (!p) return '';
   const n = h.esc(p.nazwa || 'Na święta i Nowy Rok'), ikona = h.ikona;
   return `<p class="pyt we-przerwa">${ikona('calendar', 'tik m')}<a href="${h.baza}/weekend/${s ? s + '/' : ''}">${n}</a>: propozycje na każdy dzień ${dataSl(p.od)} – ${dataSl(p.do)}.</p>`;

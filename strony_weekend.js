@@ -14,6 +14,10 @@
 // wszystkie dni); zakładka „W tygodniu” (strony_tydzien.js): Dziś · Jutro · najbliższe dni powszednie (domyślnie Dziś, w weekend najbliższy poniedziałek).
 // Filtry dni działają razem z miastem i rodzajem; wybór dnia NIE jest zapisywany. Sieci (pole `siec`): w województwie pierwszy lokal widać od razu,
 // pozostałe po wyborze miasta albo kliknięciu „także w: …” (sieć nie zalewa listy). Karta stała „co tydzień” (`tyg`) – najbliższa data + „co tydzień”.
+// N382 (decyzja właściciela 22.12.2026): wydanie „Na ferie” – dane/ferie.json (fabryka: silnik/ferie.py): terminy ferii 16 województw (MEN) i karty.
+// Województwo w czasie swoich ferii (od czwartkowej publikacji) ma widok jak wydanie świąteczne – karty na każdy dzień, filtr dni; pozostałe zwykły
+// weekend. Widok województwa zawsze przez widok(woj, D). Weekend tuż przed feriami i ferie razem; to samo miejsce = jedna karta. Na każdej stronie
+// województwa do końca jego ferii jedna linijka „Ferie w podlaskim: 18–31 stycznia 2027”.
 'use strict';
 
 const WOJ = [['dolnośląskie', 'dolnoslaskie'], ['kujawsko-pomorskie', 'kujawsko-pomorskie'], ['lubelskie', 'lubelskie'], ['lubuskie', 'lubuskie'],
@@ -92,14 +96,50 @@ function blKarty(k) {
 function wczytaj(fs, dzis, log = () => {}) {
   let D = null;
   try { D = JSON.parse(fs.readFileSync('dane/weekend.json', 'utf8')); } catch (e) { D = null; }
-  const pusto = { weekend: null, wydanie: null, karty: [], stale: {} };
+  const ferie = wczytajFerie(fs, dzis, log);
+  const pusto = { weekend: null, wydanie: null, karty: [], stale: {}, ferie, dzis };
   if (!D) return pusto;
   const w = D.weekend && /^\d{4}-\d{2}-\d{2}$/.test(D.weekend.sob || '') && /^\d{4}-\d{2}-\d{2}$/.test(D.weekend.nd || '') ? D.weekend : null;
   const aktualny = w && w.nd >= dzis;
   const karty = aktualny ? (D.karty || []).filter(k => { if (k && k.ukryta) return false; const bl = blKarty(k); if (bl.length) log(`UWAGA: dane/weekend.json – karta ${k && k.id} pominięta (${bl.join(', ')})`); return !bl.length && k.dni.some(d => d.d >= dzis); }) : [];
   const stale = {};
   Object.entries(D.stale || {}).forEach(([s, l]) => { if (WOJ.some(x => x[1] === s) && Array.isArray(l)) stale[s] = l.filter(x => x && x.t && x.url && /^https?:/.test(x.url) && typeof x.kw === 'number').slice(0, 3); });
-  return { weekend: aktualny ? w : null, wydanie: aktualny ? D.wydanie : null, karty, stale };
+  return { weekend: aktualny ? w : null, wydanie: aktualny ? D.wydanie : null, karty, stale, ferie, dzis };
+}
+// N382: dane/ferie.json → {terminy, karty, zrodlo}; błędna karta pominięta, brak pliku = bez ferii (budowa nie pada)
+function wczytajFerie(fs, dzis, log = () => {}) {
+  let F = null;
+  try { F = JSON.parse(fs.readFileSync('dane/ferie.json', 'utf8')); } catch (e) { F = null; }
+  const dt = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
+  const terminy = ((F && F.terminy) || []).filter(t => t && dt(t.od) && dt(t.do) && dt(t.pub) && Array.isArray(t.woj) && t.do >= dzis);
+  const karty = ((F && F.karty) || []).filter(k => { if (!k || k.ukryta) return false; const bl = blKarty(k); if (bl.length) log(`UWAGA: dane/ferie.json – karta ${k.id} pominięta (${bl.join(', ')})`); return !bl.length && k.dni.some(d => d.d >= dzis); });
+  return { terminy, karty, zrodlo: (F && F.zrodlo) || null };
+}
+const terminFerii = (s, D) => ((D.ferie && D.ferie.terminy) || []).find(t => t.woj.includes(s)) || null;
+// N382: co widać na stronie województwa – zwykły weekend / wydanie świąteczne / „Na ferie” (od publikacji do końca ferii tego województwa)
+function widok(s, D) {
+  const L = D.karty.filter(k => k.woj === s), t = terminFerii(s, D);
+  const zwykly = { weekend: D.weekend, karty: L, ferie: null, termin: t };
+  if (!t || t.pub > D.dzis || (D.weekend && D.weekend.swieta)) return zwykly;
+  const F = D.ferie.karty.filter(k => k.woj === s);
+  if (t.od > D.dzis && !F.length) return zwykly;
+  const baza = id => id.replace(/-ferie$/, ''), karty = F.map(k => Object.assign({}, k, { dni: k.dni.slice() }));
+  L.forEach(k => {   // to samo miejsce w weekend przed feriami i w ferie = jedna karta z dniami z obu
+    const f = karty.find(x => baza(x.id) === baza(k.id) || (x.url === k.url && x.kw === k.kw && x.t === k.t));
+    if (!f) { karty.push(k); return; }
+    k.dni.forEach(d => { if (!f.dni.some(x => x.d === d.d)) f.dni.push(d); });
+    f.dni.sort((a, b) => a.d < b.d ? -1 : 1);
+  });
+  karty.sort((a, b) => sekK(a) - sekK(b) || (b.proc || 0) - (a.proc || 0));
+  return { weekend: { sob: L.length && D.weekend && D.weekend.sob < t.od ? D.weekend.sob : t.od, nd: t.do, swieta: true, nazwa: t.nazwa || 'Na ferie' }, karty, ferie: t, termin: t };
+}
+const wszystkieKarty = D => [].concat(...WOJ.map(([, s]) => widok(s, D).karty));
+const zakresFerii = t => zakresWeekendu({ sob: t.od, nd: t.do });
+// jedna linijka z terminem ferii województwa (MEN) – do końca jego ferii
+function linijkaFerii(s, D, h) {
+  const t = terminFerii(s, D), z = (D.ferie || {}).zrodlo;
+  if (!t) return '';
+  return `<p class="pyt we-ferie">${h.ikona('calendar', 'tik m')}Ferie w ${h.esc(wMiejscowniku(wojNazwa(s)))}: ${zakresFerii(t)} ${t.do.slice(0, 4)}${z && z.url ? ` (<a href="${h.esc(z.url)}" target="_blank" rel="noopener">MEN</a>, sprawdzone ${dataKr(z.data)})` : ''}.</p>`;
 }
 
 // ---------- HTML ----------
@@ -211,7 +251,8 @@ function listaKart(L, h0) {
 }
 
 // strona /weekend/<woj>/ – treść <main>
-function stronaWoj(s, D, h0) {
+function stronaWoj(s, D0, h0) {
+  const V = widok(s, D0), D = Object.assign({}, D0, { weekend: V.weekend, karty: V.karty });   // N382
   const h = Object.assign({}, h0, { swieta: !!(D.weekend && D.weekend.swieta) });
   const { esc, ikona } = h, n = wojNazwa(s), L = D.karty.filter(k => k.woj === s);
   const stale = (D.stale[s] || []);
@@ -219,28 +260,42 @@ function stronaWoj(s, D, h0) {
   return `<section class="card rk-glowa">${h.okruszki}${zakladki('weekend', h.baza)}
 <h1>${sw ? `Co taniej ${esc(okresW(D.weekend))} w ${esc(wMiejscowniku(n))}?` : `Co taniej w ten weekend w ${esc(wMiejscowniku(n))}?`}</h1>
 <p class="pyt we-d">${D.weekend ? `${sw ? esc(zakresWeekendu(D.weekend)) : `Weekend ${esc(zakresWeekendu(D.weekend))}`}: ${L.length ? `${L.length} ${odmPom(L.length)} za darmo, w promocji albo niedrogo` : 'jeszcze bez sprawdzonych propozycji'}.` : 'Nowe propozycje w każdy czwartek.'}</p>
-${wyborWoj(D, h.baza, s, esc)}${wyborMiasta(L, esc)}${filtrDni(L, sw ? 'swieta' : 'weekend')}${filtry(L)}</section>
+${linijkaFerii(s, D0, h)}${wyborWoj(Object.assign({}, D0, { karty: wszystkieKarty(D0) }), h.baza, s, esc)}${wyborMiasta(L, esc)}${filtrDni(L, sw ? 'swieta' : 'weekend')}${filtry(L)}</section>
 ${wyroznione(s, D, h)}${L.length ? `<div id="we-lista">${listaKart(L, h)}</div>
 <section class="card" id="we-0f" hidden><p class="pyt">Brak propozycji w tym filtrze – wybierz „Wszystkie”.</p></section>`
-    : `<section class="card"><p class="pyt">${sw ? 'Na ten okres' : 'W tym tygodniu'} nie mamy jeszcze sprawdzonych propozycji w ${esc(wMiejscowniku(n))}. Wolimy pokazać dwie dobre niż pięć przypadkowych.</p></section>`}
+    : `<section class="card"><p class="pyt">${V.ferie ? 'Na ferie' : sw ? 'Na ten okres' : 'W tym tygodniu'} nie mamy jeszcze sprawdzonych propozycji w ${esc(wMiejscowniku(n))}. Wolimy pokazać dwie dobre niż pięć przypadkowych.${V.ferie ? ` Zajrzyj też do zakładki <a href="${h.baza}/w-tygodniu/${s}/">W tygodniu</a>.` : ''}</p></section>`}
 <section class="card" id="we-past" hidden><p class="pyt">${sw ? 'Te propozycje już minęły.' : 'Ten weekend już minął.'} Nowe propozycje w czwartek.</p></section>
 ${!L.length && stale.length ? `<section class="card" aria-labelledby="hst"><h2 id="hst">Stałe niedrogie miejsca w ${esc(wMiejscowniku(n))}</h2><ul class="we-st">${stale.map(x => `<li><b>${x.kw === 0 ? '0\u00a0zł' : kwota(x.kw)}</b> ${esc(x.pod || '')} – <a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.t)}</a> (${esc(x.miasto)}; cennik sprawdzony ${dataKr(x.zrd)} – dzień i godziny sprawdź u organizatora)</li>`).join('')}</ul></section>` : ''}
 ${zglosMiejsce(s, h)}
 <section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE_KIEDY(D)}</b></p><p class="pyt rk-st">${esc(NOTA)}</p><p class="pyt">Inne województwa: ${WOJ.filter(w => w[1] !== s).map(([wn, ws]) => `<a href="${h.baza}/weekend/${ws}/">${esc(wn)}</a>`).join(', ')}.</p>${miastaZwin(s, esc)}</section>`;
 }
 
+// N382: /weekend/ – które województwa mają teraz wydanie „Na ferie” + zwinięta tabela terminów (MEN)
+function ferieWybor(D, h) {
+  return ((D.ferie || {}).terminy || []).map(t => [t, WOJ.filter(([, s]) => t.woj.includes(s) && widok(s, D).ferie)]).filter(([t, W]) => W.length).map(([t, W]) => {
+    const n = W.reduce((x, [, s]) => x + widok(s, D).karty.length, 0);
+    return n ? `<p class="pyt we-ferie">${h.ikona('calendar', 'tik m')}Na ferie, na każdy dzień do ${dataSl(t.do)}: ${n} ${odmPom(n)} (${W.map(([nz, s]) => `<a href="${h.baza}/weekend/${s}/">${h.esc(nz)}</a>`).join(', ')}).</p>` : '';
+  }).join('');
+}
+function terminyHtml(D, h) {
+  const T = (D.ferie || {}).terminy || [], z = (D.ferie || {}).zrodlo;
+  if (!T.length) return '';
+  return `<section class="card"><details class="zgl we-mst"><summary>Kiedy ferie w Twoim województwie?</summary><ul class="we-st">${T.map(t => `<li><b>${zakresFerii(t)} ${t.do.slice(0, 4)}</b> – ${WOJ.filter(([, s]) => t.woj.includes(s)).map(([n]) => h.esc(n)).join(', ')}</li>`).join('')}</ul>${z && z.url ? `<p class="pyt rk-st">Źródło: <a href="${h.esc(z.url)}" target="_blank" rel="noopener">${h.esc(z.nazwa)}</a>, sprawdzone ${dataKr(z.data)}.</p>` : ''}</details></section>
+`;
+}
+
 // strona /weekend/ – wybór województwa
 function stronaWybor(D, h) {
   const { esc, ikona } = h;
-  const ile = s => D.karty.filter(k => k.woj === s).length;
+  const ile = s => widok(s, D).karty.length;   // N382: w feriach – karty wydania „Na ferie”
   const darmo = D.karty.filter(k => k.rodzaj === 'darmo').length;
   return `<section class="card rk-glowa">${h.okruszki}${zakladki('weekend', h.baza)}
 <h1>${D.weekend && D.weekend.swieta ? `Co taniej ${esc(okresW(D.weekend))}?` : 'Co taniej w ten weekend?'}</h1>
 <p class="pyt we-d">${D.weekend ? `${D.weekend.swieta ? esc(zakresWeekendu(D.weekend)) : `Weekend ${esc(zakresWeekendu(D.weekend))}`}: ${D.karty.length} ${odmPom(D.karty.length)} w ${new Set(D.karty.map(k => k.woj)).size} województwach${darmo ? `, w tym ${darmo} za darmo` : ''}.` : 'Tanie pomysły na sobotę i niedzielę – baseny, muzea, koncerty, zajęcia dla dzieci.'} Wybierz województwo.</p>
-${wyborWoj(D, h.baza, '', esc)}
+${ferieWybor(D, h)}${wyborWoj(Object.assign({}, D, { karty: wszystkieKarty(D) }), h.baza, '', esc)}
 <p class="pyt we-zap" id="we-zap" hidden></p></section>
 <section class="card" aria-labelledby="hwl"><h2 id="hwl">Województwa</h2><ul class="we-wl">${WOJ.map(([n, s]) => `<li><a href="${h.baza}/weekend/${s}/">${ikona('map-pin', 'tik m')}<span>${esc(n)}</span><small>${D.weekend ? (ile(s) ? `${ile(s)} ${odmPom(ile(s))}` : (D.weekend.swieta ? 'wkrótce' : 'w czwartek')) : 'w czwartek'}</small></a></li>`).join('')}</ul></section>
-${zglosMiejsce('', h)}
+${terminyHtml(D, h)}${zglosMiejsce('', h)}
 <section class="card"><p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE_KIEDY(D)}</b></p><p class="pyt rk-st">${esc(NOTA)}</p></section>`;
 }
 
@@ -309,12 +364,13 @@ function ics(k, teraz) {
 }
 
 // SEO: tytuł i opis (opis zaczyna się od odpowiedzi z kwotą – N226)
-function seoWoj(s, D) {
+function seoWoj(s, D0) {
+  const V = widok(s, D0), D = Object.assign({}, D0, { weekend: V.weekend, karty: V.karty });   // N382
   const n = wojNazwa(s), L = D.karty.filter(k => k.woj === s), wm = wMiejscowniku(n);
   const t = `Co taniej w ten weekend w ${wm}? | Ile Naprawdę`;
   const darmo = L.filter(k => k.rodzaj === 'darmo').length;
   const naj = L.length ? Math.min(...L.map(k => k.kw)) : null;
-  const naC = D.weekend && D.weekend.swieta ? `na święta i Nowy Rok (${zakresWeekendu(D.weekend)})` : `na weekend ${zakresWeekendu(D.weekend)}`;   // N373
+  const naC = D.weekend && D.weekend.swieta ? `${okresW(D.weekend)} (${zakresWeekendu(D.weekend)})` : `na weekend ${zakresWeekendu(D.weekend)}`;   // N373
   let d = L.length ? `${darmo ? `Za darmo: ${darmo} z ${L.length}` : `Od ${kwota(naj).replace('\u00a0', ' ')}`} – pomysły ${naC} w ${wm}: ${miastaWoj(s).m.slice(0, 4).join(', ')}. Ceny i godziny sprawdzone u organizatora.`
     : `Za darmo albo do 20 zł na osobę – pomysły na weekend w ${wm} (${miastaWoj(s).m.slice(0, 4).join(', ')}). Nowe w każdy czwartek, sprawdzone u organizatora.`;
   if (d.length > 155) d = d.slice(0, 152).replace(/\s+\S*$/, '') + '…';
@@ -330,9 +386,13 @@ if (require.main === module) {
   if (!Array.isArray(D.karty)) bl.push('karty: lista');
   const ids = new Set();
   (D.karty || []).forEach(k => { const b = blKarty(k); if (ids.has(k && k.id)) b.push('id powtórzone'); ids.add(k && k.id); if (b.length) bl.push(`${k && k.id}: ${b.join(', ')}`); });
+  if (D.terminy) {   // N382: dane/ferie.json – 16 województw, każde w jednym terminie
+    const w = [].concat(...D.terminy.map(t => t.woj || []));
+    if (w.length !== 16 || WOJ.some(x => !w.includes(x[1])) || D.terminy.some(t => !/^\d{4}-\d{2}-\d{2}$/.test(t.od) || !(t.od < t.do) || !(t.pub <= t.od))) bl.push('terminy ferii: 16 województw, od < do, pub ≤ od');
+  }
   bl.forEach(b => console.log('BŁĄD ' + b));
-  console.log(`dane/weekend.json: kart ${(D.karty || []).length}, błędów ${bl.length}`);
+  console.log(`${p}: kart ${(D.karty || []).length}, błędów ${bl.length}`);
   process.exit(bl.length ? 1 : 0);
 }
 
-module.exports = { miastaZwin, filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, DLA, SEK, okresW, okresNazwa, MIASTA_OD: MIASTO_OD, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };
+module.exports = { widok, wszystkieKarty, wczytajFerie, terminFerii, zakresFerii, miastaZwin, filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, DLA, SEK, okresW, okresNazwa, MIASTA_OD: MIASTO_OD, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };

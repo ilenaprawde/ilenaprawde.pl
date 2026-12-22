@@ -1,0 +1,52 @@
+{
+ "_info": "N382: wydanie „Na ferie” – terminy ferii województw (MEN) i karty (/weekend/<woj>/). Zapisuje automat fabryki (silnik/ferie.py) – ręcznie nie edytuj.",
+ "zrodlo": {
+  "nazwa": "Ministerstwo Edukacji Narodowej",
+  "url": "https://www.gov.pl/web/edukacja/terminy-ferii-zimowych-w-roku-szkolnym-20262027",
+  "data": "2026-12-22"
+ },
+ "terminy": [
+  {
+   "od": "2027-01-18",
+   "do": "2027-01-31",
+   "pub": "2027-01-14",
+   "nazwa": "Na ferie",
+   "woj": [
+    "podkarpackie",
+    "podlaskie",
+    "dolnoslaskie",
+    "lodzkie",
+    "slaskie",
+    "opolskie"
+   ]
+  },
+  {
+   "od": "2027-02-01",
+   "do": "2027-02-14",
+   "pub": "2027-01-28",
+   "nazwa": "Na ferie",
+   "woj": [
+    "mazowieckie",
+    "pomorskie",
+    "swietokrzyskie",
+    "lubelskie"
+   ]
+  },
+  {
+   "od": "2027-02-15",
+   "do": "2027-02-28",
+   "pub": "2027-02-11",
+   "nazwa": "Na ferie",
+   "woj": [
+    "lubuskie",
+    "kujawsko-pomorskie",
+    "warminsko-mazurskie",
+    "wielkopolskie",
+    "zachodniopomorskie",
+    "malopolskie"
+   ]
+  }
+ ],
+ "karty": [],
+ "aktualizacja": "2026-12-22"
+}
