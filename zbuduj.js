@@ -282,7 +282,9 @@ const robotyDiscover = t => {
   if (m) return /noindex/i.test(m[1]) || m[1].includes(DISCOVER) ? t : t.replace(m[0], `<meta name="robots" content="${m[1]}, ${DISCOVER}">`);
   return t.replace(/(<meta charset="[^"]*">\n?|<head>\n?)/i, `$1<meta name="robots" content="${DISCOVER}">\n`);
 };
-const zapisz = (p, t) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, /\.html$/.test(p) ? robotyDiscover(t) : t); wyniki.push(p); };
+// N385: „→” na końcu linku nigdy sama w nowej linii – nierozdzielna spacja przed strzałką (także po liczbie w nawiasie) na każdej stronie
+const bezSamotnejStrzalki = t => t.replace(/ →(?=<\/(?:a|button|span|b)>)/g, '\u00a0→');
+const zapisz = (p, t) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, /\.html$/.test(p) ? bezSamotnejStrzalki(robotyDiscover(t)) : t); wyniki.push(p); };
 
 // ---------- strona główna ----------
 const homeDesc = 'Ile naprawdę kosztuje prąd, ogrzewanie, auto, zakupy i abonamenty? Proste kalkulatory: wynik w zł, wzór i źródło. Ceny sprawdzamy co tydzień.';
@@ -816,6 +818,8 @@ ${analityka}` }));   // N259 (dopisek Pawła): licznik Cloudflare Web Analytics 
   const STR = window.ILE.STRONY || [];
   const odm = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;
   const ileKalk = n => `${n} ${odm(n, 'kalkulator', 'kalkulatory', 'kalkulatorów')}`;
+  // N385: LICZBA KALKULATORÓW w kategorii = zawsze naListe(i).length (główna, /kalkulatory/, wyszukiwarka; suma = „N kalkulatorów”);
+  // strony spoza KALK (promocje na pizzę, porównywarka abonamentów) mają na stronie kategorii osobną sekcję „Przydatne też” i nie są liczone jako kalkulatory
   const naListe = i => KALK.filter(c => c.cat === i && !c.bezListy);   // bezListy: strona zostaje, poza listami i wyszukiwarką (od N219b żaden kalkulator go nie ma)
   const strDla = i => STR.filter(x => x.cat === i);
   // N219b: wynik na kafelek – zawsze słowo + kwota + okres: „oszczędzasz 211 zł na rok” (zielone) albo „kosztuje 4,82 zł na rok” (N291: bez „/”); bez minusów.
@@ -960,7 +964,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
   };
   const TOP3 = KATEGORIE.map((k, i) => wybierz3(i).map(c => c.id));
   const listaKategorii = () => KATEGORIE.map((k, i) => {
-    const kk = naListe(i), s = strDla(i), n = kk.length + s.length;
+    const n = naListe(i).length;
     if (!n) return '';
     const wyb = TOP3[i].map(id => KALK.find(c => c.id === id));
     return `<section class="card dzk ${k.dz}" aria-labelledby="dz${i}"><div class="dzh">${N214.ikona(k.ik, 'ico')}<h2 id="dz${i}"><a href="${BAZA}${katUrl(k)}">${esc(k.nazwa)}</a></h2><span class="ile">${n}</span></div>
@@ -1046,7 +1050,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       const li = o => { const z = I.okazjaZdanie(o, N214.kwota), tk = o.do ? 'do ' + o.do.slice(8, 10) + '.' + o.do.slice(5, 7) : '';
         const dol = [z.start && z.b ? z.b : '', z.op ? '+ ' + z.op : ''].filter(Boolean).join(' · ');
         return `<li><a class="gl-ok-a" href="${BAZA}/okazje/#o-${o.id}"${o.do ? ` data-do="${o.do}"` : ''}><span class="gl-ok-n"><b>${esc(nazwa(o.t))}</b>${tk ? `<small>${tk}</small>` : ''}</span><span class="gl-ok-z">${z.a ? esc(z.a) + ' ' : ''}<b>${z.k}</b>${z.start ? '' : z.b ? ' ' + esc(z.b) : '.'}</span>${dol ? `<small class="gl-ok-d">${esc(dol)}</small>` : ''}</a></li>`; };
-      return `<section class="card gl-ok" aria-labelledby="hgo" data-poza-szukaniem><h2 id="hgo">Najlepsze okazje</h2>
+      return `<section class="card gl-ok" aria-labelledby="hgo" data-poza-szukaniem><h2 id="hgo">${N214.ikona('sparkles', 'tik')}Najlepsze okazje</h2>
 <ol class="gl-ok-l" id="gl-ok-l">${W.map(li).join('')}</ol><a class="wszystkie" href="${BAZA}/okazje/#ok-naj">Wszystkie okazje →</a></section>
 <script>(function(){var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);[].forEach.call(document.querySelectorAll('#gl-ok-l a[data-do]'),function(a){if(a.dataset.do<t)a.parentNode.hidden=true})})()</script>`;   // oferta po terminie znika też między budowami (jak na /okazje/)
     })();
@@ -1060,8 +1064,8 @@ ${sezonHtml}
 ${ulPasek(false)}
 ${zmianyHtml}
 ${okazjeHtml}
-<section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">Kalkulatory</h2>${listaKatGlowna()}</section>
-<section class="card" id="nowe" aria-labelledby="hn" data-poza-szukaniem><h2 id="hn">Nowe odcinki</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
+<section class="card kat-sek" aria-labelledby="hk" data-poza-szukaniem><h2 id="hk">${N214.ikona('calculator', 'tik')}Kalkulatory</h2>${listaKatGlowna()}</section>
+<section class="card" id="nowe" aria-labelledby="hn" data-poza-szukaniem><h2 id="hn">${N214.ikona('play', 'tik')}Nowe odcinki</h2><div class="filmy3" id="wall">${kafelkiFilmow}</div><a class="wszystkie" href="${BAZA}/odcinki/">Wszystkie odcinki →</a></section>
 ${stopkaN}
 </main>
 <script>(function(){var K=${JSON.stringify(kandydaci).replace(/</g, '\\u003c')},w=document.getElementById('wall');if(!w)return;
@@ -1111,7 +1115,7 @@ ${analityka}
     const kk = naListe(i), s = strDla(i), url = ORIGIN + katUrl(k);
     // najlepsza porada z rankingu (RANK posortowany od najwyższej kwoty)
     const rada = RANK.pozycje.find(p => { const c = KALK.find(x => x.id === p.k); return c && c.cat === i; });
-    const radaHtml = rada ? `<section class="card kat-rada" aria-labelledby="hr"><h2 id="hr">Najlepsza porada</h2>
+    const radaHtml = rada ? `<section class="card kat-rada" aria-labelledby="hr"><h2 id="hr">${N214.ikona('pig-money', 'tik')}Najlepsza porada</h2>
  <div class="rk-g">${N214.ikona(rada.ik, 'tik rk-i')}<div class="rk-tt"><p class="rk-t">${esc(rada.t)}</p><p class="rk-kw"><b>${N214.kwota(rada.kw)}</b> <small>na rok</small></p></div></div>
  <p class="rk-l"><a href="${BAZA}${rada.url}">${N214.ikona('calculator', 'tik m')}Sprawdź na swoich liczbach</a><a href="${BAZA}/oszczednosci/?dodaj=${rada.id}#r-${rada.id}">☆ Dodaj do mojej listy</a></p></section>` : '';
     // aktualna zmiana ceny (ostatnie 30 dni) z /ceny/ – pozycja, która dotyczy kalkulatora z tej kategorii; największy skutek w zł
@@ -1143,12 +1147,12 @@ ${banerPremium({ staly: ['Kategoria', k.nazwa], baza: BAZA, menu: 'kalk' })}
 ${okresTeraz.filter(o => o.kategoria === k.id).map((o, j) => okresHtml(o, 'hsw' + j)).join('')}
 ${cenaHtml}
 ${radaHtml}
-<section class="card" aria-labelledby="hkk"><h2 id="hkk">Kalkulatory</h2><div class="kt-grid">${kk.map(kafelek).join('')}${s.map(kafelekStrony).join('')}</div></section>
+<section class="card" aria-labelledby="hkk"><h2 id="hkk">${N214.ikona('calculator', 'tik')}Kalkulatory</h2><div class="kt-grid">${kk.map(kafelek).join('')}</div></section>${s.length ? `\n<section class="card" aria-labelledby="hks"><h2 id="hks">${N214.ikona('info-circle', 'tik')}Przydatne też</h2><div class="kt-grid">${s.map(kafelekStrony).join('')}</div></section>` : ''}
 <section class="card" aria-labelledby="hj"><h2 id="hj">Jak liczymy</h2><p class="pyt">Każdy kalkulator liczy prostym wzorem, który pokazujemy pod wynikiem. W polach jest prawdziwy przykład z filmu albo z cennika – wpisz swoje liczby, a wynik zmieni się od razu. Liczymy w Twojej przeglądarce, nic nie wysyłamy.</p></section>
 <section class="card faq" aria-labelledby="hf"><h2 id="hf">Pytania</h2>
 ${faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </section>
-<section class="card kat-sek" aria-labelledby="hi"><h2 id="hi">Inne kategorie</h2>${listaKatGlowna(i)}</section>
+<section class="card kat-sek" aria-labelledby="hi"><h2 id="hi">${N214.ikona('category', 'tik')}Inne kategorie</h2>${listaKatGlowna(i)}</section>
 ${stopkaN}
 </main>
 ${analityka}
@@ -1448,10 +1452,10 @@ ${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA, menu: 'oka' })}
 <section class="card rk-glowa">${okruszki([['Okazje']], BAZA)}${SW.zakladki('okazje', BAZA)}<h1>Dobre okazje <mark>teraz</mark></h1>
 <p class="pyt ok-nota">Okazje wybieramy sami. Nie dostajemy prowizji. Każdą ofertę sprawdzamy u źródła.</p>
 <p class="pyt ok-dt">Dotknij okazję – zobaczysz warunki, cenę później i przypomnienie.</p>${sortK}${filtrW}</section>
-${WYR.length ? `<h2 class="ok-sek" id="ok-naj">Najlepsze teraz</h2>\n<ol class="rk-lista ok-lista" id="ok-l-naj" aria-labelledby="ok-naj">\n${WYR.map(o => karta(o, true)).join('\n')}\n</ol>` : ''}
-${RESZTA.length || WOJ.length || sortK ? `<h2 class="ok-sek" id="ok-inne"${RESZTA.length ? '' : ' hidden'}>Pozostałe okazje</h2>\n<ol class="rk-lista ok-lista" id="ok-l-inne" aria-labelledby="ok-inne"${RESZTA.length ? '' : ' hidden'}>\n${RESZTA.map(o => karta(o, false)).join('\n')}\n</ol>` : ''}
+${WYR.length ? `<h2 class="ok-sek" id="ok-naj">${N214.ikona('sparkles', 'tik')}Najlepsze teraz</h2>\n<ol class="rk-lista ok-lista" id="ok-l-naj" aria-labelledby="ok-naj">\n${WYR.map(o => karta(o, true)).join('\n')}\n</ol>` : ''}
+${RESZTA.length || WOJ.length || sortK ? `<h2 class="ok-sek" id="ok-inne"${RESZTA.length ? '' : ' hidden'}>${N214.ikona('discount', 'tik')}Pozostałe okazje</h2>\n<ol class="rk-lista ok-lista" id="ok-l-inne" aria-labelledby="ok-inne"${RESZTA.length ? '' : ' hidden'}>\n${RESZTA.map(o => karta(o, false)).join('\n')}\n</ol>` : ''}
 <section class="card" id="ok-0"${OK.length ? ' hidden' : ''}><p class="pyt">Teraz nie mamy sprawdzonej okazji. Nowe dodajemy, gdy tylko je sprawdzimy u źródła.</p></section>
-<section class="card" aria-labelledby="hcp"><h2 id="hcp">Promocje sprawdzane codziennie</h2><div class="kt-grid">${STR.filter(x => x.dzial === 'okazje').map(kafelekStrony).join('')}</div></section>
+<section class="card" aria-labelledby="hcp"><h2 id="hcp">${N214.ikona('discount', 'tik')}Promocje sprawdzane codziennie</h2><div class="kt-grid">${STR.filter(x => x.dzial === 'okazje').map(kafelekStrony).join('')}</div></section>
 <section class="card"><p class="pyt rk-st">Pokazujemy, jak taniej mieć to, czego ludzie potrzebują albo chcą na co dzień – i uczciwie mówimy, ile to będzie kosztować potem. Każdą ofertę codziennie sprawdzamy na stronie firmy: gdy się zmieni – poprawiamy kartę, gdy zniknie albo minie termin – usuwamy ją. Nowe okazje dodajemy po dwóch zgodnych sprawdzeniach u źródła. Przy ofertach na start pokazujemy cenę w promocji i normalną cenę za ten sam okres, a pod nimi – ile zapłacisz później. Bez linków partnerskich. Warunki mogą się zmienić – przed zapisem sprawdź na stronie usługi. To nie jest porada.</p></section>
 ${stopkaN}
 </main>
@@ -1476,8 +1480,8 @@ document.querySelectorAll('.ok-lista').forEach(function(l){if(l.querySelector('.
   if(zero)zero.hidden=!w||jest;var vis=all.filter(function(a){return!a.hidden&&!a.classList.contains('ok-poza')});
   sb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===tryb?'true':'false')});
   if(tryb==='now'&&L2){var por=all.slice().sort(function(a,b){var x=a.dataset.dod||'0',y=b.dataset.dod||'0';return x<y?1:x>y?-1:a.dataset.r-b.dataset.r});
-   por.forEach(function(a){a.classList.remove('ok-wyr');L2.appendChild(a)});if(H2)H2.textContent='Najnowsze okazje';lista(L1,false);lista(L2,vis.length>0);return}
-  if(H2)H2.textContent=H2T;var wyr=vis.filter(function(a){return a.dataset.w==='1'}).slice(0,3);
+   por.forEach(function(a){a.classList.remove('ok-wyr');L2.appendChild(a)});if(H2)H2.lastChild.nodeValue='Najnowsze okazje';lista(L1,false);lista(L2,vis.length>0);return}
+  if(H2)H2.lastChild.nodeValue=H2T;var wyr=vis.filter(function(a){return a.dataset.w==='1'}).slice(0,3);
   vis.forEach(function(a){if(wyr.length<3&&wyr.indexOf(a)<0)wyr.push(a)});
   if(L1){wyr.forEach(function(a){a.classList.add('ok-wyr');L1.appendChild(a)});all.forEach(function(a){if(wyr.indexOf(a)<0){a.classList.remove('ok-wyr');(L2||L1).appendChild(a)}})}
   lista(L1,wyr.length>0);lista(L2,vis.length>wyr.length)}

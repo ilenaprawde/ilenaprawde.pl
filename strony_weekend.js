@@ -247,7 +247,7 @@ function listaKart(L, h0) {
   const h = Object.assign({}, h0, sieci(L)), { esc } = h;
   const sek = SEK.map(([id, n], i) => [id, n, L.filter(k => sekK(k) === i)]).filter(x => x[2].length);
   if (sek.length === 1) return `<ol class="we-l" id="we-l">\n${sek[0][2].map(k => karta(k, h)).join('\n')}\n</ol>`;
-  return sek.map(([id, n, K]) => `<section class="we-sek" id="we-s-${id}" aria-labelledby="hws-${id}"><h2 class="we-sh" id="hws-${id}">${esc(n)}</h2><ol class="we-l">\n${K.map(k => karta(k, h)).join('\n')}\n</ol></section>`).join('\n');
+  return sek.map(([id, n, K]) => `<section class="we-sek" id="we-s-${id}" aria-labelledby="hws-${id}"><h2 class="we-sh" id="hws-${id}">${h.ikona(id === 'najlepsze' ? 'sparkles' : id === 'stale' ? 'map-pin' : 'calendar', 'tik')}${esc(n)}</h2><ol class="we-l">\n${K.map(k => karta(k, h)).join('\n')}\n</ol></section>`).join('\n');
 }
 
 // strona /weekend/<woj>/ – treść <main>

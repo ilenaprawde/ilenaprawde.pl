@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=c0079f72">
+<link rel="stylesheet" href="/proba.css?v=5f949d28">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="ogrzewanie" data-baza="" class="dz-dom">
@@ -76,7 +76,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  </details>
  
  <p class="zfilmu"><span class="zf-f">W filmie #7 (17.11.2026) wyszło: różnica <b>3427 zł</b> rocznie</span> <span class="zf-uw">W filmie pompa ciepła wyszła ok. 6300 zł przy prądzie 1,26 zł za 1 kWh (średnia G11, listopad 2026). Dziś liczymy po aktualnej cenie Tauron G11.</span></p>
- <p class="zrl" id="zrl">Część cen sprawdza automat u źródła · stan na 17.12.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
+ <p class="zrl" id="zrl">Część cen sprawdza automat u źródła · stan na 17.12.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
  <details class="zgl" id="zgl"><summary>Zgłoś błąd w liczbach</summary>
 <form id="fzgl" data-id="ogrzewanie" novalidate><label for="tzgl">Która liczba się nie zgadza? Skąd wiesz?</label><textarea id="tzgl" maxlength="500" rows="3" placeholder="Np. w moim sklepie ta sama rzecz kosztuje 12,99 zł"></textarea>
 <input class="sr" tabindex="-1" autocomplete="off" id="wzgl" aria-hidden="true"><button class="cta" type="submit" id="bzgl">Wyślij zgłoszenie</button>
@@ -104,7 +104,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
   <h3>Skąd liczby w polach</h3><ul class="mono-s rodz"><li><b>Metraż domu</b>: założenie przykładu – wpisz swoje</li><li><b>Ekogroszek</b>: cena ze źródła, sprawdzona ręcznie</li><li><b>Pellet</b>: cena ze źródła, sprawdzona ręcznie</li><li><b>Drewno sezonowane</b>: cena ze źródła, sprawdzona ręcznie</li><li><b>Cena gazu za 1 kWh</b>: cena sprawdzana automatem u źródła (myorlen.pl)</li><li><b>Opłaty stałe za gaz</b>: cena sprawdzana automatem u źródła (myorlen.pl)</li><li><b>Cena prądu za 1 kWh</b>: cena sprawdzana automatem u źródła (selectra.pl)</li><li><b>Wydajność pompy ciepła</b>: założenie przykładu – wpisz swoje</li></ul><h3>Kiedy wynik będzie inny</h3><p class="mono-s">Wynik będzie inny, gdy Twoje liczby różnią się od przykładu – najbardziej zmienia go: metraż domu i ekogroszek. Ceny w polach zmieniają się same, gdy automat znajdzie nową cenę u źródła.</p>
   <p class="spr" id="csd" hidden></p>
   <details class="wklej" id="wklej"><summary>Wklej u siebie</summary>
-   <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="/dla-mediow/">Jak to zrobić →</a></p>
+   <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="/dla-mediow/">Jak to zrobić →</a></p>
    <textarea id="kod-ogrzewanie" class="kod" rows="4" readonly aria-label="Kod do wklejenia">&lt;iframe src=&quot;https://ilenaprawde.pl/osadz/ogrzewanie/&quot; title=&quot;Czym najtaniej ogrzać dom? – kalkulator ilenaprawde.pl&quot; data-ile=&quot;ogrzewanie&quot; style=&quot;width:100%;max-width:640px;height:640px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
 &lt;p style=&quot;font-size:14px&quot;&gt;Kalkulator: &lt;a href=&quot;https://ilenaprawde.pl/kalkulatory/ogrzewanie/?z=osadz&quot;&gt;Czym najtaniej ogrzać dom? – ilenaprawde.pl&lt;/a&gt;&lt;/p&gt;
 &lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://ilenaprawde.pl&quot;||!d||d.ilenaprawde!==&quot;wysokosc&quot;||!/^[a-z0-9-]+$/.test(d.id))return;document.querySelectorAll('iframe[data-ile=&quot;'+d.id+'&quot;]').forEach(function(f){f.style.height=d.h+&quot;px&quot;})});&lt;/script&gt;</textarea>
@@ -119,7 +119,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
 <tr><th scope="row">ocieplenie 10–15 cm (przykład)</th><td>3906,25 zł</td></tr>
 <tr><th scope="row">ocieplenie 20 cm i więcej</th><td>2343,75 zł</td></tr>
 </tbody></table><p class="small">Pozostałe wartości jak w przykładzie powyżej; w kalkulatorze wpiszesz swoje.</p></section>
-<a class="cta" href="/kalkulatory/docieplenie/">Ile kosztuje docieplenie ścian i kiedy się zwróci? →</a>
+<a class="cta" href="/kalkulatory/docieplenie/">Ile kosztuje docieplenie ścian i kiedy się zwróci? →</a>
 <section class="filmy" id="filmy" aria-label="Film"></section>
 <section class="card faq" aria-labelledby="hf">
  <h2 id="hf">Pytania</h2>
@@ -129,7 +129,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
  <details><summary>Jak to policzyć samemu?</summary><p>Wzór: kWh ciepła = metraż × zużycie na 1 m² wg ocieplenia (bez ocieplenia 250, ok. 5 cm 160, 10–15 cm 100, 20 cm i więcej 60 kWh/m² rocznie) albo Twoja liczba ze świadectwa energetycznego; koszt = cena paliwa ÷ (kWh w paliwie × sprawność) × kWh ciepła; gaz: kWh ciepła ÷ 0,95 × cena za 1 kWh + 12 × opłaty stałe; drewno: kWh ciepła × cena za mp ÷ (2000 kWh z 1 mp × sprawność 70%).</p></details>
  <details><summary>Skąd są liczby?</summary><p>Ceny przykładowe ekogroszku i pelletu: listopad 2026 (kb.pl). Gaz – sprawdza automat u źródła: cena za 1 kWh = paliwo myORLEN w grupie W-3.6 (ogrzewanie domu) + zmienna opłata za dystrybucję PSG, obszar warszawski; opłaty stałe = abonament myORLEN W-3.6 + stała opłata dystrybucyjna PSG (taryfy zatwierdzone przez URE, z VAT, myorlen.pl). W-3.6 to grupa dla domów, które zużywają ponad 1200 m³ gazu rocznie; przy mniejszym zużyciu opłaty stałe są niższe, a w innych regionach dystrybucja kosztuje trochę inaczej – wpisz liczby z faktury. Sprawność kotła gazowego 95%. Prąd dla pompy ciepła – ta sama cena co w innych kalkulatorach prądu: Tauron G11 z dystrybucją (selectra.pl, sprawdza automat co tydzień); w taryfie G12 (tańsze godziny) pompa ciepła wyjdzie taniej. Drewno 500 zł/mp – środek przedziału 450–800 zł/mp za sezonowane liściaste ze składu (kb.pl, Murator, listopad 2026); w nadleśnictwie ok. 160–270 zł/m³, ale mokre. 1 mp suchego drewna liściastego ≈ 2000 kWh, sprawność pieca/kominka z płaszczem 70%. Wpisz aktualne ceny ze swojej okolicy. Bez kosztów instalacji. Zużycie ciepła na 1 m² rocznie wg ocieplenia (odczyt 02.12.2026): wskaźniki wg roku budowy (dane KAPE w: M. Piotrowski, „Wpływ efektywności energetycznej na finanse polskich rodzin”, Przegląd Budowlany 3/2011 – do 1966: 240–350; 1967–1985: 240–280; 1985–1992: 160–200; 1993–1997: 120–160; po 1998: 90–120 kWh/m²) oraz A. Alsabry, W. Pigalski, T. Maciejewski, Przegląd Budowlany 11/2010, tab. 1 (za J. Żurawskim, Izolacje 2/2008: do 1966 – 350, 1967–1985 – 260, 1986–1992 – 200, 1993–1997 – 160, 1998–2007 – 120, dom energooszczędny 80, niskoenergetyczny 45 kWh/m²) i wymaganie WT 2021 dla nowych domów jednorodzinnych (EP ≤ 70 kWh/m²). Przyciski: bez ocieplenia 250, ok. 5 cm 160, 10–15 cm 100, 20 cm i więcej 60 kWh/m² – zaokrąglone środki zakresów. Ceny w polach domyślnych (stan na 17.12.2026): gaz 0,2909 zł/kWh z dystrybucją i opłaty stałe 86,06 zł/mies. (myORLEN i PSG, taryfa W-3.6, obszar warszawski, z VAT).</p></details>
 </section>
-<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Zobacz też</h2><div class="mini" id="mini"><a href="/kalkulatory/stopien/"><small>Film #15</small><p>Grzej o 1°C mniej</p></a><a href="/kalkulatory/pokoj/"><small>Film #31</small><p>Pusty pokój: przykręć kaloryfer</p></a><a href="/kalkulatory/garaz/"><small>Film #32</small><p>Garaż: ile ciepła ucieka</p></a><a href="/kalkulatory/docieplenie/"><p>Ocieplenie domu: kiedy się zwróci</p></a></div><a class="wszystkie" href="/kategoria/ogrzewanie-i-dom/">Wszystkie: Ogrzewanie i dom →</a></section>
+<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Zobacz też</h2><div class="mini" id="mini"><a href="/kalkulatory/stopien/"><small>Film #15</small><p>Grzej o 1°C mniej</p></a><a href="/kalkulatory/pokoj/"><small>Film #31</small><p>Pusty pokój: przykręć kaloryfer</p></a><a href="/kalkulatory/garaz/"><small>Film #32</small><p>Garaż: ile ciepła ucieka</p></a><a href="/kalkulatory/docieplenie/"><p>Ocieplenie domu: kiedy się zwróci</p></a></div><a class="wszystkie" href="/kategoria/ogrzewanie-i-dom/">Wszystkie: Ogrzewanie i dom →</a></section>
 <section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam sprawdzić?</h2>
 <form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="500" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
 <p class="licz"><span id="lpom">0</span>/500</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">

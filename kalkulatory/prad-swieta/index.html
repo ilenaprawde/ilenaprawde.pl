@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=c0079f72">
+<link rel="stylesheet" href="/proba.css?v=5f949d28">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="prad-swieta" data-baza="" class="dz-prad">
@@ -76,7 +76,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  </details>
  
  <p class="zfilmu"><span class="zf-f">W filmie #41 (21.12.2026) wyszło: <b>11 zł</b> za 14 dni świąt</span></p>
- <p class="zrl" id="zrl">Ceny sprawdza automat u źródła · stan na 25.11.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
+ <p class="zrl" id="zrl">Ceny sprawdza automat u źródła · stan na 25.11.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
  <details class="zgl" id="zgl"><summary>Zgłoś błąd w liczbach</summary>
 <form id="fzgl" data-id="prad-swieta" novalidate><label for="tzgl">Która liczba się nie zgadza? Skąd wiesz?</label><textarea id="tzgl" maxlength="500" rows="3" placeholder="Np. w moim sklepie ta sama rzecz kosztuje 12,99 zł"></textarea>
 <input class="sr" tabindex="-1" autocomplete="off" id="wzgl" aria-hidden="true"><button class="cta" type="submit" id="bzgl">Wyślij zgłoszenie</button>
@@ -104,7 +104,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
   <h3>Skąd liczby w polach</h3><ul class="mono-s rodz"><li><b>Lampki: ile godzin dziennie świecą</b>: założenie przykładu – wpisz swoje</li><li><b>Ile razy pieczesz w piekarniku</b>: założenie przykładu – wpisz swoje</li><li><b>Ile pełnych czajników</b>: założenie przykładu – wpisz swoje</li><li><b>Moc lampek razem</b>: założenie przykładu – wpisz swoje</li><li><b>Ile dni świąt</b>: założenie przykładu – wpisz swoje</li><li><b>Cena prądu za 1 kWh</b>: cena sprawdzana automatem u źródła (selectra.pl)</li></ul><h3>Kiedy wynik będzie inny</h3><p class="mono-s">Wynik będzie inny, gdy Twoje liczby różnią się od przykładu – najbardziej zmienia go: ile razy pieczesz w piekarniku i lampki: ile godzin dziennie świecą. Ceny w polach zmieniają się same, gdy automat znajdzie nową cenę u źródła.</p>
   <p class="spr" id="csd" hidden></p>
   <details class="wklej" id="wklej"><summary>Wklej u siebie</summary>
-   <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="/dla-mediow/">Jak to zrobić →</a></p>
+   <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="/dla-mediow/">Jak to zrobić →</a></p>
    <textarea id="kod-prad-swieta" class="kod" rows="4" readonly aria-label="Kod do wklejenia">&lt;iframe src=&quot;https://ilenaprawde.pl/osadz/prad-swieta/&quot; title=&quot;Prąd w święta: ile więcej na rachunku? – kalkulator ilenaprawde.pl&quot; data-ile=&quot;prad-swieta&quot; style=&quot;width:100%;max-width:640px;height:640px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
 &lt;p style=&quot;font-size:14px&quot;&gt;Kalkulator: &lt;a href=&quot;https://ilenaprawde.pl/kalkulatory/prad-swieta/?z=osadz&quot;&gt;Prąd w święta: ile więcej na rachunku? – ilenaprawde.pl&lt;/a&gt;&lt;/p&gt;
 &lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://ilenaprawde.pl&quot;||!d||d.ilenaprawde!==&quot;wysokosc&quot;||!/^[a-z0-9-]+$/.test(d.id))return;document.querySelectorAll('iframe[data-ile=&quot;'+d.id+'&quot;]').forEach(function(f){f.style.height=d.h+&quot;px&quot;})});&lt;/script&gt;</textarea>
@@ -124,7 +124,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
  <details><summary>Jak to policzyć samemu?</summary><p>Wzór: lampki = moc (kW) × godziny × dni; piekarnik = liczba pieczeń × 1 kWh; czajnik = liczba × 0,1867 kWh (1,7 l z 15°C do wrzenia, sprawność 90%); razem kWh × cena prądu.</p></details>
  <details><summary>Skąd są liczby?</summary><p>Przykład z odc. #41: 14 dni od Wigilii do Trzech Króli; lampki LED 100 diod 6 W (MediaMarkt) + kurtyna 500 LED 21,7 W (Murator Dom), 8 h dziennie; piekarnik 1 kWh na pieczenie (Stiftung Warentest), 6 pieczeń; 10 pełnych czajników 1,7 l (0,1867 kWh) – liczby godzin, pieczeń i czajników to założenia. Cena prądu: Tauron G11 z dystrybucją (selectra.pl), aktualizowana co tydzień.</p></details>
 </section>
-<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Zobacz też</h2><div class="mini" id="mini"><a href="/kalkulatory/lampki/"><small>Film #10 · Święta i okazje</small><p>Lampki choinkowe: koszt prądu</p></a><a href="/kalkulatory/urzadzenie/"><p>Kalkulator zużycia prądu</p></a><a href="/kalkulatory/wigilia/"><small>Film #36 · Święta i okazje</small><p>Wigilia w domu czy catering: co taniej?</p></a><a href="/kalkulatory/oplata-mocowa/"><p>Opłata mocowa 2027: ile płacisz</p></a></div><a class="wszystkie" href="/kategoria/prad/">Wszystkie: Prąd →</a></section>
+<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Zobacz też</h2><div class="mini" id="mini"><a href="/kalkulatory/lampki/"><small>Film #10 · Święta i okazje</small><p>Lampki choinkowe: koszt prądu</p></a><a href="/kalkulatory/urzadzenie/"><p>Kalkulator zużycia prądu</p></a><a href="/kalkulatory/wigilia/"><small>Film #36 · Święta i okazje</small><p>Wigilia w domu czy catering: co taniej?</p></a><a href="/kalkulatory/oplata-mocowa/"><p>Opłata mocowa 2027: ile płacisz</p></a></div><a class="wszystkie" href="/kategoria/prad/">Wszystkie: Prąd →</a></section>
 <section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam sprawdzić?</h2>
 <form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="500" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
 <p class="licz"><span id="lpom">0</span>/500</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">

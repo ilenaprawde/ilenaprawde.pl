@@ -452,11 +452,11 @@ function trescCeny(P, grupy, dzis, baza, tygodniki) {
     const podp = `${lCen(L.length)}${zm ? ` · ${lZm(zm)} w 30 dni` : ''}${ak ? ` · ${ak === L.length ? 'wszystkie' : ak} sprawdzone dziś` : ''}${br ? ` · ${br === L.length ? 'brak aktualnych cen' : br + ' bez aktualnej ceny'}` : ''}`;
     return `<li><a class="kat-w" href="${baza}/ceny/${D.id}/">${ikona(D.ik, 'ico')}<span class="kat-t"><span class="kat-n"><b>${esc(D.nazwa)}</b></span><span class="kat-p">${podp}</span></span><span class="kat-ile" aria-hidden="true">›</span></a></li>`; }).filter(Boolean);
   const kotw = {}; P.forEach(p => { kotw['c-' + p.id] = p.dz; kotw['g-' + gid(p.grupa)] = p.dz; });
-  return zeStylem(`<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">W tym tygodniu</h2>
+  return zeStylem(`<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">${ikona('trending-up', 'tik')}W tym tygodniu</h2>
 ${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza, false, mapaHistorii(P))).join('\n')}\n</ol>` : '<p class="pyt">W tym tygodniu żadna ze śledzonych cen się nie zmieniła.</p>'}
 <p class="cz-tyd"><a href="${baza}/tydzien/${ost ? ost + '/' : ''}">${ikona('calendar', 'tik m')}${ost ? 'Tygodnik: co niedzielę 5 zmian' : `Tygodnik w każdą niedzielę – pierwszy ${dm(TYDZIEN_START)}`} →</a></p>
 </section>
-<section class="card cz-kaf" aria-labelledby="hgr"><h2 id="hgr">Ceny według grup</h2>
+<section class="card cz-kaf" aria-labelledby="hgr"><h2 id="hgr">${ikona('category', 'tik')}Ceny według grup</h2>
 <ul class="kat-lista" style="--wr:${Math.ceil(kafle.length / 2)}">${kafle.join('')}</ul>
 <p class="cz-s cz-kafs">Przy każdej cenie piszemy, kiedy ją sprawdziliśmy. Ceny bez aktualnego odczytu nie wchodzą do zmian tygodnia.</p></section>
 <script>(function(){var K=${JSON.stringify(kotw)},h=location.hash.slice(1);if(h&&K[h])location.replace('${baza}/ceny/'+K[h]+'/#'+h)})()</script>`);
@@ -467,7 +467,7 @@ function trescDzial(D, P, grupy, dzis, baza) {
   const L = P.filter(p => p.dz === D.id), G = grupyDzialu(D, P, grupy), n = L.filter(p => !p.woj && !p.miasto).length;
   const T = top(L, 10), OP = mniejWOpak(L, dzis), otw = G.length === 1 || n <= 30, H = mapaHistorii(P);
   const brak = L.filter(p => !p.woj && !p.miasto && p.akt && p.akt.st === 'brak').length;
-  return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">Zmiany w tym tygodniu</h2>
+  return `<section class="card cz-tyg" aria-labelledby="htg"><h2 id="htg">${ikona('trending-up', 'tik')}Zmiany w tym tygodniu</h2>
 ${T.length ? `<ol class="cz-tl">\n${T.map(t => zdTop(t, baza, false, H)).join('\n')}\n</ol>` : brak === n ? '<p class="pyt">Nie mamy aktualnych odczytów cen w tej grupie – zmian tygodnia nie liczymy. Ostatnie ceny są niżej, z datą odczytu.</p>' : '<p class="pyt">W tym tygodniu ceny w tej grupie się nie zmieniły.</p>'}
 ${brak && brak < n ? `<p class="cz-s">Bez aktualnego odczytu: ${lCen(brak)} – takich cen nie liczymy do zmian tygodnia.</p>` : ''}
 </section>
@@ -492,7 +492,7 @@ function glownaZmiany(P, dzis, baza, n = 3) {
   if (!T.length) return '';
   const sk = T.map(t => !!SKLEP[(P.find(p => p.id === t.id) || {}).zrodlo]);
   const nota = sk.every(Boolean) ? 'Ceny z konkretnego sklepu, nie średnia dla Polski.' : sk.some(Boolean) ? 'Ceny zakupów z konkretnego sklepu, nie średnia dla Polski.' : '';
-  return `<section class="card gl-zm" aria-labelledby="hgz" data-poza-szukaniem><h2 id="hgz">Co się zmieniło w tym tygodniu</h2>
+  return `<section class="card gl-zm" aria-labelledby="hgz" data-poza-szukaniem><h2 id="hgz">${ikona('trending-up', 'tik')}Co się zmieniło w tym tygodniu</h2>
 <ol class="cz-tl">${T.map(t => zdTop(Object.assign({}, t, { link: null, zd: t.zd.replace(/(\d) (l|ml|kg|g|szt\.)(?=[ ).,])/g, '$1\u00a0$2') }), baza)).join('')}</ol>${nota ? `<p class="cz-s gl-nota">${nota}</p>` : ''}<a class="wszystkie" href="${baza}/ceny/#htg">Wszystkie zmiany →</a></section>`;
 }
 

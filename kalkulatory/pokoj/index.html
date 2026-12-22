@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=c0079f72">
+<link rel="stylesheet" href="/proba.css?v=5f949d28">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="pokoj" data-baza="" class="dz-dom">
@@ -69,7 +69,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <p class="przyk" id="przyk">Przykład z odc. #31: dom na gaz, 4895 zł/rok (listopad 2026); pokój 12 m² z 20 na 16°C (KAPE, Viessmann). Wpisz swoje.</p>
  
  <p class="zfilmu"><span class="zf-f">W filmie #31 (11.12.2026) wyszło: różnica <b>117 zł</b> za sezon</span></p>
- <p class="zrl" id="zrl">Ceny ze źródła, sprawdzone ręcznie · <a href="/jak-liczymy/">Jak liczymy →</a></p>
+ <p class="zrl" id="zrl">Ceny ze źródła, sprawdzone ręcznie · <a href="/jak-liczymy/">Jak liczymy →</a></p>
  <details class="zgl" id="zgl"><summary>Zgłoś błąd w liczbach</summary>
 <form id="fzgl" data-id="pokoj" novalidate><label for="tzgl">Która liczba się nie zgadza? Skąd wiesz?</label><textarea id="tzgl" maxlength="500" rows="3" placeholder="Np. w moim sklepie ta sama rzecz kosztuje 12,99 zł"></textarea>
 <input class="sr" tabindex="-1" autocomplete="off" id="wzgl" aria-hidden="true"><button class="cta" type="submit" id="bzgl">Wyślij zgłoszenie</button>
@@ -97,7 +97,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
   <h3>Skąd liczby w polach</h3><ul class="mono-s rodz"><li><b>Roczny koszt ogrzewania domu</b>: cena ze źródła, sprawdzona ręcznie</li><li><b>Powierzchnia domu</b>: założenie przykładu – wpisz swoje</li><li><b>Powierzchnia nieużywanych pokoi</b>: założenie przykładu – wpisz swoje</li><li><b>Temperatura w tych pokojach po przykręceniu</b>: założenie przykładu – wpisz swoje</li></ul><h3>Kiedy wynik będzie inny</h3><p class="mono-s">Wynik będzie inny, gdy Twoje liczby różnią się od przykładu – najbardziej zmienia go: temperatura w tych pokojach po przykręceniu i roczny koszt ogrzewania domu.</p>
   <p class="spr" id="csd" hidden></p>
   <details class="wklej" id="wklej"><summary>Wklej u siebie</summary>
-   <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="/dla-mediow/">Jak to zrobić →</a></p>
+   <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="/dla-mediow/">Jak to zrobić →</a></p>
    <textarea id="kod-pokoj" class="kod" rows="4" readonly aria-label="Kod do wklejenia">&lt;iframe src=&quot;https://ilenaprawde.pl/osadz/pokoj/&quot; title=&quot;Pusty pokój: ile daje przykręcony kaloryfer? – kalkulator ilenaprawde.pl&quot; data-ile=&quot;pokoj&quot; style=&quot;width:100%;max-width:640px;height:640px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
 &lt;p style=&quot;font-size:14px&quot;&gt;Kalkulator: &lt;a href=&quot;https://ilenaprawde.pl/kalkulatory/pokoj/?z=osadz&quot;&gt;Pusty pokój: ile daje przykręcony kaloryfer? – ilenaprawde.pl&lt;/a&gt;&lt;/p&gt;
 &lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://ilenaprawde.pl&quot;||!d||d.ilenaprawde!==&quot;wysokosc&quot;||!/^[a-z0-9-]+$/.test(d.id))return;document.querySelectorAll('iframe[data-ile=&quot;'+d.id+'&quot;]').forEach(function(f){f.style.height=d.h+&quot;px&quot;})});&lt;/script&gt;</textarea>
@@ -117,7 +117,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
  <details><summary>Jak to policzyć samemu?</summary><p>Wzór: część rachunku = roczny koszt × (powierzchnia pokoi ÷ powierzchnia domu); oszczędność = część rachunku × (20°C − temperatura w pokojach) × 6% (najwyżej 100%); cały dom o 1°C = roczny koszt × 6%.</p></details>
  <details><summary>Skąd są liczby?</summary><p>Przykład z odc. #31: dom 120 m² na gaz, 15 000 kWh ciepła rocznie, gaz 0,31 zł/kWh z dystrybucją, kocioł 95% = ok. 4895 zł (jak w #7 i #15); pokój 12 m² przykręcony z 20 do 16°C. Uproszczenie: pokój kosztuje tyle, ile wynosi jego udział w powierzchni domu; 1°C ≈ 6% (KAPE, Viessmann). Zimny pokój podkrada ciepło sąsiednim, a poniżej 16°C łatwo o wilgoć i pleśń – kb.pl zaleca ok. 16°C w rzadko używanych pokojach i zamknięte drzwi; WT § 134: regulacja ogrzewania nie niżej niż 16°C. Przy pompie ciepła zakręcanie pokoi daje zwykle mniej (Heat Geek).</p></details>
 </section>
-<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Zobacz też</h2><div class="mini" id="mini"><a href="/kalkulatory/stopien/"><small>Film #15</small><p>Grzej o 1°C mniej</p></a><a href="/kalkulatory/wyjazd/"><small>Film #38</small><p>Wyjazd zimą: przykręć piec</p></a><a href="/kalkulatory/garaz/"><small>Film #32</small><p>Garaż: ile ciepła ucieka</p></a><a href="/kalkulatory/drukarka/"><small>Film #35</small><p>Drukarka z tankiem: kiedy się opłaca?</p></a></div><a class="wszystkie" href="/kategoria/ogrzewanie-i-dom/">Wszystkie: Ogrzewanie i dom →</a></section>
+<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Zobacz też</h2><div class="mini" id="mini"><a href="/kalkulatory/stopien/"><small>Film #15</small><p>Grzej o 1°C mniej</p></a><a href="/kalkulatory/wyjazd/"><small>Film #38</small><p>Wyjazd zimą: przykręć piec</p></a><a href="/kalkulatory/garaz/"><small>Film #32</small><p>Garaż: ile ciepła ucieka</p></a><a href="/kalkulatory/drukarka/"><small>Film #35</small><p>Drukarka z tankiem: kiedy się opłaca?</p></a></div><a class="wszystkie" href="/kategoria/ogrzewanie-i-dom/">Wszystkie: Ogrzewanie i dom →</a></section>
 <section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam sprawdzić?</h2>
 <form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="500" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
 <p class="licz"><span id="lpom">0</span>/500</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">

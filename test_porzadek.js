@@ -217,11 +217,23 @@ var EKRAN = null;
   if (sek.length < 2) blad('/kalkulatory/', `za mało sekcji kategorii (${sek.length})`);
   sek.forEach(x => {
     const kat = (/<h2[^>]*><a href="[^"]*(\/kategoria\/[^"]+\/)"/.exec(x) || [])[1] || '?', kaf = (x.match(/class="kt /g) || []).length;
-    const w = /<a class="kat-wsz" href="[^"]*(\/kategoria\/[^"]+\/)">Wszystkie: [^<]+\((\d+)\) →<\/a>/.exec(x);
+    const w = /<a class="kat-wsz" href="[^"]*(\/kategoria\/[^"]+\/)">Wszystkie: [^<]+\((\d+)\)\s→<\/a>/.exec(x);   // N385: przed strzałką nierozdzielna spacja
     if (kaf < 1 || kaf > 3) blad('/kalkulatory/', `${kat}: ${kaf} kafelków (ma być 1–3)`);
     if (!w || w[1] !== kat) blad('/kalkulatory/', `${kat}: brak linku „Wszystkie: … (N) →” do strony kategorii`);
     else { const pk = path.join(kat.slice(1), 'index.html'); if (fs.existsSync(pk)) { const n = (/<section class="card" aria-labelledby="hkk">[\s\S]*?<\/section>/.exec(fs.readFileSync(pk, 'utf8')) || [''])[0].match(/class="kt /g); if ((n ? n.length : 0) !== +w[2]) blad('/kalkulatory/', `${kat}: „Wszystkie (${w[2]})”, a na stronie kategorii ${n ? n.length : 0} kafelków`); } }
   });
+}
+
+// ---------- N385: liczba kalkulatorów w kategorii – ta sama na głównej, /kalkulatory/ i w „73 kalkulatory w 10 kategoriach”; „→” nigdy sama w nowej linii ----------
+{
+  const H = fs.readFileSync('index.html', 'utf8'), K = fs.readFileSync('kalkulatory/index.html', 'utf8'); let suma = 0;
+  [...H.matchAll(/<a class="kat-w [^"]*" href="([^"]*)">[\s\S]*?class="kat-ile"[^>]*>(\d+)</g)].forEach(([, u, n]) => {
+    suma += +n; const k = K.split('<section class="card dzk').find(x => x.includes(`href="${u}"`)), m = k && /class="ile">(\d+)</.exec(k);
+    if (!m || m[1] !== n) blad('/', `${u}: na głównej ${n}, na /kalkulatory/ ${m ? m[1] : 'brak'}`);
+  });
+  const r = /(\d+) kalkulator\S* w \d+ kategoriach/.exec(K);
+  if (!r || +r[1] !== suma) blad('/kalkulatory/', `suma kategorii na głównej ${suma} ≠ „${r && r[0]}”`);
+  if (/ →<\/a>/.test(H + K)) blad('/', 'zwykła spacja przed „→” – strzałka może spaść sama do nowej linii');
 }
 
 // ---------- N384: wewnętrzne dopiski („zrzuty od Pawła”, „Cowork”, numery poleceń) nie mogą trafić do tekstu dla ludzi ----------

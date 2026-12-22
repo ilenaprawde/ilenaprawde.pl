@@ -1493,3 +1493,64 @@ mark,.tresc mark{background:linear-gradient(transparent 68%,#FFE04A 68%);color:i
 .kat-wsz,.dm-filtr button{font-size:16px}
 .we-sh{text-align:left}.we-t{color:var(--tekst)}
 .tresc>.okr,.oc-glowa>.okr{text-align:left}
+/* =====================================================================================================================
+   N385 (uwaga Pawła 22.12.2026): NAGŁÓWEK GRUPY – „to wszystko powinno się lekko odznaczać, żeby było wiadomo, że to kategoria.”
+   Jeden wzór dla całej strony: jasny pasek w odcieniu działu + cienka linia i ikona w kolorze działu + tekst większy i mocniejszy niż pozycje.
+   Karta: <section class="card"><h2>…</h2>…  albo  <div class="dzh">ikona, h2, liczba</div>  – pasek sam wychodzi na całą szerokość karty
+   (--cx/--cy = odstępy karty; karta z innym paddingiem ustawia je u siebie). Poza kartą: .ok-sek, .we-sh, .cz-dz>h2.
+   Kolor: --akc działu (dz-…). Nowa sekcja nie wymaga własnego CSS. Pozycje (.kt b, .kat-n b itd.) mają zostać lżejsze.
+   ===================================================================================================================== */
+.card{--cx:18px;--cy:20px}
+.col{--gt:var(--akc-tlo);--gt:color-mix(in srgb,var(--akc) 8%,#fff);--gl:var(--akc);--gl:color-mix(in srgb,var(--akc) 45%,#fff)}
+.col [class*="dz-"]{--gt:var(--akc-tlo);--gt:color-mix(in srgb,var(--akc) 8%,#fff);--gl:var(--akc);--gl:color-mix(in srgb,var(--akc) 45%,#fff)}
+.col .card.card:not(.ul-pasek)>h2:first-child,.col .card.card>.dzh,.col .ok-sek.ok-sek,.col .we-sh.we-sh,.col .cz-dz.cz-dz>h2{
+ background:var(--gt);border-bottom:1.5px solid var(--gl);font-size:19px;font-weight:750;line-height:1.25;color:var(--tekst);text-align:left;box-sizing:border-box}
+.col .card.card:not(.ul-pasek)>h2:first-child,.col .card.card>.dzh{margin:calc(-1*var(--cy)) calc(-1*var(--cx)) 12px;padding:11px var(--cx);border-radius:var(--r) var(--r) 0 0}
+.col .ok-sek.ok-sek,.col .we-sh.we-sh,.col .cz-dz.cz-dz>h2{margin:8px 0 10px;padding:11px 18px;border-radius:var(--r) var(--r) 0 0}
+.col .dzh.dzh h2{font-size:19px;font-weight:750;line-height:1.25}
+.col h2:has(>svg:first-child){display:flex;align-items:center;gap:10px}
+.col h2[hidden]{display:none!important}
+.col .card.card>h2:first-child>svg,.col .ok-sek>svg,.col .we-sh>svg{width:22px;height:22px;flex:none;margin:0;color:var(--akc);stroke-width:1.8}
+.dzh .ile{font-size:15px}
+/* pasek sezonu: niski (pierwszy ekran telefonu – test_porzadek) */
+.sezon-pasek.sezon-pasek{--cx:14px;--cy:0px;padding:0 14px 6px}
+.col .sezon-pasek.card.card>h2:first-child{margin-bottom:4px;padding-top:7px;padding-bottom:7px;font-size:17px}
+/* kategorie na liście (główna, „Inne kategorie”, „Ceny według grup”): każda = własny jasny pasek w kolorze działu, nie zwykła linijka */
+.col .kat-lista{gap:8px 16px}
+.col .kat-lista li,.col .kat-lista li:last-child,.col .kat-lista li.kol-k{border:0}
+.col .kat-w{background:var(--gt);border-bottom:1.5px solid var(--gl);border-radius:10px 10px 0 0;padding:9px 12px;height:100%;box-sizing:border-box}
+.col .kat-w:hover{background:var(--akc-tlo)}
+.col .kat-n b{font-size:17px;font-weight:700}
+.col .kat-ile{color:var(--tekst);font-weight:600}
+/* grupy rozwijane na /ceny/<dział>/ i litery A–Z */
+.col .cz-gr.cz-gr{border-top:0;padding-bottom:0;margin-bottom:8px}
+.col .cz-gr>summary{background:var(--gt);border-bottom:1.5px solid var(--gl);border-radius:10px 10px 0 0;padding:6px 36px 6px 12px}
+.col .cz-gr>summary::after{right:14px}
+.czpage .cz-gr .cz-gt{font-size:18px;font-weight:700}
+.col .az-h{background:var(--gt);border-bottom:1.5px solid var(--gl);border-radius:8px 8px 0 0;padding:5px 12px;font-weight:750}
+/* „Co Cię dotyczy?” – podpis filtra, mocniejszy od przycisków */
+.rkpage .dt-h{font-weight:750;font-size:15px}
+/* /kalkulatory/: ostatnia, samotna karta zajmuje cały rząd (3 pozycje obok siebie) */
+@media(min-width:640px) and (max-width:959px){.dzialy>.dzk:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:960px){.dzialy>.dzk:last-child:nth-child(3n+1){grid-column:1/-1}.dzialy>.dzk:last-child:nth-child(3n+1) .kt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:720px){
+ .card{--cx:32px;--cy:28px}
+ .col .card.card:not(.ul-pasek)>h2:first-child,.col .card.card>.dzh,.col .ok-sek.ok-sek,.col .we-sh.we-sh,.col .cz-dz.cz-dz>h2{font-size:21px}
+ .col .card.dzk{--cx:24px;padding-left:24px;padding-right:24px}
+ .col .card.dzk>.dzh{margin-bottom:6px}
+ .col .ok-sek.ok-sek,.col .we-sh.we-sh,.col .cz-dz.cz-dz>h2{padding-left:32px;padding-right:32px}
+ .sezon-pasek.sezon-pasek{--cx:32px;padding:0 32px 8px}
+ .col .sezon-pasek.card.card>h2:first-child{font-size:19px}
+}
+/* N385: szczegóły – pierwsza pozycja bez drugiej linii tuż pod paskiem; opis pod paskiem do lewej; pasek nad listą kart przy samej liście */
+.col .card.card#nowe>h2:first-child{margin:calc(-1*var(--cy)) calc(-1*var(--cx)) 14px;text-align:left}
+.dzh+.kt-grid>.kt:first-child,h2+.kt-grid>.kt:first-child{border-top-color:transparent}
+.col .card.card>h2:first-child~.pyt{text-align:left;margin-left:0;margin-right:0;max-width:680px}
+.okpage .ok-sek.ok-sek{margin-bottom:-10px}
+.rkpage .dt{background:var(--gt);border-bottom:1.5px solid var(--gl);border-radius:var(--r) var(--r) 0 0;padding:3px 0 3px 14px;margin:12px 0 4px}
+.rkpage .mo-h{font-size:17px;font-weight:750}
+.cz-dl.cz-dl{padding-top:14px}
+@media(max-width:639px){.okpage .ok-sek.ok-sek,.rkpage .dt{margin-left:-8px;margin-right:-8px}}
+@media(min-width:960px){.dzh+.kt-grid>.kt:nth-child(-n+3):not(.dzk:not(:last-child) *),h2+.kt-grid>.kt:nth-child(-n+3){border-top-color:transparent}}
+.col .card.card.moje{padding:var(--cy) var(--cx);background:var(--karta);border:0;border-radius:var(--r)}
+@media(min-width:640px) and (max-width:959px){h2+.kt-grid>.kt:nth-child(2){border-top-color:transparent}}

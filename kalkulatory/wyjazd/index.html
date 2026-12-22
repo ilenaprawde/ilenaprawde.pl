@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=c0079f72">
+<link rel="stylesheet" href="/proba.css?v=5f949d28">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-strona="kalk" data-id="wyjazd" data-baza="" class="dz-dom">
@@ -69,7 +69,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <p class="przyk" id="przyk">Przykład z odc. #38: dom na gaz, 4895 zł/sezon (listopad 2026); 4 dni z 21 na 16°C (KAPE, Viessmann). Wpisz swoje.</p>
  
  <p class="zfilmu"><span class="zf-f">W filmie #38 (18.12.2026) wyszło: różnica <b>28 zł</b> za 4 dni</span></p>
- <p class="zrl" id="zrl">Ceny ze źródła, sprawdzone ręcznie · <a href="/jak-liczymy/">Jak liczymy →</a></p>
+ <p class="zrl" id="zrl">Ceny ze źródła, sprawdzone ręcznie · <a href="/jak-liczymy/">Jak liczymy →</a></p>
  <details class="zgl" id="zgl"><summary>Zgłoś błąd w liczbach</summary>
 <form id="fzgl" data-id="wyjazd" novalidate><label for="tzgl">Która liczba się nie zgadza? Skąd wiesz?</label><textarea id="tzgl" maxlength="500" rows="3" placeholder="Np. w moim sklepie ta sama rzecz kosztuje 12,99 zł"></textarea>
 <input class="sr" tabindex="-1" autocomplete="off" id="wzgl" aria-hidden="true"><button class="cta" type="submit" id="bzgl">Wyślij zgłoszenie</button>
@@ -97,7 +97,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
   <h3>Skąd liczby w polach</h3><ul class="mono-s rodz"><li><b>Roczny koszt ogrzewania domu</b>: cena ze źródła, sprawdzona ręcznie</li><li><b>Ile dni wyjazdu</b>: założenie przykładu – wpisz swoje</li><li><b>O ile stopni przykręcisz</b>: założenie przykładu – wpisz swoje</li></ul><h3>Kiedy wynik będzie inny</h3><p class="mono-s">Wynik będzie inny, gdy Twoje liczby różnią się od przykładu – najbardziej zmienia go: roczny koszt ogrzewania domu i ile dni wyjazdu.</p>
   <p class="spr" id="csd" hidden></p>
   <details class="wklej" id="wklej"><summary>Wklej u siebie</summary>
-   <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="/dla-mediow/">Jak to zrobić →</a></p>
+   <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="/dla-mediow/">Jak to zrobić →</a></p>
    <textarea id="kod-wyjazd" class="kod" rows="4" readonly aria-label="Kod do wklejenia">&lt;iframe src=&quot;https://ilenaprawde.pl/osadz/wyjazd/&quot; title=&quot;Wyjazd zimą: ile daje przykręcony piec? – kalkulator ilenaprawde.pl&quot; data-ile=&quot;wyjazd&quot; style=&quot;width:100%;max-width:640px;height:640px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
 &lt;p style=&quot;font-size:14px&quot;&gt;Kalkulator: &lt;a href=&quot;https://ilenaprawde.pl/kalkulatory/wyjazd/?z=osadz&quot;&gt;Wyjazd zimą: ile daje przykręcony piec? – ilenaprawde.pl&lt;/a&gt;&lt;/p&gt;
 &lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://ilenaprawde.pl&quot;||!d||d.ilenaprawde!==&quot;wysokosc&quot;||!/^[a-z0-9-]+$/.test(d.id))return;document.querySelectorAll('iframe[data-ile=&quot;'+d.id+'&quot;]').forEach(function(f){f.style.height=d.h+&quot;px&quot;})});&lt;/script&gt;</textarea>
@@ -117,7 +117,7 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
  <details><summary>Jak to policzyć samemu?</summary><p>Wzór: zwykły dzień = roczny koszt ÷ 212 dni sezonu; oszczędność = zwykły dzień × dni wyjazdu × stopnie × 6% (najwyżej 100%); to górna granica – dom stygnie stopniowo.</p></details>
  <details><summary>Skąd są liczby?</summary><p>Przykład z odc. #38: dom 120 m² na gaz, 15 000 kWh ciepła rocznie, gaz 0,31 zł/kWh z dystrybucją, kocioł 95% = ok. 4895 zł za sezon (jak w #7, #15, #31); 4 dni wyjazdu, z 21 na 16°C. 1°C ≈ 6% kosztu ogrzewania (KAPE, Viessmann); sezon październik–kwiecień – 212 dni. Wynik to górna granica: dom nie wychładza się od razu. Pompa ciepła z podłogówką: bezwładność i grzałka przy dogrzewaniu – oszczędność bliska zeru (Murator 20.10.2026, Globenergia). Bezpieczna temperatura przy wyjeździe zimą: ok. 15–16°C (Murator; Viessmann – nie poniżej 16°C).</p></details>
 </section>
-<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Zobacz też</h2><div class="mini" id="mini"><a href="/kalkulatory/stopien/"><small>Film #15</small><p>Grzej o 1°C mniej</p></a><a href="/kalkulatory/pokoj/"><small>Film #31</small><p>Pusty pokój: przykręć kaloryfer</p></a><a href="/kalkulatory/ferie/"><small>Auto i podróże</small><p>Ferie w górach: ile kosztują</p></a><a href="/kalkulatory/ogrzewanie/"><small>Film #7</small><p>Ogrzewanie domu: co najtańsze</p></a></div><a class="wszystkie" href="/kategoria/ogrzewanie-i-dom/">Wszystkie: Ogrzewanie i dom →</a></section>
+<section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Zobacz też</h2><div class="mini" id="mini"><a href="/kalkulatory/stopien/"><small>Film #15</small><p>Grzej o 1°C mniej</p></a><a href="/kalkulatory/pokoj/"><small>Film #31</small><p>Pusty pokój: przykręć kaloryfer</p></a><a href="/kalkulatory/ferie/"><small>Auto i podróże</small><p>Ferie w górach: ile kosztują</p></a><a href="/kalkulatory/ogrzewanie/"><small>Film #7</small><p>Ogrzewanie domu: co najtańsze</p></a></div><a class="wszystkie" href="/kategoria/ogrzewanie-i-dom/">Wszystkie: Ogrzewanie i dom →</a></section>
 <section class="card pomysl" aria-labelledby="hpom"><h2 id="hpom">Co mam sprawdzić?</h2>
 <form id="fpom" novalidate><label class="sr" for="tpom">Twój pomysł na rachunek</label><textarea id="tpom" name="tekst" maxlength="500" rows="3" placeholder="Np. ile kosztuje pies przez rok?" required></textarea>
 <p class="licz"><span id="lpom">0</span>/500</p><input class="sr" tabindex="-1" autocomplete="off" name="www" id="wpom" aria-hidden="true">
