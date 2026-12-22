@@ -1,100 +1,106 @@
 {
- "data": "2026-12-21",
+ "data": "2026-12-22",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "karp?",
+  "Netflix?",
+  "abonament?",
   "Wigilia?",
   "promocja?",
   "siłownia?",
   "drukarka?",
   "wyjazd zimą?",
-  "garaż?",
   "prąd?",
-  "hot dog za żappsy?"
+  "karp?"
  ],
  "sezon": "Wigilia?",
  "film_wczoraj": {
-  "nr": 40,
-  "id": "karp",
-  "slowo": "karp?"
+  "nr": 121,
+  "id": "streaming",
+  "slowo": "Netflix?"
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-21.json",
-  "yt": "yt_2026-12-21.json"
+  "ruch": "ruch_2026-12-22.json",
+  "yt": "yt_2026-12-22.json"
  },
  "wyniki": {
+  "abonament": {
+   "strona": 9,
+   "yt": 119,
+   "razem": 128,
+   "slowo": "abonament?"
+  },
   "wigilia": {
-   "strona": 11,
+   "strona": 10,
    "yt": 55,
-   "razem": 66,
+   "razem": 65,
    "slowo": "Wigilia?"
   },
   "obnizka": {
    "strona": 14,
-   "yt": 39,
-   "razem": 53,
+   "yt": 43,
+   "razem": 57,
    "slowo": "promocja?"
   },
   "silownia": {
-   "strona": 8,
-   "yt": 39,
-   "razem": 47,
+   "strona": 0,
+   "yt": 36,
+   "razem": 36,
    "slowo": "siłownia?"
   },
   "drukarka": {
    "strona": 13,
-   "yt": 18,
-   "razem": 31,
+   "yt": 20,
+   "razem": 33,
    "slowo": "drukarka?"
   },
   "wyjazd": {
    "strona": 16,
-   "yt": 14,
-   "razem": 30,
+   "yt": 15,
+   "razem": 31,
    "slowo": "wyjazd zimą?"
   },
-  "garaz": {
-   "strona": 3,
-   "yt": 21,
-   "razem": 24,
-   "slowo": "garaż?"
-  },
-  "karp": {
-   "strona": 16,
-   "yt": 0,
-   "razem": 16,
-   "slowo": "karp?"
+  "streaming": {
+   "strona": 13,
+   "yt": 2,
+   "razem": 15,
+   "slowo": "Netflix?"
   },
   "g12": {
    "strona": 0,
-   "yt": 12,
-   "razem": 12,
+   "yt": 14,
+   "razem": 14,
    "slowo": "prąd?"
   },
-  "zappsy": {
-   "strona": 0,
-   "yt": 12,
-   "razem": 12,
-   "slowo": "hot dog za żappsy?"
-  },
-  "abonament": {
-   "strona": 9,
-   "yt": 2,
-   "razem": 11,
-   "slowo": "abonament?"
+  "karp": {
+   "strona": 14,
+   "yt": 0,
+   "razem": 14,
+   "slowo": "karp?"
   },
   "podzial-abonamentu": {
    "strona": 0,
-   "yt": 9,
-   "razem": 9,
+   "yt": 14,
+   "razem": 14,
    "slowo": "plan rodzinny?"
   },
-  "lek-dawka": {
+  "prad-swieta": {
+   "strona": 11,
+   "yt": 0,
+   "razem": 11,
+   "slowo": "prąd w święta?"
+  },
+  "zappsy": {
    "strona": 0,
-   "yt": 4,
-   "razem": 4,
-   "slowo": "tabletka?"
+   "yt": 7,
+   "razem": 7,
+   "slowo": "hot dog za żappsy?"
+  },
+  "garaz": {
+   "strona": 3,
+   "yt": 3,
+   "razem": 6,
+   "slowo": "garaż?"
   },
   "led": {
    "strona": 0,
@@ -102,11 +108,11 @@
    "razem": 3,
    "slowo": "żarówka?"
   },
-  "lpg": {
+  "lek-dawka": {
    "strona": 0,
    "yt": 3,
    "razem": 3,
-   "slowo": "tankowanie?"
+   "slowo": "tabletka?"
   },
   "papierosy": {
    "strona": 3,
@@ -120,23 +126,29 @@
    "razem": 2,
    "slowo": "ogrzewanie?"
   },
-  "streaming": {
-   "strona": 0,
-   "yt": 2,
-   "razem": 2,
-   "slowo": "Netflix?"
-  },
   "akcyza-alkohol": {
    "strona": 1,
    "yt": 0,
    "razem": 1,
    "slowo": "akcyza?"
   },
+  "kino-unlimited": {
+   "strona": 1,
+   "yt": 0,
+   "razem": 1,
+   "slowo": "bilet do kina?"
+  },
   "lampki": {
    "strona": 0,
    "yt": 1,
    "razem": 1,
    "slowo": "oświetlenie?"
+  },
+  "lpg": {
+   "strona": 0,
+   "yt": 1,
+   "razem": 1,
+   "slowo": "tankowanie?"
   },
   "opakowanie": {
    "strona": 0,
@@ -161,12 +173,6 @@
    "yt": 1,
    "razem": 1,
    "slowo": "ładowanie?"
-  },
-  "zamiennik": {
-   "strona": 0,
-   "yt": 1,
-   "razem": 1,
-   "slowo": "lek z apteki?"
   }
  }
 }
