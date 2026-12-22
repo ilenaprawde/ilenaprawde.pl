@@ -108,13 +108,16 @@ const zWywolan = c => {
   const zap = [], L0 = I.licz, W0 = I.WIGILIA && I.WIGILIA.licz;
   const zapisz = r => { try { (r.l || []).forEach(([a, b]) => zap.push([String(a).replace(/\s*\([^)]*\)/g, ''), kwoty(b)])); if (isFinite(r.sv)) zap.push(['', [Math.abs(r.sv)]]); if (isFinite(r.suma)) zap.push(['', [r.suma]]); } catch (e) { /* */ } };
   I.licz = function () { const w = L0.apply(this, arguments); zapisz(w.r); return w; };
+  const Z0 = I.zappsZl; I.zappsZl = n => { const x = Z0(n); zap.push(['', [Math.round(x * 100) / 100]]); return x; };   // N393: wartość żappsów – wspólna funkcja i stała kalkulatora (sprawdzona niżej)
   if (W0) I.WIGILIA.licz = function () { const w = W0.apply(this, arguments); zapisz(w); return w; };
   try { const { v, r } = L0(c); const wiersz = e => { const l = r.l.find(l => (e instanceof RegExp ? e.test(l[0]) : l[0] === e)); return [l[0], String(l[1])]; };
-    s.sd({ c, v, r, wiersz, w: e => wiersz(e)[1] }); } catch (e) { /* */ } finally { I.licz = L0; if (W0) I.WIGILIA.licz = W0; }
+    s.sd({ c, v, r, wiersz, w: e => wiersz(e)[1] }); } catch (e) { /* */ } finally { I.licz = L0; I.zappsZl = Z0; if (W0) I.WIGILIA.licz = W0; }
   const out = zap.flatMap(x => x[1]);
   zap.forEach(([a, ka]) => zap.forEach(([b, kb]) => { if (a && a === b && ka.length && kb.length) out.push(Math.abs(ka[0] - kb[0]), 2 * ka[0] - kb[0]); }));
   return out;
 };
+{ const z = I.licz(I.KALK.find(k => k.id === 'zappsy')), hd = I.wrs(z.r, /^Darmowe hot dogi/) || Number((z.r.l.find(l => /^Darmowe hot dogi/.test(l[0])) || [])[1]);
+  ok(Math.abs(I.zappsZl(z.v.p) * hd - z.r.sv) < 0.01, 'N393: zappsZl ≠ wartość hot dogów w kalkulatorze żappsów'); }
 I.KALK.forEach(c => {
   const h = czyt(`kalkulatory/${c.id}/index.html`); if (!h) return;
   const d = (/<meta name="description" content="([^"]*)"/.exec(h) || [])[1]; if (!d) return;

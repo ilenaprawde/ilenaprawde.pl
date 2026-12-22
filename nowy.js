@@ -111,8 +111,10 @@
   // N171: linijka „Przykład: … (źródło, data). Wpisz swoje.” – po zmianie pól przez użytkownika „Twoje liczby.”
   const pz = $('przyk');
   if (pz && c.prz) {
-   const zm = c.in.some(x => { const e = $('f_' + x.id); if (!e) return false; return x.chk ? (e.checked ? '1' : '0') !== x.v : x.opt ? e.value !== String(x.v) : x.txt ? e.value.trim() !== x.v : !(e.value.trim() === String(x.v).trim() || num(e.value) === num(x.v)); });
-   ust(pz, zm ? 'Twoje liczby.' : I.przykladTekst(c) + ' Wpisz swoje.');
+   const W = c.wst, baza = x => W && W.set[x.id] != null ? W.set[x.id] : x.v;   // N393: wstawiony przykład = nowy punkt odniesienia
+   const zm = c.in.some(x => { const e = $('f_' + x.id); if (!e) return false; const d = baza(x); return x.chk ? (e.checked ? '1' : '0') !== d : x.opt ? e.value !== String(d) : x.txt ? e.value.trim() !== d : !(e.value.trim() === String(d).trim() || num(e.value) === num(d)); });
+   const pa = $('przyk-a'), al = pa && !pa.hidden;   // N393: „… Wpisz swoje albo wybierz inny przykład ↓”
+   ust($('przyk-t') || pz, zm ? (al ? 'Twoje liczby – albo' : 'Twoje liczby.') : (W ? W.prz : I.przykladTekst(c)) + (al ? ' Wpisz swoje albo' : ' Wpisz swoje.'));
    pz.classList.toggle('twoje', zm);
   }
   // suma paragonu

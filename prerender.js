@@ -24,7 +24,6 @@ const WARIANTY = {   // 2–4 warianty dobrane do kalkulatora (nadpisują pola; 
   podroz: [['1 dorosły', { dd: '1', dz: '0' }], ['2 dorosłych + 2 dzieci (przykład)', {}], ['4 dorosłych', { dd: '4', dz: '0' }]],
   'allegro-smart': [['6 paczek w roku', { n: '6' }], ['12 paczek (przykład)', {}], ['24 paczki w roku', { n: '24' }]],
   pizza: [['1 raz w miesiącu', { n: '1' }], ['2 razy w miesiącu', { n: '2' }], ['4 razy w miesiącu', { n: '4' }]],
-  opakowanie: [['180 sztuk w roku', { z: '180' }], ['365 sztuk (przykład)', {}], ['730 sztuk w roku', { z: '730' }]],
   'lek-dawka': [['6 tabletek', { k: '6' }], ['12 tabletek (przykład)', {}], ['24 tabletki', { k: '24' }]]
 };
 
@@ -43,7 +42,7 @@ function linkuj(t) {   // domeny źródeł (np. selectra.pl, mediamarkt.pl) → 
   return out + html(t.slice(i));
 }
 
-module.exports = function prerender(c, { I, opub, baza = '' }) {
+module.exports = function prerender(c, { I, opub, baza = '', bezTabeli = false }) {
   const { licz, zdanie, zlc, zl, przykladTekst, KALK, ODCINKI, CATS } = I;
   const { v, r } = licz(c);
   const z = zdanie(c, r, v);
@@ -59,7 +58,7 @@ module.exports = function prerender(c, { I, opub, baza = '' }) {
   const wiersze = [];
   warianty.forEach(([l, s]) => { try { const rr = licz(c, s).r; if (rr && (rr.svt || Number.isFinite(rr.sv))) wiersze.push([l, rr.svt || zl(rr.sv), c.tab3 ? rr.najt : null]); } catch (e) { /* wariant poza zakresem – pomijamy */ } });
   const kol = c.tab3 ? 'Najniższa cena' : String(r.sk || 'Wynik').toLowerCase().replace(/^./, x => x.toUpperCase());
-  const tabela = wiersze.length >= 2 ? `<section class="card tabela" aria-labelledby="ht"><h2 id="ht">Przykładowe warianty</h2>
+  const tabela = !bezTabeli && wiersze.length >= 2 ? `<section class="card tabela" aria-labelledby="ht"><h2 id="ht">Przykładowe warianty</h2>
 <table><thead><tr><th scope="col">Wariant</th><th scope="col">${html(kol)}</th>${c.tab3 ? '<th scope="col">Najtańsze</th>' : ''}</tr></thead><tbody>
 ${wiersze.map(([l, w, n3]) => `<tr><th scope="row">${html(l)}</th><td>${html(w)}</td>${c.tab3 ? `<td class="n3">${html(n3 || '')}</td>` : ''}</tr>`).join('\n')}
 </tbody></table><p class="small">Pozostałe wartości jak w przykładzie powyżej; w kalkulatorze wpiszesz swoje.</p></section>` : '';

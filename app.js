@@ -151,8 +151,24 @@ function kalk(c){
  function wartosci(){const v={};let bad=false;c.in.forEach(x=>{const e=$('f_'+x.id);v[x.id]=x.chk?(e.checked?1:0):x.txt?e.value.trim():num(e.value)});
   c.in.forEach(x=>{const wid=widoczne(x,v),d=$('f_'+x.id).closest('.f');if(d)d.hidden=!wid;if(!wid)v[x.id]=x.txt?x.v:num(x.v);else if(x.txt){}else if(!(v[x.id]>=0)){if(x.opc&&!$('f_'+x.id).value.trim())v[x.id]=0;else bad=true}});   // opc: puste pole = 0 (źródło „brak”)
   if(zaawD)zaawD.hidden=![...zaawD.querySelectorAll('.f')].some(d=>!d.hidden);
+  if(c.nazwy){const P=c.nazwy(c,v,c.wst);if(P)v._p=P;nazwyPol(P)}   // N393: nazwy produktów z przykładu
   if(c.lista){v.items=items.map(z=>({nm:z.nm.trim(),w:num(z.w),n:num(z.n),h:num(z.h),o:z.o==='1'}));v.items.forEach(z=>{if(!(z.w>=0&&z.n>=0&&z.h>=0&&z.h<=24))bad=true});if(!(v.d>=1))bad=true}
   return{v,bad}}  // ukryte pola: nie liczą się (wartość domyślna)
+ // N393: „Inne przykłady” (wiersze z budowy: inne_przyklady.js) – „Wstaw” zmienia liczby, nazwy, linijkę „Przykład” i źródło z datą
+ function nazwyPol(P){[1,2,3].forEach(i=>{const e=$('f_c'+i),q=$('f_q'+i);if(!e||!q)return;const n=P?P.n[i-1]:c.in.find(x=>x.id==='c'+i).l.split(': ')[0],g=e.closest('.grupa');
+  if(g){const h=g.querySelector('h3');if(h&&h.textContent!==n)h.textContent=n}else [[e,'cena'],[q,'ilość']].forEach(([z,t])=>{z.closest('.f').querySelector('label > span').textContent=n+': '+t})})}
+ const SP=$('przyklady'),etyk={};
+ if(SP){const dz=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'}),W=[...SP.querySelectorAll('.w')];W.forEach(w=>{if(w.dataset.do<dz)w.hidden=true});   // cena bez świeżego odczytu – wiersz znika też bez nowej budowy strony
+  const D=SP.querySelector('details');if(D&&!D.querySelector('.w:not([hidden])'))D.hidden=true;
+  if(W.filter(w=>!w.hidden).length<2){SP.hidden=true;const a=$('przyk-a');if(a)a.hidden=true}
+  SP.addEventListener('click',ev=>{const b=ev.target.closest('button.w');if(b)wstaw(b)})}
+ function opisPrzykladu(b){const w=c.wst;SP.querySelectorAll('button.w').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));x.querySelector('u').textContent=x===b?'✓ Wstawione':'Wstaw'});
+  c.in.forEach(x=>{const s=$('f_'+x.id).closest('.f').querySelector('label > span'),n=w&&w.lab&&w.lab[x.id];if(n){if(!(x.id in etyk))etyk[x.id]=s.textContent;s.textContent=n}else if(x.id in etyk){s.textContent=etyk[x.id];delete etyk[x.id]}});
+  const z=$('zrl');if(z){if(!z.dataset.t)z.dataset.t=z.firstChild.nodeValue;z.firstChild.nodeValue=w?w.zrl+' · ':z.dataset.t}
+  document.querySelectorAll('.zfilmu,.dorank').forEach(e=>{e.hidden=!!w})}   // wynik filmu i porada dotyczą pierwszego przykładu
+ const czyscAdres=()=>{try{const Q=new URLSearchParams(location.search);c.in.forEach(x=>Q.delete(x.id));history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q.toString():''))}catch(e){}};
+ function wstaw(b){c.wst=JSON.parse(b.dataset.w);opisPrzykladu(b);c.in.forEach(x=>ustaw(x.id,c.wst.set[x.id]!=null?c.wst.set[x.id]:x.v));czyscAdres();run();
+  const y=$('wynik').getBoundingClientRect().top+scrollY-110;scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
  function run(){const {v,bad}=wartosci();$('cerr').hidden=!bad;if(bad)return;
   if(c.lista){try{localStorage.setItem(LK,c.zS(items))}catch(e){}}
   const r=c.f(v);const cl=$('cl');cl.innerHTML='';
@@ -170,10 +186,10 @@ function kalk(c){
   sv.style.color=r.kol?'var(--'+r.kol+')':/OSZCZ|TAŃSZE|NAJTANIEJ/.test(r.sk)?'var(--green)':r.sv>=500?'var(--red)':r.sv>=50?'var(--amber)':'var(--green)';if(window.__rstChk)window.__rstChk()}
  if($('cw'))$('cw').textContent=c.w;if($('cs')&&!$('cs').dataset.pre)$('cs').textContent=c.s||'';   // data-pre: źródła z linkami są już w HTML (prerender)
  // N159: „Przywróć domyślne” (c.reset) – widoczny tylko gdy któreś pole różni się od wartości domyślnej; czyści też liczby z adresu
- if(c.reset){const rb=el('button','rst','Przywróć domyślne');rb.type='button';rb.id='rst';rb.hidden=true;box.after(rb);
+ if(c.reset){const rb=el('button','rst',SP?'Wróć do pierwszego przykładu':'Przywróć domyślne');rb.type='button';rb.id='rst';rb.hidden=true;box.after(rb);
   const zm=()=>c.in.some(x=>{const e=$('f_'+x.id);return x.chk?(e.checked?'1':'0')!==x.v:x.opt?e.value!==String(x.v):x.txt?e.value.trim()!==x.v:!(e.value.trim()===String(x.v).trim()||num(e.value)===num(x.v))});
-  window.__rstChk=()=>{rb.hidden=!zm()};
-  rb.onclick=()=>{c.in.forEach(x=>{const e=$('f_'+x.id);if(x.chk)e.checked=x.v==='1';else{e.value=x.v;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(x.v))))}});
+  window.__rstChk=()=>{rb.hidden=!(zm()||c.wst)};
+  rb.onclick=()=>{if(c.wst){c.wst=null;opisPrzykladu(null)}c.in.forEach(x=>{const e=$('f_'+x.id);if(x.chk)e.checked=x.v==='1';else{e.value=x.v;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(x.v))))}});
    try{const Q=new URLSearchParams(location.search);c.in.forEach(x=>Q.delete(x.id));history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q.toString():'')+location.hash)}catch(e){}
    run();rb.hidden=true};setTimeout(window.__rstChk,0)}
  // „Ceny sprawdzone: DD.MM.RRRR” – tylko kalkulatory z cenami śledzonymi przez tygodniową kontrolę (dane/ceny_sprawdzone.json; plik zapisuje automat)

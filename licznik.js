@@ -3,6 +3,7 @@
 // w pola, bez adresu strony, bez cookies i bez localStorage. Worker liczy dzienne sumy (zdarzenie + id), bez IP i user-agenta.
 // Zdarzenia: oblicz (pierwsza zmiana pola w kalkulatorze na wizytę), ulubione (dodanie gwiazdki), przypomnienie (.ics),
 // udostepnij (przycisk „Udostępnij”), powiazany (klik w inny kalkulator z tej strony), dotyczy (kafelek „Co Cię dotyczy?”);
+// N393: przyklad <id kalkulatora> – ktoś wstawił przykład z „Inne przykłady” (tylko nazwa kalkulatora, nie który przykład);
 // N333: wejscie_ai <asystent> <id strony> – wejście z ChatGPT, Perplexity, Claude, Gemini, Copilot (utm_source albo odsyłacz).
 // N344: „Szukaj ceny” na /ceny/ i /ceny/<dział>/ – szukaj_ceny (ktoś wpisał zapytanie i przestał pisać / nacisnął szukaj),
 // szukaj_ceny_klik (kliknął wynik), szukaj_ceny_brak (zostało zapytanie bez wyniku); id = dział (ceny, zywnosc, paliwa…).
@@ -14,7 +15,7 @@
   // jak licznik odwiedzin: bez testów automatycznych (?test=1, webdriver) i bez przeglądarki z wyborem „nie licz mnie” (?nieliczmnie – /prywatnosc/)
   try { if (navigator.webdriver || /[?&]test=1(&|$)/.test(location.search) || localStorage.getItem('nie_licz')) return; } catch (e) { /* brak pamięci = liczymy */ }
   var URL_L = 'https://ilenaprawde-bot.ilenaprawde.workers.dev/l';
-  var ZD = { wejscie: 1, oblicz: 1, ulubione: 1, przypomnienie: 1, udostepnij: 1, powiazany: 1, dotyczy: 1, szukaj_ceny: 1, szukaj_ceny_klik: 1, szukaj_ceny_brak: 1 };
+  var ZD = { wejscie: 1, oblicz: 1, ulubione: 1, przypomnienie: 1, udostepnij: 1, powiazany: 1, dotyczy: 1, przyklad: 1, szukaj_ceny: 1, szukaj_ceny_klik: 1, szukaj_ceny_brak: 1 };
   var raz = {};
   var b = document.body || {}, ds = b.dataset || {};
   var kalk = ds.strona === 'kalk' && ds.id ? ds.id : '';
@@ -75,6 +76,7 @@
     if (t.classList.contains('czs-r')) { clearTimeout(czT); slij('szukaj_ceny', dzial); slij('szukaj_ceny_klik', dzial); return; }
     var li = t.closest('[data-id]'), idLi = li ? li.getAttribute('data-id') : '';
     if (kalk && t.closest('.kchips')) slij('oblicz', kalk);
+    if (kalk && t.matches('#przyklady button.w')) { slij('przyklad', kalk); return; }   // N393
     if (t.id === 'ul-gw') { if (t.getAttribute('aria-pressed') !== 'true') slij('ulubione', kalk); return; }
     if (t.hasAttribute('data-ile-bez')) return;   // N352: „Inny kalendarz (plik)” – to samo kliknięcie już policzone
     if (t.classList.contains('ok-ics') || /\.ics$/.test(t.getAttribute('href') || '')) { slij('przypomnienie', idLi || strona); return; }

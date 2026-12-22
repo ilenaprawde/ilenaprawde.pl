@@ -66,6 +66,7 @@ const { execFileSync } = require('child_process');
 const prerender = require('./prerender.js');   // N185
 const N214 = require('./strony_n214.js');   // N214: /oszczednosci/, /okazje/, „Wynik z filmu”, ikony
 const SC = require('./strony_ceny.js');
+const IP = require('./inne_przyklady.js');   // N393: „Inne przykłady” pod polami (zastępują przyciski, „Przykładowe warianty” i pytanie „Ile wyszło w filmie”)
 const SW = require('./strony_weekend.js');
 const ST = require('./strony_tydzien.js');   // N375: „W tygodniu” (/w-tygodniu/, /w-tygodniu/<woj>/; dane/w_tygodniu.json z fabryki)   // N339: „Na weekend w Twoim województwie” (/weekend/, /weekend/<woj>/; dane/weekend.json z fabryki)
 const SIX = require('./strony_indeks.js');   // N266: Indeks Ile Naprawdę /indeks/ (co miesiąc, dane z fabryka/silnik/indeks.py)   // N215: /ceny/ (co potaniało, co podrożało) i tygodnik /tydzien/
@@ -176,7 +177,7 @@ function seoKalk(c) {
   // „Pytania”: prawdziwe pytania z odpowiedziami z danych odcinka/kalkulatora (N333: wystarczy 1; Google od 7.05.2026 nie pokazuje wyników FAQ, znacznik FAQPage zostaje)
   const faq = [];
   (c.faq || []).forEach(p => faq.push(p));   // faq: pytania charakterystyczne dla kalkulatora (dane.js)
-  if (w) faq.push([w.nr ? `Ile wyszło w filmie #${w.nr}?` : 'Ile wychodzi przy przykładowych danych?',
+  if (w && !IP.IDS.includes(c.id)) faq.push([w.nr ? `Ile wyszło w filmie #${w.nr}?` : 'Ile wychodzi przy przykładowych danych?',
     `${w.zd} To ${w.nr ? 'przykład z filmu' : 'wynik dla przykładu z kalkulatora'} – wpisz swoje liczby, a wynik się zmieni.`]);
   if (c.w) faq.push(['Jak to policzyć samemu?', kropka(`Wzór: ${c.w}`)]);
   if (zs.length) faq.push(['Skąd są liczby?', zs.map(kropka).join(' ')]);
@@ -743,8 +744,10 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
     return poz.length ? `
 <section class="card hub" aria-labelledby="hu"><h2 id="hu">Koszt prądu konkretnych urządzeń</h2><p class="small">Ten sam wzór (moc × czas × cena prądu), ale z prawdziwym przykładem, typowym czasem pracy i pytaniami dla danego urządzenia.</p><div class="kt-grid">${poz.join('')}</div></section>` : '';
   };
+  const INNE = IP.wiersze(window.ILE, CENY_D, DZIS_C);   // N393
   KALK.forEach(c => {
-    const stary = fs.readFileSync(`kalkulatory/${c.id}/index.html`, 'utf8'), seo = seoKalk(c), PR = prerender(c, { I: window.ILE, opub: o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now()), baza: BAZA });   // N185
+    const IN = IP.sekcja(INNE[c.id], window.ILE);
+    const stary = fs.readFileSync(`kalkulatory/${c.id}/index.html`, 'utf8'), seo = seoKalk(c), PR = prerender(c, { I: window.ILE, opub: o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now()), baza: BAZA, bezTabeli: IP.IDS.includes(c.id) });   // N185
     const lk = c.lk ? `<a class="cta" href="${BAZA}${c.lk[0]}">${esc(c.lk[1])}</a>` : '';   // N258: c.pw = linijki pod wynikiem: [[zdanie, adres?, tekst linku?], …] (np. robocizna z automatu, Czyste Powietrze przy docieplaniu)
     zapisz(cel(`kalkulatory/${c.id}/index.html`), glowa(stary) + `
 <body data-strona="kalk" data-id="${c.id}" data-baza="${BAZA}" class="${DZ[c.cat]}">
@@ -759,7 +762,7 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
  <div class="wynik" id="wynik" aria-live="polite">${PR.zd}
   <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
  <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">${PR.przyk}</p>${(() => { const T = window.ILE.przykladTab(c); return T ? '\n ' + SC.zeStylem(window.ILE.przykladTabHtml(T, HIST_K.mapa(T.w.map(w => w[2])))) : ''; })()}${(c.pw || []).map(x => `
+ <p class="przyk" id="przyk">${IN ? `<span id="przyk-t">${PR.przyk.replace(/ Wpisz swoje\.$/, ' Wpisz swoje albo')}</span> <a id="przyk-a" href="#przyklady">${esc(IN.lnk)}</a>` : PR.przyk}</p>${(() => { const T = window.ILE.przykladTab(c); return T ? '\n ' + SC.zeStylem(window.ILE.przykladTabHtml(T, HIST_K.mapa(T.w.map(w => w[2])))) : ''; })()}${(c.pw || []).map(x => `
  <p class="pw">${esc(x[0])}${x[1] ? ` <a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[2])}</a>` : ''}</p>`).join('')}
  ${koszHtml(c)}
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
@@ -770,7 +773,7 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
  <div id="cf" class="pola2"></div>
-</section>${hubHtml(c)}
+</section>${IN ? IN.html : ''}${hubHtml(c)}
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
  <div class="wyl-in">

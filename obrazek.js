@@ -285,8 +285,9 @@
     if (typeof k === 'string') k = k.replace(/[,;:]\s*$/, '');   // „10 zł,” (zdanie ciągnie się dalej) – na obrazku sama kwota
     return {
       pyt: pyt || c.h1 || c.st || c.t, a: a, k: k, b: b, kol: z.kol || '',
-      zalozenie: I.zalozenie ? I.zalozenie(c, v) : '',   // N235: tylko kalkulatory z ZALOZENIA (osoby, ilość, okres) – z bieżących pól
-      rada: rk ? rk.t : '', adres: ad.pokaz, link: pelny(ad.sciezka), plik: 'ile-naprawde-' + c.id + '.png'
+      zalozenie: v._p ? v._p.zal || '' : I.zalozenie ? I.zalozenie(c, v) : '',   // N235: tylko kalkulatory z ZALOZENIA (osoby, ilość, okres) – z bieżących pól
+      rada: v._p && v._p.m ? 'To różne marki – porównujemy tylko cenę' : rk && !v._p && !c.wst ? rk.t : '',   // N393: porada z rankingu tylko przy pierwszym przykładzie
+      adres: ad.pokaz, link: pelny(ad.sciezka), plik: 'ile-naprawde-' + c.id + '.png'
     };
   }
 

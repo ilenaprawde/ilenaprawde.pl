@@ -1602,3 +1602,25 @@ mark,.tresc mark{background:linear-gradient(transparent 68%,#FFE04A 68%);color:i
  .okpage .we-rz button i{display:block;font-size:13px}
 }
 @media(min-width:720px){.we-gd{justify-content:flex-start;gap:16px}.we-gd .we-d{flex:0 1 auto!important}}
+
+/* ---------- N393: „Inne przykłady” (inne_przyklady.js) – wiersze pod polami kalkulatora ---------- */
+.inne{scroll-margin-top:110px}
+.inne .op{margin:0 0 4px;font-size:15px;color:var(--mut)}
+.inne .w{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;min-height:44px;box-sizing:border-box;padding:12px 0;border:0;border-bottom:1px solid var(--linia);background:none;font:inherit;color:inherit;text-align:left}
+.inne .w[hidden]{display:none}
+.inne button.w{cursor:pointer}
+.inne button.w:focus-visible,.inne summary:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+.inne .w>span:first-child{min-width:0}
+.inne .w b{display:block;font-size:16px;font-weight:650}
+.inne .w small{display:block;font-size:14px;color:var(--mut);line-height:1.4}
+.inne .w .k{text-align:right;flex:none;max-width:48%}
+.inne .w .k b{font-size:18px;font-variant-numeric:tabular-nums}
+.inne .w .k u{font-size:14px;color:var(--akc);text-underline-offset:3px}
+.inne .w.on{background:var(--akc-tlo);margin:0 -10px;padding:12px 10px;width:calc(100% + 20px);border-radius:10px}
+.inne .w.on small{color:var(--tekst)}
+.inne summary{list-style:none;cursor:pointer;min-height:44px;box-sizing:border-box;padding:12px 0 4px;font-weight:650;color:var(--akc)}.inne summary::-webkit-details-marker{display:none}
+.inne .st{margin:12px 0 0;font-size:14px;color:var(--mut)}
+.przyk a{font-weight:700}
+@media(min-width:900px){.inne .l{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.inne .l details{grid-column:1/-1}}
+@media(hover:hover){.inne button.w:hover u{text-decoration-thickness:2px}}
+.dorank[hidden],.zfilmu[hidden]{display:none!important}

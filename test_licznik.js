@@ -50,7 +50,7 @@ const KOR = __dirname;
     ok(ciala.includes('ulubione garaz'), 'ulubione garaz');
     ok(ciala.includes('udostepnij garaz'), 'udostepnij garaz');
     ok(!link || ciala.some(x => /^powiazany [a-z0-9-]+$/.test(x) && x !== 'powiazany garaz'), 'powiazany <inny kalkulator>');
-    ok(ciala.every(x => /^(wejscie|oblicz|ulubione|przypomnienie|udostepnij|powiazany|dotyczy) [a-z0-9-]{1,48}$/.test(x)), 'tylko „zdarzenie id”');
+    ok(ciala.every(x => /^(wejscie|oblicz|ulubione|przypomnienie|udostepnij|powiazany|dotyczy|przyklad) [a-z0-9-]{1,48}$/.test(x)), 'tylko „zdarzenie id”');
     ok(!ciala.some(x => /8392|7531|\d{3,}/.test(x)) && !L.some(x => /[?&]/.test(x.url)), 'żadna wpisana liczba ani parametr adresu nie idzie do Workera');
     ok(L.every(x => !x.ciastka), 'bez cookies');
     const ls1 = await p.evaluate(() => Object.keys(localStorage).filter(k => k !== 'ile_ulubione_v1').sort().join(','));
