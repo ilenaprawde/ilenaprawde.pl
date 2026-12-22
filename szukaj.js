@@ -191,7 +191,7 @@
     var f = document.getElementById('czf'), j = document.getElementById('czsz');
     if (!f || !j) return;
     var I; try { I = JSON.parse(j.textContent); } catch (e) { return; }
-    I.e = I.e.map(function (x) { var d = I.dz[x[4]] || ['zywnosc', '']; return { id: x[3], h: x[0], n: x[1], s: x[2], u: '/ceny/' + d[0] + '/#c-' + x[3], d: d[1], c: x[5], z: x[6], k: x[7], r: I.r[x[8]], w: x[9], zl: x[10] || '', a: x[11] == null ? null : x[11], kr: x[12] || '' }; });
+    I.e = I.e.map(function (x) { var d = I.dz[x[4]] || ['zywnosc', '']; return { id: x[3], h: x[0], n: x[1], s: x[2], u: '/ceny/' + d[0] + '/#c-' + x[3], d: d[1], c: x[5], z: x[6], k: x[7], r: I.r[x[8]], w: x[9], zl: x[10] || '', a: x[11] == null ? null : x[11], kr: x[12] || '', pr: x[13] || 0 }; });
     var q = document.getElementById('czq'), box = document.getElementById('czw'), B = document.body.dataset.baza || '', wsz = false, r = [];
     function brakCeny(t, gdzie) {
       var p = el('p', 'sz-0 czs-0'), a = el('a', 'sz-pom', 'Napisz, co mamy sprawdzać →');
@@ -203,6 +203,29 @@
     var V = document.getElementById('czv'), AZ = document.getElementById('czaz'), DZ = document.getElementById('czdz'), KW = 'ile_ceny_widok_v1', widok = 'dz', LW = null, tok = 0;
     function aktT(a) { return a === 0 ? 'Sprawdzono dziś' : a > 0 ? 'Odczyt sprzed ' + a + ' ' + (a === 1 ? 'dnia' : 'dni') : a === -1 ? 'Brak aktualnej ceny' : ''; }
     function litera(h) { var c = (h || '').charAt(0).toLocaleUpperCase('pl'); return /[A-ZĄĆĘŁŃÓŚŹŻ]/.test(c) ? c : '#'; }
+    function wiersz(e, nazwa, pelna) {   // jeden wiersz widoku A–Z i strzałek (N381): nazwa, cena, zmiana w zł i %, dział, kiedy sprawdzona
+      var li = el('li', 'az-r'), a = el('a', 'czs-r'); a.href = B + e.u;
+      var s = el('span', 'czs-g'); s.appendChild(el('b', 'czs-h', nazwa)); s.appendChild(el('span', 'czs-c', e.c)); a.appendChild(s);
+      var m = e.zl && /^([▲▼]) (\S+) od (.+)$/.exec(e.z || '');
+      if (m) a.appendChild(el('span', 'czs-z ' + e.k, m[1] + ' ' + e.zl + ' (' + (m[1] === '▼' ? '−' : '+') + m[2] + ') od ' + m[3]));
+      var sm = el('small', 'czs-s'); sm.appendChild(el('span', 'az-dz', e.d));
+      sm.appendChild(document.createTextNode([pelna, aktT(e.a)].filter(Boolean).join(' · ')));
+      a.appendChild(sm); li.appendChild(a); return li;
+    }
+    // ---------- N381: strzałki ↑ „najbardziej podrożało” / ↓ „najbardziej potaniało” – od największej zmiany w % względem poprzedniej ceny ----------
+    // Kto wchodzi, rozstrzyga budowa (pole pr w indeksie, strony_ceny.js: tylko aktualne, bez województw); 0 = pominięte. Bez zapisu w przeglądarce.
+    var SO = document.getElementById('czso'), sort = '';
+    function filtrSort(t) {
+      var up = sort === 'up', wyn = t ? znajdzCeny(I, t) : null, l = document.getElementById('czso-l'), np = document.getElementById('czso-n');
+      var L = I.e.filter(function (e) { return up ? e.pr > 0 : e.pr < 0; }).sort(function (a, b) { return Math.abs(b.pr) - Math.abs(a.pr) || a.h.localeCompare(b.h, 'pl'); });
+      if (wyn) L = L.filter(function (e) { return wyn.indexOf(e) >= 0; });
+      document.getElementById('hso').textContent = up ? 'Najbardziej podrożało' : 'Najbardziej potaniało';
+      l.innerHTML = ''; np.innerHTML = '';
+      L.forEach(function (e) { l.appendChild(wiersz(e, e.h, e.n)); });
+      if (t && !wyn.length) brakCeny(t, np);
+      else np.textContent = L.length ? lCen(L.length).replace(/ę$/, 'a') + ' – od największ' + (up ? 'ego wzrostu' : 'ego spadku') + ', w porównaniu z poprzednią ceną.' : 'Żadna z ' + (t ? 'tych' : 'aktualnych') + ' cen nie ' + (up ? 'podrożała' : 'potaniała') + '.';
+      return L;
+    }
     function budujAZ() {
       var woj = ''; try { woj = localStorage.getItem('ile_ceny_woj_v1') || ''; } catch (e) {}   // tylko odczyt – wybór z /ceny/paliwa/ (N285)
       var W = {}; if (woj) I.e.forEach(function (e) { if (e.w === woj && e.kr) W[e.kr] = e; });
@@ -219,13 +242,7 @@
           var a = el('a', null, L); a.href = '#az-' + nr; a.setAttribute('aria-label', 'Litera ' + L); a._h = h; lit.appendChild(a);
           g._a = a; x.g = g;
         }
-        var e = x.p || x.e, li = el('li', 'az-r'), a2 = el('a', 'czs-r'); a2.href = B + e.u;
-        var s = el('span', 'czs-g'); s.appendChild(el('b', 'czs-h', x.e.h + (x.p ? ' – ' + woj : ''))); s.appendChild(el('span', 'czs-c', e.c)); a2.appendChild(s);
-        var m = e.zl && /^([▲▼]) (\S+) od (.+)$/.exec(e.z || '');
-        if (m) a2.appendChild(el('span', 'czs-z ' + e.k, m[1] + ' ' + e.zl + ' (' + (m[1] === '▼' ? '−' : '+') + m[2] + ') od ' + m[3]));
-        var sm = el('small', 'czs-s'); sm.appendChild(el('span', 'az-dz', e.d));
-        sm.appendChild(document.createTextNode([nz[x.e.h] > 1 ? x.e.n : '', aktT(e.a)].filter(Boolean).join(' · ')));
-        a2.appendChild(sm); li.appendChild(a2); ul.appendChild(li); x.li = li; x.grp = g;
+        var li = wiersz(x.p || x.e, x.e.h + (x.p ? ' – ' + woj : ''), nz[x.e.h] > 1 ? x.e.n : ''); ul.appendChild(li); x.li = li; x.grp = g;
       });
       lit.addEventListener('click', function (v) { var a = v.target.closest && v.target.closest('a'); if (!a || !a._h) return; v.preventDefault(); a._h.scrollIntoView(); a._h.focus({ preventScroll: true }); });
       AZ._woj = woj;
@@ -240,17 +257,18 @@
       else np.textContent = (t ? 'Znaleziono ' + lCen(n) + '.' : lCen(n).replace(/ę$/, 'a') + ' od A do Z.') + ' Dotknij nazwy – zobaczysz historię ceny.' + (AZ._woj ? ' Paliwa: ' + AZ._woj + '.' : '');
       return wyn;
     }
-    function ustaw(w, zapisz) {
-      widok = w === 'az' ? 'az' : 'dz';
-      [].forEach.call(V.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.w === widok ? 'true' : 'false'); });
-      if (widok === 'az' && !LW) budujAZ();
-      AZ.hidden = widok !== 'az'; DZ.hidden = widok === 'az';
+    function ustaw(w, zapisz, so) {
+      widok = w === 'az' ? 'az' : 'dz'; sort = so || '';
+      [].forEach.call(V.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', (sort ? b.dataset.sort === sort : b.dataset.w === widok) ? 'true' : 'false'); });
+      if (widok === 'az' && !sort && !LW) budujAZ();
+      AZ.hidden = !!sort || widok !== 'az'; DZ.hidden = !!sort || widok === 'az'; if (SO) SO.hidden = !sort;
       if (zapisz) try { if (widok === 'az') localStorage.setItem(KW, 'az'); else localStorage.removeItem(KW); } catch (e) {}   // zapis TYLKO po kliknięciu
       pokaz();
     }
     function pokaz() {
       var t = q.value.trim();
       box.innerHTML = '';
+      if (sort) { box.hidden = true; r = filtrSort(t); return; }   // N381: przy strzałce pole zawęża listę zmian
       if (widok === 'az') { box.hidden = true; r = filtrAZ(t); return; }   // w A–Z pole zawęża listę (bez okienka wyników)
       box.hidden = !t;
       if (!t) return;
@@ -276,13 +294,15 @@
     // telefon: przy pierwszym wpisanym znaku pole na górę ekranu, żeby wyniki nie chowały się pod klawiaturą
     function wGore() { if (przew || window.innerWidth >= 700) return; przew = true; try { f.scrollIntoView({ block: 'start' }); } catch (e) {} }
     q.addEventListener('input', function () { wsz = false; wGore(); clearTimeout(tm); tm = setTimeout(pokaz, 60); });
-    f.addEventListener('submit', function (ev) { ev.preventDefault(); clearTimeout(tm); pokaz(); if (widok === 'az') { q.blur(); return; } if (r.length === 1) location.href = B + r[0].u; });
+    f.addEventListener('submit', function (ev) { ev.preventDefault(); clearTimeout(tm); pokaz(); if (sort || widok === 'az') { q.blur(); return; } if (r.length === 1) location.href = B + r[0].u; });
     if (V && AZ && DZ) {
       var w0 = new URLSearchParams(location.search).get('widok');
       if (w0 !== 'az' && w0 !== 'dz') { w0 = ''; try { w0 = localStorage.getItem(KW) || ''; } catch (e) {} }
       if (/^#[cg]-/.test(location.hash)) w0 = 'dz';   // stara kotwica → przekierowanie do działu (trescCeny)
       V.hidden = false;
-      V.addEventListener('click', function (v) { var b = v.target.closest && v.target.closest('button[data-w]'); if (b) ustaw(b.dataset.w, true); });
+      V.addEventListener('click', function (v) { var b = v.target.closest && v.target.closest('button'); if (!b) return;
+        if (b.dataset.sort) ustaw(widok, false, sort === b.dataset.sort ? '' : b.dataset.sort);   // ponowne dotknięcie = poprzedni widok
+        else if (b.dataset.w) ustaw(b.dataset.w, true); });
       if (w0 === 'az') ustaw('az', false);
     }
     var p = new URLSearchParams(location.search).get('q');

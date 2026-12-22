@@ -424,15 +424,22 @@ function indeksSzukaj(P, syn, norm, dzis) {   // dzis: ceny w województwach tyl
     return [h, n === h ? '' : n, s, p.id, DZIALY.findIndex(x => x.id === p.dz), cena(p.teraz, p.j),
       br ? 'brak aktualnej ceny' : z ? `${z.d < 0 ? '▼' : '▲'} ${procent(z.pr)} od ${dm(p.od)}` : '', !br && z ? (z.d < 0 ? 'dn' : 'up') : '', R.indexOf(zr), p.woj || '',
       // N343c (widok „Wszystkie A–Z”): [10] zmiana w zł („0,20 zł”), [11] aktualność (0 = dziś, N = dni, -1 = brak), [12] id średniej krajowej (wiersz województwa)
-      !br && z ? roznica(z.d, p.j) : '', !p.akt || p.akt.st === 'brak' ? -1 : p.akt.st === 'dzis' ? 0 : p.akt.dni, p.woj ? p.krajowa || '' : ''];
+      !br && z ? roznica(z.d, p.j) : '', !p.akt || p.akt.st === 'brak' ? -1 : p.akt.st === 'dzis' ? 0 : p.akt.dni, p.woj ? p.krajowa || '' : '',
+      // N381 (strzałki ↑ ↓): [13] ta sama zmiana w % bez zaokrąglenia do sortowania; 0 = bez zmiany albo poza sortowaniem: nieaktualna (N330),
+      // 2 nieudane odczyty z rzędu (N319 – jak w „W tym tygodniu”), cena w województwie. Zmiany gramatury nie są zmianą ceny (N284) – nie ma ich w p.zmiana.
+      !br && z && !p.woj && !((p.bledy || 0) >= 2) ? Math.round(z.pr * 100) / 100 : 0];
   });
   return { syn: SYN_CENY.concat(syn || []), dz: DZIALY.map(D => [D.id, D.nazwa]), r: R, e };
 }
 // ---------- N343c: /ceny/ – przełącznik widoku „Po działach” (domyślnie) / „Wszystkie A–Z” ----------
 // Lista A–Z rysuje przeglądarka (szukaj.js) z TEGO SAMEGO indeksu w HTML (#czsz) – bez drugiej kopii cen w treści (Google widzi tylko widok po działach,
 // bez duplikatu), bez plików /dane/ (N340b). Bez JS przełącznik i sekcja zostają ukryte (hidden) – zwykły widok po działach. Zapis widoku TYLKO po kliknięciu.
-const widokAZ = () => `<div class="czv" id="czv" role="group" aria-label="Jak pokazać ceny" hidden><button type="button" data-w="dz" aria-pressed="true">Po działach</button><button type="button" data-w="az" aria-pressed="false">Wszystkie A–Z</button></div>
-<section class="card cz-az" id="czaz" aria-labelledby="haz" hidden><h2 id="haz">Wszystkie ceny A–Z</h2><p class="cz-s" id="czaz-n"></p><nav class="az-lit" id="czaz-lit" aria-label="Skocz do litery"></nav><div id="czaz-l"></div></section>`;
+// N381 (decyzja Pawła 22.12.2026): dwie strzałki obok przełącznika – ↑ „najbardziej podrożało”, ↓ „najbardziej potaniało” (sekcja #czso, też rysowana z #czsz;
+// ponowne dotknięcie wraca do poprzedniego widoku; nic nie zapisujemy). Kolor nie jest jedyną informacją: kierunek strzałki + podpis.
+const strzalka = (k, d, podpis) => `<button type="button" class="str-${k}" data-sort="${k}" aria-pressed="false" aria-label="Najbardziej ${podpis}" title="Najbardziej ${podpis}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg><span>${podpis}</span></button>`;
+const widokAZ = () => `<div class="czv" id="czv" role="group" aria-label="Jak pokazać ceny" hidden><button type="button" data-w="dz" aria-pressed="true">Po działach</button><button type="button" data-w="az" aria-pressed="false">Wszystkie A–Z</button><span class="cz-str">${strzalka('up', 'M12 20v-16M5 11l7 -7l7 7', 'podrożało')}${strzalka('dn', 'M12 4v16M5 13l7 7l7 -7', 'potaniało')}</span></div>
+<section class="card cz-az" id="czaz" aria-labelledby="haz" hidden><h2 id="haz">Wszystkie ceny A–Z</h2><p class="cz-s" id="czaz-n"></p><nav class="az-lit" id="czaz-lit" aria-label="Skocz do litery"></nav><div id="czaz-l"></div></section>
+<section class="card cz-az" id="czso" aria-labelledby="hso" hidden><h2 id="hso">Największe zmiany cen</h2><p class="cz-s" id="czso-n" aria-live="polite"></p><ol id="czso-l"></ol></section>`;
 const formSzukaj = (I, baza = '') => `<form class="card szukaj czs" id="czf" role="search" action="${baza}/ceny/" method="get"><label class="sz-l" for="czq">${ikona('search', 'tik')}Szukaj ceny</label><input id="czq" name="q" type="search" placeholder="Szukaj: mleko, masło, benzyna…" autocomplete="off" enterkeyhint="search"><div class="sz-w czs-w" id="czw" aria-live="polite" hidden></div></form>
 <script type="application/json" id="czsz">${JSON.stringify(I).replace(/</g, '\\u003c')}</script>`;
 
