@@ -159,7 +159,7 @@ const PRZYPADKI = [
   ['ile przepłacam', '/moje-rachunki/', 1],
   ['rachunki', '/moje-rachunki/'],
   ['jak płacić mniej za rachunki', '/moje-rachunki/'],
-  ['19', K('lek-dawka'), 1],                        // N234: numer filmu → kalkulator z odcinka
+  ['19', K('lek-dawka') + '?ac=2%2C99&as=20&bc=10%2C99&bs=24&cc=12%2C20&cs=16&k=12', 1],   // N395: pola z filmu (ceny w kalkulatorze zmienia automat)                      // N234: numer filmu → kalkulator z odcinka
   ['#2', K('czajnik'), 1],
   ['odcinek 18', K('streaming'), 1],
   ['film 8', '/abonamenty/', 1],                    // odcinek z własnym adresem (href)

@@ -1,9 +1,9 @@
 {
- "_info": "N394: „Inne przykłady” w kalkulatorze zamiennik. Tylko substancja, dawka, postać i liczba sztuk – NIGDY nazwy handlowe (które produkty to są: fabryka plan/PRZYKLADY_KALKULATORY.md). Para = ta sama substancja, dawka, postać i liczba sztuk, obie ceny z tej samej apteki i dnia. Odczyt ręczny: wiersz znika sam po 45 dniach od daty odczytu. Pierwsza para = wartości domyślne pól w dane.js.",
+ "_info": "N394/N395: „Inne przykłady” w kalkulatorze zamiennik. do = znana marka, od = zamiennik. Tylko substancja, dawka, postać i liczba sztuk – NIGDY nazwy handlowe. Ceny i datę odczytu zmienia automat raz w tygodniu (fabryka silnik/leki.py, workflow ceny_strona): obie ceny pary z tego samego przebiegu, po 2 zgodnych odczytach. `brak` = dzień, w którym jednego z produktów nie było – wiersz znika do następnego dobrego odczytu; bez odczytu przez 9 dni wiersz też znika. Pierwsza para = wartości domyślne pól w dane.js. Nie edytuj ręcznie.",
  "pary": [
-  {"substancja": "ibuprofen", "dawka": "200 mg", "postac": "tabletek powlekanych", "sztuk": 50, "od": 9.19, "do": 34.49, "odczyt": "2026-12-22"},
-  {"substancja": "paracetamol", "dawka": "500 mg", "postac": "tabletek powlekanych", "sztuk": 50, "od": 11.59, "do": 24.99, "odczyt": "2026-12-22"},
-  {"substancja": "ibuprofen", "dawka": "400 mg", "postac": "tabletki powlekane", "sztuk": 24, "od": 8.99, "do": 21.69, "odczyt": "2026-12-22"},
-  {"substancja": "ibuprofen", "dawka": "400 mg", "postac": "kapsułek miękkich", "sztuk": 20, "od": 7.49, "do": 19.49, "odczyt": "2026-12-22"}
+  {"id": "ibuprofen-200-tabletki-50", "substancja": "ibuprofen", "dawka": "200 mg", "postac": "tabletek powlekanych", "sztuk": 50, "od": 9.19, "do": 34.49, "odczyt": "2026-12-22"},
+  {"id": "paracetamol-500-tabletki-50", "substancja": "paracetamol", "dawka": "500 mg", "postac": "tabletek powlekanych", "sztuk": 50, "od": 11.59, "do": 24.99, "odczyt": "2026-12-22"},
+  {"id": "ibuprofen-400-tabletki-24", "substancja": "ibuprofen", "dawka": "400 mg", "postac": "tabletki powlekane", "sztuk": 24, "od": 8.99, "do": 21.69, "odczyt": "2026-12-22"},
+  {"id": "ibuprofen-400-kapsulki-20", "substancja": "ibuprofen", "dawka": "400 mg", "postac": "kapsułek miękkich", "sztuk": 20, "od": 7.49, "do": 19.49, "odczyt": "2026-12-22"}
  ]
 }

@@ -223,7 +223,7 @@ function skadLiczby(baza = '', R) {
 // dla wspólnej ceny prądu/paliwa – data z kalkulatora g12/tankowanie, inaczej pierwsza data w opisie źródeł.
 const URZ_KAT = new Set(['pensja-i-podatki', 'swiadczenia-i-emerytury']);
 const URZEDOWE = new Set(['akcyza-alkohol', 'abonament-rtv', 'papierosy', 'oplata-mocowa', 'kara-oc', 'bnpl']);
-const CZESC = new Set(['ogrzewanie', 'pizza', 'wigilia', 'podroz', 'auto-czy-bilet', 'promocja-start', 'lek-dawka']);   // promocja-start: oferty z OFERTY_START sprawdza automat okazji (fabryka okazje.json), jedną ręcznie; lek-dawka (N317): tabletki zwykłe automat, powlekane i musujące ręcznie; ogrzewanie (N347): gaz i prąd automat, ekogroszek/pellet/drewno ręcznie
+const CZESC = new Set(['ogrzewanie', 'pizza', 'wigilia', 'podroz', 'auto-czy-bilet', 'promocja-start']);   // promocja-start: oferty z OFERTY_START sprawdza automat okazji (fabryka okazje.json), jedną ręcznie; ogrzewanie (N347): gaz i prąd automat, ekogroszek/pellet/drewno ręcznie
 const RE_STAN = /(?:Ceny|Kwoty) w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/;
 const RE_D1 = /(?:odczyt\w*(?:\s+[a-ząćęłńóśźż]+){0,2}|sprawdzon\w*|ceny z|z|stan na)\s+(\d{1,2})\.(\d{1,2})\.(20\d\d)\b/i;   // data odczytu („odczyt 29.11.2026”, „z 15.11.2026”) – nie daty przepisów („od 1.01.2023”)
 const MIES_M = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
@@ -260,7 +260,9 @@ function kontekstLiczb(c, { I, CD }) {
   const z = zrodloKalk(c, { I, CD }), v0 = I.licz(c).v;
   const jak = P => x => x === P || (P && x.id === P.id && x.l === P.l && x.u === P.u);
   const poz = (CD && CD.pozycje) || [], gazA = !!(CD && Array.isArray(CD.kalk_auto) && CD.kalk_auto.includes('@OGRZ_POLA'));
-  const auto = x => poz.find(p => p.pole === x.id && (p.kalk === c.id || ((p.kalk === '@PRAD' || p.wspolne === '@PRAD') && jak(I.PRAD)(x)) || ((p.kalk === '@PALIWO' || p.wspolne === '@PALIWO') && jak(I.PALIWO)(x)))) || (gazA && I.OGRZ_POLA && ['g', 'gs'].some(k => jak(I.OGRZ_POLA[k])(x)) ? { nazwa: 'gaz', zrodlo: 'myorlen.pl' } : null);   // N347: gaz w ogrzewaniu – pozycje @OGRZ_POLA (suma składowych myORLEN + PSG)
+  const auto = x => poz.find(p => p.pole === x.id && (p.kalk === c.id || ((p.kalk === '@PRAD' || p.wspolne === '@PRAD') && jak(I.PRAD)(x)) || ((p.kalk === '@PALIWO' || p.wspolne === '@PALIWO') && jak(I.PALIWO)(x)))) || (gazA && I.OGRZ_POLA && ['g', 'gs'].some(k => jak(I.OGRZ_POLA[k])(x)) ? { nazwa: 'gaz', zrodlo: 'myorlen.pl' } : null)
+    || (KALK_LEKI.has(c.id) && /zł/.test(x.u || '') && CD && (CD.kalk_auto || []).includes(c.id) ? { nazwa: 'lek', zrodlo: 'apteki internetowe' } : null);   // N395: pary leków nie są na /ceny/ – źródło bez nazwy apteki
+    // N347: gaz w ogrzewaniu – pozycje @OGRZ_POLA (suma składowych myORLEN + PSG)
   const pola = c.in.filter(x => !x.chk && !x.txt && !x.opt && x.v !== '' && x.v != null && I.widoczne(x, v0) && isFinite(I.num(x.v)) && I.num(x.v) !== 0);   // pole z zerem (np. „Inny serwis”) = nieużyte w przykładzie
   const wiersze = pola.map(x => {
     const p = auto(x), zl = /zł/.test(x.u || '');

@@ -115,7 +115,7 @@ const SEO = {
    return [`Paracetamol 500 mg, cena za sztukę: ${w.map(l => `${l[0].split(':')[0].toLowerCase()} ${l[1]}`).join(', ')}.`, 'Wpisz swoje ceny i liczbę sztuk.']; } },
  // N259 (Search Console 2.12.2026: „ile kosztuje zamiennik”, poz. 5,4, 5 wyświetleń, 0 kliknięć) – tytuł = pytanie z Google, opis od kwoty; było: „Tańszy zamiennik leku: ile oszczędzisz?”
  zamiennik: { st: 'Ile kosztuje zamiennik leku?', h1: 'Ile kosztuje zamiennik leku?',   // N394: neutralnie, bez „oszczędzisz” i bez marek
-  sd: x => [`Od ${zl(x.v.z)} do ${zl(x.v.m)} za ibuprofen 200 mg, 50 tabletek. Różnica w cenie: ${x.w('Różnica za opakowanie')} za opakowanie.`, 'Wpisz swoje ceny i sprawdź różnicę w roku.'] },
+  sd: x => [`Zamiennik ${zl(x.v.z)}, znana marka ${zl(x.v.m)}: ibuprofen 200 mg, 50 tabletek. Różnica w cenie: ${x.w('Różnica na opakowaniu')} na opakowaniu.`, 'Wpisz swoje ceny.'] },
  // ---------- Abonamenty i serwisy ----------
  // N259 (Search Console 2.12.2026: poz. 6,3, 10 wyświetleń, 0 kliknięć) – tytuł jak pytanie w Google, opis od kwoty rocznej; było: „Netflix, HBO Max, Disney+: ile kosztują?”
  streaming: { st: 'Ile kosztuje Netflix, HBO Max i Disney+?',

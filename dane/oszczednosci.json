@@ -339,8 +339,8 @@
    "kalkulator": "zamiennik",
    "odcinek": 3,
    "zalezy": "Zależy od tego, ile leków kupujesz.",
-   "przyklad": "Ibuprofen 200 mg, 50 tabletek, 2 opakowania w roku.",
-   "krotko": "2 opakowania leku w roku."
+   "przyklad": "Ibuprofen 200 mg, 50 tabletek, przy 2 opakowaniach w roku.",
+   "krotko": "Przy 2 opakowaniach w roku."
   },
   {
    "id": "zappsy",
@@ -389,7 +389,7 @@
   {
    "id": "paracetamol",
    "porada": "Paracetamol w tabletkach, nie musujący",
-   "zl_rok": 14.72,
+   "zl_rok": 15.46,
    "grupa": null,
    "kalkulator": "lek-dawka",
    "odcinek": 19,

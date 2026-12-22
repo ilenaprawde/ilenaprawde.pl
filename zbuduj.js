@@ -833,7 +833,7 @@ ${analityka}` }));   // N259 (dopisek Pawła): licznik Cloudflare Web Analytics 
   const SLOWO = { o: 'oszczędzasz', k: 'kosztuje', r: 'w przykładzie różnica', p: 'w filmie taniej o' };
   // N289 (decyzja Pawła): prościej – „147 zł mniej na rok” (p), „978 zł różnicy na rok” (r); kwota na początku. Pod spodem i tak „film #N” / „przykład”.
   // N291: także „kosztuje 156 zł na rok” / „oszczędzasz 211 zł na rok” (dawniej „/ rok”); rzeczowniki, przy których „na …” nie brzmi po polsku – odmiana w NA_OKRES_ZD
-  const NA_OKRES_ZD = { Wigilia: 'na Wigilię', osoba: 'na osobę', paczka: 'za paczkę', butelka: 'za butelkę', kuracja: 'za kurację', 'minuta pokazu': 'za minutę pokazu', jednorazowo: 'jednorazowo', zakup: 'przy zakupie', podróż: 'za podróż', bak: 'za bak', noc: 'za noc', 'mies.': 'na miesiąc', '2 mies.': 'na 2 miesiące', '30 rat': 'za 30 rat', 'ponad 14 dni': 'za ponad 14 dni' };
+  const NA_OKRES_ZD = { Wigilia: 'na Wigilię', osoba: 'na osobę', paczka: 'za paczkę', butelka: 'za butelkę', kuracja: 'za kurację', opakowanie: 'na opakowaniu', 'minuta pokazu': 'za minutę pokazu', jednorazowo: 'jednorazowo', zakup: 'przy zakupie', podróż: 'za podróż', bak: 'za bak', noc: 'za noc', 'mies.': 'na miesiąc', '2 mies.': 'na 2 miesiące', '30 rat': 'za 30 rat', 'ponad 14 dni': 'za ponad 14 dni' };
   const naOkres = o => !o ? '' : NA_OKRES_ZD[o] ? ' ' + NA_OKRES_ZD[o] : /^(kg|szt|l\b|litr|opak|porcj|bilet|seans|stron|\d+ (noc|dni))/.test(o) ? ' za ' + o : ' na ' + o;   // „na rok”, „na 3 lata”, „na Wigilię”, „za kg mięsa”, „za szt.”, „za 5 nocy, 4 osoby”
   const tekstKafelka = (t, kw, okres) => t === 'p' ? `${N214.kwota(kw)} mniej${naOkres(okres)}`
     : t === 'r' ? `${N214.kwota(kw)} różnicy${naOkres(okres)}` : `${SLOWO[t] || t} ${N214.kwota(kw)}${naOkres(okres)}`;
@@ -1119,15 +1119,15 @@ ${analityka}
     // najlepsza porada z rankingu (RANK posortowany od najwyższej kwoty)
     const rada = RANK.pozycje.find(p => { const c = KALK.find(x => x.id === p.k); return c && c.cat === i; });
     const radaHtml = rada ? `<section class="card kat-rada" aria-labelledby="hr"><h2 id="hr">${N214.ikona('pig-money', 'tik')}Najlepsza porada</h2>
- <div class="rk-g">${N214.ikona(rada.ik, 'tik rk-i')}<div class="rk-tt"><p class="rk-t">${esc(rada.t)}</p><p class="rk-kw"><b>${N214.kwota(rada.kw)}</b> <small>na rok</small></p></div></div>
+ <div class="rk-g">${N214.ikona(rada.ik, 'tik rk-i')}<div class="rk-tt"><p class="rk-t">${esc(rada.t)}</p><p class="rk-kw"><b>${N214.kwota(rada.kw)}</b> <small>na rok${k.id === 'apteka' ? `<br>${esc(rada.krotko)}` : ''}</small></p></div></div>
  <p class="rk-l"><a href="${BAZA}${rada.url}">${N214.ikona('calculator', 'tik m')}Sprawdź na swoich liczbach</a><a href="${BAZA}/oszczednosci/?dodaj=${rada.id}#r-${rada.id}">☆ Dodaj do mojej listy</a></p></section>` : '';
     // aktualna zmiana ceny (ostatnie 30 dni) z /ceny/ – pozycja, która dotyczy kalkulatora z tej kategorii; największy skutek w zł
     const zm = CENY.P.filter(p => p.zmiana && Object.entries(KALK_ZM).some(([id, pid]) => pid === p.id && (KALK.find(x => x.id === id) || {}).cat === i))
       .sort((a, b) => Math.abs(b.zmiana.zl || 0) - Math.abs(a.zmiana.zl || 0) || Math.abs(b.zmiana.pr) - Math.abs(a.zmiana.pr))[0];
     const cenaHtml = zm ? `<p class="card kat-cena ${zm.zmiana.d > 0 ? 'up' : 'dn'}">${N214.ikona(zm.zmiana.d > 0 ? 'trending-up' : 'trending-down', 'tik')}<span>${esc(SC.zdanie(zm, zm.zmiana))} ${SC.malyHistorii(zm, BAZA, 'Historia ceny →') || `<a href="${SC.urlPoz(zm, BAZA)}">Ceny dziś →</a>`}</span></p>` : '';
     // pytania – tylko z naszych danych (ranking, filmy, źródła kalkulatorów)
-    const faq = [];
-    if (rada && k.id === 'apteka') faq.push(['Jaka jest różnica w cenie przy tej samej substancji?', `W przykładzie ok. ${N214.kwota(rada.kw)} na rok. ${rada.prz} ${rada.zal}`]);   // N394: leki – neutralnie, bez „zaoszczędzisz”
+    const faq = [], KZ = KALK.find(x => x.id === 'zamiennik'), KZl = window.ILE.licz(KZ);
+    if (rada && k.id === 'apteka') faq.push(['Jaka jest różnica w cenie przy tej samej substancji?', `Ibuprofen 200 mg, 50 tabletek: ${window.ILE.zdanie(KZ, KZl.r, KZl.v).k} na opakowaniu. ${N214.kwota(rada.kw)} przy 2 opakowaniach w roku. ${rada.zal}`]);   // N394: leki – neutralnie, bez „zaoszczędzisz”
     else if (rada) faq.push([`Na czym najwięcej zaoszczędzisz w kategorii „${k.nazwa}”?`, `${rada.t}: ok. ${N214.kwota(rada.kw)} na rok. Przykład: ${rada.prz} ${rada.zal} Sprawdź w kalkulatorze na swoich liczbach.`]);
     const filmy = ODCINKI.filter(o => !o.plan && opubB(o) && kk.some(c => c.id === o.id) && (typeof o.kwota === 'number' || o.procent != null || o.razy != null)).sort((a, b) => b.nr - a.nr).slice(0, 3);
     if (filmy.length) faq.push([filmy.length > 1 ? 'Ile wyszło w filmach?' : 'Ile wyszło w filmie?', filmy.map(o => `Odc. #${o.nr} (${o.nazwa || o.tytul}): ${wynikSlowami(o)}`).join('. ') + '. To wyniki dla przykładów z filmów – w kalkulatorze wpiszesz swoje liczby.']);

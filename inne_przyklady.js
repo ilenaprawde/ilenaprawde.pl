@@ -79,12 +79,11 @@ function wiersze(I, CD, dzis, LEKI = JSON.parse(fs.readFileSync(__dirname + '/da
 
   // ---- N394 (decyzja Pawła 22.12.2026): leki tylko jako substancja, dawka, postać i liczba sztuk – bez nazw handlowych i bez nazwy apteki; dane/leki_przyklady.json ----
   const lek = p => {
-    if (!(p.od > 0 && p.do > p.od && p.sztuk > 0)) return null;   // brak jednej z dwóch cen = całego wiersza nie ma
-    const wazna = dodaj(p.odczyt, SC.LIMIT_DNI('ręcznie')); if (wazna < dzis) return null;
-    const c = K('zamiennik'), n = I.num(c.in.find(x => x.id === 'n').v), co = `${p.sztuk} ${p.postac}`, zal = `${n} opakowania w roku`, S = p.substancja[0].toUpperCase() + p.substancja.slice(1);
-    const set = { m: pole(p.do.toFixed(2)), z: pole(p.od.toFixed(2)) };
-    return { nazwa: `${S} ${p.dawka}`, op: [co, `od ${zl2(p.od)} do ${zl2(p.do)}`, zal], pod: 'różnicy rocznie', do: wazna, odczyt: p.odczyt, kw: () => Math.abs(I.licz(c, set).r.sv),
-      zrl: `Ceny ze źródła, sprawdzone ręcznie · stan na ${dpl(p.odczyt)}`, w: { set, prz: `Przykład: ${p.substancja} ${p.dawka}, ${co}, ${zal} (apteki internetowe, ${dpl(p.odczyt)}).` } };
+    if (p.brak || !(p.od > 0 && p.do > p.od && p.sztuk > 0)) return null;   // brak jednej z dwóch cen (automat: `brak` = data) = całego wiersza nie ma
+    const wazna = dodaj(p.odczyt, SC.LIMIT_DNI('co tydzień')); if (wazna < dzis) return null;   // N395: ceny czyta automat raz w tygodniu (fabryka silnik/leki.py)
+    const c = K('zamiennik'), co = `${p.sztuk} ${p.postac}`, S = p.substancja[0].toUpperCase() + p.substancja.slice(1), set = { m: pole(p.do.toFixed(2)), z: pole(p.od.toFixed(2)), n: '1' };
+    return { nazwa: `${S} ${p.dawka}`, op: [co, `znana marka: ${zl2(p.do)}`, `zamiennik: ${zl2(p.od)}`], pod: 'różnicy na opakowaniu', do: wazna, odczyt: p.odczyt, kwTxt: zl2(Math.abs(I.licz(c, set).r.sv)),
+      zrl: `Ceny sprawdza automat u źródła · stan na ${dpl(p.odczyt)}`, w: { set, prz: `Przykład: ${p.substancja} ${p.dawka}, ${co}: znana marka i zamiennik (apteki internetowe, ${dpl(p.odczyt)}).` } };
   };
 
   return {

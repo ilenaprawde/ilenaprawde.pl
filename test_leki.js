@@ -41,6 +41,13 @@ global.window = {}; require('./dane.js'); const I = window.ILE, K = id => I.KALK
   for (const id of ['zamiennik', 'lek-dawka']) { const c = K(id), { r, v } = I.licz(c), d = I.zdanie(c, r, v), t = [d.a, d.b, d.p, r.sk, r.pod, JSON.stringify(r.l)].join(' ');
     ok(/^Różnica w cenie to/.test(d.a) && !/zaoszcz|oszczęd|najlepsz|poproś/i.test(t) && !RE.test(t), `${id}: zdanie neutralne – „${d.a} ${I.zlc(d.k)} ${d.b}”`); RE.lastIndex = 0; }
 }
+{ // N395: „Znana marka” / „Zamiennik”, wynik na jednym opakowaniu (nie rocznie); ranking = kalkulator przy 2 opakowaniach z jawnym założeniem
+  const c = K('zamiennik'), z = zm => { const { r, v } = I.licz(c, zm || {}), d = I.zdanie(c, r, v); return `${d.a} ${d.k} ${d.b}`.replace(/\u00a0/g, ' '); }, h = fs.readFileSync('kalkulatory/zamiennik/index.html', 'utf8') + fs.readFileSync('osadz/zamiennik/index.html', 'utf8');
+  ok(c.in.map(x => x.l).join('|') === 'Znana marka|Zamiennik|Ile opakowań' && c.in[2].v === '1', 'zamiennik: pola „Znana marka”, „Zamiennik”, „Ile opakowań” = 1');
+  ok(/^Różnica w cenie to \d+,\d\d zł na opakowaniu$/.test(z()), `zamiennik: „${z()}”`); ok(/ zł przy 2 opakowaniach$/.test(z({ n: '2' })) && / przy 5 opakowaniach$/.test(z({ n: '5' })), `zamiennik: „${z({ n: '2' })}”`);
+  ok(!/roczn|w roku|(?:Droższe|Tańsze) opakowanie/i.test(JSON.stringify([c.t, c.h1, c.st, c.i, c.s, c.w, c.faq, c.in, c.prz, c.zaawT, I.licz(c).r])), 'zamiennik: bez „rocznie”, „w roku” i dawnych nazw pól'); ok(!/Różnica w cenie to[^<]{0,40}roczn/i.test(h), 'zamiennik: HTML bez „rocznie”');
+  const R = I.RANKING.find(x => x.id === 'zamiennik'), kw = Math.abs(I.licz(c, { n: '2' }).r.sv), J = JSON.parse(fs.readFileSync('dane/oszczednosci.json', 'utf8')), w = (J.pozycje || J.porady || Object.values(J).find(Array.isArray)).find(x => x.id === 'zamiennik');
+  ok(Math.abs(w.zl_rok - kw) < 0.01 && /2 opakowaniach w roku/.test(R.krotko) && /2 opakowaniach w roku/.test(R.prz), `ranking: ${w.zl_rok} zł = kalkulator przy 2 opakowaniach, z założeniem`); }
 { const P = JSON.parse(fs.readFileSync('dane/leki_przyklady.json', 'utf8')).pary, p = P[0], c = K('zamiennik'), v = id => I.num(c.in.find(x => x.id === id).v);
   ok(v('m') === p.do && v('z') === p.od, 'pierwsza para = wartości domyślne kalkulatora');
   ok(c.s.includes(`(stan na ${p.odczyt.split('-').reverse().join('.')})`), 'data pierwszej pary = data w opisie źródeł');
