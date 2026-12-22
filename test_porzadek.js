@@ -14,6 +14,7 @@
 //  • N234b: pasek sezonu – więcej niż 4 przyciski, kwoty/opisy w pasku, nazwa przycisku > 3 słów;
 //    pierwszy ekran telefonu (375 × 667, Playwright): nagłówek z menu (N244), „Czego szukasz?” i pasek sezonu (gdy jest)
 //    muszą być widoczne bez przewijania (bez Playwrighta ten punkt jest pomijany z uwagą; w workflow Playwright jest).
+//  • N384: wewnętrzny dopisek w tekście dla ludzi („zrzuty od Pawła”, „Cowork”, „(N123)”) – strony, llms.txt, dane/*.json (bez pól „_…” i „n”).
 // Opis: fabryka docs/MAPA_STRONY.md, docs/OPERACJE.md → „Porządek strony”.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -221,6 +222,45 @@ var EKRAN = null;
     if (!w || w[1] !== kat) blad('/kalkulatory/', `${kat}: brak linku „Wszystkie: … (N) →” do strony kategorii`);
     else { const pk = path.join(kat.slice(1), 'index.html'); if (fs.existsSync(pk)) { const n = (/<section class="card" aria-labelledby="hkk">[\s\S]*?<\/section>/.exec(fs.readFileSync(pk, 'utf8')) || [''])[0].match(/class="kt /g); if ((n ? n.length : 0) !== +w[2]) blad('/kalkulatory/', `${kat}: „Wszystkie (${w[2]})”, a na stronie kategorii ${n ? n.length : 0} kafelków`); } }
   });
+}
+
+// ---------- N384: wewnętrzne dopiski („zrzuty od Pawła”, „Cowork”, numery poleceń) nie mogą trafić do tekstu dla ludzi ----------
+// Imię administratora wolno tylko w /prywatnosc/ i /regulamin/. Zwykłe „Jana Pawła II”, „św. Pawła”, „Pawła Nowaka” (wydarzenia, adresy) nie są błędem.
+const IMIE = 'Paw(?:eł|ła|łem|łowi|le)(?![a-ząćęłńóśźż])';
+const DOPISKI = [
+  new RegExp(`(?:zrzut\\S*|zdjęci\\S*|decyzj\\S*|zgod\\S*|prośb\\S*|polecen\\S*|potwierdz\\S*|dopisek|od|przez)\\s+(?:od |przez )?${IMIE}(?!\\s+(?:II\\b|[A-ZĄĆĘŁŃÓŚŹŻ]))`, 'i'),
+  new RegExp(`${IMIE}\\s+(?:szuka|sprawdz|potwierdz|zdecyd|zaakcept|wysła|przysła|poda|zrobi)`),
+  /\bCowork\b/, /\bClaude Code\b/, /\((?:zob\. |wg )?N\d{2,3}[a-z]?(?=[),;: –])/, /\bN\d{3}[a-z]?(?:\/N\d{3})?: /,
+];
+const dopisek = t => { for (const w of DOPISKI) { const m = w.exec(t); if (m) return t.slice(Math.max(0, m.index - 40), m.index + m[0].length + 30).trim(); } return null; };
+{
+  // samokontrola wzorców: te dopiski muszą być wykryte, a zwykłe zdania nie
+  ['w koszyku (zrzuty od Pawła); strony', 'baner Spotify (zrzut Pawła)', 'potwierdzona przez Pawła (cena', '(Paweł szukał w kwietniu', 'automat u źródła (N347): cena', 'wg ocieplenia (N257, odczyt', 'N266/N330: Indeks', 'szkic robi Cowork']
+    .forEach(t => { if (!dopisek(t)) blad('N384', `wzorzec nie wykrywa: „${t}”`); });
+  ['koncert od Pawła Nowaka', 'ul. Jana Pawła II 5', 'dojazd od Jana Pawła II', 'autobus nocny N22', 'kościół św. Piotra i Pawła', 'kod QR Code', 'coworking']
+    .forEach(t => { if (dopisek(t)) blad('N384', `wzorzec łapie zwykły tekst: „${t}”`); });
+  const spr = (u, t) => { const d = dopisek(t); if (d) blad(u, `N384: wewnętrzny dopisek w tekście dla ludzi: „…${d}…”`); };
+  const PRAWNE = /^\/(prywatnosc|regulamin)(\/|\.html)/;
+  for (const [u, s] of Object.entries(strony)) {
+    if (PRAWNE.test(u)) continue;
+    const atr = [...s.h.matchAll(/\s(?:content|alt|title|aria-label|placeholder)="([^"]*)"/g)].map(m => odk(m[1]));
+    const ld = [...s.h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => m[1]);
+    spr(u, [tekst(s.h.replace(/<!--[\s\S]*?-->/g, ' ')), ...atr, ...ld].join(' | '));
+  }
+  if (fs.existsSync('llms.txt')) spr('/llms.txt', fs.readFileSync('llms.txt', 'utf8'));
+  const wart = (x, f) => { if (typeof x === 'string') f(x); else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) if (Array.isArray(x) || !(k.startsWith('_') || k === 'n')) wart(v, f); };
+  (function idz(kat) {
+    for (const e of fs.readdirSync(kat, { withFileTypes: true })) {
+      const p = kat + '/' + e.name;
+      if (e.isDirectory()) idz(p);
+      else if (e.name.endsWith('.json')) wart(JSON.parse(fs.readFileSync(p, 'utf8')), t => spr('/' + p, t));
+      else if (e.name.endsWith('.csv')) spr('/' + p, fs.readFileSync(p, 'utf8'));
+    }
+  })('dane');
+  // dane kalkulatorów (część tekstów rysuje przeglądarka): wartości z dane.js, bez komentarzy w kodzie
+  // (RANKING_POMIN = wewnętrzne powody pominięcia w rankingu, strona ich nie pokazuje)
+  const kod = fs.readFileSync('dane.js', 'utf8').replace(/RANKING_POMIN\s*=\s*\{[\s\S]*?\n?\};/, '');
+  for (const m of kod.matchAll(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g)) spr('/dane.js', m[0]);
 }
 
 // ---------- wynik ----------

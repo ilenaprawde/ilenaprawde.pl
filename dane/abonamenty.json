@@ -34,7 +34,7 @@
    "plan": "Plush S (nowy numer)",
    "url": "https://www.plush.pl/",
    "uwagi": [
-    "Cena, aktywacja 0 zł, GB i umowa potwierdzone ręcznie 17.12.2026 (wcześniej 1.12.2026) w koszyku plushbezlimitu.pl (zrzuty od Pawła); strony plush.pl (błąd certyfikatu) nie da się odczytać automatem; po 30 dniach bez potwierdzenia oferta wraca do statusu „do sprawdzenia”."
+    "Cena, aktywacja 0 zł, GB i umowa potwierdzone ręcznie 17.12.2026 (wcześniej 1.12.2026) w koszyku plushbezlimitu.pl; strony plush.pl (błąd certyfikatu) nie da się odczytać automatem; po 30 dniach bez potwierdzenia oferta wraca do statusu „do sprawdzenia”."
    ],
    "cena": 25,
    "bez": 35,
@@ -111,7 +111,7 @@
    "plan": "Plus Oferta S 6 GB (nowy numer)",
    "url": "https://www.plus.pl/abonament?process=acq",
    "uwagi": [
-    "Opłata aktywacyjna 60 zł – potwierdzona ręcznie 17.12.2026 w koszyku plus.pl (zrzut od Pawła; wcześniej 1.12.2026; nie ma jej na stronie oferty, więc nie jest odczytywana automatem).",
+    "Opłata aktywacyjna 60 zł – potwierdzona ręcznie 17.12.2026 w koszyku plus.pl (wcześniej 1.12.2026; nie ma jej na stronie oferty, więc nie jest odczytywana automatem).",
     "Od 25. mies. cena rośnie; potem +5 zł co kolejne 12 mies."
    ],
    "cena": 40,
@@ -162,7 +162,7 @@
    "plan": "Orange Plan XS (nowy numer, online)",
    "url": "https://www.orange.pl/abonament/nowy-numer",
    "uwagi": [
-    "Wartości potwierdzone ręcznie 17.12.2026 (zrzuty od Pawła; wcześniej 1.12.2026) na orange.pl – strona zrywa połączenie z automatem, więc nie da się jej odczytać codziennie; po 30 dniach bez potwierdzenia oferta wraca do statusu „do sprawdzenia”.",
+    "Wartości potwierdzone ręcznie 17.12.2026 (wcześniej 1.12.2026) na orange.pl – strona zrywa połączenie z automatem, więc nie da się jej odczytać codziennie; po 30 dniach bez potwierdzenia oferta wraca do statusu „do sprawdzenia”.",
     "Plan XS: 20 GB tylko online (w tym 15 GB w roamingu UE); cena po 24 mies. nie jest podana na stronie.",
     "Cena bez rabatów to wyliczenie: strona podaje dwa rabaty po 5 zł/mies. (e-faktura i zgody marketingowe), z których można zrezygnować.",
     "17.12.2026 strona pokazywała przy XS promocję „5 mies. abonamentu za 0 zł” (tylko online, zamów do 17.12.2026; potem 45 zł/mies. od 6. do 24. mies.) – kończyła się tego samego dnia (< 48 h), więc nie wliczamy żadnej promocji w koszt 24 mies."
