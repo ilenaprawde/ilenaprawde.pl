@@ -1,7 +1,9 @@
 // Ile Naprawdę – N397: nowy układ kalkulatora (pola z ikonami od razu pod wynikiem). JEDEN mechanizm dla wszystkich: dane tutaj, wygląd uklad.css,
 // przeglądarka uklad.js, strona zbuduj.js. Wzory i liczby zostają w dane.js – tu są tylko ikony, krótkie nazwy i wariant.
-//   NOWY_UKLAD – id kalkulatorów, które mają nowy układ NA ŻYWO pod /kalkulatory/<id>/ (włącza Paweł; dziś pusta = żywe strony bez zmian)
-//   PROBA      – id z próbą pod /proba/<id>/ (noindex, bez sitemap, linków i IndexNow); po decyzji Pawła → [] i strony znikają przy budowie
+//   NOWY_UKLAD – id kalkulatorów, które mają nowy układ NA ŻYWO pod /kalkulatory/<id>/ (włącza Paweł; N401: pierwsze 5).
+//                COFNIĘCIE: usuń id z tej listy (albo wpisz []), przebuduj stronę (workflow „przebudowa”) – wraca dawny układ, nic więcej nie trzeba zmieniać
+//   PROBA      – id z próbą pod /proba/<id>/ (noindex, bez sitemap, linków i IndexNow); po decyzji Pawła → usuń id i dopisz do PO_PROBIE
+//   PO_PROBIE  – próba skończona: /proba/<id>/ przekierowuje na żywy kalkulator (noindex, poza sitemap)
 // UKLAD[id]: ik  = ikona pola (nazwa z ikony_strona.json); pole bez ikony dostaje „pencil”
 //            n   = krótka nazwa pola [nazwa, dopisek] zamiast etykiety z dane.js (bez wpisu etykieta dzieli się sama: „Nazwa – dopisek” / „Nazwa (dopisek)”)
 //            u   = jednostka w ramce pola zamiast długiej z dane.js („zł/kWh” → „zł”, gdy „za 1 kWh” jest w nazwie)
@@ -9,8 +11,9 @@
 //            dom = nagłówek pól wspólnych, kol = nagłówki kolumn opcji, zaawT = nazwa ustawień zaawansowanych (gdy część pól jest teraz na wierzchu)
 // Test: node test_uklad.js (wyniki = żywa strona, pierwsze pole ≤ 600 px na 375 × 667, 320 px, 130% czcionki, klawiatura, czytnik).
 'use strict';
-const NOWY_UKLAD = [];
-const PROBA = ['ogrzewanie', 'urzadzenie', 'zamiennik', 'papierosy', 'pensja-netto'];
+const NOWY_UKLAD = ['ogrzewanie', 'urzadzenie', 'zamiennik', 'papierosy', 'pensja-netto'];
+const PROBA = [];
+const PO_PROBIE = ['ogrzewanie', 'urzadzenie', 'zamiennik', 'papierosy', 'pensja-netto'];
 const UKLAD = {
   ogrzewanie: {
     dom: 'Twój dom', kol: ['Twoja cena', 'Koszt na rok'], zaawT: 'Więcej: piec, kaloryczność opału, opłaty stałe',
@@ -30,4 +33,66 @@ const UKLAD = {
   papierosy: { ik: { c: 'smoking', n: 'calendar' } },
   'pensja-netto': { ik: { b: 'cash', m: 'user' }, n: { b: ['Pensja brutto', 'kwota z umowy, przed potrąceniami'] } }
 };
-module.exports = { NOWY_UKLAD, PROBA, UKLAD };
+// ---------- KROK 2 (N401) – PRZYGOTOWANE, NIEWŁĄCZONE ----------
+// 43 zwykłe kalkulatory (1–4 pola na wierzchu, bez pól znikających i własnych list). Same dane: dopóki id nie ma w NOWY_UKLAD, żywa strona się nie zmienia.
+// Włączenie: NOWY_UKLAD.push(...KROK2) (albo część) → budowa → test_uklad i pozostałe testy. Sprawdzenie na sucho: KROK2=1 node zbuduj.js w KOPII repo, potem KROK2=1 node test_uklad.js.
+// Krótka nazwa (n) tylko tam, gdzie etykieta nie zawiera ceny, produktu ani daty – takie etykiety zmienia automat, więc dzielą się same.
+const Z = { p: 'zł' }, PRAD = { p: 'bolt' };   // cena prądu: „za 1 kWh” jest w nazwie, w ramce sama „zł”
+const M = 'miesięcznie';
+Object.assign(UKLAD, {
+  // prąd
+  farelka: { ik: { w: 'flame', h: 'clock', dn: 'calendar', ...PRAD }, u: { h: 'godz.', ...Z } },
+  pralka: { ik: { tyg: 'calendar', e: 'plug', wl: 'droplet', wm: 'receipt', ...PRAD }, u: { wm: 'zł', ...Z }, n: { wm: ['Cena wody za 1 m³', 'ze ściekami (wodociągi w Warszawie, MPWiK)'] } },
+  suszarka: { ik: { c: 'wash-machine', e: 'plug', tyg: 'calendar', n: 'clock', wl: 'droplet', q: 'flame', ms: 'snowflake', ...PRAD }, u: { n: 'lat', q: 'zł', ...Z } },
+  g12: { ik: { k: 'receipt', pr: 'clock', g: 'bolt', gt: 'bolt', gd: 'bolt' }, u: { g: 'zł', gt: 'zł', gd: 'zł' }, n: { k: ['Prąd na cały rok', 'liczba kWh z faktury'], pr: ['Ile z tego w tańszych godzinach', 'noc i popołudnie'],
+    g: ['G11 – cena 1 kWh', 'jedna cena całą dobę, z opłatą za dystrybucję'], gt: ['G12 – cena w tańszych godzinach', 'za 1 kWh, noc i popołudnie, z opłatą za dystrybucję'], gd: ['G12 – cena w droższych godzinach', 'za 1 kWh, z opłatą za dystrybucję'] } },
+  led: { ik: { a: 'bulb', b: 'sparkles', h: 'clock', c: 'cash', ...PRAD }, u: { h: 'godz.', ...Z } },
+  telefon: { ik: { mah: 'battery-charging', v: 'bolt', s: 'percentage', d: 'calendar', p: 'receipt' }, u: { ...Z } },
+  // ogrzewanie i dom
+  stopien: { ik: { k: 'flame', tn: 'thermometer', tp: 'temperature-minus', pr: 'percentage' } },
+  pokoj: { ik: { k: 'flame', pd: 'home', pp: 'door', tp: 'temperature-minus' } },
+  garaz: { ik: { a: 'wall', us: 'home', ud: 'door', tg: 'thermometer' } },
+  wyjazd: { ik: { k: 'flame', d: 'luggage', t: 'temperature-minus' } },
+  drukarka: { ik: { n: 'printer', y: 'calendar' }, u: { n: 'str.' }, n: { n: ['Ile stron drukujesz', 'w miesiącu'] } },
+  gwarancja: { ik: { c: 'cash', p: 'percentage', kw: 'coin', o: 'calendar', g: 'shield-check', n: 'receipt' }, u: { p: '%' }, n: { p: ['Cena przedłużonej gwarancji', 'jako procent ceny sprzętu'], o: ['Na ile lat ma być ochrona', 'łącznie z gwarancją producenta'] } },
+  // zakupy i jedzenie
+  dostawa: { ik: { k: 'shopping-cart', p: 'gift', d: 'truck-delivery', x: 'package', pz: 'check' } },
+  karp: { ik: { c: 'fish', f: 'fish', m: 'weight' }, u: { c: 'zł', f: 'zł' } },
+  wigilia: { ik: { o: 'users', p: 'checklist', k_bar: 'coffee', k_pie: 'tools-kitchen-2', k_kar: 'fish', k_sal: 'salad', k_kap: 'salad', k_mak: 'gift', k_kom: 'bottle', k_gre: 'fish', k_ssm: 'fish', k_sol: 'fish', k_kgr: 'salad', k_kut: 'tools-kitchen-2' } },
+  zappsy: { ik: { w: 'shopping-cart', p: 'device-mobile' } },
+  frytki: { ik: { m: 'wl-frytki', z: 'wl-ziemniak', n: 'calendar', s: 'tools-kitchen-2', o: 'bottle', ow: 'droplet', e: 'plug', ...PRAD }, u: { m: 'zł', z: 'zł', o: 'zł', ...Z } },
+  woda: { ik: { os: 'users', l: 'droplet', b: 'bottle', ok: 'arrow-back-up', dz: 'wl-dzbanek', wk: 'package', t: 'wl-kran' }, u: { t: 'zł' }, n: { t: ['Woda z kranu za 1 m³', 'z odprowadzeniem ścieków, z rachunku'] } },
+  kawa: { ik: { n: 'coffee', k: 'package', m: 'coffee', ks: 'package', w: 'weight', g: 'weight' } },
+  'kapsulki-czy-proszek': { ik: { t: 'wash-machine', k: 'package', p: 'package', ks: 'package', pp: 'calendar' } },
+  'swieze-czy-mrozone': { ik: { cs: 'salad', ws: 'weight', cm: 'snowflake', wm: 'weight', ys: 'percentage', ym: 'percentage' } },
+  'akcyza-alkohol': { ik: { r: 'bottle', n: 'shopping-cart' } },
+  fajerwerki: { ik: { c: 'confetti', t: 'clock' } },
+  'allegro-smart': { ik: { n: 'package', k: 'truck-delivery', r: 'ticket', m: 'ticket', mm: 'calendar' }, u: { m: 'zł' }, n: { m: ['Smart! miesięczny', 'cena za miesiąc'] } },
+  // abonamenty i rozrywka
+  streaming: { ik: { nf: 'movie', hb: 'movie', di: 'movie', pr: 'movie', sk: 'movie', ap: 'movie', in: 'device-tv' }, u: { nf: 'zł', hb: 'zł', di: 'zł', pr: 'zł', sk: 'zł', ap: 'zł', in: 'zł' },
+    n: { nf: ['Netflix', M], hb: ['HBO Max', M], di: ['Disney+', M], pr: ['Amazon Prime', M], sk: ['SkyShowtime', M], ap: ['Apple TV', M], in: ['Inny serwis', M] } },
+  'podzial-abonamentu': { ik: { c: 'receipt', n: 'users', p: 'user' }, u: { c: 'zł', p: 'zł' } },
+  silownia: { ik: { k: 'barbell', w: 'receipt', e: 'ticket', n: 'calendar' } },
+  sylwester: { ik: { k: 'ticket', d: 'glass-champagne', n: 'bottle', b: 'tools-kitchen-2' } },
+  'kino-unlimited': { ik: { n: 'movie', b: 'ticket', g: 'map-pin', u3: 'ticket', u2: 'ticket', u1: 'ticket', s: 'calendar' } },
+  'abonament-rtv': { ik: { o: 'device-tv', m: 'calendar' } },
+  ferie: { ik: { d: 'users', dz: 'mood-kid', n: 'bed', c: 'home', zn: 'percentage', dn: 'snowflake', kd: 'ticket', kj: 'ticket' } },
+  // auto i dojazdy
+  dojazd: { ik: { km: 'map-pin', k: 'car', dn: 'calendar', sp: 'gas-station', pb: 'cash' }, u: { sp: 'l', pb: 'zł' }, n: { pb: ['Cena litra paliwa', 'benzyna 95 – średnia w Polsce'] } },
+  'sto-km': { ik: { sp: 'gas-station', pb: 'cash', km: 'car' }, u: { sp: 'l', pb: 'zł', km: 'km' }, n: { pb: ['Cena litra paliwa', 'benzyna 95 – średnia w Polsce'], km: ['Ile jeździsz rocznie', 'w kilometrach'] } },
+  lpg: { ik: { km: 'car', sb: 'gas-station', pb: 'cash', sg: 'flame', pg: 'cash', c: 'receipt', dk: 'shield-check' }, u: { km: 'km', sb: 'l', pb: 'zł', sg: 'l', pg: 'zł' },
+    n: { km: ['Ile jeździsz rocznie', 'w kilometrach'], sb: ['Spalanie benzyny', 'litrów na 100 km'], sg: ['Spalanie LPG', 'litrów na 100 km'], pb: ['Benzyna 95 – cena litra', 'średnia w Polsce'], pg: ['LPG – cena litra', 'średnia w Polsce'] } },
+  'auto-czy-bilet': { ik: { km: 'car', sp: 'gas-station', pb: 'cash', pk: 'map-pin', bil: 'bus' }, u: { km: 'km', sp: 'l', pb: 'zł' }, n: { km: ['Ile jeździsz autem w miesiącu', 'w kilometrach'], pb: ['Cena litra paliwa', 'benzyna 95 – średnia w Polsce'] } },
+  'bilet-okresowy': { ik: { a: 'ticket', b: 'bus' } },
+  'kara-oc': { ik: { p: 'car', d: 'calendar' } },
+  // pensja, podatki, świadczenia
+  'zwolnienie-lekarskie': { ik: { b: 'cash', d: 'calendar', s: 'stethoscope' } },
+  'wspolne-rozliczenie': { ik: { a: 'user', b: 'heart-handshake' } },
+  'renta-wdowia': { ik: { w: 'old', r: 'heart-handshake' } },
+  'zasilek-pogrzebowy': { ik: { kto: 'users', c: 'receipt' } },
+  'dodatek-pielegnacyjny': { ik: { w: 'old', e: 'cash', o: 'checklist' } },
+  'trzynasta-emerytura': { ik: { p: 'cash' } }
+});
+const KROK2 = Object.keys(UKLAD).filter(id => !NOWY_UKLAD.includes(id) && !PO_PROBIE.includes(id));
+if (process.env.KROK2) NOWY_UKLAD.push(...KROK2);   // tylko do sprawdzenia w kopii repo – workflow tej zmiennej nie ustawiają
+module.exports = { NOWY_UKLAD, PROBA, PO_PROBIE, KROK2, UKLAD };

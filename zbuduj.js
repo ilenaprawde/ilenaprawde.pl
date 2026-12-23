@@ -1902,6 +1902,7 @@ ${analityka}
     [['proba/index.html', '/'], ['proba/pizza/index.html', '/kalkulatory/pizza/'], ['proba/glowna-baner/index.html', '/'], ['proba/abonamenty/index.html', '/abonamenty/'],
      ['proba/promocje-pizza/index.html', '/promocje-pizza/'], ['proba/prywatnosc/index.html', '/prywatnosc/'], ['proba/regulamin/index.html', '/regulamin/'], ['proba/404.html', '/'],
      ...(OKOL ? [['proba/okazje/index.html', '/okazje/'], ['proba/w-okolicy/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/w-okolicy/${w}/index.html`, `/weekend/${w}/`])] : []),   // N399: po włączeniu adres próby prowadzi do żywej strony
+     ...UKLAD.PO_PROBIE.map(id => [`proba/${id}/index.html`, `/kalkulatory/${id}/`]),   // N401: skończona próba układu → żywy kalkulator
      ...KALK.map(c => [`proba/kalkulatory/${c.id}/index.html`, `/kalkulatory/${c.id}/`])].forEach(([p, d]) => prz(p, d));
     PROBY.forEach(([p, h]) => zapisz(p, h));   // N397: /proba/<id>/ – działające strony próby (uklad_dane.js → PROBA)
   }

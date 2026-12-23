@@ -33,8 +33,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="/proba.css?v=98e46428">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/uklad.css?v=e9cfd28d">
 </head>
-<body data-strona="kalk" data-id="papierosy" data-baza="" class="dz-zakupy">
+<body data-strona="kalk" data-id="papierosy" data-baza="" class="dz-zakupy uk uk-zwykly">
 <header class="ban k" id="ban"><div class="bin">
 <a class="ey" href="/"><picture><source type="image/webp" srcset="/img/awatar/awatar-28.webp?v=n175 1x, /img/awatar/awatar-56.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-28.png?v=n175" srcset="/img/awatar/awatar-28.png?v=n175 1x, /img/awatar/awatar-56.png?v=n175 2x" width="28" height="28" alt=""></picture><span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>palenie?</span></span></span></p>
@@ -61,12 +62,19 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <div class="dzial"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13l0 4"/><path d="M16 5v.5a2 2 0 0 0 2 2a2 2 0 0 1 2 2v.5"/><path d="M3 3l18 18"/><path d="M17 13h3a1 1 0 0 1 1 1v2c0 .28 -.115 .533 -.3 .714m-3.7 .286h-13a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1h9"/></svg><nav class="okr" aria-label="Jesteś tutaj"><a href="/">Start</a> › <a href="/kalkulatory/">Kalkulatory</a> › <a href="/kategoria/zakupy-i-jedzenie/">Zakupy i jedzenie</a> › <span aria-current="page">Papierosy: ile rocznie</span></nav></div>
  <button type="button" class="ul-gw" id="ul-gw" aria-pressed="false" hidden><span class="ul-z" aria-hidden="true">☆</span><span class="ul-t">Do ulubionych</span></button>
  <h1 id="h1">Palenie: ile kosztuje paczka dziennie?</h1>
+ <div class="uk-g">
+ <div class="uk-wy"><div class="wynik" id="wynik"><p class="zd" id="zd"><span id="za">Bez papierosów zostaje Ci ok.</span> <b class="kw k-green" id="kw">7 530 zł</b> <span id="zb">rocznie.</span></p><p class="pod" id="zp">Od 1 stycznia 2027 r. w każdej paczce jest 1,53 zł więcej podatku.</p>
+  <div class="sum sr" aria-hidden="true"><span class="k" id="sk">PALENIE ROCZNIE</span><span class="v" id="sv">7529,95 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div><p class="sr" id="uk-live" aria-live="polite"></p></div>
+ <div class="uk-po"><h2 class="sr" id="hz">Zmień na swoje liczby</h2>
+  <div id="cf" class="pola2"><div class="uk-gr"><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z"/><path d="M8 13l0 4"/><path d="M16 5v.5a2 2 0 0 0 2 2a2 2 0 0 1 2 2v.5"/></svg></span><label for="f_c"><span class="uk-l">Cena paczki<small>średnia cena wg Ministerstwa Finansów, 20 sztuk</small></span></label><div class="fw"><input id="f_c" readonly inputmode="decimal" value="20,63"><span>zł</span></div></div><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg></span><label for="f_n"><span class="uk-l">Ile paczek w tygodniu</span></label><div class="fw"><input id="f_n" readonly inputmode="decimal" value="7"></div></div></div></div>
+  <p class="przyk" id="przyk">Przykład: paczka 20 sztuk dziennie, średnia cena 20,63 zł (Ministerstwo Finansów, M.P. 2025 poz. 1273; 22.12.2026). Wpisz swoje.</p></div>
+ <div class="uk-wk"><div class="wyk" id="wyk" aria-label="Porównanie" hidden></div></div>
+ </div>
+</section>
+<section class="card uk-info" aria-labelledby="hs">
+ <h2 id="hs">Skąd te liczby?</h2>
  <p class="pyt">Wpisz cenę paczki i ile paczek palisz w tygodniu. Zobaczysz, ile to kosztuje przez rok.</p>
  <p class="ktag" id="ktag" data-sig="53w"><span class="ytw">Odc. #53 wkrótce</span></p>
- <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">Bez papierosów zostaje Ci ok.</span> <b class="kw k-green" id="kw">7 530 zł</b> <span id="zb">rocznie.</span></p><p class="pod" id="zp">Od 1 stycznia 2027 r. w każdej paczce jest 1,53 zł więcej podatku.</p>
-  <div class="sum sr"><span class="k" id="sk">PALENIE ROCZNIE</span><span class="v" id="sv">7529,95 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
- <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">Przykład: paczka 20 sztuk dziennie, średnia cena 20,63 zł (Ministerstwo Finansów, M.P. 2025 poz. 1273; 22.12.2026). Wpisz swoje.</p>
  
  
  <p class="zrl" id="zrl">Kwoty z oficjalnych źródeł · stan na 22.12.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
@@ -81,10 +89,6 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
 .then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Sprawdzimy te liczby.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)t.value='';b.disabled=false})
 .catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>
  <div class="akcje"><span class="udo"><button type="button" class="obr" id="share"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg><span>Udostępnij komuś, kto pali</span></button><button type="button" class="zap-obr" id="share-zap">Zapisz obrazek w telefonie</button></span><a class="dorank" href="/oszczednosci/?dodaj=papierosy#r-papierosy">☆ Dodaj do mojej listy</a><div class="msg" id="msg" role="status"></div></div>
-</section>
-<section class="card" aria-labelledby="hz">
- <h2 id="hz">Zmień na swoje liczby</h2>
- <div id="cf" class="pola2"></div>
 </section>
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
@@ -140,11 +144,13 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 <p class="st-c">Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny i zbiorcze kliknięcia – bez danych osób.</p></div>
 <script src="/licznik.js?v=87af992b" defer></script>
 </main>
-<div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
+<div class="lepki" id="lepki" aria-hidden="true"><span id="lk-a"></span> <b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
 <script src="/dane.js?v=1d7895d5"></script>
 <script src="/nowy.js?v=8cb75acf"></script>
 <script src="/obrazek.js?v=44dadee1"></script>
+<script type="application/json" id="uk-d">{"ik":{"c":"smoking","n":"calendar"},"svg":{"smoking":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M3 14a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z\"/>\u003cpath d=\"M8 13l0 4\"/>\u003cpath d=\"M16 5v.5a2 2 0 0 0 2 2a2 2 0 0 1 2 2v.5\"/>\u003c/svg>","calendar":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\"/>\u003cpath d=\"M16 3v4\"/>\u003cpath d=\"M8 3v4\"/>\u003cpath d=\"M4 11h16\"/>\u003c/svg>"}}</script>
+<script src="/uklad.js?v=cf60bcea"></script>
 <script src="/app.js?v=bf24e609"></script>
 <script src="/ulubione.js?v=a90cac22"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;

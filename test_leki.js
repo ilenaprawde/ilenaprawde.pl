@@ -32,7 +32,7 @@ for (const f of ['kalkulatory/zamiennik', 'kalkulatory/lek-dawka', 'osadz/zamien
   const t = fs.readFileSync(f + '/index.html', 'utf8'), i = t.indexOf(NOTA), przed = t.slice(0, i);
   ok(i > 0 && t.split(NOTA).length === 2, `${f}: notatka jest i tylko raz`);
   ok((przed.match(/<details/g) || []).length === (przed.match(/<\/details>/g) || []).length, `${f}: notatka poza zwiniętą sekcją`);
-  if (!f.startsWith('kategoria')) ok(/<div id="cf" class="pola2"><\/div><p class="nota-l">/.test(t), `${f}: notatka tuż pod polami`);
+  if (!f.startsWith('kategoria')) ok(/<div id="cf" class="pola2"><\/div><p class="nota-l">/.test(t) || (/class="[^"]*\buk\b/.test((/<body[^>]*>/.exec(t) || [''])[0]) && /<\/div><p class="nota-l">(?:(?!<\/section>)[\s\S])*id="przyk"/.test(t.split('<div id="cf" class="pola2">')[1] || '')), `${f}: notatka tuż pod polami`);   // N401: nowy układ ma pola już w HTML – notatka zaraz po nich, przed linijką „Przykład” (dokładnie: test_uklad.js)
 }
 global.window = {}; require('./dane.js'); const I = window.ILE, K = id => I.KALK.find(k => k.id === id);
 { // wszystko, co kalkulatory pokazują w przeglądarce (dane.js poza ukrytymi słowami wyszukiwarki)

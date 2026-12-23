@@ -1,5 +1,5 @@
 {
-"_licencja": "Tabler Icons 3.53.0 (https://tabler.io/icons) – licencja MIT, tekst: img/LICENCJA_TABLER_ICONS.txt. Kształty skopiowane z fabryka/silnik/grafika/ikony_tabler.json (N214; N219: kategorie i wyszukiwarka). Nowa ikona: dopisz nazwę i ścieżki z tego pliku. N223: „wl-frytki” – ikona własna kanału w stylu Tabler (fabryka/silnik/grafika/ikony_wlasne.json), bez licencji zewnętrznej. N227: wifi, wallet, checklist (strona „Moje rachunki”). N230: horse-toy, heart-handshake (kalkulatory PIT). N245: alert-triangle (kara za brak OC), snowflake (ferie). N247: salad (świeże czy mrożone warzywa), stethoscope (zwolnienie lekarskie). N258: wall (docieplenie ścian). N281: swimming (okazje – atrakcje dla rodzin: parki wodne i termy). N282: map-pin (filtr „Twoje województwo” na /okazje/). N359: info-circle (menu „O nas”; Tabler 3.x, MIT). N397: user (Tabler) oraz własne w stylu Tabler: wl-tabletka, wl-wegiel, wl-pellet, wl-drewno, wl-pompa (nowy układ kalkulatora).",
+"_licencja": "Tabler Icons 3.53.0 (https://tabler.io/icons) – licencja MIT, tekst: img/LICENCJA_TABLER_ICONS.txt. Kształty skopiowane z fabryka/silnik/grafika/ikony_tabler.json (N214; N219: kategorie i wyszukiwarka). Nowa ikona: dopisz nazwę i ścieżki z tego pliku. N223: „wl-frytki” – ikona własna kanału w stylu Tabler (fabryka/silnik/grafika/ikony_wlasne.json), bez licencji zewnętrznej. N227: wifi, wallet, checklist (strona „Moje rachunki”). N230: horse-toy, heart-handshake (kalkulatory PIT). N245: alert-triangle (kara za brak OC), snowflake (ferie). N247: salad (świeże czy mrożone warzywa), stethoscope (zwolnienie lekarskie). N258: wall (docieplenie ścian). N281: swimming (okazje – atrakcje dla rodzin: parki wodne i termy). N282: map-pin (filtr „Twoje województwo” na /okazje/). N359: info-circle (menu „O nas”; Tabler 3.x, MIT). N397: user (Tabler) oraz własne w stylu Tabler: wl-tabletka, wl-wegiel, wl-pellet, wl-drewno, wl-pompa (nowy układ kalkulatora). N401: droplet, users, weight, thermometer, mood-kid (Tabler) oraz własne wl-dzbanek, wl-kran, wl-ziemniak – przygotowane pod krok 2 nowego układu, jeszcze nieużywane na stronie.",
 "ikony": {
 "map-pin": [
 "M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0",
@@ -557,6 +557,56 @@
 "M17 9v5",
 "M7 18v2",
 "M17 18v2"
+],
+"droplet": [
+"M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546"
+],
+"users": [
+"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0",
+"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2",
+"M16 3.13a4 4 0 0 1 0 7.75",
+"M21 21v-2a4 4 0 0 0 -3 -3.85"
+],
+"weight": [
+"M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0",
+"M6.835 9h10.33a1 1 0 0 1 .984 .821l1.637 9a1 1 0 0 1 -.984 1.179h-13.604a1 1 0 0 1 -.984 -1.179l1.637 -9a1 1 0 0 1 .984 -.821"
+],
+"thermometer": [
+"M19 5a2.828 2.828 0 0 1 0 4l-8 8h-4v-4l8 -8a2.828 2.828 0 0 1 4 0",
+"M16 7l-1.5 -1.5",
+"M13 10l-1.5 -1.5",
+"M10 13l-1.5 -1.5",
+"M7 17l-3 3"
+],
+"mood-kid": [
+"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0",
+"M9 10l.01 0",
+"M15 10l.01 0",
+"M9.5 15a3.5 3.5 0 0 0 5 0",
+"M12 3a2 2 0 0 0 0 4"
+],
+"wl-dzbanek": [
+"M5 4h10v16a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1z",
+"M5 4l-1.5 2",
+"M15 7h1.5a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1 -2.5 2.5h-1.5",
+"M8 4v5a2 2 0 0 0 4 0v-5",
+"M5 15h10"
+],
+"wl-kran": [
+"M3 5v8",
+"M3 7h9a5 5 0 0 1 5 5v1",
+"M3 11h8a2 2 0 0 1 2 2",
+"M13 13h4",
+"M8 7v-3",
+"M6 4h4",
+"M15 17.5l-1 1.6a1.1 1.1 0 1 0 2 0z"
+],
+"wl-ziemniak": [
+"M5.6 9.2c2.2 -4 8.2 -6.1 12.3 -3.4c3.3 2.2 3 7 -.4 10.2c-3.6 3.4 -9.6 4.9 -12.2 1.6c-1.9 -2.4 -1.3 -5.5 .3 -8.4z",
+"M9 10.5h.01",
+"M13.5 8.5h.01",
+"M15.5 12.5h.01",
+"M10.5 15h.01"
 ]
 }
 }

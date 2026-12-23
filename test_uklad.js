@@ -1,20 +1,21 @@
 #!/usr/bin/env node
-// Ile Naprawdę – N397: nowy układ kalkulatora (uklad_dane.js, uklad.js, uklad.css). Uruchom po `CI=true node zbuduj.js`:  node test_uklad.js [--tabela]
+// Ile Naprawdę – N397: nowy układ kalkulatora (uklad_dane.js, uklad.js, uklad.css). Uruchom po `CI=true node zbuduj.js`:  node test_uklad.js [id …] [--tabela]
 // Dla każdego id z PROBA (/proba/<id>/) i NOWY_UKLAD (/kalkulatory/<id>/):
 //   1) wyniki = żywa strona (te same pola, kwota, zdanie, wiersze rachunku, wyniki opcji) dla wartości domyślnych i kilkunastu innych wpisów,
 //      także z adresu (?m=…, ?z=film), z przecinkiem, kropką, zerem, pustym polem i dużą kwotą;
+//      gdy nowy układ jest już żywy (N401), wzorcem jest /osadz/<id>/ – ten sam app.js i te same pola w dawnym układzie;
 //   2) telefon 375 × 667: kwota wyniku i góra pierwszego pola bez przewijania (pole ≤ 600 px); pola ≥ 44 px, tekst w polach ≥ 16 px;
 //      nic nie wystaje poza ekran: 375, 360, 320 px i czcionka 130%; HTML z budowy = układ po JS (strona nie skacze);
 //   3) dostępność: etykieta każdego pola, jeden aria-live z wynikiem, ikony ukryte dla czytników, najtańsza opcja podpisana słowem, zaznaczanie starej liczby;
-//   4) próba: noindex, poza sitemap, bez linków ze strony, bez licznika i JSON-LD; żywe strony spoza NOWY_UKLAD bez uklad.js; notatka o lekach przy polach.
+//   4) próba: noindex, poza sitemap, bez linków ze strony, bez licznika i JSON-LD; PO_PROBIE = przekierowanie na żywy kalkulator (noindex); żywe strony spoza NOWY_UKLAD bez uklad.js; notatka o lekach przy polach.
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 global.window = global.window || {}; require('./dane.js'); const I = window.ILE;
-const { NOWY_UKLAD, PROBA, UKLAD } = require('./uklad_dane.js');
-const KOR = __dirname, TAB = process.argv.includes('--tabela'); let bl = 0, ile = 0;
+const { NOWY_UKLAD, PROBA, PO_PROBIE, KROK2, UKLAD } = require('./uklad_dane.js');
+const TYLKO = process.argv.slice(2).filter(x => !x.startsWith('--')), KOR = __dirname, TAB = process.argv.includes('--tabela'); let bl = 0, ile = 0;
 const ok = (w, co, det) => { ile++; if (!w) { bl++; console.log(`BŁĄD: ${co}${det === undefined ? '' : ' – ' + JSON.stringify(det).slice(0, 400)}`); } };
 const czyt = p => fs.existsSync(path.join(KOR, p)) ? fs.readFileSync(path.join(KOR, p), 'utf8') : '';
-const STRONY = [...PROBA.map(id => [id, `/proba/${id}/`]), ...NOWY_UKLAD.map(id => [id, `/kalkulatory/${id}/`])];
+const STRONY = [...PROBA.map(id => [id, `/proba/${id}/`]), ...NOWY_UKLAD.map(id => [id, `/kalkulatory/${id}/`])].filter(([id]) => !TYLKO.length || TYLKO.includes(id));
 
 // ---------- 4. pliki ----------
 const mapa = czyt('sitemap.xml'), nota = require('./strony_info.js').NOTA_LEKI, leki = require('./strony_info.js').KALK_LEKI;
@@ -26,15 +27,24 @@ for (const id of PROBA) {
   ok(!/application\/ld\+json|licznik\.js|cloudflareinsights/.test(h), `/proba/${id}/ – bez JSON-LD, licznika i statystyk`);
   ok(/Próba nowego układu/.test(h), `/proba/${id}/ – napis „Próba nowego układu”`);
 }
+for (const id of PO_PROBIE) {
+  const h = czyt(`proba/${id}/index.html`), do_ = `/kalkulatory/${id}/`; ok(!PROBA.includes(id), `${id} – naraz w PROBA i PO_PROBIE`);
+  ok(h.includes(`http-equiv="refresh" content="0;url=${do_}"`) && h.includes(`location.replace("${do_}"+location.search+location.hash)`) && /<meta name="robots" content="noindex">/.test(h) && h.length < 1000, `/proba/${id}/ – przekierowanie na żywy kalkulator (noindex)`);
+}
+for (const id of NOWY_UKLAD) {
+  const h = czyt(`kalkulatory/${id}/index.html`);
+  ok(!/Próba nowego układu|<title>Próba|noindex/.test(h) && /application\/ld\+json/.test(h) && /licznik\.js/.test(h) && /cloudflareinsights/.test(h) && h.includes(`<link rel="canonical" href="https://ilenaprawde.pl/kalkulatory/${id}/">`) && mapa.includes(`<loc>https://ilenaprawde.pl/kalkulatory/${id}/</loc>`), `/kalkulatory/${id}/ – pełna żywa strona (bez napisu próby, z JSON-LD, licznikiem, canonical, w sitemap)`);
+  ok(!/uklad\.(js|css)/.test(czyt(`osadz/${id}/index.html`)), `/osadz/${id}/ – ma zostać w dawnym układzie (wzorzec dla testu wyników)`);
+}
 ok(!/\/proba\//.test(mapa), 'sitemap.xml – adres próby'); ok(!/\/proba\//.test(czyt('llms.txt') + czyt('szukaj_indeks.js')), 'llms.txt / wyszukiwarka – adres próby');
 const chodz = d => fs.readdirSync(path.join(KOR, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? (/^(node_modules|\.git|proba|strony_zrodlo|img|fonts|thumbs|dane)$/.test(e.name) ? [] : chodz(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
 chodz('.').forEach(f => { const h = czyt(f); if (/href="[^"]*\/proba\/[a-z]/.test(h)) ok(false, `link do próby na stronie ${f}`); const m = /^kalkulatory\/([^/]+)\/index\.html$/.exec(f); if (m && !NOWY_UKLAD.includes(m[1])) ok(!/uklad\.(js|css)/.test(h), `${f} – żywa strona z nowym układem, a nie ma jej w NOWY_UKLAD`); });
-STRONY.forEach(([id, a]) => {   // dane układu zgodne z dane.js
-  const c = I.KALK.find(k => k.id === id), U = UKLAD[id], ids = c.in.map(x => x.id); ok(U, `${id} – brak UKLAD`); if (!U) return;
-  [...Object.keys(U.ik || {}), ...Object.keys(U.n || {}), ...(U.op || []).map(o => o.p)].forEach(p => ok(ids.includes(p), `${id} – nieznane pole ${p}`));
+[...STRONY, ...KROK2.filter(id => !NOWY_UKLAD.includes(id)).map(id => [id, ''])].forEach(([id, a]) => {   // dane układu zgodne z dane.js (N401: także przygotowany krok 2 – bez strony)
+  const c = I.KALK.find(k => k.id === id), U = UKLAD[id]; if (!c) return ok(false, `${id} – nie ma takiego kalkulatora`); const ids = c.in.map(x => x.id); ok(U, `${id} – brak UKLAD`); if (!U) return;
+  [...Object.keys(U.ik || {}), ...Object.keys(U.n || {}), ...Object.keys(U.u || {}), ...(U.op || []).map(o => o.p)].forEach(p => ok(ids.includes(p), `${id} – nieznane pole ${p}`));
   const IK = JSON.parse(czyt('ikony_strona.json')).ikony; [...Object.values(U.ik || {}), ...(U.op || []).map(o => o.ik)].forEach(n => ok(IK[n], `${id} – brak ikony ${n}`));
   c.in.forEach(x => ok((U.ik || {})[x.id] || (U.op || []).some(o => o.p === x.id), `${id} – pole ${x.id} bez ikony`));
-  if (leki.has(id)) { const h = czyt(a.slice(1) + 'index.html'); ok(h.split(nota).length === 2 && h.indexOf(nota) > h.indexOf('id="cf"') && h.indexOf(nota) < h.indexOf('id="przyk"'), `${a} – notatka o lekach raz, zaraz pod polami`); }
+  if (a && leki.has(id)) { const h = czyt(a.slice(1) + 'index.html'); ok(h.split(nota).length === 2 && h.indexOf(nota) > h.indexOf('id="cf"') && h.indexOf(nota) < h.indexOf('id="przyk"'), `${a} – notatka o lekach raz, zaraz pod polami`); }
 });
 
 // ---------- przeglądarka ----------
@@ -56,9 +66,9 @@ serwer.listen(0, '127.0.0.1', async () => {
   const szeroka = p => p.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); c.font = '700 16px ' + getComputedStyle(document.body).fontFamily; return c.measureText('Ekogroszek 0,9741').width > 150; });
   const cx = await nowy(375, 667), T = [];
   for (const [id, a] of STRONY) {
-    const c = I.KALK.find(k => k.id === id), U = UKLAD[id], zywa = `/kalkulatory/${id}/`;
-    // 1. te same wyniki co na żywej stronie (gdy układ jest już żywy – porównanie z ILE.licz robią test_prerender i test_wzory)
-    if (a !== zywa && !NOWY_UKLAD.includes(id)) {
+    const c = I.KALK.find(k => k.id === id), U = UKLAD[id], ZYWY = NOWY_UKLAD.includes(id), zywa = ZYWY ? `/osadz/${id}/` : `/kalkulatory/${id}/`;
+    // 1. te same wyniki co na żywej stronie w dawnym układzie; układ już żywy → wzorzec /osadz/<id>/
+    {
       const L = c.in.filter(x => !x.opt && !x.chk && !x.txt), Z = [];
       c.in.forEach(x => { if (x.opt) x.opt.forEach(o => Z.push({ [x.id]: String(o[1]) })); else if (x.chk) Z.push({ [x.id]: '1' }); else ['0', '', '12,5', '12.5', '1 234', '99999', 'abc'].forEach(w => Z.push({ [x.id]: w })); });
       Z.push(Object.fromEntries(L.map((x, i) => [x.id, String(3 + i * 2)])), Object.fromEntries(L.map(x => [x.id, '0'])));
@@ -69,18 +79,22 @@ serwer.listen(0, '127.0.0.1', async () => {
       await por('domyślne');
       for (const z of Z) { for (const [k, w] of Object.entries(z)) for (const p of [A, B]) await wpisz(p, k, w); await por(JSON.stringify(z)); for (const k of Object.keys(z)) for (const p of [A, B]) { const x = c.in.find(y => y.id === k); await wpisz(p, k, String(x.v)); } }
       // „Wstaw” z „Innych przykładów”: te same liczby, nowa nazwa w etykiecie, powrót do pierwszego przykładu; „Udostępnij” robi obrazek
-      if (await A.locator('.inne button.w:visible').count() > 1) { for (const p of [A, B]) { await p.locator('.inne button.w:visible').nth(1).click(); await p.waitForTimeout(80); } await por('„Wstaw” drugi przykład');
+      if (ZYWY && await B.locator('.inne button.w:visible').count() > 1) {   // /osadz/ nie ma „Innych przykładów”
+        await B.locator('.inne button.w:visible').nth(1).click(); await B.waitForTimeout(80); ok(await B.evaluate(() => [...document.querySelectorAll('#cf .uk-l')].every(l => l.textContent.trim()) && !document.body.classList.contains('uk-zle')), `${id} – „Wstaw”: pusta nazwa pola albo błąd`);
+        await B.click('#rst'); await B.waitForTimeout(80); await por('powrót do pierwszego przykładu'); }
+      if (!ZYWY && await A.locator('.inne button.w:visible').count() > 1) { for (const p of [A, B]) { await p.locator('.inne button.w:visible').nth(1).click(); await p.waitForTimeout(80); } await por('„Wstaw” drugi przykład');
         const e = p => p.evaluate(() => [...document.querySelectorAll('#cf .f')].map(d => d.querySelector('label span').textContent)); ok(JSON.stringify((await e(A)).sort()) === JSON.stringify((await e(B)).sort()), `${id} – nazwy pól po „Wstaw” inne niż na żywej stronie`);
         ok(await B.evaluate(() => [...document.querySelectorAll('#cf .uk-l')].every(l => l.textContent.trim())), `${id} – pusta nazwa pola po „Wstaw”`); for (const p of [A, B]) { await p.click('#rst'); await p.waitForTimeout(80); } await por('powrót do pierwszego przykładu'); }
       { const [dl] = await Promise.all([B.waitForEvent('download', { timeout: 8000 }).catch(() => null), B.click('#share')]); ok(dl && /\.png$/.test(dl.suggestedFilename()), `${id} – „Udostępnij” nie zrobił obrazka`, dl && dl.suggestedFilename()); }
       await A.close(); await B.close();
       const q = '?z=film&' + new URLSearchParams(Object.fromEntries(L.slice(0, 2).map((x, i) => [x.id, String(7 + i)]))) ;
-      for (const s of ['?z=film', q, '?' + L[0].id + '=abc']) { const A2 = await otworz(cx, zywa + s), B2 = await otworz(cx, a + s), [x, y] = [await stan(A2), await stan(B2)]; ok(JSON.stringify([x.zle, x.zd, x.cl, x.pola]) === JSON.stringify([y.zle, y.zd, y.cl, y.pola]), `${id} – inny wynik z adresu ${s}`, [x, y]); ok(await B2.evaluate(() => document.querySelectorAll('#cf .uk-w').length > 0), `${id} – pola bez układu przy ${s}`); await A2.close(); await B2.close(); }
+      for (const s of ['?z=film', ...(L.length ? [q, '?' + L[0].id + '=abc'] : [])]) { const A2 = await otworz(cx, zywa + s), B2 = await otworz(cx, a + s), [x, y] = [await stan(A2), await stan(B2)]; if (ZYWY && x.zle) x.cl = y.cl;   // /osadz/ nie ma paragonu z budowy
+        ok(JSON.stringify([x.zle, x.zd, x.cl, x.pola]) === JSON.stringify([y.zle, y.zd, y.cl, y.pola]), `${id} – inny wynik z adresu ${s}`, [x, y]); ok(await B2.evaluate(() => document.querySelectorAll('#cf .uk-w').length > 0), `${id} – pola bez układu przy ${s}`); await A2.close(); await B2.close(); }
     }
     // 2. pierwszy ekran i rozmiary
     const p = await otworz(cx, a), SZER = await szeroka(p);
-    const m = await p.evaluate(() => { const y = e => e.getBoundingClientRect(), W = [...document.querySelectorAll('#cf .fw')].filter(e => e.offsetParent && e.querySelector('input'));
-      return { h1: Math.round(y(document.getElementById('h1')).top), kw: Math.round(y(document.getElementById('kw')).bottom), pole: Math.round(y(W[0]).top), poleDol: Math.round(y(W[0]).bottom), male: W.filter(e => y(e).height < 44 && e.offsetHeight).length, fs: Math.min(...W.map(e => parseFloat(getComputedStyle(e.querySelector('input')).fontSize))), strona: document.documentElement.scrollHeight }; });
+    const m = await p.evaluate(() => { const y = e => e.getBoundingClientRect(), W = [...document.querySelectorAll('#cf .fw')].filter(e => e.offsetParent && e.querySelector('input')); if (!W.length) W.push(document.querySelector('#cf .chip'));   // same przyciski (N401)
+      return { h1: Math.round(y(document.getElementById('h1')).top), kw: Math.round(y(document.getElementById('kw')).bottom), pole: Math.round(y(W[0]).top), poleDol: Math.round(y(W[0]).bottom), male: W.filter(e => y(e).height < 44 && e.offsetHeight).length, fs: Math.min(...W.map(e => parseFloat(getComputedStyle(e.querySelector('input') || e).fontSize))), strona: document.documentElement.scrollHeight }; });
     ok(m.pole <= 600 && m.poleDol <= 667 && m.kw <= 640, `${a} – pierwsze pole i kwota na pierwszym ekranie (375 × 667)`, m); ok(!m.male && m.fs >= 16, `${a} – pola ≥ 44 px, tekst ≥ 16 px`, m); T.push([id, m.kw, m.pole]);
     // HTML z budowy = wysokość po JS (bez skoku)
     { const cz = await b.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, javaScriptEnabled: false }), s = await cz.newPage(); await s.route(u => u.host !== O.slice(7), r => r.abort()); await s.goto(O + a);
@@ -88,10 +102,10 @@ serwer.listen(0, '127.0.0.1', async () => {
     // 3. dostępność i zachowanie pól
     const d = await p.evaluate(() => ({ bezEt: [...document.querySelectorAll('#cf input:not([type=hidden])')].filter(e => !(e.labels && e.labels[0] && e.labels[0].innerText.trim() || e.closest('details:not([open])'))).map(e => e.id), live: [...document.querySelectorAll('.uk-g [aria-live], .uk-g [role=status]')].map(e => e.id), ik: [...document.querySelectorAll('.uk-i svg')].filter(e => e.getAttribute('aria-hidden') !== 'true').length, klaw: [...document.querySelectorAll('#cf .fw input:not([type=checkbox])')].filter(e => e.inputMode !== 'decimal').length }));
     ok(!d.bezEt.length, `${a} – pole bez etykiety`, d.bezEt); ok(d.live.join() === 'uk-live', `${a} – jeden aria-live z wynikiem`, d.live); ok(!d.ik && !d.klaw, `${a} – ikony ukryte, klawiatura liczbowa`, d);
-    const pierwsze = c.in.find(x => !x.opt && !x.chk && !(c.zaaw || []).includes(x.id)); await p.tap('#f_' + pierwsze.id); await p.waitForTimeout(80);
+    const pierwsze = c.in.find(x => !x.opt && !x.chk && !(c.zaaw || []).includes(x.id)); if (pierwsze) { await p.tap('#f_' + pierwsze.id); await p.waitForTimeout(80);
     ok(await p.evaluate(id => { const e = document.getElementById(id); return document.activeElement === e && e.selectionStart === 0 && e.selectionEnd === e.value.length; }, 'f_' + pierwsze.id), `${a} – dotknięcie zaznacza całą liczbę`);
     await p.keyboard.type('77'); ok(await p.inputValue('#f_' + pierwsze.id) === '77', `${a} – wpisanie zastępuje starą liczbę`); await p.waitForTimeout(900);
-    const lv = await p.evaluate(() => [document.getElementById('uk-live').textContent, document.getElementById('kw').textContent]); ok(lv[0].includes(lv[1]), `${a} – czytnik słyszy nowy wynik`, lv);
+    const lv = await p.evaluate(() => [document.getElementById('uk-live').textContent, document.getElementById('kw').textContent]); ok(lv[0].includes(lv[1]), `${a} – czytnik słyszy nowy wynik`, lv); }
     // pasek z wynikiem: tylko gdy wynik jest poza ekranem, niski, pod menu, nie zasłania pola z kursorem
     ok(await p.evaluate(() => !document.getElementById('lepki').classList.contains('wid')), `${a} – pasek ukryty, gdy widać wynik`);
     await p.evaluate(() => scrollTo(0, document.getElementById('wynik').getBoundingClientRect().bottom + scrollY + 5)); await p.waitForTimeout(400);
