@@ -1,5 +1,5 @@
 {
-"_licencja": "Tabler Icons 3.53.0 (https://tabler.io/icons) – licencja MIT, tekst: img/LICENCJA_TABLER_ICONS.txt. Kształty skopiowane z fabryka/silnik/grafika/ikony_tabler.json (N214; N219: kategorie i wyszukiwarka). Nowa ikona: dopisz nazwę i ścieżki z tego pliku. N223: „wl-frytki” – ikona własna kanału w stylu Tabler (fabryka/silnik/grafika/ikony_wlasne.json), bez licencji zewnętrznej. N227: wifi, wallet, checklist (strona „Moje rachunki”). N230: horse-toy, heart-handshake (kalkulatory PIT). N245: alert-triangle (kara za brak OC), snowflake (ferie). N247: salad (świeże czy mrożone warzywa), stethoscope (zwolnienie lekarskie). N258: wall (docieplenie ścian). N281: swimming (okazje – atrakcje dla rodzin: parki wodne i termy). N282: map-pin (filtr „Twoje województwo” na /okazje/). N359: info-circle (menu „O nas”; Tabler 3.x, MIT).",
+"_licencja": "Tabler Icons 3.53.0 (https://tabler.io/icons) – licencja MIT, tekst: img/LICENCJA_TABLER_ICONS.txt. Kształty skopiowane z fabryka/silnik/grafika/ikony_tabler.json (N214; N219: kategorie i wyszukiwarka). Nowa ikona: dopisz nazwę i ścieżki z tego pliku. N223: „wl-frytki” – ikona własna kanału w stylu Tabler (fabryka/silnik/grafika/ikony_wlasne.json), bez licencji zewnętrznej. N227: wifi, wallet, checklist (strona „Moje rachunki”). N230: horse-toy, heart-handshake (kalkulatory PIT). N245: alert-triangle (kara za brak OC), snowflake (ferie). N247: salad (świeże czy mrożone warzywa), stethoscope (zwolnienie lekarskie). N258: wall (docieplenie ścian). N281: swimming (okazje – atrakcje dla rodzin: parki wodne i termy). N282: map-pin (filtr „Twoje województwo” na /okazje/). N359: info-circle (menu „O nas”; Tabler 3.x, MIT). N397: user (Tabler) oraz własne w stylu Tabler: wl-tabletka, wl-wegiel, wl-pellet, wl-drewno, wl-pompa (nowy układ kalkulatora).",
 "ikony": {
 "map-pin": [
 "M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0",
@@ -519,6 +519,44 @@
 "M16 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
 "M6 11l4 -2l3.5 3l-1.5 2",
 "M3 16.75a2.4 2.4 0 0 0 1 .25a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 1 -.25"
+],
+"wl-tabletka": [
+"M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0",
+"M7 12h10"
+],
+"user": [
+"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0",
+"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"
+],
+"wl-wegiel": [
+"M4 15l2.5 -8l6 -3l6 3.5l1.5 6.5l-4 5.5h-8.5z",
+"M6.5 7l4.5 5l7.5 -4.5",
+"M11 12l-1.5 7.5",
+"M11 12l9 2"
+],
+"wl-pellet": [
+"M5 4h8a2 2 0 0 1 0 4h-8a2 2 0 0 1 0 -4z",
+"M11 10h8a2 2 0 0 1 0 4h-8a2 2 0 0 1 0 -4z",
+"M5 16h8a2 2 0 0 1 0 4h-8a2 2 0 0 1 0 -4z"
+],
+"wl-drewno": [
+"M6 7a3 5 0 1 0 0 10a3 5 0 1 0 0 -10",
+"M6 7h12",
+"M6 17h12",
+"M18 7a3 5 0 0 1 0 10",
+"M6 11.5v1",
+"M12 10.5h5",
+"M11 13.8h3"
+],
+"wl-pompa": [
+"M4 5h16a1 1 0 0 1 1 1v11a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-11a1 1 0 0 1 1 -1z",
+"M10 11.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0",
+"M10 11.5v-3.5",
+"M10 11.5l3 1.8",
+"M10 11.5l-3 1.8",
+"M17 9v5",
+"M7 18v2",
+"M17 18v2"
 ]
 }
 }

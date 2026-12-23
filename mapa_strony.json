@@ -13,6 +13,7 @@
   { "id": "info", "nazwa": "Informacje", "po_co": "O nas – N359: „Co znajdziesz na Ile Naprawdę?” (co jest na stronie w kafelkach z ikoną i jednym zdaniem, „Jak działamy”, kontakt; wejście: 6. pozycja menu, NIE w stopce – jedno główne miejsce), Jak liczymy (źródła cen, reguły automatów, ostatnio sprawdzone ceny, rejestr poprawek – N259), Dla mediów (kalkulator do wklejenia – N259), prywatność, regulamin. Wejście: stopka każdej strony (Jak liczymy, Dla mediów – bez pozycji w menu); „Jak liczymy” także przy źródłach każdego kalkulatora.", "strony": ["^/o-nas/$", "^/jak-liczymy/$", "^/dla-mediow/$", "^/prywatnosc/$", "^/regulamin/$", "^/404\\.html$"] }
  ],
  "techniczne": [
+  { "wzor": "^/proba/(?!kalkulatory/|pizza/|glowna-baner/|abonamenty/|promocje-pizza/|prywatnosc/|regulamin/)[a-z0-9-]+/$", "bez_linkow": true, "po_co": "N397: próba nowego układu kalkulatora (pola z ikonami od razu pod wynikiem) – działające strony tylko dla Pawła; lista w uklad_dane.js → PROBA; noindex, canonical do /kalkulatory/<id>/, poza sitemap, IndexNow i wyszukiwarką, bez linków ze strony; po decyzji Pawła znikają (PROBA = [])" },
   { "wzor": "^/osadz/[a-z0-9-]+/$", "po_co": "N259: kalkulator do wklejenia w <iframe> na cudzej stronie – bez menu, stopki i okruszków; noindex, canonical do /kalkulatory/<id>/, poza sitemap; wejście z /dla-mediow/ i z „Wklej u siebie” pod źródłami kalkulatora" }
  ],
  "przekierowania": [

@@ -72,7 +72,8 @@ for (const u of Object.keys(strony).filter(tech)) {   // N259
   if (!can.startsWith(ORIGIN + '/') || !istnieje(can.slice(ORIGIN.length))) blad(u, `strona techniczna: canonical na nieistniejący adres (${can || 'brak'})`);
   if (/<script[^>]+src="(?:https?:)?\/\//.test(s.h)) blad(u, 'strona techniczna: skrypt spoza ilenaprawde.pl');
   if (!s.linkiPelne.some(l => l.startsWith(ORIGIN + '/kalkulatory/') || l.startsWith('/kalkulatory/'))) blad(u, 'strona techniczna: brak linku do pełnego kalkulatora');
-  if (!Object.values(strony).some(x => x !== s && x.linki.includes(u))) blad(u, 'strona techniczna: żadna strona do niej nie linkuje');
+  const wejscie = Object.values(strony).some(x => x !== s && x.linki.includes(u)), bezLinkow = MAPA.techniczne.some(z => z.bez_linkow && new RegExp(z.wzor).test(u));   // N397: próba układu – celowo bez linków
+  if (bezLinkow ? wejscie : !wejscie) blad(u, bezLinkow ? 'strona próby: jest do niej link ze strony' : 'strona techniczna: żadna strona do niej nie linkuje');
 }
 const podstrony = tresc.filter(u => u !== '/');
 

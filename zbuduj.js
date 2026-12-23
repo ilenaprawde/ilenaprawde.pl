@@ -68,6 +68,7 @@ const prerender = require('./prerender.js');   // N185
 const N214 = require('./strony_n214.js');   // N214: /oszczednosci/, /okazje/, „Wynik z filmu”, ikony
 const SC = require('./strony_ceny.js');
 const IP = require('./inne_przyklady.js');   // N393: „Inne przykłady” pod polami (zastępują przyciski, „Przykładowe warianty” i pytanie „Ile wyszło w filmie”)
+const UKLAD = require('./uklad_dane.js'), UJ = require('./uklad.js');   // N397: nowy układ kalkulatora
 const SW = require('./strony_weekend.js');
 const ST = require('./strony_tydzien.js');   // N375: „W tygodniu” (/w-tygodniu/, /w-tygodniu/<woj>/; dane/w_tygodniu.json z fabryki)   // N339: „Na weekend w Twoim województwie” (/weekend/, /weekend/<woj>/; dane/weekend.json z fabryki)
 const SIX = require('./strony_indeks.js');   // N266: Indeks Ile Naprawdę /indeks/ (co miesiąc, dane z fabryka/silnik/indeks.py)   // N215: /ceny/ (co potaniało, co podrożało) i tygodnik /tydzien/
@@ -745,36 +746,57 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
     return poz.length ? `
 <section class="card hub" aria-labelledby="hu"><h2 id="hu">Koszt prądu konkretnych urządzeń</h2><p class="small">Ten sam wzór (moc × czas × cena prądu), ale z prawdziwym przykładem, typowym czasem pracy i pytaniami dla danego urządzenia.</p><div class="kt-grid">${poz.join('')}</div></section>` : '';
   };
+  // N397: próba nowego układu – noindex, bez JSON-LD i og:url (nie konkuruje z żywą stroną), canonical na żywy kalkulator, bez licznika i statystyk
+  const PROBY = [], UKLAD_CSS = `<link rel="stylesheet" href="/uklad.css?v=${V('uklad.css')}">`;
+  const glowaProby = stary => glowa(stary).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace(/<meta property="og:url"[^>]*>\n?/, '').replace(/<meta name="robots"[^>]*>\n?/g, '')
+    .replace('<title>', '<title>Próba – ').replace('</title>', '</title>\n<meta name="robots" content="noindex, nofollow">').replace('</head>', `${UKLAD_CSS}\n</head>`);
   const INNE = IP.wiersze(window.ILE, CENY_D, DZIS_C);   // N393
   KALK.forEach(c => {
     const IN = IP.sekcja(INNE[c.id], window.ILE);
     const stary = fs.readFileSync(`kalkulatory/${c.id}/index.html`, 'utf8'), seo = seoKalk(c), PR = prerender(c, { I: window.ILE, opub: o => !!(o.yt && o.pa && Date.parse(o.pa) <= Date.now()), baza: BAZA, bezTabeli: IP.IDS.includes(c.id) });   // N185
     const lk = c.lk ? `<a class="cta" href="${BAZA}${c.lk[0]}">${esc(c.lk[1])}</a>` : '';   // N258: c.pw = linijki pod wynikiem: [[zdanie, adres?, tekst linku?], …] (np. robocizna z automatu, Czyste Powietrze przy docieplaniu)
-    zapisz(cel(`kalkulatory/${c.id}/index.html`), glowa(stary) + `
-<body data-strona="kalk" data-id="${c.id}" data-baza="${BAZA}" class="${DZ[c.cat]}">
-${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
-<main class="col nad">
-<section class="card hero" aria-labelledby="h1">
- <div class="dzial">${ikona(c.cat, c.id)}${okruszki([['Kalkulatory', '/kalkulatory/'], [katDla(c).nazwa, katUrl(katDla(c))], [c.krot]], BAZA)}</div>
- <button type="button" class="ul-gw" id="ul-gw" aria-pressed="false" hidden><span class="ul-z" aria-hidden="true">☆</span><span class="ul-t">Do ulubionych</span></button>
- <h1 id="h1">${esc(c.h1 || c.st || c.t)}</h1>
- <p class="pyt">${esc(c.i)}</p>
- ${ktagHtml(c)}
- <div class="wynik" id="wynik" aria-live="polite">${PR.zd}
-  <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
- <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">${IN ? `<span id="przyk-t">${PR.przyk.replace(/ Wpisz swoje\.$/, ' Wpisz swoje albo')}</span> <a id="przyk-a" href="#przyklady">${esc(IN.lnk)}</a>` : PR.przyk}</p>${(() => { const T = window.ILE.przykladTab(c); return T ? '\n ' + SC.zeStylem(window.ILE.przykladTabHtml(T, HIST_K.mapa(T.w.map(w => w[2])))) : ''; })()}${(c.pw || []).map(x => `
+    // N397: te same części strony w dwóch układach – obecnym i nowym (pola z ikonami od razu pod wynikiem: uklad_dane.js, uklad.js, uklad.css)
+    const PRZYK = `<p class="przyk" id="przyk">${IN ? `<span id="przyk-t">${PR.przyk.replace(/ Wpisz swoje\.$/, ' Wpisz swoje albo')}</span> <a id="przyk-a" href="#przyklady">${esc(IN.lnk)}</a>` : PR.przyk}</p>`;
+    const CENY_PW = `${(() => { const T = window.ILE.przykladTab(c); return T ? '\n ' + SC.zeStylem(window.ILE.przykladTabHtml(T, HIST_K.mapa(T.w.map(w => w[2])))) : ''; })()}${(c.pw || []).map(x => `
  <p class="pw">${esc(x[0])}${x[1] ? ` <a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[2])}</a>` : ''}</p>`).join('')}
  ${koszHtml(c)}
  ${N214.filmWynik(c, window.ILE, { opub: opubB, sprawdzone: SPRAWDZONE, dataPradu: DATA_PRADU })}
  ${SI.linijkaZrodla(c, ZRL_CTX, BAZA)}
  ${zglosBlad(c)}
- <div class="akcje">${udostepnij('class="obr" id="share"', 'class="zap-obr" id="share-zap"', c.ud && c.ud.l ? c.ud.l : 'Udostępnij')}${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${(() => { const p = CENY.P.find(x => x.id === KALK_ZM[c.id]); return SC.maHistorie(p) ? `<a class="dorank" href="${SC.urlPoz(p, BAZA)}">Zobacz zmiany cen</a>` : ''; })()}<div class="msg" id="msg" role="status"></div></div>
+ <div class="akcje">${udostepnij('class="obr" id="share"', 'class="zap-obr" id="share-zap"', c.ud && c.ud.l ? c.ud.l : 'Udostępnij')}${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${(() => { const p = CENY.P.find(x => x.id === KALK_ZM[c.id]); return SC.maHistorie(p) ? `<a class="dorank" href="${SC.urlPoz(p, BAZA)}">Zobacz zmiany cen</a>` : ''; })()}<div class="msg" id="msg" role="status"></div></div>`;
+    const NOTA = SI.KALK_LEKI.has(c.id) ? SI.notaLeki(N214.ikona) : '', UK = UKLAD.UKLAD[c.id];
+    const strona = (nowy, proba) => (proba ? glowaProby(stary) : glowa(stary)) + `
+<body data-strona="kalk" data-id="${c.id}" data-baza="${BAZA}" class="${DZ[c.cat]}${nowy ? ` uk uk-${UK.op ? 'porownanie' : 'zwykly'}` : ''}">
+${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
+<main class="col nad">
+<section class="card hero" aria-labelledby="h1">${proba ? '\n <p class="uk-znak">Próba nowego układu</p>' : ''}
+ <div class="dzial">${ikona(c.cat, c.id)}${okruszki([['Kalkulatory', '/kalkulatory/'], [katDla(c).nazwa, katUrl(katDla(c))], [c.krot]], BAZA)}</div>
+ <button type="button" class="ul-gw" id="ul-gw" aria-pressed="false" hidden><span class="ul-z" aria-hidden="true">☆</span><span class="ul-t">Do ulubionych</span></button>
+ <h1 id="h1">${esc(c.h1 || c.st || c.t)}</h1>
+${nowy ? ` <div class="uk-g">
+ <div class="uk-wy"><div class="wynik" id="wynik">${PR.zd}
+  <div class="sum sr" aria-hidden="true"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div><p class="sr" id="uk-live" aria-live="polite"></p></div>
+ <div class="uk-po"><h2 class="sr" id="hz">Zmień na swoje liczby</h2>
+  <div id="cf" class="pola2">${UJ.html(window.ILE, c, UK, n => N214.ikona(n, 'uk-svg'))}</div>${NOTA}
+  ${PRZYK}</div>
+ <div class="uk-wk"${UK.op ? ' hidden' : ''}><div class="wyk" id="wyk" aria-label="Porównanie" hidden></div></div>
+ </div>
+</section>${IN ? IN.html : ''}
+<section class="card uk-info" aria-labelledby="hs">
+ <h2 id="hs">Skąd te liczby?</h2>
+ <p class="pyt">${esc(c.i)}</p>
+ ${ktagHtml(c)}${CENY_PW}
+</section>${hubHtml(c)}` : ` <p class="pyt">${esc(c.i)}</p>
+ ${ktagHtml(c)}
+ <div class="wynik" id="wynik" aria-live="polite">${PR.zd}
+  <div class="sum sr"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
+ <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
+ ${PRZYK}${CENY_PW}
 </section>
 <section class="card" aria-labelledby="hz">
  <h2 id="hz">Zmień na swoje liczby</h2>
- <div id="cf" class="pola2"></div>${SI.KALK_LEKI.has(c.id) ? SI.notaLeki(N214.ikona) : ''}
-</section>${IN ? IN.html : ''}${hubHtml(c)}
+ <div id="cf" class="pola2"></div>${NOTA}
+</section>${IN ? IN.html : ''}${hubHtml(c)}`}
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
  <div class="wyl-in">
@@ -797,20 +819,26 @@ ${seo.faq.map(([q, a]) => ` <details><summary>${esc(q)}</summary><p>${esc(a)}</p
 </section>` : ''}
 <section class="card powiazane" aria-labelledby="hp"><h2 id="hp">Zobacz też</h2><div class="mini" id="mini">${PR.mini}</div><a class="wszystkie" href="${BAZA}${katUrl(katDla(c))}">Wszystkie: ${esc(katDla(c).nazwa)} →</a></section>
 ${FORMULARZ}
-${stopkaN}
+${proba ? stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '') : stopkaN}
 </main>
-<div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
+<div class="lepki" id="lepki" aria-hidden="true">${nowy ? '<span id="lk-a"></span> ' : ''}<b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
 <script src="/dane.js?v=${VER.dane}"></script>
 <script src="/nowy.js?v=${VN.js}"></script>
-<script src="/obrazek.js?v=${VN.obr}"></script>
+<script src="/obrazek.js?v=${VN.obr}"></script>${nowy ? `
+<script type="application/json" id="uk-d">${UJ.dane(c, UK, n => N214.ikona(n, 'uk-svg'))}</script>
+<script src="/uklad.js?v=${V('uklad.js')}"></script>` : ''}
 <script src="/app.js?v=${VER.app}"></script>
 <script src="/ulubione.js?v=${V('ulubione.js')}"></script>
 ${SI.KOPIUJ}
-${analityka}
+${proba ? '' : analityka}
 </body>
 </html>
-`);
+`;
+    const NOWY = UKLAD.NOWY_UKLAD.includes(c.id);
+    if ((NOWY || UKLAD.PROBA.includes(c.id)) && !UK) throw new Error(`uklad_dane.js: brak UKLAD['${c.id}']`);
+    zapisz(cel(`kalkulatory/${c.id}/index.html`), NOWY ? strona(true).replace('</head>', `${UKLAD_CSS}\n</head>`) : strona(false));
+    if (UKLAD.PROBA.includes(c.id)) PROBY.push([`proba/${c.id}/index.html`, strona(true, true)]);   // zapis na końcu – katalog /proba/ budowa czyści
     // N259: wersja do wklejenia (iframe) – te same pola i wynik, noindex, canonical do kalkulatora; z zewnątrz tylko licznik Cloudflare (jak wszędzie)
     zapisz(cel(`osadz/${c.id}/index.html`), SI.osadz({ c, PR, nota: SI.KALK_LEKI.has(c.id) ? SI.notaLeki(N214.ikona) : '', css: VN.css, dz: DZ[c.cat], zrl: SI.linijkaZrodla(c, ZRL_CTX, ''), skrypty: `<script src="/dane.js?v=${VER.dane}"></script>
 <script src="/nowy.js?v=${VN.js}"></script>
@@ -1807,6 +1835,7 @@ ${analityka}
     [['proba/index.html', '/'], ['proba/pizza/index.html', '/kalkulatory/pizza/'], ['proba/glowna-baner/index.html', '/'], ['proba/abonamenty/index.html', '/abonamenty/'],
      ['proba/promocje-pizza/index.html', '/promocje-pizza/'], ['proba/prywatnosc/index.html', '/prywatnosc/'], ['proba/regulamin/index.html', '/regulamin/'], ['proba/404.html', '/'],
      ...KALK.map(c => [`proba/kalkulatory/${c.id}/index.html`, `/kalkulatory/${c.id}/`])].forEach(([p, d]) => prz(p, d));
+    PROBY.forEach(([p, h]) => zapisz(p, h));   // N397: /proba/<id>/ – działające strony próby (uklad_dane.js → PROBA)
   }
 }
 
