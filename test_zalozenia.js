@@ -52,7 +52,9 @@ function stale(c) {
   idz(c.f.toString());
   return { l: [...new Set(zb)].filter(x => !OGOLNE.has(x)), brak: [...brak] };
 }
-const tekstStrony = id => ' ' + fs.readFileSync(path.join(__dirname, 'kalkulatory', id, 'index.html'), 'utf8').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')
+const tekstStrony = id => ' ' + fs.readFileSync(path.join(__dirname, 'kalkulatory', id, 'index.html'), 'utf8')
+  .replace(/<div id="cf" class="pola2"><div class="uk-gr">[\s\S]*?(?=<p class="przyk")/, ' ')   // N402: w nowym układzie pola są w HTML – napis na polu albo przycisku to nie opis założenia
+  .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;|[\u00a0\u202f]/g, ' ').replace(/(\d) (?=\d{3}(?!\d))/g, '$1') + ' ';
 const jestW = (t, x) => {
   const f = n => String(Math.round(n * 1e6) / 1e6).replace('.', ','), W = new Set([f(x), x.toFixed(2).replace('.', ',')]);

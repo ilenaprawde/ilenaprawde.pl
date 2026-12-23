@@ -788,7 +788,7 @@ ${nowy ? ` <div class="uk-g">
 <section class="card uk-info" aria-labelledby="hs">
  <h2 id="hs">Skąd te liczby?</h2>
  <p class="pyt">${esc(c.i)}</p>
- ${ktagHtml(c)}${CENY_PW}
+ ${ktagHtml(c)}${CENY_PW.replace('Twoje ceny wpisz niżej', 'Twoje ceny wpisz wyżej')}
 </section>${hubHtml(c)}` : ` <p class="pyt">${esc(c.i)}</p>
  ${ktagHtml(c)}
  <div class="wynik" id="wynik" aria-live="polite">${PR.zd}

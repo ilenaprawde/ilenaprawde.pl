@@ -35,7 +35,7 @@
 /* ptaszek */
 .uk-chk.uk-w{grid-template-columns:34px minmax(0,1fr) 44px}
 .uk-chk>.fw{border:0!important;box-shadow:none!important;background:none;padding:0;justify-content:center;min-height:44px}
-.uk #cf .uk-chk>.fw input{appearance:none;-webkit-appearance:none;width:44px;height:44px;margin:0;display:grid;place-content:center;cursor:pointer;border-radius:10px}
+.uk #cf .uk-chk>.fw input{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;width:44px;height:44px;margin:0;display:grid;place-content:center;cursor:pointer;border-radius:10px}
 .uk-chk>.fw input::before{content:"";width:24px;height:24px;border:2px solid var(--mut);border-radius:7px;background:#fff}
 .uk-chk>.fw input:checked::before{border-color:var(--akc);background:var(--akc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E") center/20px no-repeat}
 .uk-chk>.fw input:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
@@ -113,3 +113,29 @@
  .uk #h1{margin-bottom:18px}
  .uk-gr:first-child>.uk-h{margin-top:0}
 }
+/* ---------- N402: krok 2 – zwykłe kalkulatory ---------- */
+/* wykres pod polami: długa kwota („5 755 zł rocznie”) łamie się zamiast wystawać */
+.uk .pasek .op>span{min-width:0}
+.uk .pasek .znak{display:inline-block}   /* „Benzyna najdrożej” może się złamać, zamiast wejść na kwotę */
+@media(max-width:350px){.uk .rozb .kaf{padding-left:4px;padding-right:4px}}
+.uk .pasek .op b{flex:none;max-width:60%;white-space:normal;text-align:right;overflow-wrap:anywhere}
+/* pasek z wynikiem: samo długie zdanie też się skraca */
+.uk .lepki b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.uk .lepki span{flex:0 9 auto}
+/* duże przyciski wyboru: słowa się nie łamią i nie wychodzą z przycisku */
+.uk .uk-opt>.kchips.duze{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(max(8.6em,40%),1fr));gap:4px 8px}   /* 2 obok siebie, a przy wąskim ekranie albo dużej czcionce 1 */
+.uk .uk-opt>.kchips.duze .chip{font-size:16px;padding:4px 6px!important;min-width:0}
+.uk .uk-opt>.kchips.duze .chip:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:300px){.uk .uk-opt>.kchips.k2{grid-template-columns:minmax(0,1fr)}}
+.uk .uk-opt>.kchips{gap:2px 8px}
+/* zwrot („Zwrot instalacji 3,2 roku”) w jednej linijce, gwiazdka nie zasłania końca pytania */
+.uk .wynik p.op:not(.kiedy){flex-flow:row wrap;justify-content:center;align-items:baseline;gap:0 8px;margin-top:0;padding:4px 0 0}
+.uk .ul-gw{--bt:transparent}
+/* długa liczba */
+.uk-w.uk-w.uk-dl:not(.uk-op):not(.uk-chk){grid-template-columns:34px minmax(0,1fr) minmax(122px,56%)}
+.uk-w.uk-w.uk-dl2:not(.uk-op):not(.uk-chk),.uk-wask .uk-w.uk-w.uk-dl:not(.uk-op):not(.uk-chk){grid-template-columns:34px minmax(0,1fr);row-gap:6px}
+.uk-w.uk-w.uk-dl2>.fw,.uk-wask .uk-w.uk-w.uk-dl>.fw{grid-column:2;max-width:none}
+@media(max-width:350px){.uk-w.uk-w.uk-dl:not(.uk-op):not(.uk-chk){grid-template-columns:34px minmax(0,1fr);row-gap:6px}.uk-w.uk-w.uk-dl>.fw{grid-column:2}}
+/* czytelność: przyciski i podpisy wykresu progu ≥ 16 px */
+.uk .uk-opt>.kchips .chip,.uk .prog .ptyt,.uk .mprog span{font-size:16px}
+@media(max-width:300px){.uk .pasek .op b{max-width:50%}.uk .mprog span{font-size:14px}.uk .fh,.uk table th{overflow-wrap:anywhere}}

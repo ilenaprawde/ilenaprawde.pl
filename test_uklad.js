@@ -65,7 +65,7 @@ serwer.listen(0, '127.0.0.1', async () => {
   // Actions nie ma czcionek telefonów (Roboto, San Francisco) i podstawia dużo szerszą DejaVu – wtedy układ sam przechodzi na „pole pod nazwą”; zostają kontrole nakładania i wystawania
   const szeroka = p => p.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); c.font = '700 16px ' + getComputedStyle(document.body).fontFamily; return c.measureText('Ekogroszek 0,9741').width > 150; });
   const cx = await nowy(375, 667), T = [];
-  for (const [id, a] of STRONY) {
+  const jedna = async ([id, a]) => {
     const c = I.KALK.find(k => k.id === id), U = UKLAD[id], ZYWY = NOWY_UKLAD.includes(id), zywa = ZYWY ? `/osadz/${id}/` : `/kalkulatory/${id}/`;
     // 1. te same wyniki co na żywej stronie w dawnym układzie; układ już żywy → wzorzec /osadz/<id>/
     {
@@ -104,17 +104,20 @@ serwer.listen(0, '127.0.0.1', async () => {
     ok(!d.bezEt.length, `${a} – pole bez etykiety`, d.bezEt); ok(d.live.join() === 'uk-live', `${a} – jeden aria-live z wynikiem`, d.live); ok(!d.ik && !d.klaw, `${a} – ikony ukryte, klawiatura liczbowa`, d);
     const pierwsze = c.in.find(x => !x.opt && !x.chk && !(c.zaaw || []).includes(x.id)); if (pierwsze) { await p.tap('#f_' + pierwsze.id); await p.waitForTimeout(80);
     ok(await p.evaluate(id => { const e = document.getElementById(id); return document.activeElement === e && e.selectionStart === 0 && e.selectionEnd === e.value.length; }, 'f_' + pierwsze.id), `${a} – dotknięcie zaznacza całą liczbę`);
-    await p.keyboard.type('77'); ok(await p.inputValue('#f_' + pierwsze.id) === '77', `${a} – wpisanie zastępuje starą liczbę`); await p.waitForTimeout(900);
+    // liczba o 1 większa od domyślnej: 77 osób przy stole albo 77 kaw dziennie to celowo „sprawdź dane” (N402) – a tu sprawdzamy zwykły wynik
+    const nowa = String(Math.floor(I.num(pierwsze.v)) + 1); await p.keyboard.type(nowa); ok(await p.inputValue('#f_' + pierwsze.id) === nowa, `${a} – wpisanie zastępuje starą liczbę`); await p.waitForTimeout(900);
     const lv = await p.evaluate(() => [document.getElementById('uk-live').textContent, document.getElementById('kw').textContent]); ok(lv[0].includes(lv[1]), `${a} – czytnik słyszy nowy wynik`, lv); }
     // pasek z wynikiem: tylko gdy wynik jest poza ekranem, niski, pod menu, nie zasłania pola z kursorem
     ok(await p.evaluate(() => !document.getElementById('lepki').classList.contains('wid')), `${a} – pasek ukryty, gdy widać wynik`);
     await p.evaluate(() => scrollTo(0, document.getElementById('wynik').getBoundingClientRect().bottom + scrollY + 5)); await p.waitForTimeout(400);
     const pk = await p.evaluate(() => { const l = document.getElementById('lepki'), r = l.getBoundingClientRect(), m = document.querySelector('.pmw').getBoundingClientRect(); return { wid: l.classList.contains('wid'), h: Math.round(r.height), od: Math.round(r.top - m.bottom), t: l.textContent.trim() }; }); ok(pk.wid && pk.h <= 44 && Math.abs(pk.od) <= 3 && /\d/.test(pk.t), `${a} – pasek z wynikiem pod menu, niski`, pk);
     // duże kwoty i wąskie ekrany
-    const waskie = async (q, w, op) => { const z = await q.evaluate(() => { const W = document.documentElement.clientWidth, R = [...document.querySelectorAll('.hero *')].filter(e => e.offsetParent && !e.closest('.sr, svg, .okr') && getComputedStyle(e).position !== 'absolute').filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1); }).map(e => e.className || e.id || e.tagName);
-        const nach = [...document.querySelectorAll('.uk-w')].filter(e => e.offsetParent).filter(e => { const K = [...e.children].filter(x => x.offsetParent && !x.matches('.fh, input')).map(x => x.getBoundingClientRect()); return K.some((r, i) => K.some((s, j) => j > i && r.left < s.right - 1 && s.left < r.right - 1 && r.top < s.bottom - 1 && s.top < r.bottom - 1)); }).length;
-        const ucieta = [...document.querySelectorAll('#cf .fw input:not([type=checkbox])')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map(e => e.id); return { W, sw: document.documentElement.scrollWidth, R: R.slice(0, 6), nach, ucieta }; });
-      ok(z.sw <= w && !z.R.length && !z.nach && (!z.ucieta.length || (SZER && op === 'duże kwoty')), `${a} – ${op}: coś wystaje, nachodzi albo liczba ucięta`, z); };
+    const waskie = async (q, w, op) => { const z = await q.evaluate(() => { const W = document.documentElement.clientWidth, R = [...document.querySelectorAll('.hero *')].filter(e => e.offsetParent && !e.closest('.sr, svg, .okr') && (getComputedStyle(e).position !== 'absolute' || e.matches('.mprog span'))).filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1); }).map(e => e.className || e.id || e.tagName);
+        const nach = [...document.querySelectorAll('.uk-w')].filter(e => e.offsetParent).filter(e => { const K = [...e.children].filter(x => x.offsetParent && !x.matches('.fh, input')).map(x => x.getBoundingClientRect()); return K.some((r, i) => K.some((s, j) => j > i && r.left < s.right - 1 && s.left < r.right - 1 && r.top < s.bottom - 1 && s.top < r.bottom - 1)); }).length
+          + [...document.querySelectorAll('#wyk .pasek .op')].filter(e => { if (!e.offsetParent) return false; const g = document.createRange(), k = e.querySelector('b').getBoundingClientRect(); g.selectNodeContents(e.querySelector('span')); return [...g.getClientRects()].some(r => r.width && r.right > k.left + 1 && r.left < k.right - 1 && r.top < k.bottom - 1 && r.bottom > k.top + 1); }).length;   // N402: nazwa na wykresie wchodzi na kwotę
+        const przyc = [...document.querySelectorAll('#cf .chip')].filter(e => { if (!e.offsetParent) return false; const g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(), r = e.getBoundingClientRect(); return t.left < r.left - 1 || t.right > r.right + 1 || t.top < r.top - 1 || t.bottom > r.bottom + 1; }).map(e => e.textContent);   // N402: napis wychodzi z przycisku
+        const ucieta = [...document.querySelectorAll('#cf .fw input:not([type=checkbox])')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map(e => e.id); return { W, sw: document.documentElement.scrollWidth, R: R.slice(0, 6), nach, przyc, ucieta }; });
+      ok(z.sw <= w && !z.R.length && !z.nach && !z.przyc.length && (!z.ucieta.length || (SZER && op === 'duże kwoty')), `${a} – ${op}: coś wystaje, nachodzi albo liczba ucięta`, z); };
     await waskie(p, 375, '375 px');
     for (const x of c.in) if (!x.opt && !x.chk) await wpisz(p, x.id, x.id === 'q' ? '' : /^(ke|kp|sc)$/.test(x.id) ? x.v : (UKLAD[id].op || []).some(o => o.p === x.id) ? (/,/.test(x.v) ? '12,345' : '12345') : /,/.test(x.v) && x.id !== 'h' ? '12345,67' : '12345'); await p.waitForTimeout(200); await waskie(p, 375, 'duże kwoty'); await p.close();
     { const c6 = await nowy(360, 640), p6 = await otworz(c6, a); await waskie(p6, 360, '360 px'); ok(SZER || await p6.evaluate(() => !document.querySelector('.uk-gr.uk-wask')), `${a} – 360 px: pole obok nazwy w jednym wierszu`); await c6.close(); }
@@ -124,8 +127,10 @@ serwer.listen(0, '127.0.0.1', async () => {
     const c4 = await nowy(288, 513), p4 = await otworz(c4, a); await waskie(p4, 288, 'powiększenie strony 130% (288 px)'); if (process.env.ZRZUT) await p4.screenshot({ path: `${process.env.ZRZUT}_288_${id}.png`, fullPage: true }); await c4.close();
     // komputer: pola i wynik obok siebie
     const c5 = await nowy(1280, 900, false), p5 = await otworz(c5, a); ok(await p5.evaluate(() => { const w = document.getElementById('wynik').getBoundingClientRect(), f = document.getElementById('cf').getBoundingClientRect(); return w.left >= f.right && Math.abs(w.top - f.top) < 60; }), `${a} – komputer: pola i wynik obok siebie`); await c5.close();
-  }
+  };
+  // N402: 48 kalkulatorów – po 3 naraz (każdy ma własne karty), żeby test zmieścił się w limicie workflow
+  const kolejka = [...STRONY]; await Promise.all([1, 2, 3].map(async () => { while (kolejka.length) await jedna(kolejka.shift()); }));
   await b.close(); serwer.close();
-  if (TAB) T.forEach(t => console.log(t[0].padEnd(16), 'dół kwoty', t[1], '· pierwsze pole', t[2]));
+  if (TAB) T.sort((x, y) => STRONY.findIndex(s => s[0] === x[0]) - STRONY.findIndex(s => s[0] === y[0])).forEach(t => console.log(t[0].padEnd(16), 'dół kwoty', t[1], '· pierwsze pole', t[2]));
   console.log(bl ? `test_uklad: ${bl} błędów (z ${ile} sprawdzeń)` : `test_uklad: OK – ${ile} sprawdzeń, ${STRONY.length} stron, 0 błędów`); process.exit(bl ? 1 : 0);
 });

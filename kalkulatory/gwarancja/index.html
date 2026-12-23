@@ -33,8 +33,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="/proba.css?v=98e46428">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/uklad.css?v=24d000d2">
 </head>
-<body data-strona="kalk" data-id="gwarancja" data-baza="" class="dz-zakupy">
+<body data-strona="kalk" data-id="gwarancja" data-baza="" class="dz-zakupy uk uk-zwykly">
 <header class="ban k" id="ban"><div class="bin">
 <a class="ey" href="/"><picture><source type="image/webp" srcset="/img/awatar/awatar-28.webp?v=n175 1x, /img/awatar/awatar-56.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-28.png?v=n175" srcset="/img/awatar/awatar-28.png?v=n175 1x, /img/awatar/awatar-56.png?v=n175 2x" width="28" height="28" alt=""></picture><span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>gwarancja?</span></span></span></p>
@@ -61,12 +62,19 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <div class="dzial"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"/><path d="M15 19l2 2l4 -4"/></svg><nav class="okr" aria-label="Jesteś tutaj"><a href="/">Start</a> › <a href="/kalkulatory/">Kalkulatory</a> › <a href="/kategoria/zakupy-i-jedzenie/">Zakupy i jedzenie</a> › <span aria-current="page">Przedłużona gwarancja</span></nav></div>
  <button type="button" class="ul-gw" id="ul-gw" aria-pressed="false" hidden><span class="ul-z" aria-hidden="true">☆</span><span class="ul-t">Do ulubionych</span></button>
  <h1 id="h1">Przedłużona gwarancja: czy warto?</h1>
+ <div class="uk-g">
+ <div class="uk-wy"><div class="wynik" id="wynik"><p class="zd" id="zd"><span id="za">Przedłużona gwarancja kosztuje</span> <b class="kw" id="kw">400 zł</b> <span id="zb">za lata 3–5</span></p><p class="pod" id="zp" hidden></p>
+  <div class="sum sr" aria-hidden="true"><span class="k" id="sk">SKŁADKA ZA LATA 3–5</span><span class="v" id="sv">400,00 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div><p class="sr" id="uk-live" aria-live="polite"></p></div>
+ <div class="uk-po"><h2 class="sr" id="hz">Zmień na swoje liczby</h2>
+  <div id="cf" class="pola2"><div class="uk-gr"><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3"/><path d="M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8"/><path d="M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/></svg></span><label for="f_c"><span class="uk-l">Cena sprzętu</span></label><div class="fw"><input id="f_c" readonly inputmode="decimal" value="2000"><span>zł</span></div></div><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M6 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M6 18l12 -12"/></svg></span><label for="f_p"><span class="uk-l">Cena przedłużonej gwarancji<small>jako procent ceny sprzętu</small></span></label><div class="fw"><input id="f_p" readonly inputmode="decimal" value="20"><span>%</span></div></div><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg></span><label for="f_o"><span class="uk-l">Na ile lat ma być ochrona<small>łącznie z gwarancją producenta</small></span></label><div class="fw"><input id="f_o" readonly inputmode="decimal" value="5"><span>lat</span></div></div><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"/></svg></span><label for="f_n"><span class="uk-l">Ile kosztuje typowa naprawa</span></label><div class="fw"><input id="f_n" readonly inputmode="decimal" value="400"><span>zł</span></div></div></div><details class="zaaw" id="zaaw"><summary>Ustawienia zaawansowane</summary></details></div>
+  <p class="przyk" id="przyk">Przykład z odc. #16: sprzęt za 2000 zł, ochrona 5 lat, naprawa ok. 400 zł (RTV Euro AGD, cenauslug.pl, 2026). Wpisz swoje.</p></div>
+ <div class="uk-wk"><div class="wyk" id="wyk" aria-label="Porównanie" hidden></div></div>
+ </div>
+</section>
+<section class="card uk-info" aria-labelledby="hs">
+ <h2 id="hs">Skąd te liczby?</h2>
  <p class="pyt">Sprzedawca proponuje dłuższą gwarancję? Sprawdź, ile płacisz za rok ochrony i po ilu naprawach się to zwraca.</p>
  <p class="ktag" id="ktag" data-sig="16y"><a class="ytl" href="https://youtube.com/shorts/RCeH2r-fcig" target="_blank" rel="noopener" aria-label="Odcinek #16 na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #16</span></a></p>
- <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">Przedłużona gwarancja kosztuje</span> <b class="kw" id="kw">400 zł</b> <span id="zb">za lata 3–5</span></p><p class="pod" id="zp" hidden></p>
-  <div class="sum sr"><span class="k" id="sk">SKŁADKA ZA LATA 3–5</span><span class="v" id="sv">400,00 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
- <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">Przykład z odc. #16: sprzęt za 2000 zł, ochrona 5 lat, naprawa ok. 400 zł (RTV Euro AGD, cenauslug.pl, 2026). Wpisz swoje.</p>
  <details class="kosz przt" id="przt">
   <summary><span>Ceny w przykładzie</span><i aria-hidden="true">▾</i></summary>
   <div class="kosz-in">
@@ -88,10 +96,6 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
 .then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Sprawdzimy te liczby.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)t.value='';b.disabled=false})
 .catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>
  <div class="akcje"><span class="udo"><button type="button" class="obr" id="share"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg><span>Udostępnij</span></button><button type="button" class="zap-obr" id="share-zap">Zapisz obrazek w telefonie</button></span><div class="msg" id="msg" role="status"></div></div>
-</section>
-<section class="card" aria-labelledby="hz">
- <h2 id="hz">Zmień na swoje liczby</h2>
- <div id="cf" class="pola2"></div>
 </section>
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
@@ -150,11 +154,13 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 <p class="st-c">Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny i zbiorcze kliknięcia – bez danych osób.</p></div>
 <script src="/licznik.js?v=87af992b" defer></script>
 </main>
-<div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
+<div class="lepki" id="lepki" aria-hidden="true"><span id="lk-a"></span> <b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=c6eb477a"></script>
+<script src="/dane.js?v=5bc905d1"></script>
 <script src="/nowy.js?v=8cb75acf"></script>
 <script src="/obrazek.js?v=44dadee1"></script>
+<script type="application/json" id="uk-d">{"ik":{"c":"cash","p":"percentage","kw":"coin","o":"calendar","g":"shield-check","n":"receipt"},"u":{"p":"%"},"n":{"p":["Cena przedłużonej gwarancji","jako procent ceny sprzętu"],"o":["Na ile lat ma być ochrona","łącznie z gwarancją producenta"]},"svg":{"cash":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3\"/>\u003cpath d=\"M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8\"/>\u003cpath d=\"M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\"/>\u003c/svg>","percentage":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M16 17a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/>\u003cpath d=\"M6 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/>\u003cpath d=\"M6 18l12 -12\"/>\u003c/svg>","coin":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/>\u003cpath d=\"M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1\"/>\u003cpath d=\"M12 7v10\"/>\u003c/svg>","calendar":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\"/>\u003cpath d=\"M16 3v4\"/>\u003cpath d=\"M8 3v4\"/>\u003cpath d=\"M4 11h16\"/>\u003c/svg>","shield-check":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06\"/>\u003cpath d=\"M15 19l2 2l4 -4\"/>\u003c/svg>","receipt":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2\"/>\u003c/svg>"}}</script>
+<script src="/uklad.js?v=d44b9cd4"></script>
 <script src="/app.js?v=bf24e609"></script>
 <script src="/ulubione.js?v=a90cac22"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;

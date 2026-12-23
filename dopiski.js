@@ -83,6 +83,6 @@ function dopiski(I, c) {
 function pytania(I) {
   const c = I.KALK.find(x => x.id === 'ogrzewanie'); if (!c || c._dop) return; c._dop = 1;
   const k = pomoc(I, c);
-  c.faq.splice(1, 0, ['Czy kalkulator uwzględnia kaloryczność opału?', `Tak. Ekogroszek liczymy po 26 MJ/kg, pellet po 18 MJ/kg. Dla domu z przykładu ekogroszek 24 MJ/kg to ${k.w(/^Ekogroszek/, { ke: '24' })} rocznie, a 28 MJ/kg – ${k.w(/^Ekogroszek/, { ke: '28' })}. Pellet 16,5 MJ/kg to ${k.w(/^Pellet/, { kp: '16,5' })}, a 19 MJ/kg – ${k.w(/^Pellet/, { kp: '19' })}. Swoją liczbę z worka wpiszesz w ustawieniach zaawansowanych.`]);
+  c.faq.splice(1, 0, ['Czy kalkulator uwzględnia kaloryczność opału?', `Tak. Ekogroszek liczymy po 26 MJ/kg, pellet po 18 MJ/kg. Dla domu z przykładu ekogroszek 24 MJ/kg to ${k.w(/^Ekogroszek/, { ke: '24' })} rocznie, a 28 MJ/kg – ${k.w(/^Ekogroszek/, { ke: '28' })}. Pellet 16,5 MJ/kg to ${k.w(/^Pellet/, { kp: '16,5' })}, a 19 MJ/kg – ${k.w(/^Pellet/, { kp: '19' })}. Swoją liczbę z worka wpiszesz pod polami, w „${require('./uklad_dane.js').nazwaZaaw(c)}”.`]);
 }
 module.exports = { D, dopiski, pytania };

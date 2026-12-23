@@ -1,17 +1,23 @@
 // Ile Naprawdę – N397: nowy układ kalkulatora (pola z ikonami od razu pod wynikiem). JEDEN mechanizm dla wszystkich: dane tutaj, wygląd uklad.css,
 // przeglądarka uklad.js, strona zbuduj.js. Wzory i liczby zostają w dane.js – tu są tylko ikony, krótkie nazwy i wariant.
-//   NOWY_UKLAD – id kalkulatorów, które mają nowy układ NA ŻYWO pod /kalkulatory/<id>/ (włącza Paweł; N401: pierwsze 5).
+//   NOWY_UKLAD – id kalkulatorów, które mają nowy układ NA ŻYWO pod /kalkulatory/<id>/ (włącza Paweł; N401: pierwsze 5, N402: + 43).
 //                COFNIĘCIE: usuń id z tej listy (albo wpisz []), zapisz na main – workflow „przebudowa” rusza sam i wraca dawny układ, nic więcej nie trzeba zmieniać
 //   PROBA      – id z próbą pod /proba/<id>/ (noindex, bez sitemap, linków i IndexNow); po decyzji Pawła → usuń id i dopisz do PO_PROBIE
 //   PO_PROBIE  – próba skończona: /proba/<id>/ przekierowuje na żywy kalkulator (noindex, poza sitemap)
 // UKLAD[id]: ik  = ikona pola (nazwa z ikony_strona.json); pole bez ikony dostaje „pencil”
 //            n   = krótka nazwa pola [nazwa, dopisek] zamiast etykiety z dane.js (bez wpisu etykieta dzieli się sama: „Nazwa – dopisek” / „Nazwa (dopisek)”)
 //            u   = jednostka w ramce pola zamiast długiej z dane.js („zł/kWh” → „zł”, gdy „za 1 kWh” jest w nazwie)
+//            d   = dopisek dokładany do etykiety z dane.js (gdy długa jednostka nie mieści się w ramce, a etykietę z ceną zmienia automat)
 //            op  = wariant „porównanie”: wiersz na opcję { p: pole z ceną, ik, n, pod: za co cena, u: jednostka, w: początek wiersza rachunku z wynikiem }
 //            dom = nagłówek pól wspólnych, kol = nagłówki kolumn opcji, zaawT = nazwa ustawień zaawansowanych (gdy część pól jest teraz na wierzchu)
 // Test: node test_uklad.js (wyniki = żywa strona, pierwsze pole ≤ 600 px na 375 × 667, 320 px, 130% czcionki, klawiatura, czytnik).
 'use strict';
-const NOWY_UKLAD = ['ogrzewanie', 'urzadzenie', 'zamiennik', 'papierosy', 'pensja-netto'];
+const NOWY_UKLAD = [
+  'ogrzewanie', 'urzadzenie', 'zamiennik', 'papierosy', 'pensja-netto',   // N401
+  'farelka', 'g12', 'telefon', 'stopien', 'pokoj', 'wyjazd', 'drukarka', 'gwarancja', 'dostawa', 'karp', 'wigilia', 'woda', 'kawa', 'kapsulki-czy-proszek',
+  'swieze-czy-mrozone', 'fajerwerki', 'allegro-smart', 'streaming', 'podzial-abonamentu', 'sylwester', 'kino-unlimited', 'abonament-rtv', 'ferie', 'dojazd', 'sto-km',
+  'bilet-okresowy', 'zwolnienie-lekarskie', 'wspolne-rozliczenie', 'renta-wdowia', 'dodatek-pielegnacyjny', 'trzynasta-emerytura'   // N402, partia A
+];
 const PROBA = [];
 const PO_PROBIE = ['ogrzewanie', 'urzadzenie', 'zamiennik', 'papierosy', 'pensja-netto'];
 const UKLAD = {
@@ -33,9 +39,8 @@ const UKLAD = {
   papierosy: { ik: { c: 'smoking', n: 'calendar' } },
   'pensja-netto': { ik: { b: 'cash', m: 'user' }, n: { b: ['Pensja brutto', 'kwota z umowy, przed potrąceniami'] } }
 };
-// ---------- KROK 2 (N401) – PRZYGOTOWANE, NIEWŁĄCZONE ----------
-// 43 zwykłe kalkulatory (1–4 pola na wierzchu, bez pól znikających i własnych list). Same dane: dopóki id nie ma w NOWY_UKLAD, żywa strona się nie zmienia.
-// Włączenie: NOWY_UKLAD.push(...KROK2) (albo część) → budowa → test_uklad i pozostałe testy. Sprawdzenie na sucho: KROK2=1 node zbuduj.js w KOPII repo, potem KROK2=1 node test_uklad.js.
+// ---------- KROK 2 (N401 przygotowane, N402 na żywo od 24.12.2026) ----------
+// 43 zwykłe kalkulatory (1–4 pola na wierzchu, bez pól znikających i własnych list). Id poza NOWY_UKLAD = dawny układ, dane tutaj wtedy nic nie zmieniają.
 // Krótka nazwa (n) tylko tam, gdzie etykieta nie zawiera ceny, produktu ani daty – takie etykiety zmienia automat, więc dzielą się same.
 const Z = { p: 'zł' }, PRAD = { p: 'bolt' };   // cena prądu: „za 1 kWh” jest w nazwie, w ramce sama „zł”
 const M = 'miesięcznie';
@@ -59,7 +64,7 @@ Object.assign(UKLAD, {
   dostawa: { ik: { k: 'shopping-cart', p: 'gift', d: 'truck-delivery', x: 'package', pz: 'check' } },
   karp: { ik: { c: 'fish', f: 'fish', m: 'weight' }, u: { c: 'zł', f: 'zł' } },
   wigilia: { ik: { o: 'users', p: 'checklist', k_bar: 'coffee', k_pie: 'tools-kitchen-2', k_kar: 'fish', k_sal: 'salad', k_kap: 'salad', k_mak: 'gift', k_kom: 'bottle', k_gre: 'fish', k_ssm: 'fish', k_sol: 'fish', k_kgr: 'salad', k_kut: 'tools-kitchen-2' } },
-  zappsy: { ik: { w: 'shopping-cart', p: 'device-mobile' } },
+  zappsy: { ik: { w: 'shopping-cart', p: 'device-mobile' }, u: { p: 'pkt' }, d: { p: 'cena w żappsach (punktach)' } },
   frytki: { ik: { m: 'wl-frytki', z: 'wl-ziemniak', n: 'calendar', s: 'tools-kitchen-2', o: 'bottle', ow: 'droplet', e: 'plug', ...PRAD }, u: { m: 'zł', z: 'zł', o: 'zł', ...Z } },
   woda: { ik: { os: 'users', l: 'droplet', b: 'bottle', ok: 'arrow-back-up', dz: 'wl-dzbanek', wk: 'package', t: 'wl-kran' }, u: { t: 'zł' }, n: { t: ['Woda z kranu za 1 m³', 'z odprowadzeniem ścieków, z rachunku'] } },
   kawa: { ik: { n: 'coffee', k: 'package', m: 'coffee', ks: 'package', w: 'weight', g: 'weight' } },
@@ -74,7 +79,7 @@ Object.assign(UKLAD, {
   'podzial-abonamentu': { ik: { c: 'receipt', n: 'users', p: 'user' }, u: { c: 'zł', p: 'zł' } },
   silownia: { ik: { k: 'barbell', w: 'receipt', e: 'ticket', n: 'calendar' } },
   sylwester: { ik: { k: 'ticket', d: 'glass-champagne', n: 'bottle', b: 'tools-kitchen-2' } },
-  'kino-unlimited': { ik: { n: 'movie', b: 'ticket', g: 'map-pin', u3: 'ticket', u2: 'ticket', u1: 'ticket', s: 'calendar' } },
+  'kino-unlimited': { n: { n: ['Ile razy chodzisz do kina', 'w miesiącu'] }, ik: { n: 'movie', b: 'ticket', g: 'map-pin', u3: 'ticket', u2: 'ticket', u1: 'ticket', s: 'calendar' } },
   'abonament-rtv': { ik: { o: 'device-tv', m: 'calendar' } },
   ferie: { ik: { d: 'users', dz: 'mood-kid', n: 'bed', c: 'home', zn: 'percentage', dn: 'snowflake', kd: 'ticket', kj: 'ticket' } },
   // auto i dojazdy
@@ -93,6 +98,8 @@ Object.assign(UKLAD, {
   'dodatek-pielegnacyjny': { ik: { w: 'old', e: 'cash', o: 'checklist' } },
   'trzynasta-emerytura': { ik: { p: 'cash' } }
 });
+// nazwa zwiniętej sekcji, którą widać na stronie – teksty, które do niej odsyłają, biorą ją stąd (N402)
+const nazwaZaaw = c => (NOWY_UKLAD.includes(c.id) && UKLAD[c.id].zaawT) || c.zaawT || 'Ustawienia zaawansowane';
 const KROK2 = Object.keys(UKLAD).filter(id => !NOWY_UKLAD.includes(id) && !PO_PROBIE.includes(id));
-if (process.env.KROK2) NOWY_UKLAD.push(...KROK2);   // tylko do sprawdzenia w kopii repo – workflow tej zmiennej nie ustawiają
-module.exports = { NOWY_UKLAD, PROBA, PO_PROBIE, KROK2, UKLAD };
+if (process.env.KROK2) NOWY_UKLAD.push(...KROK2);   // KROK2=1 = włącza wszystkie przygotowane, a wyłączone (tylko do sprawdzenia w kopii repo – workflow tej zmiennej nie ustawiają)
+module.exports = { NOWY_UKLAD, PROBA, PO_PROBIE, KROK2, UKLAD, nazwaZaaw };
