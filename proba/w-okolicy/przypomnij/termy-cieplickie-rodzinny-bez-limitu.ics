@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:termy-cieplickie-rodzinny-bez-limitu@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Termy Cieplickie (Jelenia Góra): 2+2 bez limitu za 219 zł
+LOCATION:Jelenia Góra
+DESCRIPTION:219 zł rodzina 2+2 zamiast 272 zł. Dla kogo: rodziny z dzie
+ ćmi 4–15 lat. Warunki: Baseny bez limitu czasu dla 2 dorosłych i 2 d
+ zieci 4–15 lat: 219 zł zamiast 272 zł za 2 bilety normalne i 2 ulgow
+ e dla dzieci. Godziny i ewentualne zamknięcia sprawdź przed wyjściem.
+  Sprawdź u organizatora: https://termycieplickie.pl/cennik-indywidualny
+URL:https://termycieplickie.pl/cennik-indywidualny
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Termy Cieplickie (Jelenia Góra): 2+2 bez limitu za 219 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

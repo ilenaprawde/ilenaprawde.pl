@@ -71,7 +71,7 @@ const IP = require('./inne_przyklady.js');   // N393: „Inne przykłady” pod 
 const UKLAD = require('./uklad_dane.js'), UJ = require('./uklad.js');   // N397: nowy układ kalkulatora
 const SW = require('./strony_weekend.js');
 const MP = require('./mapa_polski.js');   // N398: mapa Polski
-const SO = require('./strony_okolica.js'), OKOL = SW.OKOL();   // N399: „W okolicy” – jedna lista; przełącznik dane/w_okolicy.json
+const SO = require('./strony_okolica.js'), SA = require('./strony_atrakcje.js'), OKOL = SW.OKOL();   // N399: „W okolicy” – jedna lista; przełącznik dane/w_okolicy.json
 const ST = require('./strony_tydzien.js');   // N375: „W tygodniu” (/w-tygodniu/, /w-tygodniu/<woj>/; dane/w_tygodniu.json z fabryki)   // N339: „Na weekend w Twoim województwie” (/weekend/, /weekend/<woj>/; dane/weekend.json z fabryki)
 const SIX = require('./strony_indeks.js');   // N266: Indeks Ile Naprawdę /indeks/ (co miesiąc, dane z fabryka/silnik/indeks.py)   // N215: /ceny/ (co potaniało, co podrożało) i tygodnik /tydzien/
 const SR = require('./strony_rachunki.js');   // N227: /moje-rachunki/ (modele pozycji z RACHUNKI w dane.js)
@@ -939,8 +939,8 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
    ['/ceny/', 'Ceny dziś: co potaniało, co podrożało', 'trending-down', 'codziennie', 'ceny dziś zmiany cen potaniało podrożało tanieje drożeje paliwo prąd'],
    ['/oszczednosci/', 'Ile możesz zaoszczędzić w ciągu roku', 'pig-money', 'ranking porad', 'oszczędności oszczędzanie oszczędzać ranking porady jak oszczędzić'],
    ['/okazje/', 'Dobre okazje teraz', 'sparkles', 'sprawdzone oferty', 'okazje okazja oferty za darmo za 0 zł promocje teraz'],
-   ...(OKOL ? [['/weekend/', 'W okolicy: co robić tanio albo za darmo?', 'map-pin', 'w okolicy', 'w okolicy blisko weekend sobota niedziela na weekend w tygodniu dziś jutro poniedziałek wtorek środa czwartek piątek tani wtorek co robić gdzie iść wyjść tanio taniej za darmo darmowe wydarzenia z dziećmi basen muzeum lodowisko koncert kino teatr kręgle kręgielnia gokarty bilard promocja happy hours wolny wstęp ferie święta'],
-     ...SW.WOJ.map(([n, w]) => [`/weekend/${w}/`, `W okolicy: ${n}`, 'map-pin', 'co robić, dowolny dzień', `w okolicy na weekend weekend w tygodniu ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} sobota niedziela poniedziałek wtorek środa czwartek piątek co robić co taniej tanio za darmo z dziećmi basen muzeum lodowisko koncert wydarzenia kręgle gokarty kino promocja na ferie zajęcia w ferie`])] : [
+   ...(OKOL ? [['/weekend/', 'W okolicy: co robić tanio albo za darmo?', 'map-pin', 'w okolicy', 'w okolicy blisko weekend sobota niedziela na weekend w tygodniu dziś jutro poniedziałek wtorek środa czwartek piątek tani wtorek co robić gdzie iść wyjść tanio taniej za darmo darmowe wydarzenia z dziećmi basen muzeum lodowisko koncert kino teatr kręgle kręgielnia gokarty bilard promocja happy hours wolny wstęp ferie święta atrakcje dla rodzin aquapark termy park rozrywki park wodny trampoliny'],
+     ...SW.WOJ.map(([n, w]) => [`/weekend/${w}/`, `W okolicy: ${n}`, 'map-pin', 'co robić, dowolny dzień', `w okolicy na weekend weekend w tygodniu ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} sobota niedziela poniedziałek wtorek środa czwartek piątek co robić co taniej tanio za darmo z dziećmi basen muzeum lodowisko koncert wydarzenia kręgle gokarty kino promocja na ferie zajęcia w ferie atrakcje aquapark ${SA.aktywne(window.ILE, dataPL(Date.now())).filter(o => o.woj === n).map(o => o.t.split(':')[0]).join(' ')}`])] : [
    ['/weekend/', 'Co taniej w ten weekend?', 'calendar', 'na weekend', 'weekend sobota niedziela co robić gdzie iść tanio za darmo darmowe wydarzenia z dziećmi basen muzeum lodowisko koncert kino teatr wolny wstęp'],   // N339
    ['/w-tygodniu/', 'Co taniej w tygodniu?', 'calendar', 'w tygodniu', 'w tygodniu dni powszednie poniedziałek wtorek środa czwartek piątek tani wtorek tańszy poniedziałek kręgle kręgielnia gokarty kino bilard tanio za darmo promocja happy hours'],   // N375
    ...SW.WOJ.map(([n, w]) => [`/w-tygodniu/${w}/`, `W tygodniu: ${n}`, 'map-pin', 'co taniej w tygodniu', `w tygodniu ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} poniedziałek wtorek środa czwartek piątek kręgle gokarty kino tanio promocja`]),
@@ -1055,7 +1055,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       // N382: od publikacji I tury do końca III tury ferii (dane/ferie.json) – ten sam przycisk codziennie, nazwa „Ferie i weekend”
       const weFe = !weSw && (() => { try { const d = process.env.SEZON_DZIS || dataPL(Date.now()), T = JSON.parse(fs.readFileSync('dane/ferie.json', 'utf8')).terminy || []; return T.some(t => t.pub <= d && d <= t.do); } catch (e) { return false; } })();
       const weNazwa = OKOL ? 'W okolicy' : weSw ? 'Na święta' : weFe ? 'Ferie i weekend' : 'Na weekend';
-      const olDzien = OKOL && (() => { const d = process.env.SEZON_DZIS || dataPL(Date.now()), D = SO.dane(SW.wczytaj(fs, d), ST.wczytaj(fs, d)); return D.karty.length > 0; })();   // N399: „W okolicy” – codziennie, gdy są oferty
+      const olDzien = OKOL && (() => { const d = process.env.SEZON_DZIS || dataPL(Date.now()), D = SO.dane(SW.wczytaj(fs, d), ST.wczytaj(fs, d), window.ILE); return D.karty.length > 0; })();   // N399: „W okolicy” – codziennie, gdy są oferty
       const weDzien = OKOL ? olDzien : weSw || weFe || (() => { const wd = new Date((process.env.SEZON_DZIS || dataPL(Date.now())) + 'T12:00:00Z').getUTCDay(); return wd === 0 || wd >= 4; })();   // N339
       // N375: pon.–śr. (poza weekendem i wydaniem specjalnym) przycisk „W tygodniu”, tylko gdy są karty z dniem od dziś
       const wtDzien = !OKOL && !weDzien && (() => { try { const d = process.env.SEZON_DZIS || dataPL(Date.now()), wd = new Date(d + 'T12:00:00Z').getUTCDay(); if (wd < 1 || wd > 3) return false; const T = JSON.parse(fs.readFileSync('dane/w_tygodniu.json', 'utf8')); return (T.karty || []).some(k => k && !k.ukryta && (k.dni || []).some(x => x && x.d >= d)); } catch (e) { return false; } })();
@@ -1082,7 +1082,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
     //   Linki „Wszystkie …” prowadzą do sekcji (/ceny/#htg, /okazje/#ok-naj) – adresy /ceny/ i /okazje/ są już w menu (na głównej ten sam link najwyżej raz).
     const zmianyHtml = SC.glownaZmiany(CENY.P, DZIS_C, BAZA);
     const okazjeHtml = (() => {
-      const I = window.ILE, W = N214.wyroznione(N214.okazje(I, dataPL(Date.now()))).wyr;
+      const I = window.ILE, W = N214.wyroznione(N214.naOkazjach(N214.okazje(I, dataPL(Date.now())))).wyr;
       if (!W.length) return '';
       const nazwa = t => { const i = t.indexOf(': '); return i > 2 ? t.slice(0, i) : t; };
       const li = o => { const z = I.okazjaZdanie(o, N214.kwota), tk = o.do ? 'do ' + o.do.slice(8, 10) + '.' + o.do.slice(5, 7) : '';
@@ -1426,18 +1426,20 @@ ${analityka}
   // ---- N214: /okazje/ – dobre okazje teraz (oferta po terminie znika: przy budowie i w przeglądarce); „Ustaw przypomnienie” (N252) = plik .ics ----
   // N252b: zasada działu – pokazujemy, jak taniej mieć to, czego ludzie potrzebują albo chcą na co dzień – i uczciwie mówimy, ile to będzie kosztować potem.
   //   Karta: zdanie z kwotą wg rodzaju (ILE.okazjaZdanie: „W promocji: 0 zł” + „Normalna cena: 81 zł za 3 miesiące” / „41 zł mniej na rachunku.”), linijka „Później …, odnawia się samo.” (ILE.okazjaPotem), na górze „Najlepsze teraz” (3 – N214.wyroznione).
-  {
-    const I = window.ILE, dzisB = dataPL(Date.now()), OK = N214.okazje(I, dzisB);
-    OK.forEach(o => { if (!I.OK_RODZAJE[o.rodzaj]) throw new Error(`okazje: ${o.id} – brak pola rodzaj (${Object.keys(I.OK_RODZAJE).join(' | ')}) w OKAZJE (dane.js)`);
+  // N400 (decyzja Pawła 23.12.2026): przy włączonym „W okolicy” atrakcje (kat:'atrakcje') są tylko tam – /okazje/ = oferty ogólnopolskie, bez mapy i listy województw, z linijką do „W okolicy”;
+  //   stare linki do atrakcji (#o-<id>, #woj=…) przenoszą do jej karty, dawny zapis województwa znika. Wyłączone: /okazje/ jak dotąd + próba nowej wersji /proba/okazje/ (noindex, bez licznika).
+  for (const bezAtr of OKOL ? [true] : [false, true]) {
+    const I = window.ILE, dzisB = dataPL(Date.now()), prOk = bezAtr && !OKOL, OKW = N214.okazje(I, dzisB), OK = N214.naOkazjach(OKW, bezAtr);
+    OKW.forEach(o => { if (!I.OK_RODZAJE[o.rodzaj]) throw new Error(`okazje: ${o.id} – brak pola rodzaj (${Object.keys(I.OK_RODZAJE).join(' | ')}) w OKAZJE (dane.js)`);
       const z = I.okazjaZdanie(o, N214.kwota); if (!z || !(z.start ? z.zw > 0 && z.v >= 0 : z.v > 0) || /\bNaN\b|undefined/.test(z.tekst)) throw new Error(`okazje: ${o.id} – nie da się ułożyć zdania z kwotą („${z && z.tekst}”) – sprawdź okres, cenę i zysk w OKAZJE / OFERTY_START${z && z.start && !z.zw ? '; oferta na start wymaga okres_normalny (najkrótszy okres do kupienia w normalnej cenie: miesiąc / 30 dni / rok – N278b), a przy promocji krótszej niż ten okres bez OFERTY_START także cena_normalna' : ''}`); });
     // N282b (decyzja Pawła 3.12.2026): bez limitu aktywnych okazji – bezpiecznik (> 30 nowych naraz) pilnuje automat w fabryce (okazje.py)
-    OK.filter(N214.jestAtrakcja).forEach(o => { if (!o.woj) throw new Error(`okazje: ${o.id} – atrakcja bez województwa (pole woj w OKAZJE, dane.js; automat bierze je z fabryka/silnik/atrakcje.json) – N282`); });
+    OKW.filter(N214.jestAtrakcja).forEach(o => { if (!o.woj) throw new Error(`okazje: ${o.id} – atrakcja bez województwa (pole woj w OKAZJE, dane.js; automat bierze je z fabryka/silnik/atrakcje.json) – N282`); });
     const icsO = o => Object.assign({}, o, { po: I.okazjaPotem(o, true), odn: o.odnawia, rez: o.rez || '', kon: N214.przypTryb(o, I) === 'koniec' ? 1 : 0 });   // N324: kon = przypomnienie przed końcem promocji (data z „do”)   // N252: opis wydarzenia – cena po promocji, rezygnacja
-    fs.mkdirSync('okazje/przypomnij', { recursive: true });
+    if (!prOk) fs.mkdirSync('okazje/przypomnij', { recursive: true });
     const icsTeraz = new Date(Date.parse(dzisB + 'T05:00:00Z'));   // DTSTAMP stały w ciągu dnia (bez zmian pliku przy kolejnej budowie tego samego dnia)
     const zostaw = new Set();
-    OK.filter(o => N214.przypTryb(o, I)).forEach(o => { const f = `okazje/przypomnij/${o.id}.ics`, t = N214.ICS.icsTekst(icsO(o), dzisB, icsTeraz); zostaw.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
-    fs.readdirSync('okazje/przypomnij').forEach(n => { const f = 'okazje/przypomnij/' + n; if (!zostaw.has(f)) fs.rmSync(f); });   // oferty po terminie i oferty stałe bez terminu (N324) – bez przypomnienia
+    if (!prOk) OK.filter(o => N214.przypTryb(o, I)).forEach(o => { const f = `okazje/przypomnij/${o.id}.ics`, t = N214.ICS.icsTekst(icsO(o), dzisB, icsTeraz); zostaw.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
+    if (!prOk) fs.readdirSync('okazje/przypomnij').forEach(n => { const f = 'okazje/przypomnij/' + n; if (!zostaw.has(f)) fs.rmSync(f); });   // oferty po terminie i oferty stałe bez terminu (N324) – bez przypomnienia
     const zrodlo = o => { const u = /^https?:/.test(o.zr) ? o.zr : 'https://' + o.zr; const t = o.zr.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); return `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)}</a>`; };
     const DNI_TYG = ['', 'najbliższy poniedziałek', 'najbliższy wtorek', 'najbliższa środa', 'najbliższy czwartek', 'najbliższy piątek', 'najbliższa sobota', 'najbliższa niedziela'];   // N261: oferta stała w dany dzień (tydz)
     // N278: zwarta lista jak /oszczednosci/ (N277, ten sam mechanizm: lista.js + style .rk-lista) – okazja = JEDNA linia: nazwa (marka, część tytułu
@@ -1487,21 +1489,24 @@ ${analityka}
     //   przy „Najnowsze” JEDNA lista „Najnowsze okazje” (blok „Najlepsze teraz” schowany – prościej na telefonie); działa razem z filtrem województwa;
     //   wybór zapamiętany w przeglądarce (localStorage ile_okazje_sort_v1, tylko po kliknięciu; „Najlepsze” kasuje zapis).
     const sortK = OK.length > 1 ? `<div class="ok-sort" id="ok-sort" role="group" aria-label="Kolejność okazji"><span>Pokaż:</span><button type="button" data-s="naj" aria-pressed="true">${N214.ikona('sparkles', 'tik m')}Najlepsze</button><button type="button" data-s="now" aria-pressed="false">${N214.ikona('clock', 'tik m')}Najnowsze</button></div>` : '';
-    zapisz(cel('okazje/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/', ld: ldOkr([['Okazje', '/okazje/']], ORIGIN + '/okazje/', bezSuf(tytul), opis) })) + `
+    const wOk = OKOL ? '/weekend/' : SO.PROBA, wOkol = bezAtr ? `<p class="pyt ok-wyj"><a href="${BAZA}${wOk}">${N214.ikona('map-pin', 'tik m')}Wyjścia i atrakcje znajdziesz w zakładce W okolicy</a></p>\n` : '';
+    const wOkolJS = bezAtr ? `<script>(function(){var A=${SW.wSkrypt(Object.fromEntries(OKW.filter(N214.jestAtrakcja).map(o => [o.id, SW.WOJ.find(w => w[0] === o.woj)[1]])))};function f(){var h=location.hash,m=/^#o-([a-z0-9-]+)$/.exec(h),w=/^#woj=([a-z-]+)$/.exec(h),u=m&&A[m[1]]?A[m[1]]+'/'+location.search+'#w-'+m[1]:w?(w[1]==='polska'?'':w[1]+'/')+location.search:null;if(u!==null)location.replace(${JSON.stringify(BAZA + wOk)}+u)}f();addEventListener('hashchange',f)${OKOL ? ";try{localStorage.removeItem('ile_okazje_woj_v1')}catch(e){}" : ''}})()</script>\n` : '';
+    const zapO = t => prOk ? PROBY.push(['proba/okazje/index.html', t]) : zapisz(cel('okazje/index.html'), t), cssO = g => bezAtr ? g.replace('</head>', `<link rel="stylesheet" href="/okolica.css?v=${V('okolica.css')}">\n</head>`) : g;
+    zapO(cssO((prOk ? glowaProby : glowa)(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/', ld: ldOkr([['Okazje', '/okazje/']], ORIGIN + '/okazje/', bezSuf(tytul), opis) }))) + `
 <body class="dz-abonamenty rkpage okpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA, menu: 'oka' })}
+${wOkolJS}${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA, menu: 'oka' })}
 <main class="col nad">
-<section class="card rk-glowa">${okruszki([['Okazje']], BAZA)}${SW.zakladki('okazje', BAZA)}<h1>Dobre okazje <mark>teraz</mark></h1>
-<div class="${mapaO ? 'mp-uk' : ''}">${mapaO}<div>${filtrW}<p class="pyt ok-nota">Okazje wybieramy sami. Nie dostajemy prowizji. Każdą ofertę sprawdzamy u źródła.</p>
+<section class="card rk-glowa">${okruszki([['Okazje']], BAZA)}${SW.zakladki('okazje', BAZA, prOk ? SO.PROBA : undefined)}${prOk ? '<p class="uk-znak ol-znak">Próba: „Okazje” bez mapy</p>' : ''}<h1>Dobre okazje <mark>teraz</mark></h1>
+${wOkol}<div class="${mapaO ? 'mp-uk' : ''}">${mapaO}<div>${filtrW}<p class="pyt ok-nota">Okazje wybieramy sami. Nie dostajemy prowizji. Każdą ofertę sprawdzamy u źródła.</p>
 <p class="pyt ok-dt">Dotknij okazję – zobaczysz warunki, cenę później i przypomnienie.</p>${sortK}</div></div></section>
 ${WYR.length ? `<h2 class="ok-sek" id="ok-naj">${N214.ikona('sparkles', 'tik')}Najlepsze teraz</h2>\n<ol class="rk-lista ok-lista" id="ok-l-naj" aria-labelledby="ok-naj">\n${WYR.map(o => karta(o, true)).join('\n')}\n</ol>` : ''}
 ${RESZTA.length || WOJ.length || sortK ? `<h2 class="ok-sek" id="ok-inne"${RESZTA.length ? '' : ' hidden'}>${N214.ikona('discount', 'tik')}Pozostałe okazje</h2>\n<ol class="rk-lista ok-lista" id="ok-l-inne" aria-labelledby="ok-inne"${RESZTA.length ? '' : ' hidden'}>\n${RESZTA.map(o => karta(o, false)).join('\n')}\n</ol>` : ''}
 <section class="card" id="ok-0"${OK.length ? ' hidden' : ''}><p class="pyt">Teraz nie mamy sprawdzonej okazji. Nowe dodajemy, gdy tylko je sprawdzimy u źródła.</p></section>
 <section class="card" aria-labelledby="hcp"><h2 id="hcp">${N214.ikona('discount', 'tik')}Promocje sprawdzane codziennie</h2><div class="kt-grid">${STR.filter(x => x.dzial === 'okazje').map(kafelekStrony).join('')}</div></section>
 <section class="card"><p class="pyt rk-st">Pokazujemy, jak taniej mieć to, czego ludzie potrzebują albo chcą na co dzień – i uczciwie mówimy, ile to będzie kosztować potem. Każdą ofertę codziennie sprawdzamy na stronie firmy: gdy się zmieni – poprawiamy kartę, gdy zniknie albo minie termin – usuwamy ją. Nowe okazje dodajemy po dwóch zgodnych sprawdzeniach u źródła. Przy ofertach na start pokazujemy cenę w promocji i normalną cenę za ten sam okres, a pod nimi – ile zapłacisz później. Bez linków partnerskich. Warunki mogą się zmienić – przed zapisem sprawdź na stronie usługi. To nie jest porada.</p></section>
-${stopkaN}
+${prOk ? stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '') : stopkaN}
 </main>
-<script>${MP.JS}(function(){${N214.ICS_JS}
+<script>${bezAtr ? '' : MP.JS}(function(){${N214.ICS_JS}
 var D=${DANE_ICS.replace(/</g, '\\u003c')},dz=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date()),n=0;
 var pd=function(s){return s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4)};
 document.querySelectorAll('.ok').forEach(function(a){var d=a.dataset.do;if(d&&d<dz){a.hidden=true;return}n++;
@@ -1547,7 +1552,7 @@ document.querySelectorAll('.ok-obr,.ok-zap').forEach(function(b){b.addEventListe
 <script>window.ILE_LISTA&&window.ILE_LISTA.zKotwicy(false)</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
-${analityka}
+${prOk ? '' : analityka}
 </body>
 </html>
 `);
@@ -1632,11 +1637,15 @@ ${analityka}
   //   włączony: /weekend/ i /weekend/<woj>/ (kanoniczne) + /w-tygodniu/… = ta sama lista z zaznaczonymi dniami pon.–pt., canonical → /weekend/…, poza sitemap;
   //   wyłączony: tylko próba /proba/w-okolicy/ i /proba/w-okolicy/<woj>/ (noindex, bez licznika i statystyk, poza sitemap, IndexNow i wyszukiwarką).
   {
-    const dzisB = dataPL(Date.now()), DW = SW.wczytaj(fs, dzisB, OKOL ? console.log : undefined), DT = ST.wczytaj(fs, dzisB, OKOL ? console.log : undefined), D = SO.dane(DW, DT);
+    const dzisB = dataPL(Date.now()), DW = SW.wczytaj(fs, dzisB, OKOL ? console.log : undefined), DT = ST.wczytaj(fs, dzisB, OKOL ? console.log : undefined), D = SO.dane(DW, DT, window.ILE);
     OKOLICA_D = D;
     const proba = !OKOL, sc = proba ? SO.PROBA : SO.ADRES, wT = new Set(DT.karty.map(k => k.id)), md = x => crypto.createHash('md5').update(x).digest('hex').slice(0, 8), css = `<link rel="stylesheet" href="/okolica.css?v=${V('okolica.css')}">\n</head>`;
     // próba nie ma własnych plików .ics – korzysta z tych, które są już na stronie; po włączeniu wszystkie są w /weekend/przypomnij/
-    const h = { esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL, sc, proba, ics: k => `${proba && wT.has(k.id) ? '/w-tygodniu' : '/weekend'}/przypomnij/${k.id}.ics` };
+    // N400: atrakcje (OKAZJE, dane.js) – bilet na sezon z terminem dostaje to samo przypomnienie co na /okazje/ (przed końcem promocji), z linkiem do karty w „W okolicy”; w próbie własne pliki .ics
+    D.karty.filter(k => k.bezD).forEach(k => { const o = N214.okazje(window.ILE, dzisB).find(x => x.id === k.id); if (o && N214.przypTryb(o, window.ILE) === 'koniec') k.bezD.ics = N214.ICS.icsTekst(Object.assign({}, o, { po: '', odn: o.odnawia, rez: '', kon: 1, adr: `weekend/${k.woj}/#w-${k.id}` }), dzisB, new Date(Date.parse(dzisB + 'T05:00:00Z'))); });
+    const plikIcs = (k, teraz) => k.bezD ? k.bezD.ics : SW.ics(k, teraz), film = nr => { const op = ODCINKI.find(x => x.nr === nr); return op && opubB(op) ? `<p class="rk-l"><a href="https://youtube.com/shorts/${op.yt}" target="_blank" rel="noopener">${N214.ikona('play', 'tik m')}Film #${nr}</a></p>` : ''; };
+    const h = { esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL, sc, proba, film, ics: k => `${proba && k.atr ? '/proba/w-okolicy' : proba && wT.has(k.id) ? '/w-tygodniu' : '/weekend'}/przypomnij/${k.id}.ics` };
+    if (proba) D.karty.filter(k => k.atr && plikIcs(k, '')).forEach(k => PROBY.push([`proba/w-okolicy/przypomnij/${k.id}.ics`, plikIcs(k, dzisB.replace(/-/g, '') + 'T050000Z')]));
     const wyjscie = (p, t) => proba ? PROBY.push(['proba/w-okolicy/' + p, t]) : zapisz(cel('weekend/' + p), t);
     const P = SO.polska(D, h), wersja = P ? md(JSON.stringify(P.pliki)) : '', skr = P ? JSON.stringify(P.skrot) : '', op = (st, we) => ({ sc, u: BAZA + sc, v: wersja, st, we, ...(skr ? { sk: `${BAZA}${sc}skrot.json?v=${md(skr)}` } : {}) });
     const strona = (s, tydz) => {
@@ -1651,7 +1660,7 @@ ${banerPremium({ staly: ['Co robić', 'w okolicy?'], baza: BAZA, menu: 'oka' })}
 ${s ? SO.stronaWoj(s, D, hs) : SO.stronaPolska(D, hs)}
 ${proba ? stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '') : stopkaN}
 </main>
-<script>window.ILE_OKOL=${SW.wSkrypt(op(tydz ? 'tydzien' : '', we))};window.ILE_WEEKEND=${s ? SW.wSkrypt(SO.obrazek(L)) : P ? SW.wSkrypt(P.ob) + ';window.ILE_KARTY=' + SW.wSkrypt(P.pelny) : '{}'};${SO.JS}</script>
+<script>window.ILE_OKOL=${SW.wSkrypt(op(tydz ? 'tydzien' : '', we))};window.ILE_WEEKEND=${s ? SW.wSkrypt(SO.obrazek(L, dzisB)) : P ? SW.wSkrypt(P.ob) + ';window.ILE_KARTY=' + SW.wSkrypt(P.pelny) : '{}'};${SO.JS}</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
 ${proba ? '' : analityka}
@@ -1666,7 +1675,7 @@ ${proba ? '' : analityka}
       fs.readdirSync('weekend').forEach(n => { const m = /^karty-([a-z-]+)\.json$/.exec(n); if ((m && !(P && P.pliki[m[1]])) || (n === 'skrot.json' && !P)) fs.rmSync('weekend/' + n); });
       fs.mkdirSync('weekend/przypomnij', { recursive: true });
       const teraz = dzisB.replace(/-/g, '') + 'T050000Z', zost = new Set();
-      D.karty.forEach(k => { const f = `weekend/przypomnij/${k.id}.ics`, t = SW.ics(k, teraz); zost.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
+      D.karty.forEach(k => { const f = `weekend/przypomnij/${k.id}.ics`, t = plikIcs(k, teraz); if (!t) return; zost.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
       fs.readdirSync('weekend/przypomnij').forEach(n => { const f = 'weekend/przypomnij/' + n; if (!zost.has(f)) fs.rmSync(f); });
     }
   }
@@ -1892,7 +1901,7 @@ ${analityka}
     const prz = (p, do_) => zapisz(p, `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${do_}"><link rel="canonical" href="${ORIGIN}${do_}"><title>Przeniesione – Ile Naprawdę</title><script>location.replace(${JSON.stringify(do_)}+location.search+location.hash)</script></head><body><a href="${do_}">${do_}</a></body></html>\n`);
     [['proba/index.html', '/'], ['proba/pizza/index.html', '/kalkulatory/pizza/'], ['proba/glowna-baner/index.html', '/'], ['proba/abonamenty/index.html', '/abonamenty/'],
      ['proba/promocje-pizza/index.html', '/promocje-pizza/'], ['proba/prywatnosc/index.html', '/prywatnosc/'], ['proba/regulamin/index.html', '/regulamin/'], ['proba/404.html', '/'],
-     ...(OKOL ? [['proba/w-okolicy/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/w-okolicy/${w}/index.html`, `/weekend/${w}/`])] : []),   // N399: po włączeniu adres próby prowadzi do żywej strony
+     ...(OKOL ? [['proba/okazje/index.html', '/okazje/'], ['proba/w-okolicy/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/w-okolicy/${w}/index.html`, `/weekend/${w}/`])] : []),   // N399: po włączeniu adres próby prowadzi do żywej strony
      ...KALK.map(c => [`proba/kalkulatory/${c.id}/index.html`, `/kalkulatory/${c.id}/`])].forEach(([p, d]) => prz(p, d));
     PROBY.forEach(([p, h]) => zapisz(p, h));   // N397: /proba/<id>/ – działające strony próby (uklad_dane.js → PROBA)
   }
@@ -2025,7 +2034,7 @@ ${RAPORTY.map(R => `- [${R.tytul}](${ORIGIN}${SRP.adres(R)}): ranking z oficjaln
 
 - [Oszczędności](${ORIGIN}/oszczednosci/): porady z kwotą roczną liczoną kalkulatorem
 - [Okazje](${ORIGIN}/okazje/): oferty sprawdzone u źródła, bez prowizji i linków partnerskich
-${OKOL ? `- [W okolicy](${ORIGIN}/weekend/): darmowe i tanie wyjścia na dowolny dzień w 16 województwach – ceny, dni i godziny sprawdzone u organizatora\n` : ''}- [Odcinki](${ORIGIN}/odcinki/): krótkie filmy z obliczeniami (YouTube, TikTok, Facebook @ilenaprawde)
+${OKOL ? `- [W okolicy](${ORIGIN}/weekend/): darmowe i tanie wyjścia oraz atrakcje na dowolny dzień w 16 województwach – ceny, dni i godziny sprawdzone u organizatora\n` : ''}- [Odcinki](${ORIGIN}/odcinki/): krótkie filmy z obliczeniami (YouTube, TikTok, Facebook @ilenaprawde)
 `);
 }
 console.log('Sitemap: ' + urls.length + ' adresów, ' + LICZBA_WIDEO + ' wpisów wideo');

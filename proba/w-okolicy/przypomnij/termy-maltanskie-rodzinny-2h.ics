@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:termy-maltanskie-rodzinny-2h@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Termy Maltańskie (Poznań): rodzina 2+2 na 2 h za 143 zł
+LOCATION:Poznań
+DESCRIPTION:143 zł rodzina 2+2 zamiast 226 zł. Dla kogo: rodziny 2+2. W
+ arunki: Bilet rodzinny do aquaparku na 2 h: 123 zł + 20 zł za drugie d
+ ziecko\, czyli 143 zł zamiast 226 zł za 2 bilety normalne i 2 ulgowe. 
+ Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u or
+ ganizatora: https://termymaltanskie.com.pl/cenniki/
+URL:https://termymaltanskie.com.pl/cenniki/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Termy Maltańskie (Poznań): rodzina 2+2 na 2 h za 143 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

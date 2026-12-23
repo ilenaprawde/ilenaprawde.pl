@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:aquapark-wroclaw-rodzinny@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Aquapark Wrocław: bilet rodzinny 2+2 za 316 zł
+LOCATION:Wrocław
+DESCRIPTION:316 zł rodzina 2+2 zamiast 390 zł. Dla kogo: rodziny 2+2. W
+ arunki: Cały dzień\, wszystkie strefy\, 2 dorosłych i 2 dzieci: 316 z
+ ł zamiast 390 zł za 2 bilety normalne i 2 ulgowe. Godziny i ewentualne
+  zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora: https://
+ aquapark.wroc.pl/en/aquapark-tickets-price-list
+URL:https://aquapark.wroc.pl/en/aquapark-tickets-price-list
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Aquapark Wrocław: bilet rodzinny 2+2 za 316 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

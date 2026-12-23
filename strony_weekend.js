@@ -233,21 +233,21 @@ function karta(k, h) {
   const pod = k.zw != null ? `zamiast ${kwota(k.zw)}${zaCo ? ' · ' + esc(zaCo) : ''}` : esc(k.pod || (k.rodzaj === 'darmo' ? 'wstęp wolny' : ''));
   return `<li class="we-k" id="w-${k.id}" data-id="${k.id}" data-rodzaj="${k.rodzaj}" data-z="${zDziecmi(k) ? 1 : 0}" data-a="${zeZnajomymi(k) ? 1 : 0}" data-q="${grupaK(k)}" data-miasto="${esc(k.miasto)}" data-dni="${dniS.join(' ')}"${(h.siec2 || new Set()).has(k.id) ? ' data-siec2="1"' : ''}${k.tyg ? ` data-tyg="1" data-g="${esc(k.bg ? (k.dop || '') : godziny(k.dni[0]))}"` : ''}${h.atr ? h.atr(k) : ''}>
  <p class="we-r"><b class="we-zn we-${k.rodzaj}">${esc(RODZAJ[k.rodzaj])}${k.rodzaj === 'taniej' && k.proc ? ` −${k.proc}%` : ''}</b>${DLA[dla] ? ' ' + DLA[dla] : (k.dzieci ? ' z dziećmi' : '')}</p>
- <p class="we-kw"><b>${k.kw === 0 ? '0\u00a0zł' : kwota(k.kw)}</b><span>${pod}</span></p>
+ <p class="we-kw"><b>${k.kwT ? esc(k.kwT) : k.kw === 0 ? '0\u00a0zł' : kwota(k.kw)}</b><span>${pod}</span></p>
  <h3 class="we-t">${esc(k.t)}</h3>
  <p class="we-g">${ikona('map-pin', 'tik m')}${esc(k.miasto)}${h.polska ? ', ' + esc(wojNazwa(k.woj)) : ''} · <span class="we-kd">${esc(h.kiedyTxt ? h.kiedyTxt(k) : k.tyg ? kiedyTyg(k, h.dzis) : kiedy(k, sw))}</span></p>
  <p class="we-o">${esc(k.opis)}</p>${k.bg ? (k.rep ? `\n <p class="we-w we-bg">Godziny seansów sprawdź w repertuarze: <a href="${esc(k.rep)}" target="_blank" rel="noopener nofollow">repertuar kina</a>.</p>` : `\n <p class="we-w we-bg">${BEZ_GODZIN}: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">strona organizatora</a>.</p>`) : ''}${inne.length ? `\n <p class="we-w we-siec">Ta sama promocja także w: ${inne.slice(0, SIEC_MAX).map(([id, m]) => `<a href="#w-${id}" data-pokaz="${id}">${esc(m)}</a>`).join(', ')}${inne.length > SIEC_MAX ? ` i jeszcze ${inne.length - SIEC_MAX} – wybierz województwo` : ''}.</p>` : ''}
- ${k.osz && k.rodzaj !== 'niedroga' ? `<p class="we-w"><b>Taniej o:</b> ${kwota(k.osz)} ${k.za === 'rodzina' ? 'na rodzinę 2+2' : k.za === 'grupa' ? 'na grupę' : 'na osobę'}.</p>` : ''}
+ ${k.osz && k.rodzaj !== 'niedroga' ? `<p class="we-w"><b>Taniej o:</b> ${kwota(k.osz)} ${k.za === 'rodzina' ? 'na rodzinę 2+2' : k.za === 'grupa' ? 'na grupę' : k.za === 'brak' ? 'niż zwykle' : 'na osobę'}.</p>` : ''}
  ${h.warHtml ? h.warHtml(k) : k.war ? `<p class="we-w"><b>Warunki:</b> ${linie(k.war, esc)}</p>` : ''}
  ${k.rez ? `<p class="we-w"><b>Rezerwacja:</b> ${esc(k.rez)}</p>` : ''}
  ${k.cr != null && k.podstawa ? `<p class="we-w"><b>Jak liczymy:</b> ${linie(k.podstawa, esc)}</p>` : ''}
  <p class="we-z">Organizator: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">${esc(k.org)}</a> (${esc(dom)}), ${k.reczna ? 'sprawdzone ręcznie' : 'sprawdzone'} ${dataKr(k.zrd)}.</p>
- <div class="we-b"><a class="cta we-ics" href="${ics}" download="${k.id}.ics" data-g="${esc(require('./przypomnij.js').icsNaGoogle(module.exports.ics(k, '')))}">${ikona('bell', 'tik m')}Ustaw przypomnienie</a>${udostepnij('class="obr we-obr"', 'class="zap-obr we-zap"')}<p class="msg we-msg" role="status"></p></div>
+ <div class="we-b">${k.bezD && !k.bezD.ics ? '' : `<a class="cta we-ics" href="${ics}" download="${k.id}.ics" data-g="${esc(require('./przypomnij.js').icsNaGoogle(k.bezD ? k.bezD.ics : module.exports.ics(k, '')))}">${ikona('bell', 'tik m')}Ustaw przypomnienie</a>`}${udostepnij('class="obr we-obr"', 'class="zap-obr we-zap"')}<p class="msg we-msg" role="status"></p></div>
 </li>`;
 }
 
-function zakladki(akt, baza, ok) {   // N375: trzecia zakładka „W tygodniu” (bez nowej pozycji w menu); N399: ok = adres „W okolicy” → dwie zakładki
-  const z = ok || OKOL() ? [['okazje', '/okazje/', 'Okazje'], ['okolica', ok || '/weekend/', 'W okolicy']] : [['okazje', '/okazje/', 'Okazje'], ['weekend', '/weekend/', 'Na weekend'], ['tydzien', '/w-tygodniu/', 'W tygodniu']];
+function zakladki(akt, baza, ok) {   // N400: w próbie zakładka „Okazje” = /proba/okazje/   // N375: trzecia zakładka „W tygodniu” (bez nowej pozycji w menu); N399: ok = adres „W okolicy” → dwie zakładki
+  const z = ok || OKOL() ? [['okazje', /^\/proba\//.test(ok || '') ? '/proba/okazje/' : '/okazje/', 'Okazje'], ['okolica', ok || '/weekend/', 'W okolicy']] : [['okazje', '/okazje/', 'Okazje'], ['weekend', '/weekend/', 'Na weekend'], ['tydzien', '/w-tygodniu/', 'W tygodniu']];
   return `<nav class="we-tab" aria-label="Okazje">${z.map(([id, u, n]) => `<a href="${baza}${u}"${akt === id ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
 }
 
@@ -544,7 +544,7 @@ const wSkrypt = o => JSON.stringify(o).replace(/</g, '\\u003c');
 // dane do obrazka „Udostępnij” (bez liczb użytkownika – tylko to, co na karcie)
 function daneObrazka(L, sw, sc, dzis) {
   const o = {};
-  L.forEach(k => { o[k.id] = { id: k.id, ...(sc ? { sc } : {}), t: k.t, kk: k.kw === 0 ? '0 zł' : kwota(k.kw).replace('\u00a0', ' '), pod: k.zw != null ? `zamiast ${kwota(k.zw).replace('\u00a0', ' ')}${k.proc ? ` (−${k.proc}%)` : ''}` : (k.pod || ''), rodzaj: RODZAJ[k.rodzaj], gdzie: `${k.miasto} · ${k.tyg ? kiedyTyg(k, dzis) : kiedy(k, sw)}`, woj: k.woj }; });
+  L.forEach(k => { o[k.id] = { id: k.id, ...(sc ? { sc } : {}), t: k.t, kk: k.kwT ? k.kwT.replace('\u00a0', ' ') : k.kw === 0 ? '0 zł' : kwota(k.kw).replace('\u00a0', ' '), pod: k.zw != null ? `zamiast ${kwota(k.zw).replace('\u00a0', ' ')}${k.proc ? ` (−${k.proc}%)` : ''}` : (k.pod || ''), rodzaj: RODZAJ[k.rodzaj], gdzie: `${k.miasto} · ${k.tyg ? kiedyTyg(k, dzis) : kiedy(k, sw)}`, woj: k.woj }; });
   return o;
 }
 

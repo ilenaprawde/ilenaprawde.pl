@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:flypark-poznan-szalona-sroda@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:FlyPark (Poznań): w środę 2 godziny skakania w cenie 1
+LOCATION:Poznań
+DESCRIPTION:38 zł za osobę zamiast 64 zł. Dla kogo: każdy od 2 lat. W
+ arunki: Park trampolin w środę: 2 godziny za 38 zł zamiast 64 zł za 
+ osobę (online) – poza świętami\, feriami i dniami wolnymi od szkoł
+ y. Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u
+  organizatora: https://fly-park.eu/poznan/cennik/
+URL:https://fly-park.eu/poznan/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:FlyPark (Poznań): w środę 2 godziny skakania w cenie 1
+END:VALARM
+END:VEVENT
+END:VCALENDAR

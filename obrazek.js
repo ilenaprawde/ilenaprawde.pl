@@ -305,7 +305,8 @@
       kol: 'green', zalozenie: o.op ? '+ ' + o.op : '',   // N324: jednorazowa opłata pod kwotą („+ instalacja 50 zł jednorazowo”)
       rada: o.dla ? 'Dla kogo: ' + o.dla.charAt(0).toLowerCase() + o.dla.slice(1).replace(/\.$/, '') : '',
       termin: 'Do kiedy: ' + (dz || o.kiedy || 'strona nie podaje terminu'), pasek: 'SPRAWDŹ',   // N261: oferta stała – o.kiedy („co środę, bez terminu”)
-      adres: DOMENA + '/okazje', link: pelny('/okazje/') + (o.id ? '#o-' + o.id : ''), plik: 'ile-naprawde-okazja-' + o.id + '.png'
+      adres: DOMENA + (o.sc || '/okazje/').replace(/\/$/, ''), link: pelny(o.sc || '/okazje/') + (o.id ? '#' + (o.kotw || 'o-' + o.id) : ''),   // N400: o.sc, o.kotw = atrakcja w „W okolicy” (post FB)
+      plik: 'ile-naprawde-okazja-' + o.id + '.png'
     };
   }
   // ---------- N339: „Na weekend” → obrazek: nazwa, duża kwota (TA SAMA co na karcie), podpis („za osobę”, „rodzina 2+2 zamiast 70 zł”, „za darmo”),

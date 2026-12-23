@@ -12,3 +12,7 @@
 @media(min-width:720px){.we-sel.ol-1{grid-template-columns:300px}.we-sel.ol-sel{grid-template-columns:260px 220px}.okpage .ol-dni{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding:0}}
 @media(max-width:719px){.okpage .ol-dni{padding-right:44px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}}   /* wygaszony brzeg = „przewiń, dni jest więcej” */
 @media(max-width:359px){.wepage .rk-glowa h1{font-size:21px}.okpage.olpage .we-rz{grid-template-columns:repeat(2,minmax(0,1fr))}.we-sel.ol-sel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* N400: /okazje/ przy włączonym „W okolicy” – jedna linijka do wyjść i atrakcji (dotyk 44 px) */
+.rkpage .ok-wyj{margin:4px 0 0}
+.ok-wyj a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:600}
+.olpage .rk-l{margin:8px 0 0}

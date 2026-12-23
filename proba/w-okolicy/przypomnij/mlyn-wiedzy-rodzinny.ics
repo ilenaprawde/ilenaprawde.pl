@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mlyn-wiedzy-rodzinny@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Młyn Wiedzy (Toruń): bilet rodzinny za 90 zł
+LOCATION:Toruń
+DESCRIPTION:90 zł rodzina 2+2 zamiast 120 zł. Dla kogo: rodziny 2+2. Wa
+ runki: Wystawy dla 2 dorosłych i 2 dzieci: 90 zł zamiast 120 zł za 2 
+ bilety normalne i 2 ulgowe. Godziny i ewentualne zamknięcia sprawdź pr
+ zed wyjściem. Sprawdź u organizatora: https://mlynwiedzy.org.pl/zaplan
+ uj-wizyte-w-mlynie-wiedzy/
+URL:https://mlynwiedzy.org.pl/zaplanuj-wizyte-w-mlynie-wiedzy/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Młyn Wiedzy (Toruń): bilet rodzinny za 90 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

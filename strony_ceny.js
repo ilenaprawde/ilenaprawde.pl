@@ -502,7 +502,7 @@ const tygodnikiNaDysku = () => { try { return fs.readdirSync('dane/tydzien').fil
 
 // zrzut tygodnika: 5 zmian tygodnia + 1 dobra okazja + 1 porada z rankingu (porada co tydzień inna – kolejna z rankingu)
 function tydzienZrzut(I, P, RANK, d, dzisBud) {
-  const ok = N214.wyroznione(N214.okazje(I, dzisBud)).wyr[0] || null, R = RANK.pozycje;   // N252: pierwsza z „Najlepsze teraz” na /okazje/
+  const ok = N214.wyroznione(N214.naOkazjach(N214.okazje(I, dzisBud))).wyr[0] || null, R = RANK.pozycje;   // N252: pierwsza z „Najlepsze teraz” na /okazje/
   const okZd = ok && I.okazjaZdanie ? I.okazjaZdanie(ok, kwota) : null;
   const nrTyg = Math.max(0, Math.round((Date.parse(d) - Date.parse(TYDZIEN_START)) / (7 * 864e5)));
   const por = R.length ? R[nrTyg % R.length] : null;

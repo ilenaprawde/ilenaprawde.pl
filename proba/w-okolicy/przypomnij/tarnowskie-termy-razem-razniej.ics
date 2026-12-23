@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tarnowskie-termy-razem-razniej@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Tarnowskie Termy (Tarnowo Podgórne): 3 osoby 2 h za 117 zł
+LOCATION:Tarnowo Podgórne
+DESCRIPTION:136 zł rodzina 2+2 zamiast 190 zł. Dla kogo: rodziny 2+2. W
+ arunki: Pakiet „Razem Raźniej”: 117 zł za 3 osoby + 19 zł za kole
+ jne dziecko\, czyli 136 zł zamiast 190 zł za 2 bilety normalne i 2 ulg
+ owe na 2 h. Godziny i ewentualne zamknięcia sprawdź przed wyjściem. S
+ prawdź u organizatora: https://tarnowskie-termy.pl/pl/aquapark-tarnowsk
+ ie-termy/cennik
+URL:https://tarnowskie-termy.pl/pl/aquapark-tarnowskie-termy/cennik
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Tarnowskie Termy (Tarnowo Podgórne): 3 osoby 2 h za 117 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

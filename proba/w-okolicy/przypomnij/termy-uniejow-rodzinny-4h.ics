@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:termy-uniejow-rodzinny-4h@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Termy Uniejów: rodzina 2+2 na 4 h za 322 zł
+LOCATION:Uniejów
+DESCRIPTION:322 zł rodzina 2+2 zamiast 376 zł. Dla kogo: rodziny z dzie
+ ćmi od 7 lat. Warunki: Bilet rodzinny na baseny na 4 h od poniedziałku
+  do piątku: 322 zł zamiast 376 zł za 2 bilety normalne i 2 ulgowe (m
+ łodsze dzieci wchodzą za darmo). Godziny i ewentualne zamknięcia spra
+ wdź przed wyjściem. Sprawdź u organizatora: https://termyuniejow.pl/c
+ ennik/cennik-strefa-basenowa/
+URL:https://termyuniejow.pl/cennik/cennik-strefa-basenowa/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Termy Uniejów: rodzina 2+2 na 4 h za 322 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

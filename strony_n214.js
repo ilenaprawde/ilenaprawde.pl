@@ -48,6 +48,10 @@ function okazje(I, dzis) {
 // N252: „Najlepsze teraz” – 3 wyróżnione: pole wyr:true (w kolejności kwot), wolne miejsca = najwyższa kwota (remis → najbliższy termin); reszta niżej
 const WYR_ILE = 3;   // N282b (decyzja Pawła 3.12.2026 – „Okazje też bez limitu”): bez limitu aktywnych ofert (wcześniej ostrzeżenie > 20, błąd > 25)
 const jestAtrakcja = o => o.kat === 'atrakcje';   // N282: atrakcje dla rodzin – filtr „Twoje województwo”
+// N400: przy włączonym „W okolicy” (dane/w_okolicy.json) atrakcje są w /weekend/<woj>/ – /okazje/, główna, Tygodnik i kanał TG („Najlepsze teraz”) biorą tylko okazje ogólnopolskie;
+//   miejsce(o) → {sc, kotw} = adres i kotwica karty okazji (post FB, wiadomości, obrazek). Wyłączone = bez zmian.
+const naOkazjach = (OK, wl) => (wl === undefined ? require('./strony_weekend.js').OKOL() : wl) ? OK.filter(o => !jestAtrakcja(o)) : OK;
+const miejsce = (o, wl) => require('./strony_atrakcje.js').miejsce(o, wl);
 // N282b: data dodania karty – przełącznik „Najnowsze” na /okazje/ (dod = karta ręczna, auto = dodana przez automat; brak → '' = na końcu)
 const dataDodania = o => o.dod || o.auto || '';
 // kolejność „Najnowsze”: najnowsza data dodania, przy remisie kolejność „Najlepsze” (indeks w OK), bez daty – na końcu
@@ -67,8 +71,8 @@ var zw=function(l){var b=new TextEncoder(),w=[],cur='',n=0;for(var ch of l){var 
 var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ile Naprawde//Dobre okazje//PL','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
 'UID:okazja-'+o.id+'-'+dzis.replace(/-/g,'')+'@ilenaprawde.pl','DTSTAMP:'+f(teraz),'DTSTART:'+f(st),'DTEND:'+f(en),
 'SUMMARY:'+e((o.tydz?'Przypomnienie – ':o.kon?'Kończy się promocja – ':o.termin?'Zbliża się termin – ':'Za 3 dni koniec '+(o.okr||'promocji')+' – ')+o.t),
-'DESCRIPTION:'+e((o.tydz?[o.war||'']:o.kon?['Promocja trwa do '+o.do.slice(8,10)+'.'+o.do.slice(5,7)+'.'+o.do.slice(0,4)+'. Ostatnie dni, żeby skorzystać.',o.war||'']:o.termin?['Ostatnie dni, żeby skorzystać.']:[o.po||'',o.odn===false?'':'Jeśli nie chcesz płacić dalej – zrezygnuj przed tą datą.',o.rez?'Rezygnacja i zarządzanie: '+o.rez:'']).filter(Boolean).concat('Szczegóły: ilenaprawde.pl/okazje/#o-'+o.id).join('\\n')),
-'URL:https://ilenaprawde.pl/okazje/#o-'+o.id,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(o.t),'TRIGGER:-PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
+'DESCRIPTION:'+e((o.tydz?[o.war||'']:o.kon?['Promocja trwa do '+o.do.slice(8,10)+'.'+o.do.slice(5,7)+'.'+o.do.slice(0,4)+'. Ostatnie dni, żeby skorzystać.',o.war||'']:o.termin?['Ostatnie dni, żeby skorzystać.']:[o.po||'',o.odn===false?'':'Jeśli nie chcesz płacić dalej – zrezygnuj przed tą datą.',o.rez?'Rezygnacja i zarządzanie: '+o.rez:'']).filter(Boolean).concat('Szczegóły: ilenaprawde.pl/'+(o.adr||'okazje/#o-'+o.id)).join('\\n')),
+'URL:https://ilenaprawde.pl/'+(o.adr||'okazje/#o-'+o.id),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(o.t),'TRIGGER:-PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
 return L.map(zw).join('\\r\\n')+'\\r\\n'}`;
 const ICS = new Function(ICS_JS + '; return { icsDzien, icsTekst };')();
 // N324: rodzaj przypomnienia na /okazje/ – 'tydz' (oferta w dany dzień tygodnia), 'termin' (stały termin wpłaty, np. RTV),
@@ -133,4 +137,4 @@ function kafelFilmu(w, okl) {
   return { tekst: (okl.big + (sub ? ' ' + sub : '')).replace(/\s+/g, ' '), zielone: false, z: 'okladka' };
 }
 
-module.exports = { kwotyTekstu, zgodneKwoty, tytulBezKwoty, tytulKafelka, zOkladki, kafelFilmu, ikona, kwota, dataPL, ranking, bezDecyzji, okazje, wyroznione, WYR_ILE, jestAtrakcja, dataDodania, najnowsze, ICS_JS, ICS, przypTryb, filmWynik, OKRES_ZD, okresZd, kwotaFilmu };
+module.exports = { kwotyTekstu, zgodneKwoty, tytulBezKwoty, tytulKafelka, zOkladki, kafelFilmu, ikona, kwota, dataPL, ranking, bezDecyzji, okazje, wyroznione, WYR_ILE, jestAtrakcja, naOkazjach, miejsce, dataDodania, najnowsze, ICS_JS, ICS, przypTryb, filmWynik, OKRES_ZD, okresZd, kwotaFilmu };

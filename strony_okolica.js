@@ -5,7 +5,7 @@
 // Dane bez zmian: dane/weekend.json, dane/w_tygodniu.json, dane/ferie.json (zapisuje automat fabryki). Łączenie kart tylko tutaj, przy budowie (polacz).
 // Karta, mapa, miasta, kategorie, .ics – ze strony_weekend.js i mapa_polski.js; tu: łączenie, dni, kolejność, jeden skrypt przeglądarki. Test: node test_okolica.js
 'use strict';
-const SW = require('./strony_weekend.js'), MP = require('./mapa_polski.js');
+const SW = require('./strony_weekend.js'), MP = require('./mapa_polski.js'), SA = require('./strony_atrakcje.js');   // N400: atrakcje z OKAZJE (dane.js) jako karty tej listy
 const { WOJ, wojNazwa, wMiejscowniku, kwota, dataKr, odmOf, ileOfert, slug, przeplot, wSkrypt, ILE_NARAZ } = SW;
 const ADRES = '/weekend/', PROBA = '/proba/w-okolicy/';
 const NAZWA = 'W okolicy';
@@ -42,12 +42,19 @@ function kiedyO(D, G, tg, S) {
   g0 = g(d0); t = N[dzT(d0)]; t = t.charAt(0).toUpperCase() + t.slice(1) + ' ' + krD(d0) + (g0 ? ', ' + g0 : '');
   R = D.filter(function (d) { return d !== d0; });
   if (tg) {
+    if (tg === '7') return t + ' · codziennie';   // N400: oferta na każdy dzień tygodnia
     T = tg.split('').map(Number); c = T.length > 2 && T[T.length - 1] - T[0] === T.length - 1 ? K[T[0]] + '–' + K[T[T.length - 1]] : T.map(function (x) { return K[x]; }).join(', ').replace(/, ([^,]*)$/, ' i $1');
     t += ' · co tydzień' + (T.length === 1 && T[0] === dzT(d0) ? '' : ': ' + c); R = R.filter(function (d) { return T.indexOf(dzT(d)) < 0; });
   }
   if (!R.length) return t;
   var rowne = R.every(function (d) { return g(d) === g0; });
   return t + ' · także ' + (R.length < 3 ? R.map(function (d) { return K[dzT(d)] + ' ' + krD(d) + (rowne || !g(d) ? '' : ', ' + g(d)); }).join(' i ') : zakresyD(R) + (rowne ? '' : ' (godziny w różne dni są różne)'));
+}
+// N400: karta bez konkretnego dnia (atrakcje): wyp = zakup min. N dni przed wizytą, rok = bilet na sezon, doo = do kiedy kupić
+function kiedyB(wyp, rok, doo, dz) {
+  if (wyp) return 'Wizyta od ' + krD(plusD(dz, wyp)) + ', jeśli kupisz dziś';
+  if (rok) return (doo ? 'Kup do ' + krD(doo) + ', wizyty ' : 'Wizyty ') + (dz < rok + '-04-01' ? 'dopiero ' : '') + 'w sezonie ' + rok;
+  return 'W dniu, który wybierzesz';
 }
 // kolejność: najbliższa data (z wybranych dni), w tym samym dniu najlepsze najpierw (K jest w kolejności bazowej), miasta albo województwa na zmianę
 function kolej(K, gd, gq, gm, n) {
@@ -94,10 +101,11 @@ function polacz(L) {   // L w kolejności ważności (wydanie/ferie → weekend 
   return out;
 }
 // karty strony: wydanie/weekend, „Na ferie” (od publikacji do końca ferii województwa) i dni powszednie – tylko dni od dziś
-function dane(DW, DT) {
+function dane(DW, DT, I) {   // N400: I = window.ILE (dane.js) → także atrakcje z OKAZJE; bez I – tylko trzy pliki
   const dzis = DW.dzis, F = DW.ferie || { terminy: [], karty: [] }, trwa = s => (F.terminy || []).some(t => t.woj.includes(s) && t.pub <= dzis && t.do >= dzis);
   const od = L => (L || []).map(k => Object.assign({}, k, { dni: k.dni.filter(d => d.d >= dzis).sort((a, b) => a.d < b.d ? -1 : 1) })).filter(k => k.dni.length);
-  const karty = polacz(od((F.karty || []).filter(k => trwa(k.woj))).concat(od(DW.karty), od(DT.karty)));
+  let karty = polacz(od((F.karty || []).filter(k => trwa(k.woj))).concat(od(DW.karty), od(DT.karty)));
+  if (I) karty = SA.dodaj(karty, I, dzis, F);
   const wyd = [DW.wydanie, DT.wydanie].filter(d => d && d <= dzis).sort();
   return { karty, okres: karty.length ? 1 : null, dzis, ferie: F, swieta: !!(DW.weekend && DW.weekend.swieta), staleW: DW.staleW || {}, wydanie: wyd[wyd.length - 1] || null };
 }
@@ -109,6 +117,7 @@ function stale(s, D) {
 
 // ---------- karta ----------
 const dniK = k => k.dni.map(d => d.d);
+const kluczD = (k, dzis) => k.dni.length ? k.dni[0].d : k.bezD.wyp ? plusD(dzis, k.bezD.wyp) : '9999';   // karta bez dnia: od pierwszej możliwej wizyty, inaczej na końcu
 const godzK = k => { const g = k.dni.map(d => d.g); return new Set(g).size === 1 ? g[0] : g.join('|'); };
 const tygK = k => (k.tyg || []).join('');
 function czescDni(k, c) {   // etykieta dni przy różnych warunkach tej samej karty: „w weekend” / „od 7.01” / „27.12 i 2–3.01”
@@ -119,21 +128,25 @@ function czescDni(k, c) {   // etykieta dni przy różnych warunkach tej samej k
   if (c.dni[0] > in_.slice().sort().pop()) return 'od ' + krD(c.dni[0]);
   return zakresyD(c.dni);
 }
+let FILM = () => '';   // N400: link do filmu z okazją (jak na /okazje/) – ustawia zbuduj.js (h.film)
+const film = k => k.nr ? FILM(k.nr) : '';
 function warHtml(k, esc) {
+  if (k.atr) return SA.linie(k, esc) + film(k);
   if (k.cz.length < 2) return k.war ? `<p class="we-w"><b>Warunki:</b> ${SW.linie(k.war, esc)}</p>` : '';
   return k.cz.map(c => { const t = [c.war, c.rez && norma(c.rez) !== norma(k.rez) ? 'Rezerwacja: ' + c.rez : ''].filter(Boolean).join(' '); return t ? `<p class="we-w"><b>Warunki ${esc(czescDni(k, c))}:</b> ${SW.linie(t, esc)}</p>` : ''; }).join('');
 }
-const gdzieO = k => kiedyO(dniK(k), k.dni.map(d => d.g), tygK(k), null);
-function haczyki(h, L) {   // karta() ze strony_weekend.js z datami, warunkami i atrybutami połączonej karty
+const gdzieO = (k, dzis) => k.bezD ? kiedyB(k.bezD.wyp, k.bezD.rok, k.bezD.do, dzis) : kiedyO(dniK(k), k.dni.map(d => d.g), tygK(k), null);
+function haczyki(h, L, dzis) {
+  if (h.film) FILM = h.film;   // karta() ze strony_weekend.js z datami, warunkami i atrybutami połączonej karty
   const nr = {}, r = new Map(L.map((k, i) => [k.id, i])), siecInne = {};
   L.filter(k => k.siec).forEach((k, _, A) => { const i = A.filter(y => y.siec === k.siec && y !== k); if (i.length) siecInne[k.id] = i.map(y => [y.id, y.miasto]); });   // „także w: …” na każdym lokalu – widać ten, który pasuje do filtrów
   L.forEach(k => { if (k.siec && !nr[k.siec]) nr[k.siec] = Object.keys(nr).length + 1; });
   return Object.assign({}, h, { siecInne, swieta: true, dzis: '', nr, icsHref: k => h.ics(k),
-    kiedyTxt: gdzieO, warHtml: k => warHtml(k, h.esc),
-    atr: k => ` data-h="${h.esc(godzK(k))}" data-tg="${tygK(k)}" data-b="${r.get(k.id)}"${k.siec ? ` data-s="${nr[k.siec]}"` : ''}${k.al.length ? ` data-al="${k.al.join(' ')}"` : ''}` });
+    kiedyTxt: k => gdzieO(k, dzis), warHtml: k => warHtml(k, h.esc),
+    atr: k => ` data-h="${h.esc(godzK(k))}" data-tg="${tygK(k)}" data-b="${r.get(k.id)}"${k.siec ? ` data-s="${nr[k.siec]}"` : ''}${k.al.length ? ` data-al="${k.al.join(' ')}"` : ''}${k.bezD ? ` data-n="1" data-wyp="${k.bezD.wyp}" data-rok="${k.bezD.rok}" data-do="${k.bezD.do}"` : ''}` });
 }
-const obrazek = (L, sc) => { const o = SW.daneObrazka(L, true); L.forEach(k => { o[k.id].gdzie = `${k.miasto} · ${gdzieO(k)}`; }); return o; };
-const uloz = (L, gm, n) => kolej(L, k => k.dni[0].d, SW.grupaK, gm, n);
+const obrazek = (L, dzis) => { const o = SW.daneObrazka(L.map(k => k.bezD ? Object.assign({}, k, { dni: [{ d: '2000-01-01' }] }) : k), true); L.forEach(k => { o[k.id].gdzie = `${k.miasto} · ${gdzieO(k, dzis)}`; }); return o; };
+const uloz = (L, gm, n, dzis) => kolej(L, k => kluczD(k, dzis), SW.grupaK, gm, n);
 
 // ---------- filtry (HTML) ----------
 function dniHtml(L, dzis) {
@@ -157,12 +170,12 @@ const znakProby = h => h.proba ? '<p class="uk-znak ol-znak">Próba: nowa zakła
 const pytanie = (s, tydz) => { const w = s ? ' w ' + wMiejscowniku(wojNazwa(s)) : ''; return tydz ? `Co taniej w tygodniu${w}?` : `Co robić${w} w weekend i w tygodniu?`; };
 // h: { esc, ikona, udostepnij, baza, zglUrl, okruszki, sc (adres listy: /weekend/ albo próba), ics(k) → adres pliku, proba, tydz (strona /w-tygodniu/) }
 function stronaWoj(s, D, h0) {
-  const L = D.karty.filter(k => k.woj === s), h = haczyki(h0, SW.bazowa(L)), { esc, ikona } = h, wm = esc(wMiejscowniku(wojNazwa(s))), ST = stale(s, D);
+  const L = D.karty.filter(k => k.woj === s), h = haczyki(h0, SW.bazowa(L), D.dzis), { esc, ikona } = h, wm = esc(wMiejscowniku(wojNazwa(s))), ST = stale(s, D);
   const st1 = x => `<li><b>${x.kw === 0 ? '0\u00a0zł' : kwota(x.kw)}</b> ${esc(x.pod || '')} – <a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.t)}</a> (${esc(x.miasto)}; cennik sprawdzony ${dataKr(x.zrd)})</li>`;
   return `<section class="card rk-glowa">${h.okruszki}${SW.zakladki('okolica', h.baza, h.sc)}${znakProby(h)}
 <h1>${esc(pytanie(s, h.tydz))}</h1>
 ${swietaHtml(D, h)}<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}</div>${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
-${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista"><ol class="we-l" id="we-l">\n${uloz(SW.bazowa(L), k => k.miasto, 2).map(k => SW.karta(k, h)).join('\n')}\n</ol>${L.length > ILE_NARAZ ? WIEC : ''}</div>
+${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista"><ol class="we-l" id="we-l">\n${uloz(SW.bazowa(L), k => k.miasto, 2, D.dzis).map(k => SW.karta(k, h)).join('\n')}\n</ol>${L.length > ILE_NARAZ ? WIEC : ''}</div>
 ${SW.PUSTO}
 ${MINELY}` : ''}
 ${ST.length ? `<section class="card" aria-labelledby="hst"><h2 id="hst">Stałe niedrogie miejsca w ${wm}</h2><p class="pyt">Dzień i godziny sprawdź u organizatora.</p><ul class="we-st">${ST.slice(0, 6).map(st1).join('')}</ul>${ST.length > 6 ? `<details class="zgl we-mst"><summary>Pokaż pozostałe (${ST.length - 6})</summary><ul class="we-st">${ST.slice(6).map(st1).join('')}</ul></details>` : ''}</section>` : ''}
@@ -175,11 +188,11 @@ const WIEC = '\n<p class="we-wiec" id="we-wiec" hidden><button type="button" cla
 const ZN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 function polska(D, h0) {
   if (!D.karty.length) return null;
-  const L = SW.bazowa(D.karty), h = Object.assign(haczyki(h0, L), { polska: true }), W = WOJ.map(w => w[1]), M = [...new Set(L.map(k => k.miasto))];
-  const dni = [...new Set([].concat(...L.map(dniK)))].sort().slice(0, ZN.length), ob = obrazek(L), pliki = {};
-  const rek = k => [W.indexOf(k.woj), k.rodzaj[0], (SW.zDziecmi(k) ? 1 : 0) + (SW.zeZnajomymi(k) ? 2 : 0), dniK(k).map(d => ZN[dni.indexOf(d)] || '').join(''), k.siec ? h.nr[k.siec] : 0];
+  const L = SW.bazowa(D.karty), h = Object.assign(haczyki(h0, L, D.dzis), { polska: true }), W = WOJ.map(w => w[1]), M = [...new Set(L.map(k => k.miasto))];
+  const dni = [...new Set([].concat(...L.map(dniK)))].sort().slice(0, ZN.length), ob = obrazek(L, D.dzis), pliki = {}, kd = k => kluczD(k, D.dzis);
+  const rek = k => [W.indexOf(k.woj), k.rodzaj[0], (SW.zDziecmi(k) ? 1 : 0) + (SW.zeZnajomymi(k) ? 2 : 0), k.bezD ? [k.bezD.wyp, k.bezD.rok, k.bezD.do] : dniK(k).map(d => ZN[dni.indexOf(d)] || '').join(''), k.siec ? h.nr[k.siec] : 0];
   L.forEach(k => { (pliki[k.woj] = pliki[k.woj] || {})[k.id] = [SW.karta(k, h), ob[k.id]]; });
-  const b = {}, P = uloz(L.map((k, i) => [k, i]).sort((x, y) => x[0].dni[0].d < y[0].dni[0].d ? -1 : x[0].dni[0].d > y[0].dni[0].d ? 1 : x[1] - y[1]).map(x => x[0]).filter(k => !k.siec || (!b[k.siec] && (b[k.siec] = 1))), k => k.woj, 8).slice(0, ILE_NARAZ);   // jak w przeglądarce (raz): lokal sieci z najbliższą datą
+  const b = {}, P = uloz(L.map((k, i) => [k, i]).sort((x, y) => kd(x[0]) < kd(y[0]) ? -1 : kd(x[0]) > kd(y[0]) ? 1 : x[1] - y[1]).map(x => x[0]).filter(k => !k.siec || (!b[k.siec] && (b[k.siec] = 1))), k => k.woj, 8, D.dzis).slice(0, ILE_NARAZ);   // jak w przeglądarce (raz): lokal sieci z najbliższą datą
   return { html: `<ol class="we-l" id="we-l">\n${P.map(k => pliki[k.woj][k.id][0]).join('\n')}\n</ol>${WIEC}`, pierwsze: P, ob: Object.fromEntries(P.map(k => [k.id, ob[k.id]])), pliki,
     skrot: { w: W, d: dni, k: L.map(rek) }, pelny: { w: W, d: dni, m: M, k: L.map(k => rek(k).concat(k.id, M.indexOf(k.miasto), k.al.length ? [k.al.join(' ')] : [])) } };
 }
@@ -204,10 +217,12 @@ function przegladarka(NAR) {
   var s = g('we-woj'), msc = g('we-msc'), dla = g('we-dla'), dn = g('we-dni'), inf = g('we-inf'), nied = g('we-nied'), wc = g('we-wiec'), z0 = g('we-0f'), OL = g('we-l'), zi = g('we-ile'), f = all('#we-f button');
   var fv = '', fd = '', dS = {}, pin = '', lim = NAR, odk = {}, pliki = {}, tura = 0, SK = null, B = [], byId = {}, akt = s && s.value;
   function od(D) { return D.filter(function (x) { return x >= dz; }); }
-  function zSkrotu(P) { return P.k.map(function (x) { return { w: P.w[x[0]], r: RR[x[1]], z: x[2] & 1, a: x[2] & 2, D: od(x[3].split('').map(function (c) { return P.d[ZN.indexOf(c)]; })), s: x[4], q: x[1] === 'n' ? 1 : 0, id: x[5], m: P.m && P.m[x[6]], al: x[7] || '', el: null }; }); }
-  var EL = all('.we-k'), L = PL ? zSkrotu(PL) : EL.map(function (e) { var d = e.dataset; return { id: d.id, w: akt, m: d.miasto, r: d.rodzaj, z: +d.z, a: +d.a, q: +d.q, D: od(d.dni.split(' ')), s: +d.s || 0, al: d.al || '', b: +d.b, el: e }; }).sort(function (a, b) { return a.b - b.b; });
+  function zyje(k) { return k.D.length > 0 || !!k.n && (!k.n[2] || k.n[2] >= dz); }   // N400: k.n = karta bez dnia [zakup min. N dni przed, sezon, kup do]
+  function wDniu(k, d) { return k.n ? k.n[0] > 0 && d >= plusD(dz, k.n[0]) : k.D.indexOf(d) >= 0; }
+  function zSkrotu(P) { return P.k.map(function (x) { var bz = typeof x[3] !== 'string'; return { n: bz ? x[3] : null, w: P.w[x[0]], r: RR[x[1]], z: x[2] & 1, a: x[2] & 2, D: bz ? [] : od(x[3].split('').map(function (c) { return P.d[ZN.indexOf(c)]; })), s: x[4], q: x[1] === 'n' ? 1 : 0, id: x[5], m: P.m && P.m[x[6]], al: x[7] || '', el: null }; }); }
+  var EL = all('.we-k'), L = PL ? zSkrotu(PL) : EL.map(function (e) { var d = e.dataset; return { n: d.n ? [+d.wyp, +d.rok, d.do] : null, id: d.id, w: akt, m: d.miasto, r: d.rodzaj, z: +d.z, a: +d.a, q: +d.q, D: od(d.dni.split(' ')), s: +d.s || 0, al: d.al || '', b: +d.b, el: e }; }).sort(function (a, b) { return a.b - b.b; });
   L.forEach(function (k) { [k.id].concat(k.al ? k.al.split(' ') : []).forEach(function (i) { byId[i] = byId[i] || k; }); }); EL.forEach(function (e) { byId[e.dataset.id].el = e; });
-  var ile0 = L.length; L = L.filter(function (k) { if (k.D.length) return true; if (k.el) k.el.hidden = true; return false; });
+  var ile0 = L.length; L = L.filter(function (k) { if (zyje(k)) return true; if (k.el) k.el.hidden = true; return false; });
   if (PL) SK = L; if (ile0 && !L.length && g('we-past')) { g('we-past').hidden = false; if (zi) zi.hidden = true; }
   var DD = Object.keys(L.reduce(function (a, k) { k.D.forEach(function (d) { a[d] = 1; }); return a; }, {})).sort(), WK = weekendD(DD, dz), TY = tydzienD(DD);
   // --- wybór dni ---
@@ -217,7 +232,7 @@ function przegladarka(NAR) {
   function dniAdres() { var W = wyb(); return !W.length ? '' : takie(WK) ? 'weekend' : takie(TY) ? 'tydzien' : takie([dz]) ? 'dzis' : takie([plusD(dz, 1)]) ? 'jutro' : W.join(','); }
   function dniZ(v) { return v === 'weekend' ? WK : v === 'tydzien' ? TY : v === 'dzis' ? [dz] : v === 'jutro' ? [plusD(dz, 1)] : v.split(','); }
   // --- warunki, liczby ---
-  function maD(k) { var i, a = false; for (i in dS) if (dS[i]) { a = true; if (k.D.indexOf(i) >= 0) return true; } return !a; }
+  function maD(k) { var i, a = false; for (i in dS) if (dS[i]) { a = true; if (wDniu(k, i)) return true; } return !a; }
   function maK(k, v) { return !v || k.r === v; }
   function maO(k, v) { return !v || (v === 'dzieci' ? k.z : k.a); }
   function wM(k, o) { return !o || !o.value || ('|' + o.dataset.m + '|').indexOf('|' + k.m + '|') >= 0; }
@@ -233,16 +248,16 @@ function przegladarka(NAR) {
     if (dla) [].forEach.call(dla.options, function (x) { if (x.value) x.textContent = x.dataset.n + ' (' + licz(function (k) { return wM(k, o) && maD(k) && maO(k, x.value) && maK(k, fv); }) + ')'; });
     if (msc) [].forEach.call(msc.options, function (x) { if (x.value) x.textContent = x.dataset.n + ' (' + licz(function (k) { return wM(k, x) && maD(k) && maO(k, fd) && maK(k, fv); }) + ')'; });
     B.forEach(function (b) { var v = b.dataset.d, A = v === 'weekend' ? WK : [v]; b.setAttribute('aria-pressed', (v ? A.every(function (d) { return dS[d]; }) : !wyb().length) ? 'true' : 'false');
-      if (v) b.classList.toggle('we-zero', !L.some(function (k) { return wM(k, o) && maO(k, fd) && maK(k, fv) && A.some(function (d) { return k.D.indexOf(d) >= 0; }); })); });
+      if (v) b.classList.toggle('we-zero', !L.some(function (k) { return wM(k, o) && maO(k, fd) && maK(k, fv) && A.some(function (d) { return wDniu(k, d); }); })); });
     if (zi) zi.textContent = zdanieO(n, all0, !!(wyb().length || fv || fd)); if (nied) nied.hidden = fv !== 'niedroga'; mapa(); }
   // --- treść karty: najbliższy dzień z wybranych (tekst, przypomnienie) ---
   function godziny(k) { var e = k.el.dataset, h = (e.h || '').split('|'), W = e.dni.split(' '); return k.D.map(function (d) { return h.length > 1 ? h[W.indexOf(d)] : h[0]; }); }
-  function opisz(k) { var e = k.el.querySelector('.we-kd'); if (e) e.textContent = k.kd = kiedyO(k.D, godziny(k), k.el.dataset.tg, dS);
+  function opisz(k) { var e = k.el.querySelector('.we-kd'); if (k.n) { k.kd = kiedyB(k.n[0], k.n[1], k.n[2], dz); if (e) e.textContent = k.kd; return; } if (e) e.textContent = k.kd = kiedyO(k.D, godziny(k), k.el.dataset.tg, dS);
     var a = k.el.querySelector('.we-ics'), W = wyb(), d = k.D.filter(function (x) { return !W.length || dS[x]; })[0] || k.D[0], m = /(\d{1,2}):(\d\d)(?:–(\d{1,2}):(\d\d))?/.exec(godziny(k)[k.D.indexOf(d)] || ''), p = function (x) { return ('0' + x).slice(-2); }, c = d.replace(/-/g, '');
     if (!a) return; a._d = m ? [c + 'T' + p(m[1]) + m[2] + '00', (m[3] && +(m[3] + m[4]) <= +(m[1] + m[2]) ? plusD(d, 1).replace(/-/g, '') : c) + 'T' + (m[3] ? p(m[3]) + m[4] : p(Math.min(23, +m[1] + 2)) + m[2]) + '00'] : [c, plusD(d, 1).replace(/-/g, '')];
     if (a.dataset.g) a.dataset.g = a.dataset.g.replace(/dates=[^&]*/, 'dates=' + a._d.join('/')); }
   function pobierz(w) { if (!pliki[w]) { pliki[w] = fetch(OP.u + 'karty-' + w + '.json?v=' + OP.v).then(function (r) { if (!r.ok) throw 0; return r.json(); }); pliki[w].catch(function () { delete pliki[w]; }); } return pliki[w]; }
-  function pokaz(po) { if (!OL) return; var o = opc(), t = ++tura, wy = wyb(), bl = function (k) { return wy.length ? k.D.filter(function (d) { return dS[d]; })[0] : k.D[0]; };
+  function pokaz(po) { if (!OL) return; var o = opc(), t = ++tura, wy = wyb(), bl = function (k) { return k.n ? (wy.length ? wy.filter(function (d) { return wDniu(k, d); })[0] : k.n[0] ? plusD(dz, k.n[0]) : '9999') : wy.length ? k.D.filter(function (d) { return dS[d]; })[0] : k.D[0]; };
     var W = raz(L.filter(function (k) { return wM(k, o) && maD(k) && maO(k, fd) && maK(k, fv); }).map(function (k, i) { return [bl(k), i, k]; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]; }).map(function (x) { return x[2]; })), m = W.length;
     var kr = PL && !o, U = kolej(W, bl, function (k) { return k.q; }, kr ? function (k) { return k.w; } : function (k) { return k.m; }, kr ? 8 : 2);
     if (pin) U = U.filter(function (k) { return k.id === pin; }).concat(U.filter(function (k) { return k.id !== pin; }));
@@ -260,7 +275,7 @@ function przegladarka(NAR) {
   function rodz(v) { fv = v; f.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.f === v ? 'true' : 'false'); }); }
   function kto(v) { fd = v; if (dla) dla.value = v; }
   function start() { return OP.st === 'tydzien' ? TY : OP.we && /[?&]z=(fbweekend|tgkanal|organizator|grupa)(&|$)/.test(location.search) ? WK : []; }   // /w-tygodniu/ = dni pon.–pt.; link z posta „na weekend” = najbliższy weekend
-  function idz(id) { var k = byId[id]; if (!k || !k.D.length) return false; dS = {}; odk[k.id] = 1; rodz(''); kto(''); if (msc && !wM(k, opc())) msc.value = ''; lim = NAR; pin = k.id; if (inf) inf.hidden = true; pokaz(function () { if (k.el) k.el.scrollIntoView({ block: 'start' }); }); return true; }
+  function idz(id) { var k = byId[id]; if (!k || !zyje(k)) return false; dS = {}; odk[k.id] = 1; rodz(''); kto(''); if (msc && !wM(k, opc())) msc.value = ''; lim = NAR; pin = k.id; if (inf) inf.hidden = true; pokaz(function () { if (k.el) k.el.scrollIntoView({ block: 'start' }); }); return true; }
   function zAdresu() { var h = location.hash, P = {}, o, v; if (/^#w-/.test(h)) { if (idz(h.slice(3))) return; h = ''; }
     h.slice(1).split('&').forEach(function (x) { var i = x.indexOf('='); if (i > 0) try { v = decodeURIComponent(x.slice(i + 1)); P[x.slice(0, i)] = x.slice(0, i) === 'dni' ? v : slug(v); } catch (e) { P[x.slice(0, i)] = ''; } });
     var r = P.rodzaj || '', x; for (x in RN) if (RN[x] === r) r = x; rodz(f.length && RN[r] ? r : ''); kto(dla && (P.dla === 'dzieci' || P.dla === 'znajomi') ? P.dla : '');
@@ -273,7 +288,7 @@ function przegladarka(NAR) {
   all('.mp a').forEach(function (a) { a.addEventListener('click', function () { a.setAttribute('href', cel(a.dataset.w)); }); });
   var zp = g('we-zap'); if (zp) { var w0 = ''; try { w0 = localStorage.getItem(KL) || ''; } catch (e) {} var o0 = s && w0 !== 'polska' && [].filter.call(s.options, function (x) { return x.value === w0; })[0];
     if (o0) { var a0 = document.createElement('a'); a0.href = (document.body.dataset.baza || '') + OP.sc + w0 + '/'; a0.textContent = 'Twoje województwo: ' + o0.textContent.replace(/ \(\d+\)$/, '') + ' →'; zp.textContent = ''; zp.appendChild(a0); zp.hidden = false; a0.addEventListener('click', function () { a0.href = cel(w0); }); } }
-  var mz = document.querySelector('.ol-w .mp-z'); if (mz && OP.sk) mz.addEventListener('toggle', function () { if (mz.open && !SK) fetch(OP.sk).then(function (r) { return r.json(); }).then(function (P) { SK = zSkrotu(P).filter(function (k) { return k.D.length; }); mapa(); }).catch(function () {}); });
+  var mz = document.querySelector('.ol-w .mp-z'); if (mz && OP.sk) mz.addEventListener('toggle', function () { if (mz.open && !SK) fetch(OP.sk).then(function (r) { return r.json(); }).then(function (P) { SK = zSkrotu(P).filter(zyje); mapa(); }).catch(function () {}); });
   if (dn) { if (DD.length < 2) dn.hidden = true; else { dn.innerHTML = ''; dniPas(DD, dz).forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.dataset.d = x[0]; b.textContent = x[1]; dn.appendChild(b); B.push(b);
     b.addEventListener('click', function () { var v = x[0], A = v === 'weekend' ? WK : [v], wl = v && A.every(function (d) { return dS[d]; }); if (!v) dS = {}; else A.forEach(function (d) { dS[d] = !wl; }); odN(); adres(); }); }); } }
   f.forEach(function (b) { b.addEventListener('click', function () { rodz(b.dataset.f); odN(); adres(); }); });
@@ -301,7 +316,7 @@ function FORM(g) { var fw = g('fwe'); if (!fw) return; var t0 = Date.now(), ms =
       .then(function (j) { ms.textContent = j.tekst || (j.ok ? 'Dzięki! Sprawdzimy to miejsce.' : 'Nie udało się wysłać.'); ms.className = 'pmsg ' + (j.ok ? 'ok' : 'zle'); if (j.ok) ['we-mi', 'we-na', 'we-ln', 'we-op'].forEach(function (i) { g(i).value = ''; }); bt.disabled = false; })
       .catch(function () { ms.textContent = 'Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.'; ms.className = 'pmsg zle'; bt.disabled = false; }); }); }
 const zwarty = t => t.replace(/\n\s+/g, '\n').replace(/^\s*\/\/ .*$/gm, '').replace(/\n{2,}/g, '\n');
-const JS = `(function(){${[przeplot, plusD, dzT, krD, weekendD, tydzienD, zakresyD, dniPas, kiedyO, kolej, odmO, zdanieO, FORM, przegladarka].map(f => zwarty(f.toString())).join('\n')}\nvar slug=${slug.toString()};\nprzegladarka(${ILE_NARAZ});${MP.JS}})()`;
+const JS = `(function(){${[przeplot, plusD, dzT, krD, weekendD, tydzienD, zakresyD, dniPas, kiedyO, kiedyB, kolej, odmO, zdanieO, FORM, przegladarka].map(f => zwarty(f.toString())).join('\n')}\nvar slug=${slug.toString()};\nprzegladarka(${ILE_NARAZ});${MP.JS}})()`;
 
 // ---------- SEO ----------
 // Adres kanoniczny = /weekend/<woj>/ (jest w Google); tytuł mówi językiem wyszukiwania „co robić w weekend w …”, opis zaczyna się od kwoty i wymienia miasta
@@ -309,10 +324,10 @@ const utnij = d => d.length > 155 ? d.slice(0, 152).replace(/\s+\S*$/, '') + '�
 function seo(s, D, tydz) {
   const L = s ? D.karty.filter(k => k.woj === s) : D.karty, n = ileOfert(L), darmo = ileOfert(L.filter(k => k.rodzaj === 'darmo')), M = s ? SW.miastaWoj(s).m.slice(0, 4).join(', ') : '', wm = s ? ' w ' + wMiejscowniku(wojNazwa(s)) : '';
   const t = (tydz ? pytanie(s, true) : `Co robić w weekend${wm}? Tanio i za darmo`) + ' | Ile Naprawdę';
-  const ile = darmo ? `Za darmo: ${darmo} z ${n} ofert` : n ? `Od ${kwota(Math.min(...L.map(k => k.kw))).replace('\u00a0', ' ')}` : 'Za darmo albo do 20 zł';
+  const ile = darmo ? `Za darmo: ${darmo} z ${n} ofert` : L.some(k => typeof k.kw === 'number') ? `Od ${kwota(Math.min(...L.map(k => k.kw).filter(v => typeof v === 'number'))).replace('\u00a0', ' ')}` : 'Za darmo albo do 20 zł';
   const d = tydz ? `${ile} od poniedziałku do piątku${s ? `${wm} (${M})` : ' w 16 województwach'}: kręgle, kino, muzea, wydarzenia. Sprawdzone u organizatora.`
     : `${ile} na weekend i w tygodniu${s ? `${wm}: ${M}` : ' w 16 województwach'}. Baseny, muzea, kręgle, koncerty – sprawdzone u organizatora.`;
   return { t, d: utnij(d) };
 }
 
-module.exports = { ADRES, PROBA, NAZWA, dane, polacz, taSama, stale, polska, stronaWoj, stronaPolska, seo, JS, obrazek, pytanie, kiedyO, zakresyD, dniPas, weekendD, tydzienD, kolej, zdanieO, czescDni, wSkrypt };
+module.exports = { ADRES, PROBA, NAZWA, dane, polacz, taSama, stale, polska, stronaWoj, stronaPolska, seo, JS, obrazek, pytanie, kiedyO, kiedyB, zakresyD, dniPas, weekendD, tydzienD, kolej, zdanieO, czescDni, wSkrypt };

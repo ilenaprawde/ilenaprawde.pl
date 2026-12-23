@@ -178,7 +178,7 @@ const PRZYPADKI = [
 
 let zle = 0;
 // N399: przy włączonym „W okolicy” obie dawne zakładki to jedna strona /weekend/…
-if (require('./strony_weekend.js').OKOL()) PRZYPADKI.push(['w okolicy', '/weekend/', 1], ['co robić dziś białystok', '/weekend/podlaskie/', 2], ...PRZYPADKI.filter(x => /^\/w-tygodniu\//.test(x[1])).map(x => { x[1] = x[1].replace('/w-tygodniu/', '/weekend/'); return ['tanio ' + x[0], x[1], 3]; }));
+if (require('./strony_weekend.js').OKOL()) PRZYPADKI.push(['w okolicy', '/weekend/', 1], ['co robić dziś białystok', '/weekend/podlaskie/', 2], ['atrakcje dla rodzin', '/weekend/', 3], ...require('./strony_atrakcje.js').aktywne(window.ILE || (require('./dane.js'), window.ILE), new Date().toISOString().slice(0, 10)).filter(o => o.id === 'suntago-online-14-dni').map(() => ['suntago', '/weekend/mazowieckie/', 1]), ...PRZYPADKI.filter(x => /^\/w-tygodniu\//.test(x[1])).map(x => { x[1] = x[1].replace('/w-tygodniu/', '/weekend/'); return ['tanio ' + x[0], x[1], 3]; }));
 for (const [q, cel, n = 3] of PRZYPADKI) {
   const w = znajdz(I, q, 8).map(e => e.u);
   const ok = cel === 'brak' ? w.length === 0 : w.slice(0, n).includes(cel);
