@@ -59,11 +59,15 @@ if (JEST_O) { const A = mapaZ(OKA, '/okazje/'), O = lista(OKA, 'ok-woj'); S16.fo
   const kon = async (w, wys, o) => { const c = await b.newContext(Object.assign({ viewport: { width: w, height: wys }, isMobile: w < 500, hasTouch: w < 500, reducedMotion: 'reduce' }, o || {})); await c.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort()); return c; };
   const otworz = async (c, u) => { const p = await c.newPage(); p.on('pageerror', e => ok(false, u + ': błąd JS ' + e.message)); await p.goto(B + u); return p; };
   const mala = p => p.evaluate(() => { const d = document.querySelector('details.mp-z'); if (d) d.open = true; });
+  // czcionka systemowa: telefony (San Francisco, Roboto) i komputery mają „zachodniopomorskie” ≤ 10,5 × wysokość pisma; Linux w Actions zastępuje ją dużo szerszym DejaVu Sans (11,6) –
+  // tam nie oceniamy nakładania napisów i pierwszego ekranu (reszta sprawdzeń bez zmian). Lokalnie sprawdzone: Inter, Roboto, Liberation Sans (= Arial).
+  const szer = await (async () => { const c = await kon(375, 667), p = await otworz(c, '/w-tygodniu/'), x = await p.evaluate(() => { const k = document.createElement('canvas').getContext('2d'); k.font = '600 100px ' + getComputedStyle(document.body).getPropertyValue('--sans'); return k.measureText('zachodniopomorskie').width; }); await c.close(); return x > 1080; })();
+  if (szer) console.log('uwaga: bardzo szeroka czcionka systemu – bez oceny nakładania napisów i pierwszego ekranu');
   for (const w of [375, 320]) { const c = await kon(w, 667);
     for (const u of ['/weekend/', '/w-tygodniu/', '/w-tygodniu/podlaskie/', ...(JEST_O ? ['/okazje/'] : []), '/p/weekend/', '/p/weekend/podlaskie/']) { const p = await otworz(c, u), N = `${u} ${w} px: `;
       const m0 = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, dol: document.querySelector('.mp-s').getBoundingClientRect().bottom, m: (e => e && e.getBoundingClientRect().height)(document.querySelector('.mp-z summary')) }));
       ok(m0.sw <= w, N + 'bez przewijania w bok', m0.sw); if (m0.m) ok(m0.m >= 44, N + 'przycisk „Zmień województwo” ≥ 44 px', m0.m);
-      if (w === 375 && /^\/(weekend|w-tygodniu|okazje)\/$/.test(u)) ok(m0.dol <= 720, N + 'mapa (prawie) cała na pierwszym ekranie 667 px', m0.dol);
+      if (w === 375 && !szer && /^\/(weekend|w-tygodniu|okazje)\/$/.test(u)) ok(m0.dol <= 720, N + 'mapa (prawie) cała na pierwszym ekranie 667 px', m0.dol);
       await mala(p); const z = await p.evaluate(() => { const S = document.querySelector('.mp-s'); S.scrollIntoView({ block: 'center' }); const r = S.getBoundingClientRect(), k = r.width / S.viewBox.baseVal.width, zle = [];
         const T = [...S.querySelectorAll('.mp-t text')], A = [...S.querySelectorAll('a')];
         A.forEach((a, i) => { const x = r.left + T[i].getAttribute('x') * k, bb = T[i].getBoundingClientRect(), y = (bb.top + bb.bottom) / 2, q = a.getBoundingClientRect(); if (q.width < 43.5 || q.height < 43.5) zle.push(a.dataset.w + ' ' + Math.round(q.width) + '×' + Math.round(q.height));
@@ -71,7 +75,7 @@ if (JEST_O) { const A = mapaZ(OKA, '/okazje/'), O = lista(OKA, 'ok-woj'); S16.fo
           if (bb.left < 0 || bb.right > innerWidth) zle.push(a.dataset.w + ' napis poza ekranem'); });
         const px = T.map(t => parseFloat(getComputedStyle(t).fontSize) * k), nach = []; T.forEach((t, i) => T.slice(i + 1).forEach(t2 => { const a = t.getBoundingClientRect(), c = t2.getBoundingClientRect(); if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > 3 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 3) nach.push(t.textContent + '/' + t2.textContent); }));
         const P = document.querySelector('.mp-pl').getBoundingClientRect(); return { zle, px: Math.min(...px), nach, pl: P.height }; });
-      ok(!z.zle.length, N + 'palec trafia w każde województwo (44 px)', z.zle); ok(z.px >= 11, N + 'napisy na mapie ≥ 11 px', z.px); ok(!z.nach.length, N + 'napisy nie nachodzą na siebie', z.nach); ok(z.pl >= 44, N + '„Cała Polska” ≥ 44 px', z.pl); await p.close(); }
+      ok(!z.zle.length, N + 'palec trafia w każde województwo (44 px)', z.zle); ok(z.px >= 11, N + 'napisy na mapie ≥ 11 px', z.px); if (!szer) ok(!z.nach.length, N + 'napisy nie nachodzą na siebie', z.nach); ok(z.pl >= 44, N + '„Cała Polska” ≥ 44 px', z.pl); await p.close(); }
     await c.close(); }
   { // klik: znacznik ?z=, filtry z adresu, zapis dopiero po wyborze; lista działa tak samo
     const c = await kon(375, 667), p = await otworz(c, '/w-tygodniu/?z=grupa#rodzaj=darmo'), LS = () => p.evaluate(() => localStorage.getItem('ile_weekend_woj_v1'));
