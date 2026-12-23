@@ -35,7 +35,7 @@ if (A.OGRZ_POLA.gs.v === T.gs[0]) {
   if (B.OGRZ_POLA.gs.v !== T.gs[1]) zle(`gaz – opłaty stałe po 1.01: ${B.OGRZ_POLA.gs.v}`);
   if (pole(B, 'ogrzewanie', 'gs').v !== T.gs[1]) zle('ogrzewanie: pole gs po 1.01');
   if (!/82,70 zł\/mies\./.test(k(B, 'ogrzewanie').s) || !/stan na 01\.01\.2027/.test(k(B, 'ogrzewanie').s)) zle('ogrzewanie: opis źródeł po 1.01');
-  if (A.OGRZ_POLA.g.v !== B.OGRZ_POLA.g.v) zle('cena gazu za kWh zmieniła się – nie powinna (ustawa o cenie gazu 2027 nierozstrzygnięta)');
+  if (A.OGRZ_POLA.g.v !== B.OGRZ_POLA.g.v) zle('cena gazu za kWh zmieniła się – nie powinna (ustawa podpisana 22.12.2026 zostawia cenę z 2026 r.)');
   const og = (I) => I.licz(k(I, 'ogrzewanie'), {}).r.l.find((w) => /^Gaz/.test(w[0]));
   ok(`ogrzewanie domu gazem (150 m²): ${og(A)[1]} → ${og(B)[1]}`);
 } else ok('gaz: automat wpisał już inne opłaty stałe – TARYFY_2027 nie działa');
