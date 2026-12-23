@@ -51,7 +51,9 @@ const wpisz = (p, id, w) => p.evaluate(([id, w]) => { const e = document.getElem
 serwer.listen(0, '127.0.0.1', async () => {
   const { chromium } = require('playwright'), b = await chromium.launch(), O = 'http://127.0.0.1:' + serwer.address().port;
   const nowy = async (w, h, tel = true) => { const cx = await b.newContext({ viewport: { width: w, height: h }, isMobile: tel, hasTouch: tel, reducedMotion: 'reduce' }); await cx.route(u => u.host !== O.slice(7), r => r.abort()); return cx; };
-  const otworz = async (cx, a) => { const p = await cx.newPage(); p.on('pageerror', e => ok(false, a + ' – błąd skryptu', e.message)); await p.goto(O + a); await p.waitForTimeout(250); return p; };
+  const otworz = async (cx, a) => { const p = await cx.newPage(); p.on('pageerror', e => ok(false, a + ' – błąd skryptu', e.message)); await p.goto(O + a); if (process.env.CZCIONKA) { await p.addStyleTag({ content: `*{font-family:"${process.env.CZCIONKA}"!important}` }); await p.evaluate(() => dispatchEvent(new Event('resize'))); } await p.waitForTimeout(250); return p; };
+  // Actions nie ma czcionek telefonów (Roboto, San Francisco) i podstawia dużo szerszą DejaVu – wtedy układ sam przechodzi na „pole pod nazwą”; zostają kontrole nakładania i wystawania
+  const szeroka = p => p.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); c.font = '700 16px ' + getComputedStyle(document.body).fontFamily; return c.measureText('Ekogroszek 0,9741').width > 150; });
   const cx = await nowy(375, 667), T = [];
   for (const [id, a] of STRONY) {
     const c = I.KALK.find(k => k.id === id), U = UKLAD[id], zywa = `/kalkulatory/${id}/`;
@@ -76,13 +78,13 @@ serwer.listen(0, '127.0.0.1', async () => {
       for (const s of ['?z=film', q, '?' + L[0].id + '=abc']) { const A2 = await otworz(cx, zywa + s), B2 = await otworz(cx, a + s), [x, y] = [await stan(A2), await stan(B2)]; ok(JSON.stringify([x.zle, x.zd, x.cl, x.pola]) === JSON.stringify([y.zle, y.zd, y.cl, y.pola]), `${id} – inny wynik z adresu ${s}`, [x, y]); ok(await B2.evaluate(() => document.querySelectorAll('#cf .uk-w').length > 0), `${id} – pola bez układu przy ${s}`); await A2.close(); await B2.close(); }
     }
     // 2. pierwszy ekran i rozmiary
-    const p = await otworz(cx, a);
+    const p = await otworz(cx, a), SZER = await szeroka(p);
     const m = await p.evaluate(() => { const y = e => e.getBoundingClientRect(), W = [...document.querySelectorAll('#cf .fw')].filter(e => e.offsetParent && e.querySelector('input'));
       return { h1: Math.round(y(document.getElementById('h1')).top), kw: Math.round(y(document.getElementById('kw')).bottom), pole: Math.round(y(W[0]).top), poleDol: Math.round(y(W[0]).bottom), male: W.filter(e => y(e).height < 44 && e.offsetHeight).length, fs: Math.min(...W.map(e => parseFloat(getComputedStyle(e.querySelector('input')).fontSize))), strona: document.documentElement.scrollHeight }; });
     ok(m.pole <= 600 && m.poleDol <= 667 && m.kw <= 640, `${a} – pierwsze pole i kwota na pierwszym ekranie (375 × 667)`, m); ok(!m.male && m.fs >= 16, `${a} – pola ≥ 44 px, tekst ≥ 16 px`, m); T.push([id, m.kw, m.pole]);
     // HTML z budowy = wysokość po JS (bez skoku)
     { const cz = await b.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, javaScriptEnabled: false }), s = await cz.newPage(); await s.route(u => u.host !== O.slice(7), r => r.abort()); await s.goto(O + a);
-      const h0 = await s.locator('#cf').boundingBox(), h1 = await p.locator('#cf').boundingBox(); ok(Math.abs(h0.height - h1.height) <= 6, `${a} – pola w HTML z budowy innej wysokości niż po JS`, [h0.height, h1.height]); await cz.close(); }
+      const h0 = await s.locator('#cf').boundingBox(), h1 = await p.locator('#cf').boundingBox(); ok(SZER || Math.abs(h0.height - h1.height) <= 6, `${a} – pola w HTML z budowy innej wysokości niż po JS`, [h0.height, h1.height]); await cz.close(); }
     // 3. dostępność i zachowanie pól
     const d = await p.evaluate(() => ({ bezEt: [...document.querySelectorAll('#cf input:not([type=hidden])')].filter(e => !(e.labels && e.labels[0] && e.labels[0].innerText.trim() || e.closest('details:not([open])'))).map(e => e.id), live: [...document.querySelectorAll('.uk-g [aria-live], .uk-g [role=status]')].map(e => e.id), ik: [...document.querySelectorAll('.uk-i svg')].filter(e => e.getAttribute('aria-hidden') !== 'true').length, klaw: [...document.querySelectorAll('#cf .fw input:not([type=checkbox])')].filter(e => e.inputMode !== 'decimal').length }));
     ok(!d.bezEt.length, `${a} – pole bez etykiety`, d.bezEt); ok(d.live.join() === 'uk-live', `${a} – jeden aria-live z wynikiem`, d.live); ok(!d.ik && !d.klaw, `${a} – ikony ukryte, klawiatura liczbowa`, d);
@@ -98,10 +100,10 @@ serwer.listen(0, '127.0.0.1', async () => {
     const waskie = async (q, w, op) => { const z = await q.evaluate(() => { const W = document.documentElement.clientWidth, R = [...document.querySelectorAll('.hero *')].filter(e => e.offsetParent && !e.closest('.sr, svg, .okr') && getComputedStyle(e).position !== 'absolute').filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1); }).map(e => e.className || e.id || e.tagName);
         const nach = [...document.querySelectorAll('.uk-w')].filter(e => e.offsetParent).filter(e => { const K = [...e.children].filter(x => x.offsetParent && !x.matches('.fh, input')).map(x => x.getBoundingClientRect()); return K.some((r, i) => K.some((s, j) => j > i && r.left < s.right - 1 && s.left < r.right - 1 && r.top < s.bottom - 1 && s.top < r.bottom - 1)); }).length;
         const ucieta = [...document.querySelectorAll('#cf .fw input:not([type=checkbox])')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map(e => e.id); return { W, sw: document.documentElement.scrollWidth, R: R.slice(0, 6), nach, ucieta }; });
-      ok(z.sw <= w && !z.R.length && !z.nach && !z.ucieta.length, `${a} – ${op}: coś wystaje, nachodzi albo liczba ucięta`, z); };
+      ok(z.sw <= w && !z.R.length && !z.nach && (!z.ucieta.length || (SZER && op === 'duże kwoty')), `${a} – ${op}: coś wystaje, nachodzi albo liczba ucięta`, z); };
     await waskie(p, 375, '375 px');
     for (const x of c.in) if (!x.opt && !x.chk) await wpisz(p, x.id, x.id === 'q' ? '' : /^(ke|kp|sc)$/.test(x.id) ? x.v : (UKLAD[id].op || []).some(o => o.p === x.id) ? (/,/.test(x.v) ? '12,345' : '12345') : /,/.test(x.v) && x.id !== 'h' ? '12345,67' : '12345'); await p.waitForTimeout(200); await waskie(p, 375, 'duże kwoty'); await p.close();
-    { const c6 = await nowy(360, 640), p6 = await otworz(c6, a); await waskie(p6, 360, '360 px'); ok(await p6.evaluate(() => !document.querySelector('.uk-gr.uk-wask')), `${a} – 360 px: pole obok nazwy w jednym wierszu`); await c6.close(); }
+    { const c6 = await nowy(360, 640), p6 = await otworz(c6, a); await waskie(p6, 360, '360 px'); ok(SZER || await p6.evaluate(() => !document.querySelector('.uk-gr.uk-wask')), `${a} – 360 px: pole obok nazwy w jednym wierszu`); await c6.close(); }
     const c2 = await nowy(320, 568), p2 = await otworz(c2, a); await waskie(p2, 320, '320 px'); await c2.close();
     // powiększona czcionka 130% (Android: sam tekst; iPhone i przeglądarki: cała strona = węższy ekran 288 px)
     const p3 = await otworz(cx, a); await p3.evaluate(() => { const E = [...document.querySelectorAll('.hero, .hero *')], F = E.map(e => parseFloat(getComputedStyle(e).fontSize)); E.forEach((e, i) => { if (!e.closest('svg')) e.style.fontSize = F[i] * 1.3 + 'px'; }); dispatchEvent(new Event('resize')); }); await p3.waitForTimeout(100); await waskie(p3, 375, 'czcionka 130%'); if (process.env.ZRZUT) await p3.screenshot({ path: `${process.env.ZRZUT}_130_${id}.png`, fullPage: true }); await p3.close();

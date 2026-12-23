@@ -14,7 +14,7 @@
 .uk #cf{display:block;margin:0}
 .uk-gr{display:block;margin:0}
 .uk .uk-h{margin:12px 0 0;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;color:var(--tekst)}
-.uk-w.uk-w{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(118px,40%);align-items:center;column-gap:10px;row-gap:0;padding:8px 0;border-bottom:1px solid var(--linia)}
+.uk-w.uk-w{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(122px,41%);align-items:center;column-gap:10px;row-gap:0;padding:8px 0;border-bottom:1px solid var(--linia)}
 .uk-w[hidden]{display:none}
 .uk-gr>.uk-w:last-child{border-bottom:0}
 .uk-i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--akc-tlo);color:var(--akc)}
