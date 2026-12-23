@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-kolaz-wyklej-marzenia-8-stycznia@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T163000
+DTEND;TZID=Europe/Warsaw:20270108T180000
+SUMMARY:Lublin: warsztaty kolażu „Wyklej marzenia” za darmo
+LOCATION:Lublin
+DESCRIPTION:0 zł wstęp wolny. Razem z artystką układasz obrazek z wyc
+ inków. Biblioteka przy ul. Relaksowej 25. Warunki: Dla dorosłych. Zapy
+ taj o wolne miejsca: 81 311 01 12. Sprawdź u organizatora: https://mbp.
+ lublin.pl/component/djevents/details/2026-10-14/1204-festiwal-bozego-nar
+ odzenia-od-4-grudnia-1
+URL:https://mbp.lublin.pl/component/djevents/details/2026-10-14/1204-fest
+ iwal-bozego-narodzenia-od-4-grudnia-1
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lublin: warsztaty kolażu „Wyklej marzenia” za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

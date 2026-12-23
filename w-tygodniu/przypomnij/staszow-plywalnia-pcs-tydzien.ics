@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:staszow-plywalnia-pcs-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T150000
+DTEND;TZID=Europe/Warsaw:20270107T220000
+SUMMARY:Pływalnia w Staszowie – 14 zł za 70 minut
+LOCATION:Staszów
+DESCRIPTION:14 zł za osobę. Kryta pływalnia z jacuzzi przy ul. Oględo
+ wskiej 6. Warunki: W dni nauki szkolnej 8:00–15:00 pływalnia ogranicz
+ ona przez zajęcia szkolne – dlatego podajemy godziny od 15:00. Ulgowy
+  9 zł\, rodzinny 10 zł za osobę. Sprawdź u organizatora: https://pcs
+ -staszow.pl/cennik/
+URL:https://pcs-staszow.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia w Staszowie – 14 zł za 70 minut
+END:VALARM
+END:VEVENT
+END:VCALENDAR

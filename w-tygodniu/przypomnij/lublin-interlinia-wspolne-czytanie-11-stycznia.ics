@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-interlinia-wspolne-czytanie-11-stycznia@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270111T170000
+DTEND;TZID=Europe/Warsaw:20270111T200000
+SUMMARY:Lublin: wieczór wspólnego czytania za darmo
+LOCATION:Lublin
+DESCRIPTION:0 zł wstęp wolny. Siadasz z książką wśród innych i czy
+ tasz w ciszy. W przerwie rozmowa przy herbacie i ciastkach. Warunki: Od 
+ 13 lat\, bez zapisów. Weź swoją książkę. Sprawdź u organizatora: 
+ https://warsztatykultury.pl/pl/wydarzenia/interlinia-styczen-2027/
+URL:https://warsztatykultury.pl/pl/wydarzenia/interlinia-styczen-2027/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lublin: wieczór wspólnego czytania za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

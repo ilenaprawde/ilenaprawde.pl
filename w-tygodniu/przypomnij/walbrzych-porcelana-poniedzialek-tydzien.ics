@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:walbrzych-porcelana-poniedzialek-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270111T120000
+DTEND;TZID=Europe/Warsaw:20270111T160000
+SUMMARY:Muzeum Porcelany w Wałbrzychu – w poniedziałek za darmo
+LOCATION:Wałbrzych
+DESCRIPTION:0 zł wstęp wolny. Zwiedzanie trwa około 50 minut. Wejścia
+  co 30 minut w grupach do 20 osób. Warunki: Audioprzewodnik 10 zł. Ost
+ atnie wejście godzinę przed zamknięciem. Sprawdź u organizatora: htt
+ ps://muzeum.walbrzych.pl/cennik-biletow/
+URL:https://muzeum.walbrzych.pl/cennik-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Porcelany w Wałbrzychu – w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

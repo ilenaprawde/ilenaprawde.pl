@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-motoeksperymentarium-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T150000
+SUMMARY:Motoeksperymentarium w Szczecinie – we wtorek za darmo
+LOCATION:Szczecin
+DESCRIPTION:0 zł wstęp wolny. 15 interaktywnych stanowisk o budowie aut
+  i przepisach ruchu\, z makietą mikrosamochodu Smyk. Warunki: Wejścia 
+ o pełnych godzinach\, zwiedzanie do 50 minut. Dla dzieci od 7 lat. Spra
+ wdź u organizatora: https://muzeumtechniki.eu/motoeksperymentarium/
+URL:https://muzeumtechniki.eu/motoeksperymentarium/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Motoeksperymentarium w Szczecinie – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

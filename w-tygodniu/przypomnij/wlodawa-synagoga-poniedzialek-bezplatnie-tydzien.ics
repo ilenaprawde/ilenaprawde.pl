@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wlodawa-synagoga-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T090000
+DTEND;TZID=Europe/Warsaw:20261228T150000
+SUMMARY:Wielka Synagoga we Włodawie – w poniedziałek za darmo
+LOCATION:Włodawa
+DESCRIPTION:0 zł wstęp wolny. XVIII-wieczna synagoga\, jeden z najcenni
+ ejszych zabytków żydowskich w Polsce. Warunki: Za darmo wystawy w Wiel
+ kiej Synagodze\; pozostałe wystawy 10 zł (ulgowy 7 zł). Sprawdź u or
+ ganizatora: https://muzeumwlodawa.eu/cennik
+URL:https://muzeumwlodawa.eu/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wielka Synagoga we Włodawie – w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

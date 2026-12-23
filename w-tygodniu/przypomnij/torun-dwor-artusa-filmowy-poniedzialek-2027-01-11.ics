@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:torun-dwor-artusa-filmowy-poniedzialek-2027-01-11@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270111T163000
+DTEND;TZID=Europe/Warsaw:20270111T183000
+SUMMARY:Dwór Artusa w Toruniu: film w poniedziałek za darmo
+LOCATION:Toruń
+DESCRIPTION:0 zł wstęp wolny. Tytuł filmu poznasz dopiero na sali. Prz
+ ed seansem jest krótkie wprowadzenie. Warunki: Film od 16 lat\, z polsk
+ imi napisami. Liczba miejsc ograniczona\, bez rezerwacji. Sprawdź u org
+ anizatora: https://artus.torun.pl/events/filmowe-poniedzialki-styczen-20
+ 27-seans-1/
+URL:https://artus.torun.pl/events/filmowe-poniedzialki-styczen-2027-seans
+ -1/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dwór Artusa w Toruniu: film w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

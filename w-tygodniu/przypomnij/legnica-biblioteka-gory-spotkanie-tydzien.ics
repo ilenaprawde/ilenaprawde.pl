@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:legnica-biblioteka-gory-spotkanie-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270111T163000
+DTEND;TZID=Europe/Warsaw:20270111T183000
+SUMMARY:Legnica: spotkanie o górach z Rafałem Plantosem za darmo
+LOCATION:Legnica
+DESCRIPTION:0 zł wstęp wolny. Autor książki o górach\, przewodnik i 
+ podróżnik spotka się z czytelnikami. Warunki: Zapisy pod numerem 76 7
+ 22 60 12. Sprawdź u organizatora: https://biblioteka.legnica.eu/a\,286\
+ ,kalendarz-imprez
+URL:https://biblioteka.legnica.eu/a,286,kalendarz-imprez
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Legnica: spotkanie o górach z Rafałem Plantosem za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

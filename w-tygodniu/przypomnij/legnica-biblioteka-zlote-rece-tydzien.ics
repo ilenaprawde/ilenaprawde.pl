@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:legnica-biblioteka-zlote-rece-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270111T150000
+DTEND;TZID=Europe/Warsaw:20270111T170000
+SUMMARY:Legnica: robótki ręczne w bibliotece za darmo
+LOCATION:Legnica
+DESCRIPTION:0 zł wstęp wolny. Szydełko\, druty\, haft i biżuteria. Uc
+ zestniczki dzielą się pomysłami i doświadczeniem. Warunki: brak Spra
+ wdź u organizatora: https://biblioteka.legnica.eu/a\,286\,kalendarz-imp
+ rez
+URL:https://biblioteka.legnica.eu/a,286,kalendarz-imprez
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Legnica: robótki ręczne w bibliotece za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR
