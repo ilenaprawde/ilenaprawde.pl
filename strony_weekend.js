@@ -251,6 +251,7 @@ function zakladki(akt, baza) {   // N375: trzecia zakładka „W tygodniu” (be
   return `<nav class="we-tab" aria-label="Okazje">${z.map(([id, u, n]) => `<a href="${baza}${u}"${akt === id ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
 }
 
+const MP = require('./mapa_polski.js');   // N398: mapa Polski
 // N391: liczba ofert = karty widoczne na liście (sieć w kilku miastach liczy się raz) – ta sama w „Województwo”, zdaniu pod tytułem i „Wszystkie (N)”
 const ileOfert = L => L.length - sieci(L).siec2.size;
 const odmOf = n => n === 1 ? 'oferta' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'oferty' : 'ofert';
@@ -259,6 +260,13 @@ function wyborWoj(D, baza, akt, esc, sc) {
   const ile = L => D.weekend || D.okres || L.length ? ` (${ileOfert(L)})` : '';
   return `<div class="we-wf"><label for="we-woj">Województwo</label><select id="we-woj" data-baza="${baza}" data-sc="${sc || '/weekend/'}"><option value="${POLSKA}"${akt ? '' : ' selected'}>Cała Polska${ile(D.karty)}</option>${WOJ.map(([n, s]) => `<option value="${s}"${s === akt ? ' selected' : ''}>${esc(n)}${ile(D.karty.filter(k => k.woj === s))}</option>`).join('')}</select></div>`;
 }
+
+// N398: mapa – te same liczby co lista „Województwo” (ileOfert tych samych kart); na stronie ogólnopolskiej duża, na stronie województwa zwinięta (mała mapka + „Zmień województwo”)
+function mapaDane(D, baza, akt, esc, sc) {
+  const c = {}; WOJ.forEach(([, s]) => { c[s] = ileOfert(D.karty.filter(k => k.woj === s)); });
+  return { akt, esc, href: s => baza + (sc || '/weekend/') + s + '/', polska: baza + (sc || '/weekend/'), ile: s => c[s], czyt: s => c[s] ? `${c[s]} ${odmOf(c[s])}` : 'oferty wkrótce' };
+}
+const mapaPL = (...a) => MP.mapa(mapaDane(...a)), mapaWoj = (...a) => MP.zwinieta(mapaDane(...a), wyborWoj(...a));
 
 const NOTA = 'Propozycje wybieramy sami, bez prowizji. Cenę, dzień i godziny sprawdzamy na stronie organizatora. Rodzina 2+2 = dwoje dorosłych i dzieci w wieku 7 i 10 lat, ulgi z cennika. ' + NIEDROGIE + ' Województwo to nie odległość – sprawdź dojazd. Przed wyjściem zajrzyj na stronę organizatora.';
 
@@ -386,7 +394,7 @@ function stronaWoj(s, D0, h0) {
 <h1>${sw ? `Co taniej ${esc(okresW(D.weekend))} w ${esc(wMiejscowniku(n))}?` : `Co taniej w ten weekend w ${esc(wMiejscowniku(n))}?`}</h1>
 ${L.length ? glowaDla(`${sw ? esc(zakresWeekendu(D.weekend)) : `Weekend ${esc(zakresWeekendu(D.weekend))}`}: ${ile} ${odmOf(ile)}.`, L)
     : `<p class="pyt we-d">${D.weekend ? `${esc(DUZE(sw ? okresW(D.weekend) : 'na weekend ' + zakresWeekendu(D.weekend)))} nie mamy jeszcze ofert w ${esc(wMiejscowniku(n))}. ` : ''}${zapHtml(s, D0, esc)}</p>${linkTydzien(s, h)}`}
-<div class="we-sel">${wyborWoj(W, h.baza, s, esc)}${wyborMiasta(L, esc, s)}</div>${filtrDni(L, sw ? 'swieta' : 'weekend')}${filtry(L)}${INFO}</section>
+<div class="we-sel">${mapaWoj(W, h.baza, s, esc)}${wyborMiasta(L, esc, s)}</div>${filtrDni(L, sw ? 'swieta' : 'weekend')}${filtry(L)}${INFO}</section>
 ${wyroznione(s, D, h)}${L.length ? `<div id="we-lista">${listaKart(L, h)}</div>
 ${PUSTO}
 <section class="card" id="we-past" hidden><p class="pyt">${sw ? 'Te oferty już minęły.' : 'Ten weekend już minął.'} ${zapHtml(s, D0, esc)}</p>${linkTydzien(s, h)}</section>` : ''}
@@ -421,8 +429,8 @@ function stronaWybor(D, h) {
   const okres = w ? `${swieta ? '' : 'Weekend '}${esc(zakresWeekendu(w))}: ` : '';
   return `<section class="card rk-glowa">${h.okruszki}${zakladki('weekend', h.baza)}
 <h1>${swieta ? `Co taniej ${esc(okresW(w))}?` : wF && L.length ? 'Co taniej w weekend i w ferie?' : 'Co taniej w ten weekend?'}</h1>
-${L.length ? glowaDla(`${okres}${ile} ${odmOf(ile)}.`, L) : `<p class="pyt we-d">${zapHtml('', D, esc)}</p>${linkTydzien('', h)}`}
-<div class="we-sel">${wyborWoj(Object.assign({}, D, { karty: L }), h.baza, '', esc)}${wyborMiastaPL(L, esc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${filtrDni(L, P ? P.tryb : 'weekend')}${filtry(L)}${INFO}</section>
+${L.length ? '' : `<p class="pyt we-d">${zapHtml('', D, esc)}</p>`}<div class="mp-uk">${mapaPL({ karty: L }, h.baza, '', esc)}<div>${L.length ? glowaDla(`${okres}${ile} ${odmOf(ile)}.`, L) : linkTydzien('', h)}
+<div class="we-sel">${wyborWoj(Object.assign({}, D, { karty: L }), h.baza, '', esc)}${wyborMiastaPL(L, esc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${filtrDni(L, P ? P.tryb : 'weekend')}${filtry(L)}${INFO}</div></div></section>
 ${wyroznione('', D, h)}${P ? `<div id="we-lista">${P.html}</div>
 ${PUSTO}
 <section class="card" id="we-past" hidden><p class="pyt">Te oferty już minęły. ${zapHtml('', D, esc)}</p>${linkTydzien('', h)}</section>
@@ -440,7 +448,9 @@ function przegladarka(NAR) {
   all('[data-plan]').forEach(function (e) { try { e.textContent = zapowiedz(JSON.parse(e.dataset.plan), dz, gd); } catch (x) {} });
   var s = g('we-woj'), SC = s && s.dataset.sc || '/weekend/', PL = window.ILE_KARTY, RN = { darmo: 'darmo', taniej: 'promocje', niedroga: 'niedrogie' };
   var fv = '', fd = '', dS = {}, auto = false, pin = '', lim = NAR, odk = {}, plik = null, tura = 0;
-  if (s) s.addEventListener('change', function () { if (!s.value) return; try { localStorage.setItem(K, s.value); } catch (e) {} location.href = (s.dataset.baza || '') + SC + (s.value === 'polska' ? '' : s.value + '/') + hasz(true); });
+  function cel(v) { try { localStorage.setItem(K, v); } catch (e) {} var q = /[?&](z=[a-z]{2,12})(&|$)/i.exec(location.search); return (s && s.dataset.baza || '') + SC + (v === 'polska' ? '' : v + '/') + (q ? '?' + q[1] : '') + hasz(true); }   // N398: znacznik ?z= i filtry zostają
+  if (s) s.addEventListener('change', function () { if (s.value) location.href = cel(s.value); });
+  all('.mp a').forEach(function (a) { a.addEventListener('click', function () { a.setAttribute('href', cel(a.dataset.w)); }); });
   var z = g('we-zap'); if (z) { var w = ''; try { w = localStorage.getItem(K) || ''; } catch (e) {}
     var o0 = s && w !== 'polska' && [].filter.call(s.options, function (x) { return x.value === w; })[0];
     if (o0) { var a0 = document.createElement('a'); a0.href = (s.dataset.baza || '') + SC + w + '/'; a0.textContent = 'Twoje województwo: ' + o0.textContent + ' →'; z.textContent = ''; z.appendChild(a0); z.hidden = false; } }
@@ -524,7 +534,7 @@ function przegladarka(NAR) {
         .catch(function () { ms.textContent = 'Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.'; ms.className = 'pmsg zle'; bt.disabled = false; }); }); }
 }
 const zwarty = t => t.replace(/\n\s+/g, '\n');   // bez wcięć – mniej bajtów na każdej stronie
-const JS = `(function(){${[przeplot, uloz, zapowiedz, przegladarka].map(f => zwarty(f.toString())).join('\n')}\nvar slug=${slug.toString()};\nprzegladarka(${ILE_NARAZ})})()`;
+const JS = `(function(){${[przeplot, uloz, zapowiedz, przegladarka].map(f => zwarty(f.toString())).join('\n')}\nvar slug=${slug.toString()};\nprzegladarka(${ILE_NARAZ});${MP.JS}})()`;
 // N391: JSON w <script>
 const wSkrypt = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
@@ -583,4 +593,4 @@ if (require.main === module) {
   process.exit(bl.length ? 1 : 0);
 }
 
-module.exports = { widok, wszystkieKarty, wczytajFerie, terminFerii, zakresFerii, miastaZwin, filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, DLA, KATEG, NIEDROGIE, POLSKA, zDziecmi, zeZnajomymi, ileOfert, odmOf, wyborDla, wyborMiastaPL, glowaDla, bazowa, uloz, grupaK, polska, polskaDane, planWydan, zapowiedz, zapHtml, okresW, okresNazwa, slug, miejscowosci, przeplot, wSkrypt, PUSTO, INFO, linijkaFerii, ILE_NARAZ, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };
+module.exports = { widok, wszystkieKarty, wczytajFerie, terminFerii, zakresFerii, miastaZwin, mapaPL, mapaWoj, filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, DLA, KATEG, NIEDROGIE, POLSKA, zDziecmi, zeZnajomymi, ileOfert, odmOf, wyborDla, wyborMiastaPL, glowaDla, bazowa, uloz, grupaK, polska, polskaDane, planWydan, zapowiedz, zapHtml, okresW, okresNazwa, slug, miejscowosci, przeplot, wSkrypt, PUSTO, INFO, linijkaFerii, ILE_NARAZ, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };

@@ -1627,3 +1627,39 @@ mark,.tresc mark{background:linear-gradient(transparent 68%,#FFE04A 68%);color:i
 
 /* ---------- N394: notatka przy kalkulatorach leków (NOTA_LEKI w strony_info.js) ---------- */
 .nota-l{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;font-size:14px;line-height:1.45;color:var(--mut)}.nota-l svg{flex:none;width:18px;height:18px;margin-top:1px}
+/* =====================================================================================================================
+   N398 (decyzja właściciela 23.12.2026): mapa Polski – wybór województwa na /weekend/, /w-tygodniu/, /okazje/ (mapa_polski.js).
+   Kremowy papier jak paragon; wszystkie województwa w jednym kolorze; stan = kolor + gruby obrys (nie sam kolor).
+   ===================================================================================================================== */
+.mp{position:relative;margin:4px -12px 0;max-width:460px}
+.mp-s{display:block;width:100%;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mp-s a{fill:#FFF3CC;stroke:#A08A55;stroke-width:1;stroke-linejoin:round;cursor:pointer;outline:none;transition:fill .15s}
+.mp-s circle{fill:transparent;stroke:none}
+.mp-s a:active{fill:#FFE04A}
+.mp-s a[aria-current]{fill:#DDD3FB}
+.mp-ob{fill:none;stroke:var(--akc);stroke-width:2.6;stroke-linejoin:round;pointer-events:none}
+.mp-ob.mp-tu{stroke:var(--tekst);stroke-width:3}
+.mp-t{pointer-events:none;-webkit-user-select:none;user-select:none}
+.mp-t text{font:600 12.4px/1 var(--sans);letter-spacing:-.3px;text-anchor:middle;fill:var(--tekst);stroke:#FFF9E6;stroke-width:2.4;stroke-linejoin:round;paint-order:stroke}
+.mp-t .mp-n{font-size:15px;font-weight:800;letter-spacing:0}
+.cta.mp-pl{position:absolute;left:12px;bottom:0;margin:0}
+.cta.mp-pl[aria-current]{--bt:var(--akc-tlo)}
+.mp-h{margin:0 0 2px;font-size:14px}
+.mp-z>summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-weight:600;font-size:16px;color:var(--akc);list-style:none}
+.mp-z>summary::-webkit-details-marker{display:none}
+.mp-z>summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none}
+.mp-z[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.mp-z>summary:focus-visible{outline:3px solid var(--akc);outline-offset:2px;border-radius:8px}
+.mp-m{width:48px;height:45px;flex:none;fill:#FFF3CC;stroke:#A08A55;stroke-width:5}
+.mp-ma{fill:var(--akc);stroke:var(--akc)}
+.we-sel>.mp-z{flex:1 1 150px;min-width:0;align-self:flex-end}.we-sel>.mp-z>summary{font-size:15px;line-height:1.2;gap:8px}
+.we-sel>.mp-z[open]{flex:1 0 100%;grid-column:1/-1}.we-sel>.mp-z .mp{margin-bottom:8px}
+.okpage .mp-uk .ok-nota{margin-top:12px}
+.mp-z small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.ok-mp>summary{color:var(--tekst)}.ok-mp[open]>summary .mp-m,.ok-mp[open]>summary small{display:none}
+.ok-mp[hidden]{display:none}
+@media(hover:hover){.mp-s a:hover{fill:#FFE98A}.mp-s a[aria-current]:hover{fill:#DDD3FB}}
+@media(max-width:359px){.mp-t text{font-size:13.7px;letter-spacing:-.5px}.mp{padding-bottom:22px}.mp-m{width:36px;height:34px}.we-sel>.mp-z>summary{font-size:14px;gap:5px}.we-sel>.mp-z>summary::after{display:none}.rk-glowa .we-sel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:760px){.mp-uk{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:8px 40px;align-items:start}.mp{margin:0}.mp-t text{font-size:10.5px}.mp-t .mp-n{font-size:13px}.cta.mp-pl{left:0}}
+@media(prefers-reduced-motion:reduce){.mp-s a{transition:none}}
+@media(forced-colors:active){.mp-s a{fill:Canvas;stroke:CanvasText}.mp-t text{fill:CanvasText;stroke:Canvas}.mp-ob{stroke:Highlight}}

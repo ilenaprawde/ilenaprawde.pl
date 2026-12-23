@@ -143,7 +143,7 @@ const zp = (s, d, g, w) => SW.zapowiedz(SW.planWydan(s, { dzis: w || d, wydania:
     ok((C[adr].match(/<li class="we-k"/g) || []).length === 12 && s.id.length === 12 && pobr === 0, N('12 kart w HTML, nic nie dociąga na wejściu'), [s.id.length, pobr]);
     ok(s.woj === 'Cała Polska (39)' && s.wybr === 'polska' && s.suma[0] === 19 && s.suma[1] + s.suma[2] + s.suma[3] === 19 && !s.zap, N('pierwsza pozycja z liczbą (sieć raz), suma kategorii'), s);
     ok(new Set(s.m.slice(0, 9)).size === 9 && /, (podlaskie|mazowieckie|malopolskie|małopolskie|śląskie|pomorskie|łódzkie|lubelskie|opolskie|wielkopolskie|dolnośląskie) · /.test(s.gdzie[0]), N('karty z różnych województw, na karcie miasto i województwo'), s.gdzie);
-    ok(s.sw <= 375 && s.y < 480, N('niskie filtry, bez przewijania w bok'), [s.y, s.sw]);
+    ok(s.sw <= 375 && s.y < 700, N('N398: mapa u góry, pierwsza karta < 700 px, bez przewijania w bok'), [s.y, s.sw]);
     ok(s.opc.includes('Białystok (3)') && !s.opc.some(o => /Supraśl/.test(o)), N('tylko większe miasta'), s.opc);
     await p.click('#we-wiec button'); s = await st(); ok(s.id.length === 19 && pobr === 1 && !s.wiec, N('„Pokaż więcej” dociąga resztę jednym plikiem'), [s.id.length, pobr]);
     await p.click('#we-dni button'); await p.click('#we-f [data-f=niedroga]'); s = await st(); ok(s.id.length === 10 && s.r.every(x => x === 'niedroga') && s.suma[0] === 39 && pobr === 1, N('wszystkie dni + Niedrogie'), s.suma);
@@ -156,7 +156,7 @@ const zp = (s, d, g, w) => SW.zapowiedz(SW.planWydan(s, { dzis: w || d, wydania:
     awaria = false; await p.click('#we-wiec button'); s = await st(); ok(s.id.length === 19 && !s.inf, N('ponowienie po błędzie'), [s.id.length, s.inf]);
     await p.click('#we-f [data-f=darmo]'); await p.selectOption('#we-woj', 'podlaskie'); await p.waitForURL('**' + adr + 'podlaskie/#rodzaj=darmo'); ok(await p.evaluate(() => localStorage.getItem('ile_weekend_woj_v1')) === 'podlaskie', N('wybór województwa zapamiętany, kategoria przechodzi'));
     await p.goto('https://proba.test' + adr); s = await st(); ok(/^Twoje województwo: podlaskie/.test(s.zap), N('link do zapamiętanego województwa'), s.zap);
-    await p.goto('https://proba.test' + adr + 'podlaskie/'); await p.selectOption('#we-woj', 'polska'); await p.waitForURL('https://proba.test' + adr); s = await st(); ok(s.ls === 'polska' && !s.zap, N('„Cała Polska” też się zapamiętuje'), s);
+    await p.goto('https://proba.test' + adr + 'podlaskie/'); await p.click('.mp-z summary'); await p.selectOption('#we-woj', 'polska'); await p.waitForURL('https://proba.test' + adr); s = await st(); ok(s.ls === 'polska' && !s.zap, N('„Cała Polska” też się zapamiętuje'), s);
     await p.evaluate(() => localStorage.clear()); await p.close();
   }
   await b.close();

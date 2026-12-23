@@ -60,7 +60,7 @@ function stronaWoj(s, D, h0) {
   return `<section class="card rk-glowa">${h.okruszki}${SW.zakladki('tydzien', h.baza)}
 <h1>Co taniej w tygodniu w ${esc(wMiejscowniku(n))}?</h1>
 ${L.length ? SW.glowaDla(`${ile} ${SW.odmOf(ile)}, pon.–pt.`, L) : pustoHtml(s, h)}
-${przerwaHtml(D, s, h)}<div class="we-sel">${SW.wyborWoj(D, h.baza, s, esc, SC + '/')}${SW.wyborMiasta(L, esc, s)}</div>${SW.filtrDni(L, 'tydzien')}${SW.filtry(L)}${SW.INFO}</section>
+${przerwaHtml(D, s, h)}<div class="we-sel">${SW.mapaWoj(D, h.baza, s, esc, SC + '/')}${SW.wyborMiasta(L, esc, s)}</div>${SW.filtrDni(L, 'tydzien')}${SW.filtry(L)}${SW.INFO}</section>
 ${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista">${SW.listaKart(L, h)}</div>
 ${SW.PUSTO}
 ${MINELY}` : ''}
@@ -74,8 +74,8 @@ function stronaWybor(D, h) {
   const { esc, ikona } = h, L = D.karty, ile = SW.ileOfert(L);
   return `<section class="card rk-glowa">${h.okruszki}${SW.zakladki('tydzien', h.baza)}
 <h1>Co taniej w tygodniu?</h1>
-${L.length ? SW.glowaDla(`${ile} ${SW.odmOf(ile)}, pon.–pt.`, L) : pustoHtml('', h)}
-${przerwaHtml(D, '', h)}<div class="we-sel">${SW.wyborWoj(D, h.baza, '', esc, SC + '/')}${SW.wyborMiastaPL(L, esc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${SW.filtrDni(L, 'tydzien')}${SW.filtry(L)}${SW.INFO}</section>
+${L.length ? '' : pustoHtml('', h)}<div class="mp-uk">${SW.mapaPL(D, h.baza, '', esc, SC + '/')}<div>${L.length ? SW.glowaDla(`${ile} ${SW.odmOf(ile)}, pon.–pt.`, L) : ''}
+${przerwaHtml(D, '', h)}<div class="we-sel">${SW.wyborWoj(D, h.baza, '', esc, SC + '/')}${SW.wyborMiastaPL(L, esc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${SW.filtrDni(L, 'tydzien')}${SW.filtry(L)}${SW.INFO}</div></div></section>
 ${SW.wyroznione('', D, h)}${h.pl ? `<div id="we-lista">${h.pl.html}</div>
 ${SW.PUSTO}
 ${MINELY}
