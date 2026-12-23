@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:opole-muzeum-wyklad-seniorzy-tydzien@ilenaprawde.pl
-DTSTAMP:20261223T050000Z
+DTSTAMP:20261224T050000Z
 DTSTART;TZID=Europe/Warsaw:20270107T100000
 DTEND;TZID=Europe/Warsaw:20270107T120000
 SUMMARY:Muzeum w Opolu: wykład o malarstwie dla seniorów za darmo

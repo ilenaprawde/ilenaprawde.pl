@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kedzierzyn-kino-tania-sroda-tydzien@ilenaprawde.pl
-DTSTAMP:20261223T050000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
 SUMMARY:Kino Chemik i Twierdza: Tania Środa – 16 zł
 LOCATION:Kędzierzyn-Koźle
 DESCRIPTION:16 zł za osobę. Dwa miejskie kina. W środę każdy ogląda

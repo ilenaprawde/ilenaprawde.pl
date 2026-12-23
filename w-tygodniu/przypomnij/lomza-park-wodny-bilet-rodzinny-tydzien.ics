@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lomza-park-wodny-bilet-rodzinny-tydzien@ilenaprawde.pl
-DTSTAMP:20261223T050000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
 SUMMARY:Park Wodny w Łomży – rodzina 60 zł za godzinę
 LOCATION:Łomża
 DESCRIPTION:60 zł rodzina 2+2. Miejski park wodny. W tygodniu bilet rodz

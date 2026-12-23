@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-kino-wisla-senior-tydzien@ilenaprawde.pl
-DTSTAMP:20261223T050000Z
+DTSTAMP:20261224T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T120000
 DTEND;TZID=Europe/Warsaw:20261229T140000
 SUMMARY:Kino Wisła: seans dla seniorów we wtorek o 12:00 – 15 zł

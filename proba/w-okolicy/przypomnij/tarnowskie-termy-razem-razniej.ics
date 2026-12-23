@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:tarnowskie-termy-razem-razniej@ilenaprawde.pl
-DTSTAMP:20261223T050000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
 SUMMARY:Tarnowskie Termy (Tarnowo Podgórne): 3 osoby 2 h za 117 zł
 LOCATION:Tarnowo Podgórne
 DESCRIPTION:136 zł rodzina 2+2 zamiast 190 zł. Dla kogo: rodziny 2+2. W

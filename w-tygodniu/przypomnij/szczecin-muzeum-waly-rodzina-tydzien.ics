@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:szczecin-muzeum-waly-rodzina-tydzien@ilenaprawde.pl
-DTSTAMP:20261223T050000Z
+DTSTAMP:20261224T050000Z
 DTSTART;TZID=Europe/Warsaw:20261230T100000
 DTEND;TZID=Europe/Warsaw:20261230T180000
 SUMMARY:Muzeum na Wałach Chrobrego w Szczecinie – rodzina 48 zł

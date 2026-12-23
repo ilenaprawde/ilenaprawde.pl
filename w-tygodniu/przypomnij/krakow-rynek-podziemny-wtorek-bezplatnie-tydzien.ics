@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-rynek-podziemny-wtorek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261223T050000Z
+DTSTAMP:20261224T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T100000
 DTEND;TZID=Europe/Warsaw:20261229T150000
 SUMMARY:Rynek Podziemny – we wtorek za darmo

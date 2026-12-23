@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-zamek-sroda-tydzien@ilenaprawde.pl
-DTSTAMP:20261223T050000Z
-DTSTART;TZID=Europe/Warsaw:20261223T100000
-DTEND;TZID=Europe/Warsaw:20261223T170000
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T170000
 SUMMARY:Zamek Królewski w Warszawie – w środę za darmo
 LOCATION:Warszawa
 DESCRIPTION:0 zł wstęp wolny. Apartamenty Królewskie i galeria Lanckor

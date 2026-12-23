@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:mkbowling-szczecin-hit-2-fit-tani-poniedzialek-tydzien@ilenaprawde.pl
-DTSTAMP:20261223T050000Z
+DTSTAMP:20261224T050000Z
 DTSTART;TZID=Europe/Warsaw:20270111T150000
 DTEND;TZID=Europe/Warsaw:20270111T220000
 SUMMARY:MK Bowling Szczecin Hit2Fit: Tani Poniedziałek na kręglach

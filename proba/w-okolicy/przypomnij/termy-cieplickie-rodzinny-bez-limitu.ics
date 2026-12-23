@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:termy-cieplickie-rodzinny-bez-limitu@ilenaprawde.pl
-DTSTAMP:20261223T050000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
 SUMMARY:Termy Cieplickie (Jelenia Góra): 2+2 bez limitu za 219 zł
 LOCATION:Jelenia Góra
 DESCRIPTION:219 zł rodzina 2+2 zamiast 272 zł. Dla kogo: rodziny z dzie

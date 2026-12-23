@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gdynia-lodowisko-dni-powszednie-tydzien@ilenaprawde.pl
-DTSTAMP:20261223T050000Z
+DTSTAMP:20261224T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T080000
 DTEND;TZID=Europe/Warsaw:20261228T210000
 SUMMARY:Gdyńskie lodowisko – 16 zł\, uczniowie 10 zł
