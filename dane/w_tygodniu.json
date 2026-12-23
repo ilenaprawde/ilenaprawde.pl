@@ -462,6 +462,74 @@
   },
   {
    "dla": "wszyscy",
+   "sek": 0,
+   "id": "legnica-biblioteka-gory-spotkanie-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Legnica",
+   "t": "Legnica: spotkanie o górach z Rafałem Plantosem za darmo",
+   "org": "Legnicka Biblioteka Publiczna",
+   "url": "https://biblioteka.legnica.eu/a,286,kalendarz-imprez",
+   "kat": "biblioteka",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "16:30",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "kalendarz imprez biblioteki: wstęp bezpłatny",
+   "war": "Zapisy pod numerem 76 722 60 12.",
+   "rez": "zapisy: 76 722 60 12",
+   "dzieci": false,
+   "opis": "Autor książki o górach, przewodnik i podróżnik spotka się z czytelnikami.",
+   "zrd": "2026-12-23",
+   "stala": false,
+   "adres": "ul. Pomorska 56, Legnica"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 0,
+   "id": "legnica-biblioteka-zlote-rece-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Legnica",
+   "t": "Legnica: robótki ręczne w bibliotece za darmo",
+   "org": "Legnicka Biblioteka Publiczna",
+   "url": "https://biblioteka.legnica.eu/a,286,kalendarz-imprez",
+   "kat": "biblioteka",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "15:00",
+     "do": "17:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "kalendarz imprez biblioteki: wstęp bezpłatny",
+   "war": "brak",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Szydełko, druty, haft i biżuteria. Uczestniczki dzielą się pomysłami i doświadczeniem.",
+   "zrd": "2026-12-23",
+   "stala": false,
+   "adres": "ul. Piastowska 22, Legnica"
+  },
+  {
+   "dla": "wszyscy",
    "sek": 2,
    "zw": 25,
    "proc": 28,
@@ -1604,6 +1672,43 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "walbrzych-porcelana-poniedzialek-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Wałbrzych",
+   "t": "Muzeum Porcelany w Wałbrzychu – w poniedziałek za darmo",
+   "org": "Muzeum Porcelany w Wałbrzychu",
+   "url": "https://muzeum.walbrzych.pl/cennik-biletow/",
+   "kat": "muzeum",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "12:00",
+     "do": "16:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "cennik muzeum: w poniedziałki wstęp bezpłatny; zwykły bilet normalny 35 zł",
+   "war": "Audioprzewodnik 10 zł. Ostatnie wejście godzinę przed zamknięciem.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Zwiedzanie trwa około 50 minut. Wejścia co 30 minut w grupach do 20 osób.",
+   "zrd": "2026-12-23",
+   "stala": true,
+   "adres": "ul. 1 Maja 9, Wałbrzych",
+   "tyg": [
+    1
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "wroclaw-etnograficzne-tydzien",
    "woj": "dolnoslaskie",
    "wojN": "dolnośląskie",
@@ -2270,6 +2375,40 @@
    "dzieci": false,
    "opis": "Znane kolędy śpiewa Towarzystwo Śpiewacze Lutnia.",
    "zrd": "2026-12-22",
+   "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "id": "torun-dwor-artusa-filmowy-poniedzialek-2027-01-11",
+   "woj": "kujawsko-pomorskie",
+   "wojN": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "t": "Dwór Artusa w Toruniu: film w poniedziałek za darmo",
+   "org": "Centrum Kultury Dwór Artusa",
+   "url": "https://artus.torun.pl/events/filmowe-poniedzialki-styczen-2027-seans-1/",
+   "kat": "kino",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "16:30",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona Dworu Artusa: wstęp wolny",
+   "war": "Film od 16 lat, z polskimi napisami. Liczba miejsc ograniczona, bez rezerwacji.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Tytuł filmu poznasz dopiero na sali. Przed seansem jest krótkie wprowadzenie.",
+   "zrd": "2026-12-23",
    "stala": false,
    "adres": ""
   },
@@ -5213,6 +5352,74 @@
    "adres": ""
   },
   {
+   "dla": "znajomi",
+   "sek": 0,
+   "id": "lublin-kolaz-wyklej-marzenia-8-stycznia",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Lublin",
+   "t": "Lublin: warsztaty kolażu „Wyklej marzenia” za darmo",
+   "org": "Miejska Biblioteka Publiczna w Lublinie",
+   "url": "https://mbp.lublin.pl/component/djevents/details/2026-10-14/1204-festiwal-bozego-narodzenia-od-4-grudnia-1",
+   "kat": "biblioteka",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-08",
+     "od": "16:30",
+     "do": "18:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona Festiwalu Bożego Narodzenia w bibliotece: wstęp wolny",
+   "war": "Dla dorosłych. Zapytaj o wolne miejsca: 81 311 01 12.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Razem z artystką układasz obrazek z wycinków. Biblioteka przy ul. Relaksowej 25.",
+   "zrd": "2026-12-23",
+   "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "id": "lublin-interlinia-wspolne-czytanie-11-stycznia",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Lublin",
+   "t": "Lublin: wieczór wspólnego czytania za darmo",
+   "org": "Warsztaty Kultury w Lublinie",
+   "url": "https://warsztatykultury.pl/pl/wydarzenia/interlinia-styczen-2027/",
+   "kat": "dom_kultury",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "17:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona wydarzenia: wstęp wolny, bez zapisów",
+   "war": "Od 13 lat, bez zapisów. Weź swoją książkę.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Siadasz z książką wśród innych i czytasz w ciszy. W przerwie rozmowa przy herbacie i ciastkach.",
+   "zrd": "2026-12-23",
+   "stala": false,
+   "adres": ""
+  },
+  {
    "dla": "wszyscy",
    "sek": 2,
    "zw": 26,
@@ -5422,6 +5629,53 @@
     3,
     4,
     5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "wlodawa-synagoga-poniedzialek-bezplatnie-tydzien",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Włodawa",
+   "t": "Wielka Synagoga we Włodawie – w poniedziałek za darmo",
+   "org": "Muzeum – Zespół Synagogalny we Włodawie",
+   "url": "https://muzeumwlodawa.eu/cennik",
+   "kat": "muzeum",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "09:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "09:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "09:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "cennik muzeum: w każdy poniedziałek wstęp wolny na wystawy w Budynku Wielkiej Synagogi; zwykle bilet normalny 18 zł, ulgowy 12 zł",
+   "war": "Za darmo wystawy w Wielkiej Synagodze; pozostałe wystawy 10 zł (ulgowy 7 zł).",
+   "rez": "",
+   "dzieci": false,
+   "opis": "XVIII-wieczna synagoga, jeden z najcenniejszych zabytków żydowskich w Polsce.",
+   "zrd": "2026-12-23",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
    ]
   },
   {
@@ -6197,6 +6451,57 @@
    "adres": "",
    "tyg": [
     1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "tomaszow-lubelski-plywalnia-tydzien",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Tomaszów Lubelski",
+   "t": "Tomaszów Lubelski: kryta pływalnia – 20 zł",
+   "org": "Kryta Pływalnia w Tomaszowie Lubelskim",
+   "url": "https://umtomaszowlubelski.bip.lubelskie.pl/upload/pliki/zarz_013_2026_zal.pdf",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "6:30",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:30",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:30",
+     "do": "22:00"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "godzina: normalny 20 zł, ulgowy 15 zł",
+   "war": "Rodziny 2+2 mają 25% zniżki na bilet rodzinny.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejski basen czynny od rana do wieczora, ta sama cena także w weekend.",
+   "zrd": "2026-12-23",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
     3,
     4,
     5
@@ -22630,6 +22935,57 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "staszow-plywalnia-pcs-tydzien",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Staszów",
+   "t": "Pływalnia w Staszowie – 14 zł za 70 minut",
+   "org": "Powiatowe Centrum Sportowe w Staszowie",
+   "url": "https://pcs-staszow.pl/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "15:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "15:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "15:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": null,
+   "podstawa": "cennik PCS: bilet normalny 14 zł za 70 minut, ulgowy 9 zł, rodzinny 10 zł za osobę; czynne codziennie 6:00–22:00",
+   "war": "W dni nauki szkolnej 8:00–15:00 pływalnia ograniczona przez zajęcia szkolne – dlatego podajemy godziny od 15:00. Ulgowy 9 zł, rodzinny 10 zł za osobę.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryta pływalnia z jacuzzi przy ul. Oględowskiej 6.",
+   "zrd": "2026-12-23",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "ostrowiec-plywalnia-do-16-tydzien",
    "woj": "swietokrzyskie",
    "wojN": "świętokrzyskie",
@@ -26844,6 +27200,45 @@
    ]
   },
   {
+   "dla": "wszyscy",
+   "sek": 2,
+   "zw": 22,
+   "proc": 22,
+   "id": "szczecin-enea-lodowisko-poniedzialek-tydzien",
+   "woj": "zachodniopomorskie",
+   "wojN": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "t": "Lodowisko przy Enea Arenie – w poniedziałek 17 zł dla każdego",
+   "org": "Lodowisko przy Enea Arenie",
+   "url": "https://eneaarena.pl/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-11",
+     "od": "16:00",
+     "do": "19:00"
+    }
+   ],
+   "kw": 17,
+   "pod": "za osobę zamiast 22 zł",
+   "osz": 5,
+   "za": "osoba",
+   "co": 17,
+   "cr": null,
+   "podstawa": "promocja lodowiska: w poniedziałki każdy kupuje bilet ulgowy 17 zł zamiast normalnego 22 zł (60 minut)",
+   "war": "Łyżwy z wypożyczalni 17 zł. W święta i ferie obowiązuje inny cennik.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Godzina na lodzie w cenie ulgowej, bez legitymacji.",
+   "zrd": "2026-12-23",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1
+   ]
+  },
+  {
    "dla": "dzieci",
    "sek": 2,
    "zw": 33,
@@ -26942,6 +27337,43 @@
     3,
     4,
     5
+   ]
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "szczecin-motoeksperymentarium-wtorek-tydzien",
+   "woj": "zachodniopomorskie",
+   "wojN": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "t": "Motoeksperymentarium w Szczecinie – we wtorek za darmo",
+   "org": "Muzeum Techniki i Komunikacji – Zajezdnia Sztuki w Szczecinie",
+   "url": "https://muzeumtechniki.eu/motoeksperymentarium/",
+   "kat": "muzeum",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "10:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona muzeum: we wtorki wstęp do Motoeksperymentarium bezpłatny; w inne dni bilet normalny 15 zł, ulgowy 10 zł",
+   "war": "Wejścia o pełnych godzinach, zwiedzanie do 50 minut. Dla dzieci od 7 lat.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "15 interaktywnych stanowisk o budowie aut i przepisach ruchu, z makietą mikrosamochodu Smyk.",
+   "zrd": "2026-12-23",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
    ]
   },
   {
