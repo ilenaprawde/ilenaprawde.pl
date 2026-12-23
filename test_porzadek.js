@@ -65,17 +65,21 @@ for (const [u, s] of Object.entries(strony)) {
 let mapaSt = [];
 try { mapaSt = [...fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].slice(ORIGIN.length)); } catch (e) { blad('/sitemap.xml', 'brak pliku'); }
 const tresc = Object.keys(strony).filter(u => !strony[u].przekier && !pomin(u) && !tech(u));   // strony z treścią
-for (const u of Object.keys(strony).filter(tech)) {   // N259
+for (const u of Object.keys(strony).filter(x => tech(x) && !strony[x].przekier)) {   // N259 (N399: po włączeniu „W okolicy” dawna próba = przekierowanie)
   const s = strony[u], can = (/<link rel="canonical" href="([^"]+)"/.exec(s.h) || [])[1] || '';
   if (!s.noindex) blad(u, 'strona techniczna bez noindex');
   if (mapaSt.includes(u)) blad(u, 'strona techniczna w sitemap');
   if (!can.startsWith(ORIGIN + '/') || !istnieje(can.slice(ORIGIN.length))) blad(u, `strona techniczna: canonical na nieistniejący adres (${can || 'brak'})`);
   if (/<script[^>]+src="(?:https?:)?\/\//.test(s.h)) blad(u, 'strona techniczna: skrypt spoza ilenaprawde.pl');
   if (!s.linkiPelne.some(l => l.startsWith(ORIGIN + '/kalkulatory/') || l.startsWith('/kalkulatory/'))) blad(u, 'strona techniczna: brak linku do pełnego kalkulatora');
-  const wejscie = Object.values(strony).some(x => x !== s && x.linki.includes(u)), bezLinkow = MAPA.techniczne.some(z => z.bez_linkow && new RegExp(z.wzor).test(u));   // N397: próba układu – celowo bez linków
+  const wejscie = Object.values(strony).some(x => x !== s && !x.plik.startsWith('proba/') && x.linki.includes(u)), bezLinkow = MAPA.techniczne.some(z => z.bez_linkow && new RegExp(z.wzor).test(u));   // N397: próba układu – celowo bez linków
   if (bezLinkow ? wejscie : !wejscie) blad(u, bezLinkow ? 'strona próby: jest do niej link ze strony' : 'strona techniczna: żadna strona do niej nie linkuje');
 }
 const podstrony = tresc.filter(u => u !== '/');
+// N399: przełącznik „W okolicy”; kopie = stare adresy, które otwierają tę samą listę (canonical na adres kanoniczny z sitemap, bez linków ze strony)
+const OKOL = require('./strony_weekend.js').OKOL(), kopia = u => OKOL && pasuje(u, (MAPA.kopie || []).map(k => k.wzor));
+MAPA.zamiary = MAPA.zamiary.filter(z => !z.gdy || (z.gdy === 'w_okolicy') === OKOL);
+tresc.filter(kopia).forEach(u => { const c = (/<link rel="canonical" href="([^"]+)"/.exec(strony[u].h) || [])[1] || '', k = '/weekend/' + u.slice('/w-tygodniu/'.length); if (c !== ORIGIN + k || !mapaSt.includes(k) || mapaSt.includes(u)) blad(u, `kopia: canonical ma być ${k} (z sitemap), a sama kopia poza sitemap`); });
 
 // ---------- 1. każda strona w jednym dziale; przekierowania tylko z listy, cel istnieje ----------
 const dzialStrony = {};
@@ -147,7 +151,7 @@ for (const u of mapaSt) {
   if (gl[u] == null || gl[u] > 3) blad(u, `za daleko od strony głównej (${gl[u] == null ? 'nieosiągalna' : gl[u] + ' kliknięcia'}; max 3)`);
 }
 // strony z treścią poza sitemap (noindex) – też muszą mieć wejście (np. tygodnik próbny), oprócz 404
-for (const u of tresc) if (u !== '/' && u !== '/404.html' && !mapaSt.includes(u) && (!wchodzace[u] || !wchodzace[u].size)) blad(u, 'strona bez żadnego linku do niej (poza sitemap) – usuń albo przekieruj');
+for (const u of tresc) if (u !== '/' && u !== '/404.html' && !kopia(u) && !mapaSt.includes(u) && (!wchodzace[u] || !wchodzace[u].size)) blad(u, 'strona bez żadnego linku do niej (poza sitemap) – usuń albo przekieruj');
 
 // ---------- 8. strona główna: link najwyżej raz, zamiary ≤ max kliknięć ----------
 if (strony['/']) {

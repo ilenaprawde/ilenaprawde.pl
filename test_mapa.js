@@ -36,7 +36,9 @@ function stronaOk(html, adr, sc, akt) {
   ok(A.polska.href === sc && A.polska.akt === !akt && (akt ? O[akt] && O[akt].akt : O.polska && O.polska.akt), adr + ': „Cała Polska” i zaznaczenie listy = mapa');
   ok(!!akt === /<details class="mp-z"><summary>/.test(html), adr + (akt ? ': mapa zwinięta z małą mapką' : ': duża mapa'));
 }
-for (const sc of ['/weekend/', '/w-tygodniu/']) for (const s of ['', ...S16]) stronaOk(fs.readFileSync(plikStr(sc + s), 'utf8'), sc + s, sc, s);
+// N399: „W okolicy” – włączone: stary adres /w-tygodniu/… ma mapę prowadzącą do /weekend/…; wyłączone: sprawdzamy też próbę /proba/w-okolicy/
+const OKOL = SW.OKOL(), ADR = OKOL ? '/weekend/' : '/w-tygodniu/', PROBA = '/proba/w-okolicy/';
+for (const sc of ['/weekend/', '/w-tygodniu/', ...(OKOL ? [] : [PROBA])]) for (const s of ['', ...S16]) stronaOk(fs.readFileSync(plikStr(sc + s), 'utf8'), sc + s, OKOL ? '/weekend/' : sc, s);
 const OKA = fs.readFileSync(plikStr('/okazje/'), 'utf8'), JEST_O = /id="ok-woj"/.test(OKA);   // bez atrakcji nie ma filtra ani mapy (N282)
 if (JEST_O) { const A = mapaZ(OKA, '/okazje/'), O = lista(OKA, 'ok-woj'); S16.forEach(s => ok(A[s].n === ((O[SW.wojNazwa(s)] || {}).n || 0) && A[s].href === '/okazje/#woj=' + s, '/okazje/: liczba i link ' + s, [A[s], O[SW.wojNazwa(s)]])); } else ok(!/class="mp"/.test(OKA), '/okazje/ bez atrakcji: bez mapy');
 
@@ -64,7 +66,7 @@ if (JEST_O) { const A = mapaZ(OKA, '/okazje/'), O = lista(OKA, 'ok-woj'); S16.fo
   const szer = await (async () => { const c = await kon(375, 667), p = await otworz(c, '/w-tygodniu/'), x = await p.evaluate(() => { const k = document.createElement('canvas').getContext('2d'); k.font = '600 100px ' + getComputedStyle(document.body).getPropertyValue('--sans'); return k.measureText('zachodniopomorskie').width; }); await c.close(); return x > 1080; })();
   if (szer) console.log('uwaga: bardzo szeroka czcionka systemu – bez oceny nakładania napisów i pierwszego ekranu');
   for (const w of [375, 320]) { const c = await kon(w, 667);
-    for (const u of ['/weekend/', '/w-tygodniu/', '/w-tygodniu/podlaskie/', ...(JEST_O ? ['/okazje/'] : []), '/p/weekend/', '/p/weekend/podlaskie/']) { const p = await otworz(c, u), N = `${u} ${w} px: `;
+    for (const u of ['/weekend/', '/w-tygodniu/', '/w-tygodniu/podlaskie/', ...(OKOL ? [] : [PROBA, PROBA + 'warminsko-mazurskie/']), ...(JEST_O ? ['/okazje/'] : []), '/p/weekend/', '/p/weekend/podlaskie/']) { const p = await otworz(c, u), N = `${u} ${w} px: `;
       const m0 = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, dol: document.querySelector('.mp-s').getBoundingClientRect().bottom, m: (e => e && e.getBoundingClientRect().height)(document.querySelector('.mp-z summary')) }));
       ok(m0.sw <= w, N + 'bez przewijania w bok', m0.sw); if (m0.m) ok(m0.m >= 44, N + 'przycisk „Zmień województwo” ≥ 44 px', m0.m);
       if (w === 375 && !szer && /^\/(weekend|w-tygodniu|okazje)\/$/.test(u)) ok(m0.dol <= 720, N + 'mapa (prawie) cała na pierwszym ekranie 667 px', m0.dol);
@@ -78,14 +80,14 @@ if (JEST_O) { const A = mapaZ(OKA, '/okazje/'), O = lista(OKA, 'ok-woj'); S16.fo
       ok(!z.zle.length, N + 'palec trafia w każde województwo (44 px)', z.zle); ok(z.px >= 11, N + 'napisy na mapie ≥ 11 px', z.px); if (!szer) ok(!z.nach.length, N + 'napisy nie nachodzą na siebie', z.nach); ok(z.pl >= 44, N + '„Cała Polska” ≥ 44 px', z.pl); await p.close(); }
     await c.close(); }
   { // klik: znacznik ?z=, filtry z adresu, zapis dopiero po wyborze; lista działa tak samo
-    const c = await kon(375, 667), p = await otworz(c, '/w-tygodniu/?z=grupa#rodzaj=darmo'), LS = () => p.evaluate(() => localStorage.getItem('ile_weekend_woj_v1'));
-    ok(await LS() === null, 'przed wyborem nic nie zapisujemy'); await p.click('.mp a[data-w=opolskie]'); await p.waitForURL('**/w-tygodniu/opolskie/?z=grupa#rodzaj=darmo'); ok(await LS() === 'opolskie', 'klik w mapę zapamiętuje wybór');
-    await p.click('.mp-z summary'); await p.click('.mp-pl'); await p.waitForURL('**/w-tygodniu/?z=grupa#rodzaj=darmo'); ok(await LS() === 'polska', '„Cała Polska” zapamiętana');
-    await p.selectOption('#we-woj', 'lubuskie'); await p.waitForURL('**/w-tygodniu/lubuskie/?z=grupa#rodzaj=darmo'); await p.click('.mp-z summary'); await p.selectOption('#we-woj', 'slaskie'); await p.waitForURL('**/w-tygodniu/slaskie/**'); ok(true, 'lista działa'); await c.close(); }
+    const c = await kon(375, 667), p = await otworz(c, ADR + '?z=obraz#rodzaj=darmo'), LS = () => p.evaluate(() => localStorage.getItem('ile_weekend_woj_v1'));
+    ok(await LS() === null, 'przed wyborem nic nie zapisujemy'); await p.click('.mp a[data-w=opolskie]'); await p.waitForURL('**' + ADR + 'opolskie/?z=obraz#rodzaj=darmo'); ok(await LS() === 'opolskie', 'klik w mapę zapamiętuje wybór');
+    await p.click('.mp-z summary'); await p.click('.mp-pl'); await p.waitForURL('**' + ADR + '?z=obraz#rodzaj=darmo'); ok(await LS() === 'polska', '„Cała Polska” zapamiętana');
+    await p.selectOption('#we-woj', 'lubuskie'); await p.waitForURL('**' + ADR + 'lubuskie/?z=obraz#rodzaj=darmo'); await p.click('.mp-z summary'); await p.selectOption('#we-woj', 'slaskie'); await p.waitForURL('**' + ADR + 'slaskie/**'); ok(true, 'lista działa'); await c.close(); }
   { // klawiatura i brak JS
-    const c = await kon(1280, 900), p = await otworz(c, '/w-tygodniu/'); await p.focus('.we-tab a:last-child'); await p.keyboard.press('Tab'); const f = await p.evaluate(() => ({ w: document.activeElement.dataset.w, ob: document.querySelector('.mp-ob').getAttribute('href'), tu: document.querySelector('.mp-ob').classList.contains('mp-tu'), x: document.querySelector('.mp-s').getBoundingClientRect().right < document.querySelector('#we-woj').getBoundingClientRect().left }));
-    ok(f.w === 'dolnoslaskie' && f.ob === '#mp-dolnoslaskie' && f.tu, 'klawiatura: Tab zaznacza województwo grubym obrysem', f); ok(f.x, 'komputer: mapa obok listy'); await p.keyboard.press('Enter'); await p.waitForURL('**/w-tygodniu/dolnoslaskie/'); await c.close();
-    const c2 = await kon(375, 667, { javaScriptEnabled: false }), p2 = await otworz(c2, '/w-tygodniu/'); await p2.click('.mp a[data-w=podlaskie]'); await p2.waitForURL('**/w-tygodniu/podlaskie/'); await p2.click('.mp-z summary'); await p2.click('.mp a[data-w=slaskie]'); await p2.waitForURL('**/w-tygodniu/slaskie/'); ok(true, 'działa bez JS'); await c2.close(); }
+    const c = await kon(1280, 900), p = await otworz(c, ADR); await p.focus('.we-tab a:last-child'); await p.keyboard.press('Tab'); const f = await p.evaluate(() => ({ w: document.activeElement.dataset.w, ob: document.querySelector('.mp-ob').getAttribute('href'), tu: document.querySelector('.mp-ob').classList.contains('mp-tu'), x: document.querySelector('.mp-s').getBoundingClientRect().right < document.querySelector('#we-woj').getBoundingClientRect().left }));
+    ok(f.w === 'dolnoslaskie' && f.ob === '#mp-dolnoslaskie' && f.tu, 'klawiatura: Tab zaznacza województwo grubym obrysem', f); ok(f.x, 'komputer: mapa obok listy'); await p.keyboard.press('Enter'); await p.waitForURL('**' + ADR + 'dolnoslaskie/'); await c.close();
+    const c2 = await kon(375, 667, { javaScriptEnabled: false }), p2 = await otworz(c2, ADR); await p2.click('.mp a[data-w=podlaskie]'); await p2.waitForURL('**' + ADR + 'podlaskie/'); await p2.click('.mp-z summary'); await p2.click('.mp a[data-w=slaskie]'); await p2.waitForURL('**' + ADR + 'slaskie/'); ok(true, 'działa bez JS'); await c2.close(); }
   if (JEST_O) { const c = await kon(375, 667), p = await otworz(c, '/okazje/');
     const st = () => p.evaluate(() => ({ sel: document.getElementById('ok-woj').value, mapa: [...document.querySelectorAll('.mp a[aria-current]')].map(a => a.dataset.n || '').join(), mini: document.querySelector('.mp-ma').getAttribute('href') || '', nap: document.getElementById('ok-mp-n').textContent, otw: document.getElementById('ok-mp').open, ls: localStorage.getItem('ile_okazje_woj_v1'),
       og: [...document.querySelectorAll('.ok:not([data-kat=atrakcje])')].filter(a => !a.hidden && !a.getClientRects().length).length, obce: [...document.querySelectorAll('.ok[data-kat=atrakcje]')].filter(a => a.getClientRects().length).map(a => a.dataset.woj) }));

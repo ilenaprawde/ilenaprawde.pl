@@ -1,0 +1,14 @@
+/* Ile Naprawdę – N399: „W okolicy” (strony_okolica.js) – tylko te strony; reszta stylów w proba.css (.we-…, .mp…) */
+.ol-w{margin:4px 0 0}
+.ol-w>.mp-z .mp{margin-bottom:8px}
+.ol-w>.mp-z>.we-wf,.ol-1 .we-wf{display:block;margin:0}
+.ol-w .we-wf label,.ol-1 .we-wf label{display:block;font-size:14px;line-height:1.3;margin:0 0 2px}
+.we-sel.ol-1{grid-template-columns:minmax(0,1fr)}
+.we-sel.ol-sel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.okpage .ol-dni{margin:8px calc(-1*var(--cx,16px)) 0;padding:0 var(--cx,16px) 2px;max-width:none;scroll-padding:0 16px}
+.ol-dni button[aria-pressed=true]:not(:first-child)::before{content:"✓ ";font-weight:700}
+.wepage .rk-glowa .ol-ile{margin:10px 0 0;font-weight:600;color:var(--tekst)}
+.ol-znak{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:6px;background:#FFE04A;color:#1a1a1a;font-size:14px;font-weight:700}
+@media(min-width:720px){.we-sel.ol-1{grid-template-columns:300px}.we-sel.ol-sel{grid-template-columns:260px 220px}.okpage .ol-dni{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding:0}}
+@media(max-width:719px){.okpage .ol-dni{padding-right:44px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}}   /* wygaszony brzeg = „przewiń, dni jest więcej” */
+@media(max-width:359px){.wepage .rk-glowa h1{font-size:21px}.okpage.olpage .we-rz{grid-template-columns:repeat(2,minmax(0,1fr))}.we-sel.ol-sel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

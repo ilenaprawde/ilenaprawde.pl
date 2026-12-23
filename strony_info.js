@@ -133,7 +133,7 @@ ${popr ? `<ul class="jl-popr">\n${popr}\n</ul>` : '<p>Na razie bez poprawek.</p>
 // Liczby ZAWSZE z danych (KALK, KATEGORIE, RACHUNKI, ranking, ODCINKI, DZIALY z /ceny/, województwa z /weekend/), nigdy wpisane ręcznie.
 // „Jak działamy” – zdania zgodne z kodem: bez prowizji i linków partnerskich (N252b), automat cen i zgodne odczyty z dane/ceny_dzis.json → reguly (N117, jak skadLiczby),
 // kalkulator liczy w przeglądarce, bez ciasteczek, licznik tylko zdarzeń (N332), poprawki jawne (N259), „Zgłoś błąd” / „Zaproponuj” (N337). Bez nazwiska.
-function oNas({ I, ikona, baza = '', rankingN = 0, odcinkiN = 0, dzialyCen = [], wojN = 16, CD, lastmod = null, LD_ORG }) {
+function oNas({ I, ikona, baza = '', okol = false, rankingN = 0, odcinkiN = 0, dzialyCen = [], wojN = 16, CD, lastmod = null, LD_ORG }) {
   const L = I.KALK.filter(c => !c.bezListy), n = L.length, K = I.KATEGORIE, nK = K.length;
   const R = (CD && CD.reguly) || { zgodne_odczyty: 2, zmiana_max_proc: 30 };
   const dwa = R.zgodne_odczyty === 2 ? 'dwa odczyty' : `${R.zgodne_odczyty} odczyty`;
@@ -151,8 +151,9 @@ ${[
   w('wallet', 'Moje rachunki', '/moje-rachunki/', `Wybierz z ${nR} ${odm(nR, 'rachunku', 'rachunków', 'rachunków')}, wpisz kwoty i zobacz, ile oszczędzisz w roku.`),
   w('pig-money', 'Oszczędności', '/oszczednosci/', `${rankingN} ${odm(rankingN, 'porada', 'porady', 'porad')} z kwotą na rok. Zaznacz, co Cię dotyczy, i zrób swoją listę.`),
   w('sparkles', 'Okazje', '/okazje/', 'Sprawdzone promocje – z ceną po promocji i przypomnieniem w kalendarzu.'),
+  ...(okol ? [w('map-pin', 'W okolicy', '/weekend/', `Darmowe i tanie wyjścia w ${wojN} ${odm(wojN, 'województwie', 'województwach', 'województwach')} – wybierz dzień. Nowe codziennie.`)] : [   // N399
   w('calendar', 'Na weekend', '/weekend/', `Darmowe i tanie wyjścia w ${wojN} ${odm(wojN, 'województwie', 'województwach', 'województwach')}. Nowe w każdy czwartek.`),
-  w('calendar', 'W tygodniu', '/w-tygodniu/', 'Taniej od poniedziałku do piątku: kręgle, gokarty, kino, wydarzenia. Nowe codziennie.'),   // N375
+  w('calendar', 'W tygodniu', '/w-tygodniu/', 'Taniej od poniedziałku do piątku: kręgle, gokarty, kino, wydarzenia. Nowe codziennie.')]),   // N375
   w('trending-down', 'Ceny dziś', '/ceny/', 'Co potaniało, a co podrożało. Przy każdej cenie widać, kiedy ją sprawdzono.'),
   w('receipt', 'Tygodnik', '/tydzien/', 'W każdą niedzielę: co zmieniło się w cenach przez ostatni tydzień.'),
   w('chart-bar', 'Indeks cen', '/indeks/', 'Raz w miesiącu: jak zmieniły się ceny przez cały miesiąc. Z plikami do pobrania.'),

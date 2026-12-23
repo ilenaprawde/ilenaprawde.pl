@@ -6,7 +6,7 @@
 //   fraza z seo_frazy.js, której słów nie ma w tytule/H1/opisie jej strony; ta sama cena z dwiema różnymi datami na stronie kalkulatora (N250).
 // UWAGA (nie blokuje): obrazek bez wymiarów/alt, krótki opis, rok w tytule po sezonie, kwota w opisie, której nie ma na stronie.
 const fs = require('fs'), path = require('path');
-const ORIGIN = 'https://ilenaprawde.pl';
+const ORIGIN = 'https://ilenaprawde.pl', OKOL = require('./strony_weekend.js').OKOL();
 const arg = process.argv.slice(2), CICHO = arg.includes('--cicho');
 const RAPORT = arg.includes('--raport') ? arg[arg.indexOf('--raport') + 1] : null;
 // N333 (decyzja Pawła 15.12.2026): tytuł = pytanie (bez „ | Ile Naprawdę”) – cel ≤ 45 znaków (CEL_T), dopuszczalne do ok. 60 (MAX_T),
@@ -58,7 +58,8 @@ for (const [u, s] of Object.entries(strony)) {
   s.tekst = tekst((/<body[^>]*>([\s\S]*)<\/body>/.exec(h) || [, ''])[1]);
   s.tekstCen = tekst((/<body[^>]*>([\s\S]*)<\/body>/.exec(h) || [, ''])[1].replace(/<p class="zrl"[\s\S]*?<\/p>/, ' ').replace(/<p class="zfilmu"[\s\S]*?<\/p>/, ' '));   // N303: bez „W filmie #24 (04.12.2026) wyszło …” (data publikacji filmu)   // N269: bez linijki „… · stan na … · Jak liczymy →” (data stanu cen, nie zdanie z ceną)
   s.pyt = tekst((/<p class="pyt">([\s\S]*?)<\/p>/.exec(h) || [, ''])[1]);   // pierwsze zdanie pod H1
-  s.indeks = !s.noindex && !s.przekier && s.plik !== '404.html' && !/^google[0-9a-f]+\.html$/.test(s.plik);
+  s.kopia = OKOL && /^w-tygodniu\//.test(s.plik) && s.canonical === ORIGIN + '/weekend/' + s.plik.slice(11).replace(/index\.html$/, '');   // N399: stary adres „W tygodniu” = ta sama lista, canonical na /weekend/…
+  s.indeks = !s.noindex && !s.kopia && !s.przekier && s.plik !== '404.html' && !/^google[0-9a-f]+\.html$/.test(s.plik);
 }
 const doIndeksu = Object.entries(strony).filter(([, s]) => s.indeks);
 

@@ -71,6 +71,7 @@ const IP = require('./inne_przyklady.js');   // N393: „Inne przykłady” pod 
 const UKLAD = require('./uklad_dane.js'), UJ = require('./uklad.js');   // N397: nowy układ kalkulatora
 const SW = require('./strony_weekend.js');
 const MP = require('./mapa_polski.js');   // N398: mapa Polski
+const SO = require('./strony_okolica.js'), OKOL = SW.OKOL();   // N399: „W okolicy” – jedna lista; przełącznik dane/w_okolicy.json
 const ST = require('./strony_tydzien.js');   // N375: „W tygodniu” (/w-tygodniu/, /w-tygodniu/<woj>/; dane/w_tygodniu.json z fabryki)   // N339: „Na weekend w Twoim województwie” (/weekend/, /weekend/<woj>/; dane/weekend.json z fabryki)
 const SIX = require('./strony_indeks.js');   // N266: Indeks Ile Naprawdę /indeks/ (co miesiąc, dane z fabryka/silnik/indeks.py)   // N215: /ceny/ (co potaniało, co podrożało) i tygodnik /tydzien/
 const SR = require('./strony_rachunki.js');   // N227: /moje-rachunki/ (modele pozycji z RACHUNKI w dane.js)
@@ -614,6 +615,7 @@ const CENY_DZ = [];   // N330: /ceny/<dział>/ (sitemap)
 let OD_LASTMOD = null;
 let WEEKEND_D = null;
 let TYDZIEN_D = null;   // N375: dane „W tygodniu” (sitemap)   // N339: dane „Na weekend” (sitemap)
+let OKOLICA_D = null;   // N399: „W okolicy” (sitemap, llms.txt)
 let ONAS_LASTMOD = null;   // N359: /o-nas/ (sitemap, dateModified)
 let JL_LASTMOD = null;   // N259: data ostatniego odczytu cen (lastmod /jak-liczymy/ w sitemap)   // N181: data ostatniego opublikowanego odcinka (lastmod /odcinki/ w sitemap)
 // ---------- N164: nowy wygląd całej strony – na razie pod /proba/ (noindex, poza sitemap); przełączenie: plik nowy_wyglad.json {"wlaczony": true} ----------
@@ -937,10 +939,12 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
    ['/ceny/', 'Ceny dziś: co potaniało, co podrożało', 'trending-down', 'codziennie', 'ceny dziś zmiany cen potaniało podrożało tanieje drożeje paliwo prąd'],
    ['/oszczednosci/', 'Ile możesz zaoszczędzić w ciągu roku', 'pig-money', 'ranking porad', 'oszczędności oszczędzanie oszczędzać ranking porady jak oszczędzić'],
    ['/okazje/', 'Dobre okazje teraz', 'sparkles', 'sprawdzone oferty', 'okazje okazja oferty za darmo za 0 zł promocje teraz'],
+   ...(OKOL ? [['/weekend/', 'W okolicy: co robić tanio albo za darmo?', 'map-pin', 'w okolicy', 'w okolicy blisko weekend sobota niedziela na weekend w tygodniu dziś jutro poniedziałek wtorek środa czwartek piątek tani wtorek co robić gdzie iść wyjść tanio taniej za darmo darmowe wydarzenia z dziećmi basen muzeum lodowisko koncert kino teatr kręgle kręgielnia gokarty bilard promocja happy hours wolny wstęp ferie święta'],
+     ...SW.WOJ.map(([n, w]) => [`/weekend/${w}/`, `W okolicy: ${n}`, 'map-pin', 'co robić, dowolny dzień', `w okolicy na weekend weekend w tygodniu ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} sobota niedziela poniedziałek wtorek środa czwartek piątek co robić co taniej tanio za darmo z dziećmi basen muzeum lodowisko koncert wydarzenia kręgle gokarty kino promocja na ferie zajęcia w ferie`])] : [
    ['/weekend/', 'Co taniej w ten weekend?', 'calendar', 'na weekend', 'weekend sobota niedziela co robić gdzie iść tanio za darmo darmowe wydarzenia z dziećmi basen muzeum lodowisko koncert kino teatr wolny wstęp'],   // N339
    ['/w-tygodniu/', 'Co taniej w tygodniu?', 'calendar', 'w tygodniu', 'w tygodniu dni powszednie poniedziałek wtorek środa czwartek piątek tani wtorek tańszy poniedziałek kręgle kręgielnia gokarty kino bilard tanio za darmo promocja happy hours'],   // N375
    ...SW.WOJ.map(([n, w]) => [`/w-tygodniu/${w}/`, `W tygodniu: ${n}`, 'map-pin', 'co taniej w tygodniu', `w tygodniu ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} poniedziałek wtorek środa czwartek piątek kręgle gokarty kino tanio promocja`]),
-   ...SW.WOJ.map(([n, w]) => [`/weekend/${w}/`, `Na weekend: ${n}`, 'map-pin', 'co taniej w weekend', `weekend ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} sobota niedziela co robić tanio za darmo z dziećmi basen muzeum lodowisko koncert wydarzenia na ferie zajęcia w ferie`]),
+   ...SW.WOJ.map(([n, w]) => [`/weekend/${w}/`, `Na weekend: ${n}`, 'map-pin', 'co taniej w weekend', `weekend ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} sobota niedziela co robić tanio za darmo z dziećmi basen muzeum lodowisko koncert wydarzenia na ferie zajęcia w ferie`])]),
    ...SC.DZIALY.filter(D => CENY.P.some(p => p.dz === D.id)).map(D => [`/ceny/${D.id}/`, D.st, D.ik, 'ceny dziś', `ceny ${D.nazwa} ${D.pyt} ${[...new Set(CENY.P.filter(p => p.dz === D.id).map(p => p.grupa))].join(' ')} cena dziś ile kosztuje podrożało potaniało`]),   // N330
    ['/tydzien/', 'Tygodnik: zmiany cen co niedzielę', 'calendar', 'co niedzielę', 'tygodnik niedziela tydzień zmiany cen'],
    ...RAPORTY.map(R => [SRP.adres(R), 'Raport: bilet miesięczny w miastach', 'bus', R.wydanie, `raport bilet miesięczny 30-dniowy komunikacja miejska ranking miast ${R.miasta.map(x => x.miasto).join(' ')} mzk mpk ztm dane dla mediów`]),   // N364
@@ -1050,10 +1054,11 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       const weSw = (() => { try { const W = JSON.parse(fs.readFileSync('dane/weekend.json', 'utf8')).weekend; const d = process.env.SEZON_DZIS || dataPL(Date.now()); return !!(W && W.swieta && W.nd >= d); } catch (e) { return false; } })();
       // N382: od publikacji I tury do końca III tury ferii (dane/ferie.json) – ten sam przycisk codziennie, nazwa „Ferie i weekend”
       const weFe = !weSw && (() => { try { const d = process.env.SEZON_DZIS || dataPL(Date.now()), T = JSON.parse(fs.readFileSync('dane/ferie.json', 'utf8')).terminy || []; return T.some(t => t.pub <= d && d <= t.do); } catch (e) { return false; } })();
-      const weNazwa = weSw ? 'Na święta' : weFe ? 'Ferie i weekend' : 'Na weekend';
-      const weDzien = weSw || weFe || (() => { const wd = new Date((process.env.SEZON_DZIS || dataPL(Date.now())) + 'T12:00:00Z').getUTCDay(); return wd === 0 || wd >= 4; })();   // N339
+      const weNazwa = OKOL ? 'W okolicy' : weSw ? 'Na święta' : weFe ? 'Ferie i weekend' : 'Na weekend';
+      const olDzien = OKOL && (() => { const d = process.env.SEZON_DZIS || dataPL(Date.now()), D = SO.dane(SW.wczytaj(fs, d), ST.wczytaj(fs, d)); return D.karty.length > 0; })();   // N399: „W okolicy” – codziennie, gdy są oferty
+      const weDzien = OKOL ? olDzien : weSw || weFe || (() => { const wd = new Date((process.env.SEZON_DZIS || dataPL(Date.now())) + 'T12:00:00Z').getUTCDay(); return wd === 0 || wd >= 4; })();   // N339
       // N375: pon.–śr. (poza weekendem i wydaniem specjalnym) przycisk „W tygodniu”, tylko gdy są karty z dniem od dziś
-      const wtDzien = !weDzien && (() => { try { const d = process.env.SEZON_DZIS || dataPL(Date.now()), wd = new Date(d + 'T12:00:00Z').getUTCDay(); if (wd < 1 || wd > 3) return false; const T = JSON.parse(fs.readFileSync('dane/w_tygodniu.json', 'utf8')); return (T.karty || []).some(k => k && !k.ukryta && (k.dni || []).some(x => x && x.d >= d)); } catch (e) { return false; } })();
+      const wtDzien = !OKOL && !weDzien && (() => { try { const d = process.env.SEZON_DZIS || dataPL(Date.now()), wd = new Date(d + 'T12:00:00Z').getUTCDay(); if (wd < 1 || wd > 3) return false; const T = JSON.parse(fs.readFileSync('dane/w_tygodniu.json', 'utf8')); return (T.karty || []).some(k => k && !k.ukryta && (k.dni || []).some(x => x && x.d >= d)); } catch (e) { return false; } })();
       if (!zr && wtDzien) return `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}Teraz</h2><div class="sz-g"><a class="sz-c dz-abonamenty" href="${BAZA}/w-tygodniu/">${N214.ikona('calendar', 'tik')}<span>W tygodniu</span></a></div></section>`;
       if (!zr) return weDzien ? `<section class="card sezon-pasek" aria-labelledby="hsz" data-poza-szukaniem><h2 id="hsz">${N214.ikona('calendar', 'tik')}Teraz</h2><div class="sz-g"><a class="sz-c dz-abonamenty" href="${BAZA}/weekend/">${N214.ikona('calendar', 'tik')}<span>${weNazwa}</span></a></div></section>` : '';
       // N239: strony sezonowe (dane/sezon.json → strony: adres, krótka nazwa, ikona, od–do RRRR-MM-DD) – przycisk PRZED kalkulatorami w tym samym pasku
@@ -1061,7 +1066,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       const dzisS = process.env.SEZON_DZIS || dataPL(Date.now());
       const strS = ((SEZ && SEZ.strony) || []).filter(x => x && x.u && x.n && x.od <= dzisS && dzisS <= x.do).filter(x => { const ok = ZMIANY.some(Z => Z.adres === x.u) || fs.existsSync('.' + x.u + 'index.html'); if (!ok) console.log('UWAGA: dane/sezon.json (strony) – nie ma strony ' + x.u); return ok; }).slice(0, 2);
       // N339: od czwartku do niedzieli pierwszy przycisk paska = „Na weekend” (nowe propozycje w czwartek; /weekend/ nie ma innego linku na głównej)
-      { if (weDzien) strS.unshift({ u: '/weekend/', n: weNazwa, ik: 'calendar', dz: 'dz-abonamenty' }); else if (wtDzien) strS.unshift({ u: '/w-tygodniu/', n: 'W tygodniu', ik: 'calendar', dz: 'dz-abonamenty' }); strS.splice(2); }
+      { if (weDzien) strS.unshift({ u: '/weekend/', n: weNazwa, ik: OKOL ? 'map-pin' : 'calendar', dz: 'dz-abonamenty' }); else if (wtDzien) strS.unshift({ u: '/w-tygodniu/', n: 'W tygodniu', ik: 'calendar', dz: 'dz-abonamenty' }); strS.splice(2); }
       // N314: kalkulator, który ma już kafelek w „Nowe odcinki” (ten sam adres), nie wchodzi do paska – ten sam link na głównej najwyżej raz (N234)
       const wFilmach = new Set(ostatnie.map(o => o.id));
       const ids = zr.kalkulatory.filter(id => { const ok = KALK.some(k => k.id === id && !k.bezListy); if (!ok) console.log('UWAGA: dane/sezon.json – nieznany kalkulator: ' + id); return ok && !wFilmach.has(id); }).slice(0, 4 - strS.length);
@@ -1550,7 +1555,8 @@ ${analityka}
   let plPlikW = null;
   // ---- N339: „Na weekend w Twoim województwie” – /weekend/ (wybór województwa) i /weekend/<woj>/ (16 stron, zawsze – bez kart: uczciwy komunikat + stałe niedrogie miejsca);
   //   zakładka „Na weekend” obok „Okazje” (bez nowej pozycji w menu – N234/N244); „Ustaw przypomnienie” = .ics na dzień wydarzenia; „Udostępnij” = obrazek (obrazek.js zWeekendu)
-  {
+  if (!OKOL) {   // N399: przy włączonym „W okolicy” te same adresy buduje blok niżej
+    try { fs.readdirSync('weekend').filter(n => /^(karty-[a-z-]+|skrot)\.json$/.test(n)).forEach(n => fs.rmSync('weekend/' + n)); } catch (e) {}   // pliki „W okolicy” po cofnięciu
     const dzisB = dataPL(Date.now());
     const D = SW.wczytaj(fs, dzisB, console.log);
     WEEKEND_D = D;
@@ -1589,7 +1595,7 @@ ${analityka}
   }
   // ---- N375: „W tygodniu” – /w-tygodniu/ (wybór województwa) i /w-tygodniu/<woj>/ (16 stron); trzecia zakładka obok „Okazje” i „Na weekend”
   //   (bez pozycji w menu); karty jak „Na weekend” (strony_weekend.js), .ics w /w-tygodniu/przypomnij/, obrazek „Udostępnij” z adresem /w-tygodniu/<woj>
-  {
+  if (!OKOL) {
     const dzisB = dataPL(Date.now());
     const D = ST.wczytaj(fs, dzisB, console.log);
     TYDZIEN_D = D;
@@ -1621,6 +1627,48 @@ ${analityka}
       strona(`w-tygodniu/${s}/index.html`, S.t, S.d, [['Okazje', '/okazje/'], ['W tygodniu', '/w-tygodniu/'], [n, `/w-tygodniu/${s}/`]],
         ST.stronaWoj(s, D, Object.assign({ okruszki: okruszki([['Okazje', '/okazje/'], ['W tygodniu', '/w-tygodniu/'], [n]], BAZA) }, h)), L);
     });
+  }
+  // ---- N399 (decyzja Pawła 23.12.2026): „W okolicy” – jedna lista z trzech plików danych (strony_okolica.js). Przełącznik: dane/w_okolicy.json.
+  //   włączony: /weekend/ i /weekend/<woj>/ (kanoniczne) + /w-tygodniu/… = ta sama lista z zaznaczonymi dniami pon.–pt., canonical → /weekend/…, poza sitemap;
+  //   wyłączony: tylko próba /proba/w-okolicy/ i /proba/w-okolicy/<woj>/ (noindex, bez licznika i statystyk, poza sitemap, IndexNow i wyszukiwarką).
+  {
+    const dzisB = dataPL(Date.now()), DW = SW.wczytaj(fs, dzisB, OKOL ? console.log : undefined), DT = ST.wczytaj(fs, dzisB, OKOL ? console.log : undefined), D = SO.dane(DW, DT);
+    OKOLICA_D = D;
+    const proba = !OKOL, sc = proba ? SO.PROBA : SO.ADRES, wT = new Set(DT.karty.map(k => k.id)), md = x => crypto.createHash('md5').update(x).digest('hex').slice(0, 8), css = `<link rel="stylesheet" href="/okolica.css?v=${V('okolica.css')}">\n</head>`;
+    // próba nie ma własnych plików .ics – korzysta z tych, które są już na stronie; po włączeniu wszystkie są w /weekend/przypomnij/
+    const h = { esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL, sc, proba, ics: k => `${proba && wT.has(k.id) ? '/w-tygodniu' : '/weekend'}/przypomnij/${k.id}.ics` };
+    const wyjscie = (p, t) => proba ? PROBY.push(['proba/w-okolicy/' + p, t]) : zapisz(cel('weekend/' + p), t);
+    const P = SO.polska(D, h), wersja = P ? md(JSON.stringify(P.pliki)) : '', skr = P ? JSON.stringify(P.skrot) : '', op = (st, we) => ({ sc, u: BAZA + sc, v: wersja, st, we, ...(skr ? { sk: `${BAZA}${sc}skrot.json?v=${md(skr)}` } : {}) });
+    const strona = (s, tydz) => {
+      const S = SO.seo(s, D, tydz), kan = ORIGIN + SO.ADRES + (s ? s + '/' : ''), okr = [['Okazje', '/okazje/'], [SO.NAZWA, sc], ...(s ? [[SW.wojNazwa(s), sc + s + '/']] : [])];
+      const hs = Object.assign({}, h, { tydz, pl: P, okruszki: okruszki(okr.map((x, i) => i < okr.length - 1 ? x : [x[0]]), BAZA) }), L = s ? D.karty.filter(k => k.woj === s) : [];
+      const g = (proba ? glowaProby : glowa)(head({ title: S.t, desc: S.d, canonical: kan, ld: ldOkr(okr.map(x => [x[0], x[1].replace(SO.PROBA, SO.ADRES)]), kan, bezSuf(S.t), S.d) })).replace('</head>', css);
+      const we = !D.swieta && !(D.ferie.terminy || []).some(t => t.pub <= dzisB && t.do >= dzisB && (!s || t.woj.includes(s))) ? 1 : 0;   // posty „na święta” i „na ferie” dotyczą całego okresu, nie jednego weekendu
+      return g + `
+<body class="dz-abonamenty rkpage okpage wepage olpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Co robić', 'w okolicy?'], baza: BAZA, menu: 'oka' })}
+<main class="col nad">
+${s ? SO.stronaWoj(s, D, hs) : SO.stronaPolska(D, hs)}
+${proba ? stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '') : stopkaN}
+</main>
+<script>window.ILE_OKOL=${SW.wSkrypt(op(tydz ? 'tydzien' : '', we))};window.ILE_WEEKEND=${s ? SW.wSkrypt(SO.obrazek(L)) : P ? SW.wSkrypt(P.ob) + ';window.ILE_KARTY=' + SW.wSkrypt(P.pelny) : '{}'};${SO.JS}</script>
+<script src="/obrazek.js?v=${VN.obr}"></script>
+<script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
+${proba ? '' : analityka}
+</body>
+</html>
+`;
+    };
+    ['', ...SW.WOJ.map(w => w[1])].forEach(s => { const p = s ? s + '/index.html' : 'index.html'; wyjscie(p, strona(s, false)); if (!proba) zapisz(cel('w-tygodniu/' + p), strona(s, true)); });
+    if (P) { Object.entries(P.pliki).forEach(([w, x]) => wyjscie(`karty-${w}.json`, JSON.stringify(x))); wyjscie('skrot.json', skr); }
+    if (!proba) {
+      ['weekend/karty.json', 'w-tygodniu/karty.json', 'w-tygodniu/przypomnij'].forEach(f => fs.rmSync(f, { recursive: true, force: true }));
+      fs.readdirSync('weekend').forEach(n => { const m = /^karty-([a-z-]+)\.json$/.exec(n); if ((m && !(P && P.pliki[m[1]])) || (n === 'skrot.json' && !P)) fs.rmSync('weekend/' + n); });
+      fs.mkdirSync('weekend/przypomnij', { recursive: true });
+      const teraz = dzisB.replace(/-/g, '') + 'T050000Z', zost = new Set();
+      D.karty.forEach(k => { const f = `weekend/przypomnij/${k.id}.ics`, t = SW.ics(k, teraz); zost.add(f); let st = null; try { st = fs.readFileSync(f, 'utf8'); } catch (e) {} if (st !== t) zapisz(f, t); });
+      fs.readdirSync('weekend/przypomnij').forEach(n => { const f = 'weekend/przypomnij/' + n; if (!zost.has(f)) fs.rmSync(f); });
+    }
   }
   const IX_W = SIX.wydania(), IX_NAJ = IX_W[0] || null;   // N266: wydania indeksu (najnowsze pierwsze)
   // ---- N215: /ceny/ – co potaniało, co podrożało (prerender: cała lista w HTML, bez JS) ----
@@ -1828,7 +1876,7 @@ ${analityka}
     const zmTxt = (() => { try { if (execFileSync('git', ['status', '--porcelain', '--', 'strony_info.js'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()) return dataPL(teraz); } catch (e) {} return PLYTKI ? null : plikData('strony_info.js'); })();
     ONAS_LASTMOD = [zmTxt, staraMapa[ORIGIN + '/o-nas/']].filter(Boolean).sort().pop() || null;
     strInfo('o-nas/index.html', SI.oNas({ I: window.ILE, ikona: ik => N214.ikona(ik, 'tik'), baza: BAZA, rankingN: RANK.pozycje.length, odcinkiN: odcN,
-      dzialyCen: SC.DZIALY.map(d => ({ id: d.id, nazwa: d.nazwa })), wojN: SW.WOJ.length, CD: CENY_D, lastmod: ONAS_LASTMOD, LD_ORG }), [['O nas']], 'onas');
+      dzialyCen: SC.DZIALY.map(d => ({ id: d.id, nazwa: d.nazwa })), wojN: SW.WOJ.length, okol: OKOL, CD: CENY_D, lastmod: ONAS_LASTMOD, LD_ORG }), [['O nas']], 'onas');
   }
 
   // stare adresy próby → nowe
@@ -1844,6 +1892,7 @@ ${analityka}
     const prz = (p, do_) => zapisz(p, `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${do_}"><link rel="canonical" href="${ORIGIN}${do_}"><title>Przeniesione – Ile Naprawdę</title><script>location.replace(${JSON.stringify(do_)}+location.search+location.hash)</script></head><body><a href="${do_}">${do_}</a></body></html>\n`);
     [['proba/index.html', '/'], ['proba/pizza/index.html', '/kalkulatory/pizza/'], ['proba/glowna-baner/index.html', '/'], ['proba/abonamenty/index.html', '/abonamenty/'],
      ['proba/promocje-pizza/index.html', '/promocje-pizza/'], ['proba/prywatnosc/index.html', '/prywatnosc/'], ['proba/regulamin/index.html', '/regulamin/'], ['proba/404.html', '/'],
+     ...(OKOL ? [['proba/w-okolicy/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/w-okolicy/${w}/index.html`, `/weekend/${w}/`])] : []),   // N399: po włączeniu adres próby prowadzi do żywej strony
      ...KALK.map(c => [`proba/kalkulatory/${c.id}/index.html`, `/kalkulatory/${c.id}/`])].forEach(([p, d]) => prz(p, d));
     PROBY.forEach(([p, h]) => zapisz(p, h));   // N397: /proba/<id>/ – działające strony próby (uklad_dane.js → PROBA)
   }
@@ -1907,8 +1956,9 @@ const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, 
   ...ZMIANY.map(Z => { const u = ORIGIN + Z.adres; return [u, (PLYTKI ? null : plikData(Z.plik)) || staraMapa[u] || dzis]; }),   // N239
   ...(IX_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/indeks/', IX_LISTA.find(Z => !Z.probny).zbudowano], ...IX_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/indeks/${Z.miesiac}/`, Z.zbudowano])] : []),   // N266
   ...(TYG_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/tydzien/', TYG_LISTA.filter(Z => !Z.probny)[0].data]] : []), ...TYG_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/tydzien/${Z.data}/`, Z.data]),
-  ...(() => { const lm = (WEEKEND_D && WEEKEND_D.wydanie && WEEKEND_D.wydanie <= dzis ? WEEKEND_D.wydanie : null) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm])]; })(),
-  ...(() => { const lm = (TYDZIEN_D && TYDZIEN_D.wydanie && TYDZIEN_D.wydanie <= dzis ? TYDZIEN_D.wydanie : null) || staraMapa[ORIGIN + '/w-tygodniu/'] || dzis; return [[ORIGIN + '/w-tygodniu/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/w-tygodniu/${w}/`, lm])]; })()];   // N339, N375
+  ...(OKOL ? (() => { const lm = (OKOLICA_D && OKOLICA_D.wydanie) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm])]; })() : []),   // N399: /w-tygodniu/… ma canonical do /weekend/…, więc nie jest w sitemap
+  ...(OKOL ? [] : (() => { const lm = (WEEKEND_D && WEEKEND_D.wydanie && WEEKEND_D.wydanie <= dzis ? WEEKEND_D.wydanie : null) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm])]; })()),
+  ...(OKOL ? [] : (() => { const lm = (TYDZIEN_D && TYDZIEN_D.wydanie && TYDZIEN_D.wydanie <= dzis ? TYDZIEN_D.wydanie : null) || staraMapa[ORIGIN + '/w-tygodniu/'] || dzis; return [[ORIGIN + '/w-tygodniu/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/w-tygodniu/${w}/`, lm])]; })())];   // N339, N375
 // N185: wpisy wideo (video sitemap) – tylko OPUBLIKOWANE odcinki (film + data publikacji minęła), przy stronie kalkulatora odcinka
 const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 let LICZBA_WIDEO = 0;
@@ -1975,7 +2025,7 @@ ${RAPORTY.map(R => `- [${R.tytul}](${ORIGIN}${SRP.adres(R)}): ranking z oficjaln
 
 - [Oszczędności](${ORIGIN}/oszczednosci/): porady z kwotą roczną liczoną kalkulatorem
 - [Okazje](${ORIGIN}/okazje/): oferty sprawdzone u źródła, bez prowizji i linków partnerskich
-- [Odcinki](${ORIGIN}/odcinki/): krótkie filmy z obliczeniami (YouTube, TikTok, Facebook @ilenaprawde)
+${OKOL ? `- [W okolicy](${ORIGIN}/weekend/): darmowe i tanie wyjścia na dowolny dzień w 16 województwach – ceny, dni i godziny sprawdzone u organizatora\n` : ''}- [Odcinki](${ORIGIN}/odcinki/): krótkie filmy z obliczeniami (YouTube, TikTok, Facebook @ilenaprawde)
 `);
 }
 console.log('Sitemap: ' + urls.length + ' adresów, ' + LICZBA_WIDEO + ' wpisów wideo');

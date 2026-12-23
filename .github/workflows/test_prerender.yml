@@ -3,9 +3,14 @@
 name: test_prerender
 on:
   workflow_dispatch:
+    inputs:
+      w_okolicy:
+        description: "N399: tak = te same testy przy WŁĄCZONYM widoku „W okolicy” (tylko w tym przebiegu, nic nie zapisuje na stronie)"
+        required: false
+        default: "nie"
   push:
     branches: [main]
-    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "przypomnij.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json", "dane/seo_auto.json", "test_zdania.js", "strony_zmiany.js", "dane/zmiany_2027.json", "test_urzedowe.js", "test_taryfy2027.js", "test_strzalki.js", "strony_weekend.js", "strony_tydzien.js", "test_filtry.js", "test_mapa.js", "mapa_polski.js", "mapa_polski_dane.js", "dopiski.js", "test_zalozenia.js", "test_zalozenia_wyjatki.json", "uklad.js", "uklad.css", "uklad_dane.js", "test_uklad.js", "dane/weekend_wydania.json"]
+    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "przypomnij.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json", "dane/seo_auto.json", "test_zdania.js", "strony_zmiany.js", "dane/zmiany_2027.json", "test_urzedowe.js", "test_taryfy2027.js", "test_strzalki.js", "strony_weekend.js", "strony_tydzien.js", "test_filtry.js", "test_mapa.js", "mapa_polski.js", "mapa_polski_dane.js", "dopiski.js", "test_zalozenia.js", "test_zalozenia_wyjatki.json", "uklad.js", "uklad.css", "uklad_dane.js", "test_uklad.js", "dane/weekend_wydania.json", "strony_okolica.js", "okolica.css", "test_okolica.js", "dane/w_okolicy.json"]
 
 permissions:
   contents: read
@@ -22,6 +27,12 @@ jobs:
       - run: |
           pip install --quiet playwright
           playwright install --with-deps chromium > /dev/null
+      - name: N399 – budowa z włączonym „W okolicy” (tylko na próbę, bez commitu)
+        if: github.event.inputs.w_okolicy == 'tak'
+        run: |
+          pip install --quiet pillow
+          node -e "const f='dane/w_okolicy.json',fs=require('fs'),d=JSON.parse(fs.readFileSync(f,'utf8'));d.wlaczone=true;fs.writeFileSync(f,JSON.stringify(d))"
+          CI=true node zbuduj.js | tail -n 3
       - run: python test_prerender.py
       # N226: wyszukiwarka i kontrola SEO zbudowanej strony (tytuły, opisy, canonical, sitemap, JSON-LD, linki wewnętrzne, 25 fraz z seo_frazy.js)
       - run: node test_szukaj.js | tail -n 3
@@ -53,6 +64,9 @@ jobs:
       - run: node test_filtry.js
       # N398: mapa Polski (16 województw, linki, liczby = lista, pole dotyku 44 px na 375 i 320 px, klawiatura, bez JS, ?z=, wydanie świąteczne)
       - run: node test_mapa.js
+      # N399: „W okolicy” – łączenie kart, dni, liczby = lista = mapa, stare adresy, 320/375 px, klawiatura; próba albo żywa strona zależnie od dane/w_okolicy.json
+      - run: node test_okolica.js
+      - run: node test_okolica.js --duzo
       # N397: nowy układ kalkulatora (próba /proba/<id>/) – wyniki = żywa strona, pierwsze pole na pierwszym ekranie, 320 px, czcionka 130%, czytnik
       - run: node test_uklad.js --tabela
       # N332: liczniki użycia (licznik.js) – do Workera idzie tylko „zdarzenie id”, nigdy wartości pól; ?test=1 / „nie licz mnie” = nic

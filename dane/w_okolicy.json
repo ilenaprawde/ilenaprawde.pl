@@ -1,0 +1,4 @@
+{
+ "_info": "N399: JEDEN przełącznik widoku „W okolicy” (jedna lista zamiast „Na weekend” + „W tygodniu”) – czyta go budowa strony (strony_weekend.js → OKOL) i automat fabryki (silnik/weekend.py → okolica_wl: oferty weekendowe codziennie, nie dopiero w czwartek). false = jak dotąd (dwie zakładki, czwartek), nowy widok tylko w próbie /proba/w-okolicy/. Włączenie: true + commit na main – strona przebuduje się sama. Cofnięcie: false. Opis: fabryka docs/OPERACJE.md → „W okolicy”.",
+ "wlaczone": false
+}

@@ -117,7 +117,7 @@ function wczytaj(fs, dzis, log = () => {}) {
   const karty = aktualny ? (D.karty || []).filter(k => { if (k && k.ukryta) return false; const bl = blKarty(k); if (bl.length) log(`UWAGA: dane/weekend.json – karta ${k && k.id} pominięta (${bl.join(', ')})`); return !bl.length && k.dni.some(d => d.d >= dzis); }) : [];
   const stale = {};
   Object.entries(D.stale || {}).forEach(([s, l]) => { if (WOJ.some(x => x[1] === s) && Array.isArray(l)) stale[s] = l.filter(x => x && x.t && x.url && /^https?:/.test(x.url) && typeof x.kw === 'number').slice(0, 3); });
-  return { weekend: aktualny ? w : null, wydanie: aktualny ? D.wydanie : null, karty, stale, ferie, wydania, dzis };
+  return { staleW: D.stale || {}, weekend: aktualny ? w : null, wydanie: aktualny ? D.wydanie : null, karty, stale, ferie, wydania, dzis };
 }
 // N391: wydania specjalne dla całej Polski (dane/weekend_wydania.json); brak albo błąd pliku = zwykłe czwartki
 function wczytajWydania(fs, dzis) {
@@ -225,20 +225,20 @@ function karta(k, h) {
   const { esc, ikona, udostepnij } = h;
   const [katN, katIk] = KAT[k.kat];
   const dom = k.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
-  const ics = `${h.sc || '/weekend'}/przypomnij/${k.id}.ics`;
+  const ics = h.icsHref ? h.icsHref(k) : `${h.sc || '/weekend'}/przypomnij/${k.id}.ics`;   // N399: haczyki h.icsHref, h.atr, h.kiedyTxt, h.warHtml – tylko „W okolicy” (strony_okolica.js); bez nich karta jak dotąd
   const dla = dlaK(k), sw = !!h.swieta, dniS = k.dni.map(d => d.d).sort();
   const inne = (h.siecInne || {})[k.id] || [];   // N375: ta sama promocja sieci w innych miastach województwa
   // N373: promocja – „180 zł zamiast 260 zł (−30%)”, pod spodem za co (np. za tor na godzinę, do 6 osób)
   const zaCo = (k.pod || '').replace(/\s*zamiast .*$/, '');
   const pod = k.zw != null ? `zamiast ${kwota(k.zw)}${zaCo ? ' · ' + esc(zaCo) : ''}` : esc(k.pod || (k.rodzaj === 'darmo' ? 'wstęp wolny' : ''));
-  return `<li class="we-k" id="w-${k.id}" data-id="${k.id}" data-rodzaj="${k.rodzaj}" data-z="${zDziecmi(k) ? 1 : 0}" data-a="${zeZnajomymi(k) ? 1 : 0}" data-q="${grupaK(k)}" data-miasto="${esc(k.miasto)}" data-dni="${dniS.join(' ')}"${(h.siec2 || new Set()).has(k.id) ? ' data-siec2="1"' : ''}${k.tyg ? ` data-tyg="1" data-g="${esc(k.bg ? (k.dop || '') : godziny(k.dni[0]))}"` : ''}>
+  return `<li class="we-k" id="w-${k.id}" data-id="${k.id}" data-rodzaj="${k.rodzaj}" data-z="${zDziecmi(k) ? 1 : 0}" data-a="${zeZnajomymi(k) ? 1 : 0}" data-q="${grupaK(k)}" data-miasto="${esc(k.miasto)}" data-dni="${dniS.join(' ')}"${(h.siec2 || new Set()).has(k.id) ? ' data-siec2="1"' : ''}${k.tyg ? ` data-tyg="1" data-g="${esc(k.bg ? (k.dop || '') : godziny(k.dni[0]))}"` : ''}${h.atr ? h.atr(k) : ''}>
  <p class="we-r"><b class="we-zn we-${k.rodzaj}">${esc(RODZAJ[k.rodzaj])}${k.rodzaj === 'taniej' && k.proc ? ` −${k.proc}%` : ''}</b>${DLA[dla] ? ' ' + DLA[dla] : (k.dzieci ? ' z dziećmi' : '')}</p>
  <p class="we-kw"><b>${k.kw === 0 ? '0\u00a0zł' : kwota(k.kw)}</b><span>${pod}</span></p>
  <h3 class="we-t">${esc(k.t)}</h3>
- <p class="we-g">${ikona('map-pin', 'tik m')}${esc(k.miasto)}${h.polska ? ', ' + esc(wojNazwa(k.woj)) : ''} · <span class="we-kd">${esc(k.tyg ? kiedyTyg(k, h.dzis) : kiedy(k, sw))}</span></p>
+ <p class="we-g">${ikona('map-pin', 'tik m')}${esc(k.miasto)}${h.polska ? ', ' + esc(wojNazwa(k.woj)) : ''} · <span class="we-kd">${esc(h.kiedyTxt ? h.kiedyTxt(k) : k.tyg ? kiedyTyg(k, h.dzis) : kiedy(k, sw))}</span></p>
  <p class="we-o">${esc(k.opis)}</p>${k.bg ? (k.rep ? `\n <p class="we-w we-bg">Godziny seansów sprawdź w repertuarze: <a href="${esc(k.rep)}" target="_blank" rel="noopener nofollow">repertuar kina</a>.</p>` : `\n <p class="we-w we-bg">${BEZ_GODZIN}: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">strona organizatora</a>.</p>`) : ''}${inne.length ? `\n <p class="we-w we-siec">Ta sama promocja także w: ${inne.slice(0, SIEC_MAX).map(([id, m]) => `<a href="#w-${id}" data-pokaz="${id}">${esc(m)}</a>`).join(', ')}${inne.length > SIEC_MAX ? ` i jeszcze ${inne.length - SIEC_MAX} – wybierz województwo` : ''}.</p>` : ''}
  ${k.osz && k.rodzaj !== 'niedroga' ? `<p class="we-w"><b>Taniej o:</b> ${kwota(k.osz)} ${k.za === 'rodzina' ? 'na rodzinę 2+2' : k.za === 'grupa' ? 'na grupę' : 'na osobę'}.</p>` : ''}
- ${k.war ? `<p class="we-w"><b>Warunki:</b> ${linie(k.war, esc)}</p>` : ''}
+ ${h.warHtml ? h.warHtml(k) : k.war ? `<p class="we-w"><b>Warunki:</b> ${linie(k.war, esc)}</p>` : ''}
  ${k.rez ? `<p class="we-w"><b>Rezerwacja:</b> ${esc(k.rez)}</p>` : ''}
  ${k.cr != null && k.podstawa ? `<p class="we-w"><b>Jak liczymy:</b> ${linie(k.podstawa, esc)}</p>` : ''}
  <p class="we-z">Organizator: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">${esc(k.org)}</a> (${esc(dom)}), ${k.reczna ? 'sprawdzone ręcznie' : 'sprawdzone'} ${dataKr(k.zrd)}.</p>
@@ -246,11 +246,14 @@ function karta(k, h) {
 </li>`;
 }
 
-function zakladki(akt, baza) {   // N375: trzecia zakładka „W tygodniu” (bez nowej pozycji w menu)
-  const z = [['okazje', '/okazje/', 'Okazje'], ['weekend', '/weekend/', 'Na weekend'], ['tydzien', '/w-tygodniu/', 'W tygodniu']];
+function zakladki(akt, baza, ok) {   // N375: trzecia zakładka „W tygodniu” (bez nowej pozycji w menu); N399: ok = adres „W okolicy” → dwie zakładki
+  const z = ok || OKOL() ? [['okazje', '/okazje/', 'Okazje'], ['okolica', ok || '/weekend/', 'W okolicy']] : [['okazje', '/okazje/', 'Okazje'], ['weekend', '/weekend/', 'Na weekend'], ['tydzien', '/w-tygodniu/', 'W tygodniu']];
   return `<nav class="we-tab" aria-label="Okazje">${z.map(([id, u, n]) => `<a href="${baza}${u}"${akt === id ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
 }
 
+// N399: JEDEN przełącznik „W okolicy” – dane/w_okolicy.json {"wlaczone": true|false} (czyta go też fabryka: silnik/weekend.py → okolica_wl)
+let OKOL_W = null;
+const OKOL = () => { if (OKOL_W === null) { try { OKOL_W = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'dane/w_okolicy.json'), 'utf8')).wlaczone === true; } catch (e) { OKOL_W = false; } } return OKOL_W; };
 const MP = require('./mapa_polski.js');   // N398: mapa Polski
 // N391: liczba ofert = karty widoczne na liście (sieć w kilku miastach liczy się raz) – ta sama w „Województwo”, zdaniu pod tytułem i „Wszystkie (N)”
 const ileOfert = L => L.length - sieci(L).siec2.size;
@@ -593,4 +596,4 @@ if (require.main === module) {
   process.exit(bl.length ? 1 : 0);
 }
 
-module.exports = { widok, wszystkieKarty, wczytajFerie, terminFerii, zakresFerii, miastaZwin, mapaPL, mapaWoj, filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, DLA, KATEG, NIEDROGIE, POLSKA, zDziecmi, zeZnajomymi, ileOfert, odmOf, wyborDla, wyborMiastaPL, glowaDla, bazowa, uloz, grupaK, polska, polskaDane, planWydan, zapowiedz, zapHtml, okresW, okresNazwa, slug, miejscowosci, przeplot, wSkrypt, PUSTO, INFO, linijkaFerii, ILE_NARAZ, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };
+module.exports = { OKOL, terminyHtml, mapaDane, linie, godziny, DUZE, KATEG, DLA, widok, wszystkieKarty, wczytajFerie, terminFerii, zakresFerii, miastaZwin, mapaPL, mapaWoj, filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, NIEDROGIE, POLSKA, zDziecmi, zeZnajomymi, ileOfert, odmOf, wyborDla, wyborMiastaPL, glowaDla, bazowa, uloz, grupaK, polska, polskaDane, planWydan, zapowiedz, zapHtml, okresW, okresNazwa, slug, miejscowosci, przeplot, wSkrypt, PUSTO, INFO, linijkaFerii, ILE_NARAZ, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };
