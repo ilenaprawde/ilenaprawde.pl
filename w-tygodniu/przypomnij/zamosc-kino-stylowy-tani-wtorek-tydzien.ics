@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zamosc-kino-stylowy-tani-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Zamość: Tani wtorek w kinie Stylowy – 20 zł
+LOCATION:Zamość
+DESCRIPTION:20 zł za osobę zamiast 25 zł. Co wtorek każdy film taniej
+ \, także w 3D. Warunki: Okulary 3D 5 zł. Przy zakupie online doliczana
+  jest opłata 3%. Godziny i ewentualne zamknięcia sprawdź przed wyjśc
+ iem. Sprawdź u organizatora: https://www.stylowy.net/cennik/
+URL:https://www.stylowy.net/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Zamość: Tani wtorek w kinie Stylowy – 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

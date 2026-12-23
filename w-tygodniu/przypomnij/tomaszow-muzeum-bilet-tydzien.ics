@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tomaszow-muzeum-bilet-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Tomaszów Mazowiecki: muzeum w pałacu – 12 zł
+LOCATION:Tomaszów Mazowiecki
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 38 zł. Pałac Ostrowskich z
+  wystawami o historii miasta i przyrodzie. Warunki: We wtorek wstęp za 
+ darmo. Sprawdź u organizatora: https://www.muzeumtomaszow.pl/dla-zwiedz
+ ajacych/godziny-otwarcia
+URL:https://www.muzeumtomaszow.pl/dla-zwiedzajacych/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Tomaszów Mazowiecki: muzeum w pałacu – 12 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

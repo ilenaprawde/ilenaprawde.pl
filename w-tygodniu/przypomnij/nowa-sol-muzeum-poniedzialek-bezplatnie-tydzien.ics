@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nowa-sol-muzeum-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T090000
+DTEND;TZID=Europe/Warsaw:20261228T153000
+SUMMARY:Muzeum w Nowej Soli: w poniedziałek za darmo
+LOCATION:Nowa Sól
+DESCRIPTION:0 zł wstęp wolny. Willa fabrykanta z wystawami o mieście\,
+  nici i dawnym przemyśle. Warunki: Ostatnie wejście pół godziny prze
+ d zamknięciem. Sprawdź u organizatora: https://muzeum-nowasol.pl/index
+ .php/wydawnictwa/bierzace/230-godziny-otwarcia.html
+URL:https://muzeum-nowasol.pl/index.php/wydawnictwa/bierzace/230-godziny-
+ otwarcia.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Nowej Soli: w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

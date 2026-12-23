@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:swiecie-kino-wrzos-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Świecie: Kino Wrzos od środy do piątku – 20 zł
+LOCATION:Świecie
+DESCRIPTION:20 zł za osobę. Miejskie kino z nowościami\, tańsze niż 
+ w weekend. Warunki: Nie dotyczy wydarzeń specjalnych. We wtorek 16 zł.
+  Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u o
+ rganizatora: https://www.ckswiecie.eu/kino-wrzos/cennik-biletow
+URL:https://www.ckswiecie.eu/kino-wrzos/cennik-biletow
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Świecie: Kino Wrzos od środy do piątku – 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

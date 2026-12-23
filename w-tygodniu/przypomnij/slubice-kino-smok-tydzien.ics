@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:slubice-kino-smok-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T170000
+DTEND;TZID=Europe/Warsaw:20270108T190000
+SUMMARY:Słubice: Kino SMOK – seans za 20 zł
+LOCATION:Słubice
+DESCRIPTION:20 zł za osobę. „Chmurka i Burza” – krótki film o ps
+ ich siostrach dla najmłodszych. Warunki: Film dla dzieci\, trwa 50 minu
+ t. Sprawdź u organizatora: https://smok.slubice.pl/kino/
+URL:https://smok.slubice.pl/kino/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Słubice: Kino SMOK – seans za 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

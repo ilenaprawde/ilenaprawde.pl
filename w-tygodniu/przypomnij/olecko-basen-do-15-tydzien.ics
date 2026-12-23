@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olecko-basen-do-15-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T060000
+DTEND;TZID=Europe/Warsaw:20261228T150000
+SUMMARY:Olecko: basen do 15:00 – 12 zł\, rodzina 28 zł
+LOCATION:Olecko
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 28 zł. W dni powszednie prz
+ ed 15:00 pływanie jest najtańsze. Rodzina ma wspólny bilet. Warunki: 
+ Po 15:00 bilet kosztuje 15 zł. Sprawdź u organizatora: https://mosir.o
+ lecko.pl/cennik-plywalnia-i-spa/
+URL:https://mosir.olecko.pl/cennik-plywalnia-i-spa/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Olecko: basen do 15:00 – 12 zł\, rodzina 28 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

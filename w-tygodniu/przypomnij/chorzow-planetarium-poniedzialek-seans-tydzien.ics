@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:chorzow-planetarium-poniedzialek-seans-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270111T143000
+DTEND;TZID=Europe/Warsaw:20270111T190000
+SUMMARY:Planetarium w Chorzowie – w poniedziałek seans\, rodzina 50 z
+ ł
+LOCATION:Chorzów
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 50 zł. Trzy kwadranse filmu
+  pod kopułą planetarium. Warunki: Godziny seansów wybierz przy zakupi
+ e biletu. W poniedziałek działa tylko sala z kopułą. Sprawdź u orga
+ nizatora: https://www.planetarium.edu.pl/index/cennik.html
+URL:https://www.planetarium.edu.pl/index/cennik.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Planetarium w Chorzowie – w poniedziałek seans\, rodzina 5
+ 0 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

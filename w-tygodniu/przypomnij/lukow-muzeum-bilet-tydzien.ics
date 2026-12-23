@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lukow-muzeum-bilet-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T080000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Muzeum w Łukowie – bilet 10 zł
+LOCATION:Łuków
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 30 zł. Słynne łukowskie a
+ monity i wystawy o regionie. Warunki: W niedzielę wstęp za darmo. Spra
+ wdź u organizatora: https://muzeum.lukow.pl/dla-zwiedzajacych/
+URL:https://muzeum.lukow.pl/dla-zwiedzajacych/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Łukowie – bilet 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

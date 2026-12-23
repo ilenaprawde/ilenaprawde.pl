@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:dzialdowo-muzeum-zamek-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T170000
+SUMMARY:Działdowo: muzeum w zamku krzyżackim – 18 zł
+LOCATION:Działdowo
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 60 zł. Wystawa o mieście i
+  ludziach dawnego pogranicza w murach zamku. Warunki: Dzieci do 14 lat z
+  opiekunem. Sprawdź u organizatora: https://muzeum.dzialdowo.pl/?page_i
+ d=551
+URL:https://muzeum.dzialdowo.pl/?page_id=551
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Działdowo: muzeum w zamku krzyżackim – 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

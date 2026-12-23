@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:strzelce-plywalnia-do-12-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T063000
+DTEND;TZID=Europe/Warsaw:20261228T120000
+SUMMARY:Strzelce Opolskie: basen przed południem taniej
+LOCATION:Strzelce Opolskie
+DESCRIPTION:14 zł za osobę zamiast 19 zł. Rano i do południa godzina 
+ pływania kosztuje 5 zł mniej. Warunki: Niższa cena tylko do 12:00. Sp
+ rawdź u organizatora: https://mosir-strzelceopolskie.pl/files/docs/cenn
+ ik_zmiany_od_01.10.20.pdf
+URL:https://mosir-strzelceopolskie.pl/files/docs/cennik_zmiany_od_01.10.2
+ 0.pdf
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Strzelce Opolskie: basen przed południem taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

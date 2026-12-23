@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sokolka-hokej-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T190000
+DTEND;TZID=Europe/Warsaw:20270104T203000
+SUMMARY:Sokółka: hokej na lodzie za darmo
+LOCATION:Sokółka
+DESCRIPTION:0 zł wstęp wolny. Dwa wieczory w tygodniu wspólna gra w ho
+ keja na miejskim lodowisku. Warunki: Zajęcia zależą od pogody i stanu
+  lodu. Sprawdź u organizatora: https://osir.sokolka.pl/lodowisko/
+URL:https://osir.sokolka.pl/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sokółka: hokej na lodzie za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

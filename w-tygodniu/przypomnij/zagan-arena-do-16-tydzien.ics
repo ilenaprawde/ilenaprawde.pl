@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zagan-arena-do-16-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T070000
+DTEND;TZID=Europe/Warsaw:20261228T160000
+SUMMARY:Żagań: basen Arena do 16:00 – 16 zł
+LOCATION:Żagań
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 54 zł. Miejski basen. Wcze
+ śniej w ciągu dnia pływasz taniej. Warunki: Po 16:00 bilet kosztuje 1
+ 8 zł. Sprawdź u organizatora: http://arena.zagan.pl/cennik/
+URL:http://arena.zagan.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Żagań: basen Arena do 16:00 – 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

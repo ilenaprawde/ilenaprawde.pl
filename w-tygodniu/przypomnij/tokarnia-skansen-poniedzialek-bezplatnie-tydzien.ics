@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tokarnia-skansen-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270111T090000
+DTEND;TZID=Europe/Warsaw:20270111T150000
+SUMMARY:Skansen w Tokarni: w poniedziałek za darmo
+LOCATION:Tokarnia
+DESCRIPTION:0 zł wstęp wolny. Spacer między starymi chatami\, wiatraka
+ mi i dworem. Warunki: Same budynki z zewnątrz\, bez wnętrz. Sprawdź u
+  organizatora: https://mwk.com.pl/zwiedzanie/godziny-otwarcia/
+URL:https://mwk.com.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Skansen w Tokarni: w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

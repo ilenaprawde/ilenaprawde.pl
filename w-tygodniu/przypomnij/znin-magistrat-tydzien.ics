@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:znin-magistrat-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T080000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Muzeum w żnińskim Magistracie – bilet 12 zł
+LOCATION:Żnin
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 44 zł. Wystawy w ratuszu na
+  żnińskim rynku\, czasowe w tej samej cenie. Warunki: Kasa czynna pó
+ ł godziny krócej. Sprawdź u organizatora: https://mzp.gminaznin.pl/go
+ dziny-otwarcia-magistrat/
+URL:https://mzp.gminaznin.pl/godziny-otwarcia-magistrat/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w żnińskim Magistracie – bilet 12 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

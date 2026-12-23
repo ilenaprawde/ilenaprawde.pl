@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wegorzewo-muzeum-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T153000
+SUMMARY:Węgorzewo: muzeum w poniedziałek za darmo
+LOCATION:Węgorzewo
+DESCRIPTION:0 zł wstęp wolny. Mazurskie chaty\, stroje i dawne rzemios
+ ło. W poniedziałek bez biletu. Warunki: Wejścia o pełnych godzinach\
+ , ostatnie o 14:00. Wystawy czasowe 10 zł. Sprawdź u organizatora: htt
+ ps://muzeum-wegorzewo.pl/oferta/zwiedzanie
+URL:https://muzeum-wegorzewo.pl/oferta/zwiedzanie
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Węgorzewo: muzeum w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

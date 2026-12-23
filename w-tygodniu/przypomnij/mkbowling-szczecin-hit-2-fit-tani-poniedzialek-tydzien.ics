@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mkbowling-szczecin-hit-2-fit-tani-poniedzialek-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270111T150000
+DTEND;TZID=Europe/Warsaw:20270111T220000
+SUMMARY:MK Bowling Szczecin Hit2Fit: Tani Poniedziałek na kręglach
+LOCATION:Szczecin
+DESCRIPTION:59 zł za tor na godzinę\, do 6 osób zamiast 99 zł. Tor do
+  kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześc
+ iu osób na jednym torze. Warunki: obowiązkowe wypożyczenie obuwia 4 z
+ ł za parę (osobno)\; tylko klienci indywidualni\; promocje się nie ł
+ ączą Sprawdź u organizatora: https://www.mkbowling.pl/szczecin/hit-2-
+ fit/cennik/
+URL:https://www.mkbowling.pl/szczecin/hit-2-fit/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:MK Bowling Szczecin Hit2Fit: Tani Poniedziałek na kręglach
+END:VALARM
+END:VEVENT
+END:VCALENDAR

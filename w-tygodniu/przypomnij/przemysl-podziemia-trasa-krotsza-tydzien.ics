@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:przemysl-podziemia-trasa-krotsza-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T160000
+DTEND;TZID=Europe/Warsaw:20270107T170000
+SUMMARY:Podziemia Przemyśla po 16:00 – 16 zł\, rodzina 48 zł
+LOCATION:Przemyśl
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 48 zł. Podziemny spacer w c
+ entrum Przemyśla. Wejście przy pomniku Jana III Sobieskiego. Warunki: 
+ To krótsza trasa\, wejścia tylko między 16:00 a 17:00. Pełna trasa w
+ cześniej kosztuje 24 zł. Sprawdź u organizatora: https://podziemia.pr
+ zemysl.eu/30/cennik.html
+URL:https://podziemia.przemysl.eu/30/cennik.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Podziemia Przemyśla po 16:00 – 16 zł\, rodzina 48 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

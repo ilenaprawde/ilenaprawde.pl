@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zdunska-wola-muzeum-bilet-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T180000
+SUMMARY:Zduńska Wola: muzeum – 15 zł\, dzieci 4 zł
+LOCATION:Zduńska Wola
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 38 zł. Dzieje miasta tkaczy
+  i dom pełen pamiątek po mieszkańcach. Warunki: We wtorek wstęp za d
+ armo. Sprawdź u organizatora: https://muzeumzdunskawola.pl/zaplanuj-wiz
+ yte/
+URL:https://muzeumzdunskawola.pl/zaplanuj-wizyte/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zduńska Wola: muzeum – 15 zł\, dzieci 4 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

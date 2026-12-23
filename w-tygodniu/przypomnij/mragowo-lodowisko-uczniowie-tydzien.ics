@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mragowo-lodowisko-uczniowie-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T140000
+DTEND;TZID=Europe/Warsaw:20270107T210000
+SUMMARY:Mrągowo: lodowisko dla uczniów za 5 zł
+LOCATION:Mrągowo
+DESCRIPTION:5 zł za osobę. Po lekcjach na łyżwy bez limitu czasu. Lod
+ owisko na os. Mazurskim 12. Warunki: Cena dla uczniów z legitymacją\, 
+ tylko w dni nauki szkolnej. Sprawdź u organizatora: https://www.it.mrag
+ owo.pl/news/rusza-sezon-na-lodowisku-w-mragowie
+URL:https://www.it.mragowo.pl/news/rusza-sezon-na-lodowisku-w-mragowie
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Mrągowo: lodowisko dla uczniów za 5 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

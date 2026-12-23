@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ketrzyn-zamek-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Zamek w Kętrzynie – muzeum za 17 zł
+LOCATION:Kętrzyn
+DESCRIPTION:17 zł za osobę · rodzina 2+2: 58 zł. Krzyżacki zamek z w
+ ystawami i makietą multimedialną o historii miasta. Warunki: Ostatnie 
+ wejście pół godziny przed zamknięciem. Sprawdź u organizatora: http
+ s://www.muzeum.ketrzyn.pl/zwiedzanie/
+URL:https://www.muzeum.ketrzyn.pl/zwiedzanie/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zamek w Kętrzynie – muzeum za 17 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

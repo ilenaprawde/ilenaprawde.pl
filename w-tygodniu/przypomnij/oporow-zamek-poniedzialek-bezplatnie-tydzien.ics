@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:oporow-zamek-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270111T100000
+DTEND;TZID=Europe/Warsaw:20270111T160000
+SUMMARY:Zamek w Oporowie: w poniedziałek za darmo
+LOCATION:Oporów
+DESCRIPTION:0 zł wstęp wolny. Średniowieczny zamek otoczony fosą\, z 
+ komnatami i parkiem. Warunki: Ostatnie wejście o 15:30. Sprawdź u orga
+ nizatora: https://zamekoporow.pl/zwiedzanie/
+URL:https://zamekoporow.pl/zwiedzanie/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zamek w Oporowie: w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

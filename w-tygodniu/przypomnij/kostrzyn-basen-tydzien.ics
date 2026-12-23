@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kostrzyn-basen-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Kostrzyn: basen w dzień powszedni – 16 zł
+LOCATION:Kostrzyn nad Odrą
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 54 zł. Miejska pływalnia. 
+ W tygodniu godzina jest tańsza niż w weekend. Warunki: Za dłuższy po
+ byt dopłata za każdą minutę. Godziny i ewentualne zamknięcia sprawd
+ ź przed wyjściem. Sprawdź u organizatora: https://basenkostrzyn.pl/ce
+ nnik.pdf
+URL:https://basenkostrzyn.pl/cennik.pdf
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kostrzyn: basen w dzień powszedni – 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:swiecie-kino-wrzos-tani-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Świecie: Tani wtorek w Kinie Wrzos – 16 zł
+LOCATION:Świecie
+DESCRIPTION:16 zł za osobę. Wszystkie filmy w jednej cenie\, także w 3
+ D. Warunki: Okulary 3D 4 zł. Godziny i ewentualne zamknięcia sprawdź 
+ przed wyjściem. Sprawdź u organizatora: https://www.ckswiecie.eu/kino-
+ wrzos/cennik-biletow
+URL:https://www.ckswiecie.eu/kino-wrzos/cennik-biletow
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Świecie: Tani wtorek w Kinie Wrzos – 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

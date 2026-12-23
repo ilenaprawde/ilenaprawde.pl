@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:swiebodzin-muzeum-piatek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T090000
+DTEND;TZID=Europe/Warsaw:20270108T160000
+SUMMARY:Muzeum w Świebodzinie: w piątek za darmo
+LOCATION:Świebodzin
+DESCRIPTION:0 zł wstęp wolny. Historia miasta w zabytkowym ratuszu na r
+ ynku. Warunki: Muzeum mieści się w ratuszu. Sprawdź u organizatora: h
+ ttps://www.muzeumswiebodzin.pl/
+URL:https://www.muzeumswiebodzin.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Świebodzinie: w piątek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

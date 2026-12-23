@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:braniewo-basen-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T210000
+SUMMARY:Braniewo: godzina na basenie – 19 zł
+LOCATION:Braniewo
+DESCRIPTION:19 zł za osobę. Kryty basen z częścią rekreacyjną dla d
+ zieci. Warunki: W części godzin basen mają szkoły – grafik jest na
+  stronie. Sprawdź u organizatora: https://mos.braniewo.pl/basen/
+URL:https://mos.braniewo.pl/basen/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Braniewo: godzina na basenie – 19 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:slubice-kino-diuna-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270108T183000
+DTEND;TZID=Europe/Warsaw:20270108T203000
+SUMMARY:Słubice: „Diuna: Część trzecia” za 20 zł
+LOCATION:Słubice
+DESCRIPTION:20 zł za osobę. Głośna premiera w miejskim kinie taniej n
+ iż w dużych sieciach. Warunki: Film z napisami\, od 12 lat\, trwa 150 
+ minut. Sprawdź u organizatora: https://smok.slubice.pl/kino/
+URL:https://smok.slubice.pl/kino/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Słubice: „Diuna: Część trzecia” za 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

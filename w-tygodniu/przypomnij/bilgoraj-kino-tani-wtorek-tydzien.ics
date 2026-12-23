@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bilgoraj-kino-tani-wtorek-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Biłgoraj: Tani wtorek w kinie BCK – 20 zł
+LOCATION:Biłgoraj
+DESCRIPTION:20 zł za osobę. Najtańszy dzień na film w Biłgoraju. War
+ unki: Nie dotyczy wtorków w święta i pokazów specjalnych. Godziny i 
+ ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora
+ : https://www.bck.lbl.pl/kino
+URL:https://www.bck.lbl.pl/kino
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Biłgoraj: Tani wtorek w kinie BCK – 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

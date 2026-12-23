@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nysa-plywalnia-do-18-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T063000
+DTEND;TZID=Europe/Warsaw:20261228T180000
+SUMMARY:Nysa: pływalnia w dzień powszedni – 18 zł
+LOCATION:Nysa
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 52 zł. W dzień basen jest 
+ tańszy niż wieczorem i w weekend. Dla rodziny jeden wspólny bilet. Wa
+ runki: Cena do 18:00\, potem drożej. Sprawdź u organizatora: https://w
+ ww.arn.nysa.pl/obiekty_sportowe/cenniki_plywalni/printpdf
+URL:https://www.arn.nysa.pl/obiekty_sportowe/cenniki_plywalni/printpdf
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Nysa: pływalnia w dzień powszedni – 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

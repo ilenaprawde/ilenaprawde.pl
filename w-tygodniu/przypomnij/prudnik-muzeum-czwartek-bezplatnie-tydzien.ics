@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:prudnik-muzeum-czwartek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Muzeum Ziemi Prudnickiej: w czwartek za darmo
+LOCATION:Prudnik
+DESCRIPTION:0 zł wstęp wolny. Zwiedzanie Arsenału w centrum Prudnika. 
+ W czwartek nie płacisz za bilet. Warunki: Wejścia o pełnych godzinach
+ \, ostatnie o 15:00. Sprawdź u organizatora: http://www.muzeumprudnik.p
+ l/muzeum-strona-b1f55-godziny_otwarcia.html
+URL:http://www.muzeumprudnik.pl/muzeum-strona-b1f55-godziny_otwarcia.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Ziemi Prudnickiej: w czwartek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

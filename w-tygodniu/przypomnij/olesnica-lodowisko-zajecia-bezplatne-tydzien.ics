@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olesnica-lodowisko-zajecia-bezplatne-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T150000
+DTEND;TZID=Europe/Warsaw:20270104T163000
+SUMMARY:Oleśnica: darmowa nauka jazdy na łyżwach
+LOCATION:Oleśnica
+DESCRIPTION:0 zł wstęp wolny. Instruktor uczy jazdy na łyżwach trzy r
+ azy w tygodniu. Warunki: Łyżwy z wypożyczalni 10 zł. Sprawdź u orga
+ nizatora: https://atol.olesnica.pl/aktualnosci/index/Bezplatne-zajecia-n
+ a-lodowisku/idn:301
+URL:https://atol.olesnica.pl/aktualnosci/index/Bezplatne-zajecia-na-lodow
+ isku/idn:301
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Oleśnica: darmowa nauka jazdy na łyżwach
+END:VALARM
+END:VEVENT
+END:VCALENDAR

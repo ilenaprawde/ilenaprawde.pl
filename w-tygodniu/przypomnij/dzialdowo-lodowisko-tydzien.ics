@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:dzialdowo-lodowisko-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T200000
+SUMMARY:Działdowo: lodowisko – 15 zł\, dzieci 10 zł
+LOCATION:Działdowo
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Lodowisko przy ul. 
+ Świerkowej\, czynne cały tydzień. Warunki: Łyżwy 10 zł. Sprawdź u
+  organizatora: https://mosirdzialdowo.pl/cennik/
+URL:https://mosirdzialdowo.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Działdowo: lodowisko – 15 zł\, dzieci 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

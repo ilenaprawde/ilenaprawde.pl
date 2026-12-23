@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:pisz-muzeum-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T160000
+SUMMARY:Muzeum Ziemi Piskiej – bilet 15 zł
+LOCATION:Pisz
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 44 zł. Małe muzeum w piski
+ m ratuszu o Mazurach\, Puszczy Piskiej i dawnych mieszkańcach. Warunki:
+  Płatność gotówką albo kartą. Sprawdź u organizatora: https://www
+ .muzeumziemipiskiej.pl/p\,67\,godziny-otwarcia
+URL:https://www.muzeumziemipiskiej.pl/p,67,godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Ziemi Piskiej – bilet 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

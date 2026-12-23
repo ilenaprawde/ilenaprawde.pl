@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bilgoraj-muzeum-bilet-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Muzeum w Biłgoraju – bilet 10 zł
+LOCATION:Biłgoraj
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 36 zł. Dzieje Biłgoraja\, 
+ sitarze i życie dawnego miasta. Warunki: We wtorek wstęp za darmo. Spr
+ awdź u organizatora: https://muzeumbilgoraj.pl/o-muzeum/zwiedzanie/
+URL:https://muzeumbilgoraj.pl/o-muzeum/zwiedzanie/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Biłgoraju – bilet 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

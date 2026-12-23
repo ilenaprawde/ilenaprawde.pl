@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:stalowa-wola-plywalnia-do-15-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T070000
+DTEND;TZID=Europe/Warsaw:20261228T150000
+SUMMARY:Stalowa Wola: pływalnia do 15:00 – 16 zł
+LOCATION:Stalowa Wola
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 54 zł. Kryta pływalnia\, p
+ rzed południem tańsza niż wieczorem. Warunki: Cena za 66 minut. Po 15
+ :00 bilet kosztuje 20 zł. Sprawdź u organizatora: https://sir.stalowa-
+ wola.pl/plywalnia-kryta/cennik2-2/
+URL:https://sir.stalowa-wola.pl/plywalnia-kryta/cennik2-2/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Stalowa Wola: pływalnia do 15:00 – 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

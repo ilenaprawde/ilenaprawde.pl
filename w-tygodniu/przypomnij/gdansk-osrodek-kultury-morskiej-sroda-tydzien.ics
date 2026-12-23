@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-osrodek-kultury-morskiej-sroda-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T130000
+DTEND;TZID=Europe/Warsaw:20261230T170000
+SUMMARY:Łodzie ludów świata w Gdańsku – w środę za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Prawdziwe łodzie z całego świata\, od 
+ weneckiej gondoli po azjatycki sampan. Ośrodek Kultury Morskiej\, ul. T
+ okarska. Warunki: Sala interaktywna jest płatna. Ostatnie wejście godz
+ inę przed zamknięciem. Sprawdź u organizatora: https://nmm.pl/index.p
+ hp/osrodek-kultury-morskiej
+URL:https://nmm.pl/index.php/osrodek-kultury-morskiej
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Łodzie ludów świata w Gdańsku – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

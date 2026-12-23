@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zyrardow-lodowisko-happy-hours-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T190000
+DTEND;TZID=Europe/Warsaw:20270104T210000
+SUMMARY:Żyrardów: wieczorne łyżwy za 20 zł zamiast 30 zł
+LOCATION:Żyrardów
+DESCRIPTION:20 zł za osobę zamiast 30 zł. Wieczorem jeździsz pod dach
+ em bez limitu czasu o jedną trzecią taniej. Warunki: W złą pogodę l
+ odowisko może być zamknięte. Sprawdź u organizatora: http://www.aqua
+ .zyrardow.pl/kompleks/lodowisko/
+URL:http://www.aqua.zyrardow.pl/kompleks/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Żyrardów: wieczorne łyżwy za 20 zł zamiast 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostroda-aquapark-do-14-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T110000
+DTEND;TZID=Europe/Warsaw:20261228T140000
+SUMMARY:Aquapark Ostróda: godzina do 14:00 taniej
+LOCATION:Ostróda
+DESCRIPTION:18 zł za osobę zamiast 23 zł. Basen\, sauny i grota solna 
+ w jednym bilecie. Przed 14:00 taniej o 5 zł. Warunki: Niższa cena przy
+  wejściu od 11:00 do 14:00. Sprawdź u organizatora: https://www.aquaos
+ troda.pl/cennik.html
+URL:https://www.aquaostroda.pl/cennik.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aquapark Ostróda: godzina do 14:00 taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:busko-plywalnia-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T210000
+SUMMARY:Busko-Zdrój: pływalnia z torem przeszkód – 14 zł
+LOCATION:Busko-Zdrój
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 50 zł. Na basenie stoi wodn
+ y tor przeszkód\, w cenie zwykłego biletu. Warunki: Każda kolejna min
+ uta 20 groszy. Sprawdź u organizatora: https://www.bosir.busko.pl/obiek
+ ty/plywalnia-miejska/
+URL:https://www.bosir.busko.pl/obiekty/plywalnia-miejska/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Busko-Zdrój: pływalnia z torem przeszkód – 14 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

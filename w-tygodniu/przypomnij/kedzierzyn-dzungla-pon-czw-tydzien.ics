@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kedzierzyn-dzungla-pon-czw-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T120000
+DTEND;TZID=Europe/Warsaw:20261228T190000
+SUMMARY:Dżungla Kędzierzyn-Koźle: godzina zabawy taniej
+LOCATION:Kędzierzyn-Koźle
+DESCRIPTION:26 zł za osobę zamiast 31 zł. Sala zabaw dla dzieci. Od po
+ niedziałku do czwartku godzina jest tańsza o 5 zł. Warunki: Po godzin
+ ie dopłata 4\,50 zł za każde 10 minut. Sprawdź u organizatora: https
+ ://dzungla.com.pl/cennik-kedzierzyn-kozle/
+URL:https://dzungla.com.pl/cennik-kedzierzyn-kozle/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dżungla Kędzierzyn-Koźle: godzina zabawy taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

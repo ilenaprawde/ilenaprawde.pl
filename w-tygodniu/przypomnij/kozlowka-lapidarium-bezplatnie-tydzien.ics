@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kozlowka-lapidarium-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T110000
+DTEND;TZID=Europe/Warsaw:20270107T190000
+SUMMARY:Kozłówka: Lapidarium i „Rodzinny album” za darmo
+LOCATION:Kozłówka
+DESCRIPTION:0 zł wstęp wolny. Dwie wystawy w oficynach pałacu i spacer
+  – bez kupowania biletu. Warunki: Pałac zwiedza się z osobnym bilete
+ m. Parking 15 zł. Sprawdź u organizatora: https://muzeumzamoyskich.pl/
+ godziny-otwarcia/
+URL:https://muzeumzamoyskich.pl/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kozłówka: Lapidarium i „Rodzinny album” za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR
