@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:katowice-muzeum-slaskie-wtorek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T200000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T200000
 SUMMARY:Muzeum Śląskie w Katowicach – we wtorek za darmo
 LOCATION:Katowice
 DESCRIPTION:0 zł wstęp wolny. Muzeum przy ul. Dobrowolskiego 1. We wtor

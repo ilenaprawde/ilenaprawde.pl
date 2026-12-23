@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-eiger-studencki-piatek-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
+DTSTAMP:20261223T050000Z
 DTSTART;TZID=Europe/Warsaw:20270108T150000
 DTEND;TZID=Europe/Warsaw:20270108T220000
 SUMMARY:Ścianka Eiger Wrocław: w piątek studenci płacą 30 zł

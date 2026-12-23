@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bydgoszcz-lodowisko-fordon-dni-powszednie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
 SUMMARY:Lodowisko Fordon w Bydgoszczy – w tygodniu 7 zł
 LOCATION:Bydgoszcz
 DESCRIPTION:7 zł za osobę zamiast 12 zł. Kryte lodowisko przy ul. Goll

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-termy-sodowa-studenci-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T160000
-DTEND;TZID=Europe/Warsaw:20261222T230000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T160000
+DTEND;TZID=Europe/Warsaw:20261228T230000
 SUMMARY:Termy Krakowskie Sodowa: student 2 godziny za 40 zł
 LOCATION:Kraków
 DESCRIPTION:40 zł za osobę zamiast 80 zł. Kilka saun\, łaźnia i base

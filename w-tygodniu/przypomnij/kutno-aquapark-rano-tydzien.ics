@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kutno-aquapark-rano-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T060000
-DTEND;TZID=Europe/Warsaw:20261222T080000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T060000
+DTEND;TZID=Europe/Warsaw:20261228T080000
 SUMMARY:Aquapark Kutno: rano do 8:00 za 18 zł zamiast 26 zł
 LOCATION:Kutno
 DESCRIPTION:18 zł za osobę zamiast 26 zł. Poranne pływanie przed prac

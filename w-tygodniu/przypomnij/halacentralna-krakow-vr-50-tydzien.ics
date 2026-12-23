@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:halacentralna-krakow-vr-50-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T153000
-DTEND;TZID=Europe/Warsaw:20261222T173000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T153000
+DTEND;TZID=Europe/Warsaw:20261228T173000
 SUMMARY:Wirtualna rzeczywistość w Hali Centralnej −50%
 LOCATION:Kraków
 DESCRIPTION:34\,50 zł za osobę zamiast 69 zł. Gry w goglach albo wspó

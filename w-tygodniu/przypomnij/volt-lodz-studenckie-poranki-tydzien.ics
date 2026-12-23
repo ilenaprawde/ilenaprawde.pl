@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:volt-lodz-studenckie-poranki-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T080000
-DTEND;TZID=Europe/Warsaw:20261222T150000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T080000
+DTEND;TZID=Europe/Warsaw:20261229T150000
 SUMMARY:Volt Łódź: ścianka dla studentów za 20 zł we wt. i czw.
 LOCATION:Łódź
 DESCRIPTION:20 zł za osobę zamiast 25 zł. Wspinanie bez liny na niskic

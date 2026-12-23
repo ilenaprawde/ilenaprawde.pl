@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ostrowiec-bilard-12zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T210000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T210000
 SUMMARY:Bilard w hali KSZO w Ostrowcu – godzina za 12 zł
 LOCATION:Ostrowiec Świętokrzyski
 DESCRIPTION:12 zł za osobę. Stół bilardowy na godzinę dla całej eki

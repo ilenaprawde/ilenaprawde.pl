@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:olsztyn-bowling-tor-w-dzien-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T120000
-DTEND;TZID=Europe/Warsaw:20261222T160000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261223T120000
+DTEND;TZID=Europe/Warsaw:20261223T160000
 SUMMARY:Kręgle w dzień: tor na godzinę taniej
 LOCATION:Olsztyn
 DESCRIPTION:85 zł za tor na godzinę\, do 6 osób zamiast 125 zł. Ekipa

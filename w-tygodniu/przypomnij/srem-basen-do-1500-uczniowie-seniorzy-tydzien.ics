@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:srem-basen-do-1500-uczniowie-seniorzy-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T063000
-DTEND;TZID=Europe/Warsaw:20261222T150000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T063000
+DTEND;TZID=Europe/Warsaw:20261228T150000
 SUMMARY:Basen w Śremie do 15:00 – 19 zł dla uczniów i 60+
 LOCATION:Śrem
 DESCRIPTION:19 zł za osobę. Bilet na 70 minut na miejskim basenie. Tani

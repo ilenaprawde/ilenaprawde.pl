@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ostrowiec-pilates-12zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T183000
-DTEND;TZID=Europe/Warsaw:20261222T203000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T183000
+DTEND;TZID=Europe/Warsaw:20261229T203000
 SUMMARY:Pilates w Ostrowcu we wtorek i czwartek – 12 zł za zajęcia
 LOCATION:Ostrowiec Świętokrzyski
 DESCRIPTION:12 zł za osobę. Zajęcia pilatesu w hali sportowej. Warunki

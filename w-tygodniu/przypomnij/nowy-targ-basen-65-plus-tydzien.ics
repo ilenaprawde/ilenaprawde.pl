@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:nowy-targ-basen-65-plus-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T063000
-DTEND;TZID=Europe/Warsaw:20261222T120000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T063000
+DTEND;TZID=Europe/Warsaw:20261228T120000
 SUMMARY:Basen w Nowym Targu dla osób 65+ do 12:00 – 11 zł
 LOCATION:Nowy Targ
 DESCRIPTION:11 zł za osobę zamiast 19 zł. Godzina i 10 minut na Pływa

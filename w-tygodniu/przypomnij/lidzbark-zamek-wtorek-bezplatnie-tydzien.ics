@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lidzbark-zamek-wtorek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T110000
-DTEND;TZID=Europe/Warsaw:20261222T190000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T110000
+DTEND;TZID=Europe/Warsaw:20261229T190000
 SUMMARY:Zamek w Lidzbarku Warmińskim – we wtorek za darmo
 LOCATION:Lidzbark Warmiński
 DESCRIPTION:0 zł wstęp wolny. Jeden z najpiękniejszych zamków gotycki

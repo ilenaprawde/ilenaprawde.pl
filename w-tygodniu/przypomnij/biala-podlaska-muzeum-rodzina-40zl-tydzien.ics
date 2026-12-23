@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:biala-podlaska-muzeum-rodzina-40zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T160000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T160000
 SUMMARY:Muzeum w Białej Podlaskiej – 15 zł\, rodzina 40 zł
 LOCATION:Biała Podlaska
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 40 zł. Wieża\, wieżyczka 

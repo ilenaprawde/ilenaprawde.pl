@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-dcf-dkf-wtorek-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T183000
-DTEND;TZID=Europe/Warsaw:20261222T203000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T183000
+DTEND;TZID=Europe/Warsaw:20261229T203000
 SUMMARY:Kino DCF Wrocław: klub filmowy we wtorek za 16 zł
 LOCATION:Wrocław
 DESCRIPTION:16 zł za osobę. Dyskusyjny klub filmowy: seans we wtorek wi

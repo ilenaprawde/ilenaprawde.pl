@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:dabrowa-sztygarka-czwartek-15zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
+DTSTAMP:20261223T050000Z
 DTSTART;TZID=Europe/Warsaw:20270107T090000
 DTEND;TZID=Europe/Warsaw:20270107T190000
 SUMMARY:Muzeum Sztygarka w Dąbrowie Górniczej – w czwartek do 19:00\,

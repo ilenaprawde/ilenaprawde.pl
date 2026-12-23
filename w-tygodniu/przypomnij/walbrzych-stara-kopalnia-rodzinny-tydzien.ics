@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:walbrzych-stara-kopalnia-rodzinny-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T180000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T180000
 SUMMARY:Stara Kopalnia w Wałbrzychu – rodzina 140 zł
 LOCATION:Wałbrzych
 DESCRIPTION:140 zł rodzina 2+2 zamiast 176 zł. Prawdziwa dawna kopalnia

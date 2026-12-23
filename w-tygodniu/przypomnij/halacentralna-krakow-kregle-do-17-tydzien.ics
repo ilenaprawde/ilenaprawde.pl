@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:halacentralna-krakow-kregle-do-17-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T153000
-DTEND;TZID=Europe/Warsaw:20261222T170000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T153000
+DTEND;TZID=Europe/Warsaw:20261228T170000
 SUMMARY:Hala Centralna: kręgle do 17:00 taniej
 LOCATION:Kraków
 DESCRIPTION:139 zł za godzinę toru zamiast 169 zł. Godzina na torze dl

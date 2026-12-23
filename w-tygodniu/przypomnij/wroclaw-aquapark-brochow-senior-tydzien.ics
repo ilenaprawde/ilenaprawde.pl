@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-aquapark-brochow-senior-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T060000
-DTEND;TZID=Europe/Warsaw:20261222T150000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T060000
+DTEND;TZID=Europe/Warsaw:20261228T150000
 SUMMARY:Aquapark Brochów dla seniorów – 2 godziny za 34 zł
 LOCATION:Wrocław
 DESCRIPTION:34 zł za osobę zamiast 52 zł. Basen i siłownia w jednym b

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-kregielnia-agh-pon-czw-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T140000
-DTEND;TZID=Europe/Warsaw:20261222T223000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T140000
+DTEND;TZID=Europe/Warsaw:20261228T223000
 SUMMARY:Kręgielnia AGH: tor od pon. do czw. za 80 zł
 LOCATION:Kraków
 DESCRIPTION:80 zł za tor na 55 minut zamiast 100 zł. Dwa tory przy ul. 

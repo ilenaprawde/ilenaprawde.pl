@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:elblag-kryta-plywalnia-popoludnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T150000
-DTEND;TZID=Europe/Warsaw:20261222T220000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T150000
+DTEND;TZID=Europe/Warsaw:20270107T220000
 SUMMARY:Kryta Pływalnia w Elblągu – godzina po południu za 17 zł
 LOCATION:Elbląg
 DESCRIPTION:17 zł za osobę · rodzina 2+2: 45\,50 zł. Miejski basen w 

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:sosnowiec-palac-schoena-rodzina-50zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T190000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T190000
 SUMMARY:Pałac Schoena w Sosnowcu – 20 zł\, rodzina 50 zł
 LOCATION:Sosnowiec
 DESCRIPTION:20 zł za osobę · rodzina 2+2: 50 zł. Pałac Ernsta Schoen

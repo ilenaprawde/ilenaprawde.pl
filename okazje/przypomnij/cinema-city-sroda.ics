@@ -4,10 +4,10 @@ PRODID:-//Ile Naprawde//Dobre okazje//PL
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:okazja-cinema-city-sroda-20261222@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART:20261223T170000Z
-DTEND:20261223T171500Z
+UID:okazja-cinema-city-sroda-20261223@ilenaprawde.pl
+DTSTAMP:20261223T050000Z
+DTSTART:20261230T170000Z
+DTEND:20261230T171500Z
 SUMMARY:Przypomnienie – Cinema City – Kinowa Środa: bilet 2D za 20\,90
   zł
 DESCRIPTION:Kino Warszawa Arkadia\, bilet 2D: 20\,90 zł w środę zamiast 

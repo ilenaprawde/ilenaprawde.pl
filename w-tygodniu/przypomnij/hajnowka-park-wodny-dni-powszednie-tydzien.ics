@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:hajnowka-park-wodny-dni-powszednie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
 SUMMARY:Park Wodny w Hajnówce – 18 zł za godzinę w tygodniu
 LOCATION:Hajnówka
 DESCRIPTION:18 zł za osobę. Baseny i zjeżdżalnia przy Puszczy Białow

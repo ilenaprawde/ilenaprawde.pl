@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:tychy-wodna-akademia-17zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T120000
-DTEND;TZID=Europe/Warsaw:20261222T190000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T120000
+DTEND;TZID=Europe/Warsaw:20261228T190000
 SUMMARY:Wodna Akademia w Tychach – 17 zł bez limitu czasu
 LOCATION:Tychy
 DESCRIPTION:17 zł za osobę. Sucha strefa edukacyjna w Wodnym Parku Tych

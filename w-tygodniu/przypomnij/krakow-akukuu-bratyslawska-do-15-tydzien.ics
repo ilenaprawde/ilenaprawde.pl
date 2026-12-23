@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-akukuu-bratyslawska-do-15-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T120000
-DTEND;TZID=Europe/Warsaw:20261222T150000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T120000
+DTEND;TZID=Europe/Warsaw:20261228T150000
 SUMMARY:Akukuu Bratysławska: godzina zabawy do 15:00 za 20 zł
 LOCATION:Kraków
 DESCRIPTION:20 zł za osobę zamiast 35 zł. Duża sala zabaw z trampolin

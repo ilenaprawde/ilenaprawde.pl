@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:jumpworld-rzeszow-bilet-rodzinny-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T200000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T200000
 SUMMARY:JumpWorld Rzeszów: bilet rodzinny 2+2 taniej
 LOCATION:Rzeszów
 DESCRIPTION:90 zł rodzina 2+2 zamiast 112 zł. Godzina na trampolinach d

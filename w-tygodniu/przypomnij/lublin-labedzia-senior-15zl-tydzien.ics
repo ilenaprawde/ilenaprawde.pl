@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lublin-labedzia-senior-15zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T080000
-DTEND;TZID=Europe/Warsaw:20261222T150000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T150000
 SUMMARY:Basen Łabędzia w Lublinie: osoby 60+ do 15:00 za 15 zł
 LOCATION:Lublin
 DESCRIPTION:15 zł za osobę. Basen przy ul. Łabędziej 4 w spokojniejsz

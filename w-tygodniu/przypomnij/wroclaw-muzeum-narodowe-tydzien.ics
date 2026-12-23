@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-muzeum-narodowe-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T160000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T160000
 SUMMARY:Muzeum Narodowe we Wrocławiu – 20 zł\, rodzina 40 zł
 LOCATION:Wrocław
 DESCRIPTION:20 zł za osobę · rodzina 2+2: 40 zł. Wystawy stałe w gma

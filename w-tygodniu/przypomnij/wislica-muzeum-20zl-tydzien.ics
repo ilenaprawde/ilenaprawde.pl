@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wislica-muzeum-20zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T080000
-DTEND;TZID=Europe/Warsaw:20261222T160000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T080000
+DTEND;TZID=Europe/Warsaw:20261229T160000
 SUMMARY:Muzeum w Wiślicy – 20 zł\, z przewodnikiem w cenie
 LOCATION:Wiślica
 DESCRIPTION:20 zł za osobę. Muzeum o dawnych dziejach Wiślicy. Zwiedza

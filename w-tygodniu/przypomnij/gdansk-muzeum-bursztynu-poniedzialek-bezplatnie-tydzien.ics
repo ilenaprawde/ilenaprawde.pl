@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gdansk-muzeum-bursztynu-poniedzialek-bezplatnie-tydzien@ilenaprawde.p
  l
-DTSTAMP:20261222T050000Z
+DTSTAMP:20261223T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T100000
 DTEND;TZID=Europe/Warsaw:20261228T180000
 SUMMARY:Muzeum Bursztynu w Gdańsku – w poniedziałek za darmo

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:poznan-termy-maltanskie-senior-rano-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T080000
-DTEND;TZID=Europe/Warsaw:20261222T120000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T120000
 SUMMARY:Termy Maltańskie: seniorzy do 12:00 – basen za 12 zł
 LOCATION:Poznań
 DESCRIPTION:12 zł za osobę. Poranne pływanie na basenach sportowych. B

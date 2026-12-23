@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:aqua-lublin-senior-16zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T160000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T160000
 SUMMARY:Aqua Lublin: osoby 60+ do 16:00 za 16 zł
 LOCATION:Lublin
 DESCRIPTION:16 zł za osobę zamiast 31 zł. Aquapark i basen olimpijski 

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:russow-dworek-dabrowskiej-wtorek-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T153000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T153000
 SUMMARY:Dworek Marii Dąbrowskiej w Russowie – wtorek za darmo
 LOCATION:Russów
 DESCRIPTION:0 zł wstęp wolny. Dworek autorki „Nocy i dni” pod Kalis

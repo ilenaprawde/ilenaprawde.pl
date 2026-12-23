@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kielce-dialog-kultur-1zl-do-26-lat-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T080000
-DTEND;TZID=Europe/Warsaw:20261222T160000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T160000
 SUMMARY:Muzeum Dialogu Kultur w Kielcach – do 26 lat za 1 zł
 LOCATION:Kielce
 DESCRIPTION:1 zł za osobę. Wszystkie wystawy stałe na jednym bilecie. 

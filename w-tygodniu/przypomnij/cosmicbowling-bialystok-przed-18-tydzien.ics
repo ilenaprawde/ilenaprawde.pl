@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:cosmicbowling-bialystok-przed-18-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T140000
-DTEND;TZID=Europe/Warsaw:20261222T180000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T140000
+DTEND;TZID=Europe/Warsaw:20261228T180000
 SUMMARY:Cosmic Bowling: kręgle przed 18:00 taniej
 LOCATION:Białystok
 DESCRIPTION:65 zł za tor na godzinę zamiast 80 zł. Kosmiczna kręgieln

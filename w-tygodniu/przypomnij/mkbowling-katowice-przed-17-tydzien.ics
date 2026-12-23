@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:mkbowling-katowice-przed-17-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T120000
-DTEND;TZID=Europe/Warsaw:20261222T170000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T120000
+DTEND;TZID=Europe/Warsaw:20261229T170000
 SUMMARY:MK Bowling Katowice – kręgle przed 17:00 taniej
 LOCATION:Katowice
 DESCRIPTION:89 zł za godzinę na torze\, liczymy 4 osoby zamiast 109 zł

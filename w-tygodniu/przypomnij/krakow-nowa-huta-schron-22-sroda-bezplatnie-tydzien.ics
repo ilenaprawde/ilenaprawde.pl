@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-nowa-huta-schron-22-sroda-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
+DTSTAMP:20261223T050000Z
 DTSTART;TZID=Europe/Warsaw:20261230T100000
 DTEND;TZID=Europe/Warsaw:20261230T170000
 SUMMARY:Schrony w Nowej Hucie\, os. Szkolne 22 – w środę za darmo

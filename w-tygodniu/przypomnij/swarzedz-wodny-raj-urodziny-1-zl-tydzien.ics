@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:swarzedz-wodny-raj-urodziny-1-zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T063000
-DTEND;TZID=Europe/Warsaw:20261222T220000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T063000
+DTEND;TZID=Europe/Warsaw:20261228T220000
 SUMMARY:Wodny Raj w Swarzędzu: w dniu urodzin basen za 1 zł
 LOCATION:Swarzędz
 DESCRIPTION:1 zł za osobę. Masz urodziny? Godzina na basenie kosztuje C

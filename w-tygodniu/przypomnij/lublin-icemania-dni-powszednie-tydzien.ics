@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lublin-icemania-dni-powszednie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T091500
-DTEND;TZID=Europe/Warsaw:20261222T173000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T091500
+DTEND;TZID=Europe/Warsaw:20261228T173000
 SUMMARY:Lodowisko Icemania w Lublinie – 19 zł\, rodzina 60 zł
 LOCATION:Lublin
 DESCRIPTION:19 zł za osobę · rodzina 2+2: 60 zł. Lodowisko przy Aleja

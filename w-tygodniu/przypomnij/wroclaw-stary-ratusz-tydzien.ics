@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-stary-ratusz-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
+DTSTAMP:20261223T050000Z
 DTSTART;TZID=Europe/Warsaw:20261230T110000
 DTEND;TZID=Europe/Warsaw:20261230T160000
 SUMMARY:Stary Ratusz we Wrocławiu – wystawy stałe za darmo

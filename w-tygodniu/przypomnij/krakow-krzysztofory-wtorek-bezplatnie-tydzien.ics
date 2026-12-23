@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-krzysztofory-wtorek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T180000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T180000
 SUMMARY:Pałac Krzysztofory – we wtorek za darmo
 LOCATION:Kraków
 DESCRIPTION:0 zł wstęp wolny. Historia Krakowa w pałacu przy Rynku Gł

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-muzeum-techniki-wtorek-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T090000
-DTEND;TZID=Europe/Warsaw:20261222T180000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T180000
 SUMMARY:Narodowe Muzeum Techniki – we wtorek za darmo
 LOCATION:Warszawa
 DESCRIPTION:0 zł wstęp wolny. Wystawy stałe o technice\, wejście od p

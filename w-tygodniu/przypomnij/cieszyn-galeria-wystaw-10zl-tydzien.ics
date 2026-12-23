@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:cieszyn-galeria-wystaw-10zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T150000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T100000
+DTEND;TZID=Europe/Warsaw:20270107T150000
 SUMMARY:Muzeum w Cieszynie – galeria wystaw czasowych za 10 zł
 LOCATION:Cieszyn
 DESCRIPTION:10 zł za osobę. Wystawy czasowe Muzeum Śląska Cieszyński

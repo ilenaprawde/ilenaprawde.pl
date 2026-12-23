@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:augustow-plywalnia-do-15-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T060000
-DTEND;TZID=Europe/Warsaw:20261222T150000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T060000
+DTEND;TZID=Europe/Warsaw:20261228T150000
 SUMMARY:Pływalnia w Augustowie do 15:00 – 11 zł za godzinę
 LOCATION:Augustów
 DESCRIPTION:11 zł za osobę · rodzina 2+2: 25 zł. Baseny i jacuzzi prz

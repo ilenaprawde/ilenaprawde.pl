@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-hulapark-pon-czw-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T120000
-DTEND;TZID=Europe/Warsaw:20261222T200000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T120000
+DTEND;TZID=Europe/Warsaw:20261228T200000
 SUMMARY:Hulapark: godzina zabawy od pon. do czw. za 30 zł
 LOCATION:Warszawa
 DESCRIPTION:30 zł za osobę zamiast 40 zł. Sala zabaw z osobnymi strefa

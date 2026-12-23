@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:jelenia-gora-termy-rano-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T080000
-DTEND;TZID=Europe/Warsaw:20261222T090000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T090000
 SUMMARY:Termy Cieplickie: wejście o 8:00 – 2 godziny za 27 zł
 LOCATION:Jelenia Góra
 DESCRIPTION:27 zł za osobę zamiast 48 zł. Poranne pływanie i ciepła 

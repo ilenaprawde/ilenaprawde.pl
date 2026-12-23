@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:labirynt-lomza-kregle-do-15-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T150000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T150000
 SUMMARY:Kręgle w Łomży do 15:00 – 20 zł za godzinę
 LOCATION:Łomża
 DESCRIPTION:20 zł za godzinę gry zamiast 30 zł. Mała kręgielnia przy

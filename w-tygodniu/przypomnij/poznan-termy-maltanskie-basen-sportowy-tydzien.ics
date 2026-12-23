@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:poznan-termy-maltanskie-basen-sportowy-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T060000
-DTEND;TZID=Europe/Warsaw:20261222T230000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T060000
+DTEND;TZID=Europe/Warsaw:20270107T230000
 SUMMARY:Termy Maltańskie: basen sportowy – 20 zł za godzinę
 LOCATION:Poznań
 DESCRIPTION:20 zł za osobę. Pływanie na dużych basenach nad Maltą od

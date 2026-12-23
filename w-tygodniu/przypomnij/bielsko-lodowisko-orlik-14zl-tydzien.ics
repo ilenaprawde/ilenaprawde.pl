@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bielsko-lodowisko-orlik-14zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
 SUMMARY:Lodowisko w Bielsku-Białej – w tygodniu 14 zł
 LOCATION:Bielsko-Biała
 DESCRIPTION:14 zł za osobę · rodzina 2+2: 50 zł. Lodowisko pod namiot

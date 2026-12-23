@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:torun-muzeum-piernika-wtorek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T160000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T160000
 SUMMARY:Muzeum Toruńskiego Piernika – we wtorek za darmo
 LOCATION:Toruń
 DESCRIPTION:0 zł wstęp wolny. Historia piernika w dawnej fabryce przy u

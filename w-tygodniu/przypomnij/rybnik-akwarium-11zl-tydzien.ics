@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:rybnik-akwarium-11zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T060000
-DTEND;TZID=Europe/Warsaw:20261222T150000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T060000
+DTEND;TZID=Europe/Warsaw:20270107T150000
 SUMMARY:Pływalnia Akwarium w Rybniku – do 15:00 za 11 zł
 LOCATION:Rybnik
 DESCRIPTION:11 zł za osobę. Duży basen w kompleksie Akwarium. Warunki:

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gorzow-slowianka-basen-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T060000
-DTEND;TZID=Europe/Warsaw:20261222T214500
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T060000
+DTEND;TZID=Europe/Warsaw:20261228T214500
 SUMMARY:Basen Słowianka w Gorzowie – 20 zł za godzinę w tygodniu
 LOCATION:Gorzów Wielkopolski
 DESCRIPTION:20 zł za osobę. Basen sportowy o wymiarach olimpijskich. Uc

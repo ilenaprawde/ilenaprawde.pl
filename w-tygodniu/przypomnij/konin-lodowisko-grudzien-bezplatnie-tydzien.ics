@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:konin-lodowisko-grudzien-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T140000
-DTEND;TZID=Europe/Warsaw:20261222T200000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261223T140000
+DTEND;TZID=Europe/Warsaw:20261223T200000
 SUMMARY:Lodowisko w Koninie – w grudniu za darmo
 LOCATION:Konin
 DESCRIPTION:0 zł wstęp wolny. Ślizgawka za Galerią nad Jeziorem. Każ

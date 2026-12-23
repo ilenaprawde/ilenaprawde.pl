@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:aqua-lublin-rodzina-129zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T220000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T220000
 SUMMARY:Aqua Lublin: rodzina na 3 godziny za 129 zł zamiast 222 zł
 LOCATION:Lublin
 DESCRIPTION:129 zł rodzina 2+2 zamiast 222 zł. Basen olimpijski i aquap

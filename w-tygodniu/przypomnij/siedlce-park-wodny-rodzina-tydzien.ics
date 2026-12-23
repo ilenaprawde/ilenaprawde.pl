@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:siedlce-park-wodny-rodzina-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T080000
-DTEND;TZID=Europe/Warsaw:20261222T214500
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T214500
 SUMMARY:Park Wodny Siedlce: rodzina 58 zł za godzinę w tygodniu
 LOCATION:Siedlce
 DESCRIPTION:20 zł za osobę · rodzina 2+2: 58 zł. Basen z rwącą rzek

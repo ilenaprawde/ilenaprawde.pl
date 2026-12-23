@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lublin-labedzia-tanie-plywanie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T080000
-DTEND;TZID=Europe/Warsaw:20261222T213000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T213000
 SUMMARY:Basen Łabędzia w Lublinie: 2 godziny za 26 zł zamiast 49 zł
 LOCATION:Lublin
 DESCRIPTION:26 zł za osobę zamiast 49 zł. Basen sportowy i strefa rekr

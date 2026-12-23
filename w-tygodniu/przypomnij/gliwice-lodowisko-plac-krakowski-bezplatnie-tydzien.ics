@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gliwice-lodowisko-plac-krakowski-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T090000
-DTEND;TZID=Europe/Warsaw:20261222T150000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T150000
 SUMMARY:Lodowisko w Gliwicach – do 15:00 za darmo
 LOCATION:Gliwice
 DESCRIPTION:0 zł wstęp wolny. Ślizgawka na placu Krakowskim\, czynna d

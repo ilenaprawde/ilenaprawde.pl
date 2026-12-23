@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:sosnowiec-lodowisko-7zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T100000
-DTEND;TZID=Europe/Warsaw:20261222T150000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T150000
 SUMMARY:Lodowisko w Sosnowcu – do 15:00 za 7 zł
 LOCATION:Sosnowiec
 DESCRIPTION:7 zł za osobę. Lodowisko przy ul. 11 Listopada\, na tafli d

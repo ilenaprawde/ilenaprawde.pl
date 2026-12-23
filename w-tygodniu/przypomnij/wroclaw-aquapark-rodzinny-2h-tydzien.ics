@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-aquapark-rodzinny-2h-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T080000
-DTEND;TZID=Europe/Warsaw:20261222T220000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T220000
 SUMMARY:Aquapark Wrocław – rodzina 283 zł za 2 godziny
 LOCATION:Wrocław
 DESCRIPTION:283 zł rodzina 2+2 zamiast 340 zł. Duży park wodny ze zje

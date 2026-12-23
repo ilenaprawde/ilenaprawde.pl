@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:rzeszow-muzeum-okregowe-wtorek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T083000
-DTEND;TZID=Europe/Warsaw:20261222T153000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T083000
+DTEND;TZID=Europe/Warsaw:20261229T153000
 SUMMARY:Muzeum Okręgowe w Rzeszowie – we wtorek za darmo
 LOCATION:Rzeszów
 DESCRIPTION:0 zł wstęp wolny. Galeria malarstwa i zbiory w dawnym klasz

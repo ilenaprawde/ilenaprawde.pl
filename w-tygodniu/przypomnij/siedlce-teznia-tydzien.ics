@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:siedlce-teznia-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T140000
-DTEND;TZID=Europe/Warsaw:20261222T214500
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T140000
+DTEND;TZID=Europe/Warsaw:20270107T214500
 SUMMARY:Tężnia solankowa w Siedlcach – 14 zł\, rodzina 48 zł
 LOCATION:Siedlce
 DESCRIPTION:14 zł za osobę · rodzina 2+2: 48 zł. Pobyt w pomieszczeni

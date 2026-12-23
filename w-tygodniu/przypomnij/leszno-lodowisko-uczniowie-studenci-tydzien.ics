@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:leszno-lodowisko-uczniowie-studenci-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T080000
-DTEND;TZID=Europe/Warsaw:20261222T210000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T210000
 SUMMARY:Lodowisko w Lesznie: uczniowie i studenci – 20 zł
 LOCATION:Leszno
 DESCRIPTION:20 zł za osobę. Miejskie lodowisko przy ul. 17 Stycznia\, d

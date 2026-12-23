@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ostrow-muzeum-miasta-6-zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T101500
-DTEND;TZID=Europe/Warsaw:20261222T153000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T101500
+DTEND;TZID=Europe/Warsaw:20270107T153000
 SUMMARY:Muzeum Miasta Ostrowa – 6 zł\, rodzina 20 zł
 LOCATION:Ostrów Wielkopolski
 DESCRIPTION:6 zł za osobę · rodzina 2+2: 20 zł. Miejskie muzeum przy 

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:opole-strefa-gier-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
 SUMMARY:Strefa Gier w bibliotece w Opolu – planszówki za darmo
 LOCATION:Opole
 DESCRIPTION:0 zł wstęp wolny. Możesz przyjść samemu albo z ekipą. P

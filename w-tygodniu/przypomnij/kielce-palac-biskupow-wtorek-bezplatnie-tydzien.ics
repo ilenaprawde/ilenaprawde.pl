@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kielce-palac-biskupow-wtorek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T110000
-DTEND;TZID=Europe/Warsaw:20261222T190000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T110000
+DTEND;TZID=Europe/Warsaw:20261229T190000
 SUMMARY:Pałac Biskupów w Kielcach – we wtorek za darmo
 LOCATION:Kielce
 DESCRIPTION:0 zł wstęp wolny. Zabytkowe wnętrza i galeria malarstwa na

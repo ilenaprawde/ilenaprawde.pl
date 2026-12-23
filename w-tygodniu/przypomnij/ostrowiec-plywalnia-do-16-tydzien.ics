@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ostrowiec-plywalnia-do-16-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T060000
-DTEND;TZID=Europe/Warsaw:20261222T160000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T060000
+DTEND;TZID=Europe/Warsaw:20270107T160000
 SUMMARY:Pływalnia w Ostrowcu – godzina do 16:00 za 17 zł
 LOCATION:Ostrowiec Świętokrzyski
 DESCRIPTION:17 zł za osobę. Kryta pływalnia Rawszczyzna w Ostrowcu Św

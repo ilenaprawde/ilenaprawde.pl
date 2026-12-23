@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:przemysl-kino-centrum-20-zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
 SUMMARY:Kino Centrum w Przemyślu – bilet 20 zł
 LOCATION:Przemyśl
 DESCRIPTION:20 zł za osobę. Kino w Centrum Kulturalnym przy ul. Konarsk

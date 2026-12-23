@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:nowy-targ-grota-solna-10-zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T080000
-DTEND;TZID=Europe/Warsaw:20261222T200000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T080000
+DTEND;TZID=Europe/Warsaw:20270107T200000
 SUMMARY:Grota solna w Nowym Targu – 10 zł\, rodzina 32 zł
 LOCATION:Nowy Targ
 DESCRIPTION:10 zł za osobę · rodzina 2+2: 32 zł. Seans w grocie solne

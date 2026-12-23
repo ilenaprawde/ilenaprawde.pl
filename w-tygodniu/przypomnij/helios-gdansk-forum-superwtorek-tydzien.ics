@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:helios-gdansk-forum-superwtorek-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
+DTSTAMP:20261223T050000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
 SUMMARY:Kino Helios Forum: we wtorek film za 19\,90 zł
 LOCATION:Gdańsk
 DESCRIPTION:19\,90 zł za osobę. We wtorek bilet kosztuje tyle samo\, na

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-panorama-rodzinny-tydzien@ilenaprawde.pl
-DTSTAMP:20261222T050000Z
-DTSTART;TZID=Europe/Warsaw:20261222T093000
-DTEND;TZID=Europe/Warsaw:20261222T160000
+DTSTAMP:20261223T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T093000
+DTEND;TZID=Europe/Warsaw:20270107T160000
 SUMMARY:Panorama Racławicka – rodzina 140 zł
 LOCATION:Wrocław
 DESCRIPTION:140 zł rodzina 2+2 zamiast 170 zł. Z tym biletem w ciągu 3
