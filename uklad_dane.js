@@ -1,7 +1,7 @@
 // Ile Naprawdę – N397: nowy układ kalkulatora (pola z ikonami od razu pod wynikiem). JEDEN mechanizm dla wszystkich: dane tutaj, wygląd uklad.css,
 // przeglądarka uklad.js, strona zbuduj.js. Wzory i liczby zostają w dane.js – tu są tylko ikony, krótkie nazwy i wariant.
 //   NOWY_UKLAD – id kalkulatorów, które mają nowy układ NA ŻYWO pod /kalkulatory/<id>/ (włącza Paweł; N401: pierwsze 5).
-//                COFNIĘCIE: usuń id z tej listy (albo wpisz []), przebuduj stronę (workflow „przebudowa”) – wraca dawny układ, nic więcej nie trzeba zmieniać
+//                COFNIĘCIE: usuń id z tej listy (albo wpisz []), zapisz na main – workflow „przebudowa” rusza sam i wraca dawny układ, nic więcej nie trzeba zmieniać
 //   PROBA      – id z próbą pod /proba/<id>/ (noindex, bez sitemap, linków i IndexNow); po decyzji Pawła → usuń id i dopisz do PO_PROBIE
 //   PO_PROBIE  – próba skończona: /proba/<id>/ przekierowuje na żywy kalkulator (noindex, poza sitemap)
 // UKLAD[id]: ik  = ikona pola (nazwa z ikony_strona.json); pole bez ikony dostaje „pencil”

@@ -15,7 +15,7 @@ on:
     - cron: "20 5 * * *"
   push:
     branches: [main]
-    paths: ["dane/**", "dane.js"]   # N215: dane.js zmienia też codzienny automat paliw (fabryka: ceny_dzis)
+    paths: ["dane/**", "dane.js", "uklad_dane.js"]   # N215: dane.js zmienia też codzienny automat paliw (fabryka: ceny_dzis); N401: uklad_dane.js = włączenie / cofnięcie nowego układu jednym zapisem pliku
   workflow_dispatch:
 
 permissions:
