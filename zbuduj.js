@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 global.window = {};
 require('./dane.js');
+require('./dopiski.js').pytania(window.ILE);   // N396: pytania z żywymi kwotami (kaloryczność opału)
 const { KALK, ODCINKI, CATS, KATEGORIE } = window.ILE;
 // N219: każdy kalkulator ma kategorię główną (KATALOG w dane.js) – bez niej strona się nie zbuduje
 { const bez = KALK.filter(c => !(c.cat >= 0) || !c.haslo || !c.ik); if (bez.length) throw new Error('Kalkulator bez wpisu w KATALOG (dane.js): ' + bez.map(c => c.id).join(', ')); }
@@ -782,7 +783,7 @@ ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
   <h3>Wzór</h3><p class="mono-s" id="cw">${esc(c.w || '')}</p>
   <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1">${PR.zrodla}</div>
   ${seo.jak.length ? `<h3>Jak liczymy</h3><p class="mono-s">${seo.jak.map(esc).join(' ')}</p>` : ''}
-  ${(() => { const K = SI.kontekstLiczb(c, ZRL_CTX); return (K.lista ? `<h3>Skąd liczby w polach</h3>${K.lista}` : '') + `<h3>Kiedy wynik będzie inny</h3><p class="mono-s">${esc(K.inny)}</p>`; })()}
+  ${(() => { const K = SI.kontekstLiczb(c, ZRL_CTX); return (K.lista ? `<h3>Skąd liczby w polach</h3>${K.lista}` : '') + `<h3>Kiedy wynik będzie inny</h3>${K.zdania.length > 1 ? `<ul class="mono-s rodz">${K.zdania.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="mono-s">${esc(K.inny)}</p>`}`; })()}
   <p class="spr" id="csd" hidden></p>
   ${SI.wklejBlok(c, BAZA)}
  </div>

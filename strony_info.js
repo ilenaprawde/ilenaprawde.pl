@@ -9,6 +9,7 @@
 //    wysokość ramki dopasowuje się sama (postMessage → skrypt w kodzie do wklejenia).
 // Opis: fabryka docs/ARCHITEKTURA.md §2j, docs/OPERACJE.md → „Jak liczymy, poprawki, kalkulator do wklejenia”.
 'use strict';
+const DOP = require('./dopiski.js');
 const ORIGIN = 'https://ilenaprawde.pl';
 const KONTAKT = 'ilenaprawde@gmail.com';   // ten sam adres co w stopce, /prywatnosc/ i /regulamin/
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -282,7 +283,8 @@ function kontekstLiczb(c, { I, CD }) {
   const inny = c.inny || [
     wplyw.length ? `Wynik będzie inny, gdy Twoje liczby różnią się od przykładu – najbardziej zmienia go: ${wplyw.join(' i ')}.` : 'Wynik będzie inny, gdy Twoje liczby różnią się od przykładu.',
     maAuto ? 'Ceny w polach zmieniają się same, gdy automat znajdzie nową cenę u źródła.' : ''].filter(Boolean).join(' ');
-  return { lista: wiersze.length ? `<ul class="mono-s rodz">${wiersze.join('')}</ul>` : '', inny };
+  const dop = DOP.dopiski(I, c);   // N396: „o co zapytałby znawca” – ukryte stałe i pominięte koszty jednym zdaniem z kwotą
+  return { lista: wiersze.length ? `<ul class="mono-s rodz">${wiersze.join('')}</ul>` : '', inny: inny + (dop.length ? ' ' + dop.join(' ') : ''), zdania: [inny, ...dop] };
 }
 
 // ---------- kod do wklejenia (ten sam na stronie kalkulatora i na /dla-mediow/) ----------

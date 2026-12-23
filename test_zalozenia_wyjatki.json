@@ -1,0 +1,14 @@
+{
+ "*": {
+  "0.0976": "składka emerytalna – na stronie podana suma składek na ZUS 13,71%",
+  "0.015": "składka rentowa – na stronie podana suma składek na ZUS 13,71%",
+  "0.0245": "składka chorobowa – na stronie podana suma składek na ZUS 13,71%"
+ },
+ "obnizka": {"0.7": "próg słowa „tylko” w zdaniu wyniku – nie zmienia kwoty"},
+ "promocja-start": {"0.3": "próg słowa „mało” w dopisku – nie zmienia kwoty", "1.9": "dobór słów w dopisku (dwa razy więcej) – nie zmienia kwoty", "2.1": "dobór słów w dopisku (dwa razy więcej) – nie zmienia kwoty", "1.2": "dobór słów w dopisku (ile razy więcej) – nie zmienia kwoty"},
+ "opony": {"80000": "zakres szukania przebiegu, przy którym koszty są równe – nie zmienia kwoty"},
+ "wspolne-rozliczenie": {"0.09": "składka zdrowotna – liczona razem z podatkiem, nie wpływa na wynik tego kalkulatora"},
+ "akcyza-alkohol": {"0.7": "pojemność butelki z przycisku „wódka 0,7 l”"},
+ "papierosy": {"62.1": "różnica stawek opisana na stronie: 476,10 zł − 414 zł"},
+ "frytki": {"0.131": "opisane na stronie jako 13,1 g oleju w 100 g frytek"}
+}
