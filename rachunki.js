@@ -38,7 +38,7 @@
     if (M.typ === 'prog') kw = Math.max(0, x - M.b) * ok;
     else if (M.typ === 'proc') { kw = v.rok * M.p; if (M.dz) v.il = Math.round(v.rok / M.dz); }
     else if (M.typ === 'ulga') { v.pod = Math.min(v.rok, M.lim); kw = v.pod * M.p; }
-    else if (M.typ === 'lpg') { kw = Math.max(0, v.rok * M.p); v.l = Math.round(x / M.pb); v.km = Math.round(v.rok / M.pb / M.sb * 100); v.zw = kw > 0 ? M.ki / kw * 12 : null; }
+    else if (M.typ === 'lpg') { kw = Math.max(0, v.rok * M.p - (M.dk || 0)); v.l = Math.round(x / M.pb); v.km = Math.round(v.rok / M.pb / M.sb * 100); v.zw = kw > 0 ? M.ki / kw * 12 : null; }
     else if (M.typ === 'wejscia') v.n = Math.floor(x / M.e + 1e-9) + 1;
     if (kw != null) kw = Math.round(kw * 100) / 100;
     var stan = kw == null ? 'info' : kw < Math.max(M.min || 0, 0.5) ? (M.dobrze ? 'dobrze' : 'info') : M.sum ? 'rada' : 'sprawdz';

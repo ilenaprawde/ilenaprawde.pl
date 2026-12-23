@@ -10,7 +10,7 @@ const R = require('./rachunki.js');
 const { ikona } = N214;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const nb = s => String(s).replace(/ (zł|%|km|l|GB)(?![\wąćęłńóśźż])/g, ' $1');
-const POLA_MODELU = ['typ', 'b', 'p', 'dz', 'lim', 'pb', 'sb', 'ki', 'e'];
+const POLA_MODELU = ['typ', 'b', 'p', 'dz', 'lim', 'pb', 'sb', 'ki', 'dk', 'e'];
 const mala = s => s.charAt(0).toLowerCase() + s.slice(1);   // „Abonament RTV” → „abonament RTV”
 
 // najtańsza oferta z porównywarki (dane/abonamenty.json): status „ok”, koszt za 24 miesiące z opłatą na start – ta sama kolejność co na /abonamenty/
