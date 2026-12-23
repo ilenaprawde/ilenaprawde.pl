@@ -74,7 +74,7 @@ function pomoc(I, c) {
 // zdania dla kalkulatora; błąd albo „NaN” przerywa budowę (nie pokazujemy zepsutego zdania)
 function dopiski(I, c) {
   if (!D[c.id]) return [];
-  const o = D[c.id](pomoc(I, c)).map(t => t.replace(/\bod ok\. /g, 'od ').replace(/\bdo ok\. /g, 'do ').replace(/ok\. (ok\. )+/g, 'ok. ').replace(/–ok\. /g, '–'));
+  const o = D[c.id](pomoc(I, c)).map(t => t.replace(/\bod ok\. /g, 'od ').replace(/\bdo ok\. /g, 'do ').replace(/ok\. (ok\. )+/g, 'ok. ').replace(/–ok\. /g, '–').replace(/(\d)[ \u202f](?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:zł|kWh|MJ|kg|l|m²|g)(?![\p{L}]))/gu, '$1\u00a0').replace(/\bok\. /g, 'ok.\u00a0'));
   const zle = o.find(t => /NaN|undefined|Infinity|∞/.test(t));
   if (zle) throw new Error(`dopiski.js: ${c.id}: ${zle}`);
   return o;
