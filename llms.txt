@@ -37,4 +37,5 @@ Ceny w kalkulatorach w większości sprawdza automat u źródła (sklepy interne
 
 - [Oszczędności](https://ilenaprawde.pl/oszczednosci/): porady z kwotą roczną liczoną kalkulatorem
 - [Okazje](https://ilenaprawde.pl/okazje/): oferty sprawdzone u źródła, bez prowizji i linków partnerskich
+- [W okolicy](https://ilenaprawde.pl/weekend/): darmowe i tanie wyjścia oraz atrakcje na dowolny dzień w 16 województwach – ceny, dni i godziny sprawdzone u organizatora
 - [Odcinki](https://ilenaprawde.pl/odcinki/): krótkie filmy z obliczeniami (YouTube, TikTok, Facebook @ilenaprawde)

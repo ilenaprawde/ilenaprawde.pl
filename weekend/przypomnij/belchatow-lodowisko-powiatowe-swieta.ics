@@ -5,8 +5,8 @@ CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:belchatow-lodowisko-powiatowe-swieta@ilenaprawde.pl
 DTSTAMP:20261224T050000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
 SUMMARY:Lodowisko w Bełchatowie – 13 zł\, rodzina 46 zł
 LOCATION:Bełchatów
 DESCRIPTION:13 zł za osobę · rodzina 2+2: 46 zł. Lodowisko pod dachem

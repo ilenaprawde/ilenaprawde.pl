@@ -5,15 +5,16 @@ CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:opole-kamienica-czynszowa-swieta@ilenaprawde.pl
 DTSTAMP:20261224T050000Z
-DTSTART;TZID=Europe/Warsaw:20270102T090000
-DTEND;TZID=Europe/Warsaw:20270102T180000
+DTSTART;TZID=Europe/Warsaw:20261229T093000
+DTEND;TZID=Europe/Warsaw:20261229T170000
 SUMMARY:Kamienica Czynszowa w Opolu – 10 zł\, rodzina 32 zł
 LOCATION:Opole
 DESCRIPTION:10 zł za osobę · rodzina 2+2: 32 zł. Oddział Muzeum Śl
  ąska Opolskiego w dawnej kamienicy czynszowej. Warunki: Wejścia o peł
  nych godzinach. Bilet kupisz w kasie głównej muzeum przy Małym Rynku 
- 7. Sprawdź u organizatora: https://muzeum.opole.pl/zyczenia-swiateczne-
- godziny-otwarcia-w-okresie-swiat
+ 7. | Wejścia o pełnych godzinach\, od 10:00 do 16:00. Bilet kupisz w k
+ asie głównej muzeum przy Małym Rynku 7. Sprawdź u organizatora: http
+ s://muzeum.opole.pl/zyczenia-swiateczne-godziny-otwarcia-w-okresie-swiat
 URL:https://muzeum.opole.pl/zyczenia-swiateczne-godziny-otwarcia-w-okresi
  e-swiat
 BEGIN:VALARM

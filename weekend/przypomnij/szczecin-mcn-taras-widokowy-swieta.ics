@@ -11,8 +11,9 @@ SUMMARY:Taras widokowy Morskiego Centrum Nauki w Szczecinie – 10 zł
 LOCATION:Szczecin
 DESCRIPTION:10 zł za osobę. Sam taras widokowy\, bez zwiedzania wystawy
  . Warunki: W grudniu taras czynny tylko do 15:00. Z biletem na wystawę 
- taras jest bezpłatny. Sprawdź u organizatora: https://centrumnauki.eu/
- cennik-mcn/
+ taras jest bezpłatny. | Z biletem na wystawę albo do planetarium taras
+  jest bezpłatny. Sprawdź u organizatora: https://centrumnauki.eu/cenni
+ k-mcn/
 URL:https://centrumnauki.eu/cennik-mcn/
 BEGIN:VALARM
 TRIGGER:-PT3H

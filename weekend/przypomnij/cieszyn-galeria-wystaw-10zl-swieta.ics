@@ -9,11 +9,12 @@ DTSTART;TZID=Europe/Warsaw:20261227T100000
 DTEND;TZID=Europe/Warsaw:20261227T150000
 SUMMARY:Muzeum w Cieszynie – galeria wystaw czasowych za 10 zł
 LOCATION:Cieszyn
-DESCRIPTION:10 zł za osobę · rodzina 2+2: 30 zł. Wystawy czasowe Muze
- um Śląska Cieszyńskiego\, wejście od Parku Pokoju. Warunki: Bilet ku
- p najpóźniej godzinę przed zamknięciem. W święta sprawdź godziny 
- przed wyjściem. Sprawdź u organizatora: https://muzeumcieszyn.pl/index
- .php?Itemid=160&id=164&option=com_content&task=view
+DESCRIPTION:10 zł za osobę. Wystawy czasowe Muzeum Śląska Cieszyński
+ ego\, wejście od Parku Pokoju. Warunki: Bilet kup najpóźniej godzinę
+  przed zamknięciem. W święta sprawdź godziny przed wyjściem. | Bile
+ t kup najpóźniej godzinę przed zamknięciem. Wystawa stała ma osobny
+  bilet i przewodnika. Sprawdź u organizatora: https://muzeumcieszyn.pl/
+ index.php?Itemid=160&id=164&option=com_content&task=view
 URL:https://muzeumcieszyn.pl/index.php?Itemid=160&id=164&option=com_conte
  nt&task=view
 BEGIN:VALARM

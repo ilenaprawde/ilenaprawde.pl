@@ -5,14 +5,15 @@ CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:czestochowa-galeria-dobrej-sztuki-weekend-swieta@ilenaprawde.pl
 DTSTAMP:20261224T050000Z
-DTSTART;TZID=Europe/Warsaw:20270102T110000
-DTEND;TZID=Europe/Warsaw:20270102T170000
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T153000
 SUMMARY:Galeria Dobrej Sztuki w Częstochowie – 10 zł\, rodzina 25 zł
 LOCATION:Częstochowa
 DESCRIPTION:10 zł za osobę · rodzina 2+2: 25 zł. Oddział Muzeum Czę
  stochowskiego przy alei NMP 47. Warunki: Nieczynne od 24 do 28 grudnia\,
-  31 grudnia oraz 1 i 6 stycznia. Sprawdź u organizatora: https://muzeum
- czestochowa.pl/dzial/godziny-otwarcia
+  31 grudnia oraz 1 i 6 stycznia. | Od 24 do 28 oraz 31 grudnia nieczynne
+ . Ostatnie wejście pół godziny przed zamknięciem. Sprawdź u organiz
+ atora: https://muzeumczestochowa.pl/dzial/godziny-otwarcia
 URL:https://muzeumczestochowa.pl/dzial/godziny-otwarcia
 BEGIN:VALARM
 TRIGGER:-PT3H
