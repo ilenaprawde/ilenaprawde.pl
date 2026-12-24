@@ -12,7 +12,6 @@
  const num = I.num;
  const ruch = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
  const zlc = I.zlc;
- const kwota = s => { const m = /(-|−|\+)?\s*([\d\s ]+(?:,\d+)?)\s*zł/.exec(String(s)); return m ? (m[1] === '-' || m[1] === '−' ? -1 : 1) * num(m[2].replace(/[\s ]/g, '')) : NaN; };
  const liczba = s => { const m = /([\d\s ]+(?:,\d+)?)/.exec(String(s)); return m ? num(m[1].replace(/[\s ]/g, '')) : NaN; };
 
  // ---- próg (skala z zaznaczonym progiem i „Ty: …”) – tylko tam, gdzie jest próg i Twoja wartość ----
@@ -67,8 +66,7 @@
   const lk = $('lk-k'); if (lk) { lk.textContent = (typeof z.k === 'number' ? zlc(z.k) : (z.k || '')) + (z.b ? ' ' + z.b : ''); lk.className = z.kol === 'red' ? 'drozej' : ''; }
   // wykres
   const W = $('wyk'); W.innerHTML = ''; let jest = false;
-  const re = c.sl ? new RegExp(c.sl) : null;
-  const P = re ? r.l.filter(([a]) => re.test(a)).map(([a, b]) => ({ a, b, v: kwota(b) })).filter(x => x.v >= 0) : [];
+  const P = I.wykres(c, r);   // N403: słupki liczy dane.js (te same kwoty co wynik – test_wykres.js)
   if (P.length >= 2) {
    jest = true;
    const mx = Math.max(...P.map(x => x.v)), mn = Math.min(...P.map(x => x.v));
@@ -79,7 +77,7 @@
     const op = el('div', 'op'), s = el('span', null, n);
     if (x.v === mn && mn !== mx) s.appendChild(el('span', 'znak', 'najtaniej')); else if (x.v === mx && mn !== mx) s.appendChild(el('span', 'znak', 'najdrożej'));
     op.appendChild(s); op.appendChild(el('b', null, zlc(x.v) + okr)); d.appendChild(op);
-    const t = el('div', 'tor'), w = el('div', 'wyp'); w.dataset.cel = mx > 0 ? Math.max(1.5, x.v / mx * 100) : 0; w.style.width = (gotowe ? w.dataset.cel : 0) + '%'; t.appendChild(w); d.appendChild(t); W.appendChild(d);
+    const t = el('div', 'tor'), w = el('div', 'wyp'); w.dataset.cel = mx > 0 ? Math.max(1.5, x.v / mx * 100) : 0; w.style.width = (gotowe ? w.dataset.cel : 0) + '%'; t.appendChild(w); d.appendChild(t); if (x.o) d.appendChild(el('p', 'pop', x.o)); W.appendChild(d);
    });
   }
   const pr = PROG[c.id];
@@ -91,8 +89,10 @@
     const box = el('div', 'prog'), sk = el('div', 'skala'), pos = x => Math.max(0, Math.min(100, x / max * 100));
     const strefa = el('div', 'strefa'); if (pr.lepiej === 'wyzej') { strefa.style.left = pos(p) + '%'; strefa.style.right = '0'; } else { strefa.style.left = '0'; strefa.style.width = pos(p) + '%'; }
     sk.appendChild(strefa);
-    const mp = el('div', 'mprog'); mp.style.left = pos(p) + '%'; mp.appendChild(el('span', null, 'opłaca się od ' + w[1].replace(/^ok\. /, '') + (pr.jp || ''))); sk.appendChild(mp);
-    const mt = el('div', 'mty' + (ok ? ' ok' : ' nie')); mt.style.left = pos(ty) + '%'; mt.appendChild(el('span', null, 'Ty: ' + ty.toLocaleString('pl-PL', { maximumFractionDigits: 1 }) + (typeof pr.j === 'function' ? pr.j(ty) : pr.j)));   // N287: „10 000 km”, „1 paczka / 2 paczki / 12 paczek” sk.appendChild(mt);
+    const mp = el('div', 'mprog'); mp.style.left = pos(p) + '%'; mp.appendChild(el('span', null, 'opłaca się ' + (pr.lepiej === 'wyzej' ? 'od ' : 'do ') + w[1].replace(/^ok\. /, '') + (pr.jp || ''))); sk.appendChild(mp);
+    const mt = el('div', 'mty' + (ok ? ' m-ok' : ' m-nie')); mt.style.left = pos(ty) + '%'; mt.appendChild(el('span', null, 'Ty: ' + ty.toLocaleString('pl-PL', { maximumFractionDigits: 1 }) + (typeof pr.j === 'function' ? pr.j(ty) : pr.j)));   // N287: „10 000 km”, „1 paczka / 2 paczki / 12 paczek”
+    sk.appendChild(mt);   // N403: ta linijka trafiła kiedyś do komentarza powyżej i znacznika „Ty: …” nie było (pilnuje test_wykres.js)
+    [mp, mt].forEach(e => { e.firstChild.style.transform = `translateX(-${e.style.left})`; });   // podpisy zawsze w szerokości paska, nie za krawędzią ekranu (N402, N403)
     box.appendChild(el('p', 'ptyt', ok ? '✓ ' + pr.tak : '✗ ' + pr.nie));   // N287: bez dopisku w nawiasie („(km rocznie)”) – skala mówi to sama
     box.appendChild(sk); W.appendChild(box);
    }

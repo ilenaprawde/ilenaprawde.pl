@@ -114,7 +114,6 @@
  function powiedz(t) { clearTimeout(zegar); if (start) return; zegar = setTimeout(() => { const e = $('uk-live'); if (e && e.textContent !== t) e.textContent = t; }, 700); }
  function pokaz(r, v) {
   etykiety(); dlugie();
-  document.querySelectorAll('#wyk .mprog span').forEach(e => { e.style.transform = `translateX(-${e.parentNode.style.left})`; });   // N402: podpis progu („opłaca się od …”) zawsze w szerokości paska, nie za krawędzią ekranu
   if (U.op) wyniki(I, U, r).forEach((w, i) => { const { d, r: e } = wOp[i] || {}; if (!e) return; d.classList.toggle('min', w.min); e.textContent = ''; e.appendChild(el('b', null, w.t)); if (w.min) e.appendChild(el('small', null, '✓ najtaniej')); });
   const z = I.zdanie(c, r, v), kw = typeof z.k === 'number' ? I.zlc(Math.abs(z.k)) : (z.k == null ? '' : String(z.k)), t = [z.a, kw, z.b].filter(Boolean).join(' ');
   const la = $('lk-a'); if (la) { const m = U.op && wOp.find(o => o.d.classList.contains('min')); la.textContent = m ? m.d.querySelector('.uk-l').firstChild.textContent + ' najtaniej:' : z.a || ''; }

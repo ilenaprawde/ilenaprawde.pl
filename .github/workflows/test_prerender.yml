@@ -10,7 +10,7 @@ on:
         default: "nie"
   push:
     branches: [main]
-    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "przypomnij.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_atrakcje.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json", "dane/seo_auto.json", "test_zdania.js", "strony_zmiany.js", "dane/zmiany_2027.json", "test_urzedowe.js", "test_taryfy2027.js", "test_strzalki.js", "strony_weekend.js", "strony_tydzien.js", "test_filtry.js", "test_mapa.js", "mapa_polski.js", "mapa_polski_dane.js", "dopiski.js", "test_zalozenia.js", "test_zalozenia_wyjatki.json", "uklad.js", "uklad.css", "uklad_dane.js", "test_uklad.js", "dane/weekend_wydania.json", "strony_okolica.js", "okolica.css", "test_okolica.js", "dane/w_okolicy.json"]
+    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "przypomnij.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_atrakcje.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json", "dane/seo_auto.json", "test_zdania.js", "strony_zmiany.js", "dane/zmiany_2027.json", "test_urzedowe.js", "test_taryfy2027.js", "test_strzalki.js", "strony_weekend.js", "strony_tydzien.js", "test_filtry.js", "test_mapa.js", "mapa_polski.js", "mapa_polski_dane.js", "dopiski.js", "test_zalozenia.js", "test_zalozenia_wyjatki.json", "uklad.js", "uklad.css", "uklad_dane.js", "test_uklad.js", "test_wykres.js", "dane/weekend_wydania.json", "strony_okolica.js", "okolica.css", "test_okolica.js", "dane/w_okolicy.json"]
 
 permissions:
   contents: read
@@ -69,6 +69,8 @@ jobs:
       - run: node test_okolica.js --duzo
       # N397: nowy układ kalkulatora (próba /proba/<id>/) – wyniki = żywa strona, pierwsze pole na pierwszym ekranie, 320 px, czcionka 130%, czytnik
       - run: node test_uklad.js --tabela
+      # N403: wykres pod wynikiem = kwota wyniku (LPG), znacznik „Ty: …” na wykresach progu
+      - run: node test_wykres.js
       # N332: liczniki użycia (licznik.js) – do Workera idzie tylko „zdarzenie id”, nigdy wartości pól; ?test=1 / „nie licz mnie” = nic
       - run: node test_licznik.js
       # N328: /oszczednosci/ – „Co Cię dotyczy?” (kafelki nad rankingiem, zapis tylko po kliknięciu) i suma „Moja lista” bez podwójnego liczenia

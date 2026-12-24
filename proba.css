@@ -194,7 +194,7 @@ h1.bh1{text-align:inherit}   /* N226: na głównej hasło banera to H1 – wygl�
 .mprog span,.mty span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700}
 .mprog span{top:-22px;color:var(--mut)}
 .mty{border-left-color:var(--akc)}.mty span{bottom:-24px;color:var(--akc)}
-.mty.ok span{color:#166534}.mty.nie span{color:#B91C1C}
+.mty.m-ok span{color:#166534}.mty.m-nie span{color:#B91C1C}
 /* rozbicie jednej liczby */
 .rozb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kaf{background:var(--akc-tlo);border-radius:12px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px}
@@ -1663,3 +1663,5 @@ mark,.tresc mark{background:linear-gradient(transparent 68%,#FFE04A 68%);color:i
 @media(min-width:760px){.mp-uk{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:8px 40px;align-items:start}.mp{margin:0}.mp-t text{font-size:10.5px}.mp-t .mp-n{font-size:13px}.cta.mp-pl{left:0}}
 @media(prefers-reduced-motion:reduce){.mp-s a{transition:none}}
 @media(forced-colors:active){.mp-s a{fill:Canvas;stroke:CanvasText}.mp-t text{fill:CanvasText;stroke:Canvas}.mp-ob{stroke:Highlight}}
+/* N403: dopisek pod słupkiem („Paliwo 4922 zł + droższe badanie i filtry 96 zł”) i podpis „Ty: …” na skali */
+.pasek .pop{margin:6px 0 0;font-size:16px;line-height:1.35;color:var(--mut)}

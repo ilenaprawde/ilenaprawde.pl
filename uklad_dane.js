@@ -17,7 +17,8 @@ const NOWY_UKLAD = [
   'farelka', 'g12', 'telefon', 'stopien', 'pokoj', 'wyjazd', 'drukarka', 'gwarancja', 'dostawa', 'karp', 'wigilia', 'woda', 'kawa', 'kapsulki-czy-proszek',
   'swieze-czy-mrozone', 'fajerwerki', 'allegro-smart', 'streaming', 'podzial-abonamentu', 'sylwester', 'kino-unlimited', 'abonament-rtv', 'ferie', 'dojazd', 'sto-km',
   'bilet-okresowy', 'zwolnienie-lekarskie', 'wspolne-rozliczenie', 'renta-wdowia', 'dodatek-pielegnacyjny', 'trzynasta-emerytura',   // N402, partia A
-  'suszarka', 'led', 'silownia', 'lpg', 'auto-czy-bilet', 'kara-oc', 'pralka', 'garaz', 'frytki', 'akcyza-alkohol', 'zasilek-pogrzebowy', 'zappsy'   // N402, partia B
+  'suszarka', 'led', 'silownia', 'lpg', 'auto-czy-bilet', 'kara-oc', 'pralka', 'garaz', 'frytki', 'akcyza-alkohol', 'zasilek-pogrzebowy', 'zappsy',   // N402, partia B
+  'lodowka', 'airfryer', 'tankowanie', 'booking', 'paczki', 'pizza', 'podroz', 'opakowanie', 'lek-dawka', 'docieplenie', 'prad-swieta', 'oplata-mocowa', 'ulga-internet', 'ulga-na-dziecko'   // N403
 ];
 const PROBA = [];
 const PO_PROBIE = ['ogrzewanie', 'urzadzenie', 'zamiennik', 'papierosy', 'pensja-netto'];
@@ -98,6 +99,28 @@ Object.assign(UKLAD, {
   'zasilek-pogrzebowy': { ik: { kto: 'users', c: 'receipt' } },
   'dodatek-pielegnacyjny': { ik: { w: 'old', e: 'cash', o: 'checklist' } },
   'trzynasta-emerytura': { ik: { p: 'cash' } }
+});
+// ---------- N403 (24.12.2026): 14 kalkulatorów z listy „mały koszt” (raport N402) ----------
+// Nazwa z ceną, produktem albo datą dzieli się sama (zmienia ją automat); krótka nazwa (n) tylko dla etykiet stałych.
+Object.assign(UKLAD, {
+  lodowka: { ik: { a: 'fridge', b: 'sparkles', c: 'cash', ...PRAD }, u: { a: 'kWh', b: 'kWh', ...Z }, n: { a: ['Stara lodówka: prąd na rok', 'ma ok. 10–15 lat'] } },
+  airfryer: { ik: { po: 'flame', af: 'tools-kitchen-2', n: 'calendar', ...PRAD }, u: { ...Z }, n: { po: ['Piekarnik', 'prąd na jedną porcję (kurczak)'], af: ['Airfryer', 'prąd na jedną porcję (kurczak)'] } },
+  tankowanie: { ik: { r: 'gas-station', l: 'droplet', pb: 'cash', on: 'cash', lpg: 'cash' }, u: { pb: 'zł', on: 'zł', lpg: 'zł' },
+    n: { l: ['Ile litrów', 'pełny bak Skody Octavii 1.5 TSI: 45 l'], pb: ['Benzyna 95 – cena litra', 'średnia w Polsce'], on: ['Diesel (ON) – cena litra', 'średnia w Polsce'], lpg: ['LPG – cena litra', 'średnia w Polsce'] } },
+  booking: { ik: { b: 'bed', d: 'home', pk: 'info-circle', pr: 'percentage' } },
+  paczki: { ik: { w: 'weight', h: 'ruler-measure', k: 'truck-delivery' } },
+  pizza: { ik: { pp: 'pizza', po: 'receipt', pd: 'truck-delivery', ap: 'device-mobile', ao: 'package', ad: 'truck-delivery', ds: 'home', de: 'bolt', n: 'calendar' },
+    n: { pp: ['Pyszne.pl / Glovo', 'cena pizz w koszyku'], ap: ['Aplikacja sieci', 'cena pizz'], ds: ['W domu', 'składniki'], n: ['Ile razy zamawiasz', 'w miesiącu'] } },
+  podroz: { ik: { km: 'map-pin', tz: 'arrow-back-up', sp: 'gas-station', pb: 'cash', op: 'receipt', dd: 'users', dz: 'mood-kid', wd: 'train', wk: 'train', bd: 'train', bk: 'train', ad: 'bus', ak: 'bus', ar: 'ticket' }, u: { sp: 'l', pb: 'zł' },
+    n: { sp: ['Spalanie auta', 'litrów na 100 km'], pb: ['Cena litra paliwa', 'benzyna 95 – średnia w Polsce'], dz: ['Ile dzieci jedzie', 'uczniowie, ulga 37%'] } },
+  opakowanie: { ik: { c1: 'cash', q1: 'package', c2: 'cash', q2: 'package', c3: 'cash', q3: 'package', z: 'calendar' }, u: { q1: 'szt.', q2: 'szt.', q3: 'szt.', z: 'szt.' }, n: { z: ['Ile zużywasz w roku', '1 kapsułka dziennie = 365'] } },
+  'lek-dawka': { ik: { ac: 'cash', as: 'wl-tabletka', bc: 'cash', bs: 'wl-tabletka', cc: 'cash', cs: 'droplet', k: 'pill' } },
+  docieplenie: { ik: { m: 'home', o: 'wall', pa: 'flame', ek: 'wl-wegiel', g: 'flame', gs: 'receipt', p: 'wl-pompa', sc: 'wl-pompa', pe: 'wl-pellet', dr: 'wl-drewno', ke: 'wl-wegiel', kp: 'wl-pellet', pi: 'flame', ma: 'wall', rb: 'users', sm: 'ruler-measure' },
+    u: { ek: 'zł', g: 'zł', gs: 'zł', pe: 'zł', dr: 'zł', ma: 'zł', rb: 'zł', ...Z }, n: { gs: ['Opłaty stałe za gaz', 'na miesiąc: abonament i dystrybucja'], dr: ['Drewno sezonowane', 'cena za metr przestrzenny'] } },
+  'prad-swieta': { ik: { h: 'bulb', pk: 'flame', cz: 'coffee', w: 'plug', d: 'calendar', ...PRAD }, u: { h: 'godz.', ...Z }, n: { h: ['Ile godzin dziennie', 'świecą lampki'], pk: ['Ile razy pieczesz', 'w piekarniku, ok. 1 kWh na raz'], cz: ['Ile czajników dla gości', 'pełnych, po 1,7 l'] } },
+  'oplata-mocowa': { ik: { z: 'bolt' } },
+  'ulga-internet': { ik: { w: 'wifi', s: 'receipt-tax', o: 'users' } },
+  'ulga-na-dziecko': { ik: { d: 'mood-kid', b: 'cash', m: 'user', s: 'heart-handshake' }, n: { m: ['Pensja brutto męża lub żony', '0 – gdy nie pracuje albo nie masz'] } }
 });
 // nazwa zwiniętej sekcji, którą widać na stronie – teksty, które do niej odsyłają, biorą ją stąd (N402)
 const nazwaZaaw = c => (NOWY_UKLAD.includes(c.id) && UKLAD[c.id].zaawT) || c.zaawT || 'Ustawienia zaawansowane';
