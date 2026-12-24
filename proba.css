@@ -1665,3 +1665,16 @@ mark,.tresc mark{background:linear-gradient(transparent 68%,#FFE04A 68%);color:i
 @media(forced-colors:active){.mp-s a{fill:Canvas;stroke:CanvasText}.mp-t text{fill:CanvasText;stroke:Canvas}.mp-ob{stroke:Highlight}}
 /* N403: dopisek pod słupkiem („Paliwo 4922 zł + droższe badanie i filtry 96 zł”) i podpis „Ty: …” na skali */
 .pasek .pop{margin:6px 0 0;font-size:16px;line-height:1.35;color:var(--mut)}
+/* N404: „i” przy cenie z automatu (pola.js) – kółko 22 px, obszar dotyku 44 × 44 px; opis pod polem */
+.pi{width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--akc);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:700 14px/1 Georgia,"Times New Roman",serif;-webkit-tap-highlight-color:transparent}
+.pi span{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font-style:italic}
+.pi[aria-expanded=true] span{background:var(--akc);color:#fff;border-color:var(--akc)}
+.pi:focus-visible{outline:3px solid var(--akc);outline-offset:-4px;border-radius:12px}
+.pi.pi-nie{visibility:hidden}
+.pit{margin:0;padding:8px 10px;border-radius:8px;background:var(--akc-tlo);color:var(--tekst);font-size:14px;line-height:1.45}
+.pit[hidden]{display:none}
+.pola2 .f.ma-i:not(.uk-w){position:relative}
+.pola2 .f.ma-i:not(.uk-w)>label{padding-right:44px;min-height:24px}
+.pola2 .f.ma-i:not(.uk-w)>.pi{position:absolute;right:0;top:-12px}
+.kchips.duze.k3{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kchips.duze.k3 .chip{font-size:16px;padding:12px 4px}

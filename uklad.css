@@ -141,3 +141,43 @@
 @media(max-width:300px){.uk .pasek .op b{max-width:50%}.uk .fh,.uk table th{overflow-wrap:anywhere}}
 .uk .uk-info .pw{font-size:16px}   /* N403: czytelność na telefonie */
 @media(max-width:340px){.uk .mprog span,.uk .mty span{font-size:14px}}   /* N403: długi podpis progu mieści się na 320 px także przy szerokiej czcionce telefonu */
+/* ---------- N404: „i” przy cenie, „Twoja cena”, powrót jednego pola ---------- */
+.uk-w.ma-i>.pi{grid-column:2;grid-row:1;justify-self:end;align-self:start;margin:-12px -10px -20px 0}
+/* „i” leży w komórce nazwy, więc pozostałe części wiersza mają miejsca wpisane na stałe */
+.uk-w.ma-i>.uk-i{grid-column:1;grid-row:1}
+.uk #cf .uk-w.ma-i>label{grid-column:2;grid-row:1}
+.uk-w.ma-i>.fw{grid-column:3;grid-row:1}
+.uk-w.ma-i>.uk-r{grid-column:4;grid-row:1}
+.uk #cf .uk-wask .uk-w.ma-i>label,.uk #cf .uk-w.uk-dl2.ma-i>label{grid-column:2/-1}
+.uk-wask .uk-w.uk-w.ma-i>.pi,.uk-w.uk-w.uk-dl2.ma-i>.pi{grid-column:2/-1;margin-right:0}
+.uk-wask .uk-w.uk-w.ma-i>.fw,.uk-w.uk-w.uk-dl2.ma-i>.fw{grid-column:2;grid-row:2}
+.uk-wask .uk-w.uk-w.ma-i>.uk-r{grid-column:3;grid-row:2}
+@media(max-width:350px){
+ .uk #cf .uk-op.ma-i>label,.uk #cf .uk-w.uk-dl.ma-i>label{grid-column:2/-1}
+ .uk-op.uk-w.ma-i>.pi,.uk-w.uk-w.uk-dl.ma-i>.pi{grid-column:2/-1;margin-right:0}
+ .uk-op.uk-w.ma-i>.fw,.uk-w.uk-w.uk-dl.ma-i>.fw{grid-column:2;grid-row:2}
+ .uk-op.uk-w.ma-i>.uk-r{grid-column:3;grid-row:2}
+}
+.uk-w>.pit,.uk-w>.uk-mo{grid-column:2/-1;order:1;margin-top:8px}
+.uk-w>.fh{order:2}
+.uk{--moja:#92400E;--moja-r:#B45309;--moja-p:#FDE68A;--moja-t:#FFFBEB}
+.uk.dz-prad,.uk.dz-zakupy{--moja:#5B21B6;--moja-r:#7C3AED;--moja-p:#DDD6FE;--moja-t:#F5F3FF}   /* te kategorie mają własny brąz i pomarańcz – poświata byłaby jak kursor w polu */
+.uk-w.uk-moje>.fw{border-color:var(--moja-r);background:var(--moja-t);box-shadow:0 0 0 4px var(--moja-p)}
+.uk-w.uk-film>.fw{border-style:dashed;border-color:var(--mut)}
+.uk-w.uk-moje>.fw:focus-within{border-color:var(--akc);box-shadow:0 0 0 3px var(--akc-tlo)}
+.uk-w.uk-moje>.fw:has(input[aria-invalid]){border-color:var(--czerwony);background:#fff;box-shadow:0 0 0 3px #FEE2E2}
+.uk .uk-tw,.uk .uk-l small.uk-tw{font-size:14px;font-weight:700;color:var(--moja)}
+.uk-film .uk-tw,.uk-film .uk-l small.uk-tw{color:var(--tekst)}
+.uk-mo{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 8px;margin-top:4px!important}
+.uk-mo.uk-cicho{visibility:hidden}
+.uk-mo [hidden]{display:none}
+.uk-cof{min-height:44px;min-width:44px;padding:0;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:var(--akc);cursor:pointer;text-align:right}
+.uk-cof:focus-visible{outline:3px solid var(--akc);outline-offset:-2px;border-radius:10px}
+.uk .uk-opt>.kchips.duze.k3{grid-template-columns:1.35fr 1fr .8fr}
+.uk .uk-opt>.kchips.duze.k3 .chip:last-child:nth-child(odd){grid-column:auto}
+@media(max-width:350px){.uk .uk-opt>.kchips.duze.k3{gap:4px}.uk .uk-opt>.kchips.duze.k3 .chip{padding:4px 2px!important}}
+/* „i” zajmuje tylko koniec pierwszej linijki nazwy, a dopisek ma całą szerokość (długie słowa mieszczą się na 360 px) */
+.uk #cf .uk-w.ma-i>label{align-self:start}
+.uk-w.ma-i>label::before{content:"";float:right;width:28px;height:22px}
+@media(max-width:350px){.uk-w.ma-i>label::before{width:24px}.uk-op.uk-w.ma-i>label::before,.uk-w.uk-dl.ma-i>label::before{width:36px}}
+.uk-wask .uk-w.uk-w.ma-i>label::before,.uk-w.uk-w.uk-dl2.ma-i>label::before{width:36px}

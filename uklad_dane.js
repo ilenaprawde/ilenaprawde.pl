@@ -8,6 +8,8 @@
 //            n   = krótka nazwa pola [nazwa, dopisek] zamiast etykiety z dane.js (bez wpisu etykieta dzieli się sama: „Nazwa – dopisek” / „Nazwa (dopisek)”)
 //            u   = jednostka w ramce pola zamiast długiej z dane.js („zł/kWh” → „zł”, gdy „za 1 kWh” jest w nazwie)
 //            d   = dopisek dokładany do etykiety z dane.js (gdy długa jednostka nie mieści się w ramce, a etykietę z ceną zmienia automat)
+//            pal = true: pierwsze zostaje wybór przyciskami (paliwo), choć zwykle pole do wpisania idzie przed nie (N404)
+//            z   = N404: co zostaje z dopisku, gdy człowiek wpisze swoją liczbę { pole: tekst } – tylko gdy reguła `zostaje` się myli
 //            op  = wariant „porównanie”: wiersz na opcję { p: pole z ceną, ik, n, pod: za co cena, u: jednostka, w: początek wiersza rachunku z wynikiem }
 //            dom = nagłówek pól wspólnych, kol = nagłówki kolumn opcji, zaawT = nazwa ustawień zaawansowanych (gdy część pól jest teraz na wierzchu)
 // Test: node test_uklad.js (wyniki = żywa strona, pierwsze pole ≤ 600 px na 375 × 667, 320 px, 130% czcionki, klawiatura, czytnik).
@@ -38,7 +40,7 @@ const UKLAD = {
   },
   urzadzenie: { ik: { w: 'plug', h: 'clock', dn: 'calendar', p: 'bolt' }, u: { h: 'godz.', p: 'zł' }, n: { h: ['Ile godzin dziennie', 'kwadrans = 0,25'] } },
   zamiennik: { ik: { m: 'pill', z: 'wl-tabletka', n: 'package' }, n: { m: ['Znana marka', 'cena opakowania'], z: ['Zamiennik', 'cena opakowania'] } },
-  papierosy: { ik: { c: 'smoking', n: 'calendar' } },
+  papierosy: { z: { c: '20 sztuk' }, ik: { c: 'smoking', n: 'calendar' } },
   'pensja-netto': { ik: { b: 'cash', m: 'user' }, n: { b: ['Pensja brutto', 'kwota z umowy, przed potrąceniami'] } }
 };
 // ---------- KROK 2 (N401 przygotowane, N402 na żywo od 24.12.2026) ----------
@@ -46,6 +48,9 @@ const UKLAD = {
 // Krótka nazwa (n) tylko tam, gdzie etykieta nie zawiera ceny, produktu ani daty – takie etykiety zmienia automat, więc dzielą się same.
 const Z = { p: 'zł' }, PRAD = { p: 'bolt' };   // cena prądu: „za 1 kWh” jest w nazwie, w ramce sama „zł”
 const M = 'miesięcznie';
+// N404: wybór paliwa – te same ikony, jednostki i krótkie nazwy we wszystkich kalkulatorach z paliwem (pola PAL, SPAL, CENY_PAL w dane.js)
+const PALIWA = { ik: { pal: 'gas-station', sp: 'droplet', spd: 'droplet', spg: 'droplet', pb: 'cash', on: 'cash', lpg: 'cash' }, u: { sp: 'l', spd: 'l', spg: 'l', pb: 'zł', on: 'zł', lpg: 'zł' },
+  n: { pb: ['Cena za litr', 'średnia w Polsce'], on: ['Cena za litr', 'średnia w Polsce'], lpg: ['Cena za litr', 'średnia w Polsce'] } };
 Object.assign(UKLAD, {
   // prąd
   farelka: { ik: { w: 'flame', h: 'clock', dn: 'calendar', ...PRAD }, u: { h: 'godz.', ...Z } },
@@ -67,7 +72,7 @@ Object.assign(UKLAD, {
   karp: { ik: { c: 'fish', f: 'fish', m: 'weight' }, u: { c: 'zł', f: 'zł' } },
   wigilia: { ik: { o: 'users', p: 'checklist', k_bar: 'coffee', k_pie: 'tools-kitchen-2', k_kar: 'fish', k_sal: 'salad', k_kap: 'salad', k_mak: 'gift', k_kom: 'bottle', k_gre: 'fish', k_ssm: 'fish', k_sol: 'fish', k_kgr: 'salad', k_kut: 'tools-kitchen-2' } },
   zappsy: { ik: { w: 'shopping-cart', p: 'device-mobile' }, u: { p: 'pkt' }, d: { p: 'cena w żappsach (punktach)' } },
-  frytki: { ik: { m: 'wl-frytki', z: 'wl-ziemniak', n: 'calendar', s: 'tools-kitchen-2', o: 'bottle', ow: 'droplet', e: 'plug', ...PRAD }, u: { m: 'zł', z: 'zł', o: 'zł', ...Z } },
+  frytki: { z: { n: 'pół kilo frytek w tygodniu' }, ik: { m: 'wl-frytki', z: 'wl-ziemniak', n: 'calendar', s: 'tools-kitchen-2', o: 'bottle', ow: 'droplet', e: 'plug', ...PRAD }, u: { m: 'zł', z: 'zł', o: 'zł', ...Z } },
   woda: { ik: { os: 'users', l: 'droplet', b: 'bottle', ok: 'arrow-back-up', dz: 'wl-dzbanek', wk: 'package', t: 'wl-kran' }, u: { t: 'zł' }, n: { t: ['Woda z kranu za 1 m³', 'z odprowadzeniem ścieków, z rachunku'] } },
   kawa: { ik: { n: 'coffee', k: 'package', m: 'coffee', ks: 'package', w: 'weight', g: 'weight' } },
   'kapsulki-czy-proszek': { ik: { t: 'wash-machine', k: 'package', p: 'package', ks: 'package', pp: 'calendar' } },
@@ -85,11 +90,11 @@ Object.assign(UKLAD, {
   'abonament-rtv': { ik: { o: 'device-tv', m: 'calendar' } },
   ferie: { ik: { d: 'users', dz: 'mood-kid', n: 'bed', c: 'home', zn: 'percentage', dn: 'snowflake', kd: 'ticket', kj: 'ticket' } },
   // auto i dojazdy
-  dojazd: { ik: { km: 'map-pin', k: 'car', dn: 'calendar', sp: 'gas-station', pb: 'cash' }, u: { sp: 'l', pb: 'zł' }, n: { pb: ['Cena litra paliwa', 'benzyna 95 – średnia w Polsce'] } },
-  'sto-km': { ik: { sp: 'gas-station', pb: 'cash', km: 'car' }, u: { sp: 'l', pb: 'zł', km: 'km' }, n: { pb: ['Cena litra paliwa', 'benzyna 95 – średnia w Polsce'], km: ['Ile jeździsz rocznie', 'w kilometrach'] } },
+  dojazd: { ik: { km: 'map-pin', k: 'car', dn: 'calendar', ...PALIWA.ik }, u: PALIWA.u, n: PALIWA.n },
+  'sto-km': { pal: true, ik: { ...PALIWA.ik, km: 'car' }, u: { ...PALIWA.u, km: 'km' }, n: { ...PALIWA.n, km: ['Ile jeździsz rocznie', 'w kilometrach'] } },
   lpg: { ik: { km: 'car', sb: 'gas-station', pb: 'cash', sg: 'flame', pg: 'cash', c: 'receipt', dk: 'shield-check' }, u: { km: 'km', sb: 'l', pb: 'zł', sg: 'l', pg: 'zł' },
     n: { km: ['Ile jeździsz rocznie', 'w kilometrach'], sb: ['Spalanie benzyny', 'litrów na 100 km'], sg: ['Spalanie LPG', 'litrów na 100 km'], pb: ['Benzyna 95 – cena litra', 'średnia w Polsce'], pg: ['LPG – cena litra', 'średnia w Polsce'] } },
-  'auto-czy-bilet': { ik: { km: 'car', sp: 'gas-station', pb: 'cash', pk: 'map-pin', bil: 'bus' }, u: { km: 'km', sp: 'l', pb: 'zł' }, n: { km: ['Ile jeździsz autem w miesiącu', 'w kilometrach'], pb: ['Cena litra paliwa', 'benzyna 95 – średnia w Polsce'] } },
+  'auto-czy-bilet': { ik: { km: 'car', ...PALIWA.ik, pk: 'map-pin', bil: 'bus' }, u: { km: 'km', ...PALIWA.u }, n: { ...PALIWA.n, km: ['Ile jeździsz autem w miesiącu', 'w kilometrach'] } },
   'bilet-okresowy': { ik: { a: 'ticket', b: 'bus' } },
   'kara-oc': { ik: { p: 'car', d: 'calendar' } },
   // pensja, podatki, świadczenia
@@ -97,7 +102,7 @@ Object.assign(UKLAD, {
   'wspolne-rozliczenie': { ik: { a: 'user', b: 'heart-handshake' } },
   'renta-wdowia': { ik: { w: 'old', r: 'heart-handshake' } },
   'zasilek-pogrzebowy': { ik: { kto: 'users', c: 'receipt' } },
-  'dodatek-pielegnacyjny': { ik: { w: 'old', e: 'cash', o: 'checklist' } },
+  'dodatek-pielegnacyjny': { z: { w: 'np. mama, tata' }, ik: { w: 'old', e: 'cash', o: 'checklist' } },
   'trzynasta-emerytura': { ik: { p: 'cash' } }
 });
 // ---------- N403 (24.12.2026): 14 kalkulatorów z listy „mały koszt” (raport N402) ----------
@@ -111,19 +116,23 @@ Object.assign(UKLAD, {
   paczki: { ik: { w: 'weight', h: 'ruler-measure', k: 'truck-delivery' } },
   pizza: { ik: { pp: 'pizza', po: 'receipt', pd: 'truck-delivery', ap: 'device-mobile', ao: 'package', ad: 'truck-delivery', ds: 'home', de: 'bolt', n: 'calendar' },
     n: { pp: ['Pyszne.pl / Glovo', 'cena pizz w koszyku'], ap: ['Aplikacja sieci', 'cena pizz'], ds: ['W domu', 'składniki'], n: ['Ile razy zamawiasz', 'w miesiącu'] } },
-  podroz: { ik: { km: 'map-pin', tz: 'arrow-back-up', sp: 'gas-station', pb: 'cash', op: 'receipt', dd: 'users', dz: 'mood-kid', wd: 'train', wk: 'train', bd: 'train', bk: 'train', ad: 'bus', ak: 'bus', ar: 'ticket' }, u: { sp: 'l', pb: 'zł' },
-    n: { sp: ['Spalanie auta', 'litrów na 100 km'], pb: ['Cena litra paliwa', 'benzyna 95 – średnia w Polsce'], dz: ['Ile dzieci jedzie', 'uczniowie, ulga 37%'] } },
-  opakowanie: { ik: { c1: 'cash', q1: 'package', c2: 'cash', q2: 'package', c3: 'cash', q3: 'package', z: 'calendar' }, u: { q1: 'szt.', q2: 'szt.', q3: 'szt.', z: 'szt.' }, n: { z: ['Ile zużywasz w roku', '1 kapsułka dziennie = 365'] } },
+  podroz: { ik: { km: 'map-pin', tz: 'arrow-back-up', ...PALIWA.ik, op: 'receipt', dd: 'users', dz: 'mood-kid', wd: 'train', wk: 'train', bd: 'train', bk: 'train', ad: 'bus', ak: 'bus', ar: 'ticket' }, u: PALIWA.u,
+    n: { ...PALIWA.n, sp: ['Spalanie auta', 'litrów na 100 km'], spd: ['Spalanie auta', 'litrów na 100 km'], spg: ['Spalanie auta', 'litrów na 100 km'], dz: ['Ile dzieci jedzie', 'uczniowie, ulga 37%'] } },
+  opakowanie: { z: { z: '1 kapsułka dziennie = 365' }, ik: { c1: 'cash', q1: 'package', c2: 'cash', q2: 'package', c3: 'cash', q3: 'package', z: 'calendar' }, u: { q1: 'szt.', q2: 'szt.', q3: 'szt.', z: 'szt.' }, n: { z: ['Ile zużywasz w roku', '1 kapsułka dziennie = 365'] } },
   'lek-dawka': { ik: { ac: 'cash', as: 'wl-tabletka', bc: 'cash', bs: 'wl-tabletka', cc: 'cash', cs: 'droplet', k: 'pill' } },
   docieplenie: { ik: { m: 'home', o: 'wall', pa: 'flame', ek: 'wl-wegiel', g: 'flame', gs: 'receipt', p: 'wl-pompa', sc: 'wl-pompa', pe: 'wl-pellet', dr: 'wl-drewno', ke: 'wl-wegiel', kp: 'wl-pellet', pi: 'flame', ma: 'wall', rb: 'users', sm: 'ruler-measure' },
     u: { ek: 'zł', g: 'zł', gs: 'zł', pe: 'zł', dr: 'zł', ma: 'zł', rb: 'zł', ...Z }, n: { gs: ['Opłaty stałe za gaz', 'na miesiąc: abonament i dystrybucja'], dr: ['Drewno sezonowane', 'cena za metr przestrzenny'] } },
   'prad-swieta': { ik: { h: 'bulb', pk: 'flame', cz: 'coffee', w: 'plug', d: 'calendar', ...PRAD }, u: { h: 'godz.', ...Z }, n: { h: ['Ile godzin dziennie', 'świecą lampki'], pk: ['Ile razy pieczesz', 'w piekarniku, ok. 1 kWh na raz'], cz: ['Ile czajników dla gości', 'pełnych, po 1,7 l'] } },
   'oplata-mocowa': { ik: { z: 'bolt' } },
-  'ulga-internet': { ik: { w: 'wifi', s: 'receipt-tax', o: 'users' } },
+  'ulga-internet': { z: { w: 'limit ulgi: 760 zł' }, ik: { w: 'wifi', s: 'receipt-tax', o: 'users' } },
   'ulga-na-dziecko': { ik: { d: 'mood-kid', b: 'cash', m: 'user', s: 'heart-handshake' }, n: { m: ['Pensja brutto męża lub żony', '0 – gdy nie pracuje albo nie masz'] } }
 });
+// N404: dopisek pod nazwą pola po wpisaniu własnej liczby. Jednostka i wyjaśnienie zostają („w kilometrach”, „cena opakowania”), nazwany przykład
+// („Skoda Octavia 1.5 TSI”, „średnia w Polsce”) znika – w jego miejscu jest „Twoja cena” / „Twoja liczba”. '' = nic nie zostaje.
+const JEDN = /^(za |na miesiąc|w miesiącu|w kilometrach|litrów na|miesięcznie|cena opakowania|cena za|cena w |cena$|cena pizz|składniki|waga|liczba|kwota z|suma rachunków|kwadrans|kilowatogodzinę|z opłatą|z rachunku|z faktury|z etykiety|z pudełka|z opakowania|jako procent|łącznie|prąd, za|prąd na|razem z|z odprowadzeniem|ze ściekami|jedna cena|noc i|0 –|0 =|IC: bilet|Express InterCity: bilet|świecą|w piekarniku|pełnych|kWh, ze|SCOP|masz ją i tak|uczniowie|wszystkie kina|bez Warszawy|mniejsze miasta|od Wigilii|z koszyka|w kasie|z opisu)/;
+const zostaje = (p, U, id) => { if (U && U.z && id in U.z) return U.z[id]; const t = String(p || '').replace(/^\d+ szt\.: /, '').replace(/ \([^)]*\)$/, '').replace(/^w kasie [\d,]+ zł · /, '').trim(); return JEDN.test(t) ? t : ''; };
 // nazwa zwiniętej sekcji, którą widać na stronie – teksty, które do niej odsyłają, biorą ją stąd (N402)
 const nazwaZaaw = c => (NOWY_UKLAD.includes(c.id) && UKLAD[c.id].zaawT) || c.zaawT || 'Ustawienia zaawansowane';
 const KROK2 = Object.keys(UKLAD).filter(id => !NOWY_UKLAD.includes(id) && !PO_PROBIE.includes(id));
 if (process.env.KROK2) NOWY_UKLAD.push(...KROK2);   // KROK2=1 = włącza wszystkie przygotowane, a wyłączone (tylko do sprawdzenia w kopii repo – workflow tej zmiennej nie ustawiają)
-module.exports = { NOWY_UKLAD, PROBA, PO_PROBIE, KROK2, UKLAD, nazwaZaaw };
+module.exports = { zostaje, NOWY_UKLAD, PROBA, PO_PROBIE, KROK2, UKLAD, nazwaZaaw };

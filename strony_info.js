@@ -258,6 +258,25 @@ const linijkaZrodla = (c, ctx, baza = '') => { const z = zrodloKalk(c, ctx);
 // zmienia wynik” liczy ten sam wzór (ILE.licz): każde pole +20% → największa zmiana wyniku. Pole kalkulatora `inny` (dane.js) = własne zdanie.
 const krotkaEtykieta = l => { const t = String(l).split(/ – |\s\(/)[0].trim(); return t.length >= 3 ? t : String(l); };
 const malaLitera = t => t.length > 1 && !/^\S*\./.test(t) && /\p{Lu}/u.test(t[0]) && /\p{Ll}/u.test(t[1]) ? t[0].toLowerCase() + t.slice(1) : t;   // „Pyszne.pl” i „LPG” bez zmian
+// ---------- N404: „i” przy cenie podstawionej automatycznie (pola.js) ----------
+// Tylko pola, których wartość domyślną utrzymuje automat (`pola_auto` z eksportu fabryki); data = ostatni POTWIERDZONY odczyt tej ceny.
+// Odczytana cena ≠ wartość w polu (np. taryfa od 1.01, ręczna zmiana) → bez „i”, bo data byłaby nieprawdziwa. Kwoty urzędowe i ceny ręczne „i” nie mają.
+const CO_TO = { '@PRAD': 'Cena z taryfy Tauron G11', '@OGRZ_POLA': 'Cena gazu z taryfy dla okolic Warszawy', g12: 'Cena z taryfy Tauron', 'docieplenie:rb': 'Średnia z portali budowlanych' };
+const CZESTO = c => /codziennie/.test(c) ? 'Sprawdzamy codziennie.' : /tydzie/.test(c) ? 'Sprawdzamy co tydzień.' : /miesi/.test(c) ? 'Sprawdzamy raz w miesiącu.' : '';
+function polaI(c, { I, CD }) {
+  const P = (CD && CD.pola_auto) || [], out = {}, wsp = k => k === '@OGRZ_POLA' ? I.OGRZ_POLA : { [(I[k.slice(1)] || {}).id]: I[k.slice(1)] };
+  const jak = (x, w) => w && (x === w || (x.id === w.id && x.l === w.l && x.u === w.u));
+  c.in.forEach(x => {
+    const p = P.find(q => q.kalk === c.id && q.pole === x.id) || P.find(q => q.kalk[0] === '@' && q.kalk !== '@WIGC' && jak(x, wsp(q.kalk)[q.pole]) ) || (jak(x, I.OGRZ_POLA && I.OGRZ_POLA.pr) && P.find(q => q.kalk === '@PRAD'));
+    if (!p || !CZESTO(p.co) || !/^\d{4}-\d\d-\d\d$/.test(p.data || '')) return;
+    if (Math.abs(I.num(x.v) - p.cena) > 1e-9) return;
+    const d = p.data.split('-').reverse().join('.'), apt = p.zrodlo === 'apteki internetowe', srednia = p.zrodlo === 'autocentrum.pl';
+    const co = CO_TO[c.id + ':' + x.id] || CO_TO[p.kalk] || (srednia ? 'Średnia cena w Polsce' : apt ? 'Cena z aptek internetowych' : 'Cena');
+    out[x.id] = { v: x.v, t: `${co} z ${d}${p.zrodlo && !apt ? ` (${p.zrodlo.replace(/^frisco/, 'Frisco').replace(/^rossmann/, 'Rossmann')})` : ''}. ${CZESTO(p.co)} Możesz wpisać swoją.` };
+  });
+  return out;
+}
+
 function kontekstLiczb(c, { I, CD }) {
   const z = zrodloKalk(c, { I, CD }), v0 = I.licz(c).v;
   const jak = P => x => x === P || (P && x.id === P.id && x.l === P.l && x.u === P.u);
@@ -285,7 +304,7 @@ function kontekstLiczb(c, { I, CD }) {
     wplyw.length ? `Wynik będzie inny, gdy Twoje liczby różnią się od przykładu – najbardziej zmienia go: ${wplyw.join(' i ')}.` : 'Wynik będzie inny, gdy Twoje liczby różnią się od przykładu.',
     maAuto ? 'Ceny w polach zmieniają się same, gdy automat znajdzie nową cenę u źródła.' : ''].filter(Boolean).join(' ');
   const dop = DOP.dopiski(I, c);   // N396: „o co zapytałby znawca” – ukryte stałe i pominięte koszty jednym zdaniem z kwotą
-  return { lista: wiersze.length ? `<ul class="mono-s rodz">${wiersze.join('')}</ul>` : '', inny: inny + (dop.length ? ' ' + dop.join(' ') : ''), zdania: [inny, ...dop] };
+  return { lista: wiersze.length ? `<ul class="mono-s rodz">${wiersze.join('')}</ul>` : '', inny: [inny, ...dop.filter(z => !z.gdy || I.widoczne(z, v0)).map(z => z.t || z)].join(' '), zdania: [inny, ...dop] };
 }
 
 // ---------- kod do wklejenia (ten sam na stronie kalkulatora i na /dla-mediow/) ----------
@@ -489,4 +508,4 @@ ${WYSOKOSC_JS}
 `;
 }
 
-module.exports = { NOTA_LEKI, KALK_LEKI, notaLeki, oNas, zasady5, kontekstLiczb, jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };
+module.exports = { polaI, NOTA_LEKI, KALK_LEKI, notaLeki, oNas, zasady5, kontekstLiczb, jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };

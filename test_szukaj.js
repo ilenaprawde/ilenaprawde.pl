@@ -29,6 +29,8 @@ const PRZYPADKI = [
   ['benzyna', K('tankowanie')],
   ['ile kosztuje tankowanie', K('tankowanie'), 1],
   ['ropa', K('tankowanie')],              // synonim
+  ['ile kosztuje 100 km dieslem', K('sto-km'), 2],   // N404
+  ['100 km na lpg', K('sto-km'), 2],
   ['czajnik', K('czajnik'), 1],
   ['ile prądu zużywa czajnik', K('czajnik'), 1],
   ['lodowka', K('lodowka'), 1],

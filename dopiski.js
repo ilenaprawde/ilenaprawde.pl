@@ -3,6 +3,9 @@
 // Zasada: ukryta stała albo pominięty koszt, który zmienia wynik o ≥ 10%, = jedno proste zdanie z kwotą (źródło w opisie kalkulatora albo jawne przeliczenie „gdy…”).
 // Nowy kalkulator: wiersz w D; test: node test_zalozenia.js (stałe ze wzorów opisane na stronie) i node test_zdania.js. Zdania ≤ 30 słów, bez żargonu.
 'use strict';
+// N404: zdanie {gdy, t} = widoczne tylko przy wybranym paliwie (gdy jak przy polach w dane.js); w HTML z budowy są wszystkie, przełącza je nowy.js
+const ZIMA = 'Zimą, w mieście i na krótkich trasach auto pali więcej niż na trasie. Najpewniejsza jest liczba z komputera auta albo z tankowań.';
+const LPG_START = { gdy: 'pal=3', t: 'Auto na gaz rusza na benzynie i dopiero po rozgrzaniu przechodzi na LPG. Tej benzyny tu nie liczymy – przy krótkich trasach zapłacisz więcej.' };
 const D = {
   czuwanie: k => [`Liczymy całą dobę przez cały rok. Telewizor z siecią albo szybkim startem może brać 2 W – wtedy to ${k.z({ w: '2' })} rocznie.`],
   czajnik: k => [`Gotujesz tylko tyle, ile potrzebujesz? Kubek 0,4 l zamiast litra to ${k.z({ l: '0,4' })} rocznie.`],
@@ -30,8 +33,10 @@ const D = {
   pokoj: k => [`Liczymy 6% na każdy stopień poniżej 20°C. Źródła podają 5–8%, czyli od ${k.zlc(k.sv() * 5 / 6)} do ${k.zlc(k.sv() * 8 / 6)} za sezon.`, 'Wpisz koszt samego ogrzewania, bez ciepłej wody i opłat stałych.', 'Cienkie ściany w środku domu? Oszczędzisz mniej, bo sąsiednie pokoje dogrzewają pusty.'],
   wyjazd: k => [`Liczymy 212 dni sezonu i 6% na każdy stopień. Źródła podają 5–8%, czyli najwyżej od ${k.zlc(k.sv() * 5 / 6)} do ${k.zlc(k.sv() * 8 / 6)}.`, 'Wpisz koszt samego ogrzewania, bez ciepłej wody i opłat stałych.', 'Krótki wyjazd daje mniej, bo dom stygnie powoli.'],
   garaz: k => [`Liczymy 5088 godzin sezonu, 20°C w domu i drzwi 1,8 m². Gdy w garażu jest 10°C, ucieka ${k.w(/^Teraz/, { tg: '10' })}.`, 'Kocioł gazowy oddaje do domu 95% ciepła. Droższe paliwo podnosi wynik.'],
-  dojazd: k => [`Auta benzynowe palą na drodze średnio o 23,7% więcej niż w katalogu (Komisja Europejska, auta z 2021 r.). Wtedy dojazd kosztuje ${k.z({ sp: k.wiecej('sp', 1.237) })} rocznie.`, 'Liczymy samo paliwo, bez napraw, opon i ubezpieczenia.'],
-  'sto-km': k => [`Auta benzynowe palą na drodze średnio o 23,7% więcej niż w katalogu (Komisja Europejska, auta z 2021 r.). Wtedy 100 km kosztuje ${k.w(/^Na 100 km/, { sp: k.wiecej('sp', 1.237) })}.`, 'Liczymy samo paliwo, bez napraw, opon i ubezpieczenia.'],
+  dojazd: k => [{ gdy: 'pal=1', t: `Auta benzynowe palą na drodze średnio o 23,7% więcej niż w katalogu (Komisja Europejska, auta z 2021 r.). Wtedy dojazd kosztuje ${k.z({ sp: k.wiecej('sp', 1.237) })} rocznie.` },
+    { gdy: 'pal=2', t: `Diesle palą na drodze średnio o 18,1% więcej niż w katalogu (Komisja Europejska, auta z 2021 r.). Wtedy dojazd kosztuje ${k.z({ pal: '2', spd: k.wiecej('spd', 1.181) })} rocznie.` }, ZIMA, LPG_START, 'Liczymy samo paliwo, bez napraw, opon i ubezpieczenia.'],
+  'sto-km': k => [{ gdy: 'pal=1', t: `Auta benzynowe palą na drodze średnio o 23,7% więcej niż w katalogu (Komisja Europejska, auta z 2021 r.). Wtedy 100 km kosztuje ${k.w(/^Na 100 km/, { sp: k.wiecej('sp', 1.237) })}.` },
+    { gdy: 'pal=2', t: `Diesle palą na drodze średnio o 18,1% więcej niż w katalogu (Komisja Europejska, auta z 2021 r.). Wtedy 100 km kosztuje ${k.w(/^Na 100 km/, { pal: '2', spd: k.wiecej('spd', 1.181) })}.` }, ZIMA, LPG_START, 'Liczymy samo paliwo, bez napraw, opon i ubezpieczenia.'],
   'auto-czy-bilet': k => [`Najwięcej zmienia parkowanie. Parkujesz za darmo? Auto wyjdzie drożej o ${k.z({ pk: '0' })} rocznie.`, 'Auto liczymy bez napraw, opon i ubezpieczenia – z nimi różnica rośnie.'],
   podroz: () => ['Auto liczymy bez parkowania i napraw. Pociąg i autobus – bez dojazdu na dworzec.', 'Ceny biletów zmieniają się codziennie – wpisz te, które widzisz w sklepie.'],
   opony: k => [`Trwałość opon to nasze założenie: 40 000 km sezonowe i 35 000 km całoroczne. Całoroczne wytrzymają 50 000 km? Wyjdą taniej o ${k.z({ tc: '50000' })}.`,
@@ -74,11 +79,12 @@ function pomoc(I, c) {
 // zdania dla kalkulatora; błąd albo „NaN” przerywa budowę (nie pokazujemy zepsutego zdania)
 function dopiski(I, c) {
   if (!D[c.id]) return [];
-  const o = D[c.id](pomoc(I, c)).map(t => t.replace(/\bod ok\. /g, 'od ').replace(/\bdo ok\. /g, 'do ').replace(/ok\. (ok\. )+/g, 'ok. ').replace(/–ok\. /g, '–').replace(/(\d)[ \u202f](?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:zł|kWh|MJ|kg|l|m²|g)(?![\p{L}]))/gu, '$1\u00a0').replace(/\bok\. /g, 'ok.\u00a0'));
-  const zle = o.find(t => /NaN|undefined|Infinity|∞/.test(t));
+  const o = D[c.id](pomoc(I, c)).map(z => (z.t ? { gdy: z.gdy, t: popraw(z.t) } : popraw(z)));
+  const zle = o.map(z => z.t || z).find(t => /NaN|undefined|Infinity|∞/.test(t));
   if (zle) throw new Error(`dopiski.js: ${c.id}: ${zle}`);
   return o;
 }
+const popraw = t => t.replace(/\bod ok\. /g, 'od ').replace(/\bdo ok\. /g, 'do ').replace(/ok\. (ok\. )+/g, 'ok. ').replace(/–ok\. /g, '–').replace(/(\d)[ \u202f](?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:zł|kWh|MJ|kg|l|m²|g)(?![\p{L}]))/gu, '$1\u00a0').replace(/\bok\. /g, 'ok.\u00a0');
 // pytania z żywymi kwotami – dokładane do c.faq przy budowie (raz)
 function pytania(I) {
   const c = I.KALK.find(x => x.id === 'ogrzewanie'); if (!c || c._dop) return; c._dop = 1;

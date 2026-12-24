@@ -753,6 +753,7 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
   const PROBY = [], UKLAD_CSS = `<link rel="stylesheet" href="/uklad.css?v=${V('uklad.css')}">`;
   const glowaProby = stary => glowa(stary).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace(/<meta property="og:url"[^>]*>\n?/, '').replace(/<meta name="robots"[^>]*>\n?/g, '')
     .replace('<title>', '<title>Próba – ').replace('</title>', '</title>\n<meta name="robots" content="noindex, nofollow">').replace('</head>', `${UKLAD_CSS}\n</head>`);
+  const Z_I = [];
   const INNE = IP.wiersze(window.ILE, CENY_D, DZIS_C);   // N393
   KALK.forEach(c => {
     const IN = IP.sekcja(INNE[c.id], window.ILE);
@@ -767,7 +768,8 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
  ${SI.linijkaZrodla(c, ZRL_CTX, BAZA)}
  ${zglosBlad(c)}
  <div class="akcje">${udostepnij('class="obr" id="share"', 'class="zap-obr" id="share-zap"', c.ud && c.ud.l ? c.ud.l : 'Udostępnij')}${(() => { const rk = RANK.pozycje.find(p => p.k === c.id); return rk ? `<a class="dorank" href="${BAZA}/oszczednosci/?dodaj=${rk.id}#r-${rk.id}">☆ Dodaj do mojej listy</a>` : ''; })()}${(() => { const p = CENY.P.find(x => x.id === KALK_ZM[c.id]); return SC.maHistorie(p) ? `<a class="dorank" href="${SC.urlPoz(p, BAZA)}">Zobacz zmiany cen</a>` : ''; })()}<div class="msg" id="msg" role="status"></div></div>`;
-    const NOTA = SI.KALK_LEKI.has(c.id) ? SI.notaLeki(N214.ikona) : '', UK = UKLAD.UKLAD[c.id];
+    const NOTA = SI.KALK_LEKI.has(c.id) ? SI.notaLeki(N214.ikona) : '', UK = UKLAD.UKLAD[c.id], POLA_I = SI.polaI(c, ZRL_CTX);   // N404: „i” przy cenach z automatu
+    if (Object.keys(POLA_I).length) Z_I.push(c.id);
     const strona = (nowy, proba) => (proba ? glowaProby(stary) : glowa(stary)) + `
 <body data-strona="kalk" data-id="${c.id}" data-baza="${BAZA}" class="${DZ[c.cat]}${nowy ? ` uk uk-${UK.op ? 'porownanie' : 'zwykly'}` : ''}">
 ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
@@ -780,7 +782,7 @@ ${nowy ? ` <div class="uk-g">
  <div class="uk-wy"><div class="wynik" id="wynik">${PR.zd}
   <div class="sum sr" aria-hidden="true"><span class="k" id="sk">${PR.sk}</span><span class="v" id="sv">${PR.sv}</span></div>${PR.op || ''}<p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div><p class="sr" id="uk-live" aria-live="polite"></p></div>
  <div class="uk-po"><h2 class="sr" id="hz">Zmień na swoje liczby</h2>
-  <div id="cf" class="pola2">${UJ.html(window.ILE, c, UK, n => N214.ikona(n, 'uk-svg'))}</div>${NOTA}
+  <div id="cf" class="pola2">${UJ.html(window.ILE, c, UK, n => N214.ikona(n, 'uk-svg'), POLA_I)}</div>${NOTA}
   ${PRZYK}</div>
  <div class="uk-wk"${UK.op ? ' hidden' : ''}><div class="wyk" id="wyk" aria-label="Porównanie" hidden></div></div>
  </div>
@@ -808,7 +810,7 @@ ${nowy ? ` <div class="uk-g">
   <h3>Wzór</h3><p class="mono-s" id="cw">${esc(c.w || '')}</p>
   <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1">${PR.zrodla}</div>
   ${seo.jak.length ? `<h3>Jak liczymy</h3><p class="mono-s">${seo.jak.map(esc).join(' ')}</p>` : ''}
-  ${(() => { const K = SI.kontekstLiczb(c, ZRL_CTX); return (K.lista ? `<h3>Skąd liczby w polach</h3>${K.lista}` : '') + `<h3>Kiedy wynik będzie inny</h3>${K.zdania.length > 1 ? `<ul class="mono-s rodz">${K.zdania.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="mono-s">${esc(K.inny)}</p>`}`; })()}
+  ${(() => { const K = SI.kontekstLiczb(c, ZRL_CTX); return (K.lista ? `<h3>Skąd liczby w polach</h3>${K.lista}` : '') + `<h3>Kiedy wynik będzie inny</h3>${K.zdania.length > 1 ? `<ul class="mono-s rodz">${K.zdania.map(x => x.gdy ? `<li data-gdy="${esc(x.gdy)}"${window.ILE.widoczne(x, window.ILE.licz(c).v) ? '' : ' hidden'}>${esc(x.t)}</li>` : `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="mono-s">${esc(K.inny)}</p>`}`; })()}
   <p class="spr" id="csd" hidden></p>
   ${SI.wklejBlok(c, BAZA)}
  </div>
@@ -828,7 +830,9 @@ ${proba ? stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '') : stopkaN}
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
 <script src="/dane.js?v=${VER.dane}"></script>
 <script src="/nowy.js?v=${VN.js}"></script>
-<script src="/obrazek.js?v=${VN.obr}"></script>${nowy ? `
+<script src="/obrazek.js?v=${VN.obr}"></script>${Object.keys(POLA_I).length ? `
+<script type="application/json" id="pola-i">${JSON.stringify(POLA_I).replace(/</g, '\\u003c')}</script>
+<script src="/pola.js?v=${V('pola.js')}"></script>` : ''}${nowy ? `
 <script type="application/json" id="uk-d">${UJ.dane(c, UK, n => N214.ikona(n, 'uk-svg'))}</script>
 <script src="/uklad.js?v=${V('uklad.js')}"></script>` : ''}
 <script src="/app.js?v=${VER.app}"></script>
@@ -848,6 +852,8 @@ ${proba ? '' : analityka}
 <script src="/app.js?v=${VER.app}"></script>
 ${analityka}` }));   // N259 (dopisek Pawła): licznik Cloudflare Web Analytics jak na całej stronie – wyświetlenia ramek per kalkulator + domena z Referer; bez cookies
   });
+
+  console.log(`„i” przy cenach z automatu (N404): ${Z_I.length} kalkulatorów`);
 
   // ---- N219: kategorie, /kalkulatory/, wyszukiwarka „Czego szukasz?” ----
   const STR = window.ILE.STRONY || [];

@@ -100,15 +100,23 @@ function kalk(c){
    const oo=ODCINKI.find(x=>x.nr===n);if(oo&&opub(oo))ktag.appendChild(playIcon(oo))});
   ktag.appendChild(document.createTextNode(' · '))}
  ktag.appendChild(document.createTextNode(CATS[c.cat]));}
+ // N404: liczby z filmu – adres ma dokładnie parametry odcinka (krótki adres /N, karta filmu); podpis pola mówi wtedy „z filmu #N”, a nie „Twoja liczba”
+ const FI=ODCINKI.find(o=>o.id===c.id&&o.params&&Object.keys(o.params).length&&Object.entries(o.params).every(([k,w])=>P.get(k)===String(w))&&c.in.every(x=>x.id in o.params||!hasP(x.id)));
+ window.ILE.film=FI?{nr:FI.nr,params:FI.params}:null;
+ // N404: pola z tym samym `wsp` pytają o to samo (spalanie) dla innego paliwa. Własna liczba człowieka idzie za nim na nowe paliwo (nie ginie po cichu; pole ma
+ // wtedy napis „Twoja liczba” i powrót do przykładu), a pola, które sam zmienił albo przywrócił, zostają jego. Liczba z filmu i cena litra nie przechodzą.
+ const RUSZONE=new Set(),wspolne=()=>c.in.filter(x=>x.wsp&&!$('f_'+x.id).closest('.f').hidden).map(x=>{const w=$('f_'+x.id).value.trim(),f=window.ILE.film;
+  return{x,w,moja:num(w)>=0&&num(w)!==num(x.v)&&!(f&&x.id in f.params&&num(f.params[x.id])===num(w))}});
+ const przenies=przed=>{if(!przed.length)return;wartosci();wspolne().forEach(({x})=>{const z=przed.find(p=>p.x.wsp===x.wsp);if(z&&z.x.id!==x.id&&!RUSZONE.has(x.id))$('f_'+x.id).value=z.moja?z.w:x.v})};
  const box=$('cf');box.innerHTML='';
  c.in.forEach(x=>{const d=el('div','f');const id='f_'+x.id;const lb=el('label');lb.htmlFor=id;lb.appendChild(el('span',null,x.l));d.appendChild(lb);
   if(x.gdy)d.dataset.gdy=x.gdy;if(x.sek)d.classList.add('fsek');
-  if(x.opt){const inp=document.createElement('input');inp.type='hidden';inp.id=id;inp.value=hasP(x.id)?P.get(x.id):x.v;const ch=el('div','kchips'+(x.duze?' duze':'')+(x.k2?' k2':''));if(x.k2)d.classList.add('fszer');ch.setAttribute('role','group');ch.setAttribute('aria-label',x.l);
+  if(x.opt){const inp=document.createElement('input');inp.type='hidden';inp.id=id;inp.value=hasP(x.id)?P.get(x.id):x.v;const ch=el('div','kchips'+(x.duze?' duze':'')+(x.k2?' k2':'')+(x.k3?' k3':''));if(x.k2)d.classList.add('fszer');ch.setAttribute('role','group');ch.setAttribute('aria-label',x.l);
    x.opt.forEach(([lab,val,pod])=>{const b=el('button','chip',lab);if(pod)b.appendChild(el('small',null,pod));b.type='button';b.dataset.v=val;b.setAttribute('aria-pressed',String(String(val)===inp.value));
-    b.onclick=()=>{inp.value=String(val);ch.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));if(c.zmiana)c.zmiana(x.id,ustaw);run()};ch.appendChild(b)});
+    b.onclick=()=>{const przed=wspolne();inp.value=String(val);ch.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));przenies(przed);if(c.zmiana)c.zmiana(x.id,ustaw);run()};ch.appendChild(b)});
    d.appendChild(inp);d.appendChild(ch);if(x.h)d.appendChild(el('p','small fh',x.h));d.classList.add('fopt');box.appendChild(d);return}   // N257: x.h pod przyciskami, opt[2] = druga linijka przycisku, k2 = siatka 2×2
   const w=el('div','fw');const inp=document.createElement('input');inp.id=id;
-  if(x.chk){inp.type='checkbox';inp.checked=(hasP(x.id)?P.get(x.id):x.v)==='1';inp.addEventListener('change',()=>{if(c.zmiana)c.zmiana(x.id,ustaw);run()});d.classList.add('fchk')}else{inp.setAttribute('inputmode',x.txt?'text':'decimal');if(x.txt)inp.maxLength=40;inp.autocomplete='off';inp.value=hasP(x.id)?P.get(x.id):x.v;inp.addEventListener('input',run)}w.appendChild(inp);if(x.u)w.appendChild(el('span',null,x.u));d.appendChild(w);if(x.h)d.appendChild(el('p','small fh',x.h));box.appendChild(d)});
+  if(x.chk){inp.type='checkbox';inp.checked=(hasP(x.id)?P.get(x.id):x.v)==='1';inp.addEventListener('change',()=>{if(c.zmiana)c.zmiana(x.id,ustaw);run()});d.classList.add('fchk')}else{inp.setAttribute('inputmode',x.txt?'text':'decimal');if(x.txt)inp.maxLength=40;inp.autocomplete='off';inp.value=hasP(x.id)?P.get(x.id):x.v;if(hasP(x.id))RUSZONE.add(x.id);inp.addEventListener('input',()=>{RUSZONE.add(x.id);run()})}w.appendChild(inp);if(x.u)w.appendChild(el('span',null,x.u));d.appendChild(w);if(x.h)d.appendChild(el('p','small fh',x.h));box.appendChild(d)});
  if(c.pre&&!c.lista){const ch=el('div','kchips');ch.setAttribute('aria-label',c.preSek||'Przykładowe wartości');
   c.pre.forEach(([lab,set])=>{const b=el('button','chip',lab);b.type='button';b.onclick=()=>{Object.entries(set).forEach(([k,v])=>{const e=$('f_'+k);e.value=v;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(v))))});run()};ch.appendChild(b)});
   if(c.preSek){const dt=el('details','presek');dt.appendChild(el('summary',null,c.preSek));dt.appendChild(ch);box.appendChild(dt)}   // N200: długa lista ofert zwinięta na dole
@@ -189,7 +197,7 @@ function kalk(c){
  if(c.reset){const rb=el('button','rst',SP?'Wróć do pierwszego przykładu':'Przywróć domyślne');rb.type='button';rb.id='rst';rb.hidden=true;box.after(rb);
   const zm=()=>c.in.some(x=>{const e=$('f_'+x.id);return x.chk?(e.checked?'1':'0')!==x.v:x.opt?e.value!==String(x.v):x.txt?e.value.trim()!==x.v:!(e.value.trim()===String(x.v).trim()||num(e.value)===num(x.v))});
   window.__rstChk=()=>{rb.hidden=!(zm()||c.wst)};
-  rb.onclick=()=>{if(c.wst){c.wst=null;opisPrzykladu(null)}c.in.forEach(x=>{const e=$('f_'+x.id);if(x.chk)e.checked=x.v==='1';else{e.value=x.v;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(x.v))))}});
+  rb.onclick=()=>{RUSZONE.clear();if(c.wst){c.wst=null;opisPrzykladu(null)}c.in.forEach(x=>{const e=$('f_'+x.id);if(x.chk)e.checked=x.v==='1';else{e.value=x.v;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(x.v))))}});
    try{const Q=new URLSearchParams(location.search);c.in.forEach(x=>Q.delete(x.id));history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q.toString():'')+location.hash)}catch(e){}
    run();rb.hidden=true};setTimeout(window.__rstChk,0)}
  // „Ceny sprawdzone: DD.MM.RRRR” – tylko kalkulatory z cenami śledzonymi przez tygodniową kontrolę (dane/ceny_sprawdzone.json; plik zapisuje automat)

@@ -52,6 +52,7 @@
  // nowe „największe malowanie” (LCP) dopiero po wczytaniu skryptów
  const ust = (e, t) => { if (e && e.textContent !== t) e.textContent = t; };
  function rysuj(r, v) {
+  document.querySelectorAll('[data-gdy]:not(.f)').forEach(e => { e.hidden = !I.widoczne({ gdy: e.dataset.gdy }, v); });   // N404: zdania tylko dla wybranego paliwa („Kiedy wynik będzie inny”)
   // zdanie
   // N287: wynik bez sensu (dzielenie przez 0 → ∞ / NaN) – zamiast „NaN zł” prosta prośba o sprawdzenie liczb
   const zly = (typeof r.sv === 'number' && !isFinite(r.sv)) || /NaN|Infinity|∞/.test(JSON.stringify(r.l || []) + (r.svt || ''));
@@ -114,8 +115,12 @@
    const W = c.wst, baza = x => W && W.set[x.id] != null ? W.set[x.id] : x.v;   // N393: wstawiony przykład = nowy punkt odniesienia
    const zm = c.in.some(x => { const e = $('f_' + x.id); if (!e) return false; const d = baza(x); return x.chk ? (e.checked ? '1' : '0') !== d : x.opt ? e.value !== String(d) : x.txt ? e.value.trim() !== d : !(e.value.trim() === String(d).trim() || num(e.value) === num(d)); });
    const pa = $('przyk-a'), al = pa && !pa.hidden;   // N393: „… Wpisz swoje albo wybierz inny przykład ↓”
-   ust($('przyk-t') || pz, zm ? (al ? 'Twoje liczby – albo' : 'Twoje liczby.') : (W ? W.prz : I.przykladTekst(c)) + (al ? ' Wpisz swoje albo' : ' Wpisz swoje.'));
-   pz.classList.toggle('twoje', zm);
+   // N404: samo inne paliwo = przykład dla tego paliwa (nie „Twoje liczby”); liczby z adresu filmu = „Liczby z filmu #N.”
+   const F = I.film, rozne = (x, d) => { const e = $('f_' + x.id); return e && !(x.chk ? (e.checked ? '1' : '0') === String(d) : num(e.value) === num(d) || e.value.trim() === String(d).trim()); };
+   const pal = c.prz.war && $('f_pal') ? $('f_pal').value : '', samoPal = zm && c.prz.war && c.prz.war.pal[pal] && c.in.every(x => x.id === 'pal' || !rozne(x, x.v));
+   const zFilmu = zm && F && c.in.every(x => !rozne(x, x.id in F.params ? F.params[x.id] : x.v));
+   ust($('przyk-t') || pz, samoPal ? I.przykladTekst(c, pal) + ' Wpisz swoje.' : zFilmu ? 'Liczby z filmu #' + F.nr + (al ? ' – albo' : '.') : zm ? (al ? 'Twoje liczby – albo' : 'Twoje liczby.') : (W ? W.prz : I.przykladTekst(c)) + (al ? ' Wpisz swoje albo' : ' Wpisz swoje.'));
+   pz.classList.toggle('twoje', zm && !samoPal && !zFilmu);
   }
   // suma paragonu
   const ps = $('psuma'); if (ps) { ps.innerHTML = ''; ps.appendChild(el('span', 'l', r.sk || '')); ps.appendChild(el('span', 'fill')); ps.appendChild(el('span', 'r', r.svt || (r.sv != null ? I.zl(r.sv) : ''))); }

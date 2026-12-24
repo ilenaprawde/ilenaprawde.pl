@@ -37,6 +37,8 @@
  "kalk_auto": [
   "@OGRZ_POLA",
   "@PALIWO",
+  "@PALIWO_LPG",
+  "@PALIWO_ON",
   "@PRAD",
   "@WIGC",
   "abonament",
@@ -59,6 +61,512 @@
   "tankowanie",
   "woda",
   "zamiennik"
+ ],
+ "pola_auto": [
+  {
+   "kalk": "streaming",
+   "pole": "nf",
+   "zrodlo": "netflix.com",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 37.0
+  },
+  {
+   "kalk": "streaming",
+   "pole": "hb",
+   "zrodlo": "hbomax.com",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 29.99
+  },
+  {
+   "kalk": "streaming",
+   "pole": "di",
+   "zrodlo": "disneyplus.com",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 34.99
+  },
+  {
+   "kalk": "streaming",
+   "pole": "pr",
+   "zrodlo": "amazon.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 15.5
+  },
+  {
+   "kalk": "podzial-abonamentu",
+   "pole": "c",
+   "zrodlo": "spotify.com",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 45.99
+  },
+  {
+   "kalk": "podzial-abonamentu",
+   "pole": "p",
+   "zrodlo": "spotify.com",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 26.99
+  },
+  {
+   "kalk": "dostawa",
+   "pole": "p",
+   "zrodlo": "mediamarkt.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 99.0
+  },
+  {
+   "kalk": "dostawa",
+   "pole": "d",
+   "zrodlo": "mediamarkt.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 14.99
+  },
+  {
+   "kalk": "lek-dawka",
+   "pole": "ac",
+   "zrodlo": "apteki internetowe",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-22",
+   "cena": 2.99
+  },
+  {
+   "kalk": "lek-dawka",
+   "pole": "bc",
+   "zrodlo": "apteki internetowe",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-22",
+   "cena": 15.19
+  },
+  {
+   "kalk": "lek-dawka",
+   "pole": "cc",
+   "zrodlo": "apteki internetowe",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-22",
+   "cena": 12.69
+  },
+  {
+   "kalk": "zamiennik",
+   "pole": "m",
+   "zrodlo": "apteki internetowe",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-22",
+   "cena": 34.49
+  },
+  {
+   "kalk": "zamiennik",
+   "pole": "z",
+   "zrodlo": "apteki internetowe",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-22",
+   "cena": 9.19
+  },
+  {
+   "kalk": "g12",
+   "pole": "g",
+   "zrodlo": "selectra.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 0.9741
+  },
+  {
+   "kalk": "g12",
+   "pole": "gt",
+   "zrodlo": "selectra.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 0.6362
+  },
+  {
+   "kalk": "g12",
+   "pole": "gd",
+   "zrodlo": "selectra.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 1.0769
+  },
+  {
+   "kalk": "@PRAD",
+   "pole": "p",
+   "zrodlo": "selectra.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 0.9741
+  },
+  {
+   "kalk": "@PALIWO",
+   "pole": "pb",
+   "zrodlo": "autocentrum.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 5.83
+  },
+  {
+   "kalk": "tankowanie",
+   "pole": "pb",
+   "zrodlo": "autocentrum.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 5.83
+  },
+  {
+   "kalk": "tankowanie",
+   "pole": "on",
+   "zrodlo": "autocentrum.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 6.8
+  },
+  {
+   "kalk": "tankowanie",
+   "pole": "lpg",
+   "zrodlo": "autocentrum.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 3.86
+  },
+  {
+   "kalk": "@PALIWO_ON",
+   "pole": "on",
+   "zrodlo": "autocentrum.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 6.8
+  },
+  {
+   "kalk": "@PALIWO_LPG",
+   "pole": "lpg",
+   "zrodlo": "autocentrum.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 3.86
+  },
+  {
+   "kalk": "lpg",
+   "pole": "pb",
+   "zrodlo": "autocentrum.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 5.83
+  },
+  {
+   "kalk": "lpg",
+   "pole": "pg",
+   "zrodlo": "autocentrum.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 3.86
+  },
+  {
+   "kalk": "allegro-smart",
+   "pole": "r",
+   "zrodlo": "allegro.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 59.9
+  },
+  {
+   "kalk": "allegro-smart",
+   "pole": "m",
+   "zrodlo": "allegro.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 14.99
+  },
+  {
+   "kalk": "allegro-smart",
+   "pole": "k",
+   "zrodlo": "allegro.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 10.95
+  },
+  {
+   "kalk": "opakowanie",
+   "pole": "c1",
+   "zrodlo": "rossmann.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 74.99
+  },
+  {
+   "kalk": "opakowanie",
+   "pole": "c2",
+   "zrodlo": "rossmann.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-15",
+   "cena": 79.99
+  },
+  {
+   "kalk": "opakowanie",
+   "pole": "c3",
+   "zrodlo": "rossmann.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-15",
+   "cena": 74.99
+  },
+  {
+   "kalk": "pizza",
+   "pole": "ds",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 15.05
+  },
+  {
+   "kalk": "abonament",
+   "pole": "aa",
+   "zrodlo": "play.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 45.0
+  },
+  {
+   "kalk": "abonament",
+   "pole": "ak",
+   "zrodlo": "play.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 50.0
+  },
+  {
+   "kalk": "abonament",
+   "pole": "ba",
+   "zrodlo": "virginmobile.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 20.0
+  },
+  {
+   "kalk": "abonament",
+   "pole": "bk",
+   "zrodlo": "virginmobile.pl",
+   "co": "codziennie",
+   "data": "2026-12-24",
+   "cena": 30.0
+  },
+  {
+   "kalk": "fajerwerki",
+   "pole": "c",
+   "zrodlo": "pyrotechshop.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 345.7
+  },
+  {
+   "kalk": "frytki",
+   "pole": "m",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 16.39
+  },
+  {
+   "kalk": "frytki",
+   "pole": "z",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 2.75
+  },
+  {
+   "kalk": "frytki",
+   "pole": "o",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 8.09
+  },
+  {
+   "kalk": "woda",
+   "pole": "b",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 13.14
+  },
+  {
+   "kalk": "woda",
+   "pole": "dz",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 149.99
+  },
+  {
+   "kalk": "woda",
+   "pole": "wk",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 30.0
+  },
+  {
+   "kalk": "kawa",
+   "pole": "k",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 24.99
+  },
+  {
+   "kalk": "kawa",
+   "pole": "m",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 34.99
+  },
+  {
+   "kalk": "kapsulki-czy-proszek",
+   "pole": "k",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 89.99
+  },
+  {
+   "kalk": "kapsulki-czy-proszek",
+   "pole": "p",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 85.99
+  },
+  {
+   "kalk": "swieze-czy-mrozone",
+   "pole": "cs",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 5.99
+  },
+  {
+   "kalk": "swieze-czy-mrozone",
+   "pole": "cm",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 11.59
+  },
+  {
+   "kalk": "docieplenie",
+   "pole": "ma",
+   "zrodlo": "castorama.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 83.18
+  },
+  {
+   "kalk": "@WIGC",
+   "pole": "mi",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 19.99
+  },
+  {
+   "kalk": "@WIGC",
+   "pole": "ko",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 3.89
+  },
+  {
+   "kalk": "@WIGC",
+   "pole": "sl",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 8.49
+  },
+  {
+   "kalk": "@WIGC",
+   "pole": "sm",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 2.39
+  },
+  {
+   "kalk": "@WIGC",
+   "pole": "ps",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 9.59
+  },
+  {
+   "kalk": "@WIGC",
+   "pole": "mo",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 16.99
+  },
+  {
+   "kalk": "@WIGC",
+   "pole": "or",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 7.99
+  },
+  {
+   "kalk": "@WIGC",
+   "pole": "ro",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 4.49
+  },
+  {
+   "kalk": "@WIGC",
+   "pole": "gr",
+   "zrodlo": "frisco.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 3.89
+  },
+  {
+   "kalk": "@OGRZ_POLA",
+   "pole": "g",
+   "zrodlo": "myorlen.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-17",
+   "cena": 0.2909
+  },
+  {
+   "kalk": "@OGRZ_POLA",
+   "pole": "gs",
+   "zrodlo": "myorlen.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 86.06
+  },
+  {
+   "kalk": "bilet-okresowy",
+   "pole": "a",
+   "zrodlo": "warszawa19115.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 110.0
+  },
+  {
+   "kalk": "bilet-okresowy",
+   "pole": "b",
+   "zrodlo": "warszawa19115.pl",
+   "co": "co tydzień (poniedziałek)",
+   "data": "2026-12-21",
+   "cena": 280.0
+  }
  ],
  "sklepy_historia": [
   {
@@ -3362,10 +3870,14 @@
     [
      "2026-12-23",
      45.0
+    ],
+    [
+     "2026-12-24",
+     45.0
     ]
    ],
-   "ostatnia_proba": "2026-12-23",
-   "ostatni_ok": "2026-12-23",
+   "ostatnia_proba": "2026-12-24",
+   "ostatni_ok": "2026-12-24",
    "bledy": 0
   },
   {
@@ -3488,10 +4000,14 @@
     [
      "2026-12-23",
      20.0
+    ],
+    [
+     "2026-12-24",
+     20.0
     ]
    ],
-   "ostatnia_proba": "2026-12-23",
-   "ostatni_ok": "2026-12-23",
+   "ostatnia_proba": "2026-12-24",
+   "ostatni_ok": "2026-12-24",
    "bledy": 0
   },
   {
@@ -3610,10 +4126,14 @@
     [
      "2026-12-23",
      31.0
+    ],
+    [
+     "2026-12-24",
+     31.0
     ]
    ],
-   "ostatnia_proba": "2026-12-23",
-   "ostatni_ok": "2026-12-23",
+   "ostatnia_proba": "2026-12-24",
+   "ostatni_ok": "2026-12-24",
    "bledy": 0
   },
   {
@@ -3736,10 +4256,14 @@
     [
      "2026-12-23",
      40.0
+    ],
+    [
+     "2026-12-24",
+     40.0
     ]
    ],
-   "ostatnia_proba": "2026-12-23",
-   "ostatni_ok": "2026-12-23",
+   "ostatnia_proba": "2026-12-24",
+   "ostatni_ok": "2026-12-24",
    "bledy": 0
   },
   {
@@ -3850,10 +4374,14 @@
     [
      "2026-12-23",
      75.0
+    ],
+    [
+     "2026-12-24",
+     75.0
     ]
    ],
-   "ostatnia_proba": "2026-12-23",
-   "ostatni_ok": "2026-12-23",
+   "ostatnia_proba": "2026-12-24",
+   "ostatni_ok": "2026-12-24",
    "bledy": 0
   },
   {
@@ -3976,10 +4504,14 @@
     [
      "2026-12-23",
      30.0
+    ],
+    [
+     "2026-12-24",
+     30.0
     ]
    ],
-   "ostatnia_proba": "2026-12-23",
-   "ostatni_ok": "2026-12-23",
+   "ostatnia_proba": "2026-12-24",
+   "ostatni_ok": "2026-12-24",
    "bledy": 0
   },
   {
