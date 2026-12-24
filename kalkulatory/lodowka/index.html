@@ -31,10 +31,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=57904ca8">
+<link rel="stylesheet" href="/proba.css?v=582b48d8">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/uklad.css?v=ffaa2a66">
 </head>
-<body data-strona="kalk" data-id="lodowka" data-baza="" class="dz-prad">
+<body data-strona="kalk" data-id="lodowka" data-baza="" class="dz-prad uk uk-zwykly">
 <header class="ban k" id="ban"><div class="bin">
 <a class="ey" href="/"><picture><source type="image/webp" srcset="/img/awatar/awatar-28.webp?v=n175 1x, /img/awatar/awatar-56.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-28.png?v=n175" srcset="/img/awatar/awatar-28.png?v=n175 1x, /img/awatar/awatar-56.png?v=n175 2x" width="28" height="28" alt=""></picture><span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>lodówka?</span></span></span></p>
@@ -61,12 +62,19 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <div class="dzial"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14"/><path d="M5 10h14"/><path d="M9 13v3"/><path d="M9 6v1"/></svg><nav class="okr" aria-label="Jesteś tutaj"><a href="/">Start</a> › <a href="/kalkulatory/">Kalkulatory</a> › <a href="/kategoria/prad/">Prąd</a> › <span aria-current="page">Lodówka</span></nav></div>
  <button type="button" class="ul-gw" id="ul-gw" aria-pressed="false" hidden><span class="ul-z" aria-hidden="true">☆</span><span class="ul-t">Do ulubionych</span></button>
  <h1 id="h1">Ile prądu zużywa lodówka?</h1>
+ <div class="uk-g">
+ <div class="uk-wy"><div class="wynik" id="wynik"><p class="zd" id="zd"><span id="za">Nowa lodówka zaoszczędzi ok.</span> <b class="kw k-green" id="kw">183 zł</b> <span id="zb">rocznie</span></p><p class="pod" id="zp" hidden></p>
+  <div class="sum sr" aria-hidden="true"><span class="k" id="sk">OSZCZĘDNOŚĆ/ROK</span><span class="v" id="sv">183,13 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div><p class="sr" id="uk-live" aria-live="polite"></p></div>
+ <div class="uk-po"><h2 class="sr" id="hz">Zmień na swoje liczby</h2>
+  <div id="cf" class="pola2"><div class="uk-gr"><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14"/><path d="M5 10h14"/><path d="M9 13v3"/><path d="M9 6v1"/></svg></span><label for="f_a"><span class="uk-l">Stara lodówka: prąd na rok<small>ma ok. 10–15 lat</small></span></label><div class="fw"><input id="f_a" readonly inputmode="decimal" value="350"><span>kWh</span></div></div><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></svg></span><label for="f_b"><span class="uk-l">Nowa lodówka: prąd na rok<small>z etykiety (Bosch KGN392LCF)</small></span></label><div class="fw"><input id="f_b" readonly inputmode="decimal" value="162"><span>kWh</span></div></div><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3"/><path d="M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8"/><path d="M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/></svg></span><label for="f_c"><span class="uk-l">Cena nowej lodówki<small>Bosch KGN392LCF</small></span></label><div class="fw"><input id="f_c" readonly inputmode="decimal" value="3099"><span>zł</span></div></div></div><details class="zaaw" id="zaaw"><summary>Ustawienia zaawansowane</summary></details></div>
+  <p class="przyk" id="przyk">Przykład: nowa Bosch KGN392LCF (162 kWh rocznie) zamiast starej 350 kWh (bosch-home.pl, okazje.info.pl, 27.11.2026). Wpisz swoje.</p></div>
+ <div class="uk-wk"><div class="wyk" id="wyk" aria-label="Porównanie" hidden></div></div>
+ </div>
+</section>
+<section class="card uk-info" aria-labelledby="hs">
+ <h2 id="hs">Skąd te liczby?</h2>
  <p class="pyt">Zużycie prądu lodówki jest na jej etykiecie (kWh na rok). Starą lodówkę możesz zmierzyć miernikiem prądu.</p>
  <p class="ktag" id="ktag" data-sig="59w"><span class="ytw">Odc. #59 wkrótce</span></p>
- <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">Nowa lodówka zaoszczędzi ok.</span> <b class="kw k-green" id="kw">183 zł</b> <span id="zb">rocznie</span></p><p class="pod" id="zp" hidden></p>
-  <div class="sum sr"><span class="k" id="sk">OSZCZĘDNOŚĆ/ROK</span><span class="v" id="sv">183,13 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
- <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">Przykład: nowa Bosch KGN392LCF (162 kWh rocznie) zamiast starej 350 kWh (bosch-home.pl, okazje.info.pl, 27.11.2026). Wpisz swoje.</p>
  <details class="kosz przt" id="przt">
   <summary><span>Ceny w przykładzie</span><i aria-hidden="true">▾</i></summary>
   <div class="kosz-in">
@@ -88,10 +96,6 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
 .then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Sprawdzimy te liczby.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)t.value='';b.disabled=false})
 .catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>
  <div class="akcje"><span class="udo"><button type="button" class="obr" id="share"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg><span>Udostępnij</span></button><button type="button" class="zap-obr" id="share-zap">Zapisz obrazek w telefonie</button></span><div class="msg" id="msg" role="status"></div></div>
-</section>
-<section class="card" aria-labelledby="hz">
- <h2 id="hz">Zmień na swoje liczby</h2>
- <div id="cf" class="pola2"></div>
 </section>
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
@@ -149,11 +153,13 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 <p class="st-c">Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny i zbiorcze kliknięcia – bez danych osób.</p></div>
 <script src="/licznik.js?v=87af992b" defer></script>
 </main>
-<div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
+<div class="lepki" id="lepki" aria-hidden="true"><span id="lk-a"></span> <b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=7910a46e"></script>
-<script src="/nowy.js?v=8cb75acf"></script>
+<script src="/dane.js?v=0ba21a4a"></script>
+<script src="/nowy.js?v=3ae5faef"></script>
 <script src="/obrazek.js?v=44dadee1"></script>
+<script type="application/json" id="uk-d">{"ik":{"a":"fridge","b":"sparkles","c":"cash","p":"bolt"},"u":{"a":"kWh","b":"kWh","p":"zł"},"n":{"a":["Stara lodówka: prąd na rok","ma ok. 10–15 lat"]},"svg":{"fridge":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14\"/>\u003cpath d=\"M5 10h14\"/>\u003cpath d=\"M9 13v3\"/>\u003cpath d=\"M9 6v1\"/>\u003c/svg>","sparkles":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6\"/>\u003c/svg>","bolt":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\"/>\u003c/svg>","cash":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3\"/>\u003cpath d=\"M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8\"/>\u003cpath d=\"M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\"/>\u003c/svg>"}}</script>
+<script src="/uklad.js?v=595c43fd"></script>
 <script src="/app.js?v=bf24e609"></script>
 <script src="/ulubione.js?v=a90cac22"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;

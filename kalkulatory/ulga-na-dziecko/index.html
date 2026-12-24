@@ -31,10 +31,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=57904ca8">
+<link rel="stylesheet" href="/proba.css?v=582b48d8">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/uklad.css?v=ffaa2a66">
 </head>
-<body data-strona="kalk" data-id="ulga-na-dziecko" data-baza="" class="dz-pensja">
+<body data-strona="kalk" data-id="ulga-na-dziecko" data-baza="" class="dz-pensja uk uk-zwykly">
 <header class="ban k" id="ban"><div class="bin">
 <a class="ey" href="/"><picture><source type="image/webp" srcset="/img/awatar/awatar-28.webp?v=n175 1x, /img/awatar/awatar-56.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-28.png?v=n175" srcset="/img/awatar/awatar-28.png?v=n175 1x, /img/awatar/awatar-56.png?v=n175 2x" width="28" height="28" alt=""></picture><span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>PIT rodzica?</span></span></span></p>
@@ -61,12 +62,19 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <div class="dzial"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.5c5.667 4.667 11.333 4.667 17 0"/><path d="M19 18.5l-2 -8.5l1 -2l2 1l1.5 -1.5l-2.5 -4.5c-5.052 .218 -5.99 3.133 -7 6h-6a3 3 0 0 0 -3 3"/><path d="M5 18.5l2 -9.5"/><path d="M8 20l2 -5h4l2 5"/></svg><nav class="okr" aria-label="Jesteś tutaj"><a href="/">Start</a> › <a href="/kalkulatory/">Kalkulatory</a> › <a href="/kategoria/pensja-i-podatki/">Pensja i podatki</a> › <span aria-current="page">Ulga na dziecko</span></nav></div>
  <button type="button" class="ul-gw" id="ul-gw" aria-pressed="false" hidden><span class="ul-z" aria-hidden="true">☆</span><span class="ul-t">Do ulubionych</span></button>
  <h1 id="h1">Ile wynosi ulga na dziecko?</h1>
+ <div class="uk-g">
+ <div class="uk-wy"><div class="wynik" id="wynik"><p class="zd" id="zd"><span id="za">Dostaniesz ok.</span> <b class="kw k-green" id="kw">2 224 zł</b> <span id="zb">z ulgi na dzieci.</span></p><p class="pod" id="zp">W tym 212,28 zł zwrotu ponad zapłacony podatek.</p>
+  <div class="sum sr" aria-hidden="true"><span class="k" id="sk">Z ULGI NA DZIECI</span><span class="v" id="sv">2224,08 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div><p class="sr" id="uk-live" aria-live="polite"></p></div>
+ <div class="uk-po"><h2 class="sr" id="hz">Zmień na swoje liczby</h2>
+  <div id="cf" class="pola2"><div class="uk-gr"><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3"/><path d="M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8"/><path d="M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/></svg></span><label for="f_b"><span class="uk-l">Twoja pensja brutto na miesiąc<small>kwota z umowy o pracę, przed potrąceniami (płaca minimalna 2026)</small></span></label><div class="fw"><input id="f_b" readonly inputmode="decimal" value="4806"><span>zł</span></div></div><div class="f uk-w uk-opt"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 10l.01 0"/><path d="M15 10l.01 0"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/><path d="M12 3a2 2 0 0 0 0 4"/></svg></span><label for="f_d"><span class="uk-l">Ile masz dzieci do 18 lat</span></label><div class="kchips"><button type="button" class="chip" aria-pressed="false">1</button><button type="button" class="chip" aria-pressed="true">2</button><button type="button" class="chip" aria-pressed="false">3</button><button type="button" class="chip" aria-pressed="false">4</button><button type="button" class="chip" aria-pressed="false">5</button><button type="button" class="chip" aria-pressed="false">6</button></div></div><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg></span><label for="f_m"><span class="uk-l">Pensja brutto męża lub żony<small>0 – gdy nie pracuje albo nie masz</small></span></label><div class="fw"><input id="f_m" readonly inputmode="decimal" value="0"><span>zł</span></div></div></div><details class="zaaw" id="zaaw"><summary>Ustawienia zaawansowane</summary></details></div>
+  <p class="przyk" id="przyk">Przykład: dwoje dzieci, jedno zarabia płacę minimalną 2026 (4806 zł), drugie nie pracuje (art. 27f ustawy o PIT, 30.11.2026). Wpisz swoje.</p></div>
+ <div class="uk-wk"><div class="wyk" id="wyk" aria-label="Porównanie" hidden></div></div>
+ </div>
+</section>
+<section class="card uk-info" aria-labelledby="hs">
+ <h2 id="hs">Skąd te liczby?</h2>
  <p class="pyt">Wpisz, ile masz dzieci i ile zarabiacie. Zobaczysz, ile dostaniesz z ulgi w PIT za 2026 rok.</p>
  <p class="ktag" id="ktag" data-sig="63w"><span class="ytw">Odc. #63 wkrótce</span></p>
- <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">Dostaniesz ok.</span> <b class="kw k-green" id="kw">2 224 zł</b> <span id="zb">z ulgi na dzieci.</span></p><p class="pod" id="zp">W tym 212,28 zł zwrotu ponad zapłacony podatek.</p>
-  <div class="sum sr"><span class="k" id="sk">Z ULGI NA DZIECI</span><span class="v" id="sv">2224,08 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
- <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">Przykład: dwoje dzieci, jedno zarabia płacę minimalną 2026 (4806 zł), drugie nie pracuje (art. 27f ustawy o PIT, 30.11.2026). Wpisz swoje.</p>
  
  
  <p class="zrl" id="zrl">Kwoty z oficjalnych źródeł · stan na 30.11.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
@@ -81,10 +89,6 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
 .then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Sprawdzimy te liczby.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)t.value='';b.disabled=false})
 .catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>
  <div class="akcje"><span class="udo"><button type="button" class="obr" id="share"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg><span>Udostępnij</span></button><button type="button" class="zap-obr" id="share-zap">Zapisz obrazek w telefonie</button></span><div class="msg" id="msg" role="status"></div></div>
-</section>
-<section class="card" aria-labelledby="hz">
- <h2 id="hz">Zmień na swoje liczby</h2>
- <div id="cf" class="pola2"></div>
 </section>
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
@@ -141,11 +145,13 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 <p class="st-c">Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny i zbiorcze kliknięcia – bez danych osób.</p></div>
 <script src="/licznik.js?v=87af992b" defer></script>
 </main>
-<div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
+<div class="lepki" id="lepki" aria-hidden="true"><span id="lk-a"></span> <b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=7910a46e"></script>
-<script src="/nowy.js?v=8cb75acf"></script>
+<script src="/dane.js?v=0ba21a4a"></script>
+<script src="/nowy.js?v=3ae5faef"></script>
 <script src="/obrazek.js?v=44dadee1"></script>
+<script type="application/json" id="uk-d">{"ik":{"d":"mood-kid","b":"cash","m":"user","s":"heart-handshake"},"n":{"m":["Pensja brutto męża lub żony","0 – gdy nie pracuje albo nie masz"]},"svg":{"mood-kid":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/>\u003cpath d=\"M9 10l.01 0\"/>\u003cpath d=\"M15 10l.01 0\"/>\u003cpath d=\"M9.5 15a3.5 3.5 0 0 0 5 0\"/>\u003cpath d=\"M12 3a2 2 0 0 0 0 4\"/>\u003c/svg>","cash":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3\"/>\u003cpath d=\"M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8\"/>\u003cpath d=\"M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\"/>\u003c/svg>","user":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\"/>\u003cpath d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\"/>\u003c/svg>","heart-handshake":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\"/>\u003cpath d=\"M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25\"/>\u003cpath d=\"M12.5 15.5l2 2\"/>\u003cpath d=\"M15 13l2 2\"/>\u003c/svg>"}}</script>
+<script src="/uklad.js?v=595c43fd"></script>
 <script src="/app.js?v=bf24e609"></script>
 <script src="/ulubione.js?v=a90cac22"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;
