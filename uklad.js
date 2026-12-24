@@ -78,7 +78,7 @@
    const e = $('f_' + x.id), d = F(x.id); if (!d || x.opt || x.chk || x.txt) return; const w = e.value.trim(), pisze = document.activeElement === e, b = baza(x), byl = d.dataset.st || '';
    if (!w && pisze) return;   // puste pole w trakcie pisania: wygląd zostaje, nic nie miga
    const st = taSama(w, b) ? '' : I.film && x.id in I.film.params && taSama(w, I.film.params[x.id]) ? 'film' : 'moja', lb = d.querySelector('label'); let mo = d.querySelector('.uk-mo');
-   if (st && !byl && !lb.style.minHeight) lb.style.minHeight = lb.offsetHeight + 'px';   // krótszy dopisek nie przesuwa pola pod palcem
+   if (st && !byl && !lb.style.minHeight) lb.style.minHeight = lb.getBoundingClientRect().height + 'px';   // krótszy dopisek nie przesuwa pola pod palcem
    d.dataset.st = st; d.classList.toggle('uk-moje', st === 'moja'); d.classList.toggle('uk-film', st === 'film');
    if (!st) { if (mo) { mo.classList.add('uk-cicho'); if (!pisze) mo.remove(); } if (!pisze) lb.style.minHeight = ''; return; }   // wpisana znów domyślna: miejsce po przycisku znika dopiero po wyjściu z pola
    if (!mo) { mo = el('div', 'uk-mo'); mo.appendChild(el('span', 'uk-tw')); const k = el('button', 'uk-cof'); k.type = 'button'; mo.appendChild(k); d.appendChild(mo);
