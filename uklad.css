@@ -181,3 +181,4 @@
 .uk-w.ma-i>label::before{content:"";float:right;width:28px;height:22px}
 @media(max-width:350px){.uk-w.ma-i>label::before{width:24px}.uk-op.uk-w.ma-i>label::before,.uk-w.uk-dl.ma-i>label::before{width:36px}}
 .uk-wask .uk-w.uk-w.ma-i>label::before,.uk-w.uk-w.uk-dl2.ma-i>label::before{width:36px}
+.uk .uk-l small.uk-tw{line-height:16.9px}   /* jak zwykły dopisek 13 px × 1,3 – napis nie zmienia wysokości wiersza podczas pisania */
