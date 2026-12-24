@@ -16,7 +16,8 @@ const NOWY_UKLAD = [
   'ogrzewanie', 'urzadzenie', 'zamiennik', 'papierosy', 'pensja-netto',   // N401
   'farelka', 'g12', 'telefon', 'stopien', 'pokoj', 'wyjazd', 'drukarka', 'gwarancja', 'dostawa', 'karp', 'wigilia', 'woda', 'kawa', 'kapsulki-czy-proszek',
   'swieze-czy-mrozone', 'fajerwerki', 'allegro-smart', 'streaming', 'podzial-abonamentu', 'sylwester', 'kino-unlimited', 'abonament-rtv', 'ferie', 'dojazd', 'sto-km',
-  'bilet-okresowy', 'zwolnienie-lekarskie', 'wspolne-rozliczenie', 'renta-wdowia', 'dodatek-pielegnacyjny', 'trzynasta-emerytura'   // N402, partia A
+  'bilet-okresowy', 'zwolnienie-lekarskie', 'wspolne-rozliczenie', 'renta-wdowia', 'dodatek-pielegnacyjny', 'trzynasta-emerytura',   // N402, partia A
+  'suszarka', 'led', 'silownia', 'lpg', 'auto-czy-bilet', 'kara-oc', 'pralka', 'garaz', 'frytki', 'akcyza-alkohol', 'zasilek-pogrzebowy', 'zappsy'   // N402, partia B
 ];
 const PROBA = [];
 const PO_PROBIE = ['ogrzewanie', 'urzadzenie', 'zamiennik', 'papierosy', 'pensja-netto'];

@@ -33,8 +33,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="/proba.css?v=98e46428">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/uklad.css?v=24d000d2">
 </head>
-<body data-strona="kalk" data-id="silownia" data-baza="" class="dz-abonamenty">
+<body data-strona="kalk" data-id="silownia" data-baza="" class="dz-abonamenty uk uk-zwykly">
 <header class="ban k" id="ban"><div class="bin">
 <a class="ey" href="/"><picture><source type="image/webp" srcset="/img/awatar/awatar-28.webp?v=n175 1x, /img/awatar/awatar-56.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-28.png?v=n175" srcset="/img/awatar/awatar-28.png?v=n175 1x, /img/awatar/awatar-56.png?v=n175 2x" width="28" height="28" alt=""></picture><span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>siłownia?</span></span></span></p>
@@ -61,12 +62,19 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <div class="dzial"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h1"/><path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2"/><path d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M9 12h6"/><path d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2"/><path d="M22 12h-1"/></svg><nav class="okr" aria-label="Jesteś tutaj"><a href="/">Start</a> › <a href="/kalkulatory/">Kalkulatory</a> › <a href="/kategoria/abonamenty-i-serwisy/">Abonamenty i serwisy</a> › <span aria-current="page">Siłownia: karnet czy wejściówki</span></nav></div>
  <button type="button" class="ul-gw" id="ul-gw" aria-pressed="false" hidden><span class="ul-z" aria-hidden="true">☆</span><span class="ul-t">Do ulubionych</span></button>
  <h1 id="h1">Karnet na siłownię czy wejściówki: co taniej?</h1>
+ <div class="uk-g">
+ <div class="uk-wy"><div class="wynik" id="wynik"><p class="zd" id="zd"><span id="za">Karnet wyjdzie ok.</span> <b class="kw k-green" id="kw">3 996 zł</b> <span id="zb">taniej w roku – 18,33 zł za trening.</span></p><p class="pod" id="zp">Opłaca się od 3 wejść w miesiącu.</p>
+  <div class="sum sr" aria-hidden="true"><span class="k" id="sk">KARNET TAŃSZY O</span><span class="v" id="sv">3995,85 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div><p class="sr" id="uk-live" aria-live="polite"></p></div>
+ <div class="uk-po"><h2 class="sr" id="hz">Zmień na swoje liczby</h2>
+  <div id="cf" class="pola2"><div class="uk-gr"><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h1"/><path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2"/><path d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M9 12h6"/><path d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2"/><path d="M22 12h-1"/></svg></span><label for="f_k"><span class="uk-l">Karnet miesięcznie<small>CityFit Atrium Reduta, umowa 12 mies.</small></span></label><div class="fw"><input id="f_k" readonly inputmode="decimal" value="139,95"><span>zł</span></div></div><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"/></svg></span><label for="f_w"><span class="uk-l">Wpisowe<small>CityFit</small></span></label><div class="fw"><input id="f_w" readonly inputmode="decimal" value="79,95"><span>zł</span></div></div><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l0 2"/><path d="M15 11l0 2"/><path d="M15 17l0 2"/><path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2"/></svg></span><label for="f_e"><span class="uk-l">Jedno wejście<small>CityFit, dostęp 24h</small></span></label><div class="fw"><input id="f_e" readonly inputmode="decimal" value="59,95"><span>zł</span></div></div><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg></span><label for="f_n"><span class="uk-l">Ile razy w miesiącu chodzisz</span></label><div class="fw"><input id="f_n" readonly inputmode="decimal" value="8"><span>razy</span></div></div></div></div>
+  <p class="przyk" id="przyk">Przykład z odc. #34: CityFit Atrium Reduta (Warszawa), karnet albo pojedyncze wejścia, 8 treningów w miesiącu (cityfit.pl, 29.11.2026). Wpisz swoje.</p></div>
+ <div class="uk-wk"><div class="wyk" id="wyk" aria-label="Porównanie" hidden></div></div>
+ </div>
+</section>
+<section class="card uk-info" aria-labelledby="hs">
+ <h2 id="hs">Skąd te liczby?</h2>
  <p class="pyt">Wpisz cenę karnetu, wpisowe, cenę jednego wejścia i ile razy w miesiącu chodzisz.</p>
  <p class="ktag" id="ktag" data-sig="34y"><a class="ytl" href="https://youtube.com/shorts/w1y5Ltoz3Pc" target="_blank" rel="noopener" aria-label="Odcinek #34 na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #34</span></a></p>
- <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">Karnet wyjdzie ok.</span> <b class="kw k-green" id="kw">3 996 zł</b> <span id="zb">taniej w roku – 18,33 zł za trening.</span></p><p class="pod" id="zp">Opłaca się od 3 wejść w miesiącu.</p>
-  <div class="sum sr"><span class="k" id="sk">KARNET TAŃSZY O</span><span class="v" id="sv">3995,85 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
- <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk">Przykład z odc. #34: CityFit Atrium Reduta (Warszawa), karnet albo pojedyncze wejścia, 8 treningów w miesiącu (cityfit.pl, 29.11.2026). Wpisz swoje.</p>
  <details class="kosz przt" id="przt">
   <summary><span>Ceny w przykładzie</span><i aria-hidden="true">▾</i></summary>
   <div class="kosz-in">
@@ -88,10 +96,6 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
 .then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Sprawdzimy te liczby.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)t.value='';b.disabled=false})
 .catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>
  <div class="akcje"><span class="udo"><button type="button" class="obr" id="share"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg><span>Udostępnij</span></button><button type="button" class="zap-obr" id="share-zap">Zapisz obrazek w telefonie</button></span><div class="msg" id="msg" role="status"></div></div>
-</section>
-<section class="card" aria-labelledby="hz">
- <h2 id="hz">Zmień na swoje liczby</h2>
- <div id="cf" class="pola2"></div>
 </section>
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
@@ -147,11 +151,13 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 <p class="st-c">Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny i zbiorcze kliknięcia – bez danych osób.</p></div>
 <script src="/licznik.js?v=87af992b" defer></script>
 </main>
-<div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
+<div class="lepki" id="lepki" aria-hidden="true"><span id="lk-a"></span> <b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
 <script src="/dane.js?v=5bc905d1"></script>
 <script src="/nowy.js?v=8cb75acf"></script>
 <script src="/obrazek.js?v=44dadee1"></script>
+<script type="application/json" id="uk-d">{"ik":{"k":"barbell","w":"receipt","e":"ticket","n":"calendar"},"svg":{"barbell":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M2 12h1\"/>\u003cpath d=\"M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2\"/>\u003cpath d=\"M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1\"/>\u003cpath d=\"M9 12h6\"/>\u003cpath d=\"M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1\"/>\u003cpath d=\"M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2\"/>\u003cpath d=\"M22 12h-1\"/>\u003c/svg>","receipt":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2\"/>\u003c/svg>","ticket":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M15 5l0 2\"/>\u003cpath d=\"M15 11l0 2\"/>\u003cpath d=\"M15 17l0 2\"/>\u003cpath d=\"M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2\"/>\u003c/svg>","calendar":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\"/>\u003cpath d=\"M16 3v4\"/>\u003cpath d=\"M8 3v4\"/>\u003cpath d=\"M4 11h16\"/>\u003c/svg>"}}</script>
+<script src="/uklad.js?v=d44b9cd4"></script>
 <script src="/app.js?v=bf24e609"></script>
 <script src="/ulubione.js?v=a90cac22"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;

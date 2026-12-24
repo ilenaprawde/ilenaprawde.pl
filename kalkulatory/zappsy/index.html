@@ -33,8 +33,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="/proba.css?v=98e46428">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/uklad.css?v=24d000d2">
 </head>
-<body data-strona="kalk" data-id="zappsy" data-baza="" class="dz-zakupy">
+<body data-strona="kalk" data-id="zappsy" data-baza="" class="dz-zakupy uk uk-zwykly">
 <header class="ban k" id="ban"><div class="bin">
 <a class="ey" href="/"><picture><source type="image/webp" srcset="/img/awatar/awatar-28.webp?v=n175 1x, /img/awatar/awatar-56.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-28.png?v=n175" srcset="/img/awatar/awatar-28.png?v=n175 1x, /img/awatar/awatar-56.png?v=n175 2x" width="28" height="28" alt=""></picture><span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>hot dog za żappsy?</span></span></span></p>
@@ -61,12 +62,25 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
  <div class="dzial"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1"/><path d="M12 7v10"/></svg><nav class="okr" aria-label="Jesteś tutaj"><a href="/">Start</a> › <a href="/kalkulatory/">Kalkulatory</a> › <a href="/kategoria/zakupy-i-jedzenie/">Zakupy i jedzenie</a> › <span aria-current="page">Żappsy: ile zł rocznie</span></nav></div>
  <button type="button" class="ul-gw" id="ul-gw" aria-pressed="false" hidden><span class="ul-z" aria-hidden="true">☆</span><span class="ul-t">Do ulubionych</span></button>
  <h1 id="h1">Żappsy w Żabce: ile to zł?</h1>
+ <div class="uk-g">
+ <div class="uk-wy"><div class="wynik" id="wynik"><p class="zd" id="zd"><span id="za">W żappsach dostaniesz rocznie</span> <b class="kw k-green" id="kw">48,93 zł</b> <span id="zb">– to 7 darmowych hot dogów.</span></p><p class="pod" id="zp">Grosze się nie liczą – liczy się każda pełna złotówka.</p>
+  <div class="sum sr" aria-hidden="true"><span class="k" id="sk">ROCZNIE W ŻAPPSACH</span><span class="v" id="sv">48,93 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div><p class="sr" id="uk-live" aria-live="polite"></p></div>
+ <div class="uk-po"><h2 class="sr" id="hz">Zmień na swoje liczby</h2>
+  <div id="cf" class="pola2"><div class="uk-gr"><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17h-11v-14h-2"/><path d="M6 5l14 1l-1 7h-13"/></svg></span><label for="f_w"><span class="uk-l">Ile wydajesz w Żabce w tygodniu</span></label><div class="fw"><input id="f_w" readonly inputmode="decimal" value="50"><span>zł</span></div></div><div class="f uk-w"><span class="uk-i"><svg class="uk-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14"/><path d="M11 4h2"/><path d="M12 17v.01"/></svg></span><label for="f_p"><span class="uk-l">Hot dog w aplikacji Żappka<small>w kasie 6,99 zł · cena w żappsach (punktach)</small></span></label><div class="fw"><input id="f_p" readonly inputmode="decimal" value="1390"><span>pkt</span></div></div></div></div>
+  <p class="przyk" id="przyk"><span id="przyk-t">Przykład z odc. #33: 50 zł tygodniowo w Żabce, hot dog za 1390 żappsów (subiektywnieofinansach.pl, 3.11.2026). Wpisz swoje albo</span> <a id="przyk-a" href="#przyklady">zobacz, ile to 100, 500 i 1000 żappsów ↓</a></p></div>
+ <div class="uk-wk"><div class="wyk" id="wyk" aria-label="Porównanie" hidden></div></div>
+ </div>
+</section>
+<section class="card inne" id="przyklady" aria-labelledby="hip">
+ <h2 id="hip">Ile to zł: 100, 500, 1000 żappsów?</h2>
+ <p class="op">Liczymy z hot doga: 1390 żappsów w aplikacji albo 6,99 zł w kasie.</p>
+ <div class="l"><div class="w" data-do="2027-01-13"><span><b>1 zł</b><small>tyle żappsów jest warta złotówka</small></span><span class="k"><b>ok. 199 żappsów</b></span></div><div class="w" data-do="2027-01-13"><span><b>100 żappsów</b><small>dostaniesz je za zakupy za 25 zł</small></span><span class="k"><b>ok. 50 gr</b></span></div><div class="w" data-do="2027-01-13"><span><b>500 żappsów</b><small>dostaniesz je za zakupy za 125 zł</small></span><span class="k"><b>ok. 2,51 zł</b></span></div><div class="w" data-do="2027-01-13"><span><b>1000 żappsów</b><small>dostaniesz je za zakupy za 250 zł</small></span><span class="k"><b>ok. 5,03 zł</b></span></div><details><summary>Więcej przykładów (2) <span aria-hidden="true">▾</span></summary><div class="l"><div class="w" data-do="2027-01-13"><span><b>1390 żappsów</b><small>hot dog</small></span><span class="k"><b>6,99 zł</b></span></div><div class="w" data-do="2027-01-13"><span><b>Zakupy za 1 zł</b><small>4 żappsy</small></span><span class="k"><b>ok. 2 gr</b></span></div></div></details></div>
+ <p class="st">Źródło: subiektywnieofinansach.pl, 3.11.2026 (odczyt 29.11.2026). Żabka nie podaje stałego kursu.</p>
+</section>
+<section class="card uk-info" aria-labelledby="hs">
+ <h2 id="hs">Skąd te liczby?</h2>
  <p class="pyt">100 żappsów to ok. 50 gr, 500 – ok. 2,51 zł, 1000 – ok. 5,03 zł. Wpisz, ile wydajesz w Żabce w tygodniu.</p>
  <p class="ktag" id="ktag" data-sig="33y"><a class="ytl" href="https://youtube.com/shorts/87uiGqUSSmU" target="_blank" rel="noopener" aria-label="Odcinek #33 na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #33</span></a></p>
- <div class="wynik" id="wynik" aria-live="polite"><p class="zd" id="zd"><span id="za">W żappsach dostaniesz rocznie</span> <b class="kw k-green" id="kw">48,93 zł</b> <span id="zb">– to 7 darmowych hot dogów.</span></p><p class="pod" id="zp">Grosze się nie liczą – liczy się każda pełna złotówka.</p>
-  <div class="sum sr"><span class="k" id="sk">ROCZNIE W ŻAPPSACH</span><span class="v" id="sv">48,93 zł</span></div><p class="blad" id="cerr" hidden>Wpisz liczby, np. 0,5 albo 1,10.</p></div>
- <div class="wyk" id="wyk" aria-label="Porównanie" hidden></div>
- <p class="przyk" id="przyk"><span id="przyk-t">Przykład z odc. #33: 50 zł tygodniowo w Żabce, hot dog za 1390 żappsów (subiektywnieofinansach.pl, 3.11.2026). Wpisz swoje albo</span> <a id="przyk-a" href="#przyklady">zobacz, ile to 100, 500 i 1000 żappsów ↓</a></p>
  
  <p class="zfilmu"><span class="zf-f">W filmie #33 (13.12.2026) wyszło: <b>49 zł</b> rocznie</span></p>
  <p class="zrl" id="zrl">Ceny ze źródła, sprawdzone ręcznie · stan na 29.11.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
@@ -81,16 +95,6 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
 .then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){m.textContent=j.tekst||(j.ok?'Dzięki! Sprawdzimy te liczby.':'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)t.value='';b.disabled=false})
 .catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>
  <div class="akcje"><span class="udo"><button type="button" class="obr" id="share"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg><span>Udostępnij</span></button><button type="button" class="zap-obr" id="share-zap">Zapisz obrazek w telefonie</button></span><a class="dorank" href="/oszczednosci/?dodaj=zappsy#r-zappsy">☆ Dodaj do mojej listy</a><div class="msg" id="msg" role="status"></div></div>
-</section>
-<section class="card" aria-labelledby="hz">
- <h2 id="hz">Zmień na swoje liczby</h2>
- <div id="cf" class="pola2"></div>
-</section>
-<section class="card inne" id="przyklady" aria-labelledby="hip">
- <h2 id="hip">Ile to zł: 100, 500, 1000 żappsów?</h2>
- <p class="op">Liczymy z hot doga: 1390 żappsów w aplikacji albo 6,99 zł w kasie.</p>
- <div class="l"><div class="w" data-do="2027-01-13"><span><b>1 zł</b><small>tyle żappsów jest warta złotówka</small></span><span class="k"><b>ok. 199 żappsów</b></span></div><div class="w" data-do="2027-01-13"><span><b>100 żappsów</b><small>dostaniesz je za zakupy za 25 zł</small></span><span class="k"><b>ok. 50 gr</b></span></div><div class="w" data-do="2027-01-13"><span><b>500 żappsów</b><small>dostaniesz je za zakupy za 125 zł</small></span><span class="k"><b>ok. 2,51 zł</b></span></div><div class="w" data-do="2027-01-13"><span><b>1000 żappsów</b><small>dostaniesz je za zakupy za 250 zł</small></span><span class="k"><b>ok. 5,03 zł</b></span></div><details><summary>Więcej przykładów (2) <span aria-hidden="true">▾</span></summary><div class="l"><div class="w" data-do="2027-01-13"><span><b>1390 żappsów</b><small>hot dog</small></span><span class="k"><b>6,99 zł</b></span></div><div class="w" data-do="2027-01-13"><span><b>Zakupy za 1 zł</b><small>4 żappsy</small></span><span class="k"><b>ok. 2 gr</b></span></div></div></details></div>
- <p class="st">Źródło: subiektywnieofinansach.pl, 3.11.2026 (odczyt 29.11.2026). Żabka nie podaje stałego kursu.</p>
 </section>
 <details class="card wyl" id="wyl">
  <summary><span>Pokaż wyliczenie</span><i aria-hidden="true">▾</i></summary>
@@ -145,11 +149,13 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 <p class="st-c">Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny i zbiorcze kliknięcia – bez danych osób.</p></div>
 <script src="/licznik.js?v=87af992b" defer></script>
 </main>
-<div class="lepki" id="lepki" aria-hidden="true"><b id="lk-k"></b></div>
+<div class="lepki" id="lepki" aria-hidden="true"><span id="lk-a"></span> <b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
 <script src="/dane.js?v=5bc905d1"></script>
 <script src="/nowy.js?v=8cb75acf"></script>
 <script src="/obrazek.js?v=44dadee1"></script>
+<script type="application/json" id="uk-d">{"ik":{"w":"shopping-cart","p":"device-mobile"},"u":{"p":"pkt"},"d":{"p":"cena w żappsach (punktach)"},"svg":{"shopping-cart":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/>\u003cpath d=\"M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/>\u003cpath d=\"M17 17h-11v-14h-2\"/>\u003cpath d=\"M6 5l14 1l-1 7h-13\"/>\u003c/svg>","device-mobile":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14\"/>\u003cpath d=\"M11 4h2\"/>\u003cpath d=\"M12 17v.01\"/>\u003c/svg>"}}</script>
+<script src="/uklad.js?v=d44b9cd4"></script>
 <script src="/app.js?v=bf24e609"></script>
 <script src="/ulubione.js?v=a90cac22"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;
