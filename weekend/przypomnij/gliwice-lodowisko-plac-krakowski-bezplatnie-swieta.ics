@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gliwice-lodowisko-plac-krakowski-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T150000
+SUMMARY:Lodowisko w Gliwicach – do 15:00 za darmo
+LOCATION:Gliwice
+DESCRIPTION:0 zł wstęp wolny. Ślizgawka na placu Krakowskim\, czynna d
+ o końca lutego. Warunki: Po 16:00 bilet 18 zł\, ulgowy 12 zł za godzi
+ nę. Łyżwy płatne osobno. W święta sprawdź godziny przed wyjściem
+ . Sprawdź u organizatora: https://mzuk.gliwice.pl/2026/12/04/lodowisko-
+ na-placu-krakowskim-juz-prawie-gotowe/
+URL:https://mzuk.gliwice.pl/2026/12/04/lodowisko-na-placu-krakowskim-juz-
+ prawie-gotowe/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Gliwicach – do 15:00 za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

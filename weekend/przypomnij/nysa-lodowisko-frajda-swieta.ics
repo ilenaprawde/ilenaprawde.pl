@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nysa-lodowisko-frajda-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T130000
+DTEND;TZID=Europe/Warsaw:20261226T210000
+SUMMARY:Nysa: lodowisko Frajda bez limitu czasu – 20 zł
+LOCATION:Nysa
+DESCRIPTION:20 zł za osobę. Jeden bilet na cały pobyt\, bez liczenia m
+ inut. Czynne także w święta i Nowy Rok. Warunki: Łyżwy na miejscu 1
+ 5 zł. Bilet jest jednorazowy. Sprawdź u organizatora: https://www.arn.
+ nysa.pl/aktualnosci/swiateczne-godziny-frajdy
+URL:https://www.arn.nysa.pl/aktualnosci/swiateczne-godziny-frajdy
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Nysa: lodowisko Frajda bez limitu czasu – 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

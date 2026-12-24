@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:hajnowka-konkurs-koled-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T120000
+SUMMARY:Hajnówka: przegląd kolęd – wstęp wolny
+LOCATION:Hajnówka
+DESCRIPTION:0 zł wstęp wolny. Kolędy i pastorałki w wykonaniu uczestn
+ ików wojewódzkiego konkursu. Warunki: Sala kolumnowa HDK. Sprawdź u o
+ rganizatora: https://www.hdk.hajnowka.pl/index.php/zapowiedzi
+URL:https://www.hdk.hajnowka.pl/index.php/zapowiedzi
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Hajnówka: przegląd kolęd – wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gryfice-kolejki-niedziela-darmo-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum kolejek w Gryficach – w niedzielę za darmo
+LOCATION:Gryfice
+DESCRIPTION:0 zł wstęp wolny. Wystawa o dawnych kolejkach wąskotorowyc
+ h. W niedzielę wejście bez biletu. Warunki: Bezpłatnie tylko w niedzi
+ ele. Sprawdź u organizatora: https://muzeum.szczecin.pl/bilety-godziny-
+ otwarcia.html
+URL:https://muzeum.szczecin.pl/bilety-godziny-otwarcia.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum kolejek w Gryficach – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

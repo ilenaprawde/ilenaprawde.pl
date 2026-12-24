@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bialystok-mwb-park-militarny-2026-12-27@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T093000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Park Militarny Muzeum Wojska w Białymstoku – bilet 7 zł
+LOCATION:Białystok
+DESCRIPTION:7 zł za osobę · rodzina 2+2: 28 zł. Wystawa plenerowa Muz
+ eum Wojska przy ul. Węglowej – czynna także w niedzielę. Warunki: w
+ ystawy w budynku Muzeum Wojska są zamknięte – czynny Park Militarny 
+ przy ul. Węglowej 3\; ostatnie wejście 16:30 Sprawdź u organizatora: 
+ https://mwb.com.pl/mwb2017/
+URL:https://mwb.com.pl/mwb2017/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Park Militarny Muzeum Wojska w Białymstoku – bilet 7 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

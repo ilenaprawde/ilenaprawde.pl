@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:elk-lodowisko-mosir-2026-12@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Ełk – lodowisko MOSiR – w weekend 17 zł
+LOCATION:Ełk
+DESCRIPTION:17 zł za osobę · rodzina 2+2: 62 zł. Lodowisko przy stadi
+ onie miejskim w Ełku. W weekendy i święta 17 zł\, ulgowy 14 zł. War
+ unki: ceny bez karty Aktywny Ełk\; w dni powszednie taniej (15 zł / 12
+  zł) Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawd
+ ź u organizatora: https://mosir.elk.pl/oferty-i-promocje/aktywny-elk/ce
+ nnik-lodowiska/
+URL:https://mosir.elk.pl/oferty-i-promocje/aktywny-elk/cennik-lodowiska/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Ełk – lodowisko MOSiR – w weekend 17 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

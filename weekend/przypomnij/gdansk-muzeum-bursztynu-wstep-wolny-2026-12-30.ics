@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-muzeum-bursztynu-wstep-wolny-2026-12-30@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T180000
+SUMMARY:Muzeum Bursztynu w Gdańsku – 30 grudnia wstęp wolny
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. W środę 30 grudnia wszystkie oddziały 
+ Muzeum Gdańska za darmo\, m.in. Muzeum Bursztynu w Wielkim Młynie (zwy
+ kle 37 zł). Warunki: zakup/odbiór biletu do 60 minut przed zamknięcie
+ m\; Dwór Artusa 30.12 tylko do 12:30\; 31.12 i 1.01 nieczynne Sprawdź 
+ u organizatora: https://muzeumgdansk.pl/
+URL:https://muzeumgdansk.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Bursztynu w Gdańsku – 30 grudnia wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

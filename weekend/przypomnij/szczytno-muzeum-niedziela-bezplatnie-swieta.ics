@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczytno-muzeum-niedziela-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum Mazurskie w Szczytnie – w niedzielę za darmo
+LOCATION:Szczytno
+DESCRIPTION:0 zł wstęp wolny. Muzeum przy ul. Sienkiewicza 1. W inne dn
+ i bilet kosztuje 18 zł. Warunki: Za darmo wystawy stałe\, czasowe kosz
+ tują 8 zł. Kasa zamyka się pół godziny wcześniej. Sprawdź u organ
+ izatora: https://szczytno.muzeum.olsztyn.pl/1108\,Ceny-biletow-w-Muzeum-
+ Mazurskim-w-Szczytnie.html
+URL:https://szczytno.muzeum.olsztyn.pl/1108,Ceny-biletow-w-Muzeum-Mazursk
+ im-w-Szczytnie.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Mazurskie w Szczytnie – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

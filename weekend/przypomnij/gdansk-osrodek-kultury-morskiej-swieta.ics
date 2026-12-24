@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-osrodek-kultury-morskiej-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T170000
+SUMMARY:Łodzie ludów świata w Gdańsku – bilet 19 zł
+LOCATION:Gdańsk
+DESCRIPTION:19 zł za osobę. Prawdziwe łodzie z całego świata\, od we
+ neckiej gondoli po azjatycki sampan. W środę 30 grudnia wstęp wolny. 
+ Warunki: Sala interaktywna kosztuje osobno 23 zł. Ostatnie wejście god
+ zinę przed zamknięciem. Sprawdź u organizatora: https://nmm.pl/index.
+ php/osrodek-kultury-morskiej
+URL:https://nmm.pl/index.php/osrodek-kultury-morskiej
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Łodzie ludów świata w Gdańsku – bilet 19 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-wodna-nuta-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T060000
+DTEND;TZID=Europe/Warsaw:20261227T220000
+SUMMARY:Basen Wodna Nuta w Opolu – 16 zł od osoby dla rodziny
+LOCATION:Opole
+DESCRIPTION:16 zł za osobę. Basen sportowy i rekreacyjny z jacuzzi i rw
+ ącą rzeką. Warunki: Cena dla co najmniej 3 osób razem. Pojedynczy bi
+ let 22 zł. W święta sprawdź godziny przed wyjściem. Sprawdź u orga
+ nizatora: https://mosir.opole.pl/wp-content/uploads/2026/06/cennik-kp-wo
+ dna-nuta-2026.pdf
+URL:https://mosir.opole.pl/wp-content/uploads/2026/06/cennik-kp-wodna-nut
+ a-2026.pdf
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Wodna Nuta w Opolu – 16 zł od osoby dla rodziny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

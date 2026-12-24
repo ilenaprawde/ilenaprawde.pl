@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zgora-biblioteka-planszowki-2026-12-29-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T120000
+DTEND;TZID=Europe/Warsaw:20261229T180000
+SUMMARY:Planszówki w Barokowym Dworze w Ochli – za darmo
+LOCATION:Zielona Góra
+DESCRIPTION:0 zł wstęp wolny. Gry planszowe na poświąteczne popołudn
+ ie\, dla dzieci\, młodzieży\, dorosłych i rodzin. Warunki: Filia nr 7
+ \, Barokowy Dwór\, ul. Ochla-Górna 4. Możesz przyjść w dowolnym mom
+ encie. Sprawdź u organizatora: https://biblioteka.zgora.pl/index.php/co
+ mponent/content/article/98-kalendarz/5686-miedzypokoleniowe-spotkanie-pr
+ zy-grach-planszowych?Itemid=198
+URL:https://biblioteka.zgora.pl/index.php/component/content/article/98-ka
+ lendarz/5686-miedzypokoleniowe-spotkanie-przy-grach-planszowych?Itemid=1
+ 98
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Planszówki w Barokowym Dworze w Ochli – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

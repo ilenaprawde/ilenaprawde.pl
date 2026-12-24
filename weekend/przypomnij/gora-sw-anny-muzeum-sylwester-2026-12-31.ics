@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gora-sw-anny-muzeum-sylwester-2026-12-31@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T090000
+DTEND;TZID=Europe/Warsaw:20261231T160000
+SUMMARY:Muzeum na Górze św. Anny – w sylwestra za darmo
+LOCATION:Góra Świętej Anny
+DESCRIPTION:0 zł wstęp wolny. Wystawa i spacer pod sanktuarium w ostatn
+ i dzień roku. Warunki: Muzeum Czynu Powstańczego\, ul. Leśnicka 30. S
+ prawdź u organizatora: https://muzeum.opole.pl/godziny-otwarcia
+URL:https://muzeum.opole.pl/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum na Górze św. Anny – w sylwestra za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

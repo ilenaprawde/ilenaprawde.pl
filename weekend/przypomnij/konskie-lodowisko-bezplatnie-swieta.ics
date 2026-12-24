@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:konskie-lodowisko-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Końskie: lodowisko przy Orliku za darmo
+LOCATION:Końskie
+DESCRIPTION:0 zł wstęp wolny. Miejskie lodowisko na ul. Południowej 
+ – cała rodzina wchodzi bez biletu. Warunki: Przerwa 14:00–15:00. We
+ ź własne łyżwy. Sprawdź u organizatora: https://umkonskie.pl/zapras
+ zamy-na-lodowisko-w-konskich/
+URL:https://umkonskie.pl/zapraszamy-na-lodowisko-w-konskich/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Końskie: lodowisko przy Orliku za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

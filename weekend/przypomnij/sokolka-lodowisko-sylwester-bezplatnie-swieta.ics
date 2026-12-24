@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sokolka-lodowisko-sylwester-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T090000
+DTEND;TZID=Europe/Warsaw:20261231T130000
+SUMMARY:Sokółka: lodowisko w sylwestra i Nowy Rok za darmo
+LOCATION:Sokółka
+DESCRIPTION:0 zł wstęp wolny. Miejska ślizgawka przy ul. Mariańskiej\
+ , dwa dni bez biletu. Warunki: Przy ciepłej pogodzie lodowisko bywa zam
+ knięte. Sprawdź u organizatora: https://osir.sokolka.pl/2026/12/22/god
+ ziny-funkcjonowania-miejskiego-lodowiska-w-okresie-swiateczno-noworoczny
+ m-2/
+URL:https://osir.sokolka.pl/2026/12/22/godziny-funkcjonowania-miejskiego-
+ lodowiska-w-okresie-swiateczno-noworocznym-2/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sokółka: lodowisko w sylwestra i Nowy Rok za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

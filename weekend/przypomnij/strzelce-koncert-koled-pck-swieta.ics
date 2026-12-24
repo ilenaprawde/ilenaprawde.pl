@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:strzelce-koncert-koled-pck-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T170000
+DTEND;TZID=Europe/Warsaw:20261227T190000
+SUMMARY:Strzelce Opolskie: koncert kolęd – wstęp wolny
+LOCATION:Strzelce Opolskie
+DESCRIPTION:0 zł wstęp wolny. Świąteczny koncert w sali widowiskowej\
+ , w niedzielę po świętach. Warunki: Zadzwoń wcześniej i zarezerwuj 
+ wejściówkę. Sprawdź u organizatora: https://www.centrum-kultury.eu/a
+ ktualnosc-962-zapraszamy_na_koncert_koled.html
+URL:https://www.centrum-kultury.eu/aktualnosc-962-zapraszamy_na_koncert_k
+ oled.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Strzelce Opolskie: koncert kolęd – wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-panorama-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T093000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Panorama Racławicka – rodzina 140 zł
+LOCATION:Wrocław
+DESCRIPTION:140 zł rodzina 2+2 zamiast 170 zł. Z tym biletem w ciągu 3
+  miesięcy wejdziesz też bezpłatnie na wystawy stałe trzech innych mu
+ zeów. Warunki: Bilet na konkretną godzinę\, seans trwa 30 minut. Dzie
+ ci od 7 do 18 lat. Sprawdź u organizatora: https://mnwr.pl/oddzialy/pan
+ orama-raclawicka/bilety-informacje-praktyczne/
+URL:https://mnwr.pl/oddzialy/panorama-raclawicka/bilety-informacje-prakty
+ czne/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Panorama Racławicka – rodzina 140 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

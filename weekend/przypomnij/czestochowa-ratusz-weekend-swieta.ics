@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czestochowa-ratusz-weekend-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T110000
+DTEND;TZID=Europe/Warsaw:20270102T170000
+SUMMARY:Ratusz w Częstochowie – 15 zł\, rodzina 35 zł
+LOCATION:Częstochowa
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 35 zł. Oddział Muzeum Czę
+ stochowskiego przy alei NMP 45. Warunki: Nieczynne od 24 do 28 grudnia\,
+  31 grudnia oraz 1 i 6 stycznia. Sprawdź u organizatora: https://muzeum
+ czestochowa.pl/dzial/godziny-otwarcia
+URL:https://muzeumczestochowa.pl/dzial/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Ratusz w Częstochowie – 15 zł\, rodzina 35 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

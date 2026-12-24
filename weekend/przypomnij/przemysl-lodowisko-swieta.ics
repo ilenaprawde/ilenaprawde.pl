@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:przemysl-lodowisko-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T200000
+SUMMARY:Lodowisko w Przemyślu – 16\,50 zł\, rodzina 60 zł
+LOCATION:Przemyśl
+DESCRIPTION:16\,50 zł za osobę · rodzina 2+2: 60 zł. Sztuczne lodowis
+ ko czynne także w drugi dzień świąt\, w sylwestra i w Nowy Rok. Waru
+ nki: Łyżwy 13 zł. Po godzinie dopłata za każde 15 minut. Sprawdź u
+  organizatora: https://posir.pl/508/godziny-otwarcia-obiektow-przemyskie
+ go-osrodka-sportu-i-rekreacji-w-okresie-swiatecznym.html
+URL:https://posir.pl/508/godziny-otwarcia-obiektow-przemyskiego-osrodka-s
+ portu-i-rekreacji-w-okresie-swiatecznym.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Przemyślu – 16\,50 zł\, rodzina 60 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

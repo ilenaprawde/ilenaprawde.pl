@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-muzeum-tradycje-sobota-darmo-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Muzeum Tradycji Regionalnych w Szczecinie – w sobotę za darmo
+LOCATION:Szczecin
+DESCRIPTION:0 zł wstęp wolny. Oddział Muzeum Narodowego przy ul. Staro
+ młyńskiej 27. W obie świąteczne soboty bez biletu. Warunki: Za darmo
+  wystawy stałe\, czasowe są płatne. 26 grudnia muzeum czynne do 16:00
+ . Sprawdź u organizatora: https://muzeum.szczecin.pl/bilety-godziny-otw
+ arcia.html
+URL:https://muzeum.szczecin.pl/bilety-godziny-otwarcia.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Tradycji Regionalnych w Szczecinie – w sobotę za da
+ rmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

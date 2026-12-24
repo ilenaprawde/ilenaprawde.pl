@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:plock-x-wiekow-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:X wieków Płocka: wystawa o historii miasta – 15 zł\, rodzina
+  30 zł
+LOCATION:Płock
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 30 zł. Wystawa o tysiącu l
+ at Płocka przy ul. Tumskiej. Warunki: W święta sprawdź godziny przed
+  wyjściem. W czwartki wstęp jest wolny. Sprawdź u organizatora: https
+ ://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+URL:https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:X wieków Płocka: wystawa o historii miasta – 15 zł\, rod
+ zina 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

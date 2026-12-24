@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-muzeum-dobranocek-wtorek-bezplatnie@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T170000
+SUMMARY:Muzeum Dobranocek w Rzeszowie – we wtorek wstęp za darmo
+LOCATION:Rzeszów
+DESCRIPTION:0 zł wstęp wolny. Bohaterowie wieczorynek – Miś Uszatek\
+ , Reksio\, Bolek i Lolek. We wtorki wstęp bezpłatny. Warunki: bezpłat
+ nie tylko dla osób indywidualnych\; kasa kończy wydawanie biletów 20 
+ minut przed zamknięciem\; 6.01 muzeum nieczynne Sprawdź u organizatora
+ : https://www.muzeumdobranocek.pl/bilety-i-godziny-zwiedzania/
+URL:https://www.muzeumdobranocek.pl/bilety-i-godziny-zwiedzania/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Dobranocek w Rzeszowie – we wtorek wstęp za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

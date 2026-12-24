@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:torun-aqua-emeryci-14-zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T070000
+DTEND;TZID=Europe/Warsaw:20261228T150000
+SUMMARY:Aqua Toruń: emeryci i renciści do 15:00 za 14 zł
+LOCATION:Toruń
+DESCRIPTION:14 zł za osobę zamiast 21 zł. Godzina na basenach przy ul.
+  Bażyńskich\, w poniedziałek i środę taniej niż na zwykłym bileci
+ e ulgowym. Warunki: Tylko dla emerytów i rencistów\, weź legitymację
+ . W okresie świąt sprawdź godziny przed wyjściem. Sprawdź u organiz
+ atora: https://www.mosirtorun.pl/images/2026/2025-21-10%20_%20Aqua%20Tor
+ un%20_%20cennik%202026_KS.pdf
+URL:https://www.mosirtorun.pl/images/2026/2025-21-10%20_%20Aqua%20Torun%2
+ 0_%20cennik%202026_KS.pdf
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aqua Toruń: emeryci i renciści do 15:00 za 14 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

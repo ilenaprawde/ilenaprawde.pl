@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:naklo-muzeum-niedziela-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T100000
+DTEND;TZID=Europe/Warsaw:20270103T160000
+SUMMARY:Muzeum w Nakle: w niedzielę za darmo
+LOCATION:Nakło nad Notecią
+DESCRIPTION:0 zł wstęp wolny. Dzieje Krajny\, dawne rzemiosło i wystaw
+ a o psach i wilkach w sztuce. Warunki: Ostatnie wejście o 15:30. Sprawd
+ ź u organizatora: https://muzeum.naklo.pl/strona/1007-godziny-otwarcia
+URL:https://muzeum.naklo.pl/strona/1007-godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Nakle: w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

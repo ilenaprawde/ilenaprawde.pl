@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:jastrzebie-sylwester-2026-12-31@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T220000
+DTEND;TZID=Europe/Warsaw:20261231T000000
+SUMMARY:Sylwester pod gwiazdami w Jastrzębiu-Zdroju – za darmo
+LOCATION:Jastrzębie-Zdrój
+DESCRIPTION:0 zł wstęp wolny. DJ\, koncert zespołu One Night Band i po
+ kaz sztucznych ogni. Warunki: Plac WOŚP przy Kinie „Centrum”. Impre
+ za trwa do 1:00. Sprawdź u organizatora: https://mok.jastrzebie.pl/wyda
+ rzenia/sylwester-pod-gwiazdami-2026-s-1094/
+URL:https://mok.jastrzebie.pl/wydarzenia/sylwester-pod-gwiazdami-2026-s-1
+ 094/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sylwester pod gwiazdami w Jastrzębiu-Zdroju – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

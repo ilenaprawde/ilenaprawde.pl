@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tarnow-koncert-puellae-orantes-2026-12-27@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T160000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Kolędy w katedrze w Tarnowie – wstęp wolny
+LOCATION:Tarnów
+DESCRIPTION:0 zł wstęp wolny. Śpiewa dziewczęcy chór katedralny Puel
+ lae Orantes\, gra kwartet smyczkowy z Krakowa. Warunki: Początek o 16:0
+ 0. Sprawdź u organizatora: https://www.tarnow.pl/Dla-mieszkancow/Aktual
+ nosci/Miasto/Koncert-koled-i-pastoralek-Puellae-Orantes
+URL:https://www.tarnow.pl/Dla-mieszkancow/Aktualnosci/Miasto/Koncert-kole
+ d-i-pastoralek-Puellae-Orantes
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kolędy w katedrze w Tarnowie – wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

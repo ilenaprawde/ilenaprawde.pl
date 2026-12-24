@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:plock-muzeum-zydow-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum Żydów Mazowieckich w Płocku – 10 zł\, rodzina 20 zł
+LOCATION:Płock
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 20 zł. Oddział muzeum poś
+ więcony Żydom z Mazowsza. Warunki: W święta sprawdź godziny przed w
+ yjściem. W czwartki wstęp jest wolny. Sprawdź u organizatora: https:/
+ /muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+URL:https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Żydów Mazowieckich w Płocku – 10 zł\, rodzina 20
+  zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-dom-mehoffera-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Dom Józefa Mehoffera – 18 zł\, rodzina 36 zł
+LOCATION:Kraków
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 36 zł. Dom malarza Józefa 
+ Mehoffera przy ul. Krupniczej 26. Warunki: Dzieci poniżej 7 lat wchodz
+ ą za darmo. 6 stycznia czynne 10:00–16:00. Sprawdź u organizatora: h
+ ttps://mnk.pl/informacje-praktyczne/cenniki-i-bilety/
+URL:https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dom Józefa Mehoffera – 18 zł\, rodzina 36 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

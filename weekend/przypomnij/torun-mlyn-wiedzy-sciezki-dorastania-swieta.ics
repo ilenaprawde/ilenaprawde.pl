@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:torun-mlyn-wiedzy-sciezki-dorastania-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T110000
+DTEND;TZID=Europe/Warsaw:20261228T170000
+SUMMARY:Młyn Wiedzy: wystawa Ścieżki dorastania za 20 zł
+LOCATION:Toruń
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 50 zł. Wystawa w drugim bud
+ ynku centrum nauki. Kosztuje mniej niż zwiedzanie głównych wystaw. Wa
+ runki: Cena tylko za tę jedną wystawę. Główne wystawy mają osobny 
+ bilet: 33 zł. Sprawdź u organizatora: https://mlynwiedzy.org.pl/
+URL:https://mlynwiedzy.org.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Młyn Wiedzy: wystawa Ścieżki dorastania za 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

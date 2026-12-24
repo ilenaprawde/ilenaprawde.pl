@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-muzeum-archeologiczne-rodzina-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T120000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum Archeologiczne w Poznaniu – rodzina 50 zł
+LOCATION:Poznań
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 50 zł. Pradzieje Wielkopols
+ ki i archeologia Sudanu w Pałacu Górków. Warunki: Muzeum przy ul. Wod
+ nej 27. W święta sprawdź godziny przed wyjściem\, tel. 61 852 82 51.
+  Sprawdź u organizatora: https://nowa.muzarp.poznan.pl/pl/bilety
+URL:https://nowa.muzarp.poznan.pl/pl/bilety
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Archeologiczne w Poznaniu – rodzina 50 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

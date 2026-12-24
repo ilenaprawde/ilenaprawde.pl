@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zamosc-pawilon-pod-kurtyna-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T160000
+SUMMARY:Zamość: muzeum fortyfikacji – bilet 14 zł
+LOCATION:Zamość
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 46 zł. Czołgi\, działa i 
+ sprzęt wojskowy z XX wieku w murach dawnej twierdzy. Warunki: Pawilon p
+ od Kurtyną. Sprawdź u organizatora: https://zci.zamosc.pl/page/821/paw
+ ilon-pod-kurtyna-obiekt-muzeum-fortyfikacji.html
+URL:https://zci.zamosc.pl/page/821/pawilon-pod-kurtyna-obiekt-muzeum-fort
+ yfikacji.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zamość: muzeum fortyfikacji – bilet 14 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bydgoszcz-lodowisko-fordon-dni-powszednie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Lodowisko Fordon w Bydgoszczy – w dni powszednie 7 zł
+LOCATION:Bydgoszcz
+DESCRIPTION:7 zł za osobę zamiast 12 zł. Kryte lodowisko przy ul. Goll
+ oba. W dni powszednie godzina jazdy kosztuje 7 zł\, w weekend 12 zł. W
+ arunki: Wejścia o stałych godzinach\, każde na 60 minut. Łyżwy z wy
+ pożyczalni 12 zł. Godziny i ewentualne zamknięcia sprawdź przed wyj
+ ściem. Sprawdź u organizatora: https://lodowiskofordon.pl/
+URL:https://lodowiskofordon.pl/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Fordon w Bydgoszczy – w dni powszednie 7 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

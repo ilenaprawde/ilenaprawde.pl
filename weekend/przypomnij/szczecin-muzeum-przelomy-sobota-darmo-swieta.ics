@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-muzeum-przelomy-sobota-darmo-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Centrum Dialogu Przełomy w Szczecinie – w sobotę za darmo
+LOCATION:Szczecin
+DESCRIPTION:0 zł wstęp wolny. Oddział Muzeum Narodowego przy placu Sol
+ idarności. W obie świąteczne soboty bez biletu. Warunki: Za darmo wys
+ tawy stałe\, czasowe są płatne. 26 grudnia muzeum czynne do 16:00. Sp
+ rawdź u organizatora: https://muzeum.szczecin.pl/bilety-godziny-otwarci
+ a.html
+URL:https://muzeum.szczecin.pl/bilety-godziny-otwarcia.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Centrum Dialogu Przełomy w Szczecinie – w sobotę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

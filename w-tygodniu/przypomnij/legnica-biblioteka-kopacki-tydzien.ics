@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:legnica-biblioteka-kopacki-tydzien@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270112T170000
+DTEND;TZID=Europe/Warsaw:20270112T190000
+SUMMARY:Legnica: spotkanie z autorem kryminałów za darmo
+LOCATION:Legnica
+DESCRIPTION:0 zł wstęp wolny. Gościem jest Adam Kopacki\, autor thrill
+ erów i kryminałów\, między innymi książki „Azyl”. Warunki: bra
+ k Sprawdź u organizatora: https://biblioteka.legnica.eu/a\,286\,kalenda
+ rz-imprez
+URL:https://biblioteka.legnica.eu/a,286,kalendarz-imprez
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Legnica: spotkanie z autorem kryminałów za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:siemianowice-lodowisko-pszczelnik-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T140000
+DTEND;TZID=Europe/Warsaw:20261226T200000
+SUMMARY:Lodowisko w Parku Pszczelnik – ślizgawki codziennie\, 12 zł
+LOCATION:Siemianowice Śląskie
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 36 zł. Ślizgawki co godzin
+ ę przez cały okres świąteczny. Uczniowie płacą 6 zł. Warunki: Jed
+ no wejście to 45 minut jazdy. Wypożyczenie łyżew 12 zł. Przerwa 15:
+ 00–16:00\, gdy otwarte od 10:00. W sylwestra płatność tylko gotówk
+ ą. Sprawdź u organizatora: https://mosir.siemianowice.pl/lodowisko-w-p
+ arku-pszczelnik-zaprasza-2/
+URL:https://mosir.siemianowice.pl/lodowisko-w-parku-pszczelnik-zaprasza-2
+ /
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Parku Pszczelnik – ślizgawki codziennie\, 12 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

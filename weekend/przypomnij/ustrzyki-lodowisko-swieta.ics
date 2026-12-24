@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ustrzyki-lodowisko-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Ustrzyki Dolne: lodowisko w Bieszczadach – 15 zł
+LOCATION:Ustrzyki Dolne
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 54 zł. Ślizgawka w sercu B
+ ieszczadów\, dobra po spacerze w górach. Warunki: Łyżwy 12 zł. Godz
+ iny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u organi
+ zatora: https://delfin.ustrzyki-dolne.pl/strona-5473-cennik.html
+URL:https://delfin.ustrzyki-dolne.pl/strona-5473-cennik.html
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Ustrzyki Dolne: lodowisko w Bieszczadach – 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

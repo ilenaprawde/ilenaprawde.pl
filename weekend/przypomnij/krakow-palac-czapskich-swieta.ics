@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-palac-czapskich-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Muzeum Czapskich – 18 zł\, rodzina 36 zł
+LOCATION:Kraków
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 36 zł. Jeden bilet na pała
+ c i pawilon przy ul. Piłsudskiego 12. Warunki: Dzieci poniżej 7 lat wc
+ hodzą za darmo. 6 stycznia czynne 10:00–16:00. Sprawdź u organizator
+ a: https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/
+URL:https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Czapskich – 18 zł\, rodzina 36 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

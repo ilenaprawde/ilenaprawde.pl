@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zagan-arena-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T200000
+SUMMARY:Żagań: basen Arena w święta i weekendy – 20 zł
+LOCATION:Żagań
+DESCRIPTION:20 zł za osobę. Basen otwarty już w drugi dzień świąt. 
+ Warunki: 31 grudnia i 1 stycznia nieczynne. Sprawdź u organizatora: htt
+ ps://arena.zagan.pl/godziny-otwarcia-kompleksu-arena-w-okresie-swiateczn
+ o-noworocznym/
+URL:https://arena.zagan.pl/godziny-otwarcia-kompleksu-arena-w-okresie-swi
+ ateczno-noworocznym/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Żagań: basen Arena w święta i weekendy – 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

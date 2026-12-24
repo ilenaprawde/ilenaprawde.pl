@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:pruszkow-muzeum-niedziela-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T110000
+DTEND;TZID=Europe/Warsaw:20270103T170000
+SUMMARY:Pruszków: muzeum hutnictwa w niedzielę za darmo
+LOCATION:Pruszków
+DESCRIPTION:0 zł wstęp wolny. Jak dwa tysiące lat temu wytapiano żela
+ zo – wystawa z multimediami. Warunki: Ostatnie wejście o 16:30. Spraw
+ dź u organizatora: https://mshm.pl/dla-zwiedzajacych/
+URL:https://mshm.pl/dla-zwiedzajacych/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pruszków: muzeum hutnictwa w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

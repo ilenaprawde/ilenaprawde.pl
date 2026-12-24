@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-hevelianum-z-energia-2026-12-27@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Wystawa „Z Energią!” w Hevelianum – bilet 20 zł
+LOCATION:Gdańsk
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 70 zł. Interaktywna wystawa
+  o energii na Górze Gradowej. Bilet 20 zł\, ulgowy 15 zł. Warunki: We
+ jścia o pełnych godzinach. Bilet kupisz na stronie Hevelianum. Sprawd
+ ź u organizatora: https://bilety.hevelianum.pl/
+URL:https://bilety.hevelianum.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wystawa „Z Energią!” w Hevelianum – bilet 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

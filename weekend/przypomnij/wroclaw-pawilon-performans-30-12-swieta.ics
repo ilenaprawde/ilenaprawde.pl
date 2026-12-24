@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-pawilon-performans-30-12-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T191900
+DTEND;TZID=Europe/Warsaw:20261230T211900
+SUMMARY:Pawilon Czterech Kopuł: pokaz teatralny 30 grudnia za darmo
+LOCATION:Wrocław
+DESCRIPTION:0 zł wstęp wolny. Teatr Czterech żegna wystawę o sztuce 
+ średniowiecznej. Warunki: Wystawa „Stulecie” i oprowadzanie o 18:18
+  są płatne. Sprawdź u organizatora: https://mnwr.pl/finisaz-wystawy-s
+ tulecie-w-pawilonie-czterech-kopul/
+URL:https://mnwr.pl/finisaz-wystawy-stulecie-w-pawilonie-czterech-kopul/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pawilon Czterech Kopuł: pokaz teatralny 30 grudnia za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

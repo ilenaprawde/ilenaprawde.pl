@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ciechanowiec-skansen-spacer-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T091500
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Ciechanowiec: spacer po skansenie – rodzina 48 zł
+LOCATION:Ciechanowiec
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 48 zł. Stare chaty\, dworek
+  i maszyny rolnicze wokół pałacu nad Nurcem. Warunki: Kasa czynna god
+ zinę krócej. W poniedziałek wstęp za darmo. Sprawdź u organizatora:
+  https://muzeumrolnictwa.pl/godziny-otwarcia
+URL:https://muzeumrolnictwa.pl/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Ciechanowiec: spacer po skansenie – rodzina 48 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

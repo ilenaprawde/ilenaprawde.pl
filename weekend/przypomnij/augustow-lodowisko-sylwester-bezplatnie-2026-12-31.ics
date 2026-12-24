@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:augustow-lodowisko-sylwester-bezplatnie-2026-12-31@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T080000
+DTEND;TZID=Europe/Warsaw:20261231T140000
+SUMMARY:Lodowisko w Augustowie – w sylwestra za darmo
+LOCATION:Augustów
+DESCRIPTION:0 zł wstęp wolny. Ślizgawka w ostatni dzień roku bez opł
+ aty za wstęp. Warunki: Łyżwy z wypożyczalni 10 zł. Sprawdź u organ
+ izatora: https://www.basenaugustow.pl/2026/12/15/godziny-otwarcia-w-okre
+ sie-swiatecznym/
+URL:https://www.basenaugustow.pl/2026/12/15/godziny-otwarcia-w-okresie-sw
+ iatecznym/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Augustowie – w sylwestra za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

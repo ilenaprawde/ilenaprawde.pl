@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:inowroclaw-dom-kasprowicza-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Dom Kasprowicza w Inowrocławiu – 4 zł\, rodzina 6 zł
+LOCATION:Inowrocław
+DESCRIPTION:4 zł za osobę · rodzina 2+2: 6 zł. Rodzinny dom poety Jan
+ a Kasprowicza. Jedno z najtańszych wyjść dla rodziny. Warunki: Dom st
+ oi w Szymborzu\, części Inowrocławia. W święta sprawdź godziny prz
+ ed wyjściem. Sprawdź u organizatora: https://www.muzeum-inowroclaw.pl/
+ o-muzeum
+URL:https://www.muzeum-inowroclaw.pl/o-muzeum
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dom Kasprowicza w Inowrocławiu – 4 zł\, rodzina 6 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

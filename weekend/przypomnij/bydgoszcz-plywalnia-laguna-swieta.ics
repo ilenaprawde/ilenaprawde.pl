@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bydgoszcz-plywalnia-laguna-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:Pływalnia Laguna w Bydgoszczy – 14 zł za 60 minut
+LOCATION:Bydgoszcz
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 48 zł. Pływalnia przy ul. 
+ Glinki 117. Godziny na święta potwierdza strona pływalni. Warunki: Os
+ tatnie wejście półtorej godziny przed zamknięciem. Potrzebny czepek 
+ i obcisły strój. Sprawdź u organizatora: https://plywalniebydgoszcz.p
+ l/laguna/bilety/
+URL:https://plywalniebydgoszcz.pl/laguna/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Laguna w Bydgoszczy – 14 zł za 60 minut
+END:VALARM
+END:VEVENT
+END:VCALENDAR

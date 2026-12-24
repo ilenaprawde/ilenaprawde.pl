@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rybnik-akwarium-11zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T060000
+DTEND;TZID=Europe/Warsaw:20261228T150000
+SUMMARY:Pływalnia Akwarium w Rybniku – 11 zł
+LOCATION:Rybnik
+DESCRIPTION:11 zł za osobę. Godzina na dużym basenie i 10 minut gratis
+ . Warunki: Cena w dni powszednie do 15:00\, w weekend do 12:00. Późnie
+ j 14 zł. W święta sprawdź godziny przed wyjściem. Sprawdź u organi
+ zatora: https://mosir.rybnik.pl/obiekty/kompleks-akwarium-plywalnia/cenn
+ ik
+URL:https://mosir.rybnik.pl/obiekty/kompleks-akwarium-plywalnia/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Akwarium w Rybniku – 11 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

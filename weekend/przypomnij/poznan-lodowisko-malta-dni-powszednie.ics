@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-lodowisko-malta-dni-powszednie@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T153000
+SUMMARY:Lodowisko Malta – tańsze ślizgawki w dzień
+LOCATION:Poznań
+DESCRIPTION:16 zł za osobę zamiast 24 zł. Ślizgawka nad Maltą. Od po
+ niedziałku do piątku do 15:30 bilet jest tańszy niż wieczorem i w we
+ ekend. Warunki: tylko pon.–pt. do 15:30 (bez świąt)\; łyżwy z wypo
+ życzalni dodatkowo\; bilet ulgowy 11 zł zamiast 19 zł Sprawdź u orga
+ nizatora: https://posir.poznan.pl/aktualnosci/zapraszamy-na-sezonowe-lod
+ owiska-w-poznaniu
+URL:https://posir.poznan.pl/aktualnosci/zapraszamy-na-sezonowe-lodowiska-
+ w-poznaniu
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Malta – tańsze ślizgawki w dzień
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-maly-kinematograf-chmurka-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T120000
+DTEND;TZID=Europe/Warsaw:20261227T140000
+SUMMARY:Mały Kinematograf w Łodzi – film dla dzieci za 15 zł
+LOCATION:Łódź
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 60 zł. Krótki film dla dzi
+ eci w kinie w pałacu przy placu Zwycięstwa. Warunki: Film „Chmurka i
+  Burza” trwa 50 minut. Sprawdź u organizatora: https://muzeumkinemato
+ grafii.pl/
+URL:https://muzeumkinematografii.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Mały Kinematograf w Łodzi – film dla dzieci za 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

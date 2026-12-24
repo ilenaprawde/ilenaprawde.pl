@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:chorzow-zoo-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T090000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Zoo w Chorzowie – otwarte w święta i Nowy Rok\, 20 zł
+LOCATION:Chorzów
+DESCRIPTION:20 zł za osobę. Zimowy spacer i szopka bożonarodzeniowa. W
+ arunki: Wejście do 15:00. W sylwestra nieczynne. Sprawdź u organizator
+ a: https://slaskiezoo.pl/news/swieta-i-nowy-rok-w-naszym-zoo-zapraszamy/
+ 1041
+URL:https://slaskiezoo.pl/news/swieta-i-nowy-rok-w-naszym-zoo-zapraszamy/
+ 1041
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zoo w Chorzowie – otwarte w święta i Nowy Rok\, 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:leszno-muzeum-bilet-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Muzeum w Lesznie – 12 zł\, rodzina 28 zł
+LOCATION:Leszno
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 28 zł. Historia Leszna w no
+ wej siedzibie muzeum. Tani bilet dla całej rodziny. Warunki: Wystawy pr
+ zy ul. Narutowicza 31. W święta sprawdź godziny przed wyjściem\, tel
+ . 65 529 61 40. Sprawdź u organizatora: https://muzeum.leszno.pl/zaplan
+ uj-wizyte
+URL:https://muzeum.leszno.pl/zaplanuj-wizyte
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Lesznie – 12 zł\, rodzina 28 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

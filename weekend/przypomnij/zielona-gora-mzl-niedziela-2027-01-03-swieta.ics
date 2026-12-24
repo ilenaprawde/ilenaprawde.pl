@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zielona-gora-mzl-niedziela-2027-01-03-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T110000
+DTEND;TZID=Europe/Warsaw:20270103T170000
+SUMMARY:Muzeum Ziemi Lubuskiej w Zielonej Górze – niedziela za darmo
+LOCATION:Zielona Góra
+DESCRIPTION:0 zł wstęp wolny. W pierwszą niedzielę roku wystawy stał
+ e bez biletu. Warunki: Tylko wystawy stałe. Ostatnie wejście między 1
+ 5:45 a 16:00. Sprawdź u organizatora: https://mzl.zgora.pl/zwiedzanie/
+URL:https://mzl.zgora.pl/zwiedzanie/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Ziemi Lubuskiej w Zielonej Górze – niedziela za dar
+ mo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

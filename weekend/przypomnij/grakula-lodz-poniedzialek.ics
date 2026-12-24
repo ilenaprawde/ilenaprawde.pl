@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:grakula-lodz-poniedzialek@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T160000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:Grakula Łódź: kręgle w poniedziałek po 89 zł za tor
+LOCATION:Łódź
+DESCRIPTION:89 zł za tor na godzinę 16–22 (dla 8 osób\; na torze do 
+ 9) zamiast 129 zł. Kręgle w Manufakturze. W poniedziałek tor na godzi
+ nę kosztuje mniej niż od wtorku do czwartku. Warunki: promocja nie ł
+ ączy się z innymi i nie dotyczy sali VIP\; o promocji powiedz przed za
+ kupem\; rezerwacja zalecana Sprawdź u organizatora: https://grakula.pl/
+ cennik/
+URL:https://grakula.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Grakula Łódź: kręgle w poniedziałek po 89 zł za tor
+END:VALARM
+END:VEVENT
+END:VCALENDAR

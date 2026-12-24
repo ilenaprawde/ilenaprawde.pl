@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-karykatury-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Muzeum Karykatury – 15 zł\, rodzina 35 zł
+LOCATION:Warszawa
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 35 zł. Wystawy karykatur i 
+ rysunków przy ul. Koziej 11. Warunki: We wtorki wstęp jest wolny. Osta
+ tnie wejście pół godziny przed zamknięciem. Sprawdź u organizatora:
+  https://www.muzeumkarykatury.pl/pl/wizyta
+URL:https://www.muzeumkarykatury.pl/pl/wizyta
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Karykatury – 15 zł\, rodzina 35 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

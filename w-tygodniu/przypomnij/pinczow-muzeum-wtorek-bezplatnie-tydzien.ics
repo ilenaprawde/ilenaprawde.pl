@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:pinczow-muzeum-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270112T080000
+DTEND;TZID=Europe/Warsaw:20270112T160000
+SUMMARY:Muzeum w Pińczowie: we wtorek za darmo
+LOCATION:Pińczów
+DESCRIPTION:0 zł wstęp wolny. Muzeum w dawnym klasztorze\, w centrum mi
+ asta. Warunki: Nie dotyczy Synagogi\, Baszty i kaplicy. Sprawdź u organ
+ izatora: https://muzeumpinczow.pl/cennik-i-godziny-otwarcia/
+URL:https://muzeumpinczow.pl/cennik-i-godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Pińczowie: we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

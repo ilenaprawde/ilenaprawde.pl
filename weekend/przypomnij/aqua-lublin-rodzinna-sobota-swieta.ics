@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:aqua-lublin-rodzinna-sobota-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T220000
+SUMMARY:Aqua Lublin w sobotę: dziecko na 3 godziny za 10 zł
+LOCATION:Lublin
+DESCRIPTION:156 zł rodzina 2+2 zamiast 230 zł. Aquapark i basen olimpij
+ ski w pierwszą sobotę nowego roku. Warunki: Dorosły w bilecie rodzinn
+ ym płaci 68 zł. W święta sprawdź godziny przed wyjściem. Sprawdź 
+ u organizatora: https://mosir.lublin.pl/obiekty/aqua-lublin/promocje/
+URL:https://mosir.lublin.pl/obiekty/aqua-lublin/promocje/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aqua Lublin w sobotę: dziecko na 3 godziny za 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:elblag-galeria-el-bilet-rodzinny@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Galeria EL w Elblągu – bilet rodzinny 25 zł
+LOCATION:Elbląg
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 25 zł. Galeria sztuki wspó
+ łczesnej w gotyckim kościele na elbląskiej starówce. Rodzina z dzie
+ ćmi wchodzi za 25 zł. Warunki: Kasa zamyka się pół godziny wcześni
+ ej. W święta sprawdź godziny przed wyjściem. Sprawdź u organizatora
+ : https://galeria-el.pl/cennik/
+URL:https://galeria-el.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Galeria EL w Elblągu – bilet rodzinny 25 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tarnowskie-gory-muzeum-rodzina-20zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T150000
+SUMMARY:Muzeum w Tarnowskich Górach – 15 zł\, rodzina 20 zł
+LOCATION:Tarnowskie Góry
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 20 zł. Wystawy o historii m
+ iasta w zabytkowej kamienicy przy rynku. Warunki: Kasa zamyka się pół
+  godziny wcześniej. W święta sprawdź godziny przed wyjściem. Sprawd
+ ź u organizatora: https://muzeumtg.pl/en/plan-your-visit/
+URL:https://muzeumtg.pl/en/plan-your-visit/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Tarnowskich Górach – 15 zł\, rodzina 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

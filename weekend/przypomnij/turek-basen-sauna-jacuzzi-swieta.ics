@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:turek-basen-sauna-jacuzzi-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T203000
+SUMMARY:Basen w Turku: pływanie\, sauna i jacuzzi za 20 zł
+LOCATION:Turek
+DESCRIPTION:20 zł za osobę. Jeden bilet na basen\, saunę i jacuzzi. Do
+ bry relaks po świętach. Warunki: Bilet na 70 minut. Dzieci do 7 lat za
+  darmo z rodzicem. W święta sprawdź godziny\, tel. 63 278 42 59. Spra
+ wdź u organizatora: https://www.osir.turek.pl/basen/
+URL:https://www.osir.turek.pl/basen/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen w Turku: pływanie\, sauna i jacuzzi za 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

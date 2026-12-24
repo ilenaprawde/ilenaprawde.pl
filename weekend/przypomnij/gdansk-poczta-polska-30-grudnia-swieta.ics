@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-poczta-polska-30-grudnia-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T180000
+SUMMARY:Muzeum Poczty Polskiej w Gdańsku – 30 grudnia za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Nowe muzeum o obrońcach Poczty Polskiej 
+ z września 1939 r. Zwykle bilet kosztuje 15 zł. Warunki: Dzieci wchodz
+ ą z opiekunem. Wejdź najpóźniej 45 minut przed zamknięciem. Sprawd
+ ź u organizatora: https://muzeumgdansk.pl/
+URL:https://muzeumgdansk.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Poczty Polskiej w Gdańsku – 30 grudnia za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

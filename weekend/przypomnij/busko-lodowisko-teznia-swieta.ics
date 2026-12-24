@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:busko-lodowisko-teznia-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Busko-Zdrój: lodowisko przy tężni – 12 zł
+LOCATION:Busko-Zdrój
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 40 zł. Ślizgawka obok tę
+ żni solankowej – łyżwy i zdrowe powietrze w jednym. Warunki: Ostatn
+ ie wejście godzinę przed zamknięciem. Sprawdź u organizatora: https:
+ //www.busko.pl/baza-dla-dzieci/21271-buskie-lodowiska-zapraszaja.html
+URL:https://www.busko.pl/baza-dla-dzieci/21271-buskie-lodowiska-zapraszaj
+ a.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Busko-Zdrój: lodowisko przy tężni – 12 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sanok-basen-weekend-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T064500
+DTEND;TZID=Europe/Warsaw:20261227T213000
+SUMMARY:Sanok: basen w weekend – 19 zł
+LOCATION:Sanok
+DESCRIPTION:19 zł za osobę. Nowoczesna pływalnia pod dachem na zimowy 
+ weekend. Warunki: Dwie godziny 27 zł. Sprawdź u organizatora: https://
+ mosir-sanok.pl/?page_id=81
+URL:https://mosir-sanok.pl/?page_id=81
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sanok: basen w weekend – 19 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

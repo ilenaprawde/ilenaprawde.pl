@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gliwice-dom-pamieci-sobota-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T170000
+SUMMARY:Dom Pamięci w Gliwicach – w sobotę za darmo
+LOCATION:Gliwice
+DESCRIPTION:0 zł wstęp wolny. Oddział Muzeum w Gliwicach o Żydach z G
+ órnego Śląska. Warunki: Ul. Poniatowskiego 14. W święta sprawdź go
+ dziny przed wyjściem. Sprawdź u organizatora: https://muzeum.gliwice.p
+ l/pl/informacje-praktyczne/dom-pamieci-zydow-gornoslaskich
+URL:https://muzeum.gliwice.pl/pl/informacje-praktyczne/dom-pamieci-zydow-
+ gornoslaskich
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dom Pamięci w Gliwicach – w sobotę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

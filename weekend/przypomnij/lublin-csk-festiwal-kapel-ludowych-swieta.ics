@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-csk-festiwal-kapel-ludowych-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T080000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Lublin: zdjęcia i stroje ludowe na wystawie za darmo
+LOCATION:Lublin
+DESCRIPTION:0 zł wstęp wolny. Fotografie z festiwalu w Kazimierzu Dolny
+ m\, stroje ludowe i tradycyjne pająki. Warunki: Budynek jest czynny od 
+ 8:00 do 21:00. W święta sprawdź godziny przed wyjściem. Sprawdź u o
+ rganizatora: https://csklublin.pl/wystawy/retrospektywna-wystawa-60-leci
+ a-ogolnopolskiego-festiwalu-kapel-i-spiewakow-ludowych-w-kazimierzu-doln
+ ym/
+URL:https://csklublin.pl/wystawy/retrospektywna-wystawa-60-lecia-ogolnopo
+ lskiego-festiwalu-kapel-i-spiewakow-ludowych-w-kazimierzu-dolnym/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lublin: zdjęcia i stroje ludowe na wystawie za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

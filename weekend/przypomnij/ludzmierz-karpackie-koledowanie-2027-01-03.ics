@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ludzmierz-karpackie-koledowanie-2027-01-03@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T170000
+DTEND;TZID=Europe/Warsaw:20270103T190000
+SUMMARY:Karpackie Kolędowanie w Ludźmierzu – za darmo
+LOCATION:Ludźmierz
+DESCRIPTION:0 zł wstęp wolny. Kolędy górali z Polski\, Słowacji i Ru
+ munii. Wystąpią między innymi Trebunie-Tutki. Warunki: Potrzebna bezp
+ łatna wejściówka – rezerwacja tel. 18 548 16 60\, w dni powszednie 
+ 8:00–16:00. Liczba miejsc ograniczona. Sprawdź u organizatora: https:
+ //mcksokol.pl/wydarzenie/3-karpackie-koledowanie
+URL:https://mcksokol.pl/wydarzenie/3-karpackie-koledowanie
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Karpackie Kolędowanie w Ludźmierzu – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

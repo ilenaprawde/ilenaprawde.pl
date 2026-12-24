@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nieszawa-muzeum-noakowskiego-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T110000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Muzeum Noakowskiego w Nieszawie – 10 zł
+LOCATION:Nieszawa
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 34 zł. Muzeum Stanisława N
+ oakowskiego\, oddział muzeum z Włocławka. Warunki: Oprowadzanie jest 
+ w cenie biletu. Ostatnie wejście godzinę przed zamknięciem. Sprawdź 
+ u organizatora: https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wizyte/b
+ ilety-do-muzeow
+URL:https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wizyte/bilety-do-muze
+ ow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Noakowskiego w Nieszawie – 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

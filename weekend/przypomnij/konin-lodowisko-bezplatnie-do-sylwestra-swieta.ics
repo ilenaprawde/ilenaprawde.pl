@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:konin-lodowisko-bezplatnie-do-sylwestra-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T140000
+DTEND;TZID=Europe/Warsaw:20261226T200000
+SUMMARY:Lodowisko w Koninie – do sylwestra za darmo
+LOCATION:Konin
+DESCRIPTION:0 zł wstęp wolny. Ślizgawka za Galerią nad Jeziorem\, czy
+ nna także w święta. Sesje zaczynają się o pełnej godzinie. Warunki
+ : Pobierz darmowy bilet. Łyżwy z wypożyczalni: dorośli 15 zł\, do 1
+ 8 lat 10 zł. Sprawdź u organizatora: https://www.turystyka.konin.pl/wa
+ rto-zobaczyc/lodowisko-w-koninie
+URL:https://www.turystyka.konin.pl/warto-zobaczyc/lodowisko-w-koninie
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Koninie – do sylwestra za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

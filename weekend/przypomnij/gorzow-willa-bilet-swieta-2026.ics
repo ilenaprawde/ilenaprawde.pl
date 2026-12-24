@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-willa-bilet-swieta-2026@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Willa i ogród Muzeum Lubuskiego w Gorzowie – 18 zł
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 60 zł. Zabytkowa willa z da
+ wnymi wnętrzami i ogrodem przy ul. Warszawskiej. Warunki: Ostatnie wej
+ ście godzinę przed zamknięciem. Godziny świąteczne potwierdź: 95 7
+ 32 38 14. Sprawdź u organizatora: https://muzeumlubuskie.pl/godziny-otw
+ arcia-bilety/
+URL:https://muzeumlubuskie.pl/godziny-otwarcia-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Willa i ogród Muzeum Lubuskiego w Gorzowie – 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

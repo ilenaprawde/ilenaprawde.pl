@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:leczyca-zamek-sroda-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T160000
+SUMMARY:Zamek w Łęczycy: w środę za darmo
+LOCATION:Łęczyca
+DESCRIPTION:0 zł wstęp wolny. Zamek króla Kazimierza Wielkiego i legen
+ da diabła Boruty. Warunki: Kasa czynna do 15:30. Sprawdź u organizator
+ a: https://www.muzeumleczyca.pl/godziny-otwarcia-muzeum/
+URL:https://www.muzeumleczyca.pl/godziny-otwarcia-muzeum/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zamek w Łęczycy: w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

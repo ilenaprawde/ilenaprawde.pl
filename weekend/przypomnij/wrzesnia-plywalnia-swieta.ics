@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wrzesnia-plywalnia-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T071500
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Pływalnia we Wrześni – 20 zł za godzinę
+LOCATION:Września
+DESCRIPTION:20 zł za osobę. Kryty basen przy ul. Koszarowej. W weekend 
+ cena jest taka sama jak w tygodniu. Warunki: Potem dopłata 30 groszy za
+  minutę. W święta sprawdź godziny przed wyjściem\, tel. 61 640 73 3
+ 7. Sprawdź u organizatora: https://plywalnia.wrzesnia.pl/cennik
+URL:https://plywalnia.wrzesnia.pl/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia we Wrześni – 20 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ciechanowiec-szopka-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T180000
+SUMMARY:Ciechanowiec: żywa szopka w skansenie za darmo
+LOCATION:Ciechanowiec
+DESCRIPTION:0 zł wstęp wolny. Szopka w drewnianym kościele i szopka ze
+  zwierzętami na terenie skansenu. Warunki: Zwiedzanie całego skansenu 
+ ma osobny bilet. Sprawdź u organizatora: https://muzeumrolnictwa.pl/art
+ ykul/aktualnosci/szopka-bozonarodzeniowa-20262027-w-ciechanowieckim-skan
+ senie
+URL:https://muzeumrolnictwa.pl/artykul/aktualnosci/szopka-bozonarodzeniow
+ a-20262027-w-ciechanowieckim-skansenie
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Ciechanowiec: żywa szopka w skansenie za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

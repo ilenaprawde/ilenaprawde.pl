@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lubin-gwiazdkowe-kregle-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T110000
+DTEND;TZID=Europe/Warsaw:20261229T130000
+SUMMARY:Lubin: gwiazdkowe kręgle dla dzieci za darmo
+LOCATION:Lubin
+DESCRIPTION:0 zł wstęp wolny. Gry i zabawy na kręgielni\, także dla p
+ oczątkujących. Warunki: Dla dzieci i młodzieży. Zabierz buty na zmia
+ nę. Sprawdź u organizatora: https://www.rcslubin.pl/wydarzenie/gwiazdk
+ owe-gry-i-zabawy-na-kregielni-2
+URL:https://www.rcslubin.pl/wydarzenie/gwiazdkowe-gry-i-zabawy-na-kregiel
+ ni-2
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lubin: gwiazdkowe kręgle dla dzieci za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

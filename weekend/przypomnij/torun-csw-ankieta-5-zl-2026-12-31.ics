@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:torun-csw-ankieta-5-zl-2026-12-31@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T120000
+DTEND;TZID=Europe/Warsaw:20261231T160000
+SUMMARY:CSW w Toruniu: w sylwestra wystawy za 5 zł
+LOCATION:Toruń
+DESCRIPTION:5 zł za osobę. Wszystkie wystawy na jednym bilecie. Ankieta
+  zajmuje około 5–6 minut. Warunki: Najpierw wypełnij krótką ankiet
+ ę na stronie CSW albo na miejscu. Sprawdź u organizatora: https://csw.
+ torun.pl/ankieta-porozmawiajmy-o-csw-wypelnij-ankiete-i-odwiedz-nasze-wy
+ stawy-za-5-zl/
+URL:https://csw.torun.pl/ankieta-porozmawiajmy-o-csw-wypelnij-ankiete-i-o
+ dwiedz-nasze-wystawy-za-5-zl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:CSW w Toruniu: w sylwestra wystawy za 5 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

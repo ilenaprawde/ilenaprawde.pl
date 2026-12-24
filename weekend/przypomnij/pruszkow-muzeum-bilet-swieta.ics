@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:pruszkow-muzeum-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T153000
+SUMMARY:Pruszków: muzeum hutnictwa – rodzina 35 zł
+LOCATION:Pruszków
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 35 zł. Jak dwa tysiące lat
+  temu wytapiano żelazo – wystawa z multimediami. Warunki: W niedziel
+ ę wstęp za darmo. Sprawdź u organizatora: https://mshm.pl/dla-zwiedza
+ jacych/
+URL:https://mshm.pl/dla-zwiedzajacych/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pruszków: muzeum hutnictwa – rodzina 35 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kazimierz-muzeum-sroda-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T090000
+DTEND;TZID=Europe/Warsaw:20261230T160000
+SUMMARY:Kazimierz Dolny: muzeum w środę za darmo
+LOCATION:Kazimierz Dolny
+DESCRIPTION:0 zł wstęp wolny. Srebra i złota biżuteria\, kamienice i 
+ dzieła malarzy z Kazimierza. Warunki: Tylko zwiedzanie indywidualne. Sp
+ rawdź u organizatora: https://mnkd.pl/visit/
+URL:https://mnkd.pl/visit/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kazimierz Dolny: muzeum w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

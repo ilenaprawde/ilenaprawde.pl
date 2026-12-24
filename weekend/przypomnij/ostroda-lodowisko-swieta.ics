@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostroda-lodowisko-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T200000
+SUMMARY:Ostróda: lodowisko przy ul. 3 Maja – 15 zł
+LOCATION:Ostróda
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 54 zł. Miejskie lodowisko z
+  wypożyczalnią łyżew. Dzieci płacą mniej. Warunki: Wejścia o peł
+ nych godzinach\, przerwa 14:00–15:00. Łyżwy 10–12 zł. Sprawdź u 
+ organizatora: https://ocsir.pl/sport-objects/lodowisko/
+URL:https://ocsir.pl/sport-objects/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Ostróda: lodowisko przy ul. 3 Maja – 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

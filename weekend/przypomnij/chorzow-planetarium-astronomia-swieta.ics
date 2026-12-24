@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:chorzow-planetarium-astronomia-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T093000
+DTEND;TZID=Europe/Warsaw:20261227T190000
+SUMMARY:Planetarium w Chorzowie – wystawa o kosmosie za 12 zł
+LOCATION:Chorzów
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 40 zł. Wystawa „Astronomi
+ a” w Śląskim Parku Nauki. Warunki: Zwiedzanie trwa około półtorej
+  godziny. Wejście o wybranej godzinie. W święta sprawdź godziny prze
+ d wyjściem. Sprawdź u organizatora: https://www.planetarium.edu.pl/ind
+ ex/cennik.html
+URL:https://www.planetarium.edu.pl/index/cennik.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Planetarium w Chorzowie – wystawa o kosmosie za 12 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

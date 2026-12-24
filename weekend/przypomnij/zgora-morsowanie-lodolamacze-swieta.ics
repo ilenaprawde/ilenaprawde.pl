@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zgora-morsowanie-lodolamacze-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T124500
+DTEND;TZID=Europe/Warsaw:20261227T144500
+SUMMARY:Morsowanie z Lodołamaczami nad Zalewem Świdnickim – za darmo
+LOCATION:Zielona Góra
+DESCRIPTION:0 zł wstęp wolny. Wspólne wejście do zimnej wody z doświ
+ adczoną grupą. Warunki: Aktualne terminy sprawdź na Facebooku grupy. 
+ Sprawdź u organizatora: https://www.zielona-gora.pl/events/morsowanie-z
+ -lodolamaczami/
+URL:https://www.zielona-gora.pl/events/morsowanie-z-lodolamaczami/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Morsowanie z Lodołamaczami nad Zalewem Świdnickim – za da
+ rmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

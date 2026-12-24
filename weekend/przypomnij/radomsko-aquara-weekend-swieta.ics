@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:radomsko-aquara-weekend-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T093000
+DTEND;TZID=Europe/Warsaw:20261227T213000
+SUMMARY:Basen Aquara w Radomsku – 20 zł\, rodzina 60 zł
+LOCATION:Radomsko
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 60 zł. Miejski basen w Rado
+ msku. Warunki: Cena za godzinę. 27 grudnia basen działa jak w zwykłą
+  niedzielę. Sprawdź u organizatora: https://www.mosir-radomsko.pl/cenn
+ ik
+URL:https://www.mosir-radomsko.pl/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Aquara w Radomsku – 20 zł\, rodzina 60 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

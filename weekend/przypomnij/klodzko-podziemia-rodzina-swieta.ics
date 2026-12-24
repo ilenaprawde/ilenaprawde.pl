@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:klodzko-podziemia-rodzina-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Kłodzko: podziemna trasa – rodzina 49 zł
+LOCATION:Kłodzko
+DESCRIPTION:49 zł rodzina 2+2. Pół kilometra piwnic i korytarzy pod k
+ łodzkim starym miastem. Warunki: Ostatnie wejście o 16:30\, przerwa 13
+ :00–13:15. Sprawdź u organizatora: https://www.podziemia.klodzko.pl/g
+ odziny-otwarcia-i-ceny.html
+URL:https://www.podziemia.klodzko.pl/godziny-otwarcia-i-ceny.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kłodzko: podziemna trasa – rodzina 49 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

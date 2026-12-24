@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:swolowo-skansen-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270112T100000
+DTEND;TZID=Europe/Warsaw:20270112T130000
+SUMMARY:Skansen w Swołowie – we wtorek za darmo
+LOCATION:Swołowo
+DESCRIPTION:0 zł wstęp wolny. Wieś z dawnymi zagrodami pod Słupskiem.
+  W inne dni bilet kosztuje 24 zł. Warunki: We wtorek tylko od 10:00 do 
+ 13:00. Przyjdź najpóźniej godzinę przed zamknięciem. Sprawdź u org
+ anizatora: https://muzeum.slupsk.pl/dla-zwiedzajacych/godziny-otwarcia/
+URL:https://muzeum.slupsk.pl/dla-zwiedzajacych/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Skansen w Swołowie – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

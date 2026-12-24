@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:konin-lodowisko-nowy-rok-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270101T140000
+DTEND;TZID=Europe/Warsaw:20270101T200000
+SUMMARY:Lodowisko w Koninie – od Nowego Roku 15 zł
+LOCATION:Konin
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Miejska ślizgawka z
+ a Galerią nad Jeziorem\, czynna także w Nowy Rok po południu. Warunki
+ : Cena za 45 minut. Wypożyczenie łyżew: dorośli 15 zł\, do 18 lat 1
+ 0 zł. Sprawdź u organizatora: https://www.turystyka.konin.pl/warto-zob
+ aczyc/lodowisko-w-koninie
+URL:https://www.turystyka.konin.pl/warto-zobaczyc/lodowisko-w-koninie
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Koninie – od Nowego Roku 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kazimierz-kamienica-celejowska-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Kazimierz Dolny: Kamienica Celejowska – 17 zł
+LOCATION:Kazimierz Dolny
+DESCRIPTION:17 zł za osobę. Renesansowa kamienica z obrazami malarzy\, 
+ którzy pokochali Kazimierz. Warunki: We wtorek nieczynne. Sprawdź u or
+ ganizatora: https://mnkd.pl/visit/
+URL:https://mnkd.pl/visit/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kazimierz Dolny: Kamienica Celejowska – 17 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

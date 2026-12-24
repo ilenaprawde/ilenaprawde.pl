@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bialystok-akcent-zoo@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T090000
+DTEND;TZID=Europe/Warsaw:20261226T110000
+SUMMARY:Akcent Zoo w Białymstoku – wstęp wolny
+LOCATION:Białystok
+DESCRIPTION:0 zł wstęp wolny. Miejskie zoo w Zwierzyńcu: niedźwiedzie
+ \, rysie\, żbiki i żubr. Dobry spacer z dziećmi bez biletu. Warunki: 
+ Zimą zoo może zamykać się wcześniej. Zwierzęta widać też z zewn
+ ętrznej alejki\, przez całą dobę. Sprawdź u organizatora: https://w
+ ww.bialystok.pl/pl/wiadomosci/aktualnosci/na-spacer-do-zoo.html
+URL:https://www.bialystok.pl/pl/wiadomosci/aktualnosci/na-spacer-do-zoo.h
+ tml
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Akcent Zoo w Białymstoku – wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

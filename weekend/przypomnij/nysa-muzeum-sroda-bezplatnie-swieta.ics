@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nysa-muzeum-sroda-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T090000
+DTEND;TZID=Europe/Warsaw:20261230T154500
+SUMMARY:Muzeum Powiatowe w Nysie: w środę za darmo
+LOCATION:Nysa
+DESCRIPTION:0 zł wstęp wolny. Prawie 30 sal w dawnym pałacu biskupów:
+  malarstwo\, rzemiosło i historia regionu. Warunki: Ostatnie wejście o
+  14:45. Sprawdź u organizatora: https://www.muzeum.nysa.pl/godziny-otwa
+ rcia/
+URL:https://www.muzeum.nysa.pl/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Powiatowe w Nysie: w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

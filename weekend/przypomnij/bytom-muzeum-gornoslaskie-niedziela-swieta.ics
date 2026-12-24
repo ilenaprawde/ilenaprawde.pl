@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bytom-muzeum-gornoslaskie-niedziela-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T120000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Muzeum Górnośląskie w Bytomiu – w niedzielę za darmo
+LOCATION:Bytom
+DESCRIPTION:0 zł wstęp wolny. Przyroda\, dawne życie na wsi i polskie 
+ malarstwo w gmachu przy ul. Korfantego 34. Warunki: Za darmo są wystawy
+  stałe. W święta sprawdź godziny przed wyjściem. Sprawdź u organiz
+ atora: https://muzeum.bytom.pl/?page_id=705
+URL:https://muzeum.bytom.pl/?page_id=705
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Górnośląskie w Bytomiu – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

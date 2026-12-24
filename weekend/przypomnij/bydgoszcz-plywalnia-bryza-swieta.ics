@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bydgoszcz-plywalnia-bryza-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Pływalnia Bryza w Bydgoszczy – 14 zł za 60 minut
+LOCATION:Bydgoszcz
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 48 zł. Pływalnia przy ul. 
+ Goszczyńskiego 3. Godziny na święta potwierdza strona pływalni. Waru
+ nki: Ostatnie wejście półtorej godziny przed zamknięciem. Potrzebny 
+ czepek i obcisły strój. Sprawdź u organizatora: https://plywalniebydg
+ oszcz.pl/bryza/bilety/
+URL:https://plywalniebydgoszcz.pl/bryza/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Bryza w Bydgoszczy – 14 zł za 60 minut
+END:VALARM
+END:VEVENT
+END:VCALENDAR

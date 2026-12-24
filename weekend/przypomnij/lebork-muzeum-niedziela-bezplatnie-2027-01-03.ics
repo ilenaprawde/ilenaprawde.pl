@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lebork-muzeum-niedziela-bezplatnie-2027-01-03@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T110000
+DTEND;TZID=Europe/Warsaw:20270103T160000
+SUMMARY:Muzeum w Lęborku – w niedzielę za darmo
+LOCATION:Lębork
+DESCRIPTION:0 zł wstęp wolny. Muzeum w dawnym klasztorze przy ul. Młyn
+ arskiej. W niedzielę wystawy bez biletu. Warunki: Za darmo ekspozycje m
+ uzealne\; projekcja filmu o obwarowaniach jest płatna (5 zł). Sprawdź
+  u organizatora: https://www.muzeum.lebork.pl/zwiedzanie/informacje-prak
+ tyczne/
+URL:https://www.muzeum.lebork.pl/zwiedzanie/informacje-praktyczne/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Lęborku – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

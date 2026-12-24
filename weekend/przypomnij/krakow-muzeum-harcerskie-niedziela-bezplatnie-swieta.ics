@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-muzeum-harcerskie-niedziela-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Muzeum Harcerskie w Krakowie – w niedzielę za darmo
+LOCATION:Kraków
+DESCRIPTION:0 zł wstęp wolny. Wystawy o harcerstwie i o Forcie Jugowice
+ . W niedzielę bez biletu. Warunki: Liczba miejsc ograniczona. Ostatnie 
+ wejście godzinę przed zamknięciem. Adres: ul. Forteczna 28. Sprawdź 
+ u organizatora: https://muzeumkrakowa.pl/aktualnosci/zmienione-godziny-o
+ twarcia-muzeum-krakowa-w-okresie-swiat-bozego-narodzenia-nowego-roku-ora
+ z-swieta-trzech-kroli
+URL:https://muzeumkrakowa.pl/aktualnosci/zmienione-godziny-otwarcia-muzeu
+ m-krakowa-w-okresie-swiat-bozego-narodzenia-nowego-roku-oraz-swieta-trze
+ ch-kroli
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Harcerskie w Krakowie – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

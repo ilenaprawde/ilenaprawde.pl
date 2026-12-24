@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-park-brodnowski@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T103000
+DTEND;TZID=Europe/Warsaw:20261226T123000
+SUMMARY:Lodowisko w Parku Bródnowskim – wstęp wolny
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Bezpłatna ślizgawka z Budżetu Obywatel
+ skiego. Dla dzieci pingwiny i foki do nauki jazdy. Warunki: Wejścia co 
+ 75 minut: 10:30\, 12:00\, 13:30\, 16:00\, 17:30\, 19:15\, 20:45. W sobot
+ ę 10:30–11:45 godziny wyciszenia. Wypożyczalnia łyżew i kasków na
+  miejscu – płatna. Czynne\, jeśli pozwala pogoda. Sprawdź u organiz
+ atora: https://targowek.um.warszawa.pl/-/lodowisko-w-parku-brodnowskim-j
+ uz-otwarte
+URL:https://targowek.um.warszawa.pl/-/lodowisko-w-parku-brodnowskim-juz-o
+ twarte
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Parku Bródnowskim – wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

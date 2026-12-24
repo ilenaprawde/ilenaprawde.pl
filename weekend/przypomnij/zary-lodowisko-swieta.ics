@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zary-lodowisko-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Żary: lodowisko codziennie – 20 zł
+LOCATION:Żary
+DESCRIPTION:20 zł za osobę. Miejskie lodowisko z wypożyczalnią\, otwa
+ rte od rana do wieczora. Warunki: Łyżwy 15 zł\, kask 5 zł. Sprawdź 
+ u organizatora: https://zary.pl/zarskie-lodowisko-juz-dostepne-dla-miesz
+ kancow-cennik-i-godziny-otwarcia/
+URL:https://zary.pl/zarskie-lodowisko-juz-dostepne-dla-mieszkancow-cennik
+ -i-godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Żary: lodowisko codziennie – 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

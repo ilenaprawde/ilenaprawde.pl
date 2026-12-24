@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lubin-gwiazdkowe-plywanie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T120000
+SUMMARY:Lubin: gwiazdkowe pływanie dla dzieci za darmo
+LOCATION:Lubin
+DESCRIPTION:0 zł wstęp wolny. Dzieci i młodzież popływają na krytym
+  basenie w świąteczną przerwę. Warunki: Dla dzieci i młodzieży. Za
+ bierz strój kąpielowy. Sprawdź u organizatora: https://www.rcslubin.p
+ l/wydarzenie/gwiazdkowe-plywanie-na-basenie
+URL:https://www.rcslubin.pl/wydarzenie/gwiazdkowe-plywanie-na-basenie
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lubin: gwiazdkowe pływanie dla dzieci za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

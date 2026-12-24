@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bydgoszcz-lodowisko-fordon-weekend-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Lodowisko Fordon w Bydgoszczy – 12 zł\, rodzina 40 zł
+LOCATION:Bydgoszcz
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 40 zł. Kryte lodowisko przy
+  ul. Golloba\, dobre dla rodzin i początkujących. Warunki: Wejścia o 
+ stałych godzinach\, każde na 60 minut. Łyżwy z wypożyczalni 12 zł.
+  Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u o
+ rganizatora: https://lodowiskofordon.pl/
+URL:https://lodowiskofordon.pl/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Fordon w Bydgoszczy – 12 zł\, rodzina 40 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zdunska-wola-muzeum-wtorek-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T180000
+SUMMARY:Zduńska Wola: muzeum we wtorek za darmo
+LOCATION:Zduńska Wola
+DESCRIPTION:0 zł wstęp wolny. Dzieje miasta tkaczy i dom pełen pamiąt
+ ek po mieszkańcach. Warunki: Wystawy czasowe mają osobny bilet\, 4 zł
+ . Sprawdź u organizatora: https://muzeumzdunskawola.pl/zaplanuj-wizyte/
+URL:https://muzeumzdunskawola.pl/zaplanuj-wizyte/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zduńska Wola: muzeum we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

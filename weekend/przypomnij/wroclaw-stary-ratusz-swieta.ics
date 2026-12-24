@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-stary-ratusz-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Stary Ratusz we Wrocławiu – wystawy stałe za darmo
+LOCATION:Wrocław
+DESCRIPTION:0 zł wstęp wolny. Popiersia sławnych wrocławian w ratuszu
+ . Warunki: Za darmo tylko wystawy stałe\, czasowe są płatne. Sprawdź
+  u organizatora: https://muzeum.miejskie.wroclaw.pl/exhibition/godziny-o
+ twarcia-muzeum-w-okresie-swiateczno-noworocznym/
+URL:https://muzeum.miejskie.wroclaw.pl/exhibition/godziny-otwarcia-muzeum
+ -w-okresie-swiateczno-noworocznym/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Stary Ratusz we Wrocławiu – wystawy stałe za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

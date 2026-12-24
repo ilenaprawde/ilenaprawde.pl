@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-muzeum-harcerskie-20-zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T170000
+SUMMARY:Muzeum Harcerskie w Krakowie – 20 zł\, rodzina 40 zł
+LOCATION:Kraków
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 40 zł. Wystawy o harcerstwi
+ e i o Forcie Jugowice przy ul. Fortecznej 28. Warunki: Bilet na jedną z
+  dwóch wystaw. W niedzielę wstęp jest wolny. Sprawdź u organizatora:
+  https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Harcerskie w Krakowie – 20 zł\, rodzina 40 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

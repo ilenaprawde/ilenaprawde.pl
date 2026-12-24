@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wislica-muzeum-1zl-do-26-lat-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T080000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum w Wiślicy – do 26 lat za 1 zł
+LOCATION:Wiślica
+DESCRIPTION:1 zł za osobę. Muzeum archeologiczne\, zwiedza się w grupa
+ ch co 30 minut. Warunki: Tylko dla osób od 8 do 26 lat. Weź dokument z
+  datą urodzenia. Nieczynne 26 i 31 grudnia oraz 1 i 6 stycznia. Sprawd
+ ź u organizatora: https://mnki.pl/pl/muzeum-archeologiczne-w-wislicy/ce
+ nnik-oma
+URL:https://mnki.pl/pl/muzeum-archeologiczne-w-wislicy/cennik-oma
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Wiślicy – do 26 lat za 1 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:crazycarts-jelenia-gora-nowy-rynek-tani-wtorek@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T210000
+SUMMARY:Crazy Carts Nowy Rynek: Tani Wtorek – 10 min jazdy za 25 zł
+LOCATION:Jelenia Góra
+DESCRIPTION:25 zł za osobę zamiast 34\,99 zł. Gokarty elektryczne do d
+ riftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej. Waru
+ nki: tylko z rezerwacją online (najpóźniej 3 godziny wcześniej\, prz
+ edpłata)\; dzieci od 4 lat\, jeśli sięgają stopą pedałów\; kierow
+ ca do 90 kg Sprawdź u organizatora: https://crazycarts.pl/pl/lokalizacj
+ e/jelenia-gora-nowy-rynek
+URL:https://crazycarts.pl/pl/lokalizacje/jelenia-gora-nowy-rynek
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Crazy Carts Nowy Rynek: Tani Wtorek – 10 min jazdy za 25 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-pan-tadeusz-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Muzeum Pana Tadeusza we Wrocławiu – rodzina 45 zł
+LOCATION:Wrocław
+DESCRIPTION:45 zł rodzina 2+2 zamiast 80 zł. Wystawa o poemacie Adama M
+ ickiewicza\, w kamienicy przy Rynku. Warunki: Co 15 minut wchodzi najwy
+ żej 15 osób. Ostatnie wejście o 16:30. W święta sprawdź godziny pr
+ zed wyjściem. Sprawdź u organizatora: https://muzeumpanatadeusza.ossol
+ ineum.pl/en/plan-your-visit/
+URL:https://muzeumpanatadeusza.ossolineum.pl/en/plan-your-visit/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Pana Tadeusza we Wrocławiu – rodzina 45 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

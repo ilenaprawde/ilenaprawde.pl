@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:klodzko-muzeum-sobota-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T160000
+SUMMARY:Kłodzko: muzeum w sobotę za darmo
+LOCATION:Kłodzko
+DESCRIPTION:0 zł wstęp wolny. Zegary\, szkło i historia ziemi kłodzki
+ ej w dawnym konwikcie. Warunki: Wystawy czasowe 15 zł. Sprawdź u organ
+ izatora: https://www.muzeum.klodzko.pl/n/cennik/
+URL:https://www.muzeum.klodzko.pl/n/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kłodzko: muzeum w sobotę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

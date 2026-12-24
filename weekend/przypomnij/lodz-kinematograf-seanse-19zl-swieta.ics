@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-kinematograf-seanse-19zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T130000
+DTEND;TZID=Europe/Warsaw:20261227T150000
+SUMMARY:Kino Kinematograf w Łodzi – film za 19 zł
+LOCATION:Łódź
+DESCRIPTION:19 zł za osobę. Małe kino w pałacu Scheiblerów przy plac
+ u Zwycięstwa. Warunki: 27 grudnia „Lalka”\, 2 stycznia „Przez śc
+ ianę”. Sprawdź u organizatora: https://muzeumkinematografii.pl/
+URL:https://muzeumkinematografii.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino Kinematograf w Łodzi – film za 19 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

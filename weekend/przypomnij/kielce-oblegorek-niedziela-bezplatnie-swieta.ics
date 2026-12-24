@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kielce-oblegorek-niedziela-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T080000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Pałacyk Sienkiewicza w Oblęgorku – w niedzielę za darmo
+LOCATION:Kielce
+DESCRIPTION:0 zł wstęp wolny. Dom pisarza z pamiątkami i park. W niedz
+ ielę wystawa stała bez biletu. Warunki: Za darmo wystawa stała. Ostat
+ nie wejście godzinę przed zamknięciem. Pałacyk stoi w Oblęgorku pod
+  Kielcami. Sprawdź u organizatora: https://mnki.pl/pl/palacyk-henryka-s
+ ienkiewicza-w-oblegorku/godziny-otwarcia-palacyku-henryka-sienkiewicza-w
+ -oblegorku
+URL:https://mnki.pl/pl/palacyk-henryka-sienkiewicza-w-oblegorku/godziny-o
+ twarcia-palacyku-henryka-sienkiewicza-w-oblegorku
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałacyk Sienkiewicza w Oblęgorku – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

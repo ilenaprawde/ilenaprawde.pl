@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:przemysl-koledy-karpiel-bulecka-2027-01-03@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T160000
+DTEND;TZID=Europe/Warsaw:20270103T180000
+SUMMARY:Góralskie kolędy w Przemyślu – za darmo
+LOCATION:Przemyśl
+DESCRIPTION:0 zł wstęp wolny. Jan Karpiel-Bułecka z zespołem zagra ko
+ lędy spod Tatr i Babiej Góry. Warunki: Uwaga\, zmiana miejsca: kości
+ ół Franciszkanów\, nie Zamek. Sprawdź u organizatora: https://kultur
+ a.przemysl.eu/979/3-stycznia-2027-r-godz-1600-koledy-spod-tatr-i-babiej-
+ gory-na-zamku-kazimierzowskim-jan-karpiel-bulecka-z-zespolem-w-przemyslu
+ .html
+URL:https://kultura.przemysl.eu/979/3-stycznia-2027-r-godz-1600-koledy-sp
+ od-tatr-i-babiej-gory-na-zamku-kazimierzowskim-jan-karpiel-bulecka-z-zes
+ polem-w-przemyslu.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Góralskie kolędy w Przemyślu – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

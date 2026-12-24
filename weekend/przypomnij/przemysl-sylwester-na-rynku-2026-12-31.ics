@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:przemysl-sylwester-na-rynku-2026-12-31@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T220000
+DTEND;TZID=Europe/Warsaw:20261231T000000
+SUMMARY:Sylwester na Rynku w Przemyślu – za darmo
+LOCATION:Przemyśl
+DESCRIPTION:0 zł wstęp wolny. Muzyka z lat 80.\, 90. i 2000.\, didżeje
+  i pokazy laserowe na Rynku Starego Miasta. Warunki: Zabawa trwa do 1:00
+ . Na najlepszą kreację czekają nagrody. Sprawdź u organizatora: http
+ s://kultura.przemysl.eu/980/31-grudnia-2026-r-godz-2200-sylwester-na-prz
+ emyskim-rynku.html
+URL:https://kultura.przemysl.eu/980/31-grudnia-2026-r-godz-2200-sylwester
+ -na-przemyskim-rynku.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sylwester na Rynku w Przemyślu – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

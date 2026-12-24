@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kutno-sylwester-ratusz-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T230000
+DTEND;TZID=Europe/Warsaw:20261231T010000
+SUMMARY:Kutno: sylwester przed Ratuszem za darmo
+LOCATION:Kutno
+DESCRIPTION:0 zł wstęp wolny. Wspólne powitanie Nowego Roku na Placu P
+ iłsudskiego. Warunki: Impreza na zewnątrz – ubierz się ciepło. Spr
+ awdź u organizatora: https://um.kutno.pl/wydarzenie/sylwester-przed-rat
+ uszem-2026
+URL:https://um.kutno.pl/wydarzenie/sylwester-przed-ratuszem-2026
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kutno: sylwester przed Ratuszem za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

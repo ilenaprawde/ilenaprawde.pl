@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-hala-targowa-sylwester-abba-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T160000
+DTEND;TZID=Europe/Warsaw:20261231T180000
+SUMMARY:Sylwester z przebojami ABBY w Hali Targowej – za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Muzyka na żywo\, nauka tańca\, karaoke 
+ i zabawa w słuchawkach. Pod dachem\, od 16:00. Warunki: Koncert zespoł
+ u Mamma Mia Live Band zaczyna się o 21:30. Plac Dominikański 1. Sprawd
+ ź u organizatora: https://www.gdansk.pl/wydarzenia/Sylwester-w-Hali-Tar
+ gowej-ABBA-Mamma-Mia\,w\,43967
+URL:https://www.gdansk.pl/wydarzenia/Sylwester-w-Hali-Targowej-ABBA-Mamma
+ -Mia,w,43967
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sylwester z przebojami ABBY w Hali Targowej – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

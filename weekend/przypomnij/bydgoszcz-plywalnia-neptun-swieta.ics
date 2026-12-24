@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bydgoszcz-plywalnia-neptun-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Pływalnia Neptun w Bydgoszczy – 14 zł za 45 minut
+LOCATION:Bydgoszcz
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 48 zł. Pływalnia przy ul. 
+ Swarzewskiej 10. Godziny na święta potwierdza strona pływalni. Warunk
+ i: Wejścia o pełnych godzinach. W sylwestra pływalnia czynna krócej.
+  Sprawdź u organizatora: https://plywalniebydgoszcz.pl/neptun/bilety/
+URL:https://plywalniebydgoszcz.pl/neptun/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Neptun w Bydgoszczy – 14 zł za 45 minut
+END:VALARM
+END:VEVENT
+END:VCALENDAR

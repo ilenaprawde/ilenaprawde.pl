@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-hala-targowa-koledy-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T160000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Kolędy na fortepian i saksofon w Hali Targowej – za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Niedzielny koncert kolęd i świątecznyc
+ h przebojów w spokojnych\, jazzowych wersjach. Warunki: Scena na pierws
+ zym piętrze\, na łączniku. Plac Dominikański 1. Sprawdź u organizat
+ ora: https://www.gdansk.pl/wydarzenia/DeZetPiano-i-Michal-Sasinowski\,w\
+ ,44110
+URL:https://www.gdansk.pl/wydarzenia/DeZetPiano-i-Michal-Sasinowski,w,441
+ 10
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kolędy na fortepian i saksofon w Hali Targowej – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-galeria-31-punkty-styczne-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Lublin: obrazy czworga malarzy w bibliotece za darmo
+LOCATION:Lublin
+DESCRIPTION:0 zł wstęp wolny. Wystawa „Punkty styczne” w filii bibl
+ ioteki przy ul. Braci Wieniawskich 5. Warunki: Wystawa trwa do 5 styczni
+ a. Biblioteka jest zamknięta 31 grudnia i 2 stycznia. Godziny i ewentua
+ lne zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora: https
+ ://mbp.lublin.pl/component/djevents/details/2026-10-18/1206-punkty-stycz
+ ne-11-grudnia
+URL:https://mbp.lublin.pl/component/djevents/details/2026-10-18/1206-punk
+ ty-styczne-11-grudnia
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lublin: obrazy czworga malarzy w bibliotece za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

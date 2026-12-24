@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kluczbork-muzeum-niedziela-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T140000
+SUMMARY:Muzeum w Kluczborku: w niedzielę za darmo
+LOCATION:Kluczbork
+DESCRIPTION:0 zł wstęp wolny. Muzeum patrona pszczelarzy: ule\, histori
+ a miasta i wystawy czasowe. Warunki: Ostatnie wejście pół godziny prz
+ ed zamknięciem. Sprawdź u organizatora: https://muzeum.kluczbork.pl/32
+ \,regulamin-zwiedzania
+URL:https://muzeum.kluczbork.pl/32,regulamin-zwiedzania
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Kluczborku: w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

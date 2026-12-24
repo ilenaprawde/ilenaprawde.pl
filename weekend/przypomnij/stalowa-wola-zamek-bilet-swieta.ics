@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:stalowa-wola-zamek-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T090000
+DTEND;TZID=Europe/Warsaw:20261228T143000
+SUMMARY:Stalowa Wola: Zamek Lubomirskich – rodzina 18 zł
+LOCATION:Stalowa Wola
+DESCRIPTION:9 zł za osobę. Historia dawnego miasteczka Rozwadów w zamk
+ u książąt. Warunki: Wystawa stała w Rozwadowie\, ul. Sandomierska 1.
+  W niedzielę za darmo. Sprawdź u organizatora: https://muzeum.stalowaw
+ ola.pl/godziny-otwarcia-muzeum-w-okresie-swiateczno-noworocznym/
+URL:https://muzeum.stalowawola.pl/godziny-otwarcia-muzeum-w-okresie-swiat
+ eczno-noworocznym/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Stalowa Wola: Zamek Lubomirskich – rodzina 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gora-sw-anny-muzeum-swieta-2026@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T160000
+SUMMARY:Muzeum na Górze św. Anny – 8 zł
+LOCATION:Góra Świętej Anny
+DESCRIPTION:8 zł za osobę · rodzina 2+2: 26 zł. Historia powstań śl
+ ąskich i spacer po Górze Świętej Anny. Warunki: Muzeum Czynu Powsta
+ ńczego\, ul. Leśnicka 30. Sprawdź u organizatora: https://muzeum.opol
+ e.pl/zyczenia-swiateczne-godziny-otwarcia-w-okresie-swiat
+URL:https://muzeum.opole.pl/zyczenia-swiateczne-godziny-otwarcia-w-okresi
+ e-swiat
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum na Górze św. Anny – 8 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zakopane-galeria-hasiora-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Galeria Hasiora w Zakopanem – 20 zł\, rodzina 60 zł
+LOCATION:Zakopane
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 60 zł. Prace Władysława H
+ asiora. Cena za wystawę stałą. Warunki: W Nowy Rok i Trzech Króli ni
+ eczynne. Sprawdź u organizatora: https://muzeumtatrzanskie.pl/zwiedzani
+ e/godziny-otwarcia/
+URL:https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Galeria Hasiora w Zakopanem – 20 zł\, rodzina 60 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

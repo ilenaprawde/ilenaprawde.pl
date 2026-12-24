@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-apteka-pod-orlem-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Apteka pod Orłem – rodzina 44 zł
+LOCATION:Kraków
+DESCRIPTION:44 zł rodzina 2+2. Wystawa w dawnej aptece Tadeusza Pankiewi
+ cza na placu Bohaterów Getta. Warunki: Dorosły bez rodziny płaci 22 z
+ ł. Ostatnie wejście pół godziny przed zamknięciem. Sprawdź u organ
+ izatora: https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Apteka pod Orłem – rodzina 44 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

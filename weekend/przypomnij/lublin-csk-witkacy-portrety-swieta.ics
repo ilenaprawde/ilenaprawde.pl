@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-csk-witkacy-portrety-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T080000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Lublin: portrety Witkacego na ekranach za darmo
+LOCATION:Lublin
+DESCRIPTION:0 zł wstęp wolny. Cyfrowa wystawa portretów kobiet\, któr
+ e malował Witkacy. Poziom +1. Warunki: To ostatnie dni wystawy – trwa
+  do 31 grudnia. Budynek jest czynny od 8:00 do 21:00. Sprawdź u organiz
+ atora: https://csklublin.pl/wystawy/kobiety-istotne-witkacy-galeria-mult
+ imedialna-csk/
+URL:https://csklublin.pl/wystawy/kobiety-istotne-witkacy-galeria-multimed
+ ialna-csk/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lublin: portrety Witkacego na ekranach za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tarnow-koledy-pectus-2027-01-04@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T190000
+DTEND;TZID=Europe/Warsaw:20270104T210000
+SUMMARY:Kolędy z zespołem Pectus w Tarnowie – wstęp wolny
+LOCATION:Tarnów
+DESCRIPTION:0 zł wstęp wolny. Bracia Szczepanikowie zaśpiewają polski
+ e kolędy w kościele Najświętszego Serca Pana Jezusa. Warunki: Koncer
+ t trwa około półtorej godziny. Sprawdź u organizatora: https://www.t
+ arnow.pl/Dla-mieszkancow/Aktualnosci/Miasto/Koledowanie-z-zespolem-Pectu
+ s
+URL:https://www.tarnow.pl/Dla-mieszkancow/Aktualnosci/Miasto/Koledowanie-
+ z-zespolem-Pectus
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kolędy z zespołem Pectus w Tarnowie – wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

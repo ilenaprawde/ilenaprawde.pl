@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-krzysztofory-szopki-2026-12-26@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T190000
+SUMMARY:Szopki krakowskie w Pałacu Krzysztofory – bilet rodzinny 90 z
+ ł
+LOCATION:Kraków
+DESCRIPTION:90 zł rodzina 2+2 zamiast 160 zł. Pokonkursowa wystawa szop
+ ek krakowskich czynna w drugi dzień świąt. Rodzina 2+2 płaci 90 zł 
+ zamiast 160 zł. Warunki: Bilet Pałacowy obejmuje wystawę stałą i wy
+ stawę czasową w Pałacu Krzysztofory\; wystawa stała 26.12 do 18:00 S
+ prawdź u organizatora: https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny
+ -biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Szopki krakowskie w Pałacu Krzysztofory – bilet rodzinny 9
+ 0 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

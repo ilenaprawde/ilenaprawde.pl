@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cieszyn-galeria-wystaw-10zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T150000
+SUMMARY:Muzeum w Cieszynie – galeria wystaw czasowych za 10 zł
+LOCATION:Cieszyn
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 30 zł. Wystawy czasowe Muze
+ um Śląska Cieszyńskiego\, wejście od Parku Pokoju. Warunki: Bilet ku
+ p najpóźniej godzinę przed zamknięciem. W święta sprawdź godziny 
+ przed wyjściem. Sprawdź u organizatora: https://muzeumcieszyn.pl/index
+ .php?Itemid=160&id=164&option=com_content&task=view
+URL:https://muzeumcieszyn.pl/index.php?Itemid=160&id=164&option=com_conte
+ nt&task=view
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Cieszynie – galeria wystaw czasowych za 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:santok-muzeum-grodu-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Muzeum Grodu Santok – 14 zł\, rodzina 44 zł
+LOCATION:Santok
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 44 zł. Małe muzeum o dawny
+ m grodzie w Santoku – pomysł na wycieczkę z Gorzowa. Warunki: Ostatn
+ ie wejście godzinę przed zamknięciem. Godziny świąteczne potwierdź
+ : 95 723 37 27. Sprawdź u organizatora: https://muzeumlubuskie.pl/godzi
+ ny-otwarcia-bilety/
+URL:https://muzeumlubuskie.pl/godziny-otwarcia-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Grodu Santok – 14 zł\, rodzina 44 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

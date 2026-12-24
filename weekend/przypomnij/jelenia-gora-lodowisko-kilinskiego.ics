@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:jelenia-gora-lodowisko-kilinskiego@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Lodowisko Termy Cieplickie przy Kilińskiego
+LOCATION:Jelenia Góra
+DESCRIPTION:18 zł za osobę. Kryte lodowisko w Cieplicach – zimą ły
+ żwy\, latem rolki. Bilet ulgowy 10 zł. Warunki: przerwy techniczne 13:
+ 00–14:00 (weekend) i 17:00–18:00\; łyżwy 15 zł\; godziny w świę
+ ta sprawdź u organizatora Sprawdź u organizatora: https://termycieplic
+ kie.pl/kilinski-ice-rink-prices-list
+URL:https://termycieplickie.pl/kilinski-ice-rink-prices-list
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Termy Cieplickie przy Kilińskiego
+END:VALARM
+END:VEVENT
+END:VCALENDAR

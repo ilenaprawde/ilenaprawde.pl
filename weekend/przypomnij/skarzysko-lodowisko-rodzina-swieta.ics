@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:skarzysko-lodowisko-rodzina-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T080000
+DTEND;TZID=Europe/Warsaw:20261226T211500
+SUMMARY:Skarżysko-Kamienna: lodowisko w święta – rodzina 60 zł
+LOCATION:Skarżysko-Kamienna
+DESCRIPTION:60 zł rodzina 2+2. Wolne ślizgawki przez cały drugi dzień
+  świąt i niedzielę. Warunki: Dziecko do 13 lat z legitymacją. Przerw
+ a 16:30–17:30. Sprawdź u organizatora: https://mcsir.skarzysko.pl/akt
+ ualnosci/swiateczny-harmonogram-pracy-obiektow-mcsir-w-skarzysku-kamienn
+ ej
+URL:https://mcsir.skarzysko.pl/aktualnosci/swiateczny-harmonogram-pracy-o
+ biektow-mcsir-w-skarzysku-kamiennej
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Skarżysko-Kamienna: lodowisko w święta – rodzina 60 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

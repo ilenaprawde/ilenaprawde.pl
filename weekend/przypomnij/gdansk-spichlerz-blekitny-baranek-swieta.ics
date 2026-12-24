@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-spichlerz-blekitny-baranek-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Spichlerz Błękitny Baranek w Gdańsku – 14 zł\, rodzina 37 z
+ ł
+LOCATION:Gdańsk
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 37 zł. Muzeum o życiu dawn
+ ego Gdańska w starym spichlerzu. Warunki: W poniedziałek nieczynne. W 
+ święta sprawdź godziny przed wyjściem. Sprawdź u organizatora: http
+ s://archeologia.pl/bilety/
+URL:https://archeologia.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Spichlerz Błękitny Baranek w Gdańsku – 14 zł\, rodzina 
+ 37 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

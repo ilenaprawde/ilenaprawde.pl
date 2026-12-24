@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:malbork-zamek-za-1-zl-8-26-lat-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Zamek w Malborku za 1 zł – dla osób od 8 do 26 lat
+LOCATION:Malbork
+DESCRIPTION:1 zł za osobę zamiast 60 zł. Cały zamek z przewodnikiem a
+ lbo nagraniem w cenie. Dla uczniów\, studentów i młodych do 26 lat. W
+ arunki: Tylko do końca grudnia. Weź dokument z datą urodzenia. Ostatn
+ ie wejście o 12:45. W święta sprawdź godziny przed wyjściem. Sprawd
+ ź u organizatora: https://zamek.malbork.pl/wizyta/bilety/
+URL:https://zamek.malbork.pl/wizyta/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zamek w Malborku za 1 zł – dla osób od 8 do 26 lat
+END:VALARM
+END:VEVENT
+END:VCALENDAR

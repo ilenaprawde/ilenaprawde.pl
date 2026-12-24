@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sztum-zamek-za-1-zl-8-26-lat-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T150000
+SUMMARY:Zamek w Sztumie za 1 zł – dla osób od 8 do 26 lat
+LOCATION:Sztum
+DESCRIPTION:1 zł za osobę. Drugi zamek pod opieką muzeum z Malborka. B
+ ilet za złotówkę tylko do końca grudnia. Warunki: Weź dokument z da
+ tą urodzenia. Ostatnie wejście o 14:00. W święta sprawdź godziny pr
+ zed wyjściem. Sprawdź u organizatora: https://zamek.malbork.pl/aktualn
+ osci/muzeum-za-1zl-od-pazdziernika/
+URL:https://zamek.malbork.pl/aktualnosci/muzeum-za-1zl-od-pazdziernika/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zamek w Sztumie za 1 zł – dla osób od 8 do 26 lat
+END:VALARM
+END:VEVENT
+END:VCALENDAR

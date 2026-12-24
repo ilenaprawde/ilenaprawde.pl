@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-piwnica-romanska-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T170000
+SUMMARY:Piwnica Romańska w Gdańsku – 10 zł\, rodzina 26 zł
+LOCATION:Gdańsk
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 26 zł. Średniowieczna piwn
+ ica w środku Gdańska. W niedzielę wejdziesz za darmo. Warunki: Wejśc
+ ia co pół godziny\, najwyżej 10 osób naraz. W święta sprawdź godz
+ iny przed wyjściem. Sprawdź u organizatora: https://archeologia.pl/bil
+ ety/
+URL:https://archeologia.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Piwnica Romańska w Gdańsku – 10 zł\, rodzina 26 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

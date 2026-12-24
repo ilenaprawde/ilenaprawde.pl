@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:russow-dworek-dabrowskiej-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T110000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Dworek Marii Dąbrowskiej w Russowie – rodzina 40 zł
+LOCATION:Russów
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 40 zł. Dworek autorki „No
+ cy i dni” pod Kaliszem. Otwarte także w drugi dzień świąt i w sylw
+ estra. Warunki: Ostatnie wejście pół godziny przed zamknięciem. W No
+ wy Rok nieczynne. Sprawdź u organizatora: https://www.muzeumwkaliszu.pl
+ /muzeum/oddzialy/dworek-marii-dabrowskiej-w-russowie/zwiedzanie-dworku-m
+ arii-dabrowskiej-w-russowie/
+URL:https://www.muzeumwkaliszu.pl/muzeum/oddzialy/dworek-marii-dabrowskie
+ j-w-russowie/zwiedzanie-dworku-marii-dabrowskiej-w-russowie/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dworek Marii Dąbrowskiej w Russowie – rodzina 40 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

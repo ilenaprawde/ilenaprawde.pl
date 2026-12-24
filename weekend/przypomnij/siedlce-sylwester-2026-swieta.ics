@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:siedlce-sylwester-2026-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T213000
+DTEND;TZID=Europe/Warsaw:20261231T233000
+SUMMARY:Siedlecki Sylwester z zespołami Bolter i D-Bomb – za darmo
+LOCATION:Siedlce
+DESCRIPTION:0 zł wstęp wolny. Koncerty i powitanie Nowego Roku na placu
+  gen. Sikorskiego. Warunki: Impreza na dworze – ubierz się ciepło. S
+ prawdź u organizatora: https://mok.siedlce.pl/pl/repertuar/siedlecki-sy
+ lwester-2026
+URL:https://mok.siedlce.pl/pl/repertuar/siedlecki-sylwester-2026
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Siedlecki Sylwester z zespołami Bolter i D-Bomb – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-muzeum-teatru-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Muzeum Teatru we Wrocławiu – wystawy stałe za darmo
+LOCATION:Wrocław
+DESCRIPTION:0 zł wstęp wolny. Mieszkanie i kolekcja twórcy słynnego T
+ eatru Pantomimy. Warunki: Za darmo tylko wystawy stałe\, czasowe są p
+ łatne. Sprawdź u organizatora: https://muzeum.miejskie.wroclaw.pl/exhi
+ bition/godziny-otwarcia-muzeum-w-okresie-swiateczno-noworocznym/
+URL:https://muzeum.miejskie.wroclaw.pl/exhibition/godziny-otwarcia-muzeum
+ -w-okresie-swiateczno-noworocznym/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Teatru we Wrocławiu – wystawy stałe za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

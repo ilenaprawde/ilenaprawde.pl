@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-blok-line-scianka-do-1500-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T090000
+DTEND;TZID=Europe/Warsaw:20261228T150000
+SUMMARY:Blok Line w Poznaniu: ścianka do 15:00 za 30 zł
+LOCATION:Poznań
+DESCRIPTION:30 zł za osobę zamiast 44 zł. Wspinaczka bez limitu czasu 
+ przy Kinepolis. Płacisz mniej\, gdy przyjdziesz przed 15:00. Warunki: C
+ ały sprzęt wypożyczysz za 30 zł. W okresie świąt sprawdź godziny\
+ , tel. 795 044 344. Sprawdź u organizatora: https://blokline.pl/cennik/
+URL:https://blokline.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Blok Line w Poznaniu: ścianka do 15:00 za 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

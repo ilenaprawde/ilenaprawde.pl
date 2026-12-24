@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zory-muzeum-niedziela-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T140000
+DTEND;TZID=Europe/Warsaw:20261227T173000
+SUMMARY:Muzeum w Żorach – w niedzielę 12 zł\, rodzina 30 zł
+LOCATION:Żory
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 30 zł. Muzeum z kącikami\,
+  w których dzieci grają\, malują i rozwiązują zagadki. Warunki: W s
+ obotę nieczynne. W święta sprawdź godziny przed wyjściem. Sprawdź 
+ u organizatora: https://muzeum.zory.pl/godziny-otwarcia/
+URL:https://muzeum.zory.pl/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Żorach – w niedzielę 12 zł\, rodzina 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

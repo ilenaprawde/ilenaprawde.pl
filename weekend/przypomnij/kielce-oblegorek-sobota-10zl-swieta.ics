@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kielce-oblegorek-sobota-10zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T080000
+DTEND;TZID=Europe/Warsaw:20270102T160000
+SUMMARY:Pałacyk Sienkiewicza w Oblęgorku – w sobotę 10 zł
+LOCATION:Kielce
+DESCRIPTION:10 zł za osobę. Muzeum w pałacyku pisarza Henryka Sienkiew
+ icza. Warunki: Ostatnie wejście godzinę przed zamknięciem. W niedziel
+ ę wystawa stała jest za darmo. Sprawdź u organizatora: https://mnki.p
+ l/pl/palacyk-henryka-sienkiewicza-w-oblegorku/cennik-ops
+URL:https://mnki.pl/pl/palacyk-henryka-sienkiewicza-w-oblegorku/cennik-op
+ s
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałacyk Sienkiewicza w Oblęgorku – w sobotę 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

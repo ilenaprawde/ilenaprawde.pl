@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rypin-muzeum-sobota-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T140000
+SUMMARY:Muzeum w Rypinie: w sobotę za darmo
+LOCATION:Rypin
+DESCRIPTION:0 zł wstęp wolny. Historia ziemi dobrzyńskiej\, od rycerzy
+  po czasy wojny. Warunki: W niedzielę nieczynne. Sprawdź u organizator
+ a: https://muzeum.rypin.eu/strona-563-godziny_otwarcia_cennik.html
+URL:https://muzeum.rypin.eu/strona-563-godziny_otwarcia_cennik.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Rypinie: w sobotę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

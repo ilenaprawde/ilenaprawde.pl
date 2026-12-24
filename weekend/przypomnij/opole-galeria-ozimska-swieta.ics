@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-galeria-ozimska-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T170000
+SUMMARY:Galeria przy Ozimskiej w Opolu – 8 zł w sobotę 2 stycznia
+LOCATION:Opole
+DESCRIPTION:8 zł za osobę · rodzina 2+2: 26 zł. Wystawy Muzeum Śląs
+ ka Opolskiego w osobnym budynku. Warunki: Ostatnie wejście 15 minut prz
+ ed zamknięciem. Sprawdź u organizatora: https://muzeum.opole.pl/zyczen
+ ia-swiateczne-godziny-otwarcia-w-okresie-swiat
+URL:https://muzeum.opole.pl/zyczenia-swiateczne-godziny-otwarcia-w-okresi
+ e-swiat
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Galeria przy Ozimskiej w Opolu – 8 zł w sobotę 2 stycznia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-hevelianum-dookola-swiata-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Wystawa „Dookoła świata” w Hevelianum – 20 zł
+LOCATION:Gdańsk
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 70 zł. Ponad 90 stanowisk\,
+  przy których dzieci same sprawdzają\, jak wygląda życie na różnyc
+ h kontynentach. Warunki: Zwiedzanie trwa godzinę. Bilet kupisz na stron
+ ie Hevelianum. Sprawdź u organizatora: https://hevelianum.pl/wydarzenia
+ /dookola-swiata-385/
+URL:https://hevelianum.pl/wydarzenia/dookola-swiata-385/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wystawa „Dookoła świata” w Hevelianum – 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:legnica-biblioteka-sztuczki-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T110000
+DTEND;TZID=Europe/Warsaw:20261229T123000
+SUMMARY:Legnica: zajęcia ze sztuką dla dzieci za darmo
+LOCATION:Legnica
+DESCRIPTION:0 zł wstęp wolny. „Sztuczki ze sztuką i nauką” w bibl
+ iotece\, w przerwie świątecznej. Warunki: Dla uczniów klas 1–3. Zap
+ isy pod numerem 76 722 60 01. Druga grupa o 16:30. Sprawdź u organizato
+ ra: https://biblioteka.legnica.eu/a\,286\,kalendarz-imprez
+URL:https://biblioteka.legnica.eu/a,286,kalendarz-imprez
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Legnica: zajęcia ze sztuką dla dzieci za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

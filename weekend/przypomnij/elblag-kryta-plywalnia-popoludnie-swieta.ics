@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:elblag-kryta-plywalnia-popoludnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T150000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:Kryta Pływalnia w Elblągu – godzina po południu za 17 zł
+LOCATION:Elbląg
+DESCRIPTION:17 zł za osobę · rodzina 2+2: 45\,50 zł. Miejski basen w 
+ Elblągu. Uczniowie\, studenci i seniorzy płacą 9 zł. Warunki: Do ka
+ żdego wejścia dostajesz 10 minut na przebranie. Do 27 grudnia oraz 31 
+ grudnia nieczynne. Sprawdź u organizatora: https://mosir.elblag.eu/obie
+ kt-sportowy/baseny/kryta-plywalnia/cennik/
+URL:https://mosir.elblag.eu/obiekt-sportowy/baseny/kryta-plywalnia/cennik
+ /
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kryta Pływalnia w Elblągu – godzina po południu za 17 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

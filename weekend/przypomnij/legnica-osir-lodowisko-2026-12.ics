@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:legnica-osir-lodowisko-2026-12@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T094500
+DTEND;TZID=Europe/Warsaw:20261226T200000
+SUMMARY:Legnica – sztuczne lodowisko OSiR – 15 zł
+LOCATION:Legnica
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 52 zł. Lodowisko OSiR w Par
+ ku Miejskim. Wejście na 45 minut za 15 zł\, dzieci płacą 11 zł. War
+ unki: wejście na 45 minut\; łyżwy 11 zł\; dzieci do 4 lat wstęp wol
+ ny Sprawdź u organizatora: https://portal.legnica.eu/aktualnosci/swiate
+ czno-noworoczne-godziny-otwarcia-obiektow-osir-legnica\,22934\,1\,6.html
+URL:https://portal.legnica.eu/aktualnosci/swiateczno-noworoczne-godziny-o
+ twarcia-obiektow-osir-legnica,22934,1,6.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Legnica – sztuczne lodowisko OSiR – 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

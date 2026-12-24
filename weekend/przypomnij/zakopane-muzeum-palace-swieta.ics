@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zakopane-muzeum-palace-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Muzeum Palace w Zakopanem – 20 zł\, rodzina 60 zł
+LOCATION:Zakopane
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 60 zł. Oddział Muzeum Tatr
+ zańskiego przy ul. Chałubińskiego 7. Cena za wystawę stałą. Warunk
+ i: W Nowy Rok i Trzech Króli nieczynne. Sprawdź u organizatora: https:
+ //muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+URL:https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Palace w Zakopanem – 20 zł\, rodzina 60 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

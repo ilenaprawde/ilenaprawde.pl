@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-etnograficzne-12-zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum Etnograficzne w Rzeszowie – 12 zł\, rodzina 42 zł
+LOCATION:Rzeszów
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 42 zł. Muzeum kultury ludow
+ ej przy Rynku 6 w centrum miasta. Warunki: We wtorek wystawy stałe są 
+ za darmo. W święta sprawdź godziny przed wyjściem. Sprawdź u organi
+ zatora: http://www.muzeumetnograficzne.rzeszow.pl/cennik/
+URL:http://www.muzeumetnograficzne.rzeszow.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Etnograficzne w Rzeszowie – 12 zł\, rodzina 42 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

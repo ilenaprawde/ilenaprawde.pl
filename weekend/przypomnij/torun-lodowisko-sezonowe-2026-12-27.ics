@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:torun-lodowisko-sezonowe-2026-12-27@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Lodowisko sezonowe MOSiR przy ul. Przy Skarpie
+LOCATION:Toruń
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 50 zł. Plenerowe lodowisko 
+ miejskie czynne do końca lutego\; rodzinny bilet godzinny taniej na oso
+ bę. Warunki: Bilet na godzinę\, łyżwy z wypożyczalni 15 zł. W świ
+ ęta sprawdź godziny przed wyjściem. Sprawdź u organizatora: https://
+ www.mosirtorun.pl/component/dpcalendar/event/2379.html?calid=16
+URL:https://www.mosirtorun.pl/component/dpcalendar/event/2379.html?calid=
+ 16
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko sezonowe MOSiR przy ul. Przy Skarpie
+END:VALARM
+END:VEVENT
+END:VCALENDAR

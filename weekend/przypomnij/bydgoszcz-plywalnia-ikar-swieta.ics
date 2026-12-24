@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bydgoszcz-plywalnia-ikar-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T200000
+SUMMARY:Pływalnia Ikar w Bydgoszczy – 15 zł za 60 minut
+LOCATION:Bydgoszcz
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 54 zł. Pływalnia przy ul. 
+ Golloba 7. Godziny na święta potwierdza strona pływalni. Warunki: Ost
+ atnie wejście półtorej godziny przed zamknięciem. Potrzebny czepek i
+  obcisły strój. Sprawdź u organizatora: https://plywalniebydgoszcz.pl
+ /ikar/bilety/
+URL:https://plywalniebydgoszcz.pl/ikar/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Ikar w Bydgoszczy – 15 zł za 60 minut
+END:VALARM
+END:VEVENT
+END:VCALENDAR

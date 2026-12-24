@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-radogoszcz-12zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum na Radogoszczu w Łodzi – bilet za 12 zł
+LOCATION:Łódź
+DESCRIPTION:12 zł za osobę. Miejsce pamięci w dawnym więzieniu z czas
+ ów wojny przy ul. Zgierskiej 147. Warunki: W święta sprawdź godziny 
+ przed wyjściem: 42 620 05 83. Sprawdź u organizatora: https://muzeumtr
+ adycji.pl/oddzial-martylologi-radogoszcz/
+URL:https://muzeumtradycji.pl/oddzial-martylologi-radogoszcz/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum na Radogoszczu w Łodzi – bilet za 12 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

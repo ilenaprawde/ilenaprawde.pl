@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:katowice-sylwester-z-dwojka-2026-12-31@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T180000
+DTEND;TZID=Europe/Warsaw:20261231T013000
+SUMMARY:Sylwester z Dwójką przed Spodkiem
+LOCATION:Katowice
+DESCRIPTION:0 zł wstęp wolny. Telewizyjny sylwester TVP2 na placu przed
+  Spodkiem – kilkudziesięciu artystów\, gwiazda zagraniczna Robbie Wi
+ lliams. Warunki: impreza masowa na placu Sławika i Antalla\; wejście o
+ d 18:00 Sprawdź u organizatora: https://pik.katowice.pl/sylwester-z-dwo
+ jka-na-slasku/
+URL:https://pik.katowice.pl/sylwester-z-dwojka-na-slasku/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sylwester z Dwójką przed Spodkiem
+END:VALARM
+END:VEVENT
+END:VCALENDAR

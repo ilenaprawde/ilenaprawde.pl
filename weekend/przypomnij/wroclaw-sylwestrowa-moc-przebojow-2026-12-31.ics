@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-sylwestrowa-moc-przebojow-2026-12-31@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T194500
+DTEND;TZID=Europe/Warsaw:20261231T214500
+SUMMARY:Sylwestrowa Moc Przebojów na Placu Wolności
+LOCATION:Wrocław
+DESCRIPTION:0 zł wstęp wolny. Telewizyjny sylwester Polsatu z gwiazdami
+  polskiej estrady na Placu Wolności. Warunki: plenerowy koncert Polsatu
+  na Placu Wolności Sprawdź u organizatora: https://www.wroclaw.pl/go/w
+ ydarzenia/rozrywka/1420445-sylwestrowa-moc-przebojow
+URL:https://www.wroclaw.pl/go/wydarzenia/rozrywka/1420445-sylwestrowa-moc
+ -przebojow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sylwestrowa Moc Przebojów na Placu Wolności
+END:VALARM
+END:VEVENT
+END:VCALENDAR

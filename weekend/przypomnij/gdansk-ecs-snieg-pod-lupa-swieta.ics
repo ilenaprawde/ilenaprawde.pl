@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-ecs-snieg-pod-lupa-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T110000
+DTEND;TZID=Europe/Warsaw:20270102T130000
+SUMMARY:ECS w Gdańsku: warsztaty dla małych dzieci – 15 zł
+LOCATION:Gdańsk
+DESCRIPTION:15 zł za osobę. Zajęcia „Śnieg pod lupą” o przyrodzi
+ e zimą. Opiekun wchodzi za darmo. Warunki: Dla dzieci 4–6 lat z opiek
+ unem. Bilet kup wcześniej na stronie ECS. Sprawdź u organizatora: http
+ s://ecs.gda.pl/
+URL:https://ecs.gda.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:ECS w Gdańsku: warsztaty dla małych dzieci – 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

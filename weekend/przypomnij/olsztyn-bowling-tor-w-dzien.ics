@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olsztyn-bowling-tor-w-dzien@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T120000
+DTEND;TZID=Europe/Warsaw:20261228T160000
+SUMMARY:Kręgle w dzień: tor na godzinę taniej
+LOCATION:Olsztyn
+DESCRIPTION:85 zł za tor na godzinę\, do 6 osób zamiast 125 zł. Ekipa
+  do sześciu osób na jednym torze. W dzień\, od poniedziałku do czwar
+ tku\, godzina kosztuje mniej niż wieczorem. Warunki: obuwie 3 zł od pa
+ ry\; rezerwacja telefoniczna od 12:00 Sprawdź u organizatora: http://ww
+ w.bowling.olsztyn.pl/mobile/cennik
+URL:http://www.bowling.olsztyn.pl/mobile/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kręgle w dzień: tor na godzinę taniej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

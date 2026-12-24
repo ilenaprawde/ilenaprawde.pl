@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mkbowling-gdansk-tani-poniedzialek@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T120000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:MK Bowling Gdańsk: Tani Poniedziałek na kręglach
+LOCATION:Gdańsk
+DESCRIPTION:59 zł za tor na godzinę\, do 6 osób zamiast 89 zł. Tor do
+  kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześc
+ iu osób na jednym torze. Warunki: obowiązkowe wypożyczenie obuwia 4 z
+ ł za parę (osobno)\; tylko klienci indywidualni\; promocje się nie ł
+ ączą\; 28.12 i 4.01 to nie dni przed świętem – promocja obowiązuj
+ e Sprawdź u organizatora: https://www.mkbowling.pl/gdansk/cennik/
+URL:https://www.mkbowling.pl/gdansk/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:MK Bowling Gdańsk: Tani Poniedziałek na kręglach
+END:VALARM
+END:VEVENT
+END:VCALENDAR

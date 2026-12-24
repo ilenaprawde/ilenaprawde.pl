@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bialystok-sylwester-miejski-2026-12-31@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T213000
+DTEND;TZID=Europe/Warsaw:20261231T233000
+SUMMARY:Sylwester Miejski – potańcówka pod gwiazdami na Rynku Kościu
+ szki
+LOCATION:Białystok
+DESCRIPTION:0 zł wstęp wolny. Miejski sylwester z zespołem The Fellows
+  i DJ EsDwa na Rynku Kościuszki. Bez fajerwerków. Warunki: plenerowa z
+ abawa na Rynku Kościuszki\, bez fajerwerków Sprawdź u organizatora: h
+ ttps://bok.bialystok.pl/wydarzenie/sylwester-miejski-2026-potancowka-pod
+ -gwiazdami-na-rynku/
+URL:https://bok.bialystok.pl/wydarzenie/sylwester-miejski-2026-potancowka
+ -pod-gwiazdami-na-rynku/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sylwester Miejski – potańcówka pod gwiazdami na Rynku Ko
+ ściuszki
+END:VALARM
+END:VEVENT
+END:VCALENDAR

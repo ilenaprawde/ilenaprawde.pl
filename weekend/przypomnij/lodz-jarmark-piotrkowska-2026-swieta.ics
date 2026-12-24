@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-jarmark-piotrkowska-2026-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T120000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Jarmark Świąteczny na Piotrkowskiej
+LOCATION:Łódź
+DESCRIPTION:0 zł wstęp wolny. Jarmark na Piotrkowskiej z karuzelami\, r
+ eniferami i bezpłatnymi warsztatami dla dzieci w Chacie Mikołaja. Waru
+ nki: karuzele i warsztaty w Chacie Mikołaja\; godziny w dni świąteczn
+ e (26.12\, 1.01\, 6.01) sprawdź u organizatora Sprawdź u organizatora:
+  https://lcw.lodz.pl/wydarzenia/swieta-na-piotrkowskiej-2026/
+URL:https://lcw.lodz.pl/wydarzenia/swieta-na-piotrkowskiej-2026/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Jarmark Świąteczny na Piotrkowskiej
+END:VALARM
+END:VEVENT
+END:VCALENDAR

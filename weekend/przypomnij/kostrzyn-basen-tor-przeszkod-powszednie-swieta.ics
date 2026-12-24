@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kostrzyn-basen-tor-przeszkod-powszednie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Kostrzyn: basen z torem przeszkód – 16 zł w tygodniu
+LOCATION:Kostrzyn nad Odrą
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 54 zł. Dmuchany tor na wodz
+ ie bez dopłaty – dla dzieci i odważnych rodziców. Warunki: Tor prze
+ szkód w cenie biletu. Godziny i ewentualne zamknięcia sprawdź przed w
+ yjściem. Sprawdź u organizatora: https://basenkostrzyn.pl/
+URL:https://basenkostrzyn.pl/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Kostrzyn: basen z torem przeszkód – 16 zł w tygodniu
+END:VALARM
+END:VEVENT
+END:VCALENDAR

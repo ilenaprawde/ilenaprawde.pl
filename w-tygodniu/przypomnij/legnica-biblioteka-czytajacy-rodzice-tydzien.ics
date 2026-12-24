@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:legnica-biblioteka-czytajacy-rodzice-tydzien@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270112T123000
+DTEND;TZID=Europe/Warsaw:20270112T143000
+SUMMARY:Legnica: czytanie i zabawy dla przedszkolaków za darmo
+LOCATION:Legnica
+DESCRIPTION:0 zł wstęp wolny. Głośne czytanie i zabawy na Magicznym D
+ ywanie w filii nr 1 biblioteki. Warunki: Dla rodziców z dziećmi w wiek
+ u przedszkolnym. Zapisy pod numerem 76 722 60 01. Sprawdź u organizator
+ a: https://biblioteka.legnica.eu/a\,286\,kalendarz-imprez
+URL:https://biblioteka.legnica.eu/a,286,kalendarz-imprez
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Legnica: czytanie i zabawy dla przedszkolaków za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

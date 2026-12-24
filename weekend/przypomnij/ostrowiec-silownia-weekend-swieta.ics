@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostrowiec-silownia-weekend-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T080000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Siłownia przy pływalni w Ostrowcu – 12 zł bez limitu czasu
+LOCATION:Ostrowiec Świętokrzyski
+DESCRIPTION:12 zł za osobę. Jeden trening na siłowni\, zostajesz tak d
+ ługo\, jak chcesz. Warunki: Ul. Mickiewicza 32. W święta sprawdź god
+ ziny przed wyjściem. Sprawdź u organizatora: https://mosir.ostrowiec.p
+ l/cennik/rehabilitacja-i-odnowa-biologiczna
+URL:https://mosir.ostrowiec.pl/cennik/rehabilitacja-i-odnowa-biologiczna
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Siłownia przy pływalni w Ostrowcu – 12 zł bez limitu cza
+ su
+END:VALARM
+END:VEVENT
+END:VCALENDAR

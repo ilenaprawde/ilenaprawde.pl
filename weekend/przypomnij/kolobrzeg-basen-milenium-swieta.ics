@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kolobrzeg-basen-milenium-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T063000
+DTEND;TZID=Europe/Warsaw:20261226T220000
+SUMMARY:Basen Milenium w Kołobrzegu – 20 zł za godzinę\, rodzina 55 
+ zł
+LOCATION:Kołobrzeg
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 55 zł. Basen po remoncie\, 
+ czynny w drugi dzień świąt\, w sylwestra i Nowy Rok. Warunki: Sauna p
+ arowa jest nieczynna do 27 grudnia. Dzieci do 4 lat wchodzą za darmo. S
+ prawdź u organizatora: https://sport.kolobrzeg.pl/strona-3369-cennik.ht
+ ml
+URL:https://sport.kolobrzeg.pl/strona-3369-cennik.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Milenium w Kołobrzegu – 20 zł za godzinę\, rodzina
+  55 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:konin-oskard-wystawa-sztaluga-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T140000
+DTEND;TZID=Europe/Warsaw:20261227T200000
+SUMMARY:Konin: wystawa w Oskardzie za darmo
+LOCATION:Konin
+DESCRIPTION:0 zł wstęp wolny. 85 prac 36 twórców\, między innymi obr
+ azy i rysunki. Można wejść po drodze do kina Oskard. Warunki: Dom Kul
+ tury Oskard\, Aleje 1 Maja 7a. Przed wyjściem możesz zadzwonić: 63 27
+ 4 66 01. Sprawdź u organizatora: https://www.ckis.konin.pl/48-przegladu
+ -tworczosci-plastycznej-o-zlota-sztaluge/
+URL:https://www.ckis.konin.pl/48-przegladu-tworczosci-plastycznej-o-zlota
+ -sztaluge/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Konin: wystawa w Oskardzie za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

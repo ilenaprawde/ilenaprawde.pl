@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-muzeum-armii-poznan-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum Armii Poznań – bilet 10 zł
+LOCATION:Poznań
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 32 zł. Oddział Wielkopolsk
+ iego Muzeum Niepodległości o żołnierzach Armii Poznań. Warunki: W 
+ święta sprawdź godziny przed wyjściem. Sprawdź u organizatora: http
+ s://www.wmn.poznan.pl/ceny-biletow/
+URL:https://www.wmn.poznan.pl/ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Armii Poznań – bilet 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

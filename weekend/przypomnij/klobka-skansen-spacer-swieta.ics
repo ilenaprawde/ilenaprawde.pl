@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:klobka-skansen-spacer-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Skansen w Kłóbce – spacer po świętach za 10 zł
+LOCATION:Kłóbka
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 34 zł. Dawna kujawska wieś
+ \, młyn i park dworski niedaleko Włocławka. Warunki: Cena za spacer p
+ o terenie bez wnętrz. Z przewodnikiem i wnętrzami 18 albo 25 zł. Spra
+ wdź u organizatora: https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wiz
+ yte/bilety-do-muzeow
+URL:https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wizyte/bilety-do-muze
+ ow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Skansen w Kłóbce – spacer po świętach za 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

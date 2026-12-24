@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zakopane-galeria-kobiercow-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Galeria Kobierców w Zakopanem – 5 zł\, rodzina 14 zł
+LOCATION:Zakopane
+DESCRIPTION:5 zł za osobę · rodzina 2+2: 14 zł. Kobierce z kolekcji K
+ ulczyckich przy Drodze na Koziniec 8. Warunki: W Nowy Rok i Trzech Król
+ i nieczynne. Sprawdź u organizatora: https://muzeumtatrzanskie.pl/zwied
+ zanie/godziny-otwarcia/
+URL:https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Galeria Kobierców w Zakopanem – 5 zł\, rodzina 14 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

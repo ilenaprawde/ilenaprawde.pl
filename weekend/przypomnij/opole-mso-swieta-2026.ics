@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-mso-swieta-2026@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T093000
+DTEND;TZID=Europe/Warsaw:20261229T170000
+SUMMARY:Muzeum Śląska Opolskiego otwarte między świętami – bilet 1
+ 5 zł
+LOCATION:Opole
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Muzeum w centrum Opo
+ la\, otwarte między świętami i w pierwszy weekend stycznia. Wystawy s
+ tałe i czasowe za 15 zł\, ulgowy 10 zł. Warunki: 24–28.12 oraz 4–
+ 6.01 muzeum nieczynne\; 3.01 Galeria MŚO zamknięta\; zwiedzanie do 15 
+ minut przed zamknięciem Sprawdź u organizatora: https://muzeum.opole.p
+ l/zyczenia-swiateczne-godziny-otwarcia-w-okresie-swiat
+URL:https://muzeum.opole.pl/zyczenia-swiateczne-godziny-otwarcia-w-okresi
+ e-swiat
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Śląska Opolskiego otwarte między świętami – bil
+ et 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

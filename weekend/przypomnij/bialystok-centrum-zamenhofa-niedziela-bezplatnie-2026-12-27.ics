@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bialystok-centrum-zamenhofa-niedziela-bezplatnie-2026-12-27@ilenapraw
+ de.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Centrum Zamenhofa w Białymstoku – w niedzielę wystawy za darm
+ o
+LOCATION:Białystok
+DESCRIPTION:0 zł wstęp wolny. W niedzielę wystawa o Białymstoku z cza
+ sów młodego Zamenhofa i wystawy czasowe bez biletu. Warunki: bezpłatn
+ e zwiedzanie indywidualne – nie dotyczy grup zorganizowanych z przewod
+ nikiem Sprawdź u organizatora: https://centrumzamenhofa.pl/p\,95\,bilet
+ y
+URL:https://centrumzamenhofa.pl/p,95,bilety
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Centrum Zamenhofa w Białymstoku – w niedzielę wystawy za 
+ darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

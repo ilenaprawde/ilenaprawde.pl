@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:crazycarts-lublin-vivo-tani-wtorek@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T110000
+DTEND;TZID=Europe/Warsaw:20261229T210000
+SUMMARY:Crazy Carts Vivo!: Tani Wtorek – 10 min jazdy za 25 zł
+LOCATION:Lublin
+DESCRIPTION:25 zł za osobę zamiast 34\,99 zł. Gokarty elektryczne do d
+ riftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej. Waru
+ nki: tylko z rezerwacją online (najpóźniej 3 godziny wcześniej\, prz
+ edpłata)\; dzieci od 4 lat\, jeśli sięgają stopą pedałów\; kierow
+ ca do 90 kg Sprawdź u organizatora: https://crazycarts.pl/pl/lokalizacj
+ e/lublin-vivo
+URL:https://crazycarts.pl/pl/lokalizacje/lublin-vivo
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Crazy Carts Vivo!: Tani Wtorek – 10 min jazdy za 25 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

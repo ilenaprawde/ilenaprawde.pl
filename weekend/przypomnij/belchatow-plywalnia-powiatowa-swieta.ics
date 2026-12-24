@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:belchatow-plywalnia-powiatowa-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Basen w Bełchatowie – 19 zł za 45 minut
+LOCATION:Bełchatów
+DESCRIPTION:19 zł za osobę. Basen 25 metrów z ciepłą wodą\, ok. 29 
+ stopni. W te dni wszystkie wejścia są dla zwykłych klientów. Warunki
+ : Cena za 45 minut\, dzieci i młodzież z legitymacją 12 zł. Godziny 
+ wejść: 502 057 563. Godziny i ewentualne zamknięcia sprawdź przed wy
+ jściem. Sprawdź u organizatora: https://www.pcs-belchatow.pl/cennik/
+URL:https://www.pcs-belchatow.pl/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Basen w Bełchatowie – 19 zł za 45 minut
+END:VALARM
+END:VEVENT
+END:VCALENDAR

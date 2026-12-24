@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zakopane-muzeum-makuszynskiego-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T170000
+SUMMARY:Muzeum Makuszyńskiego – 15 zł\, rodzina 44 zł
+LOCATION:Zakopane
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 44 zł. Muzeum pisarza Korne
+ la Makuszyńskiego przy ul. Tetmajera 15. Cena za wystawę stałą. Waru
+ nki: W Nowy Rok i Trzech Króli nieczynne. Sprawdź u organizatora: http
+ s://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+URL:https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Makuszyńskiego – 15 zł\, rodzina 44 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

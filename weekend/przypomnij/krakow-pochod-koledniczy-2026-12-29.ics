@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-pochod-koledniczy-2026-12-29@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T143000
+DTEND;TZID=Europe/Warsaw:20261229T180000
+SUMMARY:Pochód kolędniczy z Rydlówki na Rynek – za darmo
+LOCATION:Kraków
+DESCRIPTION:0 zł wstęp wolny. Turoń\, koza\, kapele i wspólne śpiewa
+ nie kolęd. Koniec na dziedzińcu Pałacu Krzysztofory. Warunki: Zbiórk
+ a o 14:30 przed Rydlówką\, ul. Tetmajera 28. Przy złej pogodzie plan 
+ może się zmienić. Sprawdź u organizatora: https://muzeumkrakowa.pl/k
+ alendarium/pochod-koledniczy
+URL:https://muzeumkrakowa.pl/kalendarium/pochod-koledniczy
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pochód kolędniczy z Rydlówki na Rynek – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

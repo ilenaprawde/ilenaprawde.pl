@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:pinkbowling-ruda-sroda-bilard@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T160000
+DTEND;TZID=Europe/Warsaw:20261230T220000
+SUMMARY:Pink Bowling Ruda Śląska: bilard w środę\, druga godzina grat
+ is
+LOCATION:Ruda Śląska
+DESCRIPTION:30 zł za 2 godziny przy stole po 16:00 zamiast 60 zł. Bilar
+ d w Ruda Śląska Plaza. W środę płacisz za godzinę\, a grasz dwie. 
+ Warunki: kup minimum 1 godzinę – druga gratis\; promocja w środy do 
+ 22:00\; nie dotyczy grup zorganizowanych Sprawdź u organizatora: https:
+ //pinkbowling.pl/ruda/
+URL:https://pinkbowling.pl/ruda/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pink Bowling Ruda Śląska: bilard w środę\, druga godzina 
+ gratis
+END:VALARM
+END:VEVENT
+END:VCALENDAR

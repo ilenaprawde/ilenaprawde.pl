@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-wilanow-park-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Park w Wilanowie – 15 zł\, rodzina 32 zł
+LOCATION:Warszawa
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 32 zł. Spacer po królewski
+ ch ogrodach. Na sam dziedziniec pałacu wchodzi się za darmo. Warunki: 
+ Do 31 stycznia pałac jest zamknięty. Wejście do 15:30. Przy silnym wi
+ etrze park jest zamykany. Sprawdź u organizatora: https://wilanow-palac
+ .pl/bilety
+URL:https://wilanow-palac.pl/bilety
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Park w Wilanowie – 15 zł\, rodzina 32 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

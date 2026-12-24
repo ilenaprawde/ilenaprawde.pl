@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:grudziadz-muzeum-handlu-wislanego-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum Handlu Wiślanego w Grudziądzu – 12 zł
+LOCATION:Grudziądz
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 48 zł. Muzeum przy ul. Spic
+ hrzowej pokazuje\, jak kiedyś handlowano na Wiśle. Warunki: 26 grudnia
+ \, 31 grudnia\, 1 i 6 stycznia muzeum nieczynne. Sprawdź u organizatora
+ : https://muzeum.grudziadz.pl/strona-3038-cennik_muzeum_handlu_wislanego
+ .html
+URL:https://muzeum.grudziadz.pl/strona-3038-cennik_muzeum_handlu_wislaneg
+ o.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Handlu Wiślanego w Grudziądzu – 12 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

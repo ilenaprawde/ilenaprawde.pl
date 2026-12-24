@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:radom-muzeum-malczewskiego-sobota-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T110000
+DTEND;TZID=Europe/Warsaw:20270102T170000
+SUMMARY:Muzeum Malczewskiego w Radomiu – w sobotę za darmo
+LOCATION:Radom
+DESCRIPTION:0 zł wstęp wolny. Wystawy stałe w muzeum przy Rynku 11. Wa
+ runki: Za darmo tylko wystawy stałe i zwiedzanie indywidualne. Ostatnie
+  wejście godzinę przed zamknięciem. Sprawdź u organizatora: https://
+ www.muzeum.edu.pl/pl/radom/godziny-otwarcia\,13.htm
+URL:https://www.muzeum.edu.pl/pl/radom/godziny-otwarcia,13.htm
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Malczewskiego w Radomiu – w sobotę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

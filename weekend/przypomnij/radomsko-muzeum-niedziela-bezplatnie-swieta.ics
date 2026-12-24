@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:radomsko-muzeum-niedziela-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T120000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum w Radomsku – w niedzielę za darmo
+LOCATION:Radomsko
+DESCRIPTION:0 zł wstęp wolny. Historia miasta i wsi\, pradzieje oraz wy
+ stawa o życiu w PRL. Warunki: W święta sprawdź godziny przed wyjści
+ em: 44 683 56 51. Sprawdź u organizatora: https://muzeum.radomsko.pl/ce
+ nnik/
+URL:https://muzeum.radomsko.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Radomsku – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

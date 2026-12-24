@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:myslowice-muzeum-niedziela-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T093000
+DTEND;TZID=Europe/Warsaw:20270103T153000
+SUMMARY:Muzeum Miasta Mysłowice – w niedzielę za darmo
+LOCATION:Mysłowice
+DESCRIPTION:0 zł wstęp wolny. Historia miasta i dawne śląskie wnętrz
+ a: kuchnia\, sypialnia i salon. Warunki: Od 24 do 27 grudnia nieczynne. 
+ Sprawdź u organizatora: https://nowastrona.muzeummyslowic.pl/o-muzeum/g
+ odziny-otwarcia-i-ceny-biletow/
+URL:https://nowastrona.muzeummyslowic.pl/o-muzeum/godziny-otwarcia-i-ceny
+ -biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Miasta Mysłowice – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

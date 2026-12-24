@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:jurgow-zagroda-soltysow-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Zagroda Sołtysów w Jurgowie – 12 zł\, rodzina 36 zł
+LOCATION:Jurgów
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 36 zł. Dawna wiejska zagrod
+ a\, filia Muzeum Tatrzańskiego. Warunki: W Nowy Rok i Trzech Króli nie
+ czynne. Sprawdź u organizatora: https://muzeumtatrzanskie.pl/zwiedzanie
+ /godziny-otwarcia/
+URL:https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zagroda Sołtysów w Jurgowie – 12 zł\, rodzina 36 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

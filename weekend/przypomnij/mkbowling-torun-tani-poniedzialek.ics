@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mkbowling-torun-tani-poniedzialek@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T120000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:MK Bowling Toruń: Tani Poniedziałek na kręglach
+LOCATION:Toruń
+DESCRIPTION:69 zł za tor na godzinę (dla 4 osób\; na torze do 6) zamia
+ st 89 zł. Tor do kręgli na godzinę w poniedziałek taniej niż zwykle
+ . Ekipa do sześciu osób na jednym torze. Warunki: obowiązkowe wypoży
+ czenie obuwia 4 zł za parę (osobno)\; tylko klienci indywidualni\; pro
+ mocje się nie łączą\; 28.12 i 4.01 to nie dni przed świętem – pr
+ omocja obowiązuje Sprawdź u organizatora: https://www.mkbowling.pl/tor
+ un/cennik/
+URL:https://www.mkbowling.pl/torun/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:MK Bowling Toruń: Tani Poniedziałek na kręglach
+END:VALARM
+END:VEVENT
+END:VCALENDAR

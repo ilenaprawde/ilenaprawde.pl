@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-hangar-leonardo-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T190000
+SUMMARY:Machiny Leonarda da Vinci – rodzina 95 zł
+LOCATION:Kraków
+DESCRIPTION:95 zł rodzina 2+2 zamiast 120 zł. Wystawa „Machiny Leonar
+ do da Vinci” w Hangarze Czyżyny\, os. 2 Pułku Lotniczego 26a. Warunk
+ i: Kasa czynna do 18:30. Przed wyjściem sprawdź na stronie dni zamkni
+ ęte. Sprawdź u organizatora: https://www.mit.krakow.pl/godziny-otwarci
+ a-i-ceny-biletow-w-hangarze/
+URL:https://www.mit.krakow.pl/godziny-otwarcia-i-ceny-biletow-w-hangarze/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Machiny Leonarda da Vinci – rodzina 95 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

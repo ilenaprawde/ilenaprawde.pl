@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:siedlce-teznia-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T214500
+SUMMARY:Tężnia solankowa w Siedlcach – 14 zł\, rodzina 48 zł
+LOCATION:Siedlce
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 48 zł. Pobyt w pomieszczeni
+ u z solankowym powietrzem w Parku Wodnym. Kapcie są w cenie. Warunki: S
+ eanse o pełnej godzinie\, ostatni o 21:00. W święta sprawdź godziny 
+ przed wyjściem. Sprawdź u organizatora: https://arm.siedlce.pl/tiny_fi
+ les/cenniki/Park%20Wodny%20Siedlce%20-%20cennik%20-%20t%C4%99%C5%BCnia%2
+ 0solankowa.pdf
+URL:https://arm.siedlce.pl/tiny_files/cenniki/Park%20Wodny%20Siedlce%20-%
+ 20cennik%20-%20t%C4%99%C5%BCnia%20solankowa.pdf
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Tężnia solankowa w Siedlcach – 14 zł\, rodzina 48 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

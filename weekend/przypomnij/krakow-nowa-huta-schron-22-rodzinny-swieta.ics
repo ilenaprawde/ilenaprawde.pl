@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-nowa-huta-schron-22-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Schrony w Nowej Hucie – rodzina 44 zł
+LOCATION:Kraków
+DESCRIPTION:44 zł rodzina 2+2. Wystawa o schronach z czasów zimnej wojn
+ y w prawdziwym schronie na os. Szkolnym 22. Warunki: Dorosły bez rodzin
+ y płaci 22 zł. Ostatnie wejście pół godziny przed zamknięciem. Spr
+ awdź u organizatora: https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-b
+ iletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Schrony w Nowej Hucie – rodzina 44 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

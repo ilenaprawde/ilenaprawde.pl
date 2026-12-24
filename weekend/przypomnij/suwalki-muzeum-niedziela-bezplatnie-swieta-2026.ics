@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:suwalki-muzeum-niedziela-bezplatnie-swieta-2026@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Muzeum w Suwałkach – w niedzielę za darmo
+LOCATION:Suwałki
+DESCRIPTION:0 zł wstęp wolny. Obrazy Alfreda Wierusza-Kowalskiego i his
+ toria Suwalszczyzny. W niedzielę bez biletu. Warunki: Za darmo wystawa 
+ stała. Godziny świąteczne potwierdź: 87 566 57 50. Sprawdź u organi
+ zatora: https://muzeum.suwalki.pl/bilety-do-muzeum-okregowego-w-suwalkac
+ h/
+URL:https://muzeum.suwalki.pl/bilety-do-muzeum-okregowego-w-suwalkach/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Suwałkach – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

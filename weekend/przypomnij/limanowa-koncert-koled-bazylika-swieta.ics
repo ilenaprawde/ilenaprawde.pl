@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:limanowa-koncert-koled-bazylika-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T173000
+DTEND;TZID=Europe/Warsaw:20261227T193000
+SUMMARY:Limanowa: koncert kolęd w bazylice – wstęp wolny
+LOCATION:Limanowa
+DESCRIPTION:0 zł wstęp wolny. Kolędy i pastorałki w wykonaniu solist
+ ów\, muzyków i dzieci ze szkół muzycznych. Warunki: Bazylika Matki B
+ oskiej Bolesnej. Sprawdź u organizatora: https://miastolimanowa.pl/2026
+ /12/w-blasku-betlejemskiej-nocy-zaproszenie-na-koncert-koled-i-pastorale
+ k-w-limanowskiej-bazylice/
+URL:https://miastolimanowa.pl/2026/12/w-blasku-betlejemskiej-nocy-zaprosz
+ enie-na-koncert-koled-i-pastoralek-w-limanowskiej-bazylice/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Limanowa: koncert kolęd w bazylice – wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

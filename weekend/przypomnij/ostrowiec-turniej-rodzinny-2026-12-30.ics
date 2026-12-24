@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostrowiec-turniej-rodzinny-2026-12-30@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T090000
+DTEND;TZID=Europe/Warsaw:20261230T110000
+SUMMARY:Rodzinny turniej ping-ponga w Ostrowcu – udział za darmo
+LOCATION:Ostrowiec Świętokrzyski
+DESCRIPTION:0 zł wstęp wolny. Turniej dla uczniów oraz par: dziecko z 
+ rodzicem\, babcią lub dziadkiem. Warunki: Zgłoś się do 29 grudnia do
+  14:00 albo w dniu zawodów\, pół godziny przed startem. Weź własną
+  rakietkę. Sprawdź u organizatora: https://mosir.ostrowiec.pl/glowna/i
+ mprezy/imprezy-rekreacyjne/2890-swiateczno-noworoczne-turnieje-tenisa-st
+ olowego
+URL:https://mosir.ostrowiec.pl/glowna/imprezy/imprezy-rekreacyjne/2890-sw
+ iateczno-noworoczne-turnieje-tenisa-stolowego
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Rodzinny turniej ping-ponga w Ostrowcu – udział za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

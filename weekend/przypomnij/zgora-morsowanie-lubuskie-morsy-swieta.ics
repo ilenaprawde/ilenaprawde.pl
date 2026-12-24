@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zgora-morsowanie-lubuskie-morsy-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T083000
+DTEND;TZID=Europe/Warsaw:20261227T103000
+SUMMARY:Morsowanie z Lubuskimi Morsami na Dzikiej Ochli – za darmo
+LOCATION:Zielona Góra
+DESCRIPTION:0 zł wstęp wolny. Niedzielny poranek w zimnej wodzie\, raze
+ m z grupą. Warunki: Aktualne terminy sprawdź na Facebooku grupy. Spraw
+ dź u organizatora: https://www.zielona-gora.pl/events/morsowanie-z-lubu
+ skimi-morsami/
+URL:https://www.zielona-gora.pl/events/morsowanie-z-lubuskimi-morsami/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Morsowanie z Lubuskimi Morsami na Dzikiej Ochli – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

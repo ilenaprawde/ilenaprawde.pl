@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:konin-wieza-cisnien-wystawa-2026-12-29@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T110000
+DTEND;TZID=Europe/Warsaw:20261229T190000
+SUMMARY:Konin: zdjęcia gór w Wieży Ciśnień za 10 zł
+LOCATION:Konin
+DESCRIPTION:10 zł za osobę. 24 fotografie Tatr we mgle i chmurach\, aut
+ or Tadeusz Topolski. Warunki: To ostatni dzień wystawy. Sprawdź u orga
+ nizatora: https://www.ckis.konin.pl/wystawa-tadeusza-topolskiego-nie-tyl
+ ko-orla/
+URL:https://www.ckis.konin.pl/wystawa-tadeusza-topolskiego-nie-tylko-orla
+ /
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Konin: zdjęcia gór w Wieży Ciśnień za 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

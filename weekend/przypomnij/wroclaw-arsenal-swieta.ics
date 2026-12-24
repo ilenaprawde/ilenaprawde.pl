@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-arsenal-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Arsenał Miejski we Wrocławiu – wystawy stałe za darmo
+LOCATION:Wrocław
+DESCRIPTION:0 zł wstęp wolny. Dawna broń\, mundury i znaleziska archeo
+ logiczne w dawnym arsenale. Warunki: Za darmo tylko wystawy stałe\, cza
+ sowe są płatne. Sprawdź u organizatora: https://muzeum.miejskie.wrocl
+ aw.pl/exhibition/godziny-otwarcia-muzeum-w-okresie-swiateczno-noworoczny
+ m/
+URL:https://muzeum.miejskie.wroclaw.pl/exhibition/godziny-otwarcia-muzeum
+ -w-okresie-swiateczno-noworocznym/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Arsenał Miejski we Wrocławiu – wystawy stałe za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

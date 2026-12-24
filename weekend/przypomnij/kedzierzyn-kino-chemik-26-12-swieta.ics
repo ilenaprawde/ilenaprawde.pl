@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kedzierzyn-kino-chemik-26-12-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T133000
+DTEND;TZID=Europe/Warsaw:20261226T153000
+SUMMARY:Kino Chemik w Kędzierzynie-Koźlu w święta – film za 18 zł
+LOCATION:Kędzierzyn-Koźle
+DESCRIPTION:18 zł za osobę. W drugi dzień świąt: „Jumanji: Wielka 
+ ucieczka” o 13:30 i 15:45. Warunki: Pokazy przedpremierowe i specjalne
+  mogą mieć inną cenę. Kolejne seanse do wieczora – zobacz repertua
+ r. Sprawdź u organizatora: https://kino.mok.com.pl/repertuar
+URL:https://kino.mok.com.pl/repertuar
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino Chemik w Kędzierzynie-Koźlu w święta – film za 18 
+ zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

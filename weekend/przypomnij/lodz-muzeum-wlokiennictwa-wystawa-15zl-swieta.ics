@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-muzeum-wlokiennictwa-wystawa-15zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T110000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Muzeum Włókiennictwa w Łodzi – wystawa czasowa za 15 zł
+LOCATION:Łódź
+DESCRIPTION:15 zł za osobę. Muzeum w dawnej fabryce. Do każdego biletu
+  na wystawę zobaczysz też działające maszyny. Warunki: Cena za jedn
+ ą wystawę czasową. W cenie też kotłownia i sala maszyn w ruchu. Bil
+ et kup najpóźniej 30 minut przed zamknięciem. Sprawdź u organizatora
+ : https://cmwl.pl/public/informacje/godziny-otwarcia
+URL:https://cmwl.pl/public/informacje/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Włókiennictwa w Łodzi – wystawa czasowa za 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

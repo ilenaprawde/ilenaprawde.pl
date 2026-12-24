@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostrowiec-tenis-stolowy-dni-otwarte-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T090000
+DTEND;TZID=Europe/Warsaw:20261228T140000
+SUMMARY:Ping-pong w hali KSZO w Ostrowcu – otwarte treningi za darmo
+LOCATION:Ostrowiec Świętokrzyski
+DESCRIPTION:0 zł wstęp wolny. Dwa dni otwartych treningów dla dzieci i
+  dorosłych. Warunki: Weź własną rakietkę\, piłeczki i strój. Hala
+  przy ul. Świętokrzyskiej 11. Sprawdź u organizatora: https://mosir.o
+ strowiec.pl/glowna/imprezy/imprezy-rekreacyjne/2890-swiateczno-noworoczn
+ e-turnieje-tenisa-stolowego
+URL:https://mosir.ostrowiec.pl/glowna/imprezy/imprezy-rekreacyjne/2890-sw
+ iateczno-noworoczne-turnieje-tenisa-stolowego
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Ping-pong w hali KSZO w Ostrowcu – otwarte treningi za darm
+ o
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:parczew-basen-jelonek-2027-01@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T080000
+DTEND;TZID=Europe/Warsaw:20270102T220000
+SUMMARY:Basen Jelonek w Parczewie – 20 zł za godzinę
+LOCATION:Parczew
+DESCRIPTION:20 zł za osobę. Basen z jacuzzi i sauną w cenie biletu\, p
+ rzy ul. Polnej 34. Warunki: Po 60 minutach dopłata 0\,35 zł za minutę
+  (ulgowy 0\,25 zł). Dzieci do 3 lat za darmo. Sprawdź u organizatora: 
+ https://www.parczew.com/index.php/dla-mieszkancow/sport/basen/cennik
+URL:https://www.parczew.com/index.php/dla-mieszkancow/sport/basen/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Jelonek w Parczewie – 20 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

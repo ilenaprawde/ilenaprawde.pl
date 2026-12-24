@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-proba-koncertu-koled-2026-12-28-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T190000
+DTEND;TZID=Europe/Warsaw:20261228T210000
+SUMMARY:Kolędy z orkiestrą dętą w Gorzowie – próba koncertu za 20 
+ zł
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:20 zł za osobę. Gorzowska Orkiestra Dęta ćwiczy kolędy i
+  świąteczne przeboje przed publicznością. Warunki: To otwarta próba
+ \, dzień przed koncertem. Bilety w MCK\, ul. Hawelańska 6a\, albo w in
+ ternecie. Sprawdź u organizatora: https://mckgorzow.pl/event/proba-konc
+ ertu-koled-gorzowskiej-orkiestry-detej-w-rytmie-swiatecznych-melodii/
+URL:https://mckgorzow.pl/event/proba-koncertu-koled-gorzowskiej-orkiestry
+ -detej-w-rytmie-swiatecznych-melodii/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kolędy z orkiestrą dętą w Gorzowie – próba koncertu za
+  20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-taniec-irlandzki-styczen-tydzien@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270112T170000
+DTEND;TZID=Europe/Warsaw:20270112T190000
+SUMMARY:Taniec irlandzki w Gdańsku – w styczniu zajęcia za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Zajęcia dla początkujących w Domu Kult
+ ury Młyniec\, ul. Pilotów 3. Doświadczenie niepotrzebne. Warunki: Zap
+ isz się przez Messenger albo e-mail. Weź strój sportowy\, buty na zmi
+ anę i wodę. Sprawdź u organizatora: https://www.gdansk.pl/wydarzenia/
+ Darmowe-warsztaty-tanca-irlandzkiego\,w\,44097
+URL:https://www.gdansk.pl/wydarzenia/Darmowe-warsztaty-tanca-irlandzkiego
+ ,w,44097
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Taniec irlandzki w Gdańsku – w styczniu zajęcia za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:koszalin-muzeum-niedziela-darmo-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum w Koszalinie – w niedzielę za darmo
+LOCATION:Koszalin
+DESCRIPTION:0 zł wstęp wolny. Wystawy stałe przy ul. Młyńskiej bez b
+ iletu\, zaraz po świętach. Warunki: Za darmo wystawy stałe\, czasowe 
+ są płatne. Sprawdź u organizatora: https://muzeumwkoszalinie.pl/dla-z
+ wiedzajacych/godziny-otwarcia/
+URL:https://muzeumwkoszalinie.pl/dla-zwiedzajacych/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Koszalinie – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

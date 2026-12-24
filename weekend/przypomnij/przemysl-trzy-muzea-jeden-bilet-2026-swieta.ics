@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:przemysl-trzy-muzea-jeden-bilet-2026-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T110000
+DTEND;TZID=Europe/Warsaw:20261227T150000
+SUMMARY:Trzy muzea w Przemyślu na jeden bilet – taniej dla rodziny
+LOCATION:Przemyśl
+DESCRIPTION:120 zł rodzina 2+2 zamiast 198 zł. Muzeum Narodowe\, Muzeum
+  Historii Miasta oraz Muzeum Dzwonów i Fajek na jednym bilecie. Warunki
+ : Dorosły płaci 40 zł za trzy muzea\, dziecko 20 zł. Od 1 stycznia d
+ rożej. Ostatnie wejście 45 minut przed zamknięciem. Sprawdź u organi
+ zatora: https://mnzp.pl/godziny-otwarcia-i-oplaty
+URL:https://mnzp.pl/godziny-otwarcia-i-oplaty
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Trzy muzea w Przemyślu na jeden bilet – taniej dla rodziny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

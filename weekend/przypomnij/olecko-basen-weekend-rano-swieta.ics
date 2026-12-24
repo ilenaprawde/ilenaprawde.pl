@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olecko-basen-weekend-rano-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T070000
+DTEND;TZID=Europe/Warsaw:20261227T120000
+SUMMARY:Olecko: basen w weekend do 12:00 – 13 zł
+LOCATION:Olecko
+DESCRIPTION:13 zł za osobę. Poranne pływanie w weekend. Do 3 stycznia 
+ na wodzie jest tor przeszkód. Warunki: Po 12:00 bilet kosztuje 16 zł. 
+ Sprawdź u organizatora: https://mosir.olecko.pl/cennik-plywalnia-i-spa/
+URL:https://mosir.olecko.pl/cennik-plywalnia-i-spa/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Olecko: basen w weekend do 12:00 – 13 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

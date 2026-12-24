@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sosnowiec-palac-schoena-weekend-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T190000
+SUMMARY:Pałac Schoena w Sosnowcu – 20 zł\, rodzina 50 zł
+LOCATION:Sosnowiec
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 50 zł. Pałac Ernsta Schoen
+ a z wystawami przy ul. Chemicznej 12. Warunki: Od 24 do 28 grudnia oraz 
+ 1 i 6 stycznia nieczynne. Sprawdź u organizatora: https://www.muzeum.or
+ g.pl/godziny-otwarcia/
+URL:https://www.muzeum.org.pl/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałac Schoena w Sosnowcu – 20 zł\, rodzina 50 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

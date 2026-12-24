@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mkbowling-poznan-tani-poniedzialek@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T170000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:MK Bowling Poznań: Tani Poniedziałek na kręglach
+LOCATION:Poznań
+DESCRIPTION:79 zł za tor na godzinę po 17:00\, do 6 osób zamiast 129 z
+ ł. Tor do kręgli na godzinę w poniedziałek wieczorem taniej niż zwy
+ kle. Ekipa do sześciu osób na jednym torze. Warunki: obowiązkowe wypo
+ życzenie obuwia 5 zł za parę (osobno)\; tylko klienci indywidualni\; 
+ promocje się nie łączą\; 28.12 i 4.01 to nie dni przed świętem –
+  promocja obowiązuje Sprawdź u organizatora: https://www.mkbowling.pl/
+ poznan/cennik/
+URL:https://www.mkbowling.pl/poznan/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:MK Bowling Poznań: Tani Poniedziałek na kręglach
+END:VALARM
+END:VEVENT
+END:VCALENDAR

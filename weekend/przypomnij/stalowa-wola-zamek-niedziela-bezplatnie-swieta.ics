@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:stalowa-wola-zamek-niedziela-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T140000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Stalowa Wola: Zamek Lubomirskich w niedzielę za darmo
+LOCATION:Stalowa Wola
+DESCRIPTION:0 zł wstęp wolny. Historia dawnego miasteczka Rozwadów w z
+ amku książąt. Warunki: Wystawa stała w Rozwadowie\, ul. Sandomierska
+  1. Sprawdź u organizatora: https://muzeum.stalowawola.pl/godziny-otwar
+ cia-muzeum-w-okresie-swiateczno-noworocznym/
+URL:https://muzeum.stalowawola.pl/godziny-otwarcia-muzeum-w-okresie-swiat
+ eczno-noworocznym/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Stalowa Wola: Zamek Lubomirskich w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

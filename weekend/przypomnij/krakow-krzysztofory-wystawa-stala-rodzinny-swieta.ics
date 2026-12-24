@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-krzysztofory-wystawa-stala-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T180000
+SUMMARY:Pałac Krzysztofory: historia Krakowa – rodzina 68 zł
+LOCATION:Kraków
+DESCRIPTION:68 zł rodzina 2+2 zamiast 126 zł. Wystawa o historii miasta
+  w pałacu przy Rynku Głównym. Warunki: Bilet na wystawę stałą\, sz
+ opki krakowskie są płatne osobno. Ostatnie wejście o 17:00\, w sylwes
+ tra wcześniej. Sprawdź u organizatora: https://muzeumkrakowa.pl/godzin
+ y-otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałac Krzysztofory: historia Krakowa – rodzina 68 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

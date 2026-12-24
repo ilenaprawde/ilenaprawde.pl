@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nowa-sol-lodowisko-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T091500
+DTEND;TZID=Europe/Warsaw:20261227T220000
+SUMMARY:Nowa Sól: lodowisko bez limitu czasu – 18 zł
+LOCATION:Nowa Sól
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 60 zł. Bilet i łyżwy bez 
+ limitu czasu\, więc można jeździć całe popołudnie. Warunki: Dzieci
+  do 6 lat bez opłat. Łyżwy 10 zł bez limitu czasu. Sprawdź u organi
+ zatora: https://nowasol.pl/aktualnosci/informacje/zbliza-sie-zabawa-na-l
+ odzie/25-11-2026
+URL:https://nowasol.pl/aktualnosci/informacje/zbliza-sie-zabawa-na-lodzie
+ /25-11-2026
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Nowa Sól: lodowisko bez limitu czasu – 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

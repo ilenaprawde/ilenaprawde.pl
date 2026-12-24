@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-miejsce-projektow-zachety-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T120000
+DTEND;TZID=Europe/Warsaw:20261227T200000
+SUMMARY:Miejsce Projektów Zachęty – wystawy za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Mała galeria sztuki współczesnej przy 
+ ul. Gałczyńskiego 3\, obok Nowego Światu. Warunki: W święta sprawd
+ ź godziny przed wyjściem. Między wystawami galeria może być zamkni
+ ęta. Sprawdź u organizatora: https://zacheta.art.pl/pl/o-nas/miejsce-p
+ rojektow-zachety
+URL:https://zacheta.art.pl/pl/o-nas/miejsce-projektow-zachety
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Miejsce Projektów Zachęty – wystawy za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

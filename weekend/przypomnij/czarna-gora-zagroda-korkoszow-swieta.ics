@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czarna-gora-zagroda-korkoszow-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Zagroda Korkoszów w Czarnej Górze – 15 zł\, rodzina 44 zł
+LOCATION:Czarna Góra
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 44 zł. Dawna wiejska zagrod
+ a\, filia Muzeum Tatrzańskiego. Warunki: W Nowy Rok i Trzech Króli nie
+ czynne. Sprawdź u organizatora: https://muzeumtatrzanskie.pl/zwiedzanie
+ /godziny-otwarcia/
+URL:https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zagroda Korkoszów w Czarnej Górze – 15 zł\, rodzina 44 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

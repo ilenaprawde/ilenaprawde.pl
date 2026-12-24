@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:augustow-lodowisko-swieta-2026@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T130000
+DTEND;TZID=Europe/Warsaw:20261227T200000
+SUMMARY:Lodowisko w Augustowie – 15 zł za wejście
+LOCATION:Augustów
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Miejska ślizgawka w
+  Augustowie\, czynna także między świętami. Warunki: Wejścia po 50 
+ minut. Bilet z łyżwami 20 zł (ulgowy 15 zł). 30 grudnia płatność 
+ tylko kartą. Sprawdź u organizatora: https://www.basenaugustow.pl/obie
+ kty/lodowisko/
+URL:https://www.basenaugustow.pl/obiekty/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Augustowie – 15 zł za wejście
+END:VALARM
+END:VEVENT
+END:VCALENDAR

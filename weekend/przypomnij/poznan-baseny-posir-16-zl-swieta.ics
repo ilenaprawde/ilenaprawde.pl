@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-baseny-posir-16-zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T140000
+DTEND;TZID=Europe/Warsaw:20261226T220000
+SUMMARY:Baseny POSiR w Poznaniu – świąteczna cena 16 zł
+LOCATION:Poznań
+DESCRIPTION:16 zł za osobę. Pięć miejskich basenów w jednej niskiej 
+ cenie. Dobry sposób na ruch po świętach. Warunki: 26 grudnia tylko Wi
+ nogrady\, Grunwald i Chwiałka. 31 grudnia do 14:00\, Atlantis zamknięt
+ y. Sprawdź u organizatora: https://www.posir.poznan.pl/aktualnosci/swia
+ teczna-promocja-plywanie-za-16-zl
+URL:https://www.posir.poznan.pl/aktualnosci/swiateczna-promocja-plywanie-
+ za-16-zl
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Baseny POSiR w Poznaniu – świąteczna cena 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

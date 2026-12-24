@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bodzentyn-zagroda-wtorek-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T170000
+SUMMARY:Bodzentyn: Zagroda Czernikiewiczów we wtorek za darmo
+LOCATION:Bodzentyn
+DESCRIPTION:0 zł wstęp wolny. Drewniana zagroda chłopska u stóp Łyso
+ gór\, pokazuje życie dawnej wsi. Warunki: W poniedziałek nieczynne. S
+ prawdź u organizatora: https://mwk.com.pl/zwiedzanie/godziny-otwarcia/
+URL:https://mwk.com.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Bodzentyn: Zagroda Czernikiewiczów we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

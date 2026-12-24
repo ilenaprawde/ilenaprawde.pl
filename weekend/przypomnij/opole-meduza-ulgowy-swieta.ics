@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-meduza-ulgowy-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T160000
+DTEND;TZID=Europe/Warsaw:20261226T180000
+SUMMARY:Kino Meduza w Opolu – 20 zł dla uczniów\, studentów i senior
+ ów
+LOCATION:Opole
+DESCRIPTION:20 zł za osobę. Komedia „Witajcie w Laponii” o święta
+ ch w śniegu\, codziennie o 16:00. Warunki: Cena z legitymacją: dzieci\
+ , uczniowie\, studenci\, emeryci i seniorzy. Sprawdź u organizatora: ht
+ tps://www.opole.pl/dla-mieszkanca/wydarzenia/2026-12-27
+URL:https://www.opole.pl/dla-mieszkanca/wydarzenia/2026-12-27
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino Meduza w Opolu – 20 zł dla uczniów\, studentów i se
+ niorów
+END:VALARM
+END:VEVENT
+END:VCALENDAR

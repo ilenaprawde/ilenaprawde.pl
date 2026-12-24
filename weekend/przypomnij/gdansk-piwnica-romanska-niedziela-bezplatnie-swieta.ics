@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-piwnica-romanska-niedziela-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Piwnica Romańska w Gdańsku – w niedzielę za darmo
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Średniowieczna piwnica w środku Gdańsk
+ a. W inne dni bilet kosztuje 10 zł. Warunki: Wejścia co pół godziny\
+ , najwyżej 10 osób naraz. W święta sprawdź godziny przed wyjściem.
+  Sprawdź u organizatora: https://archeologia.pl/bilety/
+URL:https://archeologia.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Piwnica Romańska w Gdańsku – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

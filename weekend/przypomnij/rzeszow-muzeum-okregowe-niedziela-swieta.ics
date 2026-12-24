@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-muzeum-okregowe-niedziela-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum Okręgowe w Rzeszowie – 15 zł
+LOCATION:Rzeszów
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 54 zł. Galeria malarstwa i 
+ zbiory w dawnym klasztorze przy ul. 3 Maja. Warunki: Zmiany godzin w św
+ ięta muzeum podaje na stronie głównej. Sprawdź u organizatora: https
+ ://www.muzeum.rzeszow.pl/pl/godziny-otwarcia-i-ceny-biletow/
+URL:https://www.muzeum.rzeszow.pl/pl/godziny-otwarcia-i-ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Okręgowe w Rzeszowie – 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

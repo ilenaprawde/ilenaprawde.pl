@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bydgoszcz-plywalnia-perla-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T140000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:Pływalnia Perła w Bydgoszczy – 17 zł za 60 minut
+LOCATION:Bydgoszcz
+DESCRIPTION:17 zł za osobę. Pływalnia przy ul. Grzymały-Siedleckiego 
+ 11. Po południu działa cały basen i sauna. Godziny na święta potwie
+ rdza strona pływalni. Warunki: Sauna jest w cenie biletu. Po 60 minutac
+ h dopłata za każdą minutę. Potrzebny czepek. Sprawdź u organizatora
+ : https://plywalniebydgoszcz.pl/perla/bilety/
+URL:https://plywalniebydgoszcz.pl/perla/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Perła w Bydgoszczy – 17 zł za 60 minut
+END:VALARM
+END:VEVENT
+END:VCALENDAR

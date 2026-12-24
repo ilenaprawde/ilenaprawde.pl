@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:belchatow-lodowisko-powiatowe-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Lodowisko w Bełchatowie – 13 zł\, rodzina 46 zł
+LOCATION:Bełchatów
+DESCRIPTION:13 zł za osobę · rodzina 2+2: 46 zł. Lodowisko pod dachem
+  namiotu\, czynne także w drugi dzień świąt i w Nowy Rok. Warunki: 
+ Łyżwy wypożyczysz za 10 zł. 26 grudnia i 1 stycznia pierwsze wejści
+ e o 13:30. O godziny w inne dni zapytaj: 504 480 807. Godziny i ewentual
+ ne zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora: https:
+ //www.pcs-belchatow.pl/cennik/
+URL:https://www.pcs-belchatow.pl/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Bełchatowie – 13 zł\, rodzina 46 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

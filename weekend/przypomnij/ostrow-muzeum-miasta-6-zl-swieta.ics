@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostrow-muzeum-miasta-6-zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T081500
+DTEND;TZID=Europe/Warsaw:20261229T153000
+SUMMARY:Muzeum Miasta Ostrowa – 6 zł\, rodzina 20 zł
+LOCATION:Ostrów Wielkopolski
+DESCRIPTION:6 zł za osobę · rodzina 2+2: 20 zł. Miejskie muzeum przy 
+ ul. Wolności 2a. Dorosły płaci 6 zł. Warunki: Ostatnie wejście pó
+ ł godziny przed zamknięciem. W okresie świąt sprawdź godziny\, tel.
+  62 592 80 52. Sprawdź u organizatora: https://www.mmow.pl/ceny-biletow
+ /
+URL:https://www.mmow.pl/ceny-biletow/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Miasta Ostrowa – 6 zł\, rodzina 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

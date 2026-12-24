@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostroleka-muzeum-kurpiowskie-niedziela-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum Kurpiowskie w Ostrołęce – w niedzielę za darmo
+LOCATION:Ostrołęka
+DESCRIPTION:0 zł wstęp wolny. Kurpiowskie stroje i wystawa ozdób sufit
+ owych. Warunki: Strona nie podaje osobnych godzin świątecznych – prz
+ ed wyjściem zadzwoń: 29 764 54 43. Sprawdź u organizatora: https://mu
+ zeum.ostroleka.pl/
+URL:https://muzeum.ostroleka.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Kurpiowskie w Ostrołęce – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

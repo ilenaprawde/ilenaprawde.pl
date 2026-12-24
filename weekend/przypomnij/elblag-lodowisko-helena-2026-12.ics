@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:elblag-lodowisko-helena-2026-12@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T132000
+DTEND;TZID=Europe/Warsaw:20261226T180000
+SUMMARY:Elbląg – Lodowisko Helena – ślizgawka 15 zł
+LOCATION:Elbląg
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 52 zł. Kryte lodowisko MOSi
+ R. Ślizgawka 50 minut za 15 zł\, dzieci i młodzież 11 zł. Warunki: 
+ Ślizgawki o 13:20\, 14:30\, 16:00 i 17:10\, w sylwestra o 11:00 i 12:10
+ . Łyżwy 13 zł osobno. Sprawdź u organizatora: https://mosir.elblag.e
+ u/obiekt-sportowy/lodowisko/cennik/
+URL:https://mosir.elblag.eu/obiekt-sportowy/lodowisko/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Elbląg – Lodowisko Helena – ślizgawka 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

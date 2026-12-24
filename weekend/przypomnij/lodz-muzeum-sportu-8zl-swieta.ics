@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-muzeum-sportu-8zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T160000
+SUMMARY:Muzeum Sportu w Łodzi – bilet za 8 zł
+LOCATION:Łódź
+DESCRIPTION:8 zł za osobę · rodzina 2+2: 26 zł. Pamiątki łódzkich 
+ sportowców i stanowiska do sprawdzenia się w sporcie. Można też zagr
+ ać w szachy. Warunki: Wejdź najpóźniej 45 minut przed zamknięciem. 
+ W święta sprawdź godziny przed wyjściem. Sprawdź u organizatora: ht
+ tps://muzeum-lodz.pl/en/museum-of-sports-and-tourism-plan-your-visit/
+URL:https://muzeum-lodz.pl/en/museum-of-sports-and-tourism-plan-your-visi
+ t/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Sportu w Łodzi – bilet za 8 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

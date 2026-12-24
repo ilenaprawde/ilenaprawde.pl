@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-muzeum-podgorza-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Muzeum Podgórza – rodzina 44 zł
+LOCATION:Kraków
+DESCRIPTION:44 zł rodzina 2+2. Historia Podgórza w budynku przy ul. Lim
+ anowskiego 51. Warunki: Dorosły bez rodziny płaci 22 zł. Ostatnie wej
+ ście pół godziny przed zamknięciem. Sprawdź u organizatora: https:/
+ /muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Podgórza – rodzina 44 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

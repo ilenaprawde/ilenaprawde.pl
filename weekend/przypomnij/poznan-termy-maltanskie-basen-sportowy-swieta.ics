@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-termy-maltanskie-basen-sportowy-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T140000
+DTEND;TZID=Europe/Warsaw:20261226T230000
+SUMMARY:Termy Maltańskie: basen sportowy – 20 zł za godzinę
+LOCATION:Poznań
+DESCRIPTION:20 zł za osobę. Pływanie na dużych basenach nad Maltą\, 
+ także w Nowy Rok po południu. Warunki: Cena dotyczy tylko basenów spo
+ rtowych. W Wigilię\, 25 i 31 grudnia zamknięte. Sprawdź u organizator
+ a: https://termymaltanskie.com.pl/cenniki/
+URL:https://termymaltanskie.com.pl/cenniki/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Termy Maltańskie: basen sportowy – 20 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-mck-gwiazdki-2026-12-29-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T150000
+DTEND;TZID=Europe/Warsaw:20261229T160000
+SUMMARY:Rodzinne warsztaty w Gorzowie: gwiazdki z klamerek za darmo
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:0 zł wstęp wolny. Dzieci i rodzice robią razem świecące 
+ gwiazdki z drewnianych klamerek. Warunki: Pracownia Kropka\, ul. Hawela
+ ńska 6a\, 1. piętro. Dla rodzin z dziećmi w wieku 5–8 lat. Sprawdź
+  u organizatora: https://mckgorzow.pl/event/gwiazdki-na-dobry-poczatek-w
+ arsztaty-familijne-dla-rodzin-z-dziecmi-w-wieku-5-8-lat/
+URL:https://mckgorzow.pl/event/gwiazdki-na-dobry-poczatek-warsztaty-famil
+ ijne-dla-rodzin-z-dziecmi-w-wieku-5-8-lat/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Rodzinne warsztaty w Gorzowie: gwiazdki z klamerek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:airjump-ksawerow-figloraj-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T200000
+SUMMARY:Sala zabaw Figloraj w Ksawerowie – 10 zł za godzinę
+LOCATION:Ksawerów
+DESCRIPTION:10 zł za osobę. Sala zabaw obok parku trampolin\, niedaleko
+  Łodzi i Pabianic. Warunki: Trampoliny są płatne osobno\, skarpety an
+ typoślizgowe kosztują 10 zł. W święta sprawdź godziny przed wyjśc
+ iem. Sprawdź u organizatora: https://airjump.pl/park-trampolin-ksawerow
+ /oferta/sala-zabaw-figloraj/
+URL:https://airjump.pl/park-trampolin-ksawerow/oferta/sala-zabaw-figloraj
+ /
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sala zabaw Figloraj w Ksawerowie – 10 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

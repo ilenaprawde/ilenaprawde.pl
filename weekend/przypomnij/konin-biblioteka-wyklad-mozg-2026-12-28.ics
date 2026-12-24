@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:konin-biblioteka-wyklad-mozg-2026-12-28@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T130000
+DTEND;TZID=Europe/Warsaw:20261228T150000
+SUMMARY:Konin: wykład o mózgu seniora za darmo
+LOCATION:Konin
+DESCRIPTION:0 zł wstęp wolny. Jak z wiekiem zmienia się pamięć i sku
+ pienie oraz jak dbać o głowę. Dla każdego\, nie tylko seniorów. War
+ unki: Biblioteka przy ul. Dworcowej 13. Sprawdź u organizatora: https:/
+ /www.mbp.konin.pl/wydarzenia/wyklad-mozg-seniora-w-swietle-najnowszych-b
+ adan.html
+URL:https://www.mbp.konin.pl/wydarzenia/wyklad-mozg-seniora-w-swietle-naj
+ nowszych-badan.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Konin: wykład o mózgu seniora za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

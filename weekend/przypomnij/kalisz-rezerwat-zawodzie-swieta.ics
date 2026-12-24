@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kalisz-rezerwat-zawodzie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T110000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Rezerwat Archeologiczny w Kaliszu – rodzina 40 zł
+LOCATION:Kalisz
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 40 zł. Rekonstrukcje średn
+ iowiecznych budowli na terenie dawnego grodu. Otwarte także w drugi dzi
+ eń świąt i w sylwestra. Warunki: Ostatnie wejście pół godziny prze
+ d zamknięciem. W Nowy Rok nieczynne. Sprawdź u organizatora: https://w
+ ww.muzeumwkaliszu.pl/muzeum/oddzialy/rezerwat-archeologiczny-w-kaliszu-z
+ awodziu/zwiedzanie-rezerwatu-archeologicznego-kalisz-zawodzie/
+URL:https://www.muzeumwkaliszu.pl/muzeum/oddzialy/rezerwat-archeologiczny
+ -w-kaliszu-zawodziu/zwiedzanie-rezerwatu-archeologicznego-kalisz-zawodzi
+ e/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Rezerwat Archeologiczny w Kaliszu – rodzina 40 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

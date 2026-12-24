@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lubin-lodowisko-rcs-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T110000
+DTEND;TZID=Europe/Warsaw:20261226T203000
+SUMMARY:Lodowisko w Lubinie w święta – 20 zł
+LOCATION:Lubin
+DESCRIPTION:20 zł za osobę. Tor łyżwiarski pod gołym niebem. Uczniow
+ ie i emeryci płacą 16 zł. Warunki: Wejście na 45 minut o ustalonych 
+ godzinach. Łyżwy z wypożyczalni 15 zł. Sprawdź u organizatora: http
+ s://www.rcslubin.pl/obiekty/lodowisko-i-tor
+URL:https://www.rcslubin.pl/obiekty/lodowisko-i-tor
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Lubinie w święta – 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

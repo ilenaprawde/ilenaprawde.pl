@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sanok-skansen-poniedzialek-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T120000
+SUMMARY:Skansen w Sanoku: w poniedziałek za darmo
+LOCATION:Sanok
+DESCRIPTION:0 zł wstęp wolny. Jeden z największych skansenów w Polsce
+ : chaty\, cerkwie i galicyjski rynek. Warunki: Wystawy zimą nieczynne\,
+  zwiedzasz teren skansenu. Sprawdź u organizatora: https://skansen.mbls
+ anok.pl/a/strona.php?id=strona
+URL:https://skansen.mblsanok.pl/a/strona.php?id=strona
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Skansen w Sanoku: w poniedziałek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

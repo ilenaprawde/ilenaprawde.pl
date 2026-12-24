@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:stalowa-wola-lodowisko-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T130000
+DTEND;TZID=Europe/Warsaw:20261227T204500
+SUMMARY:Stalowa Wola: lodowisko miejskie – 17 zł
+LOCATION:Stalowa Wola
+DESCRIPTION:17 zł za osobę · rodzina 2+2: 58 zł. Lodowisko przy Podka
+ rpackim Centrum Piłki Nożnej z wypożyczalnią łyżew. Warunki: Wejś
+ cia o pełnych godzinach. Działa do +10 stopni. Sprawdź u organizatora
+ : https://sir.stalowa-wola.pl/lodowisko/
+URL:https://sir.stalowa-wola.pl/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Stalowa Wola: lodowisko miejskie – 17 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

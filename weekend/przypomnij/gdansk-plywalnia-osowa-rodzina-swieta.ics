@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-plywalnia-osowa-rodzina-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T070000
+DTEND;TZID=Europe/Warsaw:20261227T220000
+SUMMARY:Pływalnia Osowa w Gdańsku – godzina 20 zł\, rodzina 52 zł
+LOCATION:Gdańsk
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 52 zł. Miejski basen z cena
+ mi za godzinę między świętami. Dzieci do 4 lat wchodzą za darmo. Wa
+ runki: Dłuższy pobyt kosztuje 28–33 gr za minutę. Ostatnie wejście
+  o 21:00. W sylwestra i 6 stycznia nieczynne. Sprawdź u organizatora: h
+ ttps://plywalniegdansk.pl/plywalnia-osowa/cennik/
+URL:https://plywalniegdansk.pl/plywalnia-osowa/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Osowa w Gdańsku – godzina 20 zł\, rodzina 52 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

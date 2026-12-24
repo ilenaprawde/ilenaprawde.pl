@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-csk-akwarele-genesis-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T080000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Lublin: wystawa akwareli „Genesis” za darmo
+LOCATION:Lublin
+DESCRIPTION:0 zł wstęp wolny. Obrazy Krzysztofa Bartnika z prostych ksz
+ tałtów i kolorów\, malowane akwarelą. Warunki: Budynek jest czynny o
+ d 8:00 do 21:00. W święta sprawdź godziny przed wyjściem. Sprawdź u
+  organizatora: https://csklublin.pl/wystawy/krzysztof-bartnik-genesis-cs
+ k/
+URL:https://csklublin.pl/wystawy/krzysztof-bartnik-genesis-csk/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lublin: wystawa akwareli „Genesis” za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

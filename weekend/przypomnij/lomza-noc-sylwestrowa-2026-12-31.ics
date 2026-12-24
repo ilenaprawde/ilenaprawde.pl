@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lomza-noc-sylwestrowa-2026-12-31@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T220000
+DTEND;TZID=Europe/Warsaw:20261231T000000
+SUMMARY:Łomżyńska Noc Sylwestrowa na Starym Rynku – za darmo
+LOCATION:Łomża
+DESCRIPTION:0 zł wstęp wolny. Miejski sylwester z DJ-ami i wokalistką 
+ na Starym Rynku. Warunki: Zabawa pod gołym niebem\, do około 1:30 w no
+ cy. Sprawdź u organizatora: https://miastolomza.pl/powitajmy-wspolnie-n
+ owy-rok-w-sercu-miasta/
+URL:https://miastolomza.pl/powitajmy-wspolnie-nowy-rok-w-sercu-miasta/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Łomżyńska Noc Sylwestrowa na Starym Rynku – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

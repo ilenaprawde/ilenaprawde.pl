@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nowy-targ-grota-solna-10-zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T080000
+DTEND;TZID=Europe/Warsaw:20261227T200000
+SUMMARY:Grota solna w Nowym Targu – 10 zł\, rodzina 32 zł
+LOCATION:Nowy Targ
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 32 zł. Seans w grocie solne
+ j na Pływalni Miejskiej trwa 45 minut. Warunki: W święta sprawdź god
+ ziny przed wyjściem\, tel. 18 266 57 77. Sprawdź u organizatora: https
+ ://basen.nowytarg.pl/pl/cennik
+URL:https://basen.nowytarg.pl/pl/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Grota solna w Nowym Targu – 10 zł\, rodzina 32 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

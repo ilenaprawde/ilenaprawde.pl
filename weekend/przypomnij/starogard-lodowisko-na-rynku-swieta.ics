@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:starogard-lodowisko-na-rynku-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Lodowisko na rynku w Starogardzie Gdańskim – 12 zł
+LOCATION:Starogard Gdański
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 42 zł. Nowe lodowisko na Ry
+ nku Miejskim. Godzina jazdy\, dzieci i młodzież płacą 9 zł. Warunki
+ : Łyżwy 7 zł\, kask 2 zł osobno. Godziny i ewentualne zamknięcia sp
+ rawdź przed wyjściem. Sprawdź u organizatora: https://osir.com.pl/wp-
+ content/uploads/2026/12/cennik-greudzien-2026.pdf
+URL:https://osir.com.pl/wp-content/uploads/2026/12/cennik-greudzien-2026.
+ pdf
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko na rynku w Starogardzie Gdańskim – 12 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

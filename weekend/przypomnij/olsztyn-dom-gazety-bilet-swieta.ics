@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olsztyn-dom-gazety-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Dom Gazety Olsztyńskiej – 19 zł\, rodzina 58 zł
+LOCATION:Olsztyn
+DESCRIPTION:19 zł za osobę · rodzina 2+2: 58 zł. Muzeum na olsztyńsk
+ iej starówce. W środę 30 grudnia wystawy stałe są za darmo. Warunki
+ : Kasa zamyka się pół godziny wcześniej. 26 i 31 grudnia oraz 1 i 6 
+ stycznia nieczynne. Sprawdź u organizatora: https://gazeta.muzeum.olszt
+ yn.pl/1105\,Ceny-biletow-w-Domu-Gazety-Olsztynskiej.html
+URL:https://gazeta.muzeum.olsztyn.pl/1105,Ceny-biletow-w-Domu-Gazety-Olsz
+ tynskiej.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dom Gazety Olsztyńskiej – 19 zł\, rodzina 58 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

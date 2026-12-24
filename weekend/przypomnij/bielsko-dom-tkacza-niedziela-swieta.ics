@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bielsko-dom-tkacza-niedziela-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T100000
+DTEND;TZID=Europe/Warsaw:20270103T140000
+SUMMARY:Dom Tkacza w Bielsku-Białej – w niedzielę 3 stycznia za 18 z
+ ł
+LOCATION:Bielsko-Biała
+DESCRIPTION:18 zł za osobę. Oddział Muzeum Historycznego w Bielsku-Bia
+ łej. Warunki: W niedzielę otwarte tylko raz w miesiącu. Ostatnie wej
+ ście pół godziny przed zamknięciem. Sprawdź u organizatora: https:/
+ /muzeum.bielsko.pl/pl/godziny_otwarcia
+URL:https://muzeum.bielsko.pl/pl/godziny_otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dom Tkacza w Bielsku-Białej – w niedzielę 3 stycznia za 1
+ 8 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

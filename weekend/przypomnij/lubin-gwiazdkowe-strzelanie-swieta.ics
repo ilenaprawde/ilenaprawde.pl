@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lubin-gwiazdkowe-strzelanie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T110000
+DTEND;TZID=Europe/Warsaw:20261230T130000
+SUMMARY:Lubin: strzelanie sportowe dla dzieci i młodzieży za darmo
+LOCATION:Lubin
+DESCRIPTION:0 zł wstęp wolny. Zajęcia z broni pneumatycznej na strzeln
+ icy sportowej. Warunki: Niepełnoletni tylko pod opieką rodzica albo op
+ iekuna. Sprawdź u organizatora: https://www.rcslubin.pl/wydarzenie/gwia
+ zdkowe-strzelanie-z-broni-pneumatycznej
+URL:https://www.rcslubin.pl/wydarzenie/gwiazdkowe-strzelanie-z-broni-pneu
+ matycznej
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lubin: strzelanie sportowe dla dzieci i młodzieży za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

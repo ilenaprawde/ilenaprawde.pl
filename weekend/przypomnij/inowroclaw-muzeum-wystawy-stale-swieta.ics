@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:inowroclaw-muzeum-wystawy-stale-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum w Inowrocławiu – wystawy stałe za 10 zł
+LOCATION:Inowrocław
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 36 zł. Tani pomysł na godz
+ inę zwiedzania po spacerze w Inowrocławiu. Warunki: Cena dotyczy wysta
+ w stałych. W święta sprawdź godziny przed wyjściem. Sprawdź u orga
+ nizatora: https://www.muzeum-inowroclaw.pl/o-muzeum
+URL:https://www.muzeum-inowroclaw.pl/o-muzeum
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Inowrocławiu – wystawy stałe za 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ostrowiec-bilard-weekend-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Bilard w hali KSZO w Ostrowcu – w weekend godzina za 12 zł
+LOCATION:Ostrowiec Świętokrzyski
+DESCRIPTION:12 zł za osobę. Stół bilardowy na godzinę dla całej eki
+ py. Warunki: Cena za cały stół. Hala KSZO\, ul. Świętokrzyska 11. W
+  święta sprawdź godziny przed wyjściem. Sprawdź u organizatora: htt
+ ps://mosir.ostrowiec.pl/kalendarz/zajecia
+URL:https://mosir.ostrowiec.pl/kalendarz/zajecia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Bilard w hali KSZO w Ostrowcu – w weekend godzina za 12 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

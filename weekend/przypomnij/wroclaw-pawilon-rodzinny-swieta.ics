@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-pawilon-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Pawilon Czterech Kopuł – bilet rodzinny 10 zł od osoby
+LOCATION:Wrocław
+DESCRIPTION:40 zł rodzina 2+2 zamiast 70 zł. Kolekcja sztuki współcze
+ snej w pawilonie przy Hali Stulecia. Warunki: Cena za wystawę stałą. 
+ Kasa zamyka się pół godziny wcześniej. Sprawdź u organizatora: http
+ s://pawilonczterechkopul.pl/oddzialy/pawilon-czterech-kopul/informacje-p
+ raktyczne/
+URL:https://pawilonczterechkopul.pl/oddzialy/pawilon-czterech-kopul/infor
+ macje-praktyczne/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pawilon Czterech Kopuł – bilet rodzinny 10 zł od osoby
+END:VALARM
+END:VEVENT
+END:VCALENDAR

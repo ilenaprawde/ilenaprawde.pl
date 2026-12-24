@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lomza-lodowisko-bialy-orlik-swieta-2026@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T220000
+SUMMARY:Lodowisko Biały Orlik w Łomży – 17 zł za godzinę
+LOCATION:Łomża
+DESCRIPTION:17 zł za osobę. Miejskie lodowisko otwarte w drugi dzień 
+ świąt i w Trzech Króli. Warunki: Łyżwy osobno: bilet z łyżwami 25
+  zł (ulgowy 23 zł). Sprawdź u organizatora: https://mosir.lomza.pl/in
+ dex.php/aktualnosci/1582-funkcjonowanie-obiektow-mosir-lomza-w-okresie-s
+ wiat-bozego-narodzenia
+URL:https://mosir.lomza.pl/index.php/aktualnosci/1582-funkcjonowanie-obie
+ ktow-mosir-lomza-w-okresie-swiat-bozego-narodzenia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Biały Orlik w Łomży – 17 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:swinoujscie-koncert-choru-logos-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T170000
+DTEND;TZID=Europe/Warsaw:20270103T190000
+SUMMARY:Świnoujście: koncert „Nowe Horyzonty” – wstęp wolny
+LOCATION:Świnoujście
+DESCRIPTION:0 zł wstęp wolny. Miejski Chór Logos i dziecięcy chór Ma
+ łe Trillo na początek roku. Warunki: Sala teatralna MDK. Sprawdź u or
+ ganizatora: https://www.mdk.swinoujscie.pl/koncert-choru-logos
+URL:https://www.mdk.swinoujscie.pl/koncert-choru-logos
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Świnoujście: koncert „Nowe Horyzonty” – wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

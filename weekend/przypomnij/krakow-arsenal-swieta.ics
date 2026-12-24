@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-arsenal-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Arsenał Muzeum Narodowego – 18 zł\, rodzina 36 zł
+LOCATION:Kraków
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 36 zł. Oddział Muzeum Naro
+ dowego przy ul. Pijarskiej. Warunki: Dzieci poniżej 7 lat wchodzą za d
+ armo. 6 stycznia czynne 10:00–16:00. Sprawdź u organizatora: https://
+ mnk.pl/informacje-praktyczne/cenniki-i-bilety/
+URL:https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Arsenał Muzeum Narodowego – 18 zł\, rodzina 36 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

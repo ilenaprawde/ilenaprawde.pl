@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-zoo-bilet-zimowy-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T090000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Zoo w Poznaniu – rodzina 35 zł\, czynne też w święta
+LOCATION:Poznań
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 35 zł. Zoo jest otwarte cod
+ ziennie\, także w święta i w Nowy Rok. Zimą bilety są tańsze niż 
+ latem. Warunki: Dzieci do 3 lat za darmo. Zimą parking przy zoo jest be
+ zpłatny. Sprawdź u organizatora: https://zoo.poznan.pl/
+URL:https://zoo.poznan.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zoo w Poznaniu – rodzina 35 zł\, czynne też w święta
+END:VALARM
+END:VEVENT
+END:VCALENDAR

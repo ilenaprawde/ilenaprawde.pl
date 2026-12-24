@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-koledy-mali-gorzowiacy-2026-12-27-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T140000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:„Mali Gorzowiacy” śpiewają kolędy – koncert za darmo
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:0 zł wstęp wolny. Zespół Tańca Ludowego Mali Gorzowiacy:
+  kolędy i pastorałki. Warunki: Kościół Pierwszych Męczenników Pol
+ ski\, ul. Biskupa Wilhelma Pluty 7. Sprawdź u organizatora: https://mck
+ gorzow.pl/gorzow-blisko-swiat-2026/
+URL:https://mckgorzow.pl/gorzow-blisko-swiat-2026/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:„Mali Gorzowiacy” śpiewają kolędy – koncert za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-stara-synagoga-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T170000
+SUMMARY:Stara Synagoga na Kazimierzu – rodzina 44 zł
+LOCATION:Kraków
+DESCRIPTION:44 zł rodzina 2+2. Muzeum w zabytkowej synagodze przy ul. Sz
+ erokiej\, czynne także w drugi dzień świąt. Warunki: Dorosły bez ro
+ dziny płaci 22 zł. Ostatnie wejście pół godziny przed zamknięciem.
+  Sprawdź u organizatora: https://muzeumkrakowa.pl/godziny-otwarcia-i-ce
+ ny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Stara Synagoga na Kazimierzu – rodzina 44 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

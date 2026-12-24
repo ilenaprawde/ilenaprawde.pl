@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ilawa-sylwester-pasja-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T220000
+DTEND;TZID=Europe/Warsaw:20261231T000000
+SUMMARY:Iława: miejski sylwester przed kinem Pasja
+LOCATION:Iława
+DESCRIPTION:0 zł wstęp wolny. Powitanie Nowego Roku na parkingu przed K
+ inoteatrem Pasja. Warunki: Impreza na zewnątrz – ubierz się ciepło.
+  Sprawdź u organizatora: https://ick.miastoilawa.pl/wydarzenia/3006-syl
+ wester-20262027
+URL:https://ick.miastoilawa.pl/wydarzenia/3006-sylwester-20262027
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Iława: miejski sylwester przed kinem Pasja
+END:VALARM
+END:VEVENT
+END:VCALENDAR

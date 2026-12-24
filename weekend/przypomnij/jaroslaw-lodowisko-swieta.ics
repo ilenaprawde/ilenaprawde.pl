@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:jaroslaw-lodowisko-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T121500
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Jarosław: lodowisko za 10 zł
+LOCATION:Jarosław
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 40 zł. Półtorej godziny n
+ a lodzie za 10 zł – jedna z niższych cen w regionie. Warunki: Seanse
+  po 1\,5 godziny. Łyżwy 8 zł. Sprawdź u organizatora: https://www.mo
+ sir.jaroslaw.pl/obiekty/sztuczne-lodowisko
+URL:https://www.mosir.jaroslaw.pl/obiekty/sztuczne-lodowisko
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Jarosław: lodowisko za 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:augustow-garaz-druga-godzina-gratis-tydzien@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T160000
+DTEND;TZID=Europe/Warsaw:20261228T210000
+SUMMARY:Kręgielnia Garaż w Augustowie: druga godzina gry gratis
+LOCATION:Augustów
+DESCRIPTION:69 zł za 2 godziny gry na jednym torze\, do 6 osób zamiast 
+ 138 zł. Kręgle w Augustowie. Od poniedziałku do czwartku płacisz za 
+ godzinę\, a grasz dwie. Warunki: Rezerwujesz 2 godziny\, płacisz za je
+ dną. Grę trzeba zacząć między 16:00 a 21:00. Buty 2\,50 zł. Na tor
+ ze do 6 osób. Sprawdź u organizatora: https://kregielniagaraz.pl/
+URL:https://kregielniagaraz.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kręgielnia Garaż w Augustowie: druga godzina gry gratis
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-palac-poznanskich-sroda-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T130000
+DTEND;TZID=Europe/Warsaw:20261230T170000
+SUMMARY:Pałac Poznańskich w Łodzi – 30 grudnia za darmo
+LOCATION:Łódź
+DESCRIPTION:0 zł wstęp wolny. Pałac fabrykantów przy Manufakturze. To
+  ostatnia darmowa środa w tym roku. Warunki: Za darmo wystawy stałe\, 
+ czasowe są płatne. Wejdź najpóźniej 45 minut przed zamknięciem. Sp
+ rawdź u organizatora: https://muzeum-lodz.pl/aktualnosci/godziny-otwarc
+ ia-muzeum-miasta-lodzi-w-okresie-swiatecznym/
+URL:https://muzeum-lodz.pl/aktualnosci/godziny-otwarcia-muzeum-miasta-lod
+ zi-w-okresie-swiatecznym/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałac Poznańskich w Łodzi – 30 grudnia za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

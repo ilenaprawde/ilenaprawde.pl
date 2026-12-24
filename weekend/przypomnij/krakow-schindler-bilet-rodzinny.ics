@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-schindler-bilet-rodzinny@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T180000
+SUMMARY:Fabryka Schindlera z biletem rodzinnym
+LOCATION:Kraków
+DESCRIPTION:120 zł rodzina 2+2 zamiast 210 zł. Wystawa o Krakowie w cza
+ sie okupacji\, czynna także w drugi dzień świąt. Rodzina 2+2 płaci 
+ 120 zł zamiast 210 zł. Warunki: ostatnie wejście 1\,5 godziny przed z
+ amknięciem\; bilety imienne online – dokument tożsamości Sprawdź u
+  organizatora: https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+URL:https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Fabryka Schindlera z biletem rodzinnym
+END:VALARM
+END:VEVENT
+END:VCALENDAR

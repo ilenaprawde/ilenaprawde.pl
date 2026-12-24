@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wyszogrod-muzeum-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum w Wyszogrodzie – 10 zł\, rodzina 20 zł
+LOCATION:Wyszogród
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 20 zł. Muzeum o Wiśle i ok
+ olicach Wyszogrodu przy rynku. Warunki: W święta sprawdź godziny prze
+ d wyjściem. W czwartki wstęp jest wolny. Sprawdź u organizatora: http
+ s://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+URL:https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Wyszogrodzie – 10 zł\, rodzina 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:hajnowka-noc-sylwestrowa-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T210000
+DTEND;TZID=Europe/Warsaw:20261231T010000
+SUMMARY:Hajnówka: sylwester w amfiteatrze za darmo
+LOCATION:Hajnówka
+DESCRIPTION:0 zł wstęp wolny. Magda Niewińska\, Jorrgus i DJ Lukas na 
+ powitanie Nowego Roku. Warunki: Impreza na zewnątrz – ubierz się cie
+ pło. Sprawdź u organizatora: https://www.hdk.hajnowka.pl/index.php/zap
+ owiedzi
+URL:https://www.hdk.hajnowka.pl/index.php/zapowiedzi
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Hajnówka: sylwester w amfiteatrze za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

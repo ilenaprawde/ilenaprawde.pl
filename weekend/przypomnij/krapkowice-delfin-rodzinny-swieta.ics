@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krapkowice-delfin-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T140000
+SUMMARY:Pływalnia Delfin w Krapkowicach – bilet rodzinny 19 zł do 14:
+ 00
+LOCATION:Krapkowice
+DESCRIPTION:19 zł za osobę · rodzina 2+2: 64 zł. Pływalnia z sauną 
+ w cenie biletu. Warunki: Bilet rodzinny – rodzic z dzieckiem do 14 lat
+ . Ceny do 14:00\; po 14:00 rodzic 22 zł\, dziecko 19 zł. Sauna w cenie
+  biletu. Nieczynne 26 i 31 grudnia oraz 1 i 6 stycznia. Sprawdź u organ
+ izatora: http://delfin.krapkowice.pl/312/plywalnia-informacje-podstawowe
+ .html
+URL:http://delfin.krapkowice.pl/312/plywalnia-informacje-podstawowe.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Delfin w Krapkowicach – bilet rodzinny 19 zł do
+  14:00
+END:VALARM
+END:VEVENT
+END:VCALENDAR

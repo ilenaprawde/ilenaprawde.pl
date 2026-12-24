@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lopuszna-dwor-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Dwór w Łopusznej – 10 zł\, rodzina 30 zł
+LOCATION:Łopuszna
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 30 zł. Dawny dwór\, filia 
+ Muzeum Tatrzańskiego. Cena za wystawę czasową. Warunki: W Nowy Rok i 
+ Trzech Króli nieczynne. Sprawdź u organizatora: https://muzeumtatrzans
+ kie.pl/zwiedzanie/godziny-otwarcia/
+URL:https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dwór w Łopusznej – 10 zł\, rodzina 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-miejski-sylwester-2026-12-31@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T220000
+DTEND;TZID=Europe/Warsaw:20261231T000000
+SUMMARY:Miejski Sylwester w Brzeźnie i Jarze Wilanowskim
+LOCATION:Gdańsk
+DESCRIPTION:0 zł wstęp wolny. Dwie plenerowe zabawy: klubowa przy molo 
+ w Brzeźnie i z hitami w Jarze Wilanowskim. Bez fajerwerków. Warunki: d
+ wie imprezy: przy molo w Brzeźnie (KOMODO\, Miss Juliet) i w Jarze Wila
+ nowskim (Lanberry)\; bez fajerwerków Sprawdź u organizatora: https://w
+ ww.gdansk.pl/wiadomosci/Miejski-Sylwester-2026-gdansk-brzezno-jar-wilano
+ wski-zabawa-sylwestrowa-gwiazdy\,a\,323884
+URL:https://www.gdansk.pl/wiadomosci/Miejski-Sylwester-2026-gdansk-brzezn
+ o-jar-wilanowski-zabawa-sylwestrowa-gwiazdy,a,323884
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Miejski Sylwester w Brzeźnie i Jarze Wilanowskim
+END:VALARM
+END:VEVENT
+END:VCALENDAR

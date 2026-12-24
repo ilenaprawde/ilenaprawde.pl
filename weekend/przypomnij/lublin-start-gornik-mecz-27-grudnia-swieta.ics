@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-start-gornik-mecz-27-grudnia-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T173000
+DTEND;TZID=Europe/Warsaw:20261227T193000
+SUMMARY:Lublin: mecz koszykówki dla rodziny za 70 zł
+LOCATION:Lublin
+DESCRIPTION:70 zł rodzina 2+2 zamiast 120 zł. PGE Start gra z Górnikie
+ m Wałbrzych w Hali Globus. Jeden bilet dla rodziców i od jednego do tr
+ ojga dzieci. Warunki: Bilet rodzinny kupisz tylko na miejscu\, nie przez
+  internet. Sprawdź u organizatora: https://mosir.lublin.pl/wydarzenia/p
+ ge-start-lublin-vs-wks-slask-wroclaw/
+URL:https://mosir.lublin.pl/wydarzenia/pge-start-lublin-vs-wks-slask-wroc
+ law/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lublin: mecz koszykówki dla rodziny za 70 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

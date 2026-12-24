@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-floating-arena-basen-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Basen Floating Arena w Szczecinie – 20 zł za godzinę
+LOCATION:Szczecin
+DESCRIPTION:20 zł za osobę. Duży\, 50-metrowy basen sportowy. Uczniowi
+ e\, studenci i osoby po 65. roku życia płacą 14 zł. Warunki: Od 24 d
+ o 26 grudnia nieczynne. Przed wyjściem sprawdź w grafiku\, czy są wol
+ ne tory. Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Spra
+ wdź u organizatora: https://mps90.mosrir.szczecin.pl/floating-arena-szc
+ zecin/
+URL:https://mps90.mosrir.szczecin.pl/floating-arena-szczecin/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Basen Floating Arena w Szczecinie – 20 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

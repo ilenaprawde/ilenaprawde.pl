@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tarnow-basen-moscice-niedziela-rodzina-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Basen w Mościcach: w niedzielę rodzina 44 zł
+LOCATION:Tarnów
+DESCRIPTION:44 zł rodzina 2+2 zamiast 100 zł. Kryta pływalnia w Miejsk
+ im Domu Sportu przy ul. Traugutta 5a. Warunki: Tylko w niedziele. Rodzin
+ a z jednym dzieckiem płaci 34 zł. Godziny sprawdź przed wyjściem\, t
+ el. 14 622 07 10. Godziny i ewentualne zamknięcia sprawdź przed wyjśc
+ iem. Sprawdź u organizatora: https://www.tosir.com.pl/cenniki-obiektow/
+ cennik-plywalnia-kryta-mds/
+URL:https://www.tosir.com.pl/cenniki-obiektow/cennik-plywalnia-kryta-mds/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Basen w Mościcach: w niedzielę rodzina 44 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

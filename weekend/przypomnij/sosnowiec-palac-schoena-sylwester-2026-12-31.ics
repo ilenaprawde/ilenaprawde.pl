@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sosnowiec-palac-schoena-sylwester-2026-12-31@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T100000
+DTEND;TZID=Europe/Warsaw:20261231T120000
+SUMMARY:Pałac Schoena w Sosnowcu – w sylwestra rano za darmo
+LOCATION:Sosnowiec
+DESCRIPTION:0 zł wstęp wolny. Pałac Ernsta Schoena z wystawami przy ul
+ . Chemicznej 12. Warunki: Tylko dwie godziny\, do 12:00. Nie dotyczy wys
+ taw specjalnych. Sprawdź u organizatora: https://www.muzeum.org.pl/godz
+ iny-otwarcia-muzeum-swieta-2026/
+URL:https://www.muzeum.org.pl/godziny-otwarcia-muzeum-swieta-2026/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pałac Schoena w Sosnowcu – w sylwestra rano za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

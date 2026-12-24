@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wiaczemin-skansen-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Skansen w Wiączeminie Polskim – 15 zł\, rodzina 30 zł
+LOCATION:Wiączemin Polski
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 30 zł. Dawna wieś osadnik
+ ów olenderskich nad Wisłą. Warunki: W święta sprawdź godziny przed
+  wyjściem. W czwartki wstęp jest wolny. Sprawdź u organizatora: https
+ ://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+URL:https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Skansen w Wiączeminie Polskim – 15 zł\, rodzina 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

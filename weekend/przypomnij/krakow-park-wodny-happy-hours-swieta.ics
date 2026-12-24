@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-park-wodny-happy-hours-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T080000
+DTEND;TZID=Europe/Warsaw:20261226T090000
+SUMMARY:Park Wodny w Krakowie: rano godzina za 48 zł
+LOCATION:Kraków
+DESCRIPTION:48 zł za osobę zamiast 60 zł. Hala basenowa przy ul. Dobre
+ go Pasterza 126\, czynna także w drugi dzień świąt. Warunki: Bilet t
+ rzeba kupić między 8:00 a 9:00. 10 minut gratis. 1 stycznia basen czyn
+ ny dopiero od 11:00. Sprawdź u organizatora: https://www.parkwodny.pl/c
+ ennik/klienci-indywidualni/
+URL:https://www.parkwodny.pl/cennik/klienci-indywidualni/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Park Wodny w Krakowie: rano godzina za 48 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

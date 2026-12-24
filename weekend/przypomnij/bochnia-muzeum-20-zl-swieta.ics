@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bochnia-muzeum-20-zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T120000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum w Bochni – bilet 20 zł
+LOCATION:Bochnia
+DESCRIPTION:20 zł za osobę. Muzeum przy Rynku 20 w centrum Bochni. W cz
+ wartki wstęp jest bezpłatny. Warunki: Ostatnie wejście pół godziny 
+ przed zamknięciem. W święta sprawdź godziny przed wyjściem\, tel. 1
+ 4 612 32 85. Sprawdź u organizatora: https://muzeumbochnia.pl/regulamin
+ -zwiedzania/
+URL:https://muzeumbochnia.pl/regulamin-zwiedzania/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Bochni – bilet 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

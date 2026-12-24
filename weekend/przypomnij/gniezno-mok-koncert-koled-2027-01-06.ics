@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gniezno-mok-koncert-koled-2027-01-06@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270106T170000
+DTEND;TZID=Europe/Warsaw:20270106T190000
+SUMMARY:Koncert kolęd w MOK w Gnieźnie – za darmo
+LOCATION:Gniezno
+DESCRIPTION:0 zł wstęp wolny. Kolędy śpiewają lokalne chóry i zespo
+ ły. Spokojne popołudnie w Trzech Króli. Warunki: Potrzebne jest bezp
+ łatne zaproszenie z portierni MOK\, ul. Łubieńskiego 11. Sprawdź u o
+ rganizatora: https://mok.gniezno.pl/koncert-koled-w-mok/
+URL:https://mok.gniezno.pl/koncert-koled-w-mok/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Koncert kolęd w MOK w Gnieźnie – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

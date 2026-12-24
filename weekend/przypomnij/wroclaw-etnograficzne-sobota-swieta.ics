@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-etnograficzne-sobota-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T160000
+SUMMARY:Muzeum Etnograficzne we Wrocławiu – w sobotę za darmo
+LOCATION:Wrocław
+DESCRIPTION:0 zł wstęp wolny. Oddział Muzeum Narodowego przy ul. Traug
+ utta. Warunki: Za darmo wystawa stała\, czasowa jest płatna. Kasa zamy
+ ka się pół godziny wcześniej. Sprawdź u organizatora: https://pawil
+ onczterechkopul.pl/oddzialy/muzeum-etnograficzne/informacje-praktyczne/
+URL:https://pawilonczterechkopul.pl/oddzialy/muzeum-etnograficzne/informa
+ cje-praktyczne/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Etnograficzne we Wrocławiu – w sobotę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

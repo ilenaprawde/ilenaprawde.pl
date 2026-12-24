@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wloclawek-muzeum-etnograficzne-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T110000
+DTEND;TZID=Europe/Warsaw:20261226T160000
+SUMMARY:Muzeum Etnograficzne we Włocławku – 10 zł
+LOCATION:Włocławek
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 34 zł. Wystawy o dawnym ży
+ ciu na Kujawach. Otwarte także w drugi dzień świąt. Warunki: Tak sam
+ o czynny jest Gmach Główny. Ostatnie wejście godzinę przed zamknięc
+ iem. Sprawdź u organizatora: https://muzeum.wloclawek.pl/zwiedzanie/zap
+ lanuj-wizyte/bilety-do-muzeow
+URL:https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wizyte/bilety-do-muze
+ ow
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Etnograficzne we Włocławku – 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tychy-stadion-zimowy-slizgawki-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T130000
+DTEND;TZID=Europe/Warsaw:20261226T173000
+SUMMARY:Lodowisko w Tychach – ślizgawki w święta za 18 zł
+LOCATION:Tychy
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 60 zł. Godzinne ślizgawki 
+ na Stadionie Zimowym. Warunki: 26 grudnia o 13:00\, 14:45 i 16:30. 27 gr
+ udnia o 14:30\, 16:15 i 18:00. Łyżwy 15 zł za godzinę. Sprawdź u or
+ ganizatora: https://mosir.tychy.pl/20
+URL:https://mosir.tychy.pl/20
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Tychach – ślizgawki w święta za 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

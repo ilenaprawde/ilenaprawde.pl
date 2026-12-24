@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-zorza-w-ciemno-2026-12-28@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T190000
+DTEND;TZID=Europe/Warsaw:20261228T210000
+SUMMARY:Kino Zorza: film niespodzianka 28 grudnia – 19 zł
+LOCATION:Rzeszów
+DESCRIPTION:19 zł za osobę. Raz w miesiącu kino pokazuje film\, które
+ go tytuł jest tajemnicą do początku seansu. Warunki: Tytuł filmu poz
+ nasz dopiero w kinie. Sprawdź u organizatora: https://kinozorza.pl/wyda
+ rzenia
+URL:https://kinozorza.pl/wydarzenia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino Zorza: film niespodzianka 28 grudnia – 19 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

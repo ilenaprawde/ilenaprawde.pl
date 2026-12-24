@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zdunska-wola-skansen-lokomotyw-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T110000
+DTEND;TZID=Europe/Warsaw:20261227T150000
+SUMMARY:Zduńska Wola: Skansen Lokomotyw – rodzina 38 zł
+LOCATION:Zduńska Wola
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 38 zł. Prawdziwe parowozy i
+  kolejowe maszyny w Karsznicach. Warunki: Dzieci do 7 lat bez opłat. W 
+ sobotę i poniedziałek nieczynne. Sprawdź u organizatora: https://muze
+ umzdunskawola.pl/zaplanuj-wizyte/
+URL:https://muzeumzdunskawola.pl/zaplanuj-wizyte/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Zduńska Wola: Skansen Lokomotyw – rodzina 38 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-csk-anioly-sa-wsrod-nas-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T080000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Lublin: wystawa „Anioły są wśród nas” za darmo
+LOCATION:Lublin
+DESCRIPTION:0 zł wstęp wolny. Obrazy\, zdjęcia\, rękodzieło i malowa
+ ne figurki\, które zrobiły osoby z niepełnosprawnościami. Warunki: B
+ udynek jest czynny od 8:00 do 21:00. W święta sprawdź godziny przed w
+ yjściem. Sprawdź u organizatora: https://csklublin.pl/wystawy/anioly-s
+ a-wsrod-nas/
+URL:https://csklublin.pl/wystawy/anioly-sa-wsrod-nas/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lublin: wystawa „Anioły są wśród nas” za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:plock-spichlerz-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Spichlerz w Płocku – 12 zł\, rodzina 24 zł
+LOCATION:Płock
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 24 zł. Dział etnografii mu
+ zeum\, czyli wystawy o dawnym życiu na wsi. Warunki: W święta sprawd
+ ź godziny przed wyjściem. W czwartki wstęp jest wolny. Sprawdź u org
+ anizatora: https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+URL:https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Spichlerz w Płocku – 12 zł\, rodzina 24 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

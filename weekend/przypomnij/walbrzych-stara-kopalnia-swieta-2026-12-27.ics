@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:walbrzych-stara-kopalnia-swieta-2026-12-27@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T110000
+DTEND;TZID=Europe/Warsaw:20261226T180000
+SUMMARY:Stara Kopalnia w Wałbrzychu w święta – bilet rodzinny 140 z
+ ł
+LOCATION:Wałbrzych
+DESCRIPTION:140 zł rodzina 2+2 zamiast 176 zł. Prawdziwa dawna kopalnia
+  węgla\, otwarta także w święta. Warunki: Zwiedzanie z przewodnikiem
+ . Ostatnie wejście o 16:00\, a 31 grudnia o 14:00. Sprawdź u organizat
+ ora: https://starakopalnia.pl/wydarzenia/swiateczne-godziny-otwarcia-sta
+ rej-kopalni/
+URL:https://starakopalnia.pl/wydarzenia/swiateczne-godziny-otwarcia-stare
+ j-kopalni/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Stara Kopalnia w Wałbrzychu w święta – bilet rodzinny 14
+ 0 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

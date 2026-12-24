@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:dzialdowo-ratusz-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T170000
+SUMMARY:Działdowo: interaktywne muzeum krzyżackie – 10 zł
+LOCATION:Działdowo
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 30 zł. Rycerze i Krzyżacy 
+ na ekranach i w makietach – dobre miejsce dla dzieci. Warunki: W ratus
+ zu\, pl. Mickiewicza 43. Sprawdź u organizatora: https://muzeum.dzialdo
+ wo.pl/?page_id=373
+URL:https://muzeum.dzialdowo.pl/?page_id=373
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Działdowo: interaktywne muzeum krzyżackie – 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-spichlerz-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Spichlerz w Gorzowie – 18 zł\, rodzina 60 zł
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 60 zł. Muzeum w zabytkowym 
+ spichlerzu przy ul. Fabrycznej. Warunki: Ostatnie wejście godzinę prze
+ d zamknięciem. Godziny świąteczne potwierdź: 95 722 54 68. Sprawdź 
+ u organizatora: https://muzeumlubuskie.pl/godziny-otwarcia-bilety/
+URL:https://muzeumlubuskie.pl/godziny-otwarcia-bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Spichlerz w Gorzowie – 18 zł\, rodzina 60 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:torun-aqua-studenci-14-zl-2026-12-29@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T070000
+DTEND;TZID=Europe/Warsaw:20261229T150000
+SUMMARY:Aqua Toruń: studenci we wtorek do 15:00 za 14 zł
+LOCATION:Toruń
+DESCRIPTION:14 zł za osobę zamiast 21 zł. Godzina na basenach przy ul.
+  Bażyńskich\, taniej niż na zwykłym bilecie ulgowym. Warunki: Tylko 
+ dla studentów do 26 lat\, weź legitymację. W okresie świąt sprawdź
+  godziny przed wyjściem. Sprawdź u organizatora: https://www.mosirtoru
+ n.pl/images/2026/2025-21-10%20_%20Aqua%20Torun%20_%20cennik%202026_KS.pd
+ f
+URL:https://www.mosirtorun.pl/images/2026/2025-21-10%20_%20Aqua%20Torun%2
+ 0_%20cennik%202026_KS.pdf
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aqua Toruń: studenci we wtorek do 15:00 za 14 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

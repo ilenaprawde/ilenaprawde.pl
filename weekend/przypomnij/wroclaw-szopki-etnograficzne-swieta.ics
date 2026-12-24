@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-szopki-etnograficzne-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Wystawa szopek we Wrocławiu – 10 zł\, rodzina 20 zł
+LOCATION:Wrocław
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 20 zł. Szopki zrobione prze
+ z dzieci: w słoiku\, ze skorupek i z drewnianych łyżek. Warunki: Cena
+  za wystawę czasową w Muzeum Etnograficznym. Kasa zamyka się pół go
+ dziny wcześniej. Sprawdź u organizatora: https://mnwr.pl/najpiekniejsz
+ a-szopka-betlejemska-2026/
+URL:https://mnwr.pl/najpiekniejsza-szopka-betlejemska-2026/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wystawa szopek we Wrocławiu – 10 zł\, rodzina 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

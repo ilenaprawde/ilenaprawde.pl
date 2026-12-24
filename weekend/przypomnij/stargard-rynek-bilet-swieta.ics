@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:stargard-rynek-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T160000
+SUMMARY:Muzeum przy Rynku w Stargardzie – 10 zł\, rodzina 25 zł
+LOCATION:Stargard
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 25 zł. Gmach główny muzeu
+ m archeologii i historii przy Rynku Staromiejskim. Warunki: Nieczynne od
+  24 do 27 grudnia\, 31 grudnia oraz 1 i 6 stycznia. W sobotę do 14:00. 
+ Sprawdź u organizatora: https://www.muzeum-stargard.pl/godziny_otwarcia
+ .html
+URL:https://www.muzeum-stargard.pl/godziny_otwarcia.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum przy Rynku w Stargardzie – 10 zł\, rodzina 25 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

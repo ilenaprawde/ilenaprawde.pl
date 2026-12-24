@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nysa-muzeum-bilet-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T154500
+SUMMARY:Muzeum Powiatowe w Nysie – bilet 20 zł
+LOCATION:Nysa
+DESCRIPTION:20 zł za osobę. Prawie 30 sal w dawnym pałacu biskupów: m
+ alarstwo\, rzemiosło i historia regionu. Warunki: Ostatnie wejście god
+ zinę przed zamknięciem. W środę za darmo. Sprawdź u organizatora: h
+ ttps://www.muzeum.nysa.pl/godziny-otwarcia/
+URL:https://www.muzeum.nysa.pl/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Powiatowe w Nysie – bilet 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

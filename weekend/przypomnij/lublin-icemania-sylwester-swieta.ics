@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-icemania-sylwester-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T091500
+DTEND;TZID=Europe/Warsaw:20261231T154500
+SUMMARY:Icemania w Lublinie w sylwestra – 19 zł\, rodzina 60 zł
+LOCATION:Lublin
+DESCRIPTION:19 zł za osobę · rodzina 2+2: 60 zł. Lodowisko przy Aleja
+ ch Zygmuntowskich. W sylwestra czynne do 15:45. Warunki: Cena za godzin
+ ę jazdy\, wejścia o stałych porach. Łyżwy wypożyczysz za 12 zł. S
+ prawdź u organizatora: https://mosir.lublin.pl/obiekty/lodowisko-iceman
+ ia/godziny-otwarcia/
+URL:https://mosir.lublin.pl/obiekty/lodowisko-icemania/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Icemania w Lublinie w sylwestra – 19 zł\, rodzina 60 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

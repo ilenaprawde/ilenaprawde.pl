@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-muzeum-narodowe-rodzina-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Muzeum Narodowe w Gdańsku – uczniowie i studenci za 1 zł
+LOCATION:Gdańsk
+DESCRIPTION:52 zł rodzina 2+2. Dawna sztuka w klasztorze pofranciszkańs
+ kim. Dorosły płaci 25 zł\, uczeń i student 1 zł. Warunki: Weź legi
+ tymację szkolną albo studencką. Dotyczy oddziału przy ul. Toruńskie
+ j 1. Sprawdź u organizatora: https://mng.gda.pl/zwiedzanie/
+URL:https://mng.gda.pl/zwiedzanie/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Narodowe w Gdańsku – uczniowie i studenci za 1 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lowicz-muzeum-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270112T100000
+DTEND;TZID=Europe/Warsaw:20270112T160000
+SUMMARY:Muzeum w Łowiczu – we wtorek za darmo
+LOCATION:Łowicz
+DESCRIPTION:0 zł wstęp wolny. Historia\, sztuka i kultura ludowa region
+ u łowickiego\, przy Starym Rynku. Warunki: Za darmo wystawy stałe. Nie
+  dotyczy świąt i długich weekendów. Wejdź najpóźniej pół godzin
+ y przed zamknięciem. Sprawdź u organizatora: http://muzeumlowicz.pl/ce
+ nnik/
+URL:http://muzeumlowicz.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Łowiczu – we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

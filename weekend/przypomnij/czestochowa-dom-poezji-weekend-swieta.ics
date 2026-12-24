@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czestochowa-dom-poezji-weekend-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T110000
+DTEND;TZID=Europe/Warsaw:20270102T170000
+SUMMARY:Dom Poezji Haliny Poświatowskiej w Częstochowie – 10 zł\, ro
+ dzina 25 zł
+LOCATION:Częstochowa
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 25 zł. Muzeum poetki Haliny
+  Poświatowskiej przy ul. Jasnogórskiej 23. Warunki: Nieczynne od 24 do
+  28 grudnia\, 31 grudnia oraz 1 i 6 stycznia. Sprawdź u organizatora: h
+ ttps://muzeumczestochowa.pl/dzial/godziny-otwarcia
+URL:https://muzeumczestochowa.pl/dzial/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dom Poezji Haliny Poświatowskiej w Częstochowie – 10 zł\
+ , rodzina 25 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

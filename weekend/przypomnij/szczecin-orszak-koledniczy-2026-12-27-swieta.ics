@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecin-orszak-koledniczy-2026-12-27-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T170000
+DTEND;TZID=Europe/Warsaw:20261227T190000
+SUMMARY:Orszak kolędniczy w Szczecinie – kolędowanie za darmo
+LOCATION:Szczecin
+DESCRIPTION:0 zł wstęp wolny. Przebierańcy z Turoniem\, Gwiazdą i Koz
+ ą idą przez miasto z kolędami i życzeniami. Warunki: Trzeba się zap
+ isać przez formularz na stronie wydarzenia. Miejsce startu sprawdź prz
+ y zapisie. Sprawdź u organizatora: https://wiadomosci.szczecin.eu/wydar
+ zenia/wydarzenie/spotkania/orszak-koledniczy-i-warsztaty
+URL:https://wiadomosci.szczecin.eu/wydarzenia/wydarzenie/spotkania/orszak
+ -koledniczy-i-warsztaty
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Orszak kolędniczy w Szczecinie – kolędowanie za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

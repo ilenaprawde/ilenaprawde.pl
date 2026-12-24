@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-aquapark-rodzinny-dzien-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T080000
+DTEND;TZID=Europe/Warsaw:20261226T220000
+SUMMARY:Aquapark Wrocław – rodzina 316 zł za cały dzień
+LOCATION:Wrocław
+DESCRIPTION:316 zł rodzina 2+2 zamiast 390 zł. Duży park wodny ze zje
+ żdżalniami i basenem z falami. Warunki: Obiekt przy ul. Borowskiej. W 
+ święta sprawdź godziny przed wyjściem. Sprawdź u organizatora: http
+ s://aquapark.wroc.pl/pl/cennik-biletow-do-aquaparku
+URL:https://aquapark.wroc.pl/pl/cennik-biletow-do-aquaparku
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Aquapark Wrocław – rodzina 316 zł za cały dzień
+END:VALARM
+END:VEVENT
+END:VCALENDAR

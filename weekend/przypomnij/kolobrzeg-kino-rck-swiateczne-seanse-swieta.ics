@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kolobrzeg-kino-rck-swiateczne-seanse-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T120000
+DTEND;TZID=Europe/Warsaw:20261226T140000
+SUMMARY:Kino RCK w Kołobrzegu – świąteczne filmy po 18 zł
+LOCATION:Kołobrzeg
+DESCRIPTION:18 zł za osobę. Rano bajki dla dzieci\, wieczorem „Diuna:
+  część trzecia”. Warunki: Cztery seanse dziennie\, pierwszy o 12:00
+ \, ostatni o 18:15 albo 19:00. Sala RCK\, ul. Solna 1. Sprawdź u organi
+ zatora: https://rck.kolobrzeg.eu/repertuar-kina/details/2026-12-12/1892-
+ swiateczny-repertuar-kina-rck-2026
+URL:https://rck.kolobrzeg.eu/repertuar-kina/details/2026-12-12/1892-swiat
+ eczny-repertuar-kina-rck-2026
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino RCK w Kołobrzegu – świąteczne filmy po 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

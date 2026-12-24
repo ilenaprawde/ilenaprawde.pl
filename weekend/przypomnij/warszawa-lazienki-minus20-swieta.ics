@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lazienki-minus20-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Łazienki Królewskie do 30 grudnia – 48 zł zamiast 60 zł
+LOCATION:Warszawa
+DESCRIPTION:48 zł za osobę zamiast 60 zł. Jeden bilet na Pałac na Wys
+ pie\, Starą Oranżerię\, Pałac Myślewicki i Stajnie Kubickiego. Waru
+ nki: 28 grudnia zamknięte. Osoby od 8 do 26 lat płacą 1 zł. Sprawdź
+  u organizatora: https://www.lazienki-krolewskie.pl/pl/aktualnosci/swiat
+ eczno-noworoczny-czas-w-lazienkach-bilety-w-promocyjnej
+URL:https://www.lazienki-krolewskie.pl/pl/aktualnosci/swiateczno-noworocz
+ ny-czas-w-lazienkach-bilety-w-promocyjnej
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Łazienki Królewskie do 30 grudnia – 48 zł zamiast 60 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

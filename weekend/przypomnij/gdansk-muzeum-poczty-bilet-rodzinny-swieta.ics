@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-muzeum-poczty-bilet-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
+SUMMARY:Muzeum Poczty Polskiej w Gdańsku – 15 zł\, rodzina 38 zł
+LOCATION:Gdańsk
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 38 zł. Nowe muzeum o obroń
+ cach Poczty Polskiej z września 1939 r. Warunki: Wystawa może wywoływ
+ ać silne emocje. Dzieci wchodzą z opiekunem. Sprawdź u organizatora: 
+ https://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/
+URL:https://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Poczty Polskiej w Gdańsku – 15 zł\, rodzina 38 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

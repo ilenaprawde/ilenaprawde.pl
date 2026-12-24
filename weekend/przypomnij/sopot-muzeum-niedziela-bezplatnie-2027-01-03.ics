@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sopot-muzeum-niedziela-bezplatnie-2027-01-03@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T100000
+DTEND;TZID=Europe/Warsaw:20270103T160000
+SUMMARY:Muzeum Sopotu – w niedzielę za darmo
+LOCATION:Sopot
+DESCRIPTION:0 zł wstęp wolny. Zabytkowa willa z 1904 roku z wnętrzami 
+ i historią kurortu. Warunki: Zimą (październik–kwiecień) czynne 10
+ :00–16:00. Sprawdź u organizatora: https://muzeumsopotu.pl/zaplanuj-w
+ izyte/
+URL:https://muzeumsopotu.pl/zaplanuj-wizyte/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Sopotu – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

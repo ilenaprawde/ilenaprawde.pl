@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-jarmark-warszawski-2026-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T120000
+DTEND;TZID=Europe/Warsaw:20261226T220000
+SUMMARY:Jarmark Warszawski na placu Defilad
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Świąteczny jarmark z domkiem Świętego
+  Mikołaja na placu Defilad – czynny do 6 stycznia. Warunki: domek Św
+ iętego Mikołaja: pon.–pt. od 15:00\, sob.–niedz. od 11:00 Sprawdź
+  u organizatora: https://warszawa19115.pl/-/jarmark-warszawski-2026/2027
+URL:https://warszawa19115.pl/-/jarmark-warszawski-2026/2027
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Jarmark Warszawski na placu Defilad
+END:VALARM
+END:VEVENT
+END:VCALENDAR

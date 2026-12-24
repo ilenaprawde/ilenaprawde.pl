@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gliwice-dom-pamieci-niedziela-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Dom Pamięci w Gliwicach – 20 zł\, rodzina 30 zł
+LOCATION:Gliwice
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 30 zł. Oddział Muzeum w Gl
+ iwicach o Żydach z Górnego Śląska. Warunki: W niedziele rodzice z dz
+ iećmi mają 50% zniżki – zapytaj w kasie. W święta sprawdź godzin
+ y przed wyjściem. Sprawdź u organizatora: https://muzeum.gliwice.pl/pl
+ /informacje-praktyczne/dom-pamieci-zydow-gornoslaskich
+URL:https://muzeum.gliwice.pl/pl/informacje-praktyczne/dom-pamieci-zydow-
+ gornoslaskich
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dom Pamięci w Gliwicach – 20 zł\, rodzina 30 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

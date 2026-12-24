@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szymbark-skansen-wtorek-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T150000
+SUMMARY:Skansen w Szymbarku: we wtorek za darmo
+LOCATION:Szymbark
+DESCRIPTION:0 zł wstęp wolny. Chaty\, wiatrak i kuźnia Pogórzan u pod
+ nóża Beskidu Niskiego. Warunki: W niedzielę nieczynne. Sprawdź u org
+ anizatora: https://www.muzeum.gorlice.pl/dla-zwiedzajcych/bilety-wstepu
+URL:https://www.muzeum.gorlice.pl/dla-zwiedzajcych/bilety-wstepu
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Skansen w Szymbarku: we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:suprasl-muzeum-ikon-bilet-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T170000
+SUMMARY:Muzeum Ikon w Supraślu – 20 zł\, rodzina 38 zł
+LOCATION:Supraśl
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 38 zł. Duża kolekcja ikon 
+ obok klasztoru – pomysł na wycieczkę z Białegostoku. Warunki: Ostat
+ nie wejście godzinę przed zamknięciem. 26 grudnia\, 1 i 6 stycznia ni
+ eczynne. Sprawdź u organizatora: https://muzeumpodlaskie.pl/oddzialy/mu
+ zeum-ikon-w-supraslu/
+URL:https://muzeumpodlaskie.pl/oddzialy/muzeum-ikon-w-supraslu/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Ikon w Supraślu – 20 zł\, rodzina 38 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

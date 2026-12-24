@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:elk-kino-eck-film-dla-dzieci-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T103000
+DTEND;TZID=Europe/Warsaw:20261227T123000
+SUMMARY:Kino w Ełku po świętach – film „Hokus” za 18 zł
+LOCATION:Ełk
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 68 zł. „Hokus: Królestwo
+  magii” w kinie Ełckiego Centrum Kultury. Dwa seanse dziennie. Warunk
+ i: Jeśli film jest w 3D\, bilet kosztuje 20 zł. 27 grudnia seanse o 10
+ :30 i 12:45\, 28 grudnia o 12:00 i 14:30. Sprawdź u organizatora: https
+ ://kino.elk.pl
+URL:https://kino.elk.pl
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kino w Ełku po świętach – film „Hokus” za 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

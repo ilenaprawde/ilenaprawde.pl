@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:miedzyrzecz-kasztelanka-do-15-tydzien@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T150000
+SUMMARY:Pływalnia Kasztelanka w Międzyrzeczu – 16 zł za godzinę do 
+ 15:00
+LOCATION:Międzyrzecz
+DESCRIPTION:16 zł za osobę. Kryta pływalnia ze zjeżdżalnią\, jacuzz
+ i i brodzikiem na os. Kasztelańskim 8B. Warunki: Opłata za 1 godzinę\
+ , potem dopłata za każde rozpoczęte 6 minut. Ulgowy 12 zł (dzieci\, 
+ młodzież\, studenci do 26 lat). Godziny i harmonogram pływalni sprawd
+ ź przed wyjściem. Sprawdź u organizatora: https://mosiw.pl/plywalnia-
+ kasztelanka/
+URL:https://mosiw.pl/plywalnia-kasztelanka/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Kasztelanka w Międzyrzeczu – 16 zł za godzinę
+  do 15:00
+END:VALARM
+END:VEVENT
+END:VCALENDAR

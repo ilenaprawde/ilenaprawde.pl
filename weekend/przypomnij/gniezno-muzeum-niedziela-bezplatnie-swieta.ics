@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gniezno-muzeum-niedziela-bezplatnie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum w Gnieźnie – w niedzielę za darmo
+LOCATION:Gniezno
+DESCRIPTION:0 zł wstęp wolny. Wystawy o początkach Polski i historii G
+ niezna. W niedzielę bez biletu. Warunki: W święta sprawdź godziny pr
+ zed wyjściem\, tel. 61 426 46 41. Sprawdź u organizatora: https://www.
+ muzeumgniezno.pl/strona\,12\,zwiedzanie-i-cennik.html
+URL:https://www.muzeumgniezno.pl/strona,12,zwiedzanie-i-cennik.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Gnieźnie – w niedzielę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

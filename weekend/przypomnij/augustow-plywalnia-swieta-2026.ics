@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:augustow-plywalnia-swieta-2026@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T120000
+DTEND;TZID=Europe/Warsaw:20261227T200000
+SUMMARY:Pływalnia w Augustowie – 16 zł za godzinę
+LOCATION:Augustów
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 36 zł. Baseny i jacuzzi prz
+ y ul. Sucharskiego w Augustowie. Warunki: Do 15:00 taniej: 12 zł\, rodz
+ ina 27 zł. Dzieci do 5 lat za darmo. Sprawdź u organizatora: https://w
+ ww.basenaugustow.pl/cennik/
+URL:https://www.basenaugustow.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia w Augustowie – 16 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

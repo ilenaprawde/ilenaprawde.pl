@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wislica-muzeum-weekend-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T080000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Muzeum w Wiślicy – 20 zł\, z przewodnikiem w cenie
+LOCATION:Wiślica
+DESCRIPTION:20 zł za osobę. Muzeum o dawnych dziejach Wiślicy. Zwiedza
+  się z przewodnikiem albo audioprzewodnikiem\, bez dopłaty. Warunki: W
+ ejścia w grupach co 30 minut. Nieczynne 26 i 31 grudnia oraz 1 i 6 styc
+ znia. Sprawdź u organizatora: https://mnki.pl/pl/muzeum-archeologiczne-
+ w-wislicy/cennik-oma
+URL:https://mnki.pl/pl/muzeum-archeologiczne-w-wislicy/cennik-oma
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Wiślicy – 20 zł\, z przewodnikiem w cenie
+END:VALARM
+END:VEVENT
+END:VCALENDAR

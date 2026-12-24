@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lomianki-icds-lodowisko-wstep-wolny@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Łomianki – lodowisko przy ICDS – wstęp wolny
+LOCATION:Łomianki
+DESCRIPTION:0 zł wstęp wolny. Zadaszone\, oświetlone lodowisko przy IC
+ DS. Wstęp wolny\, łyżwy można wypożyczyć na miejscu. Warunki: Ły
+ żwy na miejscu za 10 zł za godzinę. 26 grudnia czynne 14:00–20:00. 
+ Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u or
+ ganizatora: https://www.lomianki.pl/pl/dla-mieszkancow/sport-i-rekreacja
+ /icds/7244\,Integracyjne-Centrum-Dydaktyczno-Sportowe.html
+URL:https://www.lomianki.pl/pl/dla-mieszkancow/sport-i-rekreacja/icds/724
+ 4,Integracyjne-Centrum-Dydaktyczno-Sportowe.html
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Łomianki – lodowisko przy ICDS – wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

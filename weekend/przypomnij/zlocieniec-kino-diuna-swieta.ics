@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zlocieniec-kino-diuna-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T171000
+DTEND;TZID=Europe/Warsaw:20261226T191000
+SUMMARY:Złocieniec: „Diuna: Część trzecia” za 20 zł
+LOCATION:Złocieniec
+DESCRIPTION:20 zł za osobę. Głośna premiera w miejskim kinie taniej n
+ iż w dużych sieciach. Warunki: Kasa czynna godzinę przed seansem. Spr
+ awdź u organizatora: https://www.zok.zlocieniec.pl/repertuar-kina.html
+URL:https://www.zok.zlocieniec.pl/repertuar-kina.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Złocieniec: „Diuna: Część trzecia” za 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

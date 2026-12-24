@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:pabianice-muzeum-rodzina-20zl-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T150000
+SUMMARY:Muzeum w Pabianicach – 10 zł\, rodzina 20 zł
+LOCATION:Pabianice
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 20 zł. Muzeum przy Starym R
+ ynku. W niedzielę otwarte tylko raz w miesiącu – teraz 3 stycznia. W
+ arunki: W sobotę część ze sztuką jest czynna do 13:30. W święta s
+ prawdź godziny przed wyjściem. Sprawdź u organizatora: https://muzeum
+ .pabianice.pl/godziny-otwarcia/
+URL:https://muzeum.pabianice.pl/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum w Pabianicach – 10 zł\, rodzina 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

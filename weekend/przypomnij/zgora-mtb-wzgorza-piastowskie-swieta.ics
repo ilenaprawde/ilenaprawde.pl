@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zgora-mtb-wzgorza-piastowskie-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T120000
+SUMMARY:Niedzielna jazda rowerami górskimi w Zielonej Górze – za darm
+ o
+LOCATION:Zielona Góra
+DESCRIPTION:0 zł wstęp wolny. Wspólna jazda po lasach Wzgórz Piastows
+ kich\, także dla początkujących. Warunki: Potrzebny sprawny rower gó
+ rski i kask. Aktualne terminy są na Facebooku grupy MTB Zielona Góra. 
+ Sprawdź u organizatora: https://www.zielona-gora.pl/events/kolowanie-mt
+ b-na-wzgorzach-piastowskich/
+URL:https://www.zielona-gora.pl/events/kolowanie-mtb-na-wzgorzach-piastow
+ skich/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Niedzielna jazda rowerami górskimi w Zielonej Górze – za 
+ darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

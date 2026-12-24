@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lubisfera-lubliniec-bilet-rodzinny@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T200000
+SUMMARY:Lubisfera Lubliniec: cały dzień dla rodziny 320 zł
+LOCATION:Lubliniec
+DESCRIPTION:320 zł rodzina 2+2 zamiast 480 zł. Park trampolin i dmucha
+ ńców. Rodzina czterech osób bawi się cały dzień za mniej niż czte
+ ry osobne bilety. Warunki: skarpety antypoślizgowe 10 zł za parę\; bi
+ let całodniowy obejmuje trampoliny i dmuchańce\; świąteczne godziny 
+ sprawdź przed wyjściem (link na stronie) Sprawdź u organizatora: http
+ s://lubisfera.pl/godziny-otwarcia/
+URL:https://lubisfera.pl/godziny-otwarcia/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lubisfera Lubliniec: cały dzień dla rodziny 320 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

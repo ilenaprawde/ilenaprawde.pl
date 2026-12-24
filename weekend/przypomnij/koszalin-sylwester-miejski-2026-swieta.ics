@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:koszalin-sylwester-miejski-2026-swieta@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T220000
+DTEND;TZID=Europe/Warsaw:20261231T000000
+SUMMARY:Sylwester w Koszalinie: Brathanki na Rynku za darmo
+LOCATION:Koszalin
+DESCRIPTION:0 zł wstęp wolny. Muzyka na żywo\, DJ i wspólne odliczani
+ e pod gołym niebem. Warunki: Rynek Staromiejski. Koncert Brathanków od
+  23:15\, pokaz laserowy o północy. Sprawdź u organizatora: https://ci
+ kit.koszalin.pl/index.php/najblizsze-imprezy/sylwester-rynek-staromiejsk
+ i-w-koszalinie
+URL:https://cikit.koszalin.pl/index.php/najblizsze-imprezy/sylwester-ryne
+ k-staromiejski-w-koszalinie
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Sylwester w Koszalinie: Brathanki na Rynku za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR
