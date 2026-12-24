@@ -196,7 +196,7 @@
 
   if ($('mr-obr')) $('mr-obr').addEventListener('click', function () { if (stan.obraz) root.ILE_OBRAZ.wyslij(stan.obraz, { msg: $('mr-omsg') }); });
   if ($('mr-zap')) $('mr-zap').addEventListener('click', function () { if (stan.obraz) root.ILE_OBRAZ.zapisz(stan.obraz, { msg: $('mr-omsg') }); });
-  $('mr-zap').addEventListener('click', function () {
+  $('mr-zapisz').addEventListener('click', function () {
     if (!Object.keys(stan.r).length) { msg('Najpierw wpisz choć jedną kwotę.'); return; }
     try {
       localStorage.setItem(KLUCZ, JSON.stringify({ d: dzis, r: stan.r, s: stan.suma }));

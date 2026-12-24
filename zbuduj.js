@@ -1405,7 +1405,7 @@ ${T.wiersze}
 </ol>
 <div class="rk-bar" id="mr-bar" hidden><span>Razem ok. <b id="mr-bs">0&nbsp;zł</b> rocznie</span> <a href="#mr-zapis">Zapisz ↓</a></div>
 <section class="card moje" id="mr-zapis" aria-labelledby="hmz" hidden><h2 id="hmz">Wróć i sprawdź, co się zmieniło</h2>
- <div class="mo-b"><button type="button" class="cta" id="mr-zap">Zapisz moje rachunki</button></div>
+ <div class="mo-b"><button type="button" class="cta" id="mr-zapisz">Zapisz moje rachunki</button></div>
  <p class="mo-i">Niczego nie wysyłamy – liczymy w Twojej przeglądarce. Zapis zostaje tylko na tym urządzeniu i nie przenosi się na inne. <button type="button" class="mo-us" id="mr-us" hidden>Usuń zapisane</button></p>
  <p class="msg" id="mr-msg" role="status" aria-live="polite"></p>
 </section>

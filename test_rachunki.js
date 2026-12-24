@@ -166,7 +166,12 @@ async function przegladarka() {
     const href = await p.getAttribute('#w-prad .rk-l a', 'href');
     ok(/^\/kalkulatory\/g12\/#k=\d+$/.test(href), 'prąd: link do kalkulatora bez liczb po „#” – ' + href);
     // 5. zapis po kliknięciu
-    await p.click('#mr-zap');
+    // N408: „Zapisz obrazek” nie może nic zapisać w pamięci przeglądarki; zapis klika PRAWDZIWY, widoczny przycisk po napisie (nie po id)
+    const dup = await p.evaluate(() => { const w = {}; document.querySelectorAll('[id]').forEach(e => { w[e.id] = (w[e.id] || 0) + 1; }); return Object.keys(w).filter(k => w[k] > 1); });
+    ok(!dup.length, 'powtórzone id na stronie: ' + dup.join(', '));
+    await p.evaluate(() => document.getElementById('mr-zap').click()); await p.waitForTimeout(300);
+    ok(Object.keys(await zapis()).length === 0, '„Zapisz obrazek” zapisał kwoty bez zgody: ' + JSON.stringify(await zapis()));
+    await p.locator('button:visible', { hasText: 'Zapisz moje rachunki' }).click();
     const z = await zapis(), j = JSON.parse(z.ile_rachunki_v1 || 'null');
     ok(j && j.d === dzis && j.r.telefon === 45 && j.r.prad === 162 && j.r.seriale === 117.48 && j.r.muzyka === 26.99 && String(j.s) === oczek(L) && Object.keys(z).length === 1, 'zapis po kliknięciu: ' + JSON.stringify(z));
     ok(/Zapisano na tym urządzeniu/.test(await p.textContent('#mr-msg')) && await p.isVisible('#mr-us'), 'brak potwierdzenia zapisu / przycisku „Usuń zapisane”');
