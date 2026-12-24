@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:tarnow-muzeum-etnograficzne-12-zl-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T100000
 DTEND;TZID=Europe/Warsaw:20261227T140000
 SUMMARY:Muzeum Etnograficzne w Tarnowie – 12 zł\, rodzina 28 zł

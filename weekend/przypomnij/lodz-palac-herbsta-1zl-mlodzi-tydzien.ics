@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lodz-palac-herbsta-1zl-mlodzi-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261230T110000
 DTEND;TZID=Europe/Warsaw:20261230T170000
 SUMMARY:Pałac Herbsta w Łodzi – 1 zł dla osób od 8 do 26 lat

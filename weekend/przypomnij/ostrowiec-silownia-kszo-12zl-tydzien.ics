@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ostrowiec-silownia-kszo-12zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261230T150000
 DTEND;TZID=Europe/Warsaw:20261230T210000
 SUMMARY:Siłownia w hali KSZO w Ostrowcu – 12 zł za trening

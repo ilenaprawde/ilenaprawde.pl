@@ -98,10 +98,10 @@ function wiersze(I, CD, dzis, LEKI = JSON.parse(fs.readFileSync(__dirname + '/da
       moc('farelka', 'Grzałka w łazience', 'Mexen FA-05W', 'Castorama.pl', 600, '2 godziny dziennie', { h: '2' }, 'Moc grzejnika')],
       st: () => `Moc z kart produktów (MediaMarkt.pl, 1.12.2026; Castorama.pl, 15.12.2026). Prąd: ${pradZr}.` },
     urzadzenie: { W: [
-      moc('urzadzenie', 'Farelka', 'RAVANSON FH-2000RW', 'MediaMarkt.pl', 2000, '3 godziny dziennie', { h: '3' }, 'Moc urządzenia'),
+      moc('urzadzenie', 'Farelka', 'RAVANSON FH-2000RW', 'MediaMarkt.pl', 2000, '3 godziny dziennie przez pół roku', { h: '3', dn: '180' }, 'Moc urządzenia'),
       moc('urzadzenie', 'Suszarka do włosów', 'Philips BHD351/10', 'euro.com.pl', 2100, 'kwadrans dziennie', { h: '0,25' }, 'Moc urządzenia'),
       moc('urzadzenie', 'Żelazko', 'Philips DST3030/70', 'morele.net', 2400, '1 godzina w tygodniu', { h: '1', dn: '52' }, 'Moc urządzenia'),
-      moc('urzadzenie', 'Koc elektryczny', 'CONCEPT DV7420', 'MediaMarkt.pl', 160, '8 godzin co noc', { h: '8' }, 'Moc urządzenia')],
+      moc('urzadzenie', 'Koc elektryczny', 'CONCEPT DV7420', 'MediaMarkt.pl', 160, '8 godzin co noc przez pół roku', { h: '8', dn: '180' }, 'Moc urządzenia')],
       st: () => `Moc z kart produktów (MediaMarkt.pl, 1.12.2026; euro.com.pl i morele.net, 15.12.2026). Prąd: ${pradZr}.` },
     opakowanie: { W: [
       para('Proszek do prania', '4 prania w tygodniu', proszek('ariel-proszek'), proszek('bryza-proszek'), 208, 'pranie'),

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-hulakula-kregle-wtorek-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T170000
 DTEND;TZID=Europe/Warsaw:20261229T230000
 SUMMARY:Hulakula: kręgle we wtorek wieczorem taniej

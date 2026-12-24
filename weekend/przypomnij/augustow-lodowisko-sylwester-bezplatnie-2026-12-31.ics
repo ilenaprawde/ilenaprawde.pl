@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:augustow-lodowisko-sylwester-bezplatnie-2026-12-31@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261231T080000
 DTEND;TZID=Europe/Warsaw:20261231T140000
 SUMMARY:Lodowisko w Augustowie – w sylwestra za darmo

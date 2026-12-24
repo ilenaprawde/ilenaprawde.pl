@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:legnica-biblioteka-tworcze-piatki-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20270108T130000
 DTEND;TZID=Europe/Warsaw:20270108T150000
 SUMMARY:Legnica: zajęcia plastyczne dla dzieci za darmo

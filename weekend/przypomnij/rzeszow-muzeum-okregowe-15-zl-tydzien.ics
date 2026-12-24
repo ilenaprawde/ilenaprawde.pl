@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:rzeszow-muzeum-okregowe-15-zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20270107T083000
 DTEND;TZID=Europe/Warsaw:20270107T153000
 SUMMARY:Muzeum Okręgowe w Rzeszowie – 15 zł\, rodzina 54 zł

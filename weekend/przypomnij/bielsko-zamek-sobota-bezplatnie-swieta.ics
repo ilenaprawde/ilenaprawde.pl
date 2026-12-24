@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bielsko-zamek-sobota-bezplatnie-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T090000
 DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Zamek Sułkowskich w Bielsku-Białej – w sobotę za darmo

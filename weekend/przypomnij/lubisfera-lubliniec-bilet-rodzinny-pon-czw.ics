@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lubisfera-lubliniec-bilet-rodzinny-pon-czw@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20270104T130000
 DTEND;TZID=Europe/Warsaw:20270104T200000
 SUMMARY:Lubisfera Lubliniec: cały dzień dla rodziny 280 zł (pon.–wt.

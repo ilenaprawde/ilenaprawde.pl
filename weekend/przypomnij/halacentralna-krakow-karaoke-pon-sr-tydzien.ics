@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:halacentralna-krakow-karaoke-pon-sr-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T153000
 DTEND;TZID=Europe/Warsaw:20261228T223000
 SUMMARY:Hala Centralna: pokój karaoke od poniedziałku do środy

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:smoczaarena-bialystok-dni-powszednie-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T090000
 DTEND;TZID=Europe/Warsaw:20261228T203000
 SUMMARY:Smocza Arena: godzina zabawy w tygodniu taniej

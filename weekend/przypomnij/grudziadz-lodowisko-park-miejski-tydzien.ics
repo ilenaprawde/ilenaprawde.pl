@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:grudziadz-lodowisko-park-miejski-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T100000
 DTEND;TZID=Europe/Warsaw:20261228T194500
 SUMMARY:Lodowisko w Grudziądzu – 12 zł\, rodzina 42 zł

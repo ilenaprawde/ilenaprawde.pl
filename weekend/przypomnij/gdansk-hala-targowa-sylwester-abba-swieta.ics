@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gdansk-hala-targowa-sylwester-abba-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261231T160000
 DTEND;TZID=Europe/Warsaw:20261231T180000
 SUMMARY:Sylwester z przebojami ABBY w Hali Targowej – za darmo

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ostrow-muzeum-miasta-6-zl-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T081500
 DTEND;TZID=Europe/Warsaw:20261229T153000
 SUMMARY:Muzeum Miasta Ostrowa – 6 zł\, rodzina 20 zł

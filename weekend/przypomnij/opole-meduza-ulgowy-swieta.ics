@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:opole-meduza-ulgowy-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261226T160000
 DTEND;TZID=Europe/Warsaw:20261226T180000
 SUMMARY:Kino Meduza w Opolu – 20 zł dla uczniów\, studentów i senior

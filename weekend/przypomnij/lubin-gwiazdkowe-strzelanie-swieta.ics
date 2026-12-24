@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lubin-gwiazdkowe-strzelanie-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261230T110000
 DTEND;TZID=Europe/Warsaw:20261230T130000
 SUMMARY:Lubin: strzelanie sportowe dla dzieci i młodzieży za darmo

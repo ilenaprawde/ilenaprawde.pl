@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bialystok-centrum-zamenhofa-niedziela-bezplatnie-2026-12-27@ilenapraw
  de.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T100000
 DTEND;TZID=Europe/Warsaw:20261227T170000
 SUMMARY:Centrum Zamenhofa w Białymstoku – w niedzielę wystawy za darm

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:przemysl-sylwester-na-rynku-2026-12-31@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261231T220000
 DTEND;TZID=Europe/Warsaw:20261231T000000
 SUMMARY:Sylwester na Rynku w Przemyślu – za darmo

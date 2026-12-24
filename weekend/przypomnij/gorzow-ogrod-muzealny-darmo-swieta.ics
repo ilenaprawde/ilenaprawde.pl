@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gorzow-ogrod-muzealny-darmo-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T100000
 DTEND;TZID=Europe/Warsaw:20261227T180000
 SUMMARY:Ogród przy willi muzeum w Gorzowie – za darmo

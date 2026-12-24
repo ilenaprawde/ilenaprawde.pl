@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:siedlce-park-wodny-rano-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T060000
 DTEND;TZID=Europe/Warsaw:20261228T080000
 SUMMARY:Park Wodny Siedlce: rano do 8:00 za 11 zł

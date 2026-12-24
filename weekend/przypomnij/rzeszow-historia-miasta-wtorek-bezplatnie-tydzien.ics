@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:rzeszow-historia-miasta-wtorek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T083000
 DTEND;TZID=Europe/Warsaw:20261229T153000
 SUMMARY:Muzeum Historii Miasta Rzeszowa – we wtorek za darmo

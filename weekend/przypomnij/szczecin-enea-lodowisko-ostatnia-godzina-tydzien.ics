@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:szczecin-enea-lodowisko-ostatnia-godzina-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20270107T200000
 DTEND;TZID=Europe/Warsaw:20270107T210000
 SUMMARY:Lodowisko przy Enea Arenie – ostatnia godzina za pół ceny

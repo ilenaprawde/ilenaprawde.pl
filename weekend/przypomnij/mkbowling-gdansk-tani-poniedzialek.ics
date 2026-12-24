@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:mkbowling-gdansk-tani-poniedzialek@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T120000
 DTEND;TZID=Europe/Warsaw:20261228T220000
 SUMMARY:MK Bowling Gdańsk: Tani Poniedziałek na kręglach

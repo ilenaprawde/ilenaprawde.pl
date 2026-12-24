@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:przemysl-koledy-karpiel-bulecka-2027-01-03@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20270103T160000
 DTEND;TZID=Europe/Warsaw:20270103T180000
 SUMMARY:Góralskie kolędy w Przemyślu – za darmo

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:nowy-targ-basen-65-plus-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T063000
 DTEND;TZID=Europe/Warsaw:20261228T120000
 SUMMARY:Basen w Nowym Targu dla osób 65+ do 12:00 – 11 zł

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:galla-warszawa-wieczorny-relaks@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T200000
 DTEND;TZID=Europe/Warsaw:20261227T220000
 SUMMARY:Galla Klub & Sauna: „Wieczorny Relaks” po 20:00 za 35 zł

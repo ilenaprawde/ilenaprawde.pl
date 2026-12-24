@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-jarmark-warszawski-2026-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261226T120000
 DTEND;TZID=Europe/Warsaw:20261226T220000
 SUMMARY:Jarmark Warszawski na placu Defilad

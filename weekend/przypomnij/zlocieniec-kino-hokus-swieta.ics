@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:zlocieniec-kino-hokus-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261226T150000
 DTEND;TZID=Europe/Warsaw:20261226T170000
 SUMMARY:Złocieniec: „Hokus: Królestwo magii” za 20 zł

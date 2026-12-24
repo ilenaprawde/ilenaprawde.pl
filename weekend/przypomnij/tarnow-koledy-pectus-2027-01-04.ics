@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:tarnow-koledy-pectus-2027-01-04@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20270104T190000
 DTEND;TZID=Europe/Warsaw:20270104T210000
 SUMMARY:Kolędy z zespołem Pectus w Tarnowie – wstęp wolny

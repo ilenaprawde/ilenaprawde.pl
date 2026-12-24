@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-ujazdowski-rodzina-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T110000
 DTEND;TZID=Europe/Warsaw:20261227T190000
 SUMMARY:Zamek Ujazdowski – rodzina 45 zł na wystawy

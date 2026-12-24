@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-pawilon-performans-30-12-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261230T191900
 DTEND;TZID=Europe/Warsaw:20261230T211900
 SUMMARY:Pawilon Czterech Kopuł: pokaz teatralny 30 grudnia za darmo

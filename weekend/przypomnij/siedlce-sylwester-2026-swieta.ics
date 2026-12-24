@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:siedlce-sylwester-2026-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261231T213000
 DTEND;TZID=Europe/Warsaw:20261231T233000
 SUMMARY:Siedlecki Sylwester z zespołami Bolter i D-Bomb – za darmo

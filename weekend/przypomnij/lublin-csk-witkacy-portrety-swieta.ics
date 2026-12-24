@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lublin-csk-witkacy-portrety-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T080000
 DTEND;TZID=Europe/Warsaw:20261227T210000
 SUMMARY:Lublin: portrety Witkacego na ekranach za darmo

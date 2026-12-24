@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kielce-oblegorek-sobota-10zl-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T080000
 DTEND;TZID=Europe/Warsaw:20270102T160000
 SUMMARY:Pałacyk Sienkiewicza w Oblęgorku – w sobotę 10 zł

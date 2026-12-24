@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gniezno-mok-koncert-koled-2027-01-06@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20270106T170000
 DTEND;TZID=Europe/Warsaw:20270106T190000
 SUMMARY:Koncert kolęd w MOK w Gnieźnie – za darmo

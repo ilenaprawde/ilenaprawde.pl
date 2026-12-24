@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kazimierz-kamienica-celejowska-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T090000
 DTEND;TZID=Europe/Warsaw:20261227T160000
 SUMMARY:Kazimierz Dolny: Kamienica Celejowska – 17 zł

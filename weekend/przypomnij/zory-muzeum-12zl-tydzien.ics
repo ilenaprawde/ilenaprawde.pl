@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:zory-muzeum-12zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T090000
 DTEND;TZID=Europe/Warsaw:20261229T153000
 SUMMARY:Muzeum w Żorach – 12 zł\, rodzina 30 zł

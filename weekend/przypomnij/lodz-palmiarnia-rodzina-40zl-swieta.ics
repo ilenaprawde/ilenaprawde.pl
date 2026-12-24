@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lodz-palmiarnia-rodzina-40zl-swieta@ilenaprawde.pl
-DTSTAMP:20261224T050000Z
+DTSTAMP:20261225T050000Z
 DTSTART;TZID=Europe/Warsaw:20261226T090000
 DTEND;TZID=Europe/Warsaw:20261226T160000
 SUMMARY:Palmiarnia w Łodzi – 16 zł\, rodzina 40 zł
