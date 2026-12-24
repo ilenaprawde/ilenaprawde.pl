@@ -205,6 +205,9 @@ function kiedyTyg(k, dzis) {
   const g = k.bg ? (k.dop || '') : godziny(x);
   return `${DUZE(dzienTyg(d0))} ${dataKr(d0)}${g ? ', ' + g : ''} · co tydzień`;
 }
+// 24.12.2026 (decyzja Pawła): cała oferta tylko dla dorosłych → znaczek „Od 18 lat”. Liczy się osobne zdanie/człon warunków („…; tylko dla pełnoletnich; …”),
+// nie ograniczenie jednej strefy („Strefa SPA tylko dla pełnoletnich”) ani „zapytaj klub”.
+const dorosli = k => /(?:^|[.;]\s*)tylko dla (?:osób )?(?:pełnoletnich|dorosłych|od 18)/i.test(k.war || '');
 const dlaK = k => (k.dla && DLA[k.dla] !== undefined) ? k.dla : (k.dzieci ? 'dzieci' : 'wszyscy');
 // N391: oferta dla wszystkich pasuje do „Z dziećmi” i „Ze znajomymi”, chyba że warunki temu przeczą (18+, tylko seniorzy; bilet tylko dla dzieci)
 const tekstW = k => [k.t, k.war].filter(Boolean).join(' | ');
@@ -232,7 +235,7 @@ function karta(k, h) {
   const zaCo = (k.pod || '').replace(/\s*zamiast .*$/, '');
   const pod = k.zw != null ? `zamiast ${kwota(k.zw)}${zaCo ? ' · ' + esc(zaCo) : ''}` : esc(k.pod || (k.rodzaj === 'darmo' ? 'wstęp wolny' : ''));
   return `<li class="we-k" id="w-${k.id}" data-id="${k.id}" data-rodzaj="${k.rodzaj}" data-z="${zDziecmi(k) ? 1 : 0}" data-a="${zeZnajomymi(k) ? 1 : 0}" data-q="${grupaK(k)}" data-miasto="${esc(k.miasto)}" data-dni="${dniS.join(' ')}"${(h.siec2 || new Set()).has(k.id) ? ' data-siec2="1"' : ''}${k.tyg ? ` data-tyg="1" data-g="${esc(k.bg ? (k.dop || '') : godziny(k.dni[0]))}"` : ''}${h.atr ? h.atr(k) : ''}>
- <p class="we-r"><b class="we-zn we-${k.rodzaj}">${esc(RODZAJ[k.rodzaj])}${k.rodzaj === 'taniej' && k.proc ? ` −${k.proc}%` : ''}</b>${DLA[dla] ? ' ' + DLA[dla] : (k.dzieci ? ' z dziećmi' : '')}</p>
+ <p class="we-r"><b class="we-zn we-${k.rodzaj}">${esc(RODZAJ[k.rodzaj])}${k.rodzaj === 'taniej' && k.proc ? ` −${k.proc}%` : ''}</b>${dorosli(k) ? ' <b class="we-zn we-18">Od 18 lat</b>' : ''}${dorosli(k) ? '' : DLA[dla] ? ' ' + DLA[dla] : (k.dzieci ? ' z dziećmi' : '')}</p>
  <p class="we-kw"><b>${k.kwT ? esc(k.kwT) : k.kw === 0 ? '0\u00a0zł' : kwota(k.kw)}</b><span>${pod}</span></p>
  <h3 class="we-t">${esc(k.t)}</h3>
  <p class="we-g">${ikona('map-pin', 'tik m')}${esc(k.miasto)}${h.polska ? ', ' + esc(wojNazwa(k.woj)) : ''} · <span class="we-kd">${esc(h.kiedyTxt ? h.kiedyTxt(k) : k.tyg ? kiedyTyg(k, h.dzis) : kiedy(k, sw))}</span></p>
@@ -596,4 +599,4 @@ if (require.main === module) {
   process.exit(bl.length ? 1 : 0);
 }
 
-module.exports = { OKOL, terminyHtml, mapaDane, linie, godziny, DUZE, KATEG, DLA, widok, wszystkieKarty, wczytajFerie, terminFerii, zakresFerii, miastaZwin, mapaPL, mapaWoj, filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, NIEDROGIE, POLSKA, zDziecmi, zeZnajomymi, ileOfert, odmOf, wyborDla, wyborMiastaPL, glowaDla, bazowa, uloz, grupaK, polska, polskaDane, planWydan, zapowiedz, zapHtml, okresW, okresNazwa, slug, miejscowosci, przeplot, wSkrypt, PUSTO, INFO, linijkaFerii, ILE_NARAZ, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };
+module.exports = { dorosli, OKOL, terminyHtml, mapaDane, linie, godziny, DUZE, KATEG, DLA, widok, wszystkieKarty, wczytajFerie, terminFerii, zakresFerii, miastaZwin, mapaPL, mapaWoj, filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, NIEDROGIE, POLSKA, zDziecmi, zeZnajomymi, ileOfert, odmOf, wyborDla, wyborMiastaPL, glowaDla, bazowa, uloz, grupaK, polska, polskaDane, planWydan, zapowiedz, zapHtml, okresW, okresNazwa, slug, miejscowosci, przeplot, wSkrypt, PUSTO, INFO, linijkaFerii, ILE_NARAZ, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };
