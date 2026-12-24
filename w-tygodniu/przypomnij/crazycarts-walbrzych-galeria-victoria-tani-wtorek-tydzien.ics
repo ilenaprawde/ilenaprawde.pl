@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:crazycarts-walbrzych-galeria-victoria-tani-wtorek-tydzien@ilenaprawde
+ .pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270112T100000
+DTEND;TZID=Europe/Warsaw:20270112T210000
+SUMMARY:Crazy Carts Galeria Victoria: Tani Wtorek – 10 min jazdy za 25 
+ zł
+LOCATION:Wałbrzych
+DESCRIPTION:25 zł za osobę zamiast 34\,99 zł. Gokarty elektryczne do d
+ riftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej. Waru
+ nki: tylko z rezerwacją online (najpóźniej 3 godziny wcześniej\, prz
+ edpłata)\; dzieci od 4 lat\, jeśli sięgają stopą pedałów\; kierow
+ ca do 90 kg Sprawdź u organizatora: https://crazycarts.pl/pl/lokalizacj
+ e/walbrzych-galeria-victoria
+URL:https://crazycarts.pl/pl/lokalizacje/walbrzych-galeria-victoria
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Crazy Carts Galeria Victoria: Tani Wtorek – 10 min jazdy za
+  25 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

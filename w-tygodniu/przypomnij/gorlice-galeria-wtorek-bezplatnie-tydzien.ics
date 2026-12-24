@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorlice-galeria-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270112T090000
+DTEND;TZID=Europe/Warsaw:20270112T160000
+SUMMARY:Gorlice: galeria sztuki we wtorek za darmo
+LOCATION:Gorlice
+DESCRIPTION:0 zł wstęp wolny. Zmienne wystawy malarstwa i sztuki region
+ u. Warunki: Wystawy czasowe przy ul. Piekarskiej 2. Sprawdź u organizat
+ ora: https://www.muzeum.gorlice.pl/dla-zwiedzajcych/bilety-wstepu
+URL:https://www.muzeum.gorlice.pl/dla-zwiedzajcych/bilety-wstepu
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Gorlice: galeria sztuki we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

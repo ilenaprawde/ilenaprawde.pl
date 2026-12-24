@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:romanow-kraszewski-wtorek-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261224T050000Z
+DTSTART;TZID=Europe/Warsaw:20270112T100000
+DTEND;TZID=Europe/Warsaw:20270112T160000
+SUMMARY:Romanów: dwór Kraszewskiego we wtorek za darmo
+LOCATION:Romanów
+DESCRIPTION:0 zł wstęp wolny. Dwór dziadków pisarza i zabytkowy park 
+ pod Białą Podlaską. Warunki: Zwiedzanie indywidualne\, bez przewodnik
+ a. Sprawdź u organizatora: http://www.muzeumkraszewskiego.pl/informacje
+ -ogolne
+URL:http://www.muzeumkraszewskiego.pl/informacje-ogolne
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Romanów: dwór Kraszewskiego we wtorek za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR
