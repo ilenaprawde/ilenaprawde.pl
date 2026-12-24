@@ -31,7 +31,7 @@
  };
  const BEZ_OP = { g12: 1, 'allegro-smart': 1, opony: 1 };                      // ramka progu = to samo co wykres progu
  // ---- jedna liczba: rozbicie dziennie / miesięcznie / rocznie (koszty roczne) ----
- const ROZBICIE = /^ROCZNIE$/;
+ const ROZBICIE = /^(ROCZNIE|ZA SEZON)$/;
 
  const f0 = c.f; let ost = null, czeka = false;
  c.f = function (v) { const r = f0.apply(this, arguments); ost = { r, v }; if (!czeka) { czeka = true; Promise.resolve().then(() => { czeka = false; rysuj(ost.r, ost.v); }); } return r; };
@@ -101,7 +101,9 @@
   if (!jest && ROZBICIE.test(r.sk || '') && r.sv > 0) {
    jest = true;
    const g = el('div', 'rozb');
-   [['dziennie', r.sv / 365], ['miesięcznie', r.sv / 12], ['rocznie', r.sv]].forEach(([n, x]) => { const t = el('div', 'kaf'); t.appendChild(el('b', null, x < 10 ? x.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł' : zlc(x))); t.appendChild(el('span', null, n)); g.appendChild(t); });
+   // N408: dzień i miesiąc z wierszy rachunku, gdy są (dojazd: dzień jazdy, nie rok ÷ 365; farelka i koc: miesiąc grzania, kwota za sezon)
+   const wR = re => { const w = r.l.find(([a]) => re.test(a)), x = w ? liczba(w[1]) : NaN; return isFinite(x) ? x : null; }, dzR = wR(/^(Dziennie|Jedna noc)$/), miR = wR(/^(Miesięcznie|Miesiąc nocy)$/);
+   [[c.id === 'dojazd' ? 'za dzień jazdy' : c.id === 'koc-elektryczny' ? 'jedna noc' : 'dziennie', dzR != null ? dzR : r.sv / 365], ['miesięcznie', miR != null ? miR : r.sv / 12], [r.sez ? 'za sezon' : 'rocznie', r.sv]].forEach(([n, x]) => { const t = el('div', 'kaf'); t.appendChild(el('b', null, x < 10 ? x.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł' : zlc(x))); t.appendChild(el('span', null, n)); g.appendChild(t); });
    W.appendChild(g);
   }
   W.hidden = !jest;
@@ -123,7 +125,7 @@
    pz.classList.toggle('twoje', zm && !samoPal && !zFilmu);
   }
   // suma paragonu
-  const ps = $('psuma'); if (ps) { ps.innerHTML = ''; ps.appendChild(el('span', 'l', r.sk || '')); ps.appendChild(el('span', 'fill')); ps.appendChild(el('span', 'r', r.svt || (r.sv != null ? I.zl(r.sv) : ''))); }
+  const ps = $('psuma'); if (ps) { ps.innerHTML = ''; ps.appendChild(el('span', 'l', r.sk || '')); ps.appendChild(el('span', 'fill')); ps.appendChild(el('span', 'r', r.svt || r.sv != null ? I.svtL(r) : '')); }
  }
 
  // ---- start animacji: strona widoczna (nie prerender) i wynik na ekranie; po intro ----
@@ -148,7 +150,7 @@
    const eps0 = I.ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).sort((a, b) => a.nr - b.nr);
    // N226: znaczniki są już w HTML z budowy (data-sig) – przerysuj tylko, gdy stan jest inny (np. minęła godzina publikacji); bez przesuwania układu
    const pub = o => !!(o.yt && o.pa && Date.now() >= Date.parse(o.pa));
-   const eps = eps0.filter(o => pub(o) || o === eps0.find(x => !pub(x)));   // N338b: z zapowiedzi tylko najbliższa (jak w budowie)
+   const eps = eps0.filter(pub);   // N408: tylko opublikowane (jak w budowie)
    const sig = eps.map(o => o.nr + (pub(o) ? 'y' : 'w')).join(',');
    if (kt.dataset.sig !== sig) { kt.innerHTML = ''; kt.dataset.sig = sig;
    eps.forEach(o => {
@@ -156,7 +158,7 @@
      const a = el('a', 'ytl'); a.href = 'https://youtube.com/shorts/' + o.yt; a.target = '_blank'; a.rel = 'noopener';
      a.setAttribute('aria-label', 'Odcinek #' + o.nr + ' na YouTube (nowa karta)');
      const im = el('img'); im.src = '/img/youtube.svg'; im.alt = ''; im.width = 24; im.height = 17; a.appendChild(im); a.appendChild(el('span', null, 'Odc. #' + o.nr)); kt.appendChild(a);
-    } else kt.appendChild(el('span', 'ytw', 'Odc. #' + o.nr + ' wkrótce'));
+    }
    }); }
    kt.hidden = !eps.length;
   }

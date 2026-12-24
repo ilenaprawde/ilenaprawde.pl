@@ -11,7 +11,6 @@ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=
 const opub=o=>!!(o.yt&&o.pa&&Date.now()>=Date.parse(o.pa));   // film widoczny dopiero od godziny publikacji
 const filmUrl=o=>'https://youtube.com/shorts/'+o.yt;
 const dm=iso=>{const d=new Date(iso);return isNaN(d)?'':String(d.getDate())+'.'+String(d.getMonth()+1).padStart(2,'0')};   // 18.11
-const wkrotce=o=>'🎬 film #'+o.nr+' wkrótce'+(o.pa&&Date.now()<Date.parse(o.pa)?' · '+dm(o.pa):'');
 const opis=o=>o.tytul||o.nazwa||'';
 // ikonka ▶ przy #N – tylko gdy film opublikowany (oo z opub()==true); klikalna, otwiera film na YouTube w nowej karcie
 const playIcon=oo=>{const pl=el('span','play','▶');pl.setAttribute('role','link');pl.tabIndex=0;pl.title='Obejrzyj film #'+oo.nr+' na YouTube';pl.setAttribute('aria-label','Obejrzyj film #'+oo.nr+' na YouTube');
@@ -90,9 +89,8 @@ function kalk(c){
  try{const H=location.hash.slice(1);if(H.indexOf('=')>0){new URLSearchParams(H).forEach((w,k)=>{if(c.in.some(x=>x.id===k))P.set(k,w)});history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
  const hasP=id=>P.has(id)&&!(id==='z'&&/^[a-z]+$/i.test(P.get(id)));   // ?z=fb to znacznik promocji, nie wartość pola 'z'
  if(c.id==='abonament'){const ln=el('a','cmpl','Porównaj oferty wszystkich sieci →');ln.href=(window.ILE_BAZA||'')+'/abonamenty/';const sh=$('share'),ak=sh&&(sh.closest('.akcje')||sh);if(ak)ak.parentNode.insertBefore(ln,ak)}
- const fb=$('filmy'),fl=ODCINKI.filter(o=>o.id===c.id).sort((x,y)=>x.nr-y.nr);if(fb)fb.hidden=!fl.length;
- if(fb&&fl.length){fl.forEach(o=>{if(opub(o)){fb.appendChild(blokFilmu(o))}
-   else fb.appendChild(el('div','soonl',wkrotce(o)))})}
+ const fb=$('filmy'),fl=ODCINKI.filter(o=>o.id===c.id&&opub(o)).sort((x,y)=>x.nr-y.nr);if(fb)fb.hidden=!fl.length;
+ if(fb&&fl.length)fl.forEach(o=>fb.appendChild(blokFilmu(o)));   // N408: do dnia publikacji nic o filmie
  const asc=[...eps].sort((x,y)=>x-y),ktag=$('ktag');
  if(!ktag.dataset.sig){ktag.innerHTML='';   // N226: znaczniki odcinków z budowy (data-sig) zostają – rysuje je nowy.js tylko przy zmianie stanu
  if(asc.length){ktag.appendChild(document.createTextNode('ODC. '));
@@ -187,8 +185,8 @@ function kalk(c){
    bx.hidden=B.length<2;if(B.length>=2){const mx=Math.max(...B.map(x=>x.v)),mn=Math.min(...B.map(x=>x.v));bx.appendChild(el('h2','kh','PORÓWNANIE'));
     B.forEach(x=>{const d=el('div','bar'+(x.v===mn?' min':x.v===mx?' max':''));const l=el('div','bl');l.appendChild(el('span',null,x.a));l.appendChild(el('b',null,x.b));d.appendChild(l);
      const tr=el('div','bt');const fi=el('div','bf');fi.style.width=(mx>0?Math.max(2,x.v/mx*100):0)+'%';tr.appendChild(fi);d.appendChild(tr);bx.appendChild(d)})}}
-  $('sk').textContent=r.sk;const sv=$('sv');{const t=String(r.svt||zl(r.sv));sv.textContent=/NaN|Infinity|∞/.test(t)?'–':t}
-  let pod=$('spod');if(r.pod){if(!pod){pod=el('p','small spod');pod.id='spod';sv.closest('.sum').after(pod)}pod.textContent=r.pod;pod.style.color=r.podKol==='red'?'var(--red)':'';pod.style.fontWeight=r.podKol==='red'?'700':''}else if(pod)pod.remove();
+  $('sk').textContent=r.sk;const sv=$('sv');{const t=window.ILE.svtL(r);sv.textContent=/NaN|Infinity|∞/.test(t)?'–':t}
+  let pod=$('spod');if(r.pod&&r.sk!=='SPRAWDŹ DANE'){if(!pod){pod=el('p','small spod');pod.id='spod';sv.closest('.sum').after(pod)}pod.textContent=r.pod;pod.style.color=r.podKol==='red'?'var(--red)':'';pod.style.fontWeight=r.podKol==='red'?'700':''}else if(pod)pod.remove();
   {let op=$('op');const ore=c.op?new RegExp(c.op):null,or=r.kiedy?['Kiedy znów dostaniesz taką ofertę',r.kiedy]:ore&&r.l.find(([x])=>ore.test(x));
    if(or){if(!op){op=el('p','op');op.id='op';($('spod')||sv.closest('.sum')).after(op)}op.textContent='';op.classList.toggle('kiedy',!!r.kiedy);op.appendChild(el('span',null,or[0]));op.appendChild(el('b',null,or[1]))}else if(op)op.remove()}
   sv.style.color=r.kol?'var(--'+r.kol+')':/OSZCZ|TAŃSZE|NAJTANIEJ/.test(r.sk)?'var(--green)':r.sv>=500?'var(--red)':r.sv>=50?'var(--amber)':'var(--green)';if(window.__rstChk)window.__rstChk()}
@@ -200,8 +198,6 @@ function kalk(c){
   rb.onclick=()=>{RUSZONE.clear();if(c.wst){c.wst=null;opisPrzykladu(null)}c.in.forEach(x=>{const e=$('f_'+x.id);if(x.chk)e.checked=x.v==='1';else{e.value=x.v;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(x.v))))}});
    try{const Q=new URLSearchParams(location.search);c.in.forEach(x=>Q.delete(x.id));history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q.toString():'')+location.hash)}catch(e){}
    run();rb.hidden=true};setTimeout(window.__rstChk,0)}
- // „Ceny sprawdzone: DD.MM.RRRR” – tylko kalkulatory z cenami śledzonymi przez tygodniową kontrolę (dane/ceny_sprawdzone.json; plik zapisuje automat)
- fetch('/dane/ceny_sprawdzone.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{const d=j&&j[c.id],e=$('csd');if(e&&/^\d{4}-\d{2}-\d{2}$/.test(d||'')){e.textContent='Ceny sprawdzone: '+d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4);e.hidden=false}}).catch(()=>{});
  function link(){const q=new URLSearchParams();c.in.forEach(x=>{const e=$('f_'+x.id);q.set(x.id,x.chk?(e.checked?'1':'0'):e.value.trim())});if(c.lista)q.set('k',c.zS(items));return location.origin+(window.__p0?window.__p0.split('?')[0].split('#')[0]:location.pathname)+'?'+q.toString()}
  const msg=$('msg');
  // N229: „Udostępnij” (N234; dawniej „Wyślij jako obrazek”, obrazek.js) – obrazek z wynikiem powstaje w przeglądarce, niczego nie wysyłamy. Kwoty użytkownika są TYLKO na obrazku:

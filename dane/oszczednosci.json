@@ -70,7 +70,7 @@
   {
    "id": "pizza-dom",
    "porada": "Pizza w domu zamiast z dowozu",
-   "zl_rok": 969.36,
+   "zl_rok": 970.92,
    "grupa": "pizza",
    "kalkulator": "pizza",
    "odcinek": 25,
@@ -96,7 +96,7 @@
    "grupa": null,
    "kalkulator": "opony",
    "odcinek": 9,
-   "zalezy": "Zależy od przebiegu – opłaca się, gdy jeździsz mniej niż ok. 30 000 km rocznie.",
+   "zalezy": "Zależy od przebiegu – opłaca się, gdy jeździsz mniej niż ok. 32 000 km rocznie.",
    "przyklad": "Opony klasy średniej, 10 000 km rocznie, różnica za 5 lat podzielona na lata.",
    "krotko": "10 tys. km rocznie, przez 5 lat."
   },

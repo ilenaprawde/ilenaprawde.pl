@@ -277,7 +277,24 @@ function polaI(c, { I, CD }) {
   return out;
 }
 
+// N408: id kalkulatora → data „stan na …” = najstarszy z ostatnich udanych odczytów JEGO cen z automatu (pola_auto). Gdy w polu stoi inna cena niż odczytana
+// (np. taryfa od 1.01) – bez podstawiania, bo data byłaby nieprawdziwa.
+function stanyAuto(I, CD) {
+  const out = {}, zle = new Set();
+  ((CD && CD.pola_auto) || []).forEach(p => {
+    const c = I.KALK.find(k => k.id === p.kalk), x = c && c.in.find(y => y.id === p.pole); if (!c || !x || !/^\d{4}-\d\d-\d\d$/.test(p.data || '')) return;
+    if (Math.abs(I.num(x.v) - p.cena) > 1e-9) return void zle.add(c.id);
+    if (!out[c.id] || p.data < out[c.id]) out[c.id] = p.data;
+  });
+  zle.forEach(k => delete out[k]);
+  Object.keys(out).forEach(k => { out[k] = out[k].split('-').reverse().join('.'); });
+  return out;
+}
+
+// N408: pola w zł, które są założeniem przykładu (nie ceną ze źródła)
+const POLA_ZALOZENIE = { lpg: ['c'], dostawa: ['k'], zappsy: ['w'], gwarancja: ['c', 'n'], stopien: ['k'], pokoj: ['k'], wyjazd: ['k'], pizza: ['de'], suszarka: ['q'], 'cena-jednostkowa': ['c'], 'promocja-start': [] };
 function kontekstLiczb(c, { I, CD }) {
+  const PI = polaI(c, { I, CD });
   const z = zrodloKalk(c, { I, CD }), v0 = I.licz(c).v;
   const jak = P => x => x === P || (P && x.id === P.id && x.l === P.l && x.u === P.u);
   const poz = (CD && CD.pozycje) || [], gazA = !!(CD && Array.isArray(CD.kalk_auto) && CD.kalk_auto.includes('@OGRZ_POLA'));
@@ -287,7 +304,8 @@ function kontekstLiczb(c, { I, CD }) {
   const pola = c.in.filter(x => !x.chk && !x.txt && !x.opt && x.v !== '' && x.v != null && I.widoczne(x, v0) && isFinite(I.num(x.v)) && I.num(x.v) !== 0);   // pole z zerem (np. „Inny serwis”) = nieużyte w przykładzie
   const wiersze = pola.map(x => {
     const p = auto(x), zl = /zł/.test(x.u || '');
-    const rodz = p ? (/średni/i.test(p.nazwa || '') ? `średnia podawana przez ${p.zrodlo || 'źródło'}, sprawdzana automatem` : `cena sprawdzana automatem u źródła (${p.zrodlo || 'źródło'})`)
+    const zal = (POLA_ZALOZENIE[c.id] || []).includes(x.id), pi = PI[x.id];   // N408: pole z „i” = z automatu, to samo źródło co w „i”
+    const rodz = zal ? 'założenie przykładu – wpisz swoje' : !p && pi ? `cena sprawdzana automatem u źródła (${(/\(([^()]+)\)/.exec(pi.t) || [])[1] || 'apteki internetowe'})` : p ? (/średni/i.test(p.nazwa || '') ? `średnia podawana przez ${p.zrodlo || 'źródło'}, sprawdzana automatem` : `cena sprawdzana automatem u źródła (${p.zrodlo || 'źródło'})`)
       : zl ? (z.rodz === 'urz' ? 'kwota przykładowa – wpisz swoją' : 'cena ze źródła, sprawdzona ręcznie') : 'założenie przykładu – wpisz swoje';
     return `<li><b>${esc(krotkaEtykieta(x.l))}</b>: ${esc(rodz)}</li>`;
   });
@@ -295,11 +313,11 @@ function kontekstLiczb(c, { I, CD }) {
   let wplyw = [];
   try {
     const sv0 = Math.abs(+I.licz(c).r.sv);
-    if (isFinite(sv0) && sv0 > 0) wplyw = pola.filter(x => !auto(x)).map(x => { let d = 0;
+    if (isFinite(sv0) && sv0 > 0) wplyw = pola.filter(x => !auto(x) && !PI[x.id]).map(x => { let d = 0;
       try { const zm = {}; zm[x.id] = String(Math.round(I.num(x.v) * 1.2 * 1e4) / 1e4).replace('.', ','); d = Math.abs(Math.abs(+I.licz(c, zm).r.sv) - sv0) / sv0; } catch (e) { d = 0; }
       return [x, isFinite(d) ? d : 0]; }).filter(a => a[1] > 0.001).sort((a, b) => b[1] - a[1]).slice(0, 2).map(a => malaLitera(krotkaEtykieta(a[0].l).replace(/[?:]+$/, '')));
   } catch (e) { wplyw = []; }
-  const maAuto = pola.some(auto);
+  const maAuto = pola.some(x => auto(x) || PI[x.id]);
   const inny = c.inny || [
     wplyw.length ? `Wynik będzie inny, gdy Twoje liczby różnią się od przykładu – najbardziej zmienia go: ${wplyw.join(' i ')}.` : 'Wynik będzie inny, gdy Twoje liczby różnią się od przykładu.',
     maAuto ? 'Ceny w polach zmieniają się same, gdy automat znajdzie nową cenę u źródła.' : ''].filter(Boolean).join(' ');
@@ -463,7 +481,7 @@ function s(){var h=Math.ceil(m.getBoundingClientRect().bottom+window.scrollY)+12
 if('ResizeObserver' in window)new ResizeObserver(s).observe(m);addEventListener('load',s);setTimeout(s,400)})()</script>
 <script>(function(){var r='';try{r=new URL(document.referrer).hostname}catch(e){}if(!/(^|\\.)ilenaprawde\\.pl$/.test(r))return;
 document.querySelectorAll('a[href*="?z=osadz"]').forEach(function(a){a.href=a.href.replace('?z=osadz','')})})()</script>`;
-function osadz({ c, PR, css, skrypty, dz, zrl, nota = '' }) {
+function osadz({ c, PR, css, skrypty, dz, zrl, nota = '', stan = '' }) {
   const t = c.h1 || c.st || c.t, kalkUrl = `${ORIGIN}/kalkulatory/${c.id}/`;
   return `<!doctype html>
 <html lang="pl">
@@ -479,7 +497,7 @@ function osadz({ c, PR, css, skrypty, dz, zrl, nota = '' }) {
 <link rel="stylesheet" href="/proba.css?v=${css}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body data-strona="kalk" data-id="${c.id}" data-baza="" class="osadz ${dz}">
+<body data-strona="kalk" data-id="${c.id}"${stan} data-baza="" class="osadz ${dz}">
 <main class="os-in">
 <header class="os-pas"><a class="os-marka" href="${kalkUrl}?z=osadz" target="_blank" rel="noopener"><img src="/img/app/ikona-192.png" width="40" height="40" alt="Ile Naprawdę"><span>Ile Naprawdę</span></a></header>
 <section class="card hero" aria-labelledby="h1">
@@ -508,4 +526,4 @@ ${WYSOKOSC_JS}
 `;
 }
 
-module.exports = { polaI, NOTA_LEKI, KALK_LEKI, notaLeki, oNas, zasady5, kontekstLiczb, jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };
+module.exports = { polaI, stanyAuto, NOTA_LEKI, KALK_LEKI, notaLeki, oNas, zasady5, kontekstLiczb, jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };

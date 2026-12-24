@@ -62,6 +62,7 @@ const D = {
   kawa: k => [`Liczymy 5,7 g kawy na filiżankę, tyle co w kapsułce. Sypiesz 10 g? Zaoszczędzisz ${k.z({ g: '10' })} rocznie.`, 'Bez ceny ekspresu i prądu.'],
   'kapsulki-czy-proszek': k => [`Liczba prań z opakowania zakłada dawkę producenta. Sypiesz dwa razy więcej? Wtedy taniej wychodzą kapsułki, o ${k.zlc(Math.abs(k.sv({ pp: String(k.num1('pp') / 2).replace('.', ',') })))} rocznie.`],
   'swieze-czy-mrozone': k => [`Zjadasz też obraną łodygę brokuła? Zostaje ok. 95% wagi, a świeży wychodzi taniej o ${k.zl(k.sv({ ys: '95' }))} za kilogram.`, 'Świeży, którego nie zdążysz zjeść, jest najdroższy.'],
+  'ulga-internet': () => ['Ulga działa tylko, gdy płacisz podatek. Zarabiasz albo dostajesz emeryturę do ok. 2500 zł brutto miesięcznie? Podatek i tak wynosi zero, więc nic nie odzyskasz.', 'Korzystałeś z tej ulgi wcześniej niż za 2025 rok? Drugi raz jej nie dostaniesz.'],
   drukarka: () => ['Liczymy strony czarno-białe, bez papieru i bez tuszu z pudełka. Wydajność podają producenci – w domu bywa niższa.', 'Rzadko drukujesz? Tusz może zaschnąć.']
 };
 function pomoc(I, c) {
@@ -85,8 +86,47 @@ function dopiski(I, c) {
   return o;
 }
 const popraw = t => t.replace(/\bod ok\. /g, 'od ').replace(/\bdo ok\. /g, 'do ').replace(/ok\. (ok\. )+/g, 'ok. ').replace(/–ok\. /g, '–').replace(/(\d)[ \u202f](?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:zł|kWh|MJ|kg|l|m²|g)(?![\p{L}]))/gu, '$1\u00a0').replace(/\bok\. /g, 'ok.\u00a0');
+// N408: odpowiedzi w „Pytaniach” z kwotami, które zależą od cen z automatu – liczone TYM SAMYM wzorem co wynik (dawniej wpisane ręcznie i starzały się po zmianie ceny).
+// Klucz = dokładne pytanie z pola faq w dane.js; {dat} = data ostatniego odczytu. Test: node test_zgodnosc.js (G, H).
+const Z = {
+  woda: (k, dat) => { const b = k.num(/^Butelki: woda/), ka = k.num(/^Butelki: kaucja/, { ok: '0' }) || 365; return {
+    'Ile kosztuje woda z butelek przez rok?': `Dla 2 osób po 1,5 l dziennie (1095 l) to 730 butelek 1,5 l. Przy PRIMAVERA 6 × 1,5 l za ${k.zl(k.num1('b'))} (Frisco.pl, ${dat}): ${k.zl(b)} rocznie, jeśli oddajesz butelki. Wyrzucane butelki: dodatkowo ${k.zl(ka)} kaucji, razem ${k.zl(b + ka)}.`,
+    'Ile kosztuje dzbanek z filtrem przez rok?': `${k.zl(k.num(/^Dzbanek z filtrem razem/))} w pierwszym roku dla 2 osób: dzbanek BRITA Marella z 3 wkładami ${k.zl(k.num1('dz'))}, 10 kolejnych wkładów po ${k.zl(k.num1('wk'))} (Frisco.pl, ${dat}) i 1095 l wody z kranu za ${k.zl(k.num(/^Woda z kranu do dzbanka/))}. Wkład wymieniasz co 4 tygodnie (producent).` }; },
+  fajerwerki: (k, dat) => ({
+    'Ile kosztuje minuta pokazu fajerwerków?': `W naszym przykładzie ${k.zl(k.num(/^Za minutę pokazu/))}: Surex Ultra Energy (100 strzałów, ok. ${k.pole('t')} sekundy) za ${k.zl(k.num1('c'))} (pyrotechshop.pl, ${dat}). Krótsza bateria zwykle wychodzi drożej za minutę, dłuższa – taniej.`,
+    'Co zmienia wynik?': 'Liczba strzałów, czas pokazu, kaliber i efekty. Większy kaliber kosztuje więcej. Przed sylwestrem ceny rosną. Miejskie imprezy sylwestrowe mają wstęp bezpłatny.' }),
+  'kapsulki-czy-proszek': (k, dat) => ({
+    'Ile kosztuje środek do jednego prania?': `PERSIL kapsułki Power 60 szt. – ${k.zl(k.num(/^Kapsułka: jedno/))}, PERSIL proszek 80 prań – ${k.zl(k.num(/^Proszek: jedno/))} (Frisco.pl, ${dat}; liczba prań z opakowania). Dla porównania 1.12.2026: BRYZA proszek 70 prań – 0,91 zł, BRYZA kapsułki 50 szt. – 1,28 zł za pranie.`,
+    'Ile zaoszczędzę na proszku zamiast kapsułek?': `Ta sama marka (PERSIL) przy 4 praniach w tygodniu: ${k.zl(k.num(/^Proszek taniej rocznie/))} rocznie (208 prań).` }),
+  pizza: k => ({
+    'Ile kosztuje pizza zrobiona w domu?': `2 duże margherity: składniki ${k.zl(k.num1('ds'))} (mąka 500 g, drożdże 30 g, passata ok. 190 g, 2 mozzarelle po 125 g, oliwa ok. 35 ml; ceny regularne Frisco.pl) + prąd ${k.zl(k.num1('de'))} (1,0 kWh – założenie, nie pomiar) = ${k.zl(k.num(/^W domu: jedno/))}, czyli ok. ${k.zl(Math.round(k.num(/^W domu: jedno/) * 50 + 1e-6) / 100)} za pizzę. Bez soli, cukru i oregano (koszt pomijalny) i bez Twojego czasu.` }),
+  frytki: (k, dat) => { const p = k.num(/^Mrożone z piekarnika: porcja/), d = k.num(/^Domowe smażone: porcja/), a = k.num(/^Mrożone z airfryera: porcja/, { s: '1' }); return {
+    'Ile kosztuje porcja frytek?': `Pół kilo gotowych frytek (ceny regularne Frisco.pl, ${dat}): mrożone z piekarnika ${k.zl(p)}, mrożone z airfryera ${k.zl(a)}, domowe z ziemniaków smażone w garnku ${k.zl(d)}.${p >= 2 * d ? ' Domowe są ponad 2 razy tańsze.' : ''}`,
+    'Ile oleju zużywają domowe frytki?': `Liczymy olej, który wsiąka: ok. 13 g w 100 g frytek (USDA FoodData Central), czyli ok. 72 ml na pół kilo – ${k.zl(k.num(/olej, który wsiąka/))} przy ${k.zl(k.num1('o'))} za litr. Reszta oleju zostaje w garnku.` }; },
+  kawa: (k, dat) => ({
+    'Ile kosztuje kawa z kapsułki?': `W przykładzie ${k.zl(k.num(/^Kapsułka: jedna kawa/))}: MK CAFE Espresso, 10 kapsułek do ekspresów Nespresso za ${k.zl(k.num1('k'))} (Frisco.pl, cena regularna, ${dat}). Na początku grudnia 2026 to samo opakowanie kosztowało 14,99 zł – cena mocno się zmienia, więc wpisz swoją.`,
+    'Ile kosztuje kawa z kawy mielonej?': `${k.zl(k.num(/^Kawa mielona: jedna/))}, gdy weźmiesz tyle kawy co w kapsułce (5,7 g): JACOBS Krönung 500 g za ${k.zl(k.num1('m'))} (Frisco.pl, cena regularna, ${dat}). Do kawiarki albo ekspresu przelewowego ludzie sypią często więcej – wpisz swoją ilość w ustawieniach.`,
+    'Ile zaoszczędzę na kawie w rok?': `Przy 2 kawach dziennie ${k.zl(k.num(/^Mielona taniej rocznie/))}: ${k.zl(k.num(/^Różnica na jednej/))} różnicy na każdej filiżance × 730 kaw. Nie liczymy ceny ekspresu ani prądu – do obu sposobów potrzebny jest ekspres albo kawiarka.` }),
+  'swieze-czy-mrozone': (k, dat) => { const s = k.num(/^Świeże: kilogram na talerzu/), m = k.num(/^Mrożone: kilogram na talerzu/); return {
+    'Co taniej zimą: świeży czy mrożony brokuł?': `${s <= m ? 'Świeży' : 'Mrożony'}. W sklepie: ${k.zl(k.num(/^Świeże: kilogram w sklepie/))}/kg (FRISCO FRESH 0,5 kg za ${k.zl(k.num1('cs'))}) wobec ${k.zl(k.num(/^Mrożone: kilogram w sklepie/))}/kg (HORTEX 450 g za ${k.zl(k.num1('cm'))}). Na talerzu ${k.zl(s)} wobec ${k.zl(m)} za kg (Frisco.pl, ${dat}).${s <= m ? ' Mrożony wygrywa, gdy świeży wyrzucasz.' : ''}` }; },
+  'bilet-okresowy': (k, dat) => { const a = k.num1('a'), b = k.num1('b'); return {
+    'Ile kosztuje bilet 30-dniowy i 90-dniowy w Warszawie?': `Bilet imienny normalny, strefa 1: 30-dniowy ${k.zl(a)}, 90-dniowy ${k.zl(b)} (${dat}); ulgowe o połowę taniej. Strefa 1+2: 180 zł i 460 zł (wtp.waw.pl, 1.12.2026).`,
+    'Ile zaoszczędzę na bilecie 90-dniowym?': `W strefie 1: ${k.zl(3 * a - b)} na każde 90 dni (3 × ${k.zl(a)} = ${k.zl(3 * a)} zamiast ${k.zl(b)}), czyli ${k.zl(4 * (3 * a - b))} rocznie przy 4 biletach 90-dniowych zamiast 12 biletów 30-dniowych. W strefie 1+2: 80 zł na 90 dni.` }; },
+  'podzial-abonamentu': k => { const o = n => k.zl(k.num(/^Na osobę: miesięcznie/, { n: String(n) })); return {
+    'Dlaczego przy mniejszej liczbie osób wychodzi drożej?': `Cena planu jest stała, więc dzielisz ją przez mniej osób. Family za ${k.zl(k.num1('c'))} to ${o(6)} na osobę przy 6 osobach, ${o(4)} przy 4 i ${o(3)} przy 3.` }; },
+  'allegro-smart': (k, dat) => ({
+    'Od jakiej kwoty jest darmowa dostawa ze Smart?': `Od 49,90 zł u jednego sprzedającego (allegro.pl/smart, 25.11.2026); darmowe są też zwroty. Smart roczny kosztuje ${k.zl(k.num1('r'))}, miesięczny ${k.zl(k.num1('m'))} (${dat}).` }),
+  dostawa: k => { const p = k.num1('p'), d = k.num1('d'); return {
+    'Kiedy dorzucenie do darmowej dostawy się opłaca?': `Gdy dorzucona rzecz kosztuje mniej niż dostawa. Przykład: masz w koszyku ${k.zl(p - 9)} i dorzucasz rzecz za 9 zł – płacisz ${k.zl(p)} zamiast ${k.zl(p - 9)} + ${k.zl(d)} = ${k.zl(p - 9 + d)}, czyli ${k.zl(d - 9)} mniej.` }; },
+  suszarka: (k, dat, I) => ({
+    'Czy suszenie na kaloryferze jest za darmo?': `Nie: odparowanie 1 l wody zabiera ok. 0,68 kWh ciepła z domu. Koszt tego ciepła zależy od źródła: gaz ok. ${k.zl(Math.round(k.num1('q') * 100) / 100)}/kWh, pompa ciepła ok. ${k.zl(Math.round(I.num(I.PRAD.v) / 3 * 100) / 100)}/kWh, grzejnik elektryczny ok. ${k.zl(Math.round(I.num(I.PRAD.v) * 100) / 100)}/kWh (Tauron G11).` })
+};
 // pytania z żywymi kwotami – dokładane do c.faq przy budowie (raz)
 function pytania(I) {
+  Object.keys(Z).forEach(id => { const c = I.KALK.find(x => x.id === id); if (!c || c._zywe) return; c._zywe = new Set();
+    const w = Z[id](pomoc(I, c), I.przykladPodstaw(c, '{data}'), I);
+    Object.entries(w).forEach(([q, a]) => { if (/NaN|undefined|Infinity/.test(a)) throw new Error(`dopiski.js: ${id} „${q}”: ${a}`);
+      const p = (c.faq || []).find(f => f[0] === q); if (!p) throw new Error(`dopiski.js: ${id} – nie ma pytania „${q}” w faq (dane.js)`); p[1] = popraw(a); c._zywe.add(q); }); });
   const c = I.KALK.find(x => x.id === 'ogrzewanie'); if (!c || c._dop) return; c._dop = 1;
   const k = pomoc(I, c);
   c.faq.splice(1, 0, ['Czy kalkulator uwzględnia kaloryczność opału?', `Tak. Ekogroszek liczymy po 26 MJ/kg, pellet po 18 MJ/kg. Dla domu z przykładu ekogroszek 24 MJ/kg to ${k.w(/^Ekogroszek/, { ke: '24' })} rocznie, a 28 MJ/kg – ${k.w(/^Ekogroszek/, { ke: '28' })}. Pellet 16,5 MJ/kg to ${k.w(/^Pellet/, { kp: '16,5' })}, a 19 MJ/kg – ${k.w(/^Pellet/, { kp: '19' })}. Swoją liczbę z worka wpiszesz pod polami, w „${require('./uklad_dane.js').nazwaZaaw(c)}”.`]);

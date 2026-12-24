@@ -31,11 +31,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=f46a6e6c">
+<link rel="stylesheet" href="/proba.css?v=86777a8c">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/uklad.css?v=2e3dfdb7">
 </head>
-<body data-strona="kalk" data-id="zamiennik" data-baza="" class="dz-apteka uk uk-zwykly">
+<body data-strona="kalk" data-id="zamiennik" data-stan="zamiennik:22.12.2026;g12:21.12.2026;tankowanie:24.12.2026" data-baza="" class="dz-apteka uk uk-zwykly">
 <header class="ban k" id="ban"><div class="bin">
 <a class="ey" href="/"><picture><source type="image/webp" srcset="/img/awatar/awatar-28.webp?v=n175 1x, /img/awatar/awatar-56.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-28.png?v=n175" srcset="/img/awatar/awatar-28.png?v=n175 1x, /img/awatar/awatar-56.png?v=n175 2x" width="28" height="28" alt=""></picture><span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>lek z apteki?</span></span></span></p>
@@ -80,7 +80,7 @@ if(window.__intro)document.addEventListener('intro-koniec',start,{once:true});el
 <section class="card uk-info" aria-labelledby="hs">
  <h2 id="hs">Skąd te liczby?</h2>
  <p class="pyt">Znana marka i zamiennik: ta sama substancja, dawka i liczba sztuk. Jaka jest różnica w cenie? Wpisz swoje ceny.</p>
- <p class="ktag" id="ktag" data-sig="3y,4y,94w"><a class="ytl" href="https://youtube.com/shorts/aHd9EIZBv8s" target="_blank" rel="noopener" aria-label="Odcinek #3 na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #3</span></a><a class="ytl" href="https://youtube.com/shorts/FDqv7ivoM6A" target="_blank" rel="noopener" aria-label="Odcinek #4 na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #4</span></a><span class="ytw">Odc. #94 wkrótce</span></p>
+ <p class="ktag" id="ktag" data-sig="3y,4y"><a class="ytl" href="https://youtube.com/shorts/aHd9EIZBv8s" target="_blank" rel="noopener" aria-label="Odcinek #3 na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #3</span></a><a class="ytl" href="https://youtube.com/shorts/FDqv7ivoM6A" target="_blank" rel="noopener" aria-label="Odcinek #4 na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #4</span></a></p>
  
  
  <p class="zrl" id="zrl">Ceny sprawdza automat u źródła · stan na 22.12.2026 · <a href="/jak-liczymy/">Jak liczymy →</a></p>
@@ -103,9 +103,8 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
   <div id="bars" hidden></div>
   <h3>Wzór</h3><p class="mono-s" id="cw">różnica na opakowaniu = cena znanej marki − cena zamiennika; przy większej liczbie opakowań × ich liczba; procent = różnica ÷ wyższa cena × 100</p>
   <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1"><ul class="zrodla"><li>Ceny z aptek internetowych.</li><li>Obie ceny w każdej parze są z tej samej apteki i z tego samego dnia; w innych aptekach mogą być inne.</li><li>Porównujemy tylko opakowania z tą samą substancją, dawką, postacią i liczbą sztuk.</li><li>Ceny w polach domyślnych (stan na 22.12.2026): ibuprofen 200 mg, 50 tabletek powlekanych – 34,49 zł i 9,19 zł (apteki internetowe).</li><li>To nie jest porada medyczna.</li></ul></div>
-  <h3>Jak liczymy</h3><p class="mono-s">Liczymy wzorem: różnica na opakowaniu = cena znanej marki − cena zamiennika; przy większej liczbie opakowań × ich liczba; procent = różnica ÷ wyższa cena × 100. Wartości domyślne (przykład do podmiany): znana marka 34,49 zł, zamiennik 9,19 zł, ile opakowań 1. Ceny z aptek internetowych. Obie ceny w każdej parze są z tej samej apteki i z tego samego dnia; w innych aptekach mogą być inne. Data cen: 22.12.2026.</p>
+  <h3>Jak liczymy</h3><p class="mono-s">Liczymy wzorem: różnica na opakowaniu = cena znanej marki − cena zamiennika; przy większej liczbie opakowań × ich liczba; procent = różnica ÷ wyższa cena × 100. Wartości domyślne (przykład do podmiany): Znana marka 34,49 zł, Zamiennik 9,19 zł, Ile opakowań 1. Ceny z aptek internetowych. Obie ceny w każdej parze są z tej samej apteki i z tego samego dnia; w innych aptekach mogą być inne. Data cen: 22.12.2026.</p>
   <h3>Skąd liczby w polach</h3><ul class="mono-s rodz"><li><b>Znana marka</b>: cena sprawdzana automatem u źródła (apteki internetowe)</li><li><b>Zamiennik</b>: cena sprawdzana automatem u źródła (apteki internetowe)</li><li><b>Ile opakowań</b>: założenie przykładu – wpisz swoje</li></ul><h3>Kiedy wynik będzie inny</h3><p class="mono-s">Wynik będzie inny, gdy w Twojej aptece ceny są inne albo kupujesz więcej niż jedno opakowanie. Ceny w polach zmieniają się same, gdy automat znajdzie nową cenę u źródła.</p>
-  <p class="spr" id="csd" hidden></p>
   <details class="wklej" id="wklej"><summary>Wklej u siebie</summary>
    <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="/dla-mediow/">Jak to zrobić →</a></p>
    <textarea id="kod-zamiennik" class="kod" rows="4" readonly aria-label="Kod do wklejenia">&lt;iframe src=&quot;https://ilenaprawde.pl/osadz/zamiennik/&quot; title=&quot;Ile kosztuje zamiennik leku? – kalkulator ilenaprawde.pl&quot; data-ile=&quot;zamiennik&quot; style=&quot;width:100%;max-width:640px;height:640px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
@@ -150,14 +149,14 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><span id="lk-a"></span> <b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=82a6b114"></script>
-<script src="/nowy.js?v=04fba529"></script>
+<script src="/dane.js?v=751f240d"></script>
+<script src="/nowy.js?v=9f51a9fe"></script>
 <script src="/obrazek.js?v=44dadee1"></script>
 <script type="application/json" id="pola-i">{"m":{"v":"34,49","t":"Cena z aptek internetowych z 22.12.2026. Sprawdzamy co tydzień. Możesz wpisać swoją."},"z":{"v":"9,19","t":"Cena z aptek internetowych z 22.12.2026. Sprawdzamy co tydzień. Możesz wpisać swoją."}}</script>
 <script src="/pola.js?v=ddc04f2b"></script>
 <script type="application/json" id="uk-d">{"ik":{"m":"pill","z":"wl-tabletka","n":"package"},"n":{"m":["Znana marka","cena opakowania"],"z":["Zamiennik","cena opakowania"]},"z":{"m":"cena opakowania","z":"cena opakowania"},"svg":{"pill":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7\"/>\u003cpath d=\"M8.5 8.5l7 7\"/>\u003c/svg>","wl-tabletka":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0\"/>\u003cpath d=\"M7 12h10\"/>\u003c/svg>","package":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5\"/>\u003cpath d=\"M12 12l8 -4.5\"/>\u003cpath d=\"M12 12l0 9\"/>\u003cpath d=\"M12 12l-8 -4.5\"/>\u003cpath d=\"M16 5.25l-8 4.5\"/>\u003c/svg>"}}</script>
 <script src="/uklad.js?v=ba85434f"></script>
-<script src="/app.js?v=4850905f"></script>
+<script src="/app.js?v=d9b483a7"></script>
 <script src="/ulubione.js?v=a90cac22"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;
 function ok(){var s=b.textContent;b.textContent='Skopiowano ✓';setTimeout(function(){b.textContent=s},2500)}

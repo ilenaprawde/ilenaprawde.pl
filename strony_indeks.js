@@ -169,7 +169,7 @@ function ld(W, url, ORIGIN) {
 const INDEKS_LINKI = '2026-12';
 function tresc(W, lista, baza, okr, staly = false, P = null) {   // staly: na /indeks/ – link do stałego adresu tego wydania; P = pozycje /ceny/ (N343b)
   const H = P && W.miesiac >= INDEKS_LINKI ? SC.mapaHistorii(P) : null;
-  const pr = W.probny ? `<section class="card ix-pr"><p><span class="cz-pr">Wydanie próbne</span> Historia cen zaczyna się ${dataD(W.start_historii || W.okres.od)}, więc porównujemy ceny z ${dm(W.okres.od)}–${dm(W.okres.do)}, a nie z całego miesiąca. Pierwsze pełne wydanie: za ${MIANOWNIK[+W.miesiac.slice(5) % 12]} ${+W.miesiac.slice(5) === 12 ? +W.miesiac.slice(0, 4) + 1 : W.miesiac.slice(0, 4)}, 1. dnia kolejnego miesiąca.</p></section>` : '';
+  const pr = W.probny ? `<section class="card ix-pr"><p><span class="cz-pr">Wydanie próbne</span> Historia cen zaczyna się ${dataD(W.start_historii || W.okres.od)}, więc porównujemy ceny z ${dm(W.okres.od)}–${dm(W.okres.do)}, a nie z całego miesiąca. Pierwsze pełne wydanie ukaże się 1 ${MIES[(+W.miesiac.slice(5) + 1) % 12]}: za ${MIANOWNIK[+W.miesiac.slice(5) % 12]} ${+W.miesiac.slice(5) === 12 ? +W.miesiac.slice(0, 4) + 1 : W.miesiac.slice(0, 4)}.</p></section>` : '';
   const inne = lista.filter(Z => Z.miesiac !== W.miesiac);
   const html = `<section class="card rk-glowa">${okr}<p class="cz-data">Indeks Ile Naprawdę · ${esc(nazwaPelna(W))}</p><h1>Co podrożało, co <mark>potaniało</mark> w ${esc(okrK(W))}?</h1>
 <p class="pyt">${esc(zdanie(W))}</p></section>

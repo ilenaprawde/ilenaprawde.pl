@@ -11,13 +11,14 @@
       .replace(/(\d),(\d)/g, '$1$2').replace(/[^a-z0-9+]+/g, ' ').trim();
   }
   function slowa(s) { return norm(s).split(' ').filter(Boolean); }
-  function rdzen(w) { return w.length <= 4 ? w : w.slice(0, Math.max(4, w.length - 2)); }
+  function rdzen(w) { return w.length <= 4 ? w : w.slice(0, Math.max(w.length >= 6 ? 5 : 4, w.length - 2)); }   // N408: słowa od 6 liter – min. 5 wspólnych („śmieci” ≠ „śmierć”, „śmietana”)
   // czy słowo z zapytania pasuje do słowa z indeksu (wspólny początek; krótkie słowa – sam początek)
   function pasuje(q, t) {
     if (t === q) return 3;
     var r = rdzen(q);
     if (t.indexOf(r) === 0) return 2;
-    if (t.length >= 6 && q.indexOf(t.slice(0, Math.max(5, t.length - 2))) === 0) return 2;   // „paczkomaty” ↔ „paczkomat” (min. 5 wspólnych liter)
+    if (t.length >= 6 && q.length - t.length <= 2 && q.indexOf(t.slice(0, Math.max(5, t.length - (t.length > 7 ? 2 : 1)))) === 0) return 2;   // N408: „lodowisko” ≠ „lodówka”, „papierosy” ≠ „papier”
+      // „paczkomaty” ↔ „paczkomat” (min. 5 wspólnych liter)
     if (t.length >= 3 && q.length - t.length <= 3 && q.indexOf(t) === 0) return 1;   // krótkie słowo + końcówka: „gazem” ↔ „gaz”
     return 0;
   }

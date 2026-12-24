@@ -31,11 +31,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=f46a6e6c">
+<link rel="stylesheet" href="/proba.css?v=86777a8c">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/uklad.css?v=2e3dfdb7">
 </head>
-<body data-strona="kalk" data-id="tankowanie" data-baza="" class="dz-auto uk uk-zwykly">
+<body data-strona="kalk" data-id="tankowanie" data-stan="tankowanie:24.12.2026;g12:21.12.2026" data-baza="" class="dz-auto uk uk-zwykly">
 <header class="ban k" id="ban"><div class="bin">
 <a class="ey" href="/"><picture><source type="image/webp" srcset="/img/awatar/awatar-28.webp?v=n175 1x, /img/awatar/awatar-56.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-28.png?v=n175" srcset="/img/awatar/awatar-28.png?v=n175 1x, /img/awatar/awatar-56.png?v=n175 2x" width="28" height="28" alt=""></picture><span>ILE NAPRAWDĘ</span></a>
 <p class="bh1">Ile naprawdę kosztuje<br><span class="box" id="box"><span class="w" id="bw"><span>tankowanie?</span></span></span></p>
@@ -97,9 +97,8 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST
   <div id="bars" hidden></div>
   <h3>Wzór</h3><p class="mono-s" id="cw">litry × cena za litr</p>
   <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1"><ul class="zrodla"><li>Pojemność zbiornika: Skoda Octavia IV 1.5 TSI – 45 l (auto-data.net).</li><li>Ceny: średnie ceny paliw w Polsce z <a href="https://autocentrum.pl/" target="_blank" rel="noopener nofollow">autocentrum.pl</a> (ceny zgłaszane przez kierowców), sprawdzane codziennie rano.</li><li>Ceny w polach domyślnych (stan na 24.12.2026): benzyna 95 5,83 zł/l, diesel (ON) 6,80 zł/l, LPG 3,86 zł/l (średnie w Polsce, <a href="https://autocentrum.pl/" target="_blank" rel="noopener nofollow">autocentrum.pl</a>).</li><li>Na Twojej stacji cena może być inna.</li><li>To nie jest porada.</li></ul></div>
-  <h3>Jak liczymy</h3><p class="mono-s">Liczymy wzorem: litry × cena za litr. Wartości domyślne (przykład do podmiany): ile litrów (pełny bak skody octavii 1.5 tsi: 45 l) 45 l. Pojemność zbiornika: Skoda Octavia IV 1.5 TSI – 45 l (auto-data.net). Ceny: średnie ceny paliw w Polsce z autocentrum.pl (ceny zgłaszane przez kierowców), sprawdzane codziennie rano. Data cen: 24.12.2026.</p>
+  <h3>Jak liczymy</h3><p class="mono-s">Liczymy wzorem: litry × cena za litr. Wartości domyślne (przykład do podmiany): Ile litrów (pełny bak Skody Octavii 1.5 TSI: 45 l) 45 l. Pojemność zbiornika: Skoda Octavia IV 1.5 TSI – 45 l (auto-data.net). Ceny: średnie ceny paliw w Polsce z autocentrum.pl (ceny zgłaszane przez kierowców), sprawdzane codziennie rano. Data cen: 24.12.2026.</p>
   <h3>Skąd liczby w polach</h3><ul class="mono-s rodz"><li><b>Ile litrów</b>: założenie przykładu – wpisz swoje</li><li><b>Benzyna 95</b>: średnia podawana przez autocentrum.pl, sprawdzana automatem</li></ul><h3>Kiedy wynik będzie inny</h3><p class="mono-s">Wynik będzie inny, gdy Twoje liczby różnią się od przykładu – najbardziej zmienia go: ile litrów. Ceny w polach zmieniają się same, gdy automat znajdzie nową cenę u źródła.</p>
-  <p class="spr" id="csd" hidden></p>
   <details class="wklej" id="wklej"><summary>Wklej u siebie</summary>
    <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="/dla-mediow/">Jak to zrobić →</a></p>
    <textarea id="kod-tankowanie" class="kod" rows="4" readonly aria-label="Kod do wklejenia">&lt;iframe src=&quot;https://ilenaprawde.pl/osadz/tankowanie/&quot; title=&quot;Tankowanie: ile zapłacisz dziś za pełny bak? – kalkulator ilenaprawde.pl&quot; data-ile=&quot;tankowanie&quot; style=&quot;width:100%;max-width:640px;height:640px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
@@ -143,14 +142,14 @@ fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/pomysl',{method:'POST',he
 </main>
 <div class="lepki" id="lepki" aria-hidden="true"><span id="lk-a"></span> <b id="lk-k"></b></div>
 <noscript><p class="stopka">Kalkulator wymaga włączonego JavaScriptu (liczy w Twojej przeglądarce).</p></noscript>
-<script src="/dane.js?v=82a6b114"></script>
-<script src="/nowy.js?v=04fba529"></script>
+<script src="/dane.js?v=751f240d"></script>
+<script src="/nowy.js?v=9f51a9fe"></script>
 <script src="/obrazek.js?v=44dadee1"></script>
 <script type="application/json" id="pola-i">{"pb":{"v":"5,83","t":"Średnia cena w Polsce z 24.12.2026 (autocentrum.pl). Sprawdzamy codziennie. Możesz wpisać swoją."},"on":{"v":"6,80","t":"Średnia cena w Polsce z 24.12.2026 (autocentrum.pl). Sprawdzamy codziennie. Możesz wpisać swoją."},"lpg":{"v":"3,86","t":"Średnia cena w Polsce z 24.12.2026 (autocentrum.pl). Sprawdzamy codziennie. Możesz wpisać swoją."}}</script>
 <script src="/pola.js?v=ddc04f2b"></script>
 <script type="application/json" id="uk-d">{"ik":{"r":"gas-station","l":"droplet","pb":"cash","on":"cash","lpg":"cash"},"u":{"pb":"zł","on":"zł","lpg":"zł"},"n":{"l":["Ile litrów","pełny bak Skody Octavii 1.5 TSI: 45 l"],"pb":["Benzyna 95 – cena litra","średnia w Polsce"],"on":["Diesel (ON) – cena litra","średnia w Polsce"],"lpg":["LPG – cena litra","średnia w Polsce"]},"z":{},"svg":{"gas-station":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3\"/>\u003cpath d=\"M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14\"/>\u003cpath d=\"M3 20l12 0\"/>\u003cpath d=\"M18 7v1a1 1 0 0 0 1 1h1\"/>\u003cpath d=\"M4 11l10 0\"/>\u003c/svg>","droplet":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546\"/>\u003c/svg>","cash":"\u003csvg class=\"uk-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3\"/>\u003cpath d=\"M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8\"/>\u003cpath d=\"M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\"/>\u003c/svg>"}}</script>
 <script src="/uklad.js?v=ba85434f"></script>
-<script src="/app.js?v=4850905f"></script>
+<script src="/app.js?v=d9b483a7"></script>
 <script src="/ulubione.js?v=a90cac22"></script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kopiuj');if(!b)return;var t=document.getElementById(b.getAttribute('data-kod'));if(!t)return;
 function ok(){var s=b.textContent;b.textContent='Skopiowano ✓';setTimeout(function(){b.textContent=s},2500)}

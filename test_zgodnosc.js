@@ -11,6 +11,7 @@
 //   E) opisy SEO (meta description kalkulatorów, z żywymi liczbami z seo_frazy.js) – każda kwota jest w wyniku/rachunku kalkulatora,
 //      w jego polach, przykładzie, źródłach albo w danych filmu;
 //   F) kafelki filmów (główna „Nowe odcinki”, /odcinki/) – każda kwota na kafelku jest na okładce filmu (dane/okladki.json), JEDNA linijka kwoty.
+//   G) N408: kafelki kalkulatorów i wyszukiwarka – kwota z kalkulatora, nie z filmu; H) N408: ręczne kwoty w pytaniach i opisach nie zależą od cen z automatu.
 'use strict';
 const fs = require('fs'), path = require('path');
 const KOR = __dirname, LISTA = process.argv.includes('--lista');
@@ -141,6 +142,42 @@ I.KALK.forEach(c => {
     const lin = (/<(?:em class="wyn[^"]*"|p class="oc-kw[^"]*")>([\s\S]*?)<\/(?:em|p)>/.exec(h) || [])[1];
     ok(lin != null, `F: kafelek #${nr} (${gdzie}) – brak linijki z kwotą`);
   });
+}
+
+// ---------- G. N408: kafelki kalkulatorów i wyszukiwarka – kwota z TEGO SAMEGO wzoru co wynik na stronie (nigdy z filmu) ----------
+const dokl = (a, b) => Math.abs(a - b) < 0.006 || (a >= 10 && Math.abs(a - Math.round(a)) < 1e-9 && Math.abs(a - b) <= 0.5 + 1e-9);
+{
+  global.window.ILE_SZUKAJ = null; let S = null; try { S = require(path.join(KOR, 'szukaj_indeks.js')); } catch (e) { S = null; }
+  ok(S && S.e, 'G: brak szukaj_indeks.js');
+  const kat = I.KATEGORIE.map(k => czyt(`kategoria/${k.id}/index.html`)).join('\n') + czyt('kalkulatory/index.html');
+  I.KALK.filter(c => !c.bezListy).forEach(c => {
+    const { r, v } = I.licz(c), q = I.zdanie(c, r, v), zb = kwoty((r.l || []).map(x => x.join(' ')).join(' ; ')).concat(kwoty([q.a, q.k, q.b].join(' ')));
+    if (typeof q.k === 'number') zb.push(Math.abs(q.k)); if (isFinite(r.sv)) zb.push(Math.abs(r.sv));
+    if (c.kafel && c.kafel.kw) zb.push(Math.abs(c.kafel.kw(r, v)));
+    const spr = (gdzie, t) => { const k = kwoty(t); ok(k.length && k.every(a => zb.some(b => dokl(a, b))), `G: ${gdzie} ${c.id} – „${t}” ≠ wynik kalkulatora (${[q.a, typeof q.k === 'number' ? I.zlc(q.k) : q.k, q.b].filter(Boolean).join(' ')})`); };
+    const e = S && S.e.find(x => x.typ === 'kalk' && x.u === `/kalkulatory/${c.id}/`); if (e) spr('wyszukiwarka', String(e.w).split(' · ')[0]);
+    for (const m of kat.matchAll(new RegExp(`<a class="kt [^"]*" href="/kalkulatory/${c.id}/">([\\s\\S]*?)</a>`, 'g'))) { const w = /<em class="(?:osz|kos)">([^<]*)</.exec(m[1]); if (w) spr('kafelek', tekst(w[1])); }
+  });
+}
+// ---------- H. N408: pytania (FAQ), opisy i podpowiedzi – żadna ręcznie wpisana kwota nie może zależeć od ceny z automatu ----------
+// Zmieniamy ceny, które utrzymuje automat (pola z „i”), i patrzymy, które kwoty wyniku się ruszają. Taka kwota wpisana na stałe w dane.js zestarzeje się po
+// najbliższej zmianie ceny → licz ją w dopiski.js (Z) albo w seo_frazy.js (funkcja). Odpowiedzi z Z są puste w dane.js i wypełnia je budowa.
+{
+  const SI = require(path.join(KOR, 'strony_info.js')), CD = json('dane/ceny_dzis.json', {});
+  const kw2 = t => [...String(t || '').replace(/\u00a0|\u202f/g, ' ').matchAll(/(\d[\d ]*(?:,\d+)?)\s*(zł|gr)(?![a-ząćęłńóśźż])/g)].map(m => [parseFloat(m[1].replace(/ /g, '').replace(',', '.')) / (m[2] === 'gr' ? 100 : 1), m[0]]);
+  const war = (c, zm) => { const { r } = I.licz(c, zm), o = isFinite(r.sv) ? [Math.abs(r.sv)] : []; (r.l || []).forEach(([, b]) => kw2(b).forEach(x => o.push(x[0]))); c.in.forEach(x => { if (/zł/.test(x.u || '')) o.push(I.num(zm && zm[x.id] != null ? zm[x.id] : x.v)); }); return o; };
+  const BEZ = new Set(['lek-dawka', 'zamiennik']);   // teksty liczone w dane.js z tych samych pól (I.LEKI / leki_przyklady) – kontrola: test_leki.js
+  let spr = 0;
+  I.KALK.filter(c => !BEZ.has(c.id)).forEach(c => {
+    const P = SI.polaI(c, { I, CD }), ids = Object.keys(P); if (!ids.length) return;
+    const zm = {}; ids.forEach((i, n) => { zm[i] = String(I.num(P[i].v) * (1.07 + 0.031 * n)).replace('.', ','); });
+    const po = war(c, zm), zywe = war(c).filter(b => b > 0 && !po.some(x => Math.abs(x - b) < 0.004));
+    const T = (c.faq || []).map(([q, a]) => ['pytanie „' + q + '”', a]); if (!(SEOF[c.id] && typeof SEOF[c.id].sd === 'function')) T.push(['opis SEO (sd)', c.sd]);
+    T.push(['zdanie pod tytułem', c.i], ['„Kiedy wynik będzie inny”', c.inny]); c.in.forEach(x => T.push(['podpowiedź pola ' + x.id, x.h], ['nazwa pola ' + x.id, x.l]));
+    T.forEach(([gdzie, t]) => { spr++; const z = kw2(t).filter(([a]) => zywe.some(b => dokl(a, b))); ok(!z.length, `H: ${c.id}, ${gdzie} – kwota wpisana ręcznie (${z.map(x => x[1]).join(', ')}) zależy od ceny z automatu; licz ją w dopiski.js (Z) albo seo_frazy.js`); });
+    const h = tekst(czyt(`kalkulatory/${c.id}/index.html`).replace(/^[\s\S]*?<body/, '<body')); (c.faq || []).filter(f => !f[1]).forEach(f => ok(!/\?\s*(?:$|<)/.test(f[1]) && h.includes(f[0]), `H: ${c.id} – pytanie „${f[0]}” bez odpowiedzi po budowie`));
+  });
+  ok(spr > 50, 'H: za mało sprawdzonych tekstów – brak pola_auto w dane/ceny_dzis.json?');
 }
 
 if (LISTA) console.log(info.join('\n'));

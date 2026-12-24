@@ -1678,3 +1678,5 @@ mark,.tresc mark{background:linear-gradient(transparent 68%,#FFE04A 68%);color:i
 .pola2 .f.ma-i:not(.uk-w)>.pi{position:absolute;right:0;top:-12px}
 .kchips.duze.k3{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
 .kchips.duze.k3 .chip{font-size:16px;padding:12px 4px}
+/* N408: /ceny/ – podpis kafelka w całości (2 linie), żeby nie znikało „sprawdzone dziś” */
+.cz-kaf .kat-p{white-space:normal;overflow:visible;text-overflow:clip}

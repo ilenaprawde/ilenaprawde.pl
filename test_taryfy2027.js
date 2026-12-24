@@ -40,7 +40,8 @@ if (A.OGRZ_POLA.gs.v === T.gs[0]) {
   ok(`ogrzewanie domu gazem (150 m²): ${og(A)[1]} → ${og(B)[1]}`);
 } else ok('gaz: automat wpisał już inne opłaty stałe – TARYFY_2027 nie działa');
 // reszta kalkulatorów bez zmian
-const pr = new Set(['g12', 'ogrzewanie', 'docieplenie', 'suszarka']); let rozne = [];
+const pr = new Set(['g12', 'ogrzewanie', 'docieplenie', 'suszarka', 'pizza']);   // N408: pizza liczy prąd wspólną ceną (PIZZA_PRAD)
+ let rozne = [];
 for (const c of A.KALK) { const uzywa = (c.in || []).some((x) => x.id === 'p' && x.u === 'zł/kWh' || x.id === 'pr'); if (uzywa || pr.has(c.id)) continue;
   if (JSON.stringify(wyn(A, c.id)) !== JSON.stringify(wyn(B, c.id)) && !['zwolnienie-lekarskie', 'akcyza-alkohol', 'papierosy'].includes(c.id)) rozne.push(c.id); }
 if (rozne.length) zle('na przełomie roku zmienia się wynik kalkulatorów bez prądu i gazu: ' + rozne.join(', ')); else ok('pozostałe kalkulatory: bez zmian przez TARYFY_2027');

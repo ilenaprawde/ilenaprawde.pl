@@ -132,6 +132,11 @@ const SEO = {
   sd: x => [`${zl(x.v.c)} miesięcznie kosztuje Spotify Premium Family – do 6 osób z jednego adresu.`, `Przy ${pl(x.v.n)} ${osob(x.v.n)} to ${x.w('Na osobę: miesięcznie')} na osobę zamiast ${zl(x.v.p)} za własny plan.`] },
  choinka: { sd: x => { const z = x.wiersz(/^Żywa przez/); return [`Żywa choinka za ${zl(x.v.z)} co roku kosztuje ${z[1]} ${z[0].replace(/^Żywa /, '')}.`, `Sztuczna za ${zl(x.v.s)} zwraca się po ${x.w('Sztuczna zwraca się po')}.`, 'Wpisz swoje ceny.']; } },
  // ---------- N247: zakupy z cenami śledzonymi automatem (Frisco) – opis z żywych liczb ----------
+ // N408: woda i frytki – dawniej stały tekst, został przy cenach z listopada
+ woda: { sd: x => [`Woda dla ${pl(x.v.os)} osób (${pl(x.v.l)} l dziennie): z butelek ${x.w('Butelki razem rocznie')} rocznie, z dzbanka z filtrem ${x.w('Dzbanek z filtrem razem rocznie')}, sama kranówka ${x.w('Sama kranówka rocznie')}.`, 'Kaucja 50 gr wraca, gdy oddasz butelkę.'] },
+ frytki: { sd: x => [`Pół kilo gotowych frytek: mrożone z piekarnika ${x.w(/^Mrożone z piekarnika: porcja/)}, z airfryera ${zl(wr(lk('frytki', { s: '1' }), /^Mrożone z airfryera: porcja/))}, domowe z ziemniaków ${x.w(/^Domowe smażone: porcja/)}.`, 'Wpisz swoje ceny i zobacz, ile zostaje rocznie.'] },
+ 'bilet-okresowy': { sd: x => [`Warszawa, strefa 1: 4 bilety 90-dniowe po ${zl(x.v.b)} to ${x.w(/^Rok: 4 bilety/)}, 12 biletów 30-dniowych po ${zl(x.v.a)} – ${x.w(/^Rok: 12 biletów/)}.`, `Zostaje ${zl(x.r.sv)} rocznie.`, 'Wpisz ceny ze swojego miasta.'] },
+ 'prad-swieta': { sd: x => [`Lampki ${pl(x.v.h)} godzin dziennie, ${pl(x.v.pk)} pieczeń w piekarniku i ${pl(x.v.cz)} czajników dla gości przez ${pl(x.v.d)} dni świąt: ${zl(x.r.sv)} więcej za prąd.`, 'Wpisz swoje.'] },
  kawa: { sd: x => [`${pl(x.v.n)} ${x.v.n == 1 ? 'kawa' : 'kawy'} dziennie: z kapsułki ${x.w('Kapsułka: jedna kawa')}, z kawy mielonej ${x.w(/^Kawa mielona: jedna kawa/)} za filiżankę – ${zl(x.r.sv)} rocznie różnicy.`, 'Wpisz swoje ceny i sprawdź.'] },
  'kapsulki-czy-proszek': { sd: x => [`Środek do jednego prania: kapsułka ${x.w('Kapsułka: jedno pranie')}, proszek ${x.w('Proszek: jedno pranie')}.`, `Przy ${pl(x.v.t)} praniach w tygodniu to ${zl(x.r.sv)} rocznie różnicy.`, 'Wpisz swoje ceny.'] },
  // N260 (#74): kino – karta Cinema City Unlimited czy bilety (ceny karty ręcznie, z datą; opis z liczb kalkulatora)
@@ -163,7 +168,8 @@ const SEO = {
   sd: x => { const W = window.ILE.WIGILIA, a = W.licz({ o: 4, p: 12 }), b = W.licz({ o: 10, p: 7 });
    return [`Wigilia w domu: ok. ${zl(x.r.sv)} za 7 potraw dla 4 osób, z cateringu ${k00(x.w('Catering z dostawą'))}.`, `12 potraw dla 4 osób: ok. ${zl(a.suma)}, 7 potraw dla 10 osób: ok. ${zl(b.suma)}.`, 'Wybierz liczbę osób i potraw.']; } },
  sylwester: { st: 'Sylwester 2026: klub czy bal – ile na osobę?' },
- fajerwerki: { h1: 'Ile kosztuje minuta pokazu fajerwerków?' },   // N256: H1 = jedno pytanie (tytuł Google z dane.js bez zmian)
+ fajerwerki: { h1: 'Ile kosztuje minuta pokazu fajerwerków?',   // N408: kwoty z kalkulatora
+  sd: x => [`Bateria 100 strzałów za ${zl(x.v.c)} strzela ok. ${pl(x.v.t)} sekundy – to ${x.w('Za minutę pokazu')} za minutę pokazu, ${x.w('Za sekundę')} za sekundę.`, 'Wpisz cenę i czas swojej baterii.'] },   // N256: H1 = jedno pytanie (tytuł Google z dane.js bez zmian)
  papierosy: { h1: 'Palenie: ile kosztuje paczka dziennie?' },   // N256: jw. („paczka dziennie” zostaje w pytaniu – obrazek bez powtórki założenia, N237b)
  // N245: ferie – opis z żywych liczb przykładu (Hotel Tatra + Tatry Super Ski)
  ferie: { sd: x => [`Ferie w górach: ${pl(x.v.n)} nocy ze śniadaniem i ${pl(x.v.dn)} dni nart dla ${pl(x.v.d)} dorosłych i ${pl(x.v.dz)} dzieci to ${zl(x.r.sv)}.`, `Nocleg ${x.w('Nocleg razem')}, karnety ${x.w(/^Karnety na narty/)}.`, 'Wpisz swoje liczby.'] },

@@ -7,6 +7,10 @@ const fs = require('fs');
 const path = require('path');
 global.window = {};
 require('./dane.js');
+// N408: data przy cenach z automatu = dzień ostatniego udanego odczytu (jak w „i”), zanim cokolwiek się zbuduje
+const STANY = (() => { try { return require('./strony_info.js').stanyAuto(window.ILE, JSON.parse(fs.readFileSync('dane/ceny_dzis.json', 'utf8'))); } catch (e) { console.log('UWAGA: daty odczytu cen – ' + e.message); return {}; } })();
+Object.entries(STANY).forEach(([id, d]) => window.ILE.ustawStan(id, d));
+const dataStan = id => { const x = [...new Set([id, 'g12', 'tankowanie'])].filter(i => STANY[i]).map(i => i + ':' + STANY[i]); return x.length ? ` data-stan="${x.join(';')}"` : ''; };
 require('./dopiski.js').pytania(window.ILE);   // N396: pytania z żywymi kwotami (kaloryczność opału)
 const { KALK, ODCINKI, CATS, KATEGORIE } = window.ILE;
 // N219: każdy kalkulator ma kategorię główną (KATALOG w dane.js) – bez niej strona się nie zbuduje
@@ -105,7 +109,7 @@ const odcinkiDla = id => ODCINKI.filter(o => o.id === id && !o.plan && !o.href).
 const okladka = id => { for (const o of odcinkiDla(id)) { const f = `img/filmy/${o.nr}.jpg`, w = jpgWym(f); if (w) return { url: `${ORIGIN}/${f}`, ...w, nr: o.nr }; } return null; };
 // wynik z danych: najpierw z odcinka (film), inaczej z wartości domyślnych kalkulatora; null gdy brak liczby
 function wynikDla(c) {
-  for (const o of odcinkiDla(c.id)) {
+  for (const o of odcinkiDla(c.id).filter(o => o.yt && o.pa && Date.parse(o.pa) <= Date.now())) {   // N408: tylko opublikowane („Ile wyszło w filmie #N?” o filmie sprzed premiery = nieprawda)
     const t = o.typ || 'koszt', per = o.okres ? ' ' + okresZd(o.okres) : '';   // N291: „163 zł za podróż tam i z powrotem”, nie „/ tam i z powrotem”
     if (t === 'razy' && o.razy != null) return { krotki: '×' + String(o.razy).replace('.', ','), pelny: 'Drożej ×' + String(o.razy).replace('.', ','), podpis: o.podpis, nr: o.nr, zd: 'W filmie wyszło: ' + wynikSlowami(o) + '.' };
     if (t === 'procent' && o.procent != null) return { krotki: MIN + proc(o.procent), pelny: `${MIN}${proc(o.procent)}`, podpis: o.podpis, nr: o.nr, zd: 'W filmie wyszło: ' + wynikSlowami(o) + '.' };
@@ -151,9 +155,8 @@ const wynikOdc = o => {
   if (!am) return '';
   return am + (o.podpis ? ' – ' + o.podpis : '') + '.';
 };
-const zdania = s => String(s || '').trim().split(/(?<=[.!?])(?<!\b(?:np|ok|tzw|tj|zob|nr|ul|godz|m\.in)\.)\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])/).filter(Boolean);   // bez dzielenia po skrótach (np., ok., tzw.)
+const zdania = s => window.ILE.zdaniaZr(s);   // N408: wspólny podział na zdania (dane.js) – nie tnie po skrótach i inicjałach
 const kropka = s => /[.!?]$/.test(s) ? s : s + '.';
-const DATA_RE = /\b\d{1,2}\.\d{1,2}\.\d{4}\b|\b(stycz|lut|marc|kwie|maj|czerw|lip|sierp|wrze[sś]|październik|paźdz|listopad|grud)[a-ząćęłńóśźż]*\s+\d{4}\b/i;
 function seoKalk(c) {
   const w = wynikDla(c);
   // tytuł: nazwa + „– kalkulator | Ile Naprawdę”, maks. 60 znaków
@@ -170,14 +173,15 @@ function seoKalk(c) {
   // „Jak liczymy”: wzór, założenia (wartości domyślne), źródło, data cen – tylko z pól dane.js
   const jak = [];
   if (c.w) jak.push(kropka(`Liczymy wzorem: ${c.w}`));   // N287: bez „..”, gdy wzór kończy się kropką
-  const zal = c.in.filter(x => !x.gdy && !x.chk && !x.opt && !x.sek && x.v !== '').slice(0, 4).map(x => `${x.l.toLowerCase()} ${x.v}${x.u ? ' ' + x.u : ''}`);
+  const zal = c.in.filter(x => !x.gdy && !x.chk && !x.opt && !x.sek && x.v !== '').slice(0, 4).map(x => `${x.l} ${x.v}${x.u ? ' ' + x.u : ''}`);
   if (zal.length) jak.push(kropka(`Wartości domyślne (przykład do podmiany): ${zal.join(', ')}`));   // N287: „10 szt.” bez drugiej kropki
   const zs = zdania(c.s).filter(z => !/^To nie jest porada/.test(z));
   if (zs.length) jak.push(...zs.slice(0, c.uw ? 1 : 2).map(kropka));
   if (c.uw) jak.push(kropka(c.uw));   // uw: uwaga o zmianie po filmie (dane.js)
   // N250: jedna data dla tych samych cen – „stan na …” (aktualizuje automat cen) wygrywa z pierwszą datą w opisie źródeł
-  const dsn = /(?:Ceny|Kwoty) w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(c.s || ''), dm = DATA_RE.exec(c.s || '');
-  if (dsn || dm) jak.push(`${dsn && /^Kwoty/.test(dsn[0]) ? 'Stan kwot' : 'Data cen'}: ${dsn ? dsn[1] : dm[0]}.`);   // N289: urzędowe – „Kwoty w polach domyślnych”
+  const dsn = /(?:Ceny|Kwoty) w polach domyślnych \(stan na (\d{2}\.\d{2}\.\d{4})\)/.exec(c.s || '');
+  if (dsn) jak.push(`${/^Kwoty/.test(dsn[0]) ? 'Stan kwot' : 'Data cen'}: ${dsn[1]}.`);   // N408: tylko z pola daty (dawniej pierwsza data z opisu, np. data przepisu)
+     // N289: urzędowe – „Kwoty w polach domyślnych”
   // „Pytania”: prawdziwe pytania z odpowiedziami z danych odcinka/kalkulatora (N333: wystarczy 1; Google od 7.05.2026 nie pokazuje wyników FAQ, znacznik FAQPage zostaje)
   const faq = [];
   (c.faq || []).forEach(p => faq.push(p));   // faq: pytania charakterystyczne dla kalkulatora (dane.js)
@@ -385,7 +389,7 @@ KALK.forEach((c, i) => {
 <p>${seo.jak.map(esc).join(' ')}</p></section>\n` : '') + (seo.faq.length ? `<section class="about seo" aria-labelledby="faq"><h2 id="faq">PYTANIA</h2>
 ${seo.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}</section>\n` : '');
   zapisz(`kalkulatory/${c.id}/index.html`, head({ title: seo.title, desc, canonical, img, ld, ogTitle: ogTytul(seo.title) }) + `
-<body data-strona="kalk" data-id="${c.id}">
+<body data-strona="kalk" data-id="${c.id}"${dataStan(c.id)}>
 <main class="wrap">
 ${brand}
 <a class="back" href="/">← Start</a>
@@ -398,7 +402,6 @@ ${brand}
  <hr class="dash">
  <h2 class="kh">TWOJE LICZBY</h2>
  <div id="cf"></div>
- <p class="small cdate" id="csd" hidden></p>
  <hr class="dash">
  <h2 class="kh">RACHUNEK</h2>
  <div id="cl"></div>
@@ -720,7 +723,7 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
   // data-sig = lista odcinków ze stanem (y = opublikowany, w = wkrótce); nowy.js przerysowuje tylko, gdy stan w przeglądarce jest inny.
   const ktagHtml = c => {
     const eps0 = ODCINKI.filter(o => o.id === c.id && !o.plan && !o.href).sort((a, b) => a.nr - b.nr);
-    const eps = eps0.filter(o => opubB(o) || o === eps0.find(x => !opubB(x)));   // N338b: z zapowiedzi tylko najbliższa (9 × „wkrótce” spychało wynik poza 1. ekran telefonu)
+    const eps = eps0.filter(opubB);   // N408: do dnia publikacji nic o filmie (dawniej najbliższa zapowiedź „Odc. #N wkrótce”)
     const sig = eps.map(o => o.nr + (opubB(o) ? 'y' : 'w')).join(',');
     return `<p class="ktag" id="ktag" data-sig="${sig}"${eps.length ? '' : ' hidden'}>${eps.map(o => opubB(o)
       ? `<a class="ytl" href="https://youtube.com/shorts/${o.yt}" target="_blank" rel="noopener" aria-label="Odcinek #${o.nr} na YouTube (nowa karta)"><img src="/img/youtube.svg" alt="" width="24" height="17"><span>Odc. #${o.nr}</span></a>`
@@ -771,7 +774,7 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
     const NOTA = SI.KALK_LEKI.has(c.id) ? SI.notaLeki(N214.ikona) : '', UK = UKLAD.UKLAD[c.id], POLA_I = SI.polaI(c, ZRL_CTX);   // N404: „i” przy cenach z automatu
     if (Object.keys(POLA_I).length) Z_I.push(c.id);
     const strona = (nowy, proba) => (proba ? glowaProby(stary) : glowa(stary)) + `
-<body data-strona="kalk" data-id="${c.id}" data-baza="${BAZA}" class="${DZ[c.cat]}${nowy ? ` uk uk-${UK.op ? 'porownanie' : 'zwykly'}` : ''}">
+<body data-strona="kalk" data-id="${c.id}"${dataStan(c.id)} data-baza="${BAZA}" class="${DZ[c.cat]}${nowy ? ` uk uk-${UK.op ? 'porownanie' : 'zwykly'}` : ''}">
 ${banerPremium({ kalk: c, baza: BAZA, menu: 'kalk' })}
 <main class="col nad">
 <section class="card hero" aria-labelledby="h1">${proba ? '\n <p class="uk-znak">Próba nowego układu</p>' : ''}
@@ -811,7 +814,6 @@ ${nowy ? ` <div class="uk-g">
   <h3>Źródła</h3><div class="mono-s zrodla-box" id="cs" data-pre="1">${PR.zrodla}</div>
   ${seo.jak.length ? `<h3>Jak liczymy</h3><p class="mono-s">${seo.jak.map(esc).join(' ')}</p>` : ''}
   ${(() => { const K = SI.kontekstLiczb(c, ZRL_CTX); return (K.lista ? `<h3>Skąd liczby w polach</h3>${K.lista}` : '') + `<h3>Kiedy wynik będzie inny</h3>${K.zdania.length > 1 ? `<ul class="mono-s rodz">${K.zdania.map(x => x.gdy ? `<li data-gdy="${esc(x.gdy)}"${window.ILE.widoczne(x, window.ILE.licz(c).v) ? '' : ' hidden'}>${esc(x.t)}</li>` : `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="mono-s">${esc(K.inny)}</p>`}`; })()}
-  <p class="spr" id="csd" hidden></p>
   ${SI.wklejBlok(c, BAZA)}
  </div>
 </details>
@@ -847,7 +849,7 @@ ${proba ? '' : analityka}
     zapisz(cel(`kalkulatory/${c.id}/index.html`), NOWY ? strona(true).replace('</head>', `${UKLAD_CSS}\n</head>`) : strona(false));
     if (UKLAD.PROBA.includes(c.id)) PROBY.push([`proba/${c.id}/index.html`, strona(true, true)]);   // zapis na końcu – katalog /proba/ budowa czyści
     // N259: wersja do wklejenia (iframe) – te same pola i wynik, noindex, canonical do kalkulatora; z zewnątrz tylko licznik Cloudflare (jak wszędzie)
-    zapisz(cel(`osadz/${c.id}/index.html`), SI.osadz({ c, PR, nota: SI.KALK_LEKI.has(c.id) ? SI.notaLeki(N214.ikona) : '', css: VN.css, dz: DZ[c.cat], zrl: SI.linijkaZrodla(c, ZRL_CTX, ''), skrypty: `<script src="/dane.js?v=${VER.dane}"></script>
+    zapisz(cel(`osadz/${c.id}/index.html`), SI.osadz({ c, PR, stan: dataStan(c.id), nota: SI.KALK_LEKI.has(c.id) ? SI.notaLeki(N214.ikona) : '', css: VN.css, dz: DZ[c.cat], zrl: SI.linijkaZrodla(c, ZRL_CTX, ''), skrypty: `<script src="/dane.js?v=${VER.dane}"></script>
 <script src="/nowy.js?v=${VN.js}"></script>
 <script src="/app.js?v=${VER.app}"></script>
 ${analityka}` }));   // N259 (dopisek Pawła): licznik Cloudflare Web Analytics jak na całej stronie – wyświetlenia ramek per kalkulator + domena z Referer; bez cookies
@@ -865,32 +867,29 @@ ${analityka}` }));   // N259 (dopisek Pawła): licznik Cloudflare Web Analytics 
   const strDla = i => STR.filter(x => x.cat === i);
   // N219b: wynik na kafelek – zawsze słowo + kwota + okres: „oszczędzasz 211 zł na rok” (zielone) albo „kosztuje 4,82 zł na rok” (N291: bez „/”); bez minusów.
   // Opis kafelka: 5. pole KATALOG w dane.js (w = słowo, o = okres, kw = kwota z wierszy rachunku, z:'kalk' = bez filmu, wf = słowo dla filmu).
-  // Kwota: ostatni OPUBLIKOWANY film z wynikiem w zł, inaczej kalkulator (zdanie wyniku albo kw).
+  // Kwota: kalkulator (zdanie wyniku albo kw) – N408.
   const OKRES_FILM = { 'lata 3–5': '3 lata', 'tam i z powrotem': 'podróż', '1. miesiąc': '1. miesiąc' };
   // r = wynik zależy od sytuacji (może wyjść na minus) → neutralnie „w przykładzie różnica”; p = wynik filmu (taniej w filmie) – N224
   const SLOWO = { o: 'oszczędzasz', k: 'kosztuje', r: 'w przykładzie różnica', p: 'w filmie taniej o' };
   // N289 (decyzja Pawła): prościej – „147 zł mniej na rok” (p), „978 zł różnicy na rok” (r); kwota na początku. Pod spodem i tak „film #N” / „przykład”.
   // N291: także „kosztuje 156 zł na rok” / „oszczędzasz 211 zł na rok” (dawniej „/ rok”); rzeczowniki, przy których „na …” nie brzmi po polsku – odmiana w NA_OKRES_ZD
-  const NA_OKRES_ZD = { Wigilia: 'na Wigilię', osoba: 'na osobę', paczka: 'za paczkę', butelka: 'za butelkę', kuracja: 'za kurację', opakowanie: 'na opakowaniu', 'minuta pokazu': 'za minutę pokazu', jednorazowo: 'jednorazowo', zakup: 'przy zakupie', podróż: 'za podróż', bak: 'za bak', noc: 'za noc', 'mies.': 'na miesiąc', '2 mies.': 'na 2 miesiące', '30 rat': 'za 30 rat', 'ponad 14 dni': 'za ponad 14 dni' };
+  const NA_OKRES_ZD = { Wigilia: 'na Wigilię', osoba: 'na osobę', paczka: 'za paczkę', butelka: 'za butelkę', kuracja: 'za kurację', opakowanie: 'na opakowaniu', 'minuta pokazu': 'za minutę pokazu', jednorazowo: 'jednorazowo', spóźnienie: 'za spóźnienie', wyjazd: 'za wyjazd', święta: 'za święta', zakup: 'przy zakupie', podróż: 'za podróż', bak: 'za bak', noc: 'za noc', 'mies.': 'na miesiąc', '2 mies.': 'na 2 miesiące', '30 rat': 'za 30 rat', 'ponad 14 dni': 'za ponad 14 dni' };
   const naOkres = o => !o ? '' : NA_OKRES_ZD[o] ? ' ' + NA_OKRES_ZD[o] : /^(kg|szt|l\b|litr|opak|porcj|bilet|seans|stron|\d+ (noc|dni))/.test(o) ? ' za ' + o : ' na ' + o;   // „na rok”, „na 3 lata”, „na Wigilię”, „za kg mięsa”, „za szt.”, „za 5 nocy, 4 osoby”
   const tekstKafelka = (t, kw, okres) => t === 'p' ? `${N214.kwota(kw)} mniej${naOkres(okres)}`
     : t === 'r' ? `${N214.kwota(kw)} różnicy${naOkres(okres)}` : `${SLOWO[t] || t} ${N214.kwota(kw)}${naOkres(okres)}`;
 const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return sp.wf === 'p' ? (rozn ? 'p' : 'k') : sp.wf || (rozn ? 'o' : 'k'); };
+  // N408: kwota na kafelku i w wyszukiwarce ZAWSZE z kalkulatora (ten sam wzór i te same pola co wynik na stronie); kwota z filmu tylko przy filmach.
   const wynikKafelka = c => {
     const sp = c.kafel || {};
-    const o = sp.z === 'kalk' ? null : ODCINKI.filter(x => x.id === c.id && !x.plan && opubB(x) && ['koszt', 'roznica'].includes(x.typ || 'koszt') && typeof x.kwota === 'number').sort((a, b) => b.nr - a.nr)[0];
-    let t, kw, okres, pod;
-    if (o) { t = tFilm(sp, o); kw = o.kwota; okres = OKRES_FILM[o.okres] || o.okres; pod = `film #${o.nr}`; }
-    else {
-      try {
-        const { r, v } = window.ILE.licz(c), q = window.ILE.zdanie(c, r, v);
-        kw = sp.kw ? sp.kw(r, v) : typeof q.k === 'number' ? q.k : isFinite(r.sv) ? r.sv : window.ILE.num(String(q.k || '').replace(/[^\d,.]/g, ''));   // zdanie z kwotą tekstem (np. „117,48 zł”) → r.sv
-      } catch (e) { kw = NaN; }
-      t = sp.w || 'k'; okres = sp.o; pod = 'przykład';
-    }
+    let t, kw, okres, q = null;
+    try {
+      const { r, v } = window.ILE.licz(c); q = window.ILE.zdanie(c, r, v);
+      kw = sp.kw ? sp.kw(r, v) : typeof q.k === 'number' ? q.k : isFinite(r.sv) ? r.sv : window.ILE.num(String(q.k || '').replace(/[^\d,.]/g, ''));   // zdanie z kwotą tekstem (np. „117,48 zł”) → r.sv
+    } catch (e) { kw = NaN; }
+    t = sp.w || 'k'; okres = sp.o;
+    if (t === 'r' && sp.wf === 'p' && q && /mniej|taniej|oszczęd/i.test([q.a, q.b].join(' ')) && !/więcej|drożej/i.test([q.a, q.b].join(' '))) t = 'p';
     if (!(isFinite(kw) && Math.abs(kw) > 0)) { console.log('UWAGA: kafelek bez kwoty – ' + c.id); return null; }
-    const zielone = t === 'o' || t === 'p', tekst = tekstKafelka(t, Math.abs(kw), okres);
-    return { tekst, zielone, pod };
+    return { tekst: tekstKafelka(t, Math.abs(kw), okres), zielone: t === 'o' || t === 'p', pod: 'przykład' };
   };
   // ten sam format dla konkretnego odcinka (kafelki „Najnowsze odcinki”): wynik filmu w zł, inaczej kafelek kalkulatora
   const wynikFilmu = (o, c) => {
