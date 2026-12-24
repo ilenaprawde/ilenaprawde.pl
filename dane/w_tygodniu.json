@@ -10,7 +10,7 @@
   "nazwa": "Na święta i Nowy Rok",
   "pub": "2026-12-24"
  },
- "wydanie": "2026-12-23",
+ "wydanie": "2026-12-24",
  "karty": [
   {
    "dla": "wszyscy",
@@ -555,6 +555,74 @@
    "dzieci": false,
    "opis": "Szydełko, druty, haft i biżuteria. Uczestniczki dzielą się pomysłami i doświadczeniem.",
    "zrd": "2026-12-23",
+   "stala": false,
+   "adres": "ul. Piastowska 22, Legnica"
+  },
+  {
+   "dla": "dzieci",
+   "sek": 0,
+   "id": "legnica-biblioteka-czytajacy-rodzice-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Legnica",
+   "t": "Legnica: czytanie i zabawy dla przedszkolaków za darmo",
+   "org": "Legnicka Biblioteka Publiczna",
+   "url": "https://biblioteka.legnica.eu/a,286,kalendarz-imprez",
+   "kat": "biblioteka",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "12:30",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "kalendarz imprez biblioteki: wstęp bezpłatny",
+   "war": "Dla rodziców z dziećmi w wieku przedszkolnym. Zapisy pod numerem 76 722 60 01.",
+   "rez": "zapisy: 76 722 60 01",
+   "dzieci": true,
+   "opis": "Głośne czytanie i zabawy na Magicznym Dywanie w filii nr 1 biblioteki.",
+   "zrd": "2026-12-24",
+   "stala": false,
+   "adres": "ul. P. Gojawiczyńskiej 4, Legnica"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 0,
+   "id": "legnica-biblioteka-kopacki-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Legnica",
+   "t": "Legnica: spotkanie z autorem kryminałów za darmo",
+   "org": "Legnicka Biblioteka Publiczna",
+   "url": "https://biblioteka.legnica.eu/a,286,kalendarz-imprez",
+   "kat": "biblioteka",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "17:00",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "kalendarz imprez biblioteki: wstęp bezpłatny",
+   "war": "brak",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Gościem jest Adam Kopacki, autor thrillerów i kryminałów, między innymi książki „Azyl”.",
+   "zrd": "2026-12-24",
    "stala": false,
    "adres": "ul. Piastowska 22, Legnica"
   },
@@ -4555,6 +4623,43 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "lowicz-muzeum-wtorek-bezplatnie-tydzien",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Łowicz",
+   "t": "Muzeum w Łowiczu – we wtorek za darmo",
+   "org": "Muzeum w Łowiczu",
+   "url": "http://muzeumlowicz.pl/cennik/",
+   "kat": "muzeum",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "10:00",
+     "do": "16:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "cennik muzeum: we wtorek wystawy stałe bezpłatnie; w inne dni bilet normalny 25 zł",
+   "war": "Za darmo wystawy stałe. Nie dotyczy świąt i długich weekendów. Wejdź najpóźniej pół godziny przed zamknięciem.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Historia, sztuka i kultura ludowa regionu łowickiego, przy Starym Rynku.",
+   "zrd": "2026-12-24",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "tomaszow-muzeum-wtorek-bezplatnie-tydzien",
    "woj": "lodzkie",
    "wojN": "łódzkie",
@@ -7901,6 +8006,92 @@
    "dop": "",
    "tyg": [
     1,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "miedzyrzecz-kasztelanka-do-15-tydzien",
+   "woj": "lubuskie",
+   "wojN": "lubuskie",
+   "miasto": "Międzyrzecz",
+   "t": "Pływalnia Kasztelanka w Międzyrzeczu – 16 zł za godzinę do 15:00",
+   "org": "Międzyrzecki Ośrodek Sportu i Wypoczynku",
+   "url": "https://mosiw.pl/plywalnia-kasztelanka/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "08:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "08:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "08:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "08:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "08:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "08:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "08:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "08:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "08:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "08:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": null,
+   "podstawa": "cennik MOSiW: od poniedziałku do piątku bilet normalny w godzinach 8.00–15.00 – 16 zł za godzinę (po 15.00 – 17 zł), ulgowy dla dzieci i młodzieży 12 zł; pływalnia nieczynna 31 grudnia i 1 stycznia",
+   "war": "Opłata za 1 godzinę, potem dopłata za każde rozpoczęte 6 minut. Ulgowy 12 zł (dzieci, młodzież, studenci do 26 lat). Godziny i harmonogram pływalni sprawdź przed wyjściem.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryta pływalnia ze zjeżdżalnią, jacuzzi i brodzikiem na os. Kasztelańskim 8B.",
+   "zrd": "2026-12-24",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
     5
    ]
   },
@@ -15692,6 +15883,50 @@
    ]
   },
   {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "krapkowice-delfin-rodzinny-tydzien",
+   "woj": "opolskie",
+   "wojN": "opolskie",
+   "miasto": "Krapkowice",
+   "t": "Pływalnia Delfin w Krapkowicach – bilet rodzinny 19 zł do 14:00",
+   "org": "Pływalnia Delfin w Krapkowicach (WIK Sp. z o.o.)",
+   "url": "http://delfin.krapkowice.pl/312/plywalnia-informacje-podstawowe.html",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-08",
+     "od": "06:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "06:00",
+     "do": "14:00"
+    }
+   ],
+   "kw": 19,
+   "pod": "za osobę · rodzina 2+2: 64 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 19,
+   "cr": 64,
+   "podstawa": "cennik od 1.09.2025: do 14:00 bilet rodzinny – rodzic 19 zł, dziecko do 14 lat 13 zł; w poniedziałek, środę i piątek pływalnia czynna od 6:00; rodzina 2+2: 64 zł",
+   "war": "Bilet rodzinny – rodzic z dzieckiem do 14 lat. Ceny do 14:00. W poniedziałek, środę i piątek od 6:00 (we wtorek i czwartek otwarcie o 13:00). Sauna w cenie biletu. Nieczynne w święta.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Pływalnia z sauną w cenie biletu.",
+   "zrd": "2026-12-24",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
    "dla": "wszyscy",
    "sek": 0,
    "zw": 270,
@@ -17129,6 +17364,88 @@
     3,
     4,
     5
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
+   "zw": 138,
+   "proc": 50,
+   "id": "augustow-garaz-druga-godzina-gratis-tydzien",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Augustów",
+   "t": "Kręgielnia Garaż w Augustowie: druga godzina gry gratis",
+   "org": "Kręgielnia Garaż Augustów",
+   "url": "https://kregielniagaraz.pl/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "16:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "16:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "16:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "16:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "16:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "16:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "16:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "16:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "16:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 69,
+   "pod": "za 2 godziny gry na jednym torze, do 6 osób zamiast 138 zł",
+   "osz": 69,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "strona kręgielni: od poniedziałku do czwartku przy starcie gry między 16:00 a 21:00 druga godzina na torze gratis (promocja do 31 maja 2027); tor pon.–czw. 69 zł za godzinę; 2 h za 69 zł zamiast 138 zł (wyliczenie Ile Naprawdę); przy 6 osobach na torze 11,50 zł mniej na osobę",
+   "war": "Rezerwujesz 2 godziny, płacisz za jedną. Grę trzeba zacząć między 16:00 a 21:00. Buty 2,50 zł. Na torze do 6 osób.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Kręgle w Augustowie. Od poniedziałku do czwartku płacisz za godzinę, a grasz dwie.",
+   "zrd": "2026-12-24",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4
    ]
   },
   {
@@ -19758,6 +20075,80 @@
    "adres": "",
    "tyg": [
     4
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 2,
+   "id": "gdansk-taniec-irlandzki-styczen-tydzien",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Gdańsk",
+   "t": "Taniec irlandzki w Gdańsku – w styczniu zajęcia za darmo",
+   "org": "Zespół Tańca Celtyckiego Animus Saltandi",
+   "url": "https://www.gdansk.pl/wydarzenia/Darmowe-warsztaty-tanca-irlandzkiego,w,44097",
+   "kat": "wydarzenie",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "17:00",
+     "do": "19:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "gdansk.pl: wstęp wolny, przez cały styczeń zajęcia za darmo",
+   "war": "Zapisz się przez Messenger albo e-mail. Weź strój sportowy, buty na zmianę i wodę.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Zajęcia dla początkujących w Domu Kultury Młyniec, ul. Pilotów 3. Doświadczenie niepotrzebne.",
+   "zrd": "2026-12-24",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "swolowo-skansen-wtorek-bezplatnie-tydzien",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Swołowo",
+   "t": "Skansen w Swołowie – we wtorek za darmo",
+   "org": "Muzeum Kultury Ludowej Pomorza w Swołowie",
+   "url": "https://muzeum.slupsk.pl/dla-zwiedzajacych/godziny-otwarcia/",
+   "kat": "muzeum",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "10:00",
+     "do": "13:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona muzeum: we wtorek dzień bezpłatny; zwykły bilet 24 zł",
+   "war": "We wtorek tylko od 10:00 do 13:00. Przyjdź najpóźniej godzinę przed zamknięciem.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Wieś z dawnymi zagrodami pod Słupskiem. W inne dni bilet kosztuje 24 zł.",
+   "zrd": "2026-12-24",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
    ]
   },
   {
@@ -23604,6 +23995,43 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "pinczow-muzeum-wtorek-bezplatnie-tydzien",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Pińczów",
+   "t": "Muzeum w Pińczowie: we wtorek za darmo",
+   "org": "Muzeum Regionalne w Pińczowie",
+   "url": "https://muzeumpinczow.pl/cennik-i-godziny-otwarcia/",
+   "kat": "muzeum",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-12",
+     "od": "8:00",
+     "do": "16:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "wtorek: wstęp bezpłatny dla zwiedzających indywidualnie (zwykle 20 zł)",
+   "war": "Nie dotyczy Synagogi, Baszty i kaplicy.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Muzeum w dawnym klasztorze, w centrum miasta.",
+   "zrd": "2026-12-24",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "kielce-dialog-kultur-1zl-do-26-lat-tydzien",
    "woj": "swietokrzyskie",
    "wojN": "świętokrzyskie",
@@ -27147,6 +27575,82 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "pila-muzeum-staszica-bezplatnie-tydzien",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Piła",
+   "t": "Muzeum Staszica w Pile – za darmo od pon. do pt.",
+   "org": "Muzeum Stanisława Staszica w Pile",
+   "url": "https://muzeumstaszica.pl/",
+   "kat": "muzeum",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "9:00",
+     "do": "16:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona muzeum: wstęp wolny przez cały tydzień",
+   "war": "Muzeum jest przy ul. Browarnej 18. Wstęp wolny.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Dom rodzinny Stanisława Staszica i galeria ze sztuką i fotografią.",
+   "zrd": "2026-12-24",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "kalisz-muzeum-wtorek-bezplatnie-tydzien",
    "woj": "wielkopolskie",
    "wojN": "wielkopolskie",
@@ -27622,62 +28126,6 @@
    "zrd": "2026-12-22",
    "stala": true,
    "adres": ""
-  },
-  {
-   "dla": "wszyscy",
-   "sek": 2,
-   "id": "pila-muzeum-staszica-bezplatnie-tydzien",
-   "woj": "wielkopolskie",
-   "wojN": "wielkopolskie",
-   "miasto": "Piła",
-   "t": "Muzeum Staszica w Pile – za darmo od pon. do pt.",
-   "org": "Muzeum Stanisława Staszica w Pile",
-   "url": "https://muzeumstaszica.pl/",
-   "kat": "muzeum",
-   "rodzaj": "darmo",
-   "dni": [
-    {
-     "d": "2027-01-07",
-     "od": "9:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-08",
-     "od": "9:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-11",
-     "od": "9:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-12",
-     "od": "9:00",
-     "do": "16:00"
-    }
-   ],
-   "kw": 0,
-   "pod": "wstęp wolny",
-   "osz": null,
-   "za": "osoba",
-   "co": 0,
-   "cr": null,
-   "podstawa": "strona muzeum: wstęp wolny przez cały tydzień",
-   "war": "Muzeum jest przy ul. Browarnej 18. Wstęp wolny.",
-   "rez": "",
-   "dzieci": false,
-   "opis": "Dom rodzinny Stanisława Staszica i galeria ze sztuką i fotografią.",
-   "zrd": "2026-12-24",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ]
   },
   {
    "dla": "wszyscy",
