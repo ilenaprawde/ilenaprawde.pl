@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Ile Naprawdę – N403: wykres pod wynikiem zgadza się z wynikiem (LPG: słupki dawały 1179 zł, a wynik 1083 zł). Uruchom po `CI=true node zbuduj.js`:
-//   node test_wykres.js            → „test_wykres: OK – 0 błędów”
+//   node test_wykres.js            → „test_wykres: OK – 0 błędów”   (CZCIONKA="DejaVu Sans" = szeroka czcionka jak w Actions)
 // 1) liczby (Node): kwota wyniku każdego kalkulatora z wykresem = jeden słupek albo różnica dwóch słupków (±1 zł; przy WYKRES.razy ±0,1 zł × razy),
 //    dla wartości domyślnych i 80 losowych zestawów pól;
 // 2) przeglądarka 375 / 360 / 320 px: słupki na stronie = ILE.wykres(), a wykres „opłaca się od…” ma znacznik „Ty: …”; podpisy mieszczą się w karcie i nie nachodzą na siebie.
@@ -45,7 +45,7 @@ srv.listen(0, '127.0.0.1', async () => {
     const cx = await b.newContext({ viewport: { width: w, height: 700 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }); await cx.route(u => u.host !== O.slice(7), r => r.abort());
     const p = await cx.newPage(); p.on('pageerror', e => ok(false, 'błąd skryptu', e.message));
     for (const id of new Set([...PROG, ...(w === 375 ? Z_WYKRESEM : ['lpg'])])) {
-      const c = I.KALK.find(k => k.id === id); await p.goto(`${O}/kalkulatory/${id}/`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(120);
+      const c = I.KALK.find(k => k.id === id); await p.goto(`${O}/kalkulatory/${id}/`); if (process.env.CZCIONKA) await p.addStyleTag({ content: `*{font-family:"${process.env.CZCIONKA}"!important}` }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(120);
       const d = await p.evaluate(() => { const W = document.getElementById('wyk'), t = e => e.textContent.replace(/\s+/g, ' ').trim(), r = e => { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom]; };
         const wid = e => !!e.offsetParent, P = [...W.querySelectorAll('.pasek')], K = W.getBoundingClientRect(), mp = W.querySelector('.mprog span'), my = W.querySelector('.mty span');
         return { wid: wid(W), K: [K.left, K.right], sl: P.map(e => t(e.querySelector('.op b'))), mp: mp && [t(mp), r(mp)], my: my && [t(my), r(my), wid(my)] }; });

@@ -138,5 +138,6 @@
 @media(max-width:350px){.uk-w.uk-w.uk-dl:not(.uk-op):not(.uk-chk){grid-template-columns:34px minmax(0,1fr);row-gap:6px}.uk-w.uk-w.uk-dl>.fw{grid-column:2}}
 /* czytelność: przyciski i podpisy wykresu progu ≥ 16 px */
 .uk .uk-opt>.kchips .chip,.uk .prog .ptyt,.uk .mprog span,.uk .mty span{font-size:16px}
-@media(max-width:300px){.uk .pasek .op b{max-width:50%}.uk .mprog span,.uk .mty span{font-size:14px}.uk .fh,.uk table th{overflow-wrap:anywhere}}
+@media(max-width:300px){.uk .pasek .op b{max-width:50%}.uk .fh,.uk table th{overflow-wrap:anywhere}}
 .uk .uk-info .pw{font-size:16px}   /* N403: czytelność na telefonie */
+@media(max-width:340px){.uk .mprog span,.uk .mty span{font-size:14px}}   /* N403: długi podpis progu mieści się na 320 px także przy szerokiej czcionce telefonu */
