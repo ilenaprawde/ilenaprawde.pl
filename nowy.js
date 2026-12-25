@@ -98,7 +98,7 @@
     box.appendChild(sk); W.appendChild(box);
    }
   }
-  if (!jest && ROZBICIE.test(r.sk || '') && r.sv > 0) {
+  if (!jest && ROZBICIE.test(r.sk || '') && r.sv > 0 && !(c.wst && c.wst.bezRoku)) {   // N415: film o jednym wiadrze wody – „rocznie” nie ma sensu
    jest = true;
    const g = el('div', 'rozb');
    // N408: dzień i miesiąc z wierszy rachunku, gdy są (dojazd: dzień jazdy, nie rok ÷ 365; farelka i koc: miesiąc grzania, kwota za sezon)

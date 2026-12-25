@@ -4,8 +4,12 @@
 // nigdzie na wierzchu nie ma słów o domyślnym produkcie, własna liczba działa, „Wróć do przykładu z filmu” wraca do liczb filmu; zwykłe wejście bez zmian.
 'use strict';
 global.window = {}; require('./dane.js'); const I = global.window.ILE;
-const OBCE = { 78: /telewizor|pral/i, 79: /Finish|kapsuł|zmywar/i, 83: /Finish|kapsuł|zmywar/i, 93: /Finish|kapsuł|zmywar/i, 102: /telewizor|czerwona dioda/i, 105: /pral|prani/i, 109: /czajnik|airfryer/i };
-const SLOWO = { 78: /herbat/i, 79: /pieluch/i, 83: /płatk|mis/i, 93: /prosz|prań|prani/i, 102: /ładowar/i, 105: /zmywar|mycie|myć/i, 109: /piekarnik|piecz/i };
+const OBCE = { 78: /telewizor|pral/i, 79: /Finish|kapsuł|zmywar/i, 83: /Finish|kapsuł|zmywar/i, 93: /Finish|kapsuł|zmywar/i, 102: /telewizor|czerwona dioda/i, 105: /pral|prani/i, 109: /czajnik|airfryer/i,
+  123: /pral|prani/i, 124: /PPK/, 127: /suszar/i, 128: /zmywar/i, 129: /Finish|kapsuł|zmywar/i, 130: /Finish|kapsuł|zmywar/i, 131: /rozlicz/i, 132: /Finish|kapsuł|zmywar/i, 134: /Finish|kapsuł|zmywar/i, 135: /Finish|kapsuł|zmywar/i, 136: /ibuprofen/i, 137: /Finish|kapsuł|zmywar/i,
+  138: /Finish|kapsuł|zmywar/i, 139: /pral|prani/i, 141: /czajnik/i, 142: /Finish|kapsuł|zmywar/i, 143: /pral|prani/i, 144: /2\+1 się opłaca/i, 145: /kapsuł/i };
+const SLOWO = { 78: /herbat/i, 79: /pieluch/i, 83: /płatk|mis/i, 93: /prosz|prań|prani/i, 102: /ładowar/i, 105: /zmywar|mycie|myć/i, 109: /piekarnik|piecz/i,
+  123: /kran|kapi/i, 124: /26/, 127: /opon/i, 128: /60/, 129: /jaj/i, 130: /oct|ocet|szyb/i, 131: /1,5%|organizacj/i, 132: /majonez/i, 134: /ziemi/i, 135: /sernik/i, 136: /paracetamol|zamiennik/i, 137: /płyn|butelk/i,
+  138: /babk|ciast/i, 139: /kąpiel|wann/i, 141: /żarów|świat|czas/i, 142: /sałat/i, 143: /wiad/i, 144: /sztuk/i, 145: /suszar|sznur/i };
 (async () => {
   const { nowy, ok, koniec } = await require('./test_serwer.js')();
   const p = await nowy();
@@ -22,7 +26,7 @@ const SLOWO = { 78: /herbat/i, 79: /pieluch/i, 83: /płatk|mis/i, 93: /prosz|pra
     ok(kw.some(x => Math.abs(x - o.kwota) <= Math.max(0.0051, o.kwota * 0.03)), T(`kwota z filmu (${o.kwota}) w zdaniu wyniku`), s.zd);
     ok(!s.rst && s.wid === 'visible' && s.sw <= 375 && s.y < 667, T('wynik widoczny na pierwszym ekranie, bez „Wróć”'), s);
     ok(/filmu #/.test(s.prz), T('linijka „Przykład z filmu”'), s.prz);
-    const id = await p.evaluate(() => { const e = [...document.querySelectorAll('#cf input[inputmode]')].find(x => x.offsetParent); e.value = '7'; e.dispatchEvent(new Event('input', { bubbles: true })); return e.id; }); await p.waitForTimeout(60);
+    const id = await p.evaluate(() => { const e = [...document.querySelectorAll('#cf input[inputmode]')].find(x => x.offsetParent); e.value = e.value === '7' ? '3' : '7'; e.dispatchEvent(new Event('input', { bubbles: true })); return e.id; }); await p.waitForTimeout(60);
     ok(await p.evaluate(() => { const r = document.getElementById('rst'); return !r.hidden && /filmu/.test(r.textContent); }), T('po zmianie: „Wróć do przykładu z filmu”'));
     await p.click('#rst'); await p.waitForTimeout(400);
     const zd2 = await p.evaluate(() => (document.getElementById('zd').innerText + ' ' + document.getElementById('zp').innerText).replace(/\s+/g, ' ')); ok(zd2 === s.zd, T('powrót do liczb filmu'), [id, zd2, s.zd]);
