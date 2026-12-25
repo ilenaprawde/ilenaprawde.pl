@@ -125,7 +125,11 @@ ${popr ? `<ul class="jl-popr">\n${popr}\n</ul>` : '<p>Na razie bez poprawek.</p>
   const ld = { '@context': 'https://schema.org', '@graph': [org,
     { '@type': 'AboutPage', '@id': ORIGIN + '/jak-liczymy/', url: ORIGIN + '/jak-liczymy/', name: tytul, description: opis, inLanguage: 'pl-PL', about: { '@id': ORIGIN + '/#org' }, publisher: { '@id': ORIGIN + '/#org' }, ...(ost ? { dateModified: ost } : {}) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Start', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Jak liczymy', item: ORIGIN + '/jak-liczymy/' }] }] };
-  return { tytul, opis, html, ld, lastmod: ost };
+  // N412: te same dane do nowego układu z kafelkami (strony_porzadek.js)
+  const cz = { R, nAuto: auto.length, ost: ost && dluga(ost), sklepy: sklepyHist(CD), zasady: zasady5(baza), skad: skadLiczby(baza, R), popr: popr ? popr.split('\n') : [],
+    zrodla: grupy.map(g => { const l = Z.filter(z => ([...z.czest][0] || 'ręcznie') === g).map(pozZr); return { g: g[0].toUpperCase() + g.slice(1), l }; }),
+    ceny: spr.map(p => ({ p, nazwa: p.nazwa, data: p.ostatni_ok, dataT: dmy(p.ostatni_ok), cena: cena(p.odczyty[p.odczyty.length - 1][1], p.j) })) };
+  return { tytul, opis, html, ld, lastmod: ost, cz };
 }
 
 // ---------- N359 (decyzja Pawła 18.12.2026): /o-nas/ – „Co znajdziesz na Ile Naprawdę?” – 6. pozycja menu ----------

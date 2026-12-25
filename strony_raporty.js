@@ -46,16 +46,18 @@ function slupki(R) {
   return `<ol class="rp-sl" aria-label="Ranking: normalny bilet miesięczny, od najtańszego">${M.map(x => `<li><span class="rp-sn">${x.miejsce}. ${esc(x.miasto)}</span><span class="rp-sb"><i class="${x.miejsce === 1 ? 'min' : x.cena === mx ? 'max' : ''}" style="width:${pr(x.cena)}"></i>${x.mieszkaniec ? `<em style="left:${pr(x.mieszkaniec.cena)}" title="dla mieszkańca ${zl(x.mieszkaniec.cena)}"></em>` : ''}</span><b>${zl(x.cena)}</b></li>`).join('')}</ol>`;
 }
 
-function wiersz(x, R) {
+// opis miasta (bilet, źródło, data, mieszkaniec, zmiana) – te same zdania w dawnym i nowym układzie (N412)
+function opisMiasta(x, R) {
   const m = x.mieszkaniec, z = x.zmiana;
   const st = z ? `<b>${zl(z.cena)}</b> od ${dataD(z.od)} (+${zl(z.roznica)}, ${zl(z.rok)} więcej w roku). <small>Źródło: <a href="${esc(z.url)}" rel="noopener" target="_blank">${esc(z.zr)}</a></small>`
     : x.zaprzeczenie ? `Nie ma decyzji o zmianie – miasto zaprzecza doniesieniom o podwyżce od stycznia. <small>Źródło: <a href="${esc(x.zaprzeczenie.url)}" rel="noopener" target="_blank">${esc(x.zaprzeczenie.zr)}</a></small>`
     : 'Nie ma zapowiedzi zmiany.';
   const mi = m ? `<p class="rp-m">Dla mieszkańca: <b>${zl(m.cena)}</b> – ${zl(m.oszcz_rok)} mniej w roku.<small>${esc(m.bilet)} · <a href="${esc(m.url)}" rel="noopener" target="_blank">${esc(m.zrodlo)}</a>, ${dm(m.data)}${m.pozniej ? ` · od ${dataD(m.pozniej.od)}: ${zl(m.pozniej.cena)} (<a href="${esc(m.pozniej.url)}" rel="noopener" target="_blank">krakow.pl</a>)` : ''}</small></p>` : '';
-  return `<li class="rp-w" id="${x.slug}"><div class="rp-g"><span class="rp-n">${x.miejsce}.</span><h3 class="rp-c">${esc(x.miasto)}</h3><span class="rp-k">${zl(x.cena)}</span></div>
-<p class="rp-d">${x.do_najtanszego ? `${zl(x.do_najtanszego_rok)} w roku więcej niż ${esc(R.miasta[0].w)}.` : 'Najtańszy bilet w zestawieniu.'}<small>${esc(x.przewoznik)}: ${esc(x.bilet)} · <a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.zrodlo)}</a>, ${dm(x.data)}${x.uwaga ? ' – ' + esc(x.uwaga) : ''}</small></p>
-${mi}<p class="rp-z">Od stycznia 2027: ${st}</p></li>`;
+  return `<p class="rp-d">${x.do_najtanszego ? `${zl(x.do_najtanszego_rok)} w roku więcej niż ${esc(R.miasta[0].w)}.` : 'Najtańszy bilet w zestawieniu.'}<small>${esc(x.przewoznik)}: ${esc(x.bilet)} · <a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.zrodlo)}</a>, ${dm(x.data)}${x.uwaga ? ' – ' + esc(x.uwaga) : ''}</small></p>
+${mi}<p class="rp-z">Od stycznia 2027: ${st}</p>`;
 }
+const wiersz = (x, R) => `<li class="rp-w" id="${x.slug}"><div class="rp-g"><span class="rp-n">${x.miejsce}.</span><h3 class="rp-c">${esc(x.miasto)}</h3><span class="rp-k">${zl(x.cena)}</span></div>
+${opisMiasta(x, R)}</li>`;
 
 const CSS = `<style>.rp-s{margin:6px 0 0;font-size:14px;color:var(--mut,#666);line-height:1.45}.rp-s a{color:var(--akc)}.rp-l{list-style:none;margin:0;padding:0}.rp-w{border-top:1px solid var(--linia,#e5e0d5);padding:10px 4px;scroll-margin-top:110px}.rp-w:target{background:#fff6d6;border-radius:10px}
 .rp-g{display:flex;align-items:baseline;gap:8px}.rp-n{min-width:2.2em;font-weight:700;color:var(--mut,#666)}.rp-c{margin:0;font-size:18px;flex:1}.rp-k{font-size:20px;font-weight:800;white-space:nowrap}
@@ -65,9 +67,31 @@ const CSS = `<style>.rp-s{margin:6px 0 0;font-size:14px;color:var(--mut,#666);li
 
 // link „Wszystkie raporty” dopiero od 2 raportów (decyzja Pawła 25.12.2026)
 const ileRaportow = () => require('fs').readdirSync(require('path').join(__dirname, 'dane', 'raporty')).filter(f => f.endsWith('-strona.json')).length;
-function tresc(R, baza, okr) {
-  const L = R.liczby, M = R.miasta, U = adres(R);
+// N412: kawałki wspólne dla dawnego układu (tresc) i nowego (strony_porzadek.js) – jedna treść w jednym miejscu
+function kawalki(R, baza) {
+  const L = R.liczby, M = R.miasta;
   const Z = M.filter(x => x.zmiana), P = M.filter(x => x.mieszkaniec && x.mieszkaniec.pozniej), N = M.filter(x => x.zaprzeczenie);
+  return {
+    uwaga: `<p class="small rp-s">Ceny z ${okres(R)}. Pomarańczowa kreska – cena dla mieszkańca (karta miejska, PIT albo meldunek w mieście). Ten wykres z podpisem źródła: <a href="/img/raporty/${R.id}.png" download>PNG</a> · <a href="/img/raporty/${R.id}.svg" download>SVG</a>.</p>`,
+    zmiany: `<ul class="jl-lista">${Z.map(x => `<li><b>${esc(x.miasto)}</b>: od ${dataD(x.zmiana.od)} ${esc(x.bilet.split(' – ')[0])} – ${zl(x.zmiana.cena)} zamiast ${zl(x.cena)} (+${String(x.zmiana.proc).replace('.', ',')}%). <a href="${esc(x.zmiana.url)}" rel="noopener" target="_blank">Komunikat organizatora</a>.</li>`).join('')}
+${P.map(x => `<li><b>${esc(x.miasto)}</b>: w styczniu bilet miesięczny bez zmian. Bilet dla mieszkańca potanieje dopiero od ${dataD(x.mieszkaniec.pozniej.od)}: ${zl(x.mieszkaniec.pozniej.cena)} zamiast ${zl(x.mieszkaniec.cena)}. <a href="${esc(x.mieszkaniec.pozniej.url)}" rel="noopener" target="_blank">Komunikat miasta</a>.</li>`).join('')}
+${N.map(x => `<li><b>${esc(x.miasto)}</b>: miasto zaprzecza doniesieniom o podwyżce od stycznia – nie ma takiej decyzji. <a href="${esc(x.zaprzeczenie.url)}" rel="noopener" target="_blank">Komunikat miasta</a>.</li>`).join('')}
+<li>W pozostałych ${M.length - Z.length - P.length - N.length} miastach na stronach przewoźnika i miasta nie ma zapowiedzi zmiany ceny biletu miesięcznego.</li></ul>
+<p class="small rp-s">${esc(R.badanie.opis)} Gdy nowa cena wejdzie, automat zobaczy ją w cenniku – nowe ceny są na <a href="${baza}/ceny/transport/">Ceny dziś: dostawa i bilety</a>.</p>`,
+    metoda: `<ul class="jl-lista">
+<li>W każdym mieście ten sam rodzaj biletu: normalny (bez ulgi), miesięczny albo 30-dniowy, na wszystkie linie w granicach miasta (pierwsza, miejska strefa). Zwykle imienny, na kartę miejską albo w aplikacji – dokładny opis jest przy każdym mieście.</li>
+<li>Bilet na miesiąc kalendarzowy i bilet 30-dniowy traktujemy tak samo. Przy każdym mieście jest napisane, który to bilet.</li>
+<li>Cena dla mieszkańca (${L.z_cena_mieszkanca} miast) to zwykły bilet z kartą miejską – za meldunek albo podatek PIT płacony w mieście, nie ulga dla wybranych grup. W Warszawie i Lublinie obejmuje strefy 1 i 2, więc jest szerszy niż bilet dla każdego.</li>
+<li>Ceny odczytuje automat z oficjalnych cenników przewoźników i organizatorów komunikacji, co tydzień. Nowa cena liczy się dopiero po 2 zgodnych odczytach. <a href="${baza}/jak-liczymy/">Jak liczymy</a>.</li>
+<li>Różnica „w roku” = różnica miesięczna × 12. Raport jest zamrożony z dniem publikacji – aktualne ceny są na <a href="${baza}/ceny/transport/">Ceny dziś</a>. To nie jest porada.</li>
+</ul>`,
+    pliki: `<p class="rk-l ix-dl"><a href="/dane/raporty/${R.id}.csv" download>${ikona('download', 'tik m')}Dane (CSV)</a><a href="/dane/raporty/${R.id}.json" download>${ikona('download', 'tik m')}Plik JSON</a><a href="/img/raporty/${R.id}.png" download>${ikona('download', 'tik m')}Wykres (PNG)</a><a href="/img/raporty/${R.id}.svg" download>${ikona('download', 'tik m')}Wykres (SVG)</a></p>
+<p class="pyt rk-st"><b>${LIC_ZDANIE}</b> W plikach: miejsce w rankingu, różnica do najtańszego miasta i do średniej (zł miesięcznie i w roku), oszczędność z biletem dla mieszkańca w roku i zmiana w styczniu. Licencja <a href="${LIC}" rel="license noopener" target="_blank">CC BY 4.0</a> – możesz te liczby kopiować i publikować, także komercyjnie, jeśli podasz źródło: „Ile Naprawdę, ilenaprawde.pl”. Wykres ma podpis źródła – można go wstawić do artykułu.</p>`,
+    nav: `<p class="rk-l cz-nav">${ileRaportow() > 1 ? `<a href="${baza}/raporty/">${ikona('checklist', 'tik m')}Wszystkie raporty</a>` : ''}<a href="${baza}/dla-mediow/">${ikona('share', 'tik m')}Dla mediów</a><a href="${baza}/ceny/transport/">${ikona('bus', 'tik m')}Bilety dziś</a></p>`,
+  };
+}
+function tresc(R, baza, okr) {
+  const M = R.miasta, U = adres(R), C = kawalki(R, baza);
   return `${CSS}
 <section class="card rk-glowa">${okr}<p class="cz-data small">Raport Ile Naprawdę · ${esc(R.wydanie)} · opublikowany ${dataD(R.opublikowano)}</p><h1>${esc(R.h1)}</h1>
 <p class="pyt">${esc(R.zdanie)}</p></section>
@@ -75,31 +99,20 @@ function tresc(R, baza, okr) {
 <ul class="rp-lz">${liczby(R).map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
 <section class="card" aria-labelledby="rph2"><h2 id="rph2">Ranking: od najtańszego</h2>
 ${slupki(R)}
-<p class="small rp-s">Ceny z ${okres(R)}. Pomarańczowa kreska – cena dla mieszkańca (karta miejska, PIT albo meldunek w mieście). Ten wykres z podpisem źródła: <a href="/img/raporty/${R.id}.png" download>PNG</a> · <a href="/img/raporty/${R.id}.svg" download>SVG</a>.</p></section>
+${C.uwaga}</section>
 <section class="card" aria-labelledby="rph3"><h2 id="rph3">Wszystkie miasta</h2>
 <p class="small rp-s">Przy każdym mieście: jaki to bilet, źródło ceny i dzień odczytu.</p>
 <ol class="rp-l">
 ${M.map(x => wiersz(x, R)).join('\n')}
 </ol></section>
 <section class="card" aria-labelledby="rph4"><h2 id="rph4">Co się zmieni od stycznia 2027?</h2>
-<ul class="jl-lista">${Z.map(x => `<li><b>${esc(x.miasto)}</b>: od ${dataD(x.zmiana.od)} ${esc(x.bilet.split(' – ')[0])} – ${zl(x.zmiana.cena)} zamiast ${zl(x.cena)} (+${String(x.zmiana.proc).replace('.', ',')}%). <a href="${esc(x.zmiana.url)}" rel="noopener" target="_blank">Komunikat organizatora</a>.</li>`).join('')}
-${P.map(x => `<li><b>${esc(x.miasto)}</b>: w styczniu bilet miesięczny bez zmian. Bilet dla mieszkańca potanieje dopiero od ${dataD(x.mieszkaniec.pozniej.od)}: ${zl(x.mieszkaniec.pozniej.cena)} zamiast ${zl(x.mieszkaniec.cena)}. <a href="${esc(x.mieszkaniec.pozniej.url)}" rel="noopener" target="_blank">Komunikat miasta</a>.</li>`).join('')}
-${N.map(x => `<li><b>${esc(x.miasto)}</b>: miasto zaprzecza doniesieniom o podwyżce od stycznia – nie ma takiej decyzji. <a href="${esc(x.zaprzeczenie.url)}" rel="noopener" target="_blank">Komunikat miasta</a>.</li>`).join('')}
-<li>W pozostałych ${M.length - Z.length - P.length - N.length} miastach na stronach przewoźnika i miasta nie ma zapowiedzi zmiany ceny biletu miesięcznego.</li></ul>
-<p class="small rp-s">${esc(R.badanie.opis)} Gdy nowa cena wejdzie, automat zobaczy ją w cenniku – nowe ceny są na <a href="${baza}/ceny/transport/">Ceny dziś: dostawa i bilety</a>.</p></section>
+${C.zmiany}</section>
 <section class="card" aria-labelledby="rph5"><h2 id="rph5">Jak porównujemy</h2>
-<ul class="jl-lista">
-<li>W każdym mieście ten sam rodzaj biletu: normalny (bez ulgi), miesięczny albo 30-dniowy, na wszystkie linie w granicach miasta (pierwsza, miejska strefa). Zwykle imienny, na kartę miejską albo w aplikacji – dokładny opis jest przy każdym mieście.</li>
-<li>Bilet na miesiąc kalendarzowy i bilet 30-dniowy traktujemy tak samo. Przy każdym mieście jest napisane, który to bilet.</li>
-<li>Cena dla mieszkańca (${L.z_cena_mieszkanca} miast) to zwykły bilet z kartą miejską – za meldunek albo podatek PIT płacony w mieście, nie ulga dla wybranych grup. W Warszawie i Lublinie obejmuje strefy 1 i 2, więc jest szerszy niż bilet dla każdego.</li>
-<li>Ceny odczytuje automat z oficjalnych cenników przewoźników i organizatorów komunikacji, co tydzień. Nowa cena liczy się dopiero po 2 zgodnych odczytach. <a href="${baza}/jak-liczymy/">Jak liczymy</a>.</li>
-<li>Różnica „w roku” = różnica miesięczna × 12. Raport jest zamrożony z dniem publikacji – aktualne ceny są na <a href="${baza}/ceny/transport/">Ceny dziś</a>. To nie jest porada.</li>
-</ul></section>
+${C.metoda}</section>
 <section class="card" aria-labelledby="rph6"><h2 id="rph6">Pobierz dane i wykres</h2>
-<p class="rk-l ix-dl"><a href="/dane/raporty/${R.id}.csv" download>${ikona('download', 'tik m')}Dane (CSV)</a><a href="/dane/raporty/${R.id}.json" download>${ikona('download', 'tik m')}Plik JSON</a><a href="/img/raporty/${R.id}.png" download>${ikona('download', 'tik m')}Wykres (PNG)</a><a href="/img/raporty/${R.id}.svg" download>${ikona('download', 'tik m')}Wykres (SVG)</a></p>
-<p class="pyt rk-st"><b>${LIC_ZDANIE}</b> W plikach: miejsce w rankingu, różnica do najtańszego miasta i do średniej (zł miesięcznie i w roku), oszczędność z biletem dla mieszkańca w roku i zmiana w styczniu. Licencja <a href="${LIC}" rel="license noopener" target="_blank">CC BY 4.0</a> – możesz te liczby kopiować i publikować, także komercyjnie, jeśli podasz źródło: „Ile Naprawdę, ilenaprawde.pl”. Wykres ma podpis źródła – można go wstawić do artykułu.</p>
+${C.pliki}
 <p class="small rp-s">Stały adres raportu: <a href="${baza}${U}">ilenaprawde.pl${U}</a>. Link do miasta: dopisz <b>#</b> i nazwę bez polskich znaków, np. <a href="${baza}${U}#${M[0].slug}">${U}#${M[0].slug}</a>.</p>
-<p class="rk-l cz-nav">${ileRaportow() > 1 ? `<a href="${baza}/raporty/">${ikona('checklist', 'tik m')}Wszystkie raporty</a>` : ''}<a href="${baza}/dla-mediow/">${ikona('share', 'tik m')}Dla mediów</a><a href="${baza}/ceny/transport/">${ikona('bus', 'tik m')}Bilety dziś</a></p></section>`;
+${C.nav}</section>`;
 }
 
 function ld(R, ORIGIN) {
@@ -208,4 +221,4 @@ ${wylJs(zglUrl)}
 `;
 }
 
-module.exports = { wczytaj, adres, opisSeo, liczby, tresc, ld, lista, LIC_ZDANIE, zl, dataD, indeksSvg, mediaSekcje, wylJs, LIC };
+module.exports = { CSS, esc, opisMiasta, kawalki, wczytaj, adres, opisSeo, liczby, tresc, ld, lista, LIC_ZDANIE, zl, dataD, indeksSvg, mediaSekcje, wylJs, LIC };

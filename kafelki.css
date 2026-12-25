@@ -1,0 +1,23 @@
+/* N412: nowe układy /jak-liczymy/, /raporty/<id>/ i /odcinki/ (strony_porzadek.js) – dodatek do dla_mediow.css (kafelki, „Pokaż wszystkie”, pola). Osobny plik: przy wyłączonych przełącznikach żywe strony się nie zmieniają. */
+.dmn-cz>h2{font-size:22px}.dmn-cz .jl-popr{margin:0}.dmn-cz .dmn-wiecej{border-top:1px solid var(--linia)}.dmn-cz .dmn-wiecej+:not(.dmn-wiecej){border-top:1px solid var(--linia);padding-top:12px}
+.dmn-cz .jl-ceny{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4;margin:0 0 10px}.jl-ceny th,.jl-ceny td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--linia);vertical-align:top}.dmn-cz .jl-ceny td{text-align:right}.dmn-cz .jl-ceny tbody th{font-weight:600}
+/* raport */
+.rpn-p{margin:14px 0 0}.rpn-p label{font-size:18px}.rpn-p,.rpn-z,#rph1,#rph2,#rph3{scroll-margin-top:110px}
+.rpn-o{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:#fff6d6}.rpn-o[hidden]{display:none}.rpn-o h2{margin:0;font-size:20px;text-align:left}.rpn-ok{margin:2px 0 0;font-size:16px}.rpn-ok b{font-size:22px;white-space:nowrap}
+.rpn-m{margin:4px 0 0;font-size:16px}.rpn-o .rp-d,.rpn-o .rp-m,.rpn-o .rp-z,.rpn-b .rp-d,.rpn-b .rp-m,.rpn-b .rp-z{margin-left:0}
+.rk-glowa .cz-data{margin:12px 0 0}
+.rpn-h{font-size:17px;margin:16px 0 2px;text-transform:none;letter-spacing:0;color:var(--tekst)}
+.rpn-l{list-style:none;margin:0;padding:0}.rpn-w{border-top:1px solid var(--linia);scroll-margin-top:110px}.rpn-w:target{background:#fff6d6}
+.rpn-w summary{display:grid;grid-template-columns:2em minmax(0,1fr) auto 1em;grid-template-areas:"n c k s" ". b b .";align-items:center;gap:2px 8px;min-height:52px;padding:6px 0;box-sizing:border-box;cursor:pointer;list-style:none}
+.rpn-w summary::-webkit-details-marker{display:none}.rpn-w summary::after{content:'▾';grid-area:s;color:var(--mut)}.rpn-w details[open]>summary::after{transform:rotate(180deg)}
+.rpn-w summary:focus-visible,.rpn-z>summary:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+.rpn-n{grid-area:n;font-weight:700;color:var(--mut)}.rpn-w .rpn-c{grid-area:c;margin:0;font-size:17px;font-weight:650;text-transform:none;letter-spacing:0;color:var(--tekst)}.rpn-w .rpn-k{grid-area:k;font-size:18px;white-space:nowrap}.rpn-w .rp-sb{grid-area:b;display:block;height:8px}
+.rpn-b{padding:0 0 12px 2.5em}
+.rpn-z{border-top:1px solid var(--linia)}.rpn-z:first-child{border-top:0}.rpn-z>summary{min-height:52px}.rpn-z>summary h2{margin:0!important;padding:0!important;border:0;background:none;font-size:18px;text-align:left}
+/* odcinki */
+.oc-wyb{display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:10px;margin:12px 0 0}html:not(.js) .oc-wyb,html:not(.js) .oc-wsz{display:none}
+.oc-wyb input{min-height:48px;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--obrys);border-radius:8px;background:#fff;color:var(--tekst)}
+.oc-wyb select:focus,.oc-wyb input:focus,.rpn-p select:focus{outline:none;border-color:var(--tekst);box-shadow:0 0 0 3px #FFE04A}
+.oc-st{margin:10px 0 0;font-size:16px}.oc-st:empty{display:none}
+.oc[hidden],.oc-wsz[hidden]{display:none}.js .oc-lista[data-w=""] .oc:nth-child(n+7){display:none}
+@media(min-width:760px){.oc-wyb{grid-template-columns:22em 10em}.rpn-p select{max-width:420px}}

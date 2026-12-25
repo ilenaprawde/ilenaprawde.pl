@@ -5,18 +5,17 @@
 // Wszystko z danych: tematy, kalendarz i wykresy – strony_raporty.js (mediaSekcje z czesci: true), ramka – strony_ramka.js, kod kalkulatora – strony_info.js.
 // Wybór części nie jest nigdzie zapisywany (tylko „#” w adresie). Test: node test_media.js.
 'use strict';
-const fs = require('fs'), path = require('path');
+const KAF = require('./strony_kafelki.js');   // N412: kafelek, „Wróć”, skrypt części i przełącznik wspólne z /jak-liczymy/
 const SI = require('./strony_info.js'), SR = require('./strony_raporty.js'), RO = require('./strony_ramka.js'), SW = require('./strony_weekend.js');
 const { esc, odm, ORIGIN, KONTAKT, kod } = SI;
-let W = null;
-const WL = () => { if (W === null) { try { W = JSON.parse(fs.readFileSync(path.join(__dirname, 'dane/dla_mediow.json'), 'utf8')).wlaczone === true; } catch (e) { W = false; } } return W; };
+const WL = () => KAF.WL('dla_mediow');
 const CZESCI = ['tematy', 'portal', 'kalkulator', 'pytanie'];
 // kotwica → część; 'zasady' = dół strony, widoczny zawsze
 const KOTWICE = { tematy: 'tematy', kalendarz: 'tematy', wykresy: 'tematy', portal: 'portal', okolica: 'portal', kalkulator: 'kalkulator', wklej: 'kalkulator', przyklad: 'kalkulator', lista: 'kalkulator',
   pytanie: 'pytanie', zapytaj: 'pytanie', zasady: 'zasady', cytowanie: 'zasady', hzas: 'zasady', skad: 'zasady', hskad: 'zasady' };
 const JAK = 'Wklej kod w edytorze strony w trybie HTML (WordPress: blok „Własny HTML”).';
 const nazwaK = c => c.h1 || c.st || c.t;
-const WR = '<a class="dmn-wr" href="#wybor">← Wróć do wyboru</a>';
+const WR = KAF.WR;
 
 function kalendarz(K, dataD, baza) {
   if (!K.length) return '<p>W najbliższych 60 dniach nie mamy potwierdzonych zmian cen z datą.</p>';
@@ -25,17 +24,10 @@ function kalendarz(K, dataD, baza) {
   return `<ol class="dmn-zm">${naj.map(li).join('')}</ol>${reszta.length ? `<details class="dmn-wiecej"><summary>Pokaż wszystkie (${K.length})</summary><ol class="dmn-zm">${reszta.map(li).join('')}</ol></details>` : ''}`;
 }
 
-// jedna otwarta część z „#” w adresie; „Wstecz” działa, bo każdy klik to zwykły link do kotwicy
-const JS = `<script>(function(){var r=document.getElementById('dmn'),M=${JSON.stringify(KOTWICE)};if(!r)return;
-function pokaz(e){var h=location.hash.slice(1).split('=')[0],c=Object.prototype.hasOwnProperty.call(M,h)?M[h]:'',z=c==='zasady',el;
-if(!z)r.setAttribute('data-cz',c);
-if(z){el=document.getElementById('cytowanie');if(h==='cytowanie')el.open=true}
-if(!c){if(e&&h==='wybor')scrollTo(0,0);return}
-var s=document.getElementById(c);el=document.getElementById(h);if(!el||h===c||el.contains(s)||s.querySelector('h2')===el)el=s;el.scrollIntoView();
-if(e&&!z){var t=s.querySelector('h2');t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}
-pokaz();addEventListener('hashchange',pokaz);
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button.dmn-cale');if(b){var o=b.previousElementSibling.classList.toggle('cale');b.textContent=o?'Zwiń podgląd':'Pokaż całą ramkę';b.setAttribute('aria-expanded',o)}
-b=e.target.closest&&e.target.closest('.kopiuj');if(b&&!(navigator.clipboard&&navigator.clipboard.writeText)){var d=document.getElementById(b.getAttribute('data-kod')).closest('details');if(d)d.open=true}},true)})()</script>`;
+// jedna otwarta część z „#” w adresie – wspólny skrypt w strony_kafelki.js (N412); tu tylko to, co ma wyłącznie ta strona
+const JS = KAF.skrypt(KOTWICE, { dol: 'zasady', przy: "if(z){el=document.getElementById('cytowanie');if(h==='cytowanie')el.open=true}",
+  po: `document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button.dmn-cale');if(b){var o=b.previousElementSibling.classList.toggle('cale');b.textContent=o?'Zwiń podgląd':'Pokaż całą ramkę';b.setAttribute('aria-expanded',o)}
+b=e.target.closest&&e.target.closest('.kopiuj');if(b&&!(navigator.clipboard&&navigator.clipboard.writeText)){var d=document.getElementById(b.getAttribute('data-kod')).closest('details');if(d)d.open=true}},true)` });
 
 function kalkulator({ L, PM, grupy, baza }) {
   const op = c => `<option value="${c.id}" data-t="${esc(nazwaK(c))}">${esc(c.haslo || c.krot)}</option>`, prz = PM.glowny, wz = JSON.stringify(kod({ id: '__I__', h1: '__T__' })).replace(/</g, '\\u003c');
@@ -79,7 +71,7 @@ function strona({ I, ikona, baza = '', sezon = null, dzis, media }) {
   const grupy = I.KATEGORIE.map((k, i) => ({ k, l: L.filter(c => c.cat === i) })).filter(g => g.l.length);
   const tytul = 'Dla mediów: darmowe liczby, wykresy i ramki';
   const opis = `Darmowe liczby, wykresy i ramki na Twoją stronę: gotowe tematy, ${nk} i oferty z okolicy do wklejenia. Wystarczy podać źródło.`;
-  const kaf = (id, ik, t, p) => `<a class="dmn-kaf" href="#${id}">${ikona(ik)}<span><b>${t}</b><small>${p}</small></span></a>`;
+  const kaf = (id, ik, t, p) => KAF.kafel('#' + id, ikona(ik), t, p);
   const html = `<div class="dmn" id="dmn" data-cz="">
 <h1>Dla mediów</h1>
 <div class="dmn-wyb" id="wybor">

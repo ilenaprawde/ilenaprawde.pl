@@ -84,6 +84,7 @@ const SRP = require('./strony_raporty.js');   // N364: dział Raporty – /rapor
 const RAPORTY = SRP.wczytaj();
 { const RB = RAPORTY.find(R => R.rodzaj === 'bilety'); if (RB) SC.ustawRaport({ u: SRP.adres(RB), t: RB.tytul }); }   // N364: link z /ceny/transport/
 const SMED = require('./strony_media.js');   // N411: /dla-mediow/ z kafelkami
+const SPO = require('./strony_porzadek.js');   // N412: nowe układy /jak-liczymy/, raportów i /odcinki/ (każdy z własnym przełącznikiem)
 const SI = require('./strony_info.js');   // N259: /jak-liczymy/, /dla-mediow/, /osadz/<id>/ (kalkulator do wklejenia)   // N239: /ceny/zmiany-RRRR/ – co zdrożeje od 1 stycznia (dane/zmiany_RRRR.json)
 const ZMIANY = SZM.wczytaj();
 const PY = process.platform === 'win32' ? 'python' : 'python3';   // N202: chmura/Actions (Linux) nie mają polecenia `python`
@@ -762,6 +763,8 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
   const PROBY = [], UKLAD_CSS = `<link rel="stylesheet" href="/uklad.css?v=${V('uklad.css')}">`;
   const glowaProby = stary => glowa(stary).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace(/<meta property="og:url"[^>]*>\n?/, '').replace(/<meta name="robots"[^>]*>\n?/g, '')
     .replace('<title>', '<title>Próba – ').replace('</title>', '</title>\n<meta name="robots" content="noindex, nofollow">').replace('</head>', `${UKLAD_CSS}\n</head>`);
+  const STOPKA_BEZ_L = stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '');   // próby bez licznika
+  const CSS_KAF = ['dla_mediow.css', 'kafelki.css'].map(f => `<link rel="stylesheet" href="/${f}?v=${V(f)}">\n`).join('');   // N412
   const Z_I = [];
   // N409: wejście z filmu o innym urządzeniu (?film=N) – tytuł z filmu od razu, zanim wczytają się skrypty; pola i wynik pokazuje app.js (bez mignięcia cudzego przykładu)
   const filmStart = c => { const W = ODCINKI.filter(o => o.id === c.id && window.ILE.FILM_WIDOK[o.nr]); if (!W.length) return '';
@@ -1272,20 +1275,23 @@ ${analityka}
     };
     const tytul = 'Wszystkie odcinki – Ile Naprawdę';
     const opis = `Wszystkie odcinki „Ile naprawdę” od najnowszego: ${lista.length} krótkich filmów z rachunkiem i kalkulator do każdego. Ze wzorem i źródłem.`;
-    zapisz(cel('odcinki/index.html'), glowa(head({ title: tytul, desc: opis, canonical: ORIGIN + '/odcinki/', ld: ldOkr([['Odcinki', '/odcinki/']], ORIGIN + '/odcinki/', bezSuf(tytul), opis) })) + `
+    const strOdc = (srodek, { proba = false, css = '' } = {}) => { const h = (proba ? glowaProby : glowa)(head({ title: tytul, desc: opis, canonical: ORIGIN + '/odcinki/', ld: ldOkr([['Odcinki', '/odcinki/']], ORIGIN + '/odcinki/', bezSuf(tytul), opis) })).replace(proba ? UKLAD_CSS + '\n' : '', '').replace('</head>', css + '</head>') + `
 <body class="dz-zakupy odcinki" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Filmy', 'od najnowszego'], baza: BAZA })}
 <main class="col nad szeroka">
-<section class="card oc-glowa">${okruszki([['Odcinki']], BAZA)}<h1>Wszystkie odcinki</h1><p class="oc-lead">${lista.length ? `Od najnowszego: #${lista[0].nr}. ` : ''}Kliknij kartę, żeby przeliczyć na swoje liczby, albo obejrzyj film.</p></section>
-<section class="oc-lista" aria-label="Lista odcinków">
-${lista.map(karta).join('\n')}
-</section>
-${stopkaN}
+${srodek}
+${proba ? STOPKA_BEZ_L : stopkaN}
 </main>
-${analityka}
+${proba ? '' : analityka}
 </body>
 </html>
-`);
+`; if (proba) PROBY.push(['proba/odcinki/index.html', h]); else zapisz(cel('odcinki/index.html'), h); };
+    // N412: nowy układ (6 najnowszych, wybór tematu, numer filmu) – strony_porzadek.js; przełącznik dane/uklad_odcinki.json
+    const odcNowe = proba => strOdc(SPO.odcinki({ lista, karta, KATEGORIE, kategoria: o => { const c = KALK.find(k => k.id === o.id); return c ? c.cat : null; }, okr: okruszki([['Odcinki']], BAZA) }), { proba, css: CSS_KAF });
+    if (SPO.WL.odcinki()) odcNowe(false); else { strOdc(`<section class="card oc-glowa">${okruszki([['Odcinki']], BAZA)}<h1>Wszystkie odcinki</h1><p class="oc-lead">${lista.length ? `Od najnowszego: #${lista[0].nr}. ` : ''}Kliknij kartę, żeby przeliczyć na swoje liczby, albo obejrzyj film.</p></section>
+<section class="oc-lista" aria-label="Lista odcinków">
+${lista.map(karta).join('\n')}
+</section>`); odcNowe(true); }
   }
 
   let strInfo;   // N359: używana też po Indeksie (/o-nas/)
@@ -1299,7 +1305,7 @@ ${banerPremium({ k: true, stop: 'codzienne życie?', baza: BAZA, menu })}
 ${okruszki(okr, BAZA)}
 ${S.html}
 </section>
-${proba ? stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '') : stopkaN}
+${proba ? STOPKA_BEZ_L : stopkaN}
 </main>
 ${SI.KOPIUJ}
 ${proba ? '' : analityka}
@@ -1308,7 +1314,10 @@ ${proba ? '' : analityka}
 `; if (proba) PROBY.push(['proba/' + plik, h]); else zapisz(cel(plik), h); };
     const JL = SI.jakLiczymy({ I: window.ILE, CD: CENY_D, poprawki: SI.wczytaj(fs), baza: BAZA });
     JL_LASTMOD = JL.lastmod;
-    strInfo('jak-liczymy/index.html', JL, [['Jak liczymy']]);
+    // N412: nowy układ (kafelki) – strony_porzadek.js; przełącznik dane/uklad_jak_liczymy.json. Ceny w działach jak na /ceny/
+    const jlNowa = proba => { const dz = id => (CENY.P.find(p => p.id === id) || {}).dz || SC.DZIALY.find(d => d.reszta).id;
+      strInfo('jak-liczymy/index.html', SPO.jakLiczymy({ JL, ikona: ik => N214.ikona(ik, 'tik m'), baza: BAZA, dzialy: SC.DZIALY.map(d => ({ nazwa: d.nazwa, l: JL.cz.ceny.filter(x => dz(x.p.id) === d.id) })).filter(d => d.l.length) }), [['Jak liczymy']], '', { proba, css: CSS_KAF }); };
+    if (SPO.WL.jak()) jlNowa(false); else { strInfo('jak-liczymy/index.html', JL, [['Jak liczymy']]); jlNowa(true); }
     // N364: /dla-mediow/ – Gotowe tematy, Kalendarz zmian cen (60 dni), Wykresy do pobrania (raporty + wykres Indeksu jako SVG z podpisem), Zasady cytowania, Zapytaj o wyliczenie
     // N411: nowy układ (kafelki) – strony_media.js; przełącznik dane/dla_mediow.json: wyłączony = dotychczasowa strona + próba /proba/dla-mediow/, włączony = nowy układ na żywo
     const DM_MEDIA = (() => {
@@ -1875,22 +1884,25 @@ ${analityka}
   //      Wejście: /dla-mediow/ (Gotowe tematy, Wykresy do pobrania) i /ceny/transport/ (pod biletami w miastach); bez pozycji w menu.
   if (RAPORTY.length) {
     const ldBr = okr => ({ '@type': 'BreadcrumbList', itemListElement: okr.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: ORIGIN + u })) });
-    const strR = (plik, title, desc, canonical, ld, html) => zapisz(cel(plik), glowa(head({ title, desc, canonical, ld })) + `
+    const strR = (plik, title, desc, canonical, ld, html, { proba = false, css = '' } = {}) => { const h = (proba ? glowaProby : glowa)(head({ title, desc, canonical, ld })).replace(proba ? UKLAD_CSS + '\n' : '', '').replace('</head>', css + '</head>') + `
 <body class="dz-zakupy rkpage czpage ixpage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Raporty', 'dla mediów'], baza: BAZA })}
 <main class="col nad">
 ${html}
-${stopkaN}
+${proba ? STOPKA_BEZ_L : stopkaN}
 </main>
-${analityka}
+${proba ? '' : analityka}
 </body>
 </html>
-`);
+`; if (proba) PROBY.push(['proba/' + plik, h]); else zapisz(cel(plik), h); };
     RAPORTY.forEach(R => {
       const u = SRP.adres(R), nm = R.tytul.split('?')[0] + '?';
-      strR(u.slice(1) + 'index.html', R.tytul + ' | Ile Naprawdę', SRP.opisSeo(R).slice(0, 155), ORIGIN + u,
-        { '@context': 'https://schema.org', '@graph': [ldBr([['Ile Naprawdę', '/'], ['Raporty', '/raporty/'], [nm, u]]), SRP.ld(R, ORIGIN)] },
-        SRP.tresc(R, BAZA, okruszki([['Raporty', '/raporty/'], [nm]], BAZA)));
+      const okrR = okruszki([['Raporty', '/raporty/'], [nm]], BAZA);
+      // N412: nowy układ („Wybierz swoje miasto”) – strony_porzadek.js; jeden przełącznik dla wszystkich raportów: dane/uklad_raporty.json
+      const rap = (html, o) => strR(u.slice(1) + 'index.html', R.tytul + ' | Ile Naprawdę', SRP.opisSeo(R).slice(0, 155), ORIGIN + u,
+        { '@context': 'https://schema.org', '@graph': [ldBr([['Ile Naprawdę', '/'], ['Raporty', '/raporty/'], [nm, u]]), SRP.ld(R, ORIGIN)] }, html, o);
+      const rapN = proba => rap(SPO.raport(R, BAZA, okrR), { proba, css: CSS_KAF });
+      if (SPO.WL.raporty()) rapN(false); else { rap(SRP.tresc(R, BAZA, okrR)); rapN(true); }
     });
     strR('raporty/index.html', 'Raporty Ile Naprawdę: ceny w liczbach | Ile Naprawdę', `Raporty dla mediów z danymi: ${RAPORTY[0].tytul}. Ceny z oficjalnych źródeł, ranking, pliki CSV na licencji CC BY 4.0.`.slice(0, 155), ORIGIN + '/raporty/',
       { '@context': 'https://schema.org', '@graph': [ldBr([['Ile Naprawdę', '/'], ['Raporty', '/raporty/']]),
@@ -1924,6 +1936,8 @@ ${analityka}
      ['proba/promocje-pizza/index.html', '/promocje-pizza/'], ['proba/prywatnosc/index.html', '/prywatnosc/'], ['proba/regulamin/index.html', '/regulamin/'], ['proba/404.html', '/'],
      ...(OKOL ? [['proba/okazje/index.html', '/okazje/'], ['proba/w-okolicy/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/w-okolicy/${w}/index.html`, `/weekend/${w}/`])] : []),   // N399: po włączeniu adres próby prowadzi do żywej strony
      ...(SMED.WL() ? [['proba/dla-mediow/index.html', '/dla-mediow/']] : []),   // N411
+     ...(SPO.WL.jak() ? [['proba/jak-liczymy/index.html', '/jak-liczymy/']] : []), ...(SPO.WL.odcinki() ? [['proba/odcinki/index.html', '/odcinki/']] : []),   // N412
+     ...(SPO.WL.raporty() ? RAPORTY.map(R => [`proba${SRP.adres(R)}index.html`, SRP.adres(R)]) : []),
      ...UKLAD.PO_PROBIE.map(id => [`proba/${id}/index.html`, `/kalkulatory/${id}/`]),   // N401: skończona próba układu → żywy kalkulator
      ...KALK.map(c => [`proba/kalkulatory/${c.id}/index.html`, `/kalkulatory/${c.id}/`])].forEach(([p, d]) => prz(p, d));
     PROBY.forEach(([p, h]) => zapisz(p, h));   // N397: /proba/<id>/ – działające strony próby (uklad_dane.js → PROBA)

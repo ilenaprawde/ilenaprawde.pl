@@ -1,0 +1,4 @@
+{
+ "_info": "N412: przełącznik nowego układu wszystkich raportów /raporty/<id>/ („Wybierz swoje miasto”, 3 najtańsze i 3 najdroższe) – czyta go budowa strony (strony_porzadek.js). false = strona jak dotąd, nowy układ tylko w próbie /proba/raporty/<id>/ (noindex, bez licznika, poza sitemap). Włączenie po zgodzie właściciela: true + commit na main – strona przebuduje się sama, adres próby zacznie przekierowywać. Cofnięcie: false. Opis: fabryka docs/OPERACJE.md → „Porządek na trzech stronach”.",
+ "wlaczone": false
+}
