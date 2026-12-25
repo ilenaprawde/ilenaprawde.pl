@@ -1,4 +1,4 @@
 {
- "_info": "N411: JEDEN przełącznik nowego układu /dla-mediow/ (cztery kafelki „po co przyszedłeś”) – czyta go budowa strony (strony_media.js → WL). true = /dla-mediow/ jak dotąd, nowy układ tylko w próbie /proba/dla-mediow/ (noindex, bez licznika, poza sitemap). Włączenie po zgodzie właściciela: true + commit na main – strona przebuduje się sama, adres próby zacznie przekierowywać. Cofnięcie: false. Opis: fabryka docs/OPERACJE.md → „Dla mediów – układ z kafelkami”.",
+ "_info": "N411: JEDEN przełącznik nowego układu /dla-mediow/ (cztery kafelki „po co przyszedłeś”) – czyta go budowa strony (strony_media.js → WL). false = /dla-mediow/ jak dotąd, nowy układ tylko w próbie /proba/dla-mediow/ (noindex, bez licznika, poza sitemap). Włączenie po zgodzie właściciela: true + commit na main – strona przebuduje się sama, adres próby zacznie przekierowywać. Cofnięcie: false. Opis: fabryka docs/OPERACJE.md → „Dla mediów – układ z kafelkami”.",
  "wlaczone": true
 }
