@@ -121,7 +121,7 @@ ${popr ? `<ul class="jl-popr">\n${popr}\n</ul>` : '<p>Na razie bez poprawek.</p>
 <p>Kontakt: <a href="mailto:${KONTAKT}">${KONTAKT}</a>. Masz bloga albo portal? <a href="${baza}/dla-mediow/">Wklej nasz kalkulator u siebie →</a></p>`;
   const org = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Ile Naprawdę', url: ORIGIN + '/', logo: ORIGIN + '/img/app/ikona-512.png', email: KONTAKT,
     description: 'Niezależny projekt: kalkulatory codziennych kosztów i krótkie filmy z rachunkiem. Bez reklamodawców i prowizji.',
-    sameAs: ['https://www.youtube.com/@ilenaprawde', 'https://www.tiktok.com/@ilenaprawde', 'https://www.facebook.com/ilenaprawde'] };
+    sameAs: ['https://www.youtube.com/@ilenaprawde', 'https://www.tiktok.com/@ilenaprawde', 'https://www.facebook.com/ilenaprawde', 'https://t.me/ilenaprawde'] };
   const ld = { '@context': 'https://schema.org', '@graph': [org,
     { '@type': 'AboutPage', '@id': ORIGIN + '/jak-liczymy/', url: ORIGIN + '/jak-liczymy/', name: tytul, description: opis, inLanguage: 'pl-PL', about: { '@id': ORIGIN + '/#org' }, publisher: { '@id': ORIGIN + '/#org' }, ...(ost ? { dateModified: ost } : {}) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Start', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Jak liczymy', item: ORIGIN + '/jak-liczymy/' }] }] };

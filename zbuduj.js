@@ -302,7 +302,7 @@ const homeDesc = 'Ile naprawdę kosztuje prąd, ogrzewanie, auto, zakupy i abona
 // nasze profile (sameAs) – bez imienia i nazwiska (anonimowość w mediach społecznościowych zostaje)
 const LD_ORG = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Ile Naprawdę', url: ORIGIN + '/', email: 'ilenaprawde@gmail.com',
   logo: { '@type': 'ImageObject', url: ORIGIN + '/img/app/ikona-512.png', width: 512, height: 512 },
-  sameAs: ['https://www.youtube.com/@ilenaprawde', 'https://www.tiktok.com/@ilenaprawde', 'https://www.facebook.com/ilenaprawde'] };
+  sameAs: ['https://www.youtube.com/@ilenaprawde', 'https://www.tiktok.com/@ilenaprawde', 'https://www.facebook.com/ilenaprawde', 'https://t.me/ilenaprawde'] };
 const LD_SITE = { '@type': 'WebSite', '@id': ORIGIN + '/#strona', url: ORIGIN + '/', name: 'Ile Naprawdę', alternateName: 'ilenaprawde.pl', inLanguage: 'pl-PL', publisher: { '@id': ORIGIN + '/#org' } };
 // WebPage: dateModified tylko z prawdziwej daty zmiany treści (git – jak lastmod w sitemap); brak daty = bez pola
 const ldStrona = (url, name, description, dateModified, typ = 'WebPage') => Object.assign({ '@type': typ, '@id': url, url, name, description, inLanguage: 'pl-PL',
@@ -576,7 +576,7 @@ const linkIk = (href, ik, tekst) => { const sl = String(tekst).split(' '), pierw
   return `<p class="rk-mr zm-link"><a href="${href}"><span class="zm-nw">${N214.ikona(ik, 'tik m')}${esc(pierwsze)}</span>${sl.length ? ' ' + esc(sl.join(' ')) : ''}&nbsp;→</a></p>`; };
 const udostepnij = (a, z, napis = 'Udostępnij') => `<span class="udo"><button type="button" ${a}>${N214.ikona('share', 'tik m')}<span>${esc(napis)}</span></button><button type="button" ${z}>Zapisz obrazek w telefonie</button></span>`;
 // N234: stopka identyczna na każdej stronie (także na głównej) – bez powtórki menu: profile kanału, kontakt, prywatność, regulamin
-const STOPKA_PROBA = `<footer class="pstop">${awatar(56)}<p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> / <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebooku</a></p></footer>`;
+const STOPKA_PROBA = `<footer class="pstop">${awatar(56)}<p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> / <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebooku</a><br>Ceny i okazje co tydzień: <a href="https://t.me/ilenaprawde" target="_blank" rel="noopener" aria-label="Kanał Ile Naprawdę na Telegramie">Telegram</a></p></footer>`;
 // N164: k = wersja niska (kalkulatory i inne podstrony), stop = słowo, na którym się zatrzymuje (bw kalkulatora), baza = '/proba' na próbie
 // N226: na stronie głównej (bez k) hasło banera jest nagłówkiem H1 strony („Ile naprawdę kosztuje codzienne życie?”) – wygląd bez zmian (klasa .bh1)
 // N234: menu = klucz aktywnej pozycji menu (MENU_POZ) albo '' – każda podstrona (k / staly) ma menu w nagłówku; „← Start” zastąpiły okruszki

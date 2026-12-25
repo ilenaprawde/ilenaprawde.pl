@@ -162,7 +162,7 @@ for (const [u, s] of doIndeksu) {
         if (o.name !== 'Ile Naprawdę' || !o.url || !o.logo) blad(u, 'Organization /#org: brak nazwy / adresu / logo');
         const lg = typeof o.logo === 'string' ? o.logo : o.logo && o.logo.url;
         if (lg && lg.startsWith(ORIGIN) && !fs.existsSync('.' + lg.slice(ORIGIN.length).split('?')[0])) blad(u, `Organization: brak pliku logo ${lg}`);
-        [].concat(o.sameAs || []).forEach(x => { if (!/^https:\/\/(www\.)?(youtube\.com\/@ilenaprawde|tiktok\.com\/@ilenaprawde|facebook\.com\/ilenaprawde)$/.test(x)) blad(u, `Organization sameAs spoza naszych profili: ${x}`); });
+        [].concat(o.sameAs || []).forEach(x => { if (!/^https:\/\/(www\.)?(youtube\.com\/@ilenaprawde|tiktok\.com\/@ilenaprawde|facebook\.com\/ilenaprawde|t\.me\/ilenaprawde)$/.test(x)) blad(u, `Organization sameAs spoza naszych profili: ${x}`); });
         if (o.email && !s.tekst.includes(o.email) && !fs.readFileSync(s.plik, 'utf8').includes(o.email)) blad(u, `Organization: e-mail ${o.email} nie jest pokazany na stronie`);
       }
       if (['WebPage', 'AboutPage', 'CollectionPage'].includes(typ) && o.dateModified != null) {
