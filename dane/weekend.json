@@ -14959,6 +14959,78 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "bialystok-lodowisko-bosir",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Białystok",
+   "t": "Lodowisko BOSiR w Białymstoku – 17 zł za godzinę",
+   "org": "BOSiR Białystok",
+   "url": "https://miejskoaktywni.pl/cennik-lodowiska-hali-1046",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-28",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-04",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-05",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 17,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 17,
+   "cr": null,
+   "podstawa": "cennik BOSiR od 1.08.2026: bilet normalny 17 zł za 60 minut, ulgowy 12 zł",
+   "war": "Ulgowy 12 zł. Rodzic z dzieckiem do 13 lat 24 zł razem. Grupa od 10 osób: 10 zł od osoby. Każde kolejne 5 minut: 1,70 zł, ulgowy 1,20 zł. Łyżwy 12 zł za godzinę. W święta inne godziny.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Kryte lodowisko w Zwierzyńcu, więc pogoda nie przeszkadza. Szatnia jest w cenie, łyżwy wypożyczysz na miejscu.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": "ul. 11 Listopada 28, Białystok",
+   "bg": true,
+   "dop": "",
+   "reczna": true
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "suprasl-muzeum-ikon-bilet-rodzinny-swieta",
    "woj": "podlaskie",
    "wojN": "podlaskie",
