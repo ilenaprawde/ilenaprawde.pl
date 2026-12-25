@@ -42,8 +42,8 @@ const zbior = (dzis, W, T, o) => SO.dane(Object.assign({ dzis, weekend: W.length
 // ---------- 2. przyciski dni i opisy ----------
 {
   const D = ['2026-12-23', '2026-12-24', '2026-12-26', '2026-12-27', '2026-12-28'], n = (d, z) => SO.dniPas(d, z).map(x => x[1]).join('|');
-  ok(n(D, '2026-12-23') === 'Wszystkie dni|Dziś 23.12|Jutro 24.12|Weekend 26–27.12|Sob. 26.12|Nd. 27.12|Pon. 28.12', 'dni w środę', n(D, '2026-12-23'));
-  ok(n(D, '2026-12-26').startsWith('Wszystkie dni|Dziś 26.12|Jutro 27.12|Weekend 26–27.12|'), 'dni w sobotę', n(D, '2026-12-26'));
+  ok(n(D, '2026-12-23') === 'Wszystkie dni|Dziś 23.12|Jutro 24.12|Sob. 26.12|Nd. 27.12|Pon. 28.12', 'dni w środę', n(D, '2026-12-23'));
+  ok(n(D, '2026-12-26').startsWith('Wszystkie dni|Dziś 26.12|Jutro 27.12|') && !/Weekend/.test(n(D, '2026-12-26')), 'dni w sobotę', n(D, '2026-12-26'));
   ok(SO.weekendD(D, '2026-12-27').join() === '2026-12-27' && SO.weekendD(['2026-12-27'], '2026-12-23').join() === '2026-12-27' && !SO.weekendD(['2026-12-28'], '2026-12-27').length, 'weekend: w niedzielę tylko dziś, tylko dni z ofertami');
   ok(SO.zakresyD(['2026-12-27', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01']) === '27.12 i 29.12–1.01', 'zakres przez Nowy Rok', SO.zakresyD(['2026-12-27', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01']));
   ok(SO.kiedyO(D.slice(2), ['a', 'a', 'b'], '', { '2026-12-28': true }) === 'Poniedziałek 28.12, b · także sob. 26.12, a i nd. 27.12, a', 'opis od wybranego dnia');
@@ -133,10 +133,10 @@ global.window = global.window || {}; require('./dane.js'); const ILE = Object.as
     ok(s.sw <= 375 && s.y < 560, 'filtry niskie, bez przewijania w bok', [s.sw, s.y]); ok(s.id.filter(i => /^zoo/.test(i)).join() === 'zoo-bialystok', 'zoo tylko raz');
     ok(/także/.test(s.kd[s.id.indexOf('zoo-bialystok')]), 'karta połączona pokazuje i weekend, i tydzień', s.kd);
     const dat = await p.evaluate(() => [...document.querySelectorAll('.we-k')].filter(e => !e.hidden).map(e => e.dataset.dni.split(' ')[0])); ok(dat.join() === dat.slice().sort().join(), 'kolejność: najbliższa data najpierw', dat);
-    await p.click('#we-dni [data-d=weekend]'); s = await st(); ok(s.hash === '#dni=weekend' && s.dni.split(',').length === 1 + wk.filter(d => dni.indexOf(d) > 1).length + wk.filter(d => dni.indexOf(d) < 2).length && s.id.length === 4 + (T[1].dni.some(d => wk.includes(d.d)) ? 0 : 0), 'Weekend zaznacza oba dni i filtruje', s); zgodne(s, 'weekend');
+    for (const d of wk) if (await p.$(`#we-dni [data-d="${d}"]`)) await p.click(`#we-dni [data-d="${d}"]`); s = await st(); ok(s.hash === '#dni=weekend' && s.dni.split(',').length === wk.filter(d => dni.indexOf(d) > 1).length + wk.filter(d => dni.indexOf(d) < 2).length && s.id.length === 4 + (T[1].dni.some(d => wk.includes(d.d)) ? 0 : 0), 'Weekend zaznacza oba dni i filtruje', s); zgodne(s, 'weekend');
     ok(s.ile === '4 z 6 ofert.' && s.m.includes('Suwałki') && s.kat[0] === 4, 'zdanie z liczbą = lista', s.ile); ok(s.kd.every(x => /^(Sobota|Niedziela)/.test(x)), 'karty pokazują wybrany dzień jako pierwszy', s.kd);
     await p.click(`#we-dni [data-d="${tylkoPw[0]}"]`); s = await st(); ok(s.hash === '#dni=' + wk.concat(tylkoPw[0]).sort().join() && s.id.length >= 5, 'kilka dni naraz', s); zgodne(s, 'kilka dni');
-    await p.click('#we-dni [data-d=weekend]'); s = await st(); ok(s.dni === tylkoPw[0], 'Weekend drugi raz = odznacza oba', s.dni);
+    for (const d of wk) if (await p.$(`#we-dni [data-d="${d}"]`)) await p.click(`#we-dni [data-d="${d}"]`); s = await st(); ok(s.dni === tylkoPw[0], 'Weekend drugi raz = odznacza oba', s.dni);
     await p.click('#we-dni button'); s = await st(); ok(s.dni === '' && s.hash === '' && s.id.length === 6, 'Wszystkie dni czyści wybór', s); ok(s.ls === '', 'dni nie są zapisywane', s.ls);
     await p.selectOption('#we-msc', 'bialystok-okolice'); s = await st(); ok(s.id.length === 4 && s.msc.includes('Białystok i okolice (4)') && s.hash === '#miasto=bialystok-okolice', 'miasto i okolice', s);
     await p.click('.ol-w summary'); await p.waitForTimeout(200); s = await st(); ok(pobr.includes('/weekend/skrot.json') && s.mapa.podlaskie === 6, 'mapa po otwarciu: liczby bez filtra miasta', s.mapa); await p.click('.ol-w summary');
@@ -149,7 +149,7 @@ global.window = global.window || {}; require('./dane.js'); const ILE = Object.as
     s = await idz('/w-tygodniu/podlaskie/'); ok(s.id.length > 0 && s.dni.split(',').every(d => dt(d) % 6 > 0) && s.hash === '' && s.kd.every(x => !/^(Sobota|Niedziela)/.test(x)), '/w-tygodniu/: ta sama lista z dniami pon.–pt.', s);
     await p.click('#we-dni button'); s = await st(); ok(s.id.length === 6 && s.hash === '#dni=wszystkie', '/w-tygodniu/ → Wszystkie dni', s); await p.reload(); s = await st(); ok(s.id.length === 6, 'odświeżenie zachowuje wybór', s.hash);
     s = await idz('/w-tygodniu/podlaskie/#rodzaj=promocje&miasto=lomza'); ok(s.id.length === 1 && s.m[0] === 'Łomża', '/w-tygodniu/ ze starymi filtrami', s);
-    s = await idz('/weekend/podlaskie/?z=grupa'); ok(s.id.length === 4 && s.dni.includes('weekend'), 'link z posta „na weekend” zaznacza weekend', s); s = await idz('/weekend/podlaskie/?z=film'); ok(s.id.length === 6, 'inne ?z= bez zmian');
+    s = await idz('/weekend/podlaskie/?z=grupa'); ok(s.id.length === 4 && s.dni === wk.join(), 'link z posta „na weekend” zaznacza weekend', s); s = await idz('/weekend/podlaskie/?z=film'); ok(s.id.length === 6, 'inne ?z= bez zmian');
     s = await idz('/weekend/lubuskie/'); ok(!s.id.length && !s.naz.length, 'puste województwo bez błędów');
     s = await idz('/weekend/lubuskie/#rodzaj=darmo&dni=weekend'); await p.click('.ol-w summary'); await p.click('.mp-pl'); await p.waitForURL('**/weekend/#rodzaj=darmo&dni=weekend'); ok(true, 'filtry przechodzą przez puste województwo');
     // sieć: w wybranym mieście i po „także w”
@@ -162,7 +162,7 @@ global.window = global.window || {}; require('./dane.js'); const ILE = Object.as
     pobr = []; s = await idz('/weekend/'); ok(s.id.length === 12 && !pobr.length && s.ile === '21 ofert na najbliższe dni.' && s.woj.polska === 21, 'Cała Polska: 12 kart, nic nie dociąga', [s.id.length, pobr, s.ile]); zgodne(s, 'Cała Polska'); ok(s.sw <= 375, 'bez przewijania w bok', s.sw);
     ok(s.mapa.mazowieckie === 14 && s.mapa.podlaskie === 6 && s.mapa.opolskie === 1 && s.mapa.lubuskie === 0, 'mapa: liczby', s.mapa);
     await p.click('#we-wiec button'); s = await st(); ok(s.id.length === 21 && pobr.length >= 1 && pobr.every(u => /karty-[a-z-]+\.json$/.test(u)), 'Pokaż więcej dociąga tylko potrzebne województwa', [s.id.length, pobr]);
-    await p.click('#we-dni [data-d=weekend]'); s = await st(); ok(s.id.length === 5 && s.mapa.podlaskie === 4 && s.mapa.opolskie === 1 && s.mapa.mazowieckie === 0, 'dni zmieniają mapę, listę województw i karty', [s.id.length, s.mapa]); zgodne(s, 'Polska, weekend');
+    for (const d of wk) if (await p.$(`#we-dni [data-d="${d}"]`)) await p.click(`#we-dni [data-d="${d}"]`); s = await st(); ok(s.id.length === 5 && s.mapa.podlaskie === 4 && s.mapa.opolskie === 1 && s.mapa.mazowieckie === 0, 'dni zmieniają mapę, listę województw i karty', [s.id.length, s.mapa]); zgodne(s, 'Polska, weekend');
     await p.click('.mp a[data-w=podlaskie]'); await p.waitForURL('**/weekend/podlaskie/#dni=weekend'); s = await st(); ok(s.id.length === 4 && s.ls === 'ile_weekend_woj_v1', 'klik w mapę: ta sama liczba ofert, dni przechodzą', s);
     s = await idz('/weekend/'); awaria = true; await p.click('#we-wiec button'); s = await st(); ok(/Nie udało się/.test(s.inf) && s.wiec === 'Spróbuj jeszcze raz' && s.id.length >= 12, 'brak internetu', s); awaria = false; await p.click('#we-wiec button'); s = await st(); ok(s.id.length === 21, 'ponowienie', s.id.length);
     s = await idz('/w-tygodniu/'); ok(s.dni.split(',').every(d => dt(d) % 6 > 0) && s.mapa.opolskie === 0, '/w-tygodniu/ Cała Polska: dni pon.–pt.', s.mapa); zgodne(s, '/w-tygodniu/');

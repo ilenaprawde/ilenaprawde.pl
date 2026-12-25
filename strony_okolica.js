@@ -23,12 +23,11 @@ function zakresyD(D) {
   o = g.map(function (x) { return x[0] === x[1] ? krD(x[0]) : (x[0].slice(5, 7) === x[1].slice(5, 7) ? +x[0].slice(8, 10) : krD(x[0])) + '–' + krD(x[1]); });
   return o.length > 1 ? o.slice(0, -1).join(', ') + ' i ' + o[o.length - 1] : o[0] || '';
 }
-// przyciski dni: Wszystkie dni · Dziś · Jutro · Weekend · pojedyncze dni z ofertami (jeden przewijany rząd)
+// przyciski dni: Wszystkie dni · Dziś · Jutro · pojedyncze dni z ofertami (jeden przewijany rząd; każdy dzień raz – bez „Weekend”, decyzja Pawła 25.12.2026; link #dni=weekend działa)
 function dniPas(D, dz) {
-  var S = ['Nd.', 'Pon.', 'Wt.', 'Śr.', 'Czw.', 'Pt.', 'Sob.'], j = plusD(dz, 1), W = weekendD(D, dz), P = [['', 'Wszystkie dni']];
+  var S = ['Nd.', 'Pon.', 'Wt.', 'Śr.', 'Czw.', 'Pt.', 'Sob.'], j = plusD(dz, 1), P = [['', 'Wszystkie dni']];
   if (D.indexOf(dz) >= 0) P.push([dz, 'Dziś ' + krD(dz)]);
   if (D.indexOf(j) >= 0) P.push([j, 'Jutro ' + krD(j)]);
-  if (W.length) P.push(['weekend', 'Weekend ' + zakresyD(W)]);
   D.forEach(function (d) { if (d !== dz && d !== j) P.push([d, S[dzT(d)] + ' ' + krD(d)]); });
   return P;
 }
