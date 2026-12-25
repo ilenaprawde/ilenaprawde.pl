@@ -97,7 +97,7 @@ ${kaf('pytanie', 'search', 'Potrzebuję liczby', 'Napisz, co mamy wyliczyć')}
 <ul class="dmn-tl">
 ${M.tematy.replace(/<li class="dm-tem">/g, '<li>')}
 </ul>
-<p class="rk-l"><a href="${baza}/raporty/">Wszystkie raporty →</a></p>
+${(media.RR || []).length > 1 ? `<p class="rk-l"><a href="${baza}/raporty/">Wszystkie raporty →</a></p>` : ''}
 <h3 class="s" id="kalendarz">Kalendarz zmian cen</h3>
 <p>Najbliższe 60 dni. Tylko zmiany potwierdzone oficjalnie.</p>
 ${kalendarz(M.K, M.dataD, baza)}

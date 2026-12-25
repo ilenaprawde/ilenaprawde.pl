@@ -63,6 +63,8 @@ const CSS = `<style>.rp-s{margin:6px 0 0;font-size:14px;color:var(--mut,#666);li
 .rp-sl{list-style:none;margin:8px 0 0;padding:0}.rp-sl li{display:grid;grid-template-columns:8.4em 1fr 5em;align-items:center;gap:6px;min-height:26px;font-size:14px}.rp-sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rp-sl b{text-align:right;font-size:14px;white-space:nowrap}.rp-sb{position:relative;height:14px}.rp-sb i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#5c6bc0}.rp-sb i.min{background:#2e7d32}.rp-sb i.max{background:#c62828}.rp-sb em{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:#ff8f00}.rp-lz{margin:8px 0 0;padding-left:20px}.rp-lz li{margin:0 0 6px;font-size:16px}
 .rp-arch{list-style:none;margin:0;padding:0}.rp-arch li{border-top:1px solid var(--linia,#e5e0d5);padding:10px 0}.rp-arch a{font-weight:700;font-size:17px}.rp-arch small{display:block;font-size:14px;color:var(--mut,#666)}</style>`;
 
+// link „Wszystkie raporty” dopiero od 2 raportów (decyzja Pawła 25.12.2026)
+const ileRaportow = () => require('fs').readdirSync(require('path').join(__dirname, 'dane', 'raporty')).filter(f => f.endsWith('-strona.json')).length;
 function tresc(R, baza, okr) {
   const L = R.liczby, M = R.miasta, U = adres(R);
   const Z = M.filter(x => x.zmiana), P = M.filter(x => x.mieszkaniec && x.mieszkaniec.pozniej), N = M.filter(x => x.zaprzeczenie);
@@ -97,7 +99,7 @@ ${N.map(x => `<li><b>${esc(x.miasto)}</b>: miasto zaprzecza doniesieniom o podwy
 <p class="rk-l ix-dl"><a href="/dane/raporty/${R.id}.csv" download>${ikona('download', 'tik m')}Dane (CSV)</a><a href="/dane/raporty/${R.id}.json" download>${ikona('download', 'tik m')}Plik JSON</a><a href="/img/raporty/${R.id}.png" download>${ikona('download', 'tik m')}Wykres (PNG)</a><a href="/img/raporty/${R.id}.svg" download>${ikona('download', 'tik m')}Wykres (SVG)</a></p>
 <p class="pyt rk-st"><b>${LIC_ZDANIE}</b> W plikach: miejsce w rankingu, różnica do najtańszego miasta i do średniej (zł miesięcznie i w roku), oszczędność z biletem dla mieszkańca w roku i zmiana w styczniu. Licencja <a href="${LIC}" rel="license noopener" target="_blank">CC BY 4.0</a> – możesz te liczby kopiować i publikować, także komercyjnie, jeśli podasz źródło: „Ile Naprawdę, ilenaprawde.pl”. Wykres ma podpis źródła – można go wstawić do artykułu.</p>
 <p class="small rp-s">Stały adres raportu: <a href="${baza}${U}">ilenaprawde.pl${U}</a>. Link do miasta: dopisz <b>#</b> i nazwę bez polskich znaków, np. <a href="${baza}${U}#${M[0].slug}">${U}#${M[0].slug}</a>.</p>
-<p class="rk-l cz-nav"><a href="${baza}/raporty/">${ikona('checklist', 'tik m')}Wszystkie raporty</a><a href="${baza}/dla-mediow/">${ikona('share', 'tik m')}Dla mediów</a><a href="${baza}/ceny/transport/">${ikona('bus', 'tik m')}Bilety dziś</a></p></section>`;
+<p class="rk-l cz-nav">${ileRaportow() > 1 ? `<a href="${baza}/raporty/">${ikona('checklist', 'tik m')}Wszystkie raporty</a>` : ''}<a href="${baza}/dla-mediow/">${ikona('share', 'tik m')}Dla mediów</a><a href="${baza}/ceny/transport/">${ikona('bus', 'tik m')}Bilety dziś</a></p></section>`;
 }
 
 function ld(R, ORIGIN) {
