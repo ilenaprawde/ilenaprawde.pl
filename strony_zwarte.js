@@ -35,7 +35,7 @@ ${stara(s) ? `<p class="pzs">Nieaktualne od ${esc(dm(s.nieaktualne_od || s.spraw
   return `<h1>Promocje na pizzę <mark>dziś</mark></h1>
 <p class="lead">Z regulaminów sieci, w całej Polsce. <span id="pzstan" data-spr="${esc(spr || '')}">${spr ? `Sprawdzone ${spr.slice(0, 10) === dzis ? 'dziś' : dm(spr)} o ${esc(godz(spr))}` : 'Brak odczytu'}</span>.</p>
 <nav class="dmn-kafle pz-kaf" aria-label="Wybierz sieć">
-${sieci.map(s => KAF.kafel('#pz-' + s.id, ikona('pizza'), esc(krotka(s.nazwa)), `<span class="pzn" data-s="${s.id}">${ileS(s)} ${odmP(ileS(s))} dziś</span>`)).join('\n')}
+${sieci.map(s => KAF.kafel('#pz-' + s.id, ikona('pizza'), esc(krotka(s.nazwa)), `<span class="pzn" data-s="${s.id}">${ileS(s)} ${odmP(ileS(s))} dziś</span>${stara(s) && s.sprawdzono ? ` · dane z ${esc(dm(s.sprawdzono))}` : ''}`)).join('\n')}
 ${KAF.kafel('#pz-inne', ikona('device-mobile'), 'Inne sieci', esc(inne.map(x => x[0]).join(', ')))}
 </nav>
 <div id="pz-cz" data-w="">

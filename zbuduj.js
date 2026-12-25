@@ -1713,7 +1713,7 @@ ${probaW ? '' : analityka}
     ['', ...SW.WOJ.map(w => w[1])].forEach(s => { const p = s ? s + '/index.html' : 'index.html'; wyjscie(p, strona(s, false)); if (!probaW) zapisz(cel('w-tygodniu/' + p), strona(s, true)); });
     if (P) { Object.entries(P.pliki).forEach(([w, x]) => wyjscie(`karty-${w}.json`, JSON.stringify(x))); wyjscie('skrot.json', skr); }
     return P; };
-    const P = wersjaW(SO.NOWY(), false); if (!SO.NOWY()) wersjaW(true, true);
+    const P = wersjaW(OKOL && SO.NOWY(), false); if (!SO.NOWY()) wersjaW(true, true);
     if (!proba) {
       ['weekend/karty.json', 'w-tygodniu/karty.json', 'w-tygodniu/przypomnij'].forEach(f => fs.rmSync(f, { recursive: true, force: true }));
       fs.readdirSync('weekend').forEach(n => { const m = /^karty-([a-z-]+)\.json$/.exec(n); if ((m && !(P && P.pliki[m[1]])) || (n === 'skrot.json' && !P)) fs.rmSync('weekend/' + n); });
