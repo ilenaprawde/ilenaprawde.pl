@@ -75,6 +75,7 @@ const IP = require('./inne_przyklady.js');   // N393: „Inne przykłady” pod 
 const UKLAD = require('./uklad_dane.js'), UJ = require('./uklad.js');   // N397: nowy układ kalkulatora
 const SW = require('./strony_weekend.js');
 const MP = require('./mapa_polski.js');   // N398: mapa Polski
+const SZW = require('./strony_zwarte.js');   // N413: nowe układy /promocje-pizza/ i /abonamenty/
 const SO = require('./strony_okolica.js'), SA = require('./strony_atrakcje.js'), OKOL = SW.OKOL();   // N399: „W okolicy” – jedna lista; przełącznik dane/w_okolicy.json
 const ST = require('./strony_tydzien.js');   // N375: „W tygodniu” (/w-tygodniu/, /w-tygodniu/<woj>/; dane/w_tygodniu.json z fabryki)   // N339: „Na weekend w Twoim województwie” (/weekend/, /weekend/<woj>/; dane/weekend.json z fabryki)
 const SIX = require('./strony_indeks.js');   // N266: Indeks Ile Naprawdę /indeks/ (co miesiąc, dane z fabryka/silnik/indeks.py)   // N215: /ceny/ (co potaniało, co podrożało) i tygodnik /tydzien/
@@ -473,6 +474,7 @@ const PZ_URL = ORIGIN + '/promocje-pizza/';
 let PZ = null; try { PZ = JSON.parse(fs.readFileSync('dane/promocje_pizza.json', 'utf8')); } catch (e) {}
 let PZ_OP = {}; try { PZ_OP = JSON.parse(fs.readFileSync('dane/promocje_pizza_opisy.json', 'utf8')); } catch (e) {}   // opisy ręczne (N153) – automat ich nie nadpisuje
 const PZ_INNE = [['Pizza Hut', 'https://pizzahut.pl/'], ['Da Grasso', 'https://www.dagrasso.pl/promocje'], ["Papa John's", 'https://papajohns.pl/']];
+let PZ_N = null;   // N413: te same promocje i daty dla nowego układu
 const PZ_FAQ = [
   ['Skąd są te promocje?', "Z regulaminów promocji publikowanych przez sieci: Domino's (PDF „Regulamin promocji”) i T-Pizza (dawna Telepizza; strona „Regulaminy Promocji”). Sprawdzamy je codziennie rano i pokazujemy tylko promocje ogólnopolskie, które obowiązują dziś."],
   ['Dlaczego nie ma tu Pizza Hut, Da Grasso i Papa John’s?', 'Ich regulaminy nie podają dat albo cen (cena zależy od lokalu), a aktualne oferty widać dopiero w aplikacji lub po wyborze adresu. Dlatego dajemy tylko linki do ich stron promocji.'],
@@ -510,6 +512,7 @@ ${s.promocje.map(p => karta(p, s.id)).join('\n')}
 </section>`;
   };
   const spr = PZ && PZ.sprawdzono;
+  PZ_N = { sieci, opisy: PZ_OP, inne: PZ_INNE, faq: PZ_FAQ, esc, termin, dzisiaj, dm, spr, dzis: dzisPL, godz };   // N413
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ile Naprawdę', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Okazje', item: ORIGIN + '/okazje/' }, { '@type': 'ListItem', position: 3, name: 'Promocje na pizzę dziś', item: PZ_URL }] },   // N234: dział Okazje
     { '@type': 'FAQPage', mainEntity: PZ_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
@@ -765,6 +768,7 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
     .replace('<title>', '<title>Próba – ').replace('</title>', '</title>\n<meta name="robots" content="noindex, nofollow">').replace('</head>', `${UKLAD_CSS}\n</head>`);
   const STOPKA_BEZ_L = stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '');   // próby bez licznika
   const CSS_KAF = ['dla_mediow.css', 'kafelki.css'].map(f => `<link rel="stylesheet" href="/${f}?v=${V(f)}">\n`).join('');   // N412
+  const CSS_ZW = `<link rel="stylesheet" href="/zwarte.css?v=${V('zwarte.css')}">\n`;   // N413
   const Z_I = [];
   // N409: wejście z filmu o innym urządzeniu (?film=N) – tytuł z filmu od razu, zanim wczytają się skrypty; pola i wynik pokazuje app.js (bez mignięcia cudzego przykładu)
   const filmStart = c => { const W = ODCINKI.filter(o => o.id === c.id && window.ILE.FILM_WIDOK[o.nr]); if (!W.length) return '';
@@ -1221,17 +1225,17 @@ ${analityka}
 
   // ---- C. pozostałe strony: ta sama treść w nowym wyglądzie ----
   // N234: okr = okruszki strony (Start › Dział › Strona), menu = aktywna pozycja menu
-  const owin = (plik, wnetrze, stop, klasa = '', zrodloGlowy = plik, skrypty = '', okr = null, menu = '') => zapisz(cel(plik), glowa(fs.readFileSync(zrodloGlowy, 'utf8')) + `
+  const owin = (plik, wnetrze, stop, klasa = '', zrodloGlowy = plik, skrypty = '', okr = null, menu = '', { proba = false, css = '' } = {}) => (proba ? (p, h) => PROBY.push(['proba/' + p, h]) : (p, h) => zapisz(cel(p), h))(plik, (proba ? glowaProby : glowa)(fs.readFileSync(zrodloGlowy, 'utf8')).replace(proba ? UKLAD_CSS + '\n' : '', '').replace('</head>', css + '</head>') + `
 <body class="${/dz-/.test(klasa) ? '' : 'dz-zakupy '}${klasa}" data-baza="${BAZA}">
 ${banerPremium({ k: true, stop, baza: BAZA, menu })}
 <main class="col nad">
 <section class="card tresc">
 ${okr ? okruszki(okr, BAZA) + '\n' : ''}${doBazy(wnetrze.indexOf('<h1') >= 0 ? wnetrze.slice(wnetrze.indexOf('<h1')) : wnetrze)}
 </section>
-${stopkaN}
+${proba ? STOPKA_BEZ_L : stopkaN}
 </main>
 ${skrypty}
-${analityka}
+${proba ? '' : analityka}
 </body>
 </html>
 `);
@@ -1241,12 +1245,17 @@ ${analityka}
   {
     const p = fs.readFileSync('promocje-pizza/index.html', 'utf8');
     const skr = (/<\/main>\s*(<script>\(function\(\)\{var t=new Intl[\s\S]*?<\/script>)/.exec(p) || [, ''])[1];
-    owin('promocje-pizza/index.html', czysc(srodek(p, /<main class="wrap">([\s\S]*?)<\/main>/)) + '\n' + skr, 'pizza?', 'pzpage', 'promocje-pizza/index.html', '', [['Okazje', '/okazje/'], ['Promocje na pizzę dziś']], 'oka');
+    // N413: nowy układ (kafelek na sieć, 3 najlepsze, „Pokaż wszystkie”) – strony_zwarte.js; przełącznik dane/uklad_pizza.json
+    const nowa = proba => owin('promocje-pizza/index.html', SZW.pizza(Object.assign({ ikona: n => N214.ikona(n, 'tik'), baza: BAZA }, PZ_N)), 'pizza?', 'pzpage zwn', 'promocje-pizza/index.html', '', [['Okazje', '/okazje/'], ['Promocje na pizzę dziś']], 'oka', { proba, css: CSS_KAF + CSS_ZW });
+    nowa(!SZW.WL.pizza()); if (!SZW.WL.pizza()) owin('promocje-pizza/index.html', czysc(srodek(p, /<main class="wrap">([\s\S]*?)<\/main>/)) + '\n' + skr, 'pizza?', 'pzpage', 'promocje-pizza/index.html', '', [['Okazje', '/okazje/'], ['Promocje na pizzę dziś']], 'oka');
   }
   [['prywatnosc/index.html', 'strony_zrodlo/prywatnosc.html'], ['regulamin/index.html', 'strony_zrodlo/regulamin.html']].forEach(([f, zr]) => owin(f, czysc(srodek(fs.readFileSync(zr, 'utf8'), /<main class="paper doc">([\s\S]*?)<\/main>/)), 'codzienne życie?', 'doc', zr, '', [[/^prywat/.test(f) ? 'Prywatność' : 'Regulamin']]));
   {   // N165: porównywarka abonamentów – dane i działanie bez zmian (abonamenty.js), nowy wygląd
     const a = fs.readFileSync('abonamenty/index.html', 'utf8');
-    owin('abonamenty/index.html', czysc(srodek(a, /<main class="wrap">([\s\S]*?)<\/main>/)), 'abonament?', 'cmp dz-abonamenty', 'abonamenty/index.html', `<script src="/abonamenty.js?v=${VER.ab}"></script>`, [['Kalkulatory', '/kalkulatory/'], ['Abonamenty i serwisy', '/kategoria/abonamenty-i-serwisy/'], ['Porównywarka abonamentów']], 'kalk');
+    // N413: nowy układ („Najtaniej dziś”, wybór sieci, lista zwinięta) – strony_zwarte.js; przełącznik dane/uklad_abonamenty.json
+    const zdania = [/<p class="lead">([^]*?)<\/p>/, ...[0, 1, 2].map(i => ({ exec: t => [...t.matchAll(/<p class="fine2">([^]*?)<\/p>/g)][i] }))].map(re => re.exec(a)[1]);
+    const nowa = proba => owin('abonamenty/index.html', SZW.abonamenty({ D: JSON.parse(fs.readFileSync('dane/abonamenty.json', 'utf8')), teraz: Date.now(), fine: zdania, baza: BAZA }), 'abonament?', 'cmp dz-abonamenty zwn', 'abonamenty/index.html', '', [['Kalkulatory', '/kalkulatory/'], ['Abonamenty i serwisy', '/kategoria/abonamenty-i-serwisy/'], ['Porównywarka abonamentów']], 'kalk', { proba, css: CSS_KAF + CSS_ZW });
+    nowa(!SZW.WL.abonamenty()); if (!SZW.WL.abonamenty()) owin('abonamenty/index.html', czysc(srodek(a, /<main class="wrap">([\s\S]*?)<\/main>/)), 'abonament?', 'cmp dz-abonamenty', 'abonamenty/index.html', `<script src="/abonamenty.js?v=${VER.ab}"></script>`, [['Kalkulatory', '/kalkulatory/'], ['Abonamenty i serwisy', '/kategoria/abonamenty-i-serwisy/'], ['Porównywarka abonamentów']], 'kalk');
   }
   owin('404.html', czysc(srodek(fs.readFileSync('404.html', 'utf8'), /<main class="wrap">([\s\S]*?)<\/main>/)).replace(/<mark>|<\/mark>/g, ''), 'codzienne życie?', '', '404.html', '', [['Nie ma takiej strony']]);
   // ---- N181: /odcinki/ – wszystkie OPUBLIKOWANE odcinki (rosnąco). Statyczna lista budowana przy każdym buildzie (codziennie ok. 6:00):
@@ -1669,37 +1678,42 @@ ${analityka}
     OKOLICA_D = D;
     // N410: ramki „Co robić w okolicy” do wklejenia na portalach lokalnych – /osadz/okolica/<woj>/ (adres stały) + lista miast dla /dla-mediow/ i fabryki
     { const RO = require('./strony_ramka.js'); SW.WOJ.forEach(([, w]) => zapisz(cel(`osadz/okolica/${w}/index.html`), RO.strona(w, D, analityka))); zapisz(cel('osadz/okolica/miasta.json'), JSON.stringify(RO.listaMiast(D))); }
-    const proba = !OKOL, sc = proba ? SO.PROBA : SO.ADRES, wT = new Set(DT.karty.map(k => k.id)), md = x => crypto.createHash('md5').update(x).digest('hex').slice(0, 8), css = `<link rel="stylesheet" href="/okolica.css?v=${V('okolica.css')}">\n</head>`;
+    const proba = !OKOL, scZ = proba ? SO.PROBA : SO.ADRES, wT = new Set(DT.karty.map(k => k.id)), md = x => crypto.createHash('md5').update(x).digest('hex').slice(0, 8), css = `<link rel="stylesheet" href="/okolica.css?v=${V('okolica.css')}">\n</head>`;
     // próba nie ma własnych plików .ics – korzysta z tych, które są już na stronie; po włączeniu wszystkie są w /weekend/przypomnij/
     // N400: atrakcje (OKAZJE, dane.js) – bilet na sezon z terminem dostaje to samo przypomnienie co na /okazje/ (przed końcem promocji), z linkiem do karty w „W okolicy”; w próbie własne pliki .ics
     D.karty.filter(k => k.bezD).forEach(k => { const o = N214.okazje(window.ILE, dzisB).find(x => x.id === k.id); if (o && N214.przypTryb(o, window.ILE) === 'koniec') k.bezD.ics = N214.ICS.icsTekst(Object.assign({}, o, { po: '', odn: o.odnawia, rez: '', kon: 1, adr: `weekend/${k.woj}/#w-${k.id}` }), dzisB, new Date(Date.parse(dzisB + 'T05:00:00Z'))); });
     const plikIcs = (k, teraz) => k.bezD ? k.bezD.ics : SW.ics(k, teraz), film = nr => { const op = ODCINKI.find(x => x.nr === nr); return op && opubB(op) ? `<p class="rk-l"><a href="https://youtube.com/shorts/${op.yt}" target="_blank" rel="noopener">${N214.ikona('play', 'tik m')}Film #${nr}</a></p>` : ''; };
-    const h = { esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL, sc, proba, film, ics: k => `${proba && k.atr ? '/proba/w-okolicy' : proba && wT.has(k.id) ? '/w-tygodniu' : '/weekend'}/przypomnij/${k.id}.ics` };
+    const hZ = { esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL, proba, film, ics: k => `${proba && k.atr ? '/proba/w-okolicy' : proba && wT.has(k.id) ? '/w-tygodniu' : '/weekend'}/przypomnij/${k.id}.ics` };
     if (proba) D.karty.filter(k => k.atr && plikIcs(k, '')).forEach(k => PROBY.push([`proba/w-okolicy/przypomnij/${k.id}.ics`, plikIcs(k, dzisB.replace(/-/g, '') + 'T050000Z')]));
-    const wyjscie = (p, t) => proba ? PROBY.push(['proba/w-okolicy/' + p, t]) : zapisz(cel('weekend/' + p), t);
+    // N413: nowy układ (niskie karty, 3 najlepsze oferty w Całej Polsce) – przełącznik dane/uklad_okolica.json; wyłączony = widok jak dotąd + próba /proba/weekend/…
+    const wersjaW = (nowy, probaN) => {
+    const probaW = proba || probaN, kat = probaN ? SO.PROBA_N.slice(1) : 'proba/w-okolicy/', sc = probaN ? SO.PROBA_N : scZ, h = Object.assign({}, hZ, { sc, nowy });
+    const wyjscie = (p, t) => probaW ? PROBY.push([kat + p, t]) : zapisz(cel('weekend/' + p), t);
     const P = SO.polska(D, h), wersja = P ? md(JSON.stringify(P.pliki)) : '', skr = P ? JSON.stringify(P.skrot) : '', op = (st, we) => ({ sc, u: BAZA + sc, v: wersja, st, we, ...(skr ? { sk: `${BAZA}${sc}skrot.json?v=${md(skr)}` } : {}) });
     const strona = (s, tydz) => {
       const S = SO.seo(s, D, tydz), kan = ORIGIN + SO.ADRES + (s ? s + '/' : ''), okr = [...(proba ? [['Okazje', '/okazje/']] : []), [SO.NAZWA, sc], ...(s ? [[SW.wojNazwa(s), sc + s + '/']] : [])];
       const hs = Object.assign({}, h, { tydz, pl: P, okruszki: okruszki(okr.map((x, i) => i < okr.length - 1 ? [x[0], x[1] === sc && s ? sc + '#polska' : x[1]] : [x[0]]), BAZA) }), L = s ? D.karty.filter(k => k.woj === s) : [];
-      const g = (proba ? glowaProby : glowa)(head({ title: S.t, desc: S.d, canonical: kan, ld: ldOkr(okr.map(x => [x[0], x[1].replace(SO.PROBA, SO.ADRES)]), kan, bezSuf(S.t), S.d) })).replace('</head>', css);
+      const g = (probaW ? glowaProby : glowa)(head({ title: S.t, desc: S.d, canonical: kan, ld: ldOkr(okr.map(x => [x[0], x[1].replace(SO.PROBA, SO.ADRES)]), kan, bezSuf(S.t), S.d) })).replace('</head>', nowy ? css.replace('</head>', CSS_ZW + '</head>') : css);
       const we = !D.swieta && !(D.ferie.terminy || []).some(t => t.pub <= dzisB && t.do >= dzisB && (!s || t.woj.includes(s))) ? 1 : 0;   // posty „na święta” i „na ferie” dotyczą całego okresu, nie jednego weekendu
       return g + `
 <body class="dz-abonamenty rkpage okpage wepage olpage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Co robić', 'w okolicy?'], baza: BAZA, menu: proba ? 'oka' : 'okol' })}${s || proba ? '' : SO.wroc(BAZA)}
+${banerPremium({ staly: ['Co robić', 'w okolicy?'], baza: BAZA, menu: proba ? 'oka' : 'okol' })}${s || probaW ? '' : SO.wroc(BAZA, nowy)}
 <main class="col nad">
 ${s ? SO.stronaWoj(s, D, hs) : SO.stronaPolska(D, hs)}
-${proba ? stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '') : stopkaN}
+${probaW ? stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '') : stopkaN}
 </main>
-<script>window.ILE_OKOL=${SW.wSkrypt(op(tydz ? 'tydzien' : '', we))};window.ILE_WEEKEND=${s ? SW.wSkrypt(SO.obrazek(L, dzisB)) : P ? SW.wSkrypt(P.ob) + ';window.ILE_KARTY=' + SW.wSkrypt(P.pelny) : '{}'};${SO.JS}</script>
+<script>window.ILE_OKOL=${SW.wSkrypt(op(tydz ? 'tydzien' : '', we))};window.ILE_WEEKEND=${s ? SW.wSkrypt(SO.obrazek(L, dzisB)) : P ? SW.wSkrypt(P.ob) + ';window.ILE_KARTY=' + SW.wSkrypt(P.pelny) : '{}'};${nowy ? SO.JS_N : SO.JS}</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
-${proba ? '' : analityka}
+${probaW ? '' : analityka}
 </body>
 </html>
 `;
     };
-    ['', ...SW.WOJ.map(w => w[1])].forEach(s => { const p = s ? s + '/index.html' : 'index.html'; wyjscie(p, strona(s, false)); if (!proba) zapisz(cel('w-tygodniu/' + p), strona(s, true)); });
+    ['', ...SW.WOJ.map(w => w[1])].forEach(s => { const p = s ? s + '/index.html' : 'index.html'; wyjscie(p, strona(s, false)); if (!probaW) zapisz(cel('w-tygodniu/' + p), strona(s, true)); });
     if (P) { Object.entries(P.pliki).forEach(([w, x]) => wyjscie(`karty-${w}.json`, JSON.stringify(x))); wyjscie('skrot.json', skr); }
+    return P; };
+    const P = wersjaW(SO.NOWY(), false); if (!SO.NOWY()) wersjaW(true, true);
     if (!proba) {
       ['weekend/karty.json', 'w-tygodniu/karty.json', 'w-tygodniu/przypomnij'].forEach(f => fs.rmSync(f, { recursive: true, force: true }));
       fs.readdirSync('weekend').forEach(n => { const m = /^karty-([a-z-]+)\.json$/.exec(n); if ((m && !(P && P.pliki[m[1]])) || (n === 'skrot.json' && !P)) fs.rmSync('weekend/' + n); });
@@ -1935,6 +1949,7 @@ ${proba ? '' : analityka}
     [['proba/index.html', '/'], ['proba/pizza/index.html', '/kalkulatory/pizza/'], ['proba/glowna-baner/index.html', '/'], ['proba/abonamenty/index.html', '/abonamenty/'],
      ['proba/promocje-pizza/index.html', '/promocje-pizza/'], ['proba/prywatnosc/index.html', '/prywatnosc/'], ['proba/regulamin/index.html', '/regulamin/'], ['proba/404.html', '/'],
      ...(OKOL ? [['proba/okazje/index.html', '/okazje/'], ['proba/w-okolicy/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/w-okolicy/${w}/index.html`, `/weekend/${w}/`])] : []),   // N399: po włączeniu adres próby prowadzi do żywej strony
+     ...(SO.NOWY() ? [['proba/weekend/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/weekend/${w}/index.html`, `/weekend/${w}/`])] : []),   // N413 (próby pizzy i abonamentów: dwa wiersze wyżej, od N167)
      ...(SMED.WL() ? [['proba/dla-mediow/index.html', '/dla-mediow/']] : []),   // N411
      ...(SPO.WL.jak() ? [['proba/jak-liczymy/index.html', '/jak-liczymy/']] : []), ...(SPO.WL.odcinki() ? [['proba/odcinki/index.html', '/odcinki/']] : []),   // N412
      ...(SPO.WL.raporty() ? RAPORTY.map(R => [`proba${SRP.adres(R)}index.html`, SRP.adres(R)]) : []),
