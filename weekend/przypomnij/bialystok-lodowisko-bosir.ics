@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bialystok-lodowisko-bosir@ilenaprawde.pl
+DTSTAMP:20261225T050000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Lodowisko BOSiR w Białymstoku – 17 zł za godzinę
+LOCATION:Białystok
+DESCRIPTION:17 zł za osobę. Kryte lodowisko w Zwierzyńcu\, więc pogod
+ a nie przeszkadza. Szatnia jest w cenie\, łyżwy wypożyczysz na miejsc
+ u. Warunki: Ulgowy 12 zł. Rodzic z dzieckiem do 13 lat 24 zł razem. Gr
+ upa od 10 osób: 10 zł od osoby. Każde kolejne 5 minut: 1\,70 zł\, ul
+ gowy 1\,20 zł. Łyżwy 12 zł za godzinę. W święta inne godziny. God
+ ziny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u organ
+ izatora: https://miejskoaktywni.pl/cennik-lodowiska-hali-1046
+URL:https://miejskoaktywni.pl/cennik-lodowiska-hali-1046
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko BOSiR w Białymstoku – 17 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR
