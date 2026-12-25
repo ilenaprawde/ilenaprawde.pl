@@ -1,4 +1,4 @@
 {
  "_info": "N413: przełącznik nowego układu /promocje-pizza/ (kafelek na sieć, 3 najlepsze promocje, „Pokaż wszystkie”) – czyta go budowa strony. false = strona jak dotąd, nowy układ tylko w próbie /proba/promocje-pizza/ (noindex, bez licznika, poza sitemap). Włączenie po zgodzie właściciela: true + commit na main – strona przebuduje się sama, adres próby zacznie przekierowywać. Cofnięcie: false. Opis: fabryka docs/OPERACJE.md → „Porządek: W okolicy, pizza, abonamenty”.",
- "wlaczone": false
+ "wlaczone": true
 }
