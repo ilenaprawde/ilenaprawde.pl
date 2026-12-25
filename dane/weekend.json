@@ -6,7 +6,7 @@
   "swieta": true,
   "nazwa": "Na święta i Nowy Rok"
  },
- "wydanie": "2026-12-24",
+ "wydanie": "2026-12-25",
  "karty": [
   {
    "dla": "wszyscy",
@@ -2119,6 +2119,70 @@
    "zrd": "2026-12-24",
    "stala": true,
    "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "grudziadz-lodowisko-park-miejski-2026-12",
+   "woj": "kujawsko-pomorskie",
+   "wojN": "kujawsko-pomorskie",
+   "miasto": "Grudziądz",
+   "t": "Grudziądz – lodowisko w Parku Miejskim – 12 zł",
+   "org": "Miejski Ośrodek Rekreacji i Wypoczynku w Grudziądzu (MORiW)",
+   "url": "https://grudziadz.pl/artykul/69/25208/lodowisko-w-parku-miejskim-rozpoczyna-sezon-zimowy",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-26",
+     "od": "10:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2026-12-27",
+     "od": "10:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2026-12-28",
+     "od": "10:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "10:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "10:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "10:00",
+     "do": "19:45"
+    }
+   ],
+   "kw": 12,
+   "pod": "za osobę · rodzina 2+2: 42 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 12,
+   "cr": 42,
+   "podstawa": "bilet normalny 12 zł, ulgowy 9 zł za 45 minut jazdy; rodzina 2+2: 2 × 12 zł + 2 × 9 zł = 42 zł, bez wypożyczenia łyżew",
+   "war": "Przerwa 13:45–16:00, wejścia o pełnych godzinach. W niedzielę do 11:45 tylko dzieci do 12 lat z opiekunami.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko w Parku Miejskim czynne codziennie. 45 minut jazdy za 12 zł, ulgowy 9 zł.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": "Park Miejski, ul. Hallera, Grudziądz"
   },
   {
    "dla": "wszyscy",
@@ -19872,6 +19936,40 @@
    "adres": ""
   },
   {
+   "dla": "wszyscy",
+   "sek": 0,
+   "id": "olsztyn-potancowka-sylwestrowa-2026-swieta",
+   "woj": "warminsko-mazurskie",
+   "wojN": "warmińsko-mazurskie",
+   "miasto": "Olsztyn",
+   "t": "Potańcówka sylwestrowa na Targu Rybnym w Olsztynie – za darmo",
+   "org": "Miejski Ośrodek Kultury w Olsztynie",
+   "url": "https://mok.olsztyn.pl/wydarzenia/potancowka-sylwestrowa-2026/",
+   "kat": "wydarzenie",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-31",
+     "od": "21:00",
+     "do": "1:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona MOK: wstęp wolny",
+   "war": "Bez fajerwerków. Zabawa potrwa do 1:00 w nocy.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Wspólne powitanie Nowego Roku przy tanecznych przebojach. Zagra DJ Jack Grand.",
+   "zrd": "2026-12-25",
+   "stala": false,
+   "adres": ""
+  },
+  {
    "dla": "dzieci",
    "sek": 1,
    "id": "elk-kino-eck-film-dla-dzieci-swieta",
@@ -21585,6 +21683,65 @@
    "dzieci": false,
    "opis": "85 prac 36 twórców, między innymi obrazy i rysunki. Można wejść po drodze do kina Oskard.",
    "zrd": "2026-12-24",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "pila-muzeum-staszica-bezplatnie-swieta",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Piła",
+   "t": "Muzeum Staszica w Pile – za darmo",
+   "org": "Muzeum Stanisława Staszica w Pile",
+   "url": "https://muzeumstaszica.pl/",
+   "kat": "muzeum",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "9:00",
+     "do": "16:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona muzeum: wstęp wolny przez cały tydzień",
+   "war": "Muzeum jest przy ul. Browarnej 18. Strona nie podaje godzin na święta, przed wyjściem zadzwoń: 67 213 15 67.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Dom rodzinny Stanisława Staszica i galeria ze sztuką i fotografią.",
+   "zrd": "2026-12-25",
    "stala": true,
    "adres": ""
   },
@@ -23981,6 +24138,127 @@
     "kat": "muzeum",
     "rodzaj": "darmo",
     "zrd": "2026-12-24"
+   },
+   {
+    "t": "Morsowanie z Lodołamaczami nad Zalewem Świdnickim – za darmo",
+    "miasto": "Zielona Góra",
+    "org": "Lodołamacze SPOKO TATO",
+    "url": "https://www.zielona-gora.pl/events/morsowanie-z-lodolamaczami/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "wydarzenie",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Morsowanie z Lubuskimi Morsami na Dzikiej Ochli – za darmo",
+    "miasto": "Zielona Góra",
+    "org": "EKM Lubuskie Morsy",
+    "url": "https://www.zielona-gora.pl/events/morsowanie-z-lubuskimi-morsami/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "wydarzenie",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Niedzielna jazda rowerami górskimi w Zielonej Górze – za darmo",
+    "miasto": "Zielona Góra",
+    "org": "MTB Zielona Góra",
+    "url": "https://www.zielona-gora.pl/events/kolowanie-mtb-na-wzgorzach-piastowskich/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "wydarzenie",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Ziemi Lubuskiej w Zielonej Górze – niedziela za darmo",
+    "miasto": "Zielona Góra",
+    "org": "Muzeum Ziemi Lubuskiej",
+    "url": "https://mzl.zgora.pl/zwiedzanie/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Nowej Soli – bilet 10 zł",
+    "miasto": "Nowa Sól",
+    "org": "Muzeum Miejskie w Nowej Soli",
+    "url": "https://muzeum-nowasol.pl/index.php/wydawnictwa/bierzace/230-godziny-otwarcia.html",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 34 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Grodu Santok – 14 zł, rodzina 44 zł",
+    "miasto": "Santok",
+    "org": "Muzeum Lubuskie w Gorzowie Wielkopolskim",
+    "url": "https://muzeumlubuskie.pl/godziny-otwarcia-bilety/",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 44 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zagroda Młyńska w Bogdańcu – 18 zł, rodzina 60 zł",
+    "miasto": "Bogdaniec",
+    "org": "Muzeum Lubuskie w Gorzowie Wielkopolskim",
+    "url": "https://muzeumlubuskie.pl/godziny-otwarcia-bilety/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Spichlerz w Gorzowie – 18 zł, rodzina 60 zł",
+    "miasto": "Gorzów Wielkopolski",
+    "org": "Muzeum Lubuskie w Gorzowie Wielkopolskim",
+    "url": "https://muzeumlubuskie.pl/godziny-otwarcia-bilety/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Willa i ogród Muzeum Lubuskiego w Gorzowie – 18 zł",
+    "miasto": "Gorzów Wielkopolski",
+    "org": "Muzeum Lubuskie w Gorzowie Wielkopolskim",
+    "url": "https://muzeumlubuskie.pl/godziny-otwarcia-bilety/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Żary: lodowisko codziennie – 20 zł",
+    "miasto": "Żary",
+    "org": "Miasto Żary",
+    "url": "https://zary.pl/zarskie-lodowisko-juz-dostepne-dla-mieszkancow-cennik-i-godziny-otwarcia/",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Kostrzyn: basen z torem przeszkód – 16 zł w tygodniu",
+    "miasto": "Kostrzyn nad Odrą",
+    "org": "Pływalnia Kryta w Kostrzynie nad Odrą",
+    "url": "https://basenkostrzyn.pl/",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 54 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
    }
   ],
   "mazowieckie": [
@@ -24016,6 +24294,303 @@
     "kat": "muzeum",
     "rodzaj": "darmo",
     "zrd": "2026-12-16"
+   },
+   {
+    "t": "Łomianki – lodowisko przy ICDS – wstęp wolny",
+    "miasto": "Łomianki",
+    "org": "Integracyjne Centrum Dydaktyczno-Sportowe w Łomiankach (ICDS)",
+    "url": "https://www.lomianki.pl/pl/dla-mieszkancow/sport-i-rekreacja/icds/7244,Integracyjne-Centrum-Dydaktyczno-Sportowe.html",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "lodowisko",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Mauzoleum bitwy pod Ostrołęką – w niedzielę za darmo",
+    "miasto": "Ostrołęka",
+    "org": "Muzeum Kultury Kurpiowskiej w Ostrołęce",
+    "url": "https://muzeum.ostroleka.pl/?page_id=1446",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Kurpiowskie w Ostrołęce – w niedzielę za darmo",
+    "miasto": "Ostrołęka",
+    "org": "Muzeum Kultury Kurpiowskiej w Ostrołęce",
+    "url": "https://muzeum.ostroleka.pl/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Park Rzeźby w Królikarni – za darmo",
+    "miasto": "Warszawa",
+    "org": "Muzeum Rzeźby im. Xawerego Dunikowskiego w Królikarni",
+    "url": "https://muzeumrzezby.mnw.pl/wizyta",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "zoo",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Spacer po ogrodach Łazienek Królewskich – za darmo",
+    "miasto": "Warszawa",
+    "org": "Muzeum Łazienki Królewskie",
+    "url": "https://www.lazienki-krolewskie.pl/pl/zwiedzanie/godziny-otwarcia",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "zoo",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Miejsce Projektów Zachęty – wystawy za darmo",
+    "miasto": "Warszawa",
+    "org": "Zachęta – Narodowa Galeria Sztuki",
+    "url": "https://zacheta.art.pl/pl/o-nas/miejsce-projektow-zachety",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pruszków: muzeum hutnictwa w niedzielę za darmo",
+    "miasto": "Pruszków",
+    "org": "Muzeum Starożytnego Hutnictwa Mazowieckiego",
+    "url": "https://mshm.pl/dla-zwiedzajacych/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Basen w Łomiankach – 14 zł, rodzina 47 zł",
+    "miasto": "Łomianki",
+    "org": "Integracyjne Centrum Dydaktyczno-Sportowe w Łomiankach (ICDS)",
+    "url": "https://icds.pl/page/cennik",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 47 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Łazienki Królewskie – od 8 do 26 lat za 1 zł",
+    "miasto": "Warszawa",
+    "org": "Muzeum Łazienki Królewskie",
+    "url": "https://www.lazienki-krolewskie.pl/pl/zwiedzanie/cennik",
+    "kw": 1,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zamek Królewski w Warszawie – od 8 do 26 lat za 1 zł",
+    "miasto": "Warszawa",
+    "org": "Zamek Królewski w Warszawie",
+    "url": "https://www.zamek-krolewski.pl/godziny-otwarcia-i-ceny-biletow",
+    "kw": 1,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Mińsku Mazowieckim – bilet 10 zł",
+    "miasto": "Mińsk Mazowiecki",
+    "org": "Muzeum Ziemi Mińskiej",
+    "url": "https://mzm-minskmaz.pl/",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Żydów Mazowieckich w Płocku – 10 zł, rodzina 20 zł",
+    "miasto": "Płock",
+    "org": "Muzeum Żydów Mazowieckich",
+    "url": "https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 20 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Wyszogrodzie – 10 zł, rodzina 20 zł",
+    "miasto": "Wyszogród",
+    "org": "Muzeum Wisły Środkowej i Ziemi Wyszogrodzkiej",
+    "url": "https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 20 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Spichlerz w Płocku – 12 zł, rodzina 24 zł",
+    "miasto": "Płock",
+    "org": "Muzeum Mazowieckie w Płocku – Spichlerz",
+    "url": "https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 24 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Tężnia solankowa w Siedlcach – 14 zł, rodzina 48 zł",
+    "miasto": "Siedlce",
+    "org": "Agencja Rozwoju Miasta Siedlce – Park Wodny Siedlce",
+    "url": "https://arm.siedlce.pl/tiny_files/cenniki/Park%20Wodny%20Siedlce%20-%20cennik%20-%20t%C4%99%C5%BCnia%20solankowa.pdf",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 48 zł",
+    "kat": "spa",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "X wieków Płocka: wystawa o historii miasta – 15 zł, rodzina 30 zł",
+    "miasto": "Płock",
+    "org": "Muzeum Mazowieckie w Płocku – X wieków Płocka",
+    "url": "https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Radomiu – jedna wystawa za 15 zł",
+    "miasto": "Radom",
+    "org": "Muzeum im. Jacka Malczewskiego w Radomiu",
+    "url": "https://www.muzeum.edu.pl/pl/radom/cennik-wystaw,12.htm",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Sochaczew: muzeum bitwy nad Bzurą – 15 zł",
+    "miasto": "Sochaczew",
+    "org": "Muzeum Ziemi Sochaczewskiej",
+    "url": "https://www.muzeumsochaczew.pl/aktualnosci/zmiana-cen-biletow-od-1-kwietnia-2026-r/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Karykatury – 15 zł, rodzina 35 zł",
+    "miasto": "Warszawa",
+    "org": "Muzeum Karykatury im. Eryka Lipińskiego",
+    "url": "https://www.muzeumkarykatury.pl/pl/wizyta",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 35 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Skansen w Wiączeminie Polskim – 15 zł, rodzina 30 zł",
+    "miasto": "Wiączemin Polski",
+    "org": "Skansen Osadnictwa Nadwiślańskiego",
+    "url": "https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Etnograficzne w Warszawie – 16 zł, rodzina 42 zł",
+    "miasto": "Warszawa",
+    "org": "Państwowe Muzeum Etnograficzne w Warszawie",
+    "url": "https://ethnomuseum.pl/wizyta/cennik/",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 42 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Wystawa art déco w Płocku – 20 zł, rodzina 40 zł",
+    "miasto": "Płock",
+    "org": "Muzeum Mazowieckie w Płocku – Art déco",
+    "url": "https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 40 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Mazowieckie w Płocku: secesja – 20 zł, rodzina 40 zł",
+    "miasto": "Płock",
+    "org": "Muzeum Mazowieckie w Płocku",
+    "url": "https://muzeumplock.eu/dla-zwiedzajacych/bilety-i-cennik/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 40 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zamek Ujazdowski – rodzina 45 zł na wystawy",
+    "miasto": "Warszawa",
+    "org": "Zamek Ujazdowski – Centrum Sztuki Współczesnej",
+    "url": "https://u-jazdowski.pl/en/plan-your-visit/bilety",
+    "kw": 45,
+    "pod": "rodzina 2+2",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Lilandia w Garwolinie: godzina zabawy dwojga dzieci za 56 zł",
+    "miasto": "Garwolin",
+    "org": "Sala zabaw Lilandia",
+    "url": "https://salazabawlilandia.pl/cennik/",
+    "kw": 56,
+    "pod": "rodzina 2+2",
+    "kat": "rozrywka",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pruszków: muzeum hutnictwa – rodzina 35 zł",
+    "miasto": "Pruszków",
+    "org": "Muzeum Starożytnego Hutnictwa Mazowieckiego",
+    "url": "https://mshm.pl/dla-zwiedzajacych/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 35 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pracownia Zachwytów w Łazienkach – rodzina 22 zł",
+    "miasto": "Warszawa",
+    "org": "Muzeum Łazienki Królewskie",
+    "url": "https://www.lazienki-krolewskie.pl/pl/zwiedzanie/cennik",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 22 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
    }
   ],
   "opolskie": [
@@ -24042,15 +24617,81 @@
     "zrd": "2026-12-16"
    },
    {
-    "t": "Muzeum Czynu Powstańczego na Górze Św. Anny – bilet 8 zł",
-    "miasto": "Góra Św. Anny",
-    "org": "Muzeum Śląska Opolskiego",
-    "url": "https://muzeum.opole.pl/godziny-otwarcia",
-    "kw": 8,
-    "pod": "za osobę · rodzina 2+2: 26 zł",
+    "t": "Muzeum w Kluczborku: w niedzielę za darmo",
+    "miasto": "Kluczbork",
+    "org": "Muzeum im. Jana Dzierżona w Kluczborku",
+    "url": "https://muzeum.kluczbork.pl/32,regulamin-zwiedzania",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Powiatowe w Nysie: w środę za darmo",
+    "miasto": "Nysa",
+    "org": "Muzeum Powiatowe w Nysie",
+    "url": "https://www.muzeum.nysa.pl/godziny-otwarcia/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Basen Wodna Nuta w Opolu – 16 zł od osoby dla rodziny",
+    "miasto": "Opole",
+    "org": "Miejski Ośrodek Sportu i Rekreacji w Opolu",
+    "url": "https://mosir.opole.pl/wp-content/uploads/2026/06/cennik-kp-wodna-nuta-2026.pdf",
+    "kw": 16,
+    "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Kluczborku – bilet 10 zł",
+    "miasto": "Kluczbork",
+    "org": "Muzeum im. Jana Dzierżona w Kluczborku",
+    "url": "https://muzeum.kluczbork.pl/32,regulamin-zwiedzania",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-16"
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Ziemi Prudnickiej – Arsenał za 15 zł",
+    "miasto": "Prudnik",
+    "org": "Muzeum Ziemi Prudnickiej",
+    "url": "http://www.muzeumprudnik.pl/muzeum-strona-b1f55-godziny_otwarcia.html",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Powiatowe w Nysie – bilet 20 zł",
+    "miasto": "Nysa",
+    "org": "Muzeum Powiatowe w Nysie",
+    "url": "https://www.muzeum.nysa.pl/godziny-otwarcia/",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Kamienica Czynszowa w Opolu – 10 zł, rodzina 32 zł",
+    "miasto": "Opole",
+    "org": "Muzeum Śląska Opolskiego",
+    "url": "https://muzeum.opole.pl/zyczenia-swiateczne-godziny-otwarcia-w-okresie-swiat",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 32 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
    }
   ],
   "podkarpackie": [
@@ -24086,6 +24727,182 @@
     "kat": "muzeum",
     "rodzaj": "darmo",
     "zrd": "2026-12-24"
+   },
+   {
+    "t": "Stalowa Wola: Muzeum COP w niedzielę za darmo",
+    "miasto": "Stalowa Wola",
+    "org": "Muzeum Regionalne w Stalowej Woli",
+    "url": "https://muzeum.stalowawola.pl/godziny-otwarcia-muzeum-w-okresie-swiateczno-noworocznym/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Stalowa Wola: Zamek Lubomirskich w niedzielę za darmo",
+    "miasto": "Stalowa Wola",
+    "org": "Muzeum Regionalne w Stalowej Woli",
+    "url": "https://muzeum.stalowawola.pl/godziny-otwarcia-muzeum-w-okresie-swiateczno-noworocznym/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Skansen w Sanoku: w poniedziałek za darmo",
+    "miasto": "Sanok",
+    "org": "Park Etnograficzny w Sanoku",
+    "url": "https://skansen.mblsanok.pl/a/strona.php?id=strona",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Dobranocek w Rzeszowie – we wtorek wstęp za darmo",
+    "miasto": "Rzeszów",
+    "org": "Muzeum Dobranocek ze zbiorów Wojciecha Jamy w Rzeszowie",
+    "url": "https://www.muzeumdobranocek.pl/bilety-i-godziny-zwiedzania/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Jarosław: lodowisko za 10 zł",
+    "miasto": "Jarosław",
+    "org": "MOSiR Jarosław",
+    "url": "https://www.mosir.jaroslaw.pl/obiekty/sztuczne-lodowisko",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 40 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Etnograficzne w Rzeszowie – 12 zł, rodzina 42 zł",
+    "miasto": "Rzeszów",
+    "org": "Muzeum Etnograficzne w Rzeszowie",
+    "url": "http://www.muzeumetnograficzne.rzeszow.pl/cennik/",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 42 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Okręgowe w Rzeszowie – 15 zł",
+    "miasto": "Rzeszów",
+    "org": "Muzeum Okręgowe w Rzeszowie",
+    "url": "https://www.muzeum.rzeszow.pl/pl/godziny-otwarcia-i-ceny-biletow/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 54 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Ustrzyki Dolne: lodowisko w Bieszczadach – 15 zł",
+    "miasto": "Ustrzyki Dolne",
+    "org": "OSiR Ustrzyki Dolne",
+    "url": "https://delfin.ustrzyki-dolne.pl/strona-5473-cennik.html",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 54 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Podziemia Przemyśla – krótsza trasa 16 zł, rodzina 48 zł",
+    "miasto": "Przemyśl",
+    "org": "Przemyski Ośrodek Sportu i Rekreacji",
+    "url": "https://podziemia.przemysl.eu/30/cennik.html",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 48 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Stalowa Wola: lodowisko miejskie – 17 zł",
+    "miasto": "Stalowa Wola",
+    "org": "SiR Stalowa Wola",
+    "url": "https://sir.stalowa-wola.pl/lodowisko/",
+    "kw": 17,
+    "pod": "za osobę · rodzina 2+2: 58 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Sanok: basen w weekend – 19 zł",
+    "miasto": "Sanok",
+    "org": "MOSiR Sanok",
+    "url": "https://mosir-sanok.pl/?page_id=81",
+    "kw": 19,
+    "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Skansen w Sanoku zimą – każdy bilet 20 zł",
+    "miasto": "Sanok",
+    "org": "Park Etnograficzny w Sanoku",
+    "url": "https://skansen.mblsanok.pl/a/strona.php?id=strona",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Stalowa Wola: Zamek Lubomirskich – rodzina 18 zł",
+    "miasto": "Stalowa Wola",
+    "org": "Muzeum Regionalne w Stalowej Woli",
+    "url": "https://muzeum.stalowawola.pl/godziny-otwarcia-muzeum-w-okresie-swiateczno-noworocznym/",
+    "kw": 9,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Historii Miasta Rzeszowa – bilet 10 zł",
+    "miasto": "Rzeszów",
+    "org": "Muzeum Historii Miasta Rzeszowa",
+    "url": "http://mhmr.muzeum.rzeszow.pl/godziny-otwarcia-i-ceny-biletow/",
+    "kw": 10,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Basen Wodny Świat w Przemyślu – 18 zł za godzinę",
+    "miasto": "Przemyśl",
+    "org": "Przemyski Ośrodek Sportu i Rekreacji",
+    "url": "https://wodnyswiat.posir.pl/cennik/",
+    "kw": 18,
+    "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Krośnie: jedna wystawa za 10 zł",
+    "miasto": "Krosno",
+    "org": "Muzeum Podkarpackie w Krośnie",
+    "url": "https://muzeum.krosno.pl/zwiedzanie/",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
    }
   ],
   "podlaskie": [
@@ -24112,14 +24929,113 @@
     "zrd": "2026-12-16"
    },
    {
-    "t": "Ciechanowiec: żywa szopka w skansenie za darmo",
-    "miasto": "Ciechanowiec",
-    "org": "Muzeum Rolnictwa w Ciechanowcu",
-    "url": "https://muzeumrolnictwa.pl/artykul/aktualnosci/szopka-bozonarodzeniowa-20262027-w-ciechanowieckim-skansenie",
+    "t": "Centrum Zamenhofa w Białymstoku – w niedzielę wystawy za darmo",
+    "miasto": "Białystok",
+    "org": "Białostocki Ośrodek Kultury / Centrum im. Ludwika Zamenhofa",
+    "url": "https://centrumzamenhofa.pl/p,95,bilety",
     "kw": 0,
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Suwałkach – w niedzielę za darmo",
+    "miasto": "Suwałki",
+    "org": "Muzeum Okręgowe w Suwałkach",
+    "url": "https://muzeum.suwalki.pl/bilety-do-muzeum-okregowego-w-suwalkach/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Ciechanowiec: skansen w poniedziałek za darmo",
+    "miasto": "Ciechanowiec",
+    "org": "Muzeum Rolnictwa w Ciechanowcu",
+    "url": "https://muzeumrolnictwa.pl/godziny-otwarcia",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Ciechanowiec: spacer po skansenie – rodzina 48 zł",
+    "miasto": "Ciechanowiec",
+    "org": "Muzeum Rolnictwa w Ciechanowcu",
+    "url": "https://muzeumrolnictwa.pl/godziny-otwarcia",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 48 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Park Militarny Muzeum Wojska w Białymstoku – bilet 7 zł",
+    "miasto": "Białystok",
+    "org": "Muzeum Wojska w Białymstoku",
+    "url": "https://mwb.com.pl/mwb2017/",
+    "kw": 7,
+    "pod": "za osobę · rodzina 2+2: 28 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "MOSiREK w Łomży – godzina zabawy za 10,50 zł",
+    "miasto": "Łomża",
+    "org": "MOSiR Łomża",
+    "url": "http://www.mosir.lomza.pl/index.php/cenniki/40-cennik-sali-zabaw-w-parku-wodnym",
+    "kw": 10.5,
+    "pod": "za osobę",
+    "kat": "rozrywka",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Historyczne w Białymstoku – rodzina 28 zł",
+    "miasto": "Białystok",
+    "org": "Muzeum Podlaskie w Białymstoku",
+    "url": "https://muzeumpodlaskie.pl/oddzialy/muzeum-historyczne-w-bialymstoku/",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 28 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Ratusz w Białymstoku – 14 zł, rodzina 28 zł",
+    "miasto": "Białystok",
+    "org": "Muzeum Podlaskie w Białymstoku",
+    "url": "https://muzeumpodlaskie.pl/oddzialy/ratusz/",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 28 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Ikon w Supraślu – 20 zł, rodzina 38 zł",
+    "miasto": "Supraśl",
+    "org": "Muzeum Podlaskie w Białymstoku",
+    "url": "https://muzeumpodlaskie.pl/oddzialy/muzeum-ikon-w-supraslu/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 38 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Synagoga w Tykocinie – 20 zł, rodzina 40 zł",
+    "miasto": "Tykocin",
+    "org": "Muzeum Podlaskie w Białymstoku",
+    "url": "https://muzeumpodlaskie.pl/oddzialy/muzeum-w-tykocinie/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 40 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
     "zrd": "2026-12-24"
    }
   ],
@@ -24156,6 +25072,171 @@
     "kat": "muzeum",
     "rodzaj": "niedroga",
     "zrd": "2026-12-16"
+   },
+   {
+    "t": "Piwnica Romańska w Gdańsku – w niedzielę za darmo",
+    "miasto": "Gdańsk",
+    "org": "Muzeum Archeologiczne w Gdańsku",
+    "url": "https://archeologia.pl/bilety/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Chojnicach: w środę za darmo",
+    "miasto": "Chojnice",
+    "org": "Muzeum Historyczno-Etnograficzne w Chojnicach",
+    "url": "https://chojnicemuzeum.pl/godziny-otwarcia",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Lęborku – w niedzielę za darmo",
+    "miasto": "Lębork",
+    "org": "Muzeum w Lęborku",
+    "url": "https://www.muzeum.lebork.pl/zwiedzanie/informacje-praktyczne/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Sopotu – w niedzielę za darmo",
+    "miasto": "Sopot",
+    "org": "Muzeum Sopotu",
+    "url": "https://muzeumsopotu.pl/zaplanuj-wizyte/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zamek w Słupsku – jedna wystawa za 12 zł",
+    "miasto": "Słupsk",
+    "org": "Muzeum Pomorza Środkowego w Słupsku",
+    "url": "https://muzeum.slupsk.pl/dla-zwiedzajacych/cennik/",
+    "kw": 12,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Lodowisko na rynku w Starogardzie Gdańskim – 12 zł",
+    "miasto": "Starogard Gdański",
+    "org": "Ośrodek Sportu i Rekreacji w Starogardzie Gdańskim",
+    "url": "https://osir.com.pl/wp-content/uploads/2026/12/cennik-greudzien-2026.pdf",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 42 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Spichlerz Błękitny Baranek w Gdańsku – 14 zł, rodzina 37 zł",
+    "miasto": "Gdańsk",
+    "org": "Muzeum Archeologiczne w Gdańsku",
+    "url": "https://archeologia.pl/bilety/",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 37 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Poczty Polskiej w Gdańsku – 15 zł, rodzina 38 zł",
+    "miasto": "Gdańsk",
+    "org": "Muzeum Gdańska",
+    "url": "https://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 38 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Gdyńskie lodowisko – 16 zł, uczniowie 10 zł",
+    "miasto": "Gdynia",
+    "org": "Gdyńskie Centrum Sportu",
+    "url": "https://gdyniasport.pl/pl/aktualnosci/gdynskie-lodowisko-rusza-27-listopada",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 52 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Wystawa „Dookoła świata” w Hevelianum – 20 zł",
+    "miasto": "Gdańsk",
+    "org": "Hevelianum",
+    "url": "https://hevelianum.pl/wydarzenia/dookola-swiata-385/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 70 zł",
+    "kat": "zoo",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Wystawa „Z Energią!” w Hevelianum – bilet 20 zł",
+    "miasto": "Gdańsk",
+    "org": "Hevelianum",
+    "url": "https://bilety.hevelianum.pl/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 70 zł",
+    "kat": "zoo",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Narodowe w Gdańsku – uczniowie i studenci za 1 zł",
+    "miasto": "Gdańsk",
+    "org": "Muzeum Narodowe w Gdańsku",
+    "url": "https://mng.gda.pl/zwiedzanie/",
+    "kw": 52,
+    "pod": "rodzina 2+2",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Piwnica Romańska w Gdańsku – 10 zł, rodzina 26 zł",
+    "miasto": "Gdańsk",
+    "org": "Muzeum Archeologiczne w Gdańsku",
+    "url": "https://archeologia.pl/bilety/",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 26 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Starogardzie Gdańskim – 12 zł, rodzina 40 zł",
+    "miasto": "Starogard Gdański",
+    "org": "Muzeum Ziemi Kociewskiej",
+    "url": "https://muzeumstarogard.pl/oferta-muzealna-i-cennik/",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 40 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Chojnicach – rodzina 30 zł",
+    "miasto": "Chojnice",
+    "org": "Muzeum Historyczno-Etnograficzne w Chojnicach",
+    "url": "https://chojnicemuzeum.pl/godziny-otwarcia",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
    }
   ],
   "slaskie": [
@@ -24171,17 +25252,6 @@
     "zrd": "2026-12-16"
    },
    {
-    "t": "Dworzec Kultury w Tarnowskich Górach – makieta kolejowa za darmo",
-    "miasto": "Tarnowskie Góry",
-    "org": "Muzeum w Tarnowskich Górach",
-    "url": "https://muzeumtg.pl/dworzeckultury/",
-    "kw": 0,
-    "pod": "wstęp wolny",
-    "kat": "muzeum",
-    "rodzaj": "darmo",
-    "zrd": "2026-12-24"
-   },
-   {
     "t": "Muzeum Górnośląskie w Bytomiu – w niedzielę za darmo",
     "miasto": "Bytom",
     "org": "Muzeum Górnośląskie w Bytomiu",
@@ -24191,25 +25261,12 @@
     "kat": "muzeum",
     "rodzaj": "darmo",
     "zrd": "2026-12-24"
-   }
-  ],
-  "warminsko-mazurskie": [
-   {
-    "t": "Galeria EL w Elblągu – bilet rodzinny 25 zł",
-    "miasto": "Elbląg",
-    "org": "Centrum Sztuki Galeria EL",
-    "url": "https://galeria-el.pl/cennik/",
-    "kw": 15,
-    "pod": "za osobę · rodzina 2+2: 25 zł",
-    "kat": "muzeum",
-    "rodzaj": "niedroga",
-    "zrd": "2026-12-17"
    },
    {
-    "t": "Muzeum Mazurskie w Szczytnie – w niedzielę za darmo",
-    "miasto": "Szczytno",
-    "org": "Muzeum Warmii i Mazur",
-    "url": "https://szczytno.muzeum.olsztyn.pl/1108,Ceny-biletow-w-Muzeum-Mazurskim-w-Szczytnie.html",
+    "t": "Muzeum w Jastrzębiu-Zdroju – w weekend za darmo",
+    "miasto": "Jastrzębie-Zdrój",
+    "org": "Muzeum Miejskie w Jastrzębiu-Zdroju",
+    "url": "https://muzeum.jastrzebie.pl/en",
     "kw": 0,
     "pod": "wstęp wolny",
     "kat": "muzeum",
@@ -24217,12 +25274,243 @@
     "zrd": "2026-12-24"
    },
    {
-    "t": "Elbląg – Lodowisko Helena – ślizgawka 15 zł",
-    "miasto": "Elbląg",
-    "org": "Miejski Ośrodek Sportu i Rekreacji w Elblągu",
-    "url": "https://mosir.elblag.eu/obiekt-sportowy/lodowisko/cennik/",
+    "t": "Fałatówka w Bielsku-Białej – w sobotę za darmo",
+    "miasto": "Bielsko-Biała",
+    "org": "Muzeum Historyczne w Bielsku-Białej",
+    "url": "https://muzeum.bielsko.pl/pl/godziny_otwarcia",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Stara Fabryka w Bielsku-Białej – w sobotę za darmo",
+    "miasto": "Bielsko-Biała",
+    "org": "Muzeum Historyczne w Bielsku-Białej",
+    "url": "https://muzeum.bielsko.pl/pl/godziny_otwarcia",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zamek Sułkowskich w Bielsku-Białej – w sobotę za darmo",
+    "miasto": "Bielsko-Biała",
+    "org": "Muzeum Historyczne w Bielsku-Białej",
+    "url": "https://muzeum.bielsko.pl/pl/godziny_otwarcia",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Czytelnia Sztuki w Gliwicach – w sobotę za darmo",
+    "miasto": "Gliwice",
+    "org": "Muzeum w Gliwicach",
+    "url": "http://muzeum.gliwice.pl/pl/informacje-praktyczne/czytelnia-sztuki",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Dom Pamięci w Gliwicach – w sobotę za darmo",
+    "miasto": "Gliwice",
+    "org": "Muzeum w Gliwicach",
+    "url": "https://muzeum.gliwice.pl/pl/informacje-praktyczne/dom-pamieci-zydow-gornoslaskich",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Tarnowskich Górach – 15 zł, rodzina 20 zł",
+    "miasto": "Tarnowskie Góry",
+    "org": "Muzeum w Tarnowskich Górach",
+    "url": "https://muzeumtg.pl/en/plan-your-visit/",
     "kw": 15,
-    "pod": "za osobę · rodzina 2+2: 52 zł",
+    "pod": "za osobę · rodzina 2+2: 20 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Lodowisko w Sosnowcu – do 15:00 za 7 zł",
+    "miasto": "Sosnowiec",
+    "org": "MOSiR Sosnowiec",
+    "url": "https://www.mosir.sosnowiec.pl/gfx/files/15_Lodowisko_przy_ulicy_11_Listopada.pdf",
+    "kw": 7,
+    "pod": "za osobę",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Cieszynie – galeria wystaw czasowych za 10 zł",
+    "miasto": "Cieszyn",
+    "org": "Muzeum Śląska Cieszyńskiego",
+    "url": "https://muzeumcieszyn.pl/index.php?Itemid=160&id=164&option=com_content&task=view",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Planetarium w Chorzowie – wystawa o kosmosie za 12 zł",
+    "miasto": "Chorzów",
+    "org": "Planetarium – Śląski Park Nauki",
+    "url": "https://www.planetarium.edu.pl/index/cennik.html",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 40 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Żorach – w niedzielę 12 zł, rodzina 30 zł",
+    "miasto": "Żory",
+    "org": "Muzeum Miejskie w Żorach",
+    "url": "https://muzeum.zory.pl/godziny-otwarcia/",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Sztygarka w Dąbrowie Górniczej – 15 zł",
+    "miasto": "Dąbrowa Górnicza",
+    "org": "Muzeum Miejskie „Sztygarka” w Dąbrowie Górniczej",
+    "url": "https://muzeum-dabrowa.pl/dla-zwiedzajacych/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Planetarium w Chorzowie – seans dla rodziny za 50 zł",
+    "miasto": "Chorzów",
+    "org": "Planetarium – Śląski Park Nauki",
+    "url": "https://www.planetarium.edu.pl/index/cennik.html",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Dom Pamięci w Gliwicach – 20 zł, rodzina 30 zł",
+    "miasto": "Gliwice",
+    "org": "Muzeum w Gliwicach",
+    "url": "https://muzeum.gliwice.pl/pl/informacje-praktyczne/dom-pamieci-zydow-gornoslaskich",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pink Bowling Ruda Śląska – godzina na placu zabaw za 20 zł",
+    "miasto": "Ruda Śląska",
+    "org": "Pink Bowling Ruda Śląska",
+    "url": "https://pinkbowling.pl/ruda/",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "rozrywka",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Fałatówka w Bielsku-Białej – w niedzielę rodzina 45 zł",
+    "miasto": "Bielsko-Biała",
+    "org": "Muzeum Historyczne w Bielsku-Białej",
+    "url": "https://muzeum.bielsko.pl/pl/godziny_otwarcia",
+    "kw": 45,
+    "pod": "rodzina 2+2",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Stara Fabryka w Bielsku-Białej – w niedzielę rodzina 50 zł",
+    "miasto": "Bielsko-Biała",
+    "org": "Muzeum Historyczne w Bielsku-Białej",
+    "url": "https://muzeum.bielsko.pl/pl/godziny_otwarcia",
+    "kw": 50,
+    "pod": "rodzina 2+2",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pływalnia Akwarium w Rybniku – 11 zł",
+    "miasto": "Rybnik",
+    "org": "MOSiR Rybnik",
+    "url": "https://mosir.rybnik.pl/obiekty/kompleks-akwarium-plywalnia/cennik",
+    "kw": 11,
+    "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Górnośląskie w Bytomiu – 10 zł, rodzina 20 zł",
+    "miasto": "Bytom",
+    "org": "Muzeum Górnośląskie w Bytomiu",
+    "url": "https://muzeum.bytom.pl/?page_id=705",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 20 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Historii Katowic – 15 zł, rodzina 25 zł",
+    "miasto": "Katowice",
+    "org": "Muzeum Historii Katowic",
+    "url": "https://mhk.katowice.pl/muzeum/budynek-glowny/godziny-otwarcia-cennik-adresy/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 25 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum na Nikiszowcu w Katowicach – 15 zł",
+    "miasto": "Katowice",
+    "org": "Muzeum Historii Katowic",
+    "url": "https://mhk.katowice.pl/muzeum/dzial-etnologii-miasta/godziny-otwarcia-cennik-adresy/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pływalnia w Rybniku – w sobotę o 15:00 wejście za 1 zł",
+    "miasto": "Rybnik",
+    "org": "MOSiR Rybnik",
+    "url": "https://mosir.rybnik.pl/obiekty/kompleks-akwarium-plywalnia/cennik",
+    "kw": 1,
+    "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Lodowisko w Bielsku-Białej – w weekend 17 zł",
+    "miasto": "Bielsko-Biała",
+    "org": "BBOSiR Bielsko-Biała",
+    "url": "https://bbosir.bielsko.pl/storage/sport-facilities/November2026/Bn2y3pqIivduo0OqImPa.pdf",
+    "kw": 17,
+    "pod": "za osobę",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
     "zrd": "2026-12-24"
@@ -24241,17 +25529,6 @@
     "zrd": "2026-12-16"
    },
    {
-    "t": "Lodowisko w Koninie – do sylwestra za darmo",
-    "miasto": "Konin",
-    "org": "MOSiR Konin",
-    "url": "https://www.turystyka.konin.pl/warto-zobaczyc/lodowisko-w-koninie",
-    "kw": 0,
-    "pod": "wstęp wolny",
-    "kat": "lodowisko",
-    "rodzaj": "darmo",
-    "zrd": "2026-12-24"
-   },
-   {
     "t": "Muzeum w Gnieźnie – w niedzielę za darmo",
     "miasto": "Gniezno",
     "org": "Muzeum Początków Państwa Polskiego w Gnieźnie",
@@ -24260,6 +25537,127 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Konin: wystawa w Oskardzie za darmo",
+    "miasto": "Konin",
+    "org": "Centrum Kultury i Sztuki w Koninie",
+    "url": "https://www.ckis.konin.pl/48-przegladu-tworczosci-plastycznej-o-zlota-sztaluge/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Staszica w Pile – za darmo",
+    "miasto": "Piła",
+    "org": "Muzeum Stanisława Staszica w Pile",
+    "url": "https://muzeumstaszica.pl/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-25"
+   },
+   {
+    "t": "Muzeum Armii Poznań – bilet 10 zł",
+    "miasto": "Poznań",
+    "org": "Wielkopolskie Muzeum Niepodległości",
+    "url": "https://www.wmn.poznan.pl/ceny-biletow/",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 32 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Lesznie – 12 zł, rodzina 28 zł",
+    "miasto": "Leszno",
+    "org": "Muzeum Okręgowe w Lesznie",
+    "url": "https://muzeum.leszno.pl/zaplanuj-wizyte",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 28 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Powstania Wielkopolskiego – bilet 15 zł",
+    "miasto": "Poznań",
+    "org": "Wielkopolskie Muzeum Niepodległości",
+    "url": "https://www.wmn.poznan.pl/ceny-biletow/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Uzbrojenia w Poznaniu – bilet 15 zł",
+    "miasto": "Poznań",
+    "org": "Wielkopolskie Muzeum Niepodległości",
+    "url": "https://www.wmn.poznan.pl/ceny-biletow/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Archeologiczne w Poznaniu – rodzina 50 zł",
+    "miasto": "Poznań",
+    "org": "Muzeum Archeologiczne w Poznaniu",
+    "url": "https://nowa.muzarp.poznan.pl/pl/bilety",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Narodowe w Poznaniu – 20 zł, młodzi 1 zł",
+    "miasto": "Poznań",
+    "org": "Muzeum Narodowe w Poznaniu",
+    "url": "https://mnp.art.pl/profile/wizyta-galeria-malarstwa-i-rzezby",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pływalnia we Wrześni – 20 zł za godzinę",
+    "miasto": "Września",
+    "org": "Pływalnia we Wrześni",
+    "url": "https://plywalnia.wrzesnia.pl/cennik",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Miasta Ostrowa – 6 zł, rodzina 20 zł",
+    "miasto": "Ostrów Wielkopolski",
+    "org": "Muzeum Miasta Ostrowa Wielkopolskiego",
+    "url": "https://www.mmow.pl/ceny-biletow/",
+    "kw": 6,
+    "pod": "za osobę · rodzina 2+2: 20 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Konin: zdjęcia gór w Wieży Ciśnień za 10 zł",
+    "miasto": "Konin",
+    "org": "Centrum Kultury i Sztuki w Koninie",
+    "url": "https://www.ckis.konin.pl/wystawa-tadeusza-topolskiego-nie-tylko-orla/",
+    "kw": 10,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
     "zrd": "2026-12-24"
    }
   ],
@@ -24276,8 +25674,8 @@
     "zrd": "2026-12-16"
    },
    {
-    "t": "Muzeum Historii Szczecina – w sobotę za darmo",
-    "miasto": "Szczecin",
+    "t": "Muzeum kolejek w Gryficach – w niedzielę za darmo",
+    "miasto": "Gryfice",
     "org": "Muzeum Narodowe w Szczecinie",
     "url": "https://muzeum.szczecin.pl/bilety-godziny-otwarcia.html",
     "kw": 0,
@@ -24287,29 +25685,40 @@
     "zrd": "2026-12-24"
    },
    {
-    "t": "Centrum Dialogu Przełomy w Szczecinie – w sobotę za darmo",
+    "t": "Tarasy zamku w Szczecinie – spacer za darmo",
     "miasto": "Szczecin",
-    "org": "Muzeum Narodowe w Szczecinie",
-    "url": "https://muzeum.szczecin.pl/bilety-godziny-otwarcia.html",
+    "org": "Zamek Książąt Pomorskich w Szczecinie",
+    "url": "https://zamek.szczecin.pl/zwiedzanie-indywidualne/",
     "kw": 0,
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Taras widokowy Morskiego Centrum Nauki w Szczecinie – 10 zł",
+    "miasto": "Szczecin",
+    "org": "Morskie Centrum Nauki w Szczecinie",
+    "url": "https://centrumnauki.eu/cennik-mcn/",
+    "kw": 10,
+    "pod": "za osobę",
+    "kat": "zoo",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum kolejek w Gryficach – 12 zł, rodzina 24 zł",
+    "miasto": "Gryfice",
+    "org": "Muzeum Narodowe w Szczecinie",
+    "url": "https://muzeum.szczecin.pl/bilety-godziny-otwarcia.html",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 24 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
     "zrd": "2026-12-24"
    }
   ],
   "dolnoslaskie": [
-   {
-    "t": "Jarmark Bożonarodzeniowy na Rynku we Wrocławiu – wstęp wolny",
-    "miasto": "Wrocław",
-    "org": "Miasto Wrocław (wroclaw.pl)",
-    "url": "https://www.wroclaw.pl/go/wydarzenia/eventy/1417327-jarmark-bozonarodzeniowy-2026",
-    "kw": 0,
-    "pod": "wstęp wolny",
-    "kat": "wydarzenie",
-    "rodzaj": "darmo",
-    "zrd": "2026-12-24"
-   },
    {
     "t": "Arsenał Miejski we Wrocławiu – wystawy stałe za darmo",
     "miasto": "Wrocław",
@@ -24330,6 +25739,116 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pałac Królewski we Wrocławiu – wystawy stałe za darmo",
+    "miasto": "Wrocław",
+    "org": "Muzeum Miejskie Wrocławia",
+    "url": "https://muzeum.miejskie.wroclaw.pl/exhibition/godziny-otwarcia-muzeum-w-okresie-swiateczno-noworocznym/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Stary Ratusz we Wrocławiu – wystawy stałe za darmo",
+    "miasto": "Wrocław",
+    "org": "Muzeum Miejskie Wrocławia",
+    "url": "https://muzeum.miejskie.wroclaw.pl/exhibition/godziny-otwarcia-muzeum-w-okresie-swiateczno-noworocznym/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Kłodzko: muzeum w sobotę za darmo",
+    "miasto": "Kłodzko",
+    "org": "Muzeum Ziemi Kłodzkiej",
+    "url": "https://www.muzeum.klodzko.pl/n/cennik/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Etnograficzne we Wrocławiu – w sobotę za darmo",
+    "miasto": "Wrocław",
+    "org": "Muzeum Narodowe we Wrocławiu",
+    "url": "https://pawilonczterechkopul.pl/oddzialy/muzeum-etnograficzne/informacje-praktyczne/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Narodowe we Wrocławiu – w sobotę za darmo",
+    "miasto": "Wrocław",
+    "org": "Muzeum Narodowe we Wrocławiu",
+    "url": "https://pawilonczterechkopul.pl/oddzialy/muzeum-narodowe/informacje-praktyczne/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w zamku w Głogowie – 15 zł, rodzina 35 zł",
+    "miasto": "Głogów",
+    "org": "Muzeum Archeologiczno-Historyczne w Głogowie",
+    "url": "https://www.muzeum.glogow.pl/p,91,godziny-pracy-i-cennik",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 35 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Lodowisko Termy Cieplickie przy Kilińskiego",
+    "miasto": "Jelenia Góra",
+    "org": "Termy Cieplickie (spółka miejska)",
+    "url": "https://termycieplickie.pl/kilinski-ice-rink-prices-list",
+    "kw": 18,
+    "pod": "za osobę",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Bolesławiec: Muzeum Ceramiki – bilet 20 zł",
+    "miasto": "Bolesławiec",
+    "org": "Muzeum Ceramiki w Bolesławcu",
+    "url": "https://muzeum.boleslawiec.pl/godziny-otwarcia-muzeum/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Karkonoskie w Jeleniej Górze – 20 zł",
+    "miasto": "Jelenia Góra",
+    "org": "Muzeum Karkonoskie w Jeleniej Górze",
+    "url": "https://muzeumkarkonoskie.pl/dla-zwiedzajacych/",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Kłodzko: podziemna trasa – rodzina 49 zł",
+    "miasto": "Kłodzko",
+    "org": "Podziemna Trasa Turystyczna w Kłodzku",
+    "url": "https://www.podziemia.klodzko.pl/godziny-otwarcia-i-ceny.html",
+    "kw": 49,
+    "pod": "rodzina 2+2",
+    "kat": "rozrywka",
+    "rodzaj": "niedroga",
     "zrd": "2026-12-24"
    }
   ],
@@ -24357,12 +25876,133 @@
     "zrd": "2026-12-24"
    },
    {
-    "t": "Skansen w Kłóbce – spacer po świętach za 10 zł",
-    "miasto": "Kłóbka",
+    "t": "Muzeum Noakowskiego w Nieszawie – 10 zł",
+    "miasto": "Nieszawa",
     "org": "Muzeum Ziemi Kujawskiej i Dobrzyńskiej",
     "url": "https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wizyte/bilety-do-muzeow",
     "kw": 10,
     "pod": "za osobę · rodzina 2+2: 34 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Dom Kasprowicza w Inowrocławiu – 4 zł, rodzina 6 zł",
+    "miasto": "Inowrocław",
+    "org": "Muzeum im. Jana Kasprowicza w Inowrocławiu",
+    "url": "https://www.muzeum-inowroclaw.pl/o-muzeum",
+    "kw": 4,
+    "pod": "za osobę · rodzina 2+2: 6 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Inowrocławiu – wystawy stałe za 10 zł",
+    "miasto": "Inowrocław",
+    "org": "Muzeum im. Jana Kasprowicza w Inowrocławiu",
+    "url": "https://www.muzeum-inowroclaw.pl/o-muzeum",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Lodowisko Fordon w Bydgoszczy – 12 zł, rodzina 40 zł",
+    "miasto": "Bydgoszcz",
+    "org": "Bydgoskie Centrum Sportu",
+    "url": "https://lodowiskofordon.pl/",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 40 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Handlu Wiślanego w Grudziądzu – 12 zł",
+    "miasto": "Grudziądz",
+    "org": "Muzeum w Grudziądzu",
+    "url": "https://muzeum.grudziadz.pl/strona-3038-cennik_muzeum_handlu_wislanego.html",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 48 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Grudziądzu – jeden budynek za 12 zł",
+    "miasto": "Grudziądz",
+    "org": "Muzeum w Grudziądzu",
+    "url": "https://muzeum.grudziadz.pl/strona-3029-cennik.html",
+    "kw": 12,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w żnińskim Magistracie – bilet 12 zł",
+    "miasto": "Żnin",
+    "org": "Muzeum Ziemi Pałuckiej w Żninie",
+    "url": "https://mzp.gminaznin.pl/godziny-otwarcia-magistrat/",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 44 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Bydgoszczy – bilet 17 zł, rodzina 50 zł",
+    "miasto": "Bydgoszcz",
+    "org": "Muzeum Okręgowe w Bydgoszczy",
+    "url": "https://muzeum.bydgoszcz.pl/dla-zwiedzajacych/zaplanuj-wizyte/godziny-otwarcia-i-ceny-biletow/",
+    "kw": 17,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Wenecja: muzeum kolejki i ruiny zamku – 20 zł",
+    "miasto": "Wenecja",
+    "org": "Muzeum Kolei Wąskotorowej w Wenecji",
+    "url": "https://mzp.gminaznin.pl/godziny-otwarcia-wenecja/",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Nakle nad Notecią – bilet 8 zł",
+    "miasto": "Nakło nad Notecią",
+    "org": "Muzeum Ziemi Krajeńskiej",
+    "url": "https://muzeum.naklo.pl/strona/1007-godziny-otwarcia",
+    "kw": 8,
+    "pod": "za osobę · rodzina 2+2: 26 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Rypinie – bilet 10 zł",
+    "miasto": "Rypin",
+    "org": "Muzeum Ziemi Dobrzyńskiej w Rypinie",
+    "url": "https://muzeum.rypin.eu/strona-563-godziny_otwarcia_cennik.html",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Młyn Wiedzy: wystawa Ścieżki dorastania za 20 zł",
+    "miasto": "Toruń",
+    "org": "Centrum Nowoczesności Młyn Wiedzy",
+    "url": "https://mlynwiedzy.org.pl/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "zoo",
     "rodzaj": "niedroga",
     "zrd": "2026-12-24"
@@ -24401,6 +26041,182 @@
     "kat": "muzeum",
     "rodzaj": "darmo",
     "zrd": "2026-12-24"
+   },
+   {
+    "t": "Tomaszów Mazowiecki: muzeum we wtorek za darmo",
+    "miasto": "Tomaszów Mazowiecki",
+    "org": "Muzeum w Tomaszowie Mazowieckim",
+    "url": "https://www.muzeumtomaszow.pl/dla-zwiedzajacych/godziny-otwarcia",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zduńska Wola: muzeum we wtorek za darmo",
+    "miasto": "Zduńska Wola",
+    "org": "Muzeum Historii Miasta Zduńska Wola",
+    "url": "https://muzeumzdunskawola.pl/zaplanuj-wizyte/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zamek w Łęczycy: w środę za darmo",
+    "miasto": "Łęczyca",
+    "org": "Muzeum w Łęczycy",
+    "url": "https://www.muzeumleczyca.pl/godziny-otwarcia-muzeum/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Palmiarnia w Łodzi – 16 zł, rodzina 40 zł",
+    "miasto": "Łódź",
+    "org": "Ogród Botaniczny w Łodzi",
+    "url": "https://www.botaniczny.lodz.pl/palmiarnia/cennik/",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 40 zł",
+    "kat": "zoo",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Łowicz: spacer po małym skansenie za 8 zł",
+    "miasto": "Łowicz",
+    "org": "Muzeum w Łowiczu",
+    "url": "http://muzeumlowicz.pl/cennik/",
+    "kw": 8,
+    "pod": "za osobę",
+    "kat": "zoo",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Sala zabaw Figloraj w Ksawerowie – 10 zł za godzinę",
+    "miasto": "Ksawerów",
+    "org": "AIR JUMP Ksawerów",
+    "url": "https://airjump.pl/park-trampolin-ksawerow/oferta/sala-zabaw-figloraj/",
+    "kw": 10,
+    "pod": "za osobę",
+    "kat": "rozrywka",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum na Radogoszczu w Łodzi – bilet za 12 zł",
+    "miasto": "Łódź",
+    "org": "Muzeum Tradycji Niepodległościowych w Łodzi",
+    "url": "https://muzeumtradycji.pl/oddzial-martylologi-radogoszcz/",
+    "kw": 12,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Tomaszów Mazowiecki: muzeum w pałacu – 12 zł",
+    "miasto": "Tomaszów Mazowiecki",
+    "org": "Muzeum w Tomaszowie Mazowieckim",
+    "url": "https://www.muzeumtomaszow.pl/dla-zwiedzajacych/godziny-otwarcia",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 38 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Włókiennictwa w Łodzi – wystawa czasowa za 15 zł",
+    "miasto": "Łódź",
+    "org": "Centralne Muzeum Włókiennictwa",
+    "url": "https://cmwl.pl/public/informacje/godziny-otwarcia",
+    "kw": 15,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Kryte lodowisko w Piotrkowie – 16 zł, rodzina 52 zł",
+    "miasto": "Piotrków Trybunalski",
+    "org": "OSiR Piotrków Trybunalski",
+    "url": "https://www.piotrkow.pl/nasze-miasto-t70/aktualnosci-a75/w-weekend-otwarcie-miejskiego-lodowiska-przy-ul.-zwirki-niespodzianki-i-wejscie-za-zlotowke-r4776",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 52 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Łowicz: pływalnia w weekend 13–15 za 18 zł",
+    "miasto": "Łowicz",
+    "org": "OSiR Łowicz",
+    "url": "https://www.osir.lowicz.pl/2026/Cennik/p%C5%82ywalnia.pdf",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Basen Aquara w Radomsku – 20 zł, rodzina 60 zł",
+    "miasto": "Radomsko",
+    "org": "MOSiR Radomsko",
+    "url": "https://www.mosir-radomsko.pl/cennik",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Basen w Bełchatowie – 19 zł za 45 minut",
+    "miasto": "Bełchatów",
+    "org": "Powiatowe Centrum Sportu w Bełchatowie",
+    "url": "https://www.pcs-belchatow.pl/cennik/",
+    "kw": 19,
+    "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Zgierzu – rodzina 36 zł",
+    "miasto": "Zgierz",
+    "org": "Muzeum Miasta Zgierza",
+    "url": "https://muzeum.zgierz.pl/dzialalnosc/zwiedzanie/",
+    "kw": 16,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zduńska Wola: muzeum – 15 zł, dzieci 4 zł",
+    "miasto": "Zduńska Wola",
+    "org": "Muzeum Historii Miasta Zduńska Wola",
+    "url": "https://muzeumzdunskawola.pl/zaplanuj-wizyte/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 38 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Sportu w Łodzi – bilet za 8 zł",
+    "miasto": "Łódź",
+    "org": "Muzeum Miasta Łodzi",
+    "url": "https://muzeum-lodz.pl/en/museum-of-sports-and-tourism-plan-your-visit/",
+    "kw": 8,
+    "pod": "za osobę · rodzina 2+2: 26 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
    }
   ],
   "lubelskie": [
@@ -24435,6 +26251,160 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Lublin: ponad sto dzieł na wystawie w CSK za darmo",
+    "miasto": "Lublin",
+    "org": "Centrum Spotkania Kultur w Lublinie",
+    "url": "https://csklublin.pl/wystawy/jubileuszowy-30-miedzynarodowy-wschodni-salon-sztuki/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Łukowie: w niedzielę za darmo",
+    "miasto": "Łuków",
+    "org": "Muzeum Ziemi Łukowskiej",
+    "url": "https://muzeum.lukow.pl/dla-zwiedzajacych/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pałac Czartoryskich w Puławach: w poniedziałek za darmo",
+    "miasto": "Puławy",
+    "org": "Muzeum Czartoryskich w Puławach",
+    "url": "https://muzeumczartoryskich.pulawy.pl/cennik/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Biłgoraju: we wtorek za darmo",
+    "miasto": "Biłgoraj",
+    "org": "Muzeum Ziemi Biłgorajskiej",
+    "url": "https://muzeumbilgoraj.pl/o-muzeum/zwiedzanie/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Romanów: dwór Kraszewskiego we wtorek za darmo",
+    "miasto": "Romanów",
+    "org": "Muzeum Józefa Ignacego Kraszewskiego",
+    "url": "http://www.muzeumkraszewskiego.pl/informacje-ogolne",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Kazimierz Dolny: muzeum w środę za darmo",
+    "miasto": "Kazimierz Dolny",
+    "org": "Muzeum Nadwiślańskie w Kazimierzu Dolnym",
+    "url": "https://mnkd.pl/visit/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Biłgoraju – bilet 10 zł",
+    "miasto": "Biłgoraj",
+    "org": "Muzeum Ziemi Biłgorajskiej",
+    "url": "https://muzeumbilgoraj.pl/o-muzeum/zwiedzanie/",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Romanów: dwór Kraszewskiego – bilet 13 zł",
+    "miasto": "Romanów",
+    "org": "Muzeum Józefa Ignacego Kraszewskiego",
+    "url": "http://www.muzeumkraszewskiego.pl/informacje-ogolne",
+    "kw": 13,
+    "pod": "za osobę · rodzina 2+2: 46 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Puławy: lodowisko miejskie – 15 zł",
+    "miasto": "Puławy",
+    "org": "MOSiR Puławy",
+    "url": "https://mosir.pulawy.pl/pl/aktualnosci/lodowisko-miejskie---rozpoczecie-sezonu-20262027.html",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Kazimierz Dolny: Kamienica Celejowska – 17 zł",
+    "miasto": "Kazimierz Dolny",
+    "org": "Muzeum Nadwiślańskie w Kazimierzu Dolnym",
+    "url": "https://mnkd.pl/visit/",
+    "kw": 17,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Chełmie – 20 zł za jeden budynek",
+    "miasto": "Chełm",
+    "org": "Muzeum Ziemi Chełmskiej",
+    "url": "https://mzch.pl/dla-zwiedzajacych/",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Tomaszów Lubelski: kryta pływalnia – 20 zł",
+    "miasto": "Tomaszów Lubelski",
+    "org": "Kryta Pływalnia w Tomaszowie Lubelskim",
+    "url": "https://umtomaszowlubelski.bip.lubelskie.pl/upload/pliki/zarz_013_2026_zal.pdf",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Łukowie – bilet 10 zł",
+    "miasto": "Łuków",
+    "org": "Muzeum Ziemi Łukowskiej",
+    "url": "https://muzeum.lukow.pl/dla-zwiedzajacych/",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zamość: muzeum fortyfikacji – bilet 14 zł",
+    "miasto": "Zamość",
+    "org": "Muzeum Fortyfikacji i Broni Arsenał",
+    "url": "https://zci.zamosc.pl/page/821/pawilon-pod-kurtyna-obiekt-muzeum-fortyfikacji.html",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 46 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
     "zrd": "2026-12-24"
    }
   ],
@@ -24471,6 +26441,303 @@
     "kat": "muzeum",
     "rodzaj": "darmo",
     "zrd": "2026-12-24"
+   },
+   {
+    "t": "Arsenał Muzeum Narodowego – 18 zł, rodzina 36 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Narodowe w Krakowie",
+    "url": "https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Dom Jana Matejki – 18 zł, rodzina 36 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Narodowe w Krakowie",
+    "url": "https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Dom Józefa Mehoffera – 18 zł, rodzina 36 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Narodowe w Krakowie",
+    "url": "https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Kamienica Szołayskich – 18 zł, rodzina 36 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Narodowe w Krakowie",
+    "url": "https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Wyspiańskiego – 18 zł, rodzina 36 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Narodowe w Krakowie",
+    "url": "https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pałac Ciołka – 18 zł, rodzina 36 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Narodowe w Krakowie",
+    "url": "https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Czapskich – 18 zł, rodzina 36 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Narodowe w Krakowie",
+    "url": "https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Willa Atma w Zakopanem – 18 zł, rodzina 36 zł",
+    "miasto": "Zakopane",
+    "org": "Muzeum Narodowe w Krakowie",
+    "url": "https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Galeria Kobierców w Zakopanem – 5 zł, rodzina 14 zł",
+    "miasto": "Zakopane",
+    "org": "Muzeum Tatrzańskie w Zakopanem",
+    "url": "https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/",
+    "kw": 5,
+    "pod": "za osobę · rodzina 2+2: 14 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Dwór w Łopusznej – 10 zł, rodzina 30 zł",
+    "miasto": "Łopuszna",
+    "org": "Muzeum Tatrzańskie w Zakopanem",
+    "url": "https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Grota solna w Nowym Targu – 10 zł, rodzina 32 zł",
+    "miasto": "Nowy Targ",
+    "org": "Miejskie Centrum Sportu i Rekreacji w Nowym Targu",
+    "url": "https://basen.nowytarg.pl/pl/cennik",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 32 zł",
+    "kat": "spa",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zagroda Sołtysów w Jurgowie – 12 zł, rodzina 36 zł",
+    "miasto": "Jurgów",
+    "org": "Muzeum Tatrzańskie w Zakopanem",
+    "url": "https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Etnograficzne w Tarnowie – 12 zł, rodzina 28 zł",
+    "miasto": "Tarnów",
+    "org": "Muzeum Ziemi Tarnowskiej",
+    "url": "https://muzeum.tarnow.pl/index.php/pl/dla-zwiedzajacych/muzeum-etnograficzne",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 28 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Chałupa Sobczaków w Zakopanem – 12 zł, rodzina 36 zł",
+    "miasto": "Zakopane",
+    "org": "Muzeum Tatrzańskie w Zakopanem",
+    "url": "https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Lodowisko w Chrzanowie – 15 zł, rodzina 42 zł",
+    "miasto": "Chrzanów",
+    "org": "Zarząd Obiektów Powiatowych w Chrzanowie",
+    "url": "https://zop-chrzanow.org/lodowisko/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 42 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zagroda Korkoszów w Czarnej Górze – 15 zł, rodzina 44 zł",
+    "miasto": "Czarna Góra",
+    "org": "Muzeum Tatrzańskie w Zakopanem",
+    "url": "https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 44 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Bochni – bilet 20 zł",
+    "miasto": "Bochnia",
+    "org": "Muzeum im. prof. Stanisława Fischera w Bochni",
+    "url": "https://muzeumbochnia.pl/regulamin-zwiedzania/",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Wystawa „Kuchnia od kuchni” – 20 zł, rodzina 55 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Inżynierii i Techniki w Krakowie",
+    "url": "https://www.mit.krakow.pl/godziny-otwarcia-ceny-biletow-i-znizki/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 55 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Lodowisko w Tarnowie – 45 minut za 20 zł",
+    "miasto": "Tarnów",
+    "org": "Tarnowski Ośrodek Sportu i Rekreacji",
+    "url": "https://www.tosir.com.pl/cenniki-obiektow/cennik-lodowisko-zadaszone/",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Galeria Hasiora w Zakopanem – 20 zł, rodzina 60 zł",
+    "miasto": "Zakopane",
+    "org": "Muzeum Tatrzańskie w Zakopanem",
+    "url": "https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Palace w Zakopanem – 20 zł, rodzina 60 zł",
+    "miasto": "Zakopane",
+    "org": "Muzeum Tatrzańskie w Zakopanem",
+    "url": "https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Apteka pod Orłem – rodzina 44 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Krakowa",
+    "url": "https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow",
+    "kw": 44,
+    "pod": "rodzina 2+2",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Podgórza – rodzina 44 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Krakowa",
+    "url": "https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow",
+    "kw": 44,
+    "pod": "rodzina 2+2",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Schrony w Nowej Hucie – rodzina 44 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Krakowa",
+    "url": "https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow",
+    "kw": 44,
+    "pod": "rodzina 2+2",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Ulica Pomorska – rodzina 44 zł",
+    "miasto": "Kraków",
+    "org": "Muzeum Krakowa",
+    "url": "https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow",
+    "kw": 44,
+    "pod": "rodzina 2+2",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Makuszyńskiego – 15 zł, rodzina 44 zł",
+    "miasto": "Zakopane",
+    "org": "Muzeum Tatrzańskie w Zakopanem",
+    "url": "https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 44 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Skansen w Szymbarku – bilet 16 zł",
+    "miasto": "Szymbark",
+    "org": "Skansen Wsi Pogórzańskiej w Szymbarku",
+    "url": "https://www.muzeum.gorlice.pl/dla-zwiedzajcych/bilety-wstepu",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 52 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
    }
   ],
   "swietokrzyskie": [
@@ -24506,10 +26773,287 @@
     "kat": "muzeum",
     "rodzaj": "darmo",
     "zrd": "2026-12-24"
+   },
+   {
+    "t": "Końskie: lodowisko przy Orliku za darmo",
+    "miasto": "Końskie",
+    "org": "Miasto i Gmina Końskie",
+    "url": "https://umkonskie.pl/zapraszamy-na-lodowisko-w-konskich/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "lodowisko",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Michniów: Mauzoleum Wsi Polskich – wstęp wolny",
+    "miasto": "Michniów",
+    "org": "Muzeum Wsi Kieleckiej",
+    "url": "https://mwk.com.pl/zwiedzanie/godziny-otwarcia/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Skansen w Tokarni: w poniedziałek za darmo",
+    "miasto": "Tokarnia",
+    "org": "Muzeum Wsi Kieleckiej",
+    "url": "https://mwk.com.pl/zwiedzanie/godziny-otwarcia/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Bodzentyn: Zagroda Czernikiewiczów we wtorek za darmo",
+    "miasto": "Bodzentyn",
+    "org": "Muzeum Wsi Kieleckiej",
+    "url": "https://mwk.com.pl/zwiedzanie/godziny-otwarcia/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Busko-Zdrój: lodowisko przy tężni – 12 zł",
+    "miasto": "Busko-Zdrój",
+    "org": "Miasto Busko-Zdrój",
+    "url": "https://www.busko.pl/baza-dla-dzieci/21271-buskie-lodowiska-zapraszaja.html",
+    "kw": 12,
+    "pod": "za osobę · rodzina 2+2: 40 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Bilard w hali KSZO w Ostrowcu – w weekend godzina za 12 zł",
+    "miasto": "Ostrowiec Świętokrzyski",
+    "org": "MOSiR Ostrowiec Świętokrzyski",
+    "url": "https://mosir.ostrowiec.pl/kalendarz/zajecia",
+    "kw": 12,
+    "pod": "za osobę",
+    "kat": "rozrywka",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Siłownia przy pływalni w Ostrowcu – 12 zł bez limitu czasu",
+    "miasto": "Ostrowiec Świętokrzyski",
+    "org": "MOSiR Ostrowiec Świętokrzyski",
+    "url": "https://mosir.ostrowiec.pl/cennik/rehabilitacja-i-odnowa-biologiczna",
+    "kw": 12,
+    "pod": "za osobę",
+    "kat": "rozrywka",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Busko-Zdrój: pływalnia z torem przeszkód – 14 zł",
+    "miasto": "Busko-Zdrój",
+    "org": "BOSiR Busko-Zdrój",
+    "url": "https://www.bosir.busko.pl/obiekty/plywalnia-miejska/",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pałac Biskupów w Kielcach – zabytkowe wnętrza za 20 zł",
+    "miasto": "Kielce",
+    "org": "Muzeum Narodowe w Kielcach",
+    "url": "https://mnki.pl/dawny-palac-biskupow-krakowskich/cennik-odp",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Starachowice: Muzeum Przyrody i Techniki – 20 zł",
+    "miasto": "Starachowice",
+    "org": "Muzeum Przyrody i Techniki w Starachowicach",
+    "url": "https://ekomuzeum.pl/",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum w Wiślicy – 20 zł, z przewodnikiem w cenie",
+    "miasto": "Wiślica",
+    "org": "Muzeum Narodowe w Kielcach",
+    "url": "https://mnki.pl/pl/muzeum-archeologiczne-w-wislicy/cennik-oma",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pałacyk Sienkiewicza w Oblęgorku – w sobotę 10 zł",
+    "miasto": "Kielce",
+    "org": "Muzeum Narodowe w Kielcach",
+    "url": "https://mnki.pl/pl/palacyk-henryka-sienkiewicza-w-oblegorku/cennik-ops",
+    "kw": 10,
+    "pod": "za osobę",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pływalnia w Staszowie – 14 zł za 70 minut",
+    "miasto": "Staszów",
+    "org": "Powiatowe Centrum Sportowe w Staszowie",
+    "url": "https://pcs-staszow.pl/cennik/",
+    "kw": 14,
+    "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   }
+  ],
+  "warminsko-mazurskie": [
+   {
+    "t": "Muzeum Mazurskie w Szczytnie – w niedzielę za darmo",
+    "miasto": "Szczytno",
+    "org": "Muzeum Warmii i Mazur",
+    "url": "https://szczytno.muzeum.olsztyn.pl/1108,Ceny-biletow-w-Muzeum-Mazurskim-w-Szczytnie.html",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Elbląg – Lodowisko Helena – ślizgawka 15 zł",
+    "miasto": "Elbląg",
+    "org": "Miejski Ośrodek Sportu i Rekreacji w Elblągu",
+    "url": "https://mosir.elblag.eu/obiekt-sportowy/lodowisko/cennik/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 52 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Działdowo: lodowisko – 15 zł, dzieci 10 zł",
+    "miasto": "Działdowo",
+    "org": "MOSiR Działdowo",
+    "url": "https://mosirdzialdowo.pl/cennik/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Galeria EL w Elblągu – bilet rodzinny 25 zł",
+    "miasto": "Elbląg",
+    "org": "Centrum Sztuki Galeria EL",
+    "url": "https://galeria-el.pl/cennik/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 25 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Ostróda: lodowisko przy ul. 3 Maja – 15 zł",
+    "miasto": "Ostróda",
+    "org": "Ostródzkie Centrum Sportu i Rekreacji",
+    "url": "https://ocsir.pl/sport-objects/lodowisko/",
+    "kw": 15,
+    "pod": "za osobę · rodzina 2+2: 54 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Frombork: planetarium Kopernika – seans 16 zł",
+    "miasto": "Frombork",
+    "org": "Muzeum Mikołaja Kopernika we Fromborku",
+    "url": "https://muzeumkopernika.pl/",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 56 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Frombork: dawny szpital św. Ducha – 16 zł",
+    "miasto": "Frombork",
+    "org": "Muzeum Mikołaja Kopernika we Fromborku",
+    "url": "https://muzeumkopernika.pl/",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 56 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Zamek w Kętrzynie – muzeum za 17 zł",
+    "miasto": "Kętrzyn",
+    "org": "Muzeum im. Wojciecha Kętrzyńskiego",
+    "url": "https://www.muzeum.ketrzyn.pl/zwiedzanie/",
+    "kw": 17,
+    "pod": "za osobę · rodzina 2+2: 58 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Giżycko: kryte lodowisko – 18 zł za godzinę",
+    "miasto": "Giżycko",
+    "org": "Mazurskie Centrum Sportów Lodowych",
+    "url": "https://lodowiskogizycko.pl/cennik",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Działdowo: interaktywne muzeum krzyżackie – 10 zł",
+    "miasto": "Działdowo",
+    "org": "Muzeum Pogranicza w Działdowie",
+    "url": "https://muzeum.dzialdowo.pl/?page_id=373",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Podziemia biblioteki w Elblągu – 16 zł, rodzina 36 zł",
+    "miasto": "Elbląg",
+    "org": "Biblioteka Elbląska",
+    "url": "https://bibliotekaelblaska.pl/elkamera-dostepna-dla-zwiedzajacych-zapraszamy-do-odkrywania-podziemi-biblioteki/",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
+   },
+   {
+    "t": "Muzeum Mazurskie w Szczytnie – 18 zł, rodzina 50 zł",
+    "miasto": "Szczytno",
+    "org": "Muzeum Warmii i Mazur",
+    "url": "https://szczytno.muzeum.olsztyn.pl/1108,Ceny-biletow-w-Muzeum-Mazurskim-w-Szczytnie.html",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-24"
    }
   ]
  },
- "aktualizacja": "2026-12-24",
+ "aktualizacja": "2026-12-25",
  "miasta": {
   "dolnoslaskie": {
    "m": [
@@ -24771,7 +27315,9 @@
     "Ciechanowiec",
     "Sokółka",
     "Siemiatycze",
-    "Wysokie Mazowieckie"
+    "Wysokie Mazowieckie",
+    "Grajewo",
+    "Kolno"
    ],
    "g": [
     "Wasilków",

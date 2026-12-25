@@ -27575,82 +27575,6 @@
   {
    "dla": "wszyscy",
    "sek": 2,
-   "id": "pila-muzeum-staszica-bezplatnie-tydzien",
-   "woj": "wielkopolskie",
-   "wojN": "wielkopolskie",
-   "miasto": "Piła",
-   "t": "Muzeum Staszica w Pile – za darmo od pon. do pt.",
-   "org": "Muzeum Stanisława Staszica w Pile",
-   "url": "https://muzeumstaszica.pl/",
-   "kat": "muzeum",
-   "rodzaj": "darmo",
-   "dni": [
-    {
-     "d": "2026-12-28",
-     "od": "9:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2026-12-29",
-     "od": "9:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2026-12-30",
-     "od": "9:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-04",
-     "od": "9:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-07",
-     "od": "9:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-08",
-     "od": "9:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-11",
-     "od": "9:00",
-     "do": "16:00"
-    },
-    {
-     "d": "2027-01-12",
-     "od": "9:00",
-     "do": "16:00"
-    }
-   ],
-   "kw": 0,
-   "pod": "wstęp wolny",
-   "osz": null,
-   "za": "osoba",
-   "co": 0,
-   "cr": null,
-   "podstawa": "strona muzeum: wstęp wolny przez cały tydzień",
-   "war": "Muzeum jest przy ul. Browarnej 18. Wstęp wolny.",
-   "rez": "",
-   "dzieci": false,
-   "opis": "Dom rodzinny Stanisława Staszica i galeria ze sztuką i fotografią.",
-   "zrd": "2026-12-25",
-   "stala": true,
-   "adres": "",
-   "tyg": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ]
-  },
-  {
-   "dla": "wszyscy",
-   "sek": 2,
    "id": "kalisz-muzeum-wtorek-bezplatnie-tydzien",
    "woj": "wielkopolskie",
    "wojN": "wielkopolskie",
@@ -28126,6 +28050,62 @@
    "zrd": "2026-12-22",
    "stala": true,
    "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "pila-muzeum-staszica-bezplatnie-tydzien",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Piła",
+   "t": "Muzeum Staszica w Pile – za darmo od pon. do pt.",
+   "org": "Muzeum Stanisława Staszica w Pile",
+   "url": "https://muzeumstaszica.pl/",
+   "kat": "muzeum",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "9:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "9:00",
+     "do": "16:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona muzeum: wstęp wolny przez cały tydzień",
+   "war": "Muzeum jest przy ul. Browarnej 18. Wstęp wolny.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Dom rodzinny Stanisława Staszica i galeria ze sztuką i fotografią.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
   },
   {
    "dla": "wszyscy",
