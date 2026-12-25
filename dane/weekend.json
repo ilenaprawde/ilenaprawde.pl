@@ -9441,6 +9441,42 @@
   {
    "dla": "znajomi",
    "sek": 0,
+   "zw": 155,
+   "proc": 48,
+   "id": "warszawa-kregielnia-tb-sobota-noc-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Kręgielnia TB: w sobotę po 23:00 tor za 80 zł",
+   "org": "Kręgielnia TB",
+   "url": "https://www.kregielnia-tb.pl/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "23:00",
+     "do": ""
+    }
+   ],
+   "kw": 80,
+   "pod": "za godzinę, tor dla 4 osób zamiast 155 zł",
+   "osz": 75,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik toru za godzinę w sobotę: 17:00–23:00 – 155 zł, od 23:00 – 80 zł; oszczędność liczona dla 4 osób",
+   "war": "Cena za cały tor, buty w cenie. Przed wyjściem zapytaj, do której dany lokal jest otwarty.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Nocne kręgle na Gładkiej, Ochocie, Ursynowie i Gocławiu.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "znajomi",
+   "sek": 0,
    "zw": 45,
    "proc": 44,
    "id": "spincity-warszawa-bilardowy-wtorek",
@@ -10786,6 +10822,75 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "zabki-lodowisko-sezonowe-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Ząbki",
+   "t": "Lodowisko sezonowe w Ząbkach – 10 zł, dzieci 5 zł",
+   "org": "MOSiR Ząbki",
+   "url": "https://mosirzabki.pl/lodowisko-sezonowe-2026-2027-otwarcie-juz-dzis/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "15:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2026-12-28",
+     "od": "15:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "15:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "15:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "15:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "15:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "15:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "15:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę · rodzina 2+2: 30 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 10,
+   "cr": 30,
+   "podstawa": "cennik MOSiR: dorośli 10 zł, młodzież i dzieci z legitymacją 5 zł; rodzina 2+2 = 2 × 10 + 2 × 5 = 30 zł",
+   "war": "Dzieci i młodzież płacą 5 zł po okazaniu legitymacji szkolnej lub studenckiej. Wypożyczenie łyżew 10 zł za godzinę (kaucja 20 zł). Godziny w dni świąteczne sprawdź przed wyjściem.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejskie lodowisko sezonowe, czynne codziennie po południu.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "plock-spichlerz-bilet-swieta",
    "woj": "mazowieckie",
    "wojN": "mazowieckie",
@@ -11885,6 +11990,80 @@
    "zrd": "2026-12-24",
    "stala": false,
    "adres": "ul. Oleska 45, Opole"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 1,
+   "id": "olesno-laguna-swieta",
+   "woj": "opolskie",
+   "wojN": "opolskie",
+   "miasto": "Olesno",
+   "t": "Pływalnia Oleska Laguna – godzina za 19 zł, rodzina 48 zł",
+   "org": "Pływalnia Oleska Laguna (MCSiR Olesno)",
+   "url": "https://www.oleskalaguna.pl/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "06:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-28",
+     "od": "06:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "06:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "06:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "06:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "06:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "06:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "06:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "06:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 19,
+   "pod": "za osobę · rodzina 2+2: 48 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 19,
+   "cr": 48,
+   "podstawa": "cennik: weekend i święta 1 godzina 19 zł (pon.–pt. od 12:00 18 zł, rano 14 zł), ulgowy 11 zł; bilet rodzinny 1,5 h 40 zł za 2 dorosłych i dziecko + 8 zł za kolejne dziecko = 48 zł dla 2+2",
+   "war": "Jacuzzi i zjeżdżalnia w cenie, sauna płatna osobno. Ostatnie wejście o 20:45. W sylwestra 6:00–14:00; 26 grudnia, 1 i 6 stycznia nieczynne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryta pływalnia ze zjeżdżalnią i jacuzzi.",
+   "zrd": "2026-12-25",
+   "stala": false,
+   "adres": ""
   },
   {
    "dla": "wszyscy",
@@ -15027,6 +15206,144 @@
    "bg": true,
    "dop": "",
    "reczna": true
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "siemiatycze-wodne-tarasy-swieta",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Siemiatycze",
+   "t": "Pływalnia Wodne Tarasy w Siemiatyczach – 17 zł do 15:00",
+   "org": "Pływalnia Wodne Tarasy (MOSiR Siemiatycze)",
+   "url": "https://wodnetarasy.pl/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "06:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-28",
+     "od": "06:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "06:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "06:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "06:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "06:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "06:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "06:15",
+     "do": "15:00"
+    }
+   ],
+   "kw": 17,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 17,
+   "cr": 60,
+   "podstawa": "cennik z 15.12.2025: w soboty, niedziele i święta 6:15–15:00 normalny 17 zł, ulgowy 13 zł za godzinę; w dni powszednie 6:15–15:00 16 zł i 12 zł; rodzina 2+2 = 2 × 17 + 2 × 13 = 60 zł (bilet rodzinny dla rodziców z dziećmi do 5 osób 65 zł)",
+   "war": "Cena za godzinę do 15:00; od poniedziałku do piątku 16 zł, ulgowy 12 zł. Po 15:00 drożej (17–19 zł). Godziny w dni świąteczne sprawdź przed wyjściem.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska pływalnia z basenem sportowym i rekreacyjnym.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "zambrow-delfin-basen-swieta",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Zambrów",
+   "t": "Pływalnia Delfin w Zambrowie – godzina za 18 zł do 16:00",
+   "org": "Pływalnia Miejska Delfin w Zambrowie",
+   "url": "https://basendelfin.com.pl/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "08:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2026-12-28",
+     "od": "08:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "08:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "08:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "08:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "08:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "08:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "08:00",
+     "do": "16:00"
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę · rodzina 2+2: 64 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 18,
+   "cr": 64,
+   "podstawa": "cennik z 15.12.2025: w sobotę, niedzielę i święta 8:00–16:00 normalny 18 zł, ulgowy 14 zł za 60 min (pon.–pt. 16 zł i 12 zł); rodzina 2+2 = 2 × 18 + 2 × 14 = 64 zł (ulga dla dzieci i młodzieży szkolnej z legitymacją)",
+   "war": "Bilet na 60 minut, za każde dodatkowe 5 minut dopłata. Od poniedziałku do piątku do 16:00 bilet 16 zł, ulgowy 12 zł. Ulgowy: dzieci i młodzież szkolna z legitymacją. Wodny tor przeszkód do 30 grudnia.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Basen sportowy, rekreacyjny ze zjeżdżalnią i sauny w cenie biletu.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": ""
   },
   {
    "dla": "wszyscy",
@@ -18895,6 +19212,95 @@
   },
   {
    "dla": "wszyscy",
+   "sek": 1,
+   "id": "sandomierz-bialy-orlik-swieta",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Sandomierz",
+   "t": "Lodowisko Biały Orlik w Sandomierzu – 5 zł za 45 minut",
+   "org": "MOSiR Sandomierz",
+   "url": "https://www.mosir.sandomierz.pl/mosir/nasze-obiekty/31-kompleks-rekreacyjny/243-lodowisko-bialy-orlik",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-26",
+     "od": "12:00",
+     "do": "18:00"
+    },
+    {
+     "d": "2026-12-27",
+     "od": "09:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-28",
+     "od": "09:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "09:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "09:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "12:00",
+     "do": "18:00"
+    },
+    {
+     "d": "2027-01-01",
+     "od": "12:00",
+     "do": "18:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "09:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "09:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "09:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "09:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-06",
+     "od": "12:00",
+     "do": "18:00"
+    }
+   ],
+   "kw": 5,
+   "pod": "za osobę · rodzina 2+2: 20 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 5,
+   "cr": 20,
+   "podstawa": "cennik MOSiR: lodowisko 45 min 5 zł (z Sandomierską Kartą Mieszkańca 4,75 zł); rodzina 2+2 = 4 × 5 zł = 20 zł (cennik nie podaje ulgi dla dzieci)",
+   "war": "Wejście na 45 minut. Wypożyczenie łyżew 10 zł za 45 minut. W dni powszednie i 27.12 przerwa techniczna 15:00–16:00, ostatnie wejście godzinę przed zamknięciem.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejskie lodowisko czynne przez całe święta, także w sylwestra i Nowy Rok.",
+   "zrd": "2026-12-25",
+   "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
    "sek": 2,
    "id": "kielce-dialog-kultur-niedziela-swieta",
    "woj": "swietokrzyskie",
@@ -20975,6 +21381,70 @@
    "adres": "",
    "bg": true,
    "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "ketrzyn-lodowisko-swieta",
+   "woj": "warminsko-mazurskie",
+   "wojN": "warmińsko-mazurskie",
+   "miasto": "Kętrzyn",
+   "t": "Lodowisko w Kętrzynie – 10 zł za godzinę, uczniowie 6 zł",
+   "org": "MOSiR Kętrzyn",
+   "url": "https://www.mosir-ketrzyn.pl/index.php/obiekty/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "09:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "09:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "09:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "09:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "09:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę · rodzina 2+2: 32 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 10,
+   "cr": 32,
+   "podstawa": "cennik MOSiR: normalny 10 zł za 60 min, uczeń do 18 lat 6 zł; rodzina 2+2 = 2 × 10 + 2 × 6 = 32 zł",
+   "war": "Wejście na 60 minut. Uczniowie do 18 lat 6 zł. Wypożyczenie łyżew 5 zł za godzinę. Przerwa techniczna: w tygodniu 15:00–16:00, w weekend 14:00–15:00. Godziny w dni świąteczne sprawdź przed wyjściem.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejskie lodowisko w amfiteatrze przy ul. Kajki.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": ""
   },
   {
    "dla": "wszyscy",
@@ -24511,6 +24981,17 @@
     "zrd": "2026-12-24"
    },
    {
+    "t": "Lodowisko sezonowe w Ząbkach – 10 zł, dzieci 5 zł",
+    "miasto": "Ząbki",
+    "org": "MOSiR Ząbki",
+    "url": "https://mosirzabki.pl/lodowisko-sezonowe-2026-2027-otwarcie-juz-dzis/",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-25"
+   },
+   {
     "t": "Spichlerz w Płocku – 12 zł, rodzina 24 zł",
     "miasto": "Płock",
     "org": "Muzeum Mazowieckie w Płocku – Spichlerz",
@@ -24649,17 +25130,6 @@
     "url": "https://mshm.pl/dla-zwiedzajacych/",
     "kw": 20,
     "pod": "za osobę · rodzina 2+2: 35 zł",
-    "kat": "muzeum",
-    "rodzaj": "niedroga",
-    "zrd": "2026-12-24"
-   },
-   {
-    "t": "Pracownia Zachwytów w Łazienkach – rodzina 22 zł",
-    "miasto": "Warszawa",
-    "org": "Muzeum Łazienki Królewskie",
-    "url": "https://www.lazienki-krolewskie.pl/pl/zwiedzanie/cennik",
-    "kw": 10,
-    "pod": "za osobę · rodzina 2+2: 22 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
     "zrd": "2026-12-24"
@@ -25087,6 +25557,17 @@
     "kat": "muzeum",
     "rodzaj": "niedroga",
     "zrd": "2026-12-24"
+   },
+   {
+    "t": "Pływalnia Wodne Tarasy w Siemiatyczach – 17 zł do 15:00",
+    "miasto": "Siemiatycze",
+    "org": "Pływalnia Wodne Tarasy (MOSiR Siemiatycze)",
+    "url": "https://wodnetarasy.pl/cennik/",
+    "kw": 17,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-25"
    },
    {
     "t": "Muzeum Ikon w Supraślu – 20 zł, rodzina 38 zł",

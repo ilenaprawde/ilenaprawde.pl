@@ -10,7 +10,7 @@
   "nazwa": "Na święta i Nowy Rok",
   "pub": "2026-12-24"
  },
- "wydanie": "2026-12-24",
+ "wydanie": "2026-12-25",
  "karty": [
   {
    "dla": "wszyscy",
@@ -15156,6 +15156,92 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "olesno-laguna-tydzien",
+   "woj": "opolskie",
+   "wojN": "opolskie",
+   "miasto": "Olesno",
+   "t": "Pływalnia Oleska Laguna – godzina za 18 zł od 12:00",
+   "org": "Pływalnia Oleska Laguna (MCSiR Olesno)",
+   "url": "https://www.oleskalaguna.pl/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "12:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "12:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "12:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "12:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "12:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "12:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "12:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "12:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "12:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "12:00",
+     "do": "20:45"
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę · rodzina 2+2: 48 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 18,
+   "cr": 48,
+   "podstawa": "cennik: pon.–pt. 12:00–20:45 1 godzina 18 zł, ulgowy 11 zł; bilet rodzinny 1,5 h 40 zł + 8 zł za drugie dziecko = 48 zł dla 2+2",
+   "war": "Jacuzzi i zjeżdżalnia w cenie, sauna płatna osobno. Rano (6:00–12:00) bilet poranny 14 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryta pływalnia ze zjeżdżalnią i jacuzzi.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "opole-wodna-nuta-do-14-tydzien",
    "woj": "opolskie",
    "wojN": "opolskie",
@@ -18519,6 +18605,178 @@
    "rez": "",
    "dzieci": true,
    "opis": "Baseny i jacuzzi przy ul. Sucharskiego. Rano i do 15:00 bilet jest najtańszy.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "siemiatycze-wodne-tarasy-tydzien",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Siemiatycze",
+   "t": "Pływalnia Wodne Tarasy w Siemiatyczach – 16 zł do 15:00",
+   "org": "Pływalnia Wodne Tarasy (MOSiR Siemiatycze)",
+   "url": "https://wodnetarasy.pl/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "6:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "6:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "6:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "6:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "6:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:15",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:15",
+     "do": "15:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 56 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 56,
+   "podstawa": "cennik z 15.12.2025: w dni powszednie 6:15–15:00 normalny 16 zł, ulgowy 12 zł za godzinę; rodzina 2+2 = 2 × 16 + 2 × 12 = 56 zł",
+   "war": "Cena za godzinę do 15:00. Po 15:00 normalny 17 zł, ulgowy 15 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska pływalnia z basenem sportowym i rekreacyjnym.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "zambrow-delfin-basen-tydzien",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Zambrów",
+   "t": "Pływalnia Delfin w Zambrowie – godzina za 16 zł do 16:00",
+   "org": "Pływalnia Miejska Delfin w Zambrowie",
+   "url": "https://basendelfin.com.pl/wp-content/uploads/2026/01/Cennik-15-grudzien-2025.pdf",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "8:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "8:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "8:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "8:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "8:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "8:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "8:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "8:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "8:00",
+     "do": "16:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "8:00",
+     "do": "16:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 56 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 56,
+   "podstawa": "cennik z 15.12.2025: pon.–pt. 8:00–16:00 normalny 16 zł, ulgowy 12 zł za 60 min; rodzina 2+2 = 2 × 16 + 2 × 12 = 56 zł",
+   "war": "Bilet na 60 minut, za każde dodatkowe 5 minut dopłata. Ulgowy: dzieci i młodzież szkolna z legitymacją. Po 16:00 normalny 20 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Basen sportowy, rekreacyjny ze zjeżdżalnią i sauny w cenie biletu.",
    "zrd": "2026-12-25",
    "stala": true,
    "adres": "",
@@ -26404,6 +26662,62 @@
    "stala": true,
    "adres": "",
    "tyg": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "ketrzyn-lodowisko-tydzien",
+   "woj": "warminsko-mazurskie",
+   "wojN": "warmińsko-mazurskie",
+   "miasto": "Kętrzyn",
+   "t": "Lodowisko w Kętrzynie – 10 zł za godzinę, uczniowie 6 zł",
+   "org": "MOSiR Kętrzyn",
+   "url": "https://www.mosir-ketrzyn.pl/index.php/obiekty/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "9:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę · rodzina 2+2: 32 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 10,
+   "cr": 32,
+   "podstawa": "cennik MOSiR: normalny 10 zł za 60 min, uczeń do 18 lat 6 zł; rodzina 2+2 = 2 × 10 + 2 × 6 = 32 zł",
+   "war": "Wejście na 60 minut. Uczniowie do 18 lat 6 zł. Wypożyczenie łyżew 5 zł za godzinę. Przerwa techniczna 15:00–16:00.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejskie lodowisko w amfiteatrze przy ul. Kajki.",
+   "zrd": "2026-12-25",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
     2,
     3,
     4,
