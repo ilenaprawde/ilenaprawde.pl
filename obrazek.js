@@ -256,7 +256,7 @@
 
   // ---------- krótki adres: /N odcinka (bez parametrów, najnowszy), inaczej /kalkulatory/<id>/ ----------
   function adresKalk(c, ODC) {
-    var e = (ODC || []).filter(function (o) { return o.id === c.id && !o.plan && !o.href; })
+    var e = (ODC || []).filter(function (o) { return o.id === c.id && !o.plan && !o.href && !(window.ILE.FILM_WIDOK || {})[o.nr] && o.yt && o.pa && Date.parse(o.pa) <= Date.now(); })   // N409: tylko film, który już wyszedł (numer przyszłego filmu niczego odbiorcy nie mówi)
       .sort(function (a, b) { return (a.params ? 1 : 0) - (b.params ? 1 : 0) || b.nr - a.nr; })[0];
     var sc = e ? '/' + e.nr : '/kalkulatory/' + c.id + '/';
     return { pokaz: DOMENA + sc.replace(/\/$/, ''), sciezka: sc };

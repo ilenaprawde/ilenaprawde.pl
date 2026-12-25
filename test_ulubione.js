@@ -48,9 +48,10 @@ const bledy = [], ok = t => console.log('  ok  ' + t), blad = t => { bledy.push(
     await zmienPole();
     if (Object.keys(await ls()).length) blad('zmiana pola bez zgody coś zapisała'); else ok('zmiana pola bez „Pamiętaj ostatnie” – nic');
     await p.click('#ul-gw');
-    let z = await ls();
+    await p.waitForTimeout(80); let z = await ls();
     if (z.ile_ulubione_v1 !== JSON.stringify([k0])) blad('ulubione po kliknięciu: ' + z.ile_ulubione_v1); else ok('ulubione: ' + z.ile_ulubione_v1);
     if (!/W ulubionych/.test(await p.textContent('#ul-gw'))) blad('napis po kliknięciu'); else ok('„★ W ulubionych”');
+    { const L = JSON.parse(z.ile_liczby_v1 || '{}'); if (Object.keys(L).join() !== k0 || Object.keys((L[k0] || {}).v || {}).length !== 1) blad('N409: gwiazdka ma zapisać tylko zmienione pole: ' + z.ile_liczby_v1); else ok('N409: gwiazdka pamięta też zmienioną liczbę (test_liczby.js)'); await p.evaluate(() => localStorage.removeItem('ile_liczby_v1')); }
     // 3) /kalkulatory/
     await idz('/kalkulatory/');
     const w = await p.evaluate(() => { const s = document.getElementById('ul'), r = s.getBoundingClientRect(); return { wid: !s.hidden, h: r.height, chipy: Array.from(s.querySelectorAll('.ul-c')).map(a => a.getAttribute('href')), zg: !document.getElementById('ul-zg').hidden, sw: document.documentElement.scrollWidth }; });

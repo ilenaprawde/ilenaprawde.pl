@@ -53,8 +53,8 @@ const KOR = __dirname;
     ok(ciala.every(x => /^(wejscie|oblicz|ulubione|przypomnienie|udostepnij|powiazany|dotyczy|przyklad) [a-z0-9-]{1,48}$/.test(x)), 'tylko „zdarzenie id”');
     ok(!ciala.some(x => /8392|7531|\d{3,}/.test(x)) && !L.some(x => /[?&]/.test(x.url)), 'żadna wpisana liczba ani parametr adresu nie idzie do Workera');
     ok(L.every(x => !x.ciastka), 'bez cookies');
-    const ls1 = await p.evaluate(() => Object.keys(localStorage).filter(k => k !== 'ile_ulubione_v1').sort().join(','));
-    ok(ls1 === ls0.split(',').filter(k => k && k !== 'ile_ulubione_v1').join(','), `licznik nie zapisuje nic w pamięci przeglądarki (${ls1 || 'pusto'})`);
+    const ls1 = await p.evaluate(() => Object.keys(localStorage).filter(k => k !== 'ile_ulubione_v1' && k !== 'ile_liczby_v1').sort().join(','));
+    ok(ls1 === ls0.split(',').filter(k => k && k !== 'ile_ulubione_v1' && k !== 'ile_liczby_v1').join(','), `licznik nie zapisuje nic w pamięci przeglądarki (${ls1 || 'pusto'})`);
     ok(!bl.length, 'bez błędów JS: ' + bl.join(' | '));
     await ctx.close();
   }

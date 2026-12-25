@@ -172,15 +172,15 @@ const pytanie = (s, tydz) => { const w = s ? ' w ' + wMiejscowniku(wojNazwa(s)) 
 function stronaWoj(s, D, h0) {
   const L = D.karty.filter(k => k.woj === s), h = haczyki(h0, SW.bazowa(L), D.dzis), { esc, ikona } = h, wm = esc(wMiejscowniku(wojNazwa(s))), ST = stale(s, D);
   const st1 = x => `<li><b>${x.kw === 0 ? '0\u00a0zł' : kwota(x.kw)}</b> ${esc(x.pod || '')} – <a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.t)}</a> (${esc(x.miasto)}; cennik sprawdzony ${dataKr(x.zrd)})</li>`;
-  return `<section class="card rk-glowa">${h.okruszki}${SW.zakladki('okolica', h.baza, h.sc)}${znakProby(h)}
+  return `<section class="card rk-glowa">${h.okruszki}${h.proba ? SW.zakladki('okolica', h.baza, h.sc) : ''}${znakProby(h)}
 <h1>${esc(pytanie(s, h.tydz))}</h1>
-${swietaHtml(D, h)}<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}</div>${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
+${swietaHtml(D, h)}<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}<a class="ol-pl" id="ol-pl" href="${h.baza}${h.sc}#polska">Cała Polska</a></div>${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
 ${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista"><ol class="we-l" id="we-l">\n${uloz(SW.bazowa(L), k => k.miasto, 2, D.dzis).map(k => SW.karta(k, h)).join('\n')}\n</ol>${L.length > ILE_NARAZ ? WIEC : ''}</div>
 ${SW.PUSTO}
 ${MINELY}` : ''}
 ${ST.length ? `<section class="card" aria-labelledby="hst"><h2 id="hst">Stałe niedrogie miejsca w ${wm}</h2><p class="pyt">Dzień i godziny sprawdź u organizatora.</p><ul class="we-st">${ST.slice(0, 6).map(st1).join('')}</ul>${ST.length > 6 ? `<details class="zgl we-mst"><summary>Pokaż pozostałe (${ST.length - 6})</summary><ul class="we-st">${ST.slice(6).map(st1).join('')}</ul></details>` : ''}</section>` : ''}
 ${formularz(s, h)}
-<section class="card">${SW.linijkaFerii(s, D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}<p class="pyt rk-st">${esc(NOTA)}</p><p class="pyt">Inne województwa: <a href="${h.baza}${h.sc}">Cała Polska</a>, ${WOJ.filter(w => w[1] !== s).map(([n, w]) => `<a href="${h.baza}${h.sc}${w}/">${esc(n)}</a>`).join(', ')}.</p>${SW.miastaZwin(s, esc)}</section>`;
+<section class="card">${SW.linijkaFerii(s, D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}<p class="pyt rk-st">${esc(NOTA)}</p><p class="pyt">Inne województwa: <a href="${h.baza}${h.sc}#polska">Cała Polska</a>, ${WOJ.filter(w => w[1] !== s).map(([n, w]) => `<a href="${h.baza}${h.sc}${w}/">${esc(n)}</a>`).join(', ')}.</p>${SW.miastaZwin(s, esc)}</section>`;
 }
 const WIEC = '\n<p class="we-wiec" id="we-wiec" hidden><button type="button" class="cta">Pokaż więcej</button></p>';
 
@@ -198,7 +198,7 @@ function polska(D, h0) {
 }
 function stronaPolska(D, h) {
   const { esc, ikona } = h, L = D.karty, P = h.pl;
-  return `<section class="card rk-glowa">${h.okruszki}${SW.zakladki('okolica', h.baza, h.sc)}${znakProby(h)}
+  return `<section class="card rk-glowa">${h.okruszki}${h.proba ? SW.zakladki('okolica', h.baza, h.sc) : ''}${znakProby(h)}
 <h1>${esc(pytanie('', h.tydz))}</h1>
 ${swietaHtml(D, h)}${L.length ? '' : '<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert. <b>Nowe oferty codziennie po 10:00.</b></p>'}<div class="mp-uk">${SW.mapaPL(D, h.baza, '', esc, h.sc)}<div><div class="we-sel ol-1">${SW.wyborWoj(D, h.baza, '', esc, h.sc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${L.length ? filtry(L, D, SW.wyborMiastaPL(L, esc)) + ileHtml(L) : ''}${SW.INFO}</div></div></section>
 ${SW.wyroznione('', D, h)}${P ? `<div id="we-lista">${P.html}</div>
@@ -288,6 +288,8 @@ function przegladarka(NAR) {
   all('.mp a').forEach(function (a) { a.addEventListener('click', function () { a.setAttribute('href', cel(a.dataset.w)); }); });
   var zp = g('we-zap'); if (zp) { var w0 = ''; try { w0 = localStorage.getItem(KL) || ''; } catch (e) {} var o0 = s && w0 !== 'polska' && [].filter.call(s.options, function (x) { return x.value === w0; })[0];
     if (o0) { var a0 = document.createElement('a'); a0.href = (document.body.dataset.baza || '') + OP.sc + w0 + '/'; a0.textContent = 'Twoje województwo: ' + o0.textContent.replace(/ \(\d+\)$/, '') + ' →'; zp.textContent = ''; zp.appendChild(a0); zp.hidden = false; a0.addEventListener('click', function () { a0.href = cel(w0); }); } }
+  // N409: „Cała Polska” na stronie województwa = wybór człowieka (przy następnym wejściu znów cała Polska); filtry przechodzą
+  var pl = g('ol-pl'); if (pl) pl.addEventListener('click', function () { var c = cel('polska'); pl.href = c.indexOf('#') < 0 ? c + '#polska' : c; });
   var mz = document.querySelector('.ol-w .mp-z'); if (mz && OP.sk) mz.addEventListener('toggle', function () { if (mz.open && !SK) fetch(OP.sk).then(function (r) { return r.json(); }).then(function (P) { SK = zSkrotu(P).filter(zyje); mapa(); }).catch(function () {}); });
   if (dn) { if (DD.length < 2) dn.hidden = true; else { dn.innerHTML = ''; dniPas(DD, dz).forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.dataset.d = x[0]; b.textContent = x[1]; dn.appendChild(b); B.push(b);
     b.addEventListener('click', function () { var v = x[0], A = v === 'weekend' ? WK : [v], wl = v && A.every(function (d) { return dS[d]; }); if (!v) dS = {}; else A.forEach(function (d) { dS[d] = !wl; }); odN(); adres(); }); }); } }
@@ -318,6 +320,10 @@ function FORM(g) { var fw = g('fwe'); if (!fw) return; var t0 = Date.now(), ms =
 const zwarty = t => t.replace(/\n\s+/g, '\n').replace(/^\s*\/\/ .*$/gm, '').replace(/\n{2,}/g, '\n');
 const JS = `(function(){${[przeplot, plusD, dzT, krD, weekendD, tydzienD, zakresyD, dniPas, kiedyO, kiedyB, kolej, odmO, zdanieO, FORM, przegladarka].map(f => zwarty(f.toString())).join('\n')}\nvar slug=${slug.toString()};\nprzegladarka(${ILE_NARAZ});${MP.JS}})()`;
 
+// N409 (decyzja Pawła 25.12.2026): kto wybrał kiedyś województwo (zapis tylko po wyborze), od razu widzi jego listę – także z menu. Przed rysowaniem strony, żeby
+// nic nie mignęło. Adres ma pierwszeństwo: strona województwa zostaje, a /weekend/ z miastem, kartą albo #polska nie przekierowuje. Dni i rodzaj przechodzą dalej.
+const wroc = baza => `<script>(function(){try{var w=localStorage.getItem('ile_weekend_woj_v1')||'',h=location.hash;if(${JSON.stringify(WOJ.map(x => x[1]))}.indexOf(w)<0||/^#(w-|polska)/.test(h)||/[#&]miasto=/.test(h))return;document.documentElement.style.visibility='hidden';location.replace('${baza}'+location.pathname.replace(/^.*\\/(weekend|w-tygodniu)\\/.*$/,'/$1/')+w+'/'+location.search+h);setTimeout(function(){document.documentElement.style.visibility=''},3000)}catch(e){document.documentElement.style.visibility=''}})()</script>`;
+
 // ---------- SEO ----------
 // Adres kanoniczny = /weekend/<woj>/ (jest w Google); tytuł mówi językiem wyszukiwania „co robić w weekend w …”, opis zaczyna się od kwoty i wymienia miasta
 const utnij = d => d.length > 155 ? d.slice(0, 152).replace(/\s+\S*$/, '') + '…' : d;
@@ -330,4 +336,4 @@ function seo(s, D, tydz) {
   return { t, d: utnij(d) };
 }
 
-module.exports = { ADRES, PROBA, NAZWA, dane, polacz, taSama, stale, polska, stronaWoj, stronaPolska, seo, JS, obrazek, pytanie, kiedyO, kiedyB, zakresyD, dniPas, weekendD, tydzienD, kolej, zdanieO, czescDni, wSkrypt };
+module.exports = { wroc, ADRES, PROBA, NAZWA, dane, polacz, taSama, stale, polska, stronaWoj, stronaPolska, seo, JS, obrazek, pytanie, kiedyO, kiedyB, zakresyD, dniPas, weekendD, tydzienD, kolej, zdanieO, czescDni, wSkrypt };

@@ -70,14 +70,14 @@
  // stan pola: '' = domyślne (albo z „Wstaw”), 'moja' = wpisane przez człowieka, 'film' = liczba z adresu filmu (I.film, app.js)
  const taSama = (a, b) => String(a).trim() === String(b).trim() || I.num(a) === I.num(b), KAT = (I.KATEGORIE[c.cat] || {}).id;
  const cena = x => /zł/.test(x.u || '') && !/^(pensja|swiadczenia)/.test(KAT) && (/(^|[^\p{L}])cena/iu.test(x.l) || !/koszt|rachun|zapłaci|wydaj|parkow|kupujesz|koszyk|opłat/i.test(x.l));
- const napis = (x, st) => st === 'film' ? (cena(x) ? 'cena' : 'liczba') + ' z filmu #' + I.film.nr : cena(x) ? 'Twoja cena' : 'Twoja liczba';
+ const napis = (x, st) => st === 'od' ? (cena(x) ? 'cena' : 'liczba') + ' z wysłanego linku' : st === 'film' ? (cena(x) ? 'cena' : 'liczba') + ' z filmu #' + I.film.nr : cena(x) ? 'Twoja cena' : 'Twoja liczba';
  const baza = x => c.wst && c.wst.set[x.id] != null ? c.wst.set[x.id] : String(x.v);
  function moje() {
   if (!gotowe) return;
   c.in.forEach(x => {
    const e = $('f_' + x.id), d = F(x.id); if (!d || x.opt || x.chk || x.txt) return; const w = e.value.trim(), pisze = document.activeElement === e, b = baza(x), byl = d.dataset.st || '';
    if (!w && pisze) return;   // puste pole w trakcie pisania: wygląd zostaje, nic nie miga
-   const st = taSama(w, b) ? '' : I.film && x.id in I.film.params && taSama(w, I.film.params[x.id]) ? 'film' : 'moja', lb = d.querySelector('label'); let mo = d.querySelector('.uk-mo');
+   const st = taSama(w, b) ? '' : I.film && x.id in I.film.params && taSama(w, I.film.params[x.id]) ? 'film' : I.od && x.id in I.od && taSama(w, I.od[x.id]) ? 'od' : 'moja', lb = d.querySelector('label'); let mo = d.querySelector('.uk-mo');
    if (st && !byl && !lb.style.minHeight) lb.style.minHeight = lb.getBoundingClientRect().height + 'px';   // krótszy dopisek nie przesuwa pola pod palcem
    d.dataset.st = st; d.classList.toggle('uk-moje', st === 'moja'); d.classList.toggle('uk-film', st === 'film');
    if (!st) { if (mo) { mo.classList.add('uk-cicho'); if (!pisze) mo.remove(); } if (!pisze) lb.style.minHeight = ''; return; }   // wpisana znów domyślna: miejsce po przycisku znika dopiero po wyjściu z pola

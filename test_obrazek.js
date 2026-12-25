@@ -8,7 +8,7 @@
 //   1a) zdanie na obrazku bez dopisku po myślniku (N231b; dopisek zostaje tylko na stronie kalkulatora),
 //   2) duża kwota (≥ 80 px na obrazku 1080 px – na telefonie ok. 25 px; od 100 zł pełne złote z „ok.” – N229b), pytanie najwyżej 3 linie, „co zmienić” (hasło z RANKING) najwyżej 2 linie,
 //   3) przycisk pod wynikiem (telefon, udawany navigator.share): wysyła JEDEN plik PNG, a tekst wiadomości to „Sprawdź swoje:” + krótki adres
-//      z ?z=obraz – bez liczb wpisanych przez użytkownika; nic nie idzie do sieci poza plikami strony,
+//      z ?z=obraz – liczby wpisane przez użytkownika tylko po „#” (N409: odbiorca widzi wynik nadawcy; test_liczby.js); nic nie idzie do sieci poza plikami strony,
 //   4) /moje-rachunki/: po wpisaniu kwot obrazek z sumą „Możesz zaoszczędzić ok. X zł”; kwot nie ma w adresie ani w tekście wiadomości,
 //   5) /okazje/ (N233): KAŻDA oferta ma przycisk; obrazek mieści się, nazwa oferty, kwota = ta sama co na karcie („81 zł”), zdanie wg rodzaju (N252) = to samo co na karcie,
 //      „Do kiedy: DD.MM.RRRR” (jak na karcie), pasek „SPRAWDŹ” + ilenaprawde.pl/okazje; klik → jeden PNG, tekst „Dobra okazja: …/okazje/?z=obraz”,
@@ -132,8 +132,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     const s = await p.evaluate(() => window.__wyslane);
     if (s.length !== 1 || s[0].pliki.length !== 1 || s[0].pliki[0].t !== 'image/png' || !(s[0].pliki[0].s > 20000)) bledy.push(`${id}: przycisk nie wysłał jednego obrazka PNG (${JSON.stringify(s)})`);
     else {
-      if (!/^Sprawdź swoje: https:\/\/ilenaprawde\.pl\/\d+\?z=obraz$/.test(s[0].text)) bledy.push(`${id}: tekst wiadomości „${s[0].text}”`);
-      if (s[0].text.includes(wart) || s[0].url) bledy.push(`${id}: liczba użytkownika albo osobny adres w wiadomości`);
+      if (!/^Sprawdź swoje: https:\/\/ilenaprawde\.pl\/kalkulatory\/[a-z0-9-]+\/\?z=obraz#wynik=1&[^?]+$/.test(s[0].text)) bledy.push(`${id}: tekst wiadomości „${s[0].text}”`);
+      if (s[0].text.split('#')[0].includes(wart) || s[0].url)   // N409: liczby nadawcy tylko po „#”
+        bledy.push(`${id}: liczba użytkownika albo osobny adres w wiadomości`);
       console.log(`  klik ${id}: ${s[0].pliki[0].n} (${Math.round(s[0].pliki[0].s / 1024)} KB), „${s[0].text}”`);
     }
     if (!p.url().endsWith(`/kalkulatory/${id}/?test=1`)) bledy.push(`${id}: adres strony zmienił się po kliknięciu: ${p.url()}`);

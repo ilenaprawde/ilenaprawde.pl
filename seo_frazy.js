@@ -81,7 +81,7 @@ const SEO = {
  // N347: garaż – kwoty z żywej ceny gazu (OGRZ_POLA.g, automat) zamiast stałego tekstu „839 zł … 161 zł”
  garaz: { sd: x => [`Zimny garaż za zwykłą ścianą z cegły: ok. ${zl(window.ILE.num(x.w('Teraz: ciepło do garażu na sezon')))} ciepła na sezon może uciekać z domu.`, `Po ociepleniu ściany i z ciepłymi drzwiami: ok. ${zl(window.ILE.num(x.w('Po ociepleniu ściany i z ciepłymi drzwiami')))}.`, 'Sprawdź swój garaż.'] },
  stopien: { st: '1 stopień mniej: ile taniej za ogrzewanie?',
-  sd: x => [`Każdy 1°C mniej w domu to ok. ${pl(x.v.pr)}% niższy rachunek za ogrzewanie: ${x.w('Zmiana kosztu za 1°C')} przy ${zl(x.v.k)} rocznie.`, `Z ${pl(x.v.tn)} na ${pl(x.v.tp)}°C: ${minus(x.r.svt)} za sezon.`, 'Wpisz swój rachunek.'] },
+  sd: x => [`Z ${pl(x.v.tn)} na ${pl(x.v.tp)}°C w domu to ${zl(x.r.sv)} mniej za sezon, gdy ogrzewanie kosztuje ${zl(x.v.k)} rocznie.`, `Każdy stopień to ok. ${pl(x.v.pr)}%.`, 'Wpisz swój rachunek.'] },
  // ---------- Auto i podróże ----------
  'sto-km': { st: 'Ile kosztuje 100 km jazdy autem? Koszt paliwa', h1: 'Ile kosztuje 100 km jazdy autem?',
   sd: x => [`100 km przy spalaniu ${pl(x.v.sp)} l i benzynie po ${zl(x.v.pb)} za litr kosztuje ${x.w('Na 100 km')} – ${gr(window.ILE.num(x.w('Na 1 km')))} za kilometr.`, `Przy ${pl(x.v.km)} km rocznie: ${zl(x.r.sv)}.`, 'Wpisz swoje spalanie.'] },

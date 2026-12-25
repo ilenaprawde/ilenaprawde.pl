@@ -33,7 +33,7 @@
  // ---- jedna liczba: rozbicie dziennie / miesięcznie / rocznie (koszty roczne) ----
  const ROZBICIE = /^(ROCZNIE|ZA SEZON)$/;
 
- const f0 = c.f; let ost = null, czeka = false;
+ const f0 = c.f0 = c.f; let ost = null, czeka = false;
  c.f = function (v) { const r = f0.apply(this, arguments); ost = { r, v }; if (!czeka) { czeka = true; Promise.resolve().then(() => { czeka = false; rysuj(ost.r, ost.v); }); } return r; };
 
  let gotowe = !ruch, pokazane = 0, anim = 0, pierwszy = true;
@@ -121,7 +121,7 @@
    const F = I.film, rozne = (x, d) => { const e = $('f_' + x.id); return e && !(x.chk ? (e.checked ? '1' : '0') === String(d) : num(e.value) === num(d) || e.value.trim() === String(d).trim()); };
    const pal = c.prz.war && $('f_pal') ? $('f_pal').value : '', samoPal = zm && c.prz.war && c.prz.war.pal[pal] && c.in.every(x => x.id === 'pal' || !rozne(x, x.v));
    const zFilmu = zm && F && c.in.every(x => !rozne(x, x.id in F.params ? F.params[x.id] : x.v));
-   ust($('przyk-t') || pz, samoPal ? I.przykladTekst(c, pal) + ' Wpisz swoje.' : zFilmu ? 'Liczby z filmu #' + F.nr + (al ? ' – albo' : '.') : zm ? (al ? 'Twoje liczby – albo' : 'Twoje liczby.') : (W ? W.prz : I.przykladTekst(c)) + (al ? ' Wpisz swoje albo' : ' Wpisz swoje.'));
+   ust($('przyk-t') || pz, samoPal ? I.przykladTekst(c, pal) + ' Wpisz swoje.' : I.od && c.in.every(x => !rozne(x, x.id in I.od ? I.od[x.id] : baza(x))) ? 'Liczby z wysłanego linku' + (al ? ' – albo' : '.') : zFilmu ? 'Liczby z filmu #' + F.nr + (al ? ' – albo' : '.') : zm ? (al ? 'Twoje liczby – albo' : 'Twoje liczby.') : (W ? W.prz : I.przykladTekst(c)) + (al ? ' Wpisz swoje albo' : ' Wpisz swoje.'));
    pz.classList.toggle('twoje', zm && !samoPal && !zFilmu);
   }
   // suma paragonu

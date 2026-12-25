@@ -5,7 +5,7 @@
 //  • strona bez działu w mapa_strony.json (albo w dwóch), przekierowanie spoza listy „przekierowania”, przekierowanie na nieistniejący adres;
 //  • martwy link wewnętrzny; strona z sitemap bez wejścia z nawigacji (główna, menu, strony działów, kategorie) albo dalej niż 3 kliknięcia od głównej;
 //  • strona-sierota (do indeksu, a żadna inna strona do niej nie linkuje);
-//  • menu: inne na którejś stronie (pozycje, kolejność, nazwy), > 6 pozycji (N359: 6. „O nas”; wcześniej 5), brak menu na stronie (N244: także na głównej),
+//  • menu: inne na którejś stronie (pozycje, kolejność, nazwy), > 6 pozycji (N359; N409: „W okolicy” zamiast „O nas”), brak menu na stronie (N244: także na głównej),
 //    podświetlona pozycja na głównej, kafelki działów na głównej (N244: usunięte – menu jak wszędzie);
 //  • stopka: inna na którejś stronie (także na głównej);
 //  • okruszki: brak na podstronie, nie zaczynają się od „Start” (/), ostatnia pozycja nie jest bieżącą stroną;

@@ -1680,3 +1680,18 @@ mark,.tresc mark{background:linear-gradient(transparent 68%,#FFE04A 68%);color:i
 .kchips.duze.k3 .chip{font-size:16px;padding:12px 4px}
 /* N408: /ceny/ – podpis kafelka w całości (2 linie), żeby nie znikało „sprawdzone dziś” */
 .cz-kaf .kat-p{white-space:normal;overflow:visible;text-overflow:clip}
+
+/* N409: gwiazdka z liczbami, wysłany wynik, wejście z filmu */
+.lz{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;font-size:16px;line-height:1.4;color:var(--tekst);text-align:center}
+.lz[hidden]{display:none}
+.lz-b{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 14px;border:2px solid var(--akc);border-radius:12px;background:#fff;color:var(--akc);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.lz-b:hover,.lz-b:focus-visible{background:var(--akc-tlo)}
+#lz-g{background:var(--akc-tlo);border-radius:12px;padding:10px 12px;font-weight:700}
+.lz-u{flex-basis:100%;margin:0;font-size:14px;color:var(--mut)}
+.fw-cz #wynik,.fw-cz #cf,.fw-cz #przyk,.fw-cz #wyk{visibility:hidden}
+
+/* N409: nagłówek podstron bez zmieniającego się pytania – logo i nazwa w jednym wierszu */
+.ban.k.sam{padding:4px 16px 0}
+.ban.k.sam .ey{flex-direction:row;gap:9px;min-height:44px}
+.ban.k.sam .ey span{margin-top:0;padding-left:0}
+.on-st{font-weight:700}

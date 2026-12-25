@@ -13,7 +13,7 @@ const WARIANTY = {   // 2–4 warianty dobrane do kalkulatora (nadpisują pola; 
   ogrzewanie: [['dom 150 m² bez ocieplenia', { o: '250' }], ['ocieplenie ok. 5 cm', { o: '160' }], ['ocieplenie 10–15 cm (przykład)', {}], ['ocieplenie 20 cm i więcej', { o: '60' }]],
   lampki: [['6 godzin dziennie', { x: '6' }, /^Gdyby wszystkie/], ['12 godzin dziennie', { x: '12' }, /^Gdyby wszystkie/], ['całą dobę (przykład)', { x: '24' }, /^Gdyby wszystkie/]],
   airfryer: [['2 razy w tygodniu', { n: '2' }], ['4 razy w tygodniu (przykład)', {}], ['7 razy w tygodniu', { n: '7' }]],
-  stopien: [['21°C zamiast 22°C', { tp: '21' }], ['20°C (przykład)', {}], ['19°C', { tp: '19' }]],
+  stopien: [['21°C zamiast 22°C (przykład)', {}], ['20°C', { tp: '20' }], ['19°C', { tp: '19' }]],
   gwarancja: [['sprzęt za 1 000 zł', { c: '1000' }], ['za 2 000 zł (przykład)', {}], ['za 4 000 zł', { c: '4000' }]],
   dostawa: [['koszyk 30 zł', { k: '30' }], ['koszyk 60 zł (przykład)', {}], ['koszyk 90 zł', { k: '90' }]],
   streaming: [['tylko Netflix', { hb: '0', di: '0', pr: '0' }], ['Netflix + HBO Max', { di: '0', pr: '0' }], ['4 serwisy (przykład)', {}]],

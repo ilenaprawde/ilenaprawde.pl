@@ -86,8 +86,23 @@ function kalk(c){
  const P=new URLSearchParams(location.search);
  // N227: liczby z „Moich rachunków” przychodzą po znaku # (np. #k=1996&tn=22) – tej części adresu przeglądarka nie wysyła do serwera,
  // a tutaj od razu znika z adresu (zanim ruszy licznik odwiedzin). Działają jak zwykłe parametry pól; obce nazwy są pomijane.
- try{const H=location.hash.slice(1);if(H.indexOf('=')>0){new URLSearchParams(H).forEach((w,k)=>{if(c.in.some(x=>x.id===k))P.set(k,w)});history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+ // N409: tą samą drogą przychodzą liczby z „Udostępnij” (#wynik=1&…). Wszystko sprawdza liczby.js – złe albo ręcznie popsute wartości = zwykły przykład.
  const hasP=id=>P.has(id)&&!(id==='z'&&/^[a-z]+$/i.test(P.get(id)));   // ?z=fb to znacznik promocji, nie wartość pola 'z'
+ const LB=window.ILE_LICZBY,FW=window.ILE.FILM_WIDOK||{},widokNr=n=>FW[n]&&ODCINKI.find(o=>String(o.nr)===String(n)&&o.id===c.id)||null;
+ let FV=widokNr(P.get('film')),OD=null,ZAP=null,ZAP_JEST=false,BRAK_PRZ=false,DOPRZ=null;   // FV = widok filmu, OD = liczby z wysłanego linku, ZAP = zapamiętane w telefonie, DOPRZ = nazwa przykładu do wstawienia
+ const przyc=n=>{const S=$('przyklady');if(!S||!n)return null;const dz=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'});return[...S.querySelectorAll('button.w')].find(b=>b.querySelector('b').textContent===n&&!(b.dataset.do<dz))||null};
+ const baz=e=>{const b=przyc(e);return b?JSON.parse(b.dataset.w).set:FV?FV.params:{}};
+ let HS=location.hash;try{if(!(HS.indexOf('=')>0)&&history.state&&history.state.ileWynik)HS=history.state.ileWynik}catch(e){}   // odświeżenie karty z wysłanym wynikiem
+ if(HS.indexOf('=')>0){let H=null;
+  if(LB){H=LB.zAdresu(c,HS);if(H){const s=LB.zestaw(window.ILE,c,H.v,baz(H.e));if(!s||(H.od&&!Object.keys(s).length&&!H.l&&!H.e))H=null;else H.v=s}}
+  else{H={v:{}};try{new URLSearchParams(HS.slice(1)).forEach((w,k)=>{const x=c.in.find(y=>y.id===k);if(x&&/^[\d.,]{1,12}$/.test(w))H.v[k]=w})}catch(e){H=null}}
+  if(H){if(H.od){OD=H;DOPRZ=przyc(H.e)?H.e:null}Object.entries(H.v).forEach(([k,w])=>P.set(k,w))}
+  try{history.replaceState(H&&H.od?{ileWynik:HS}:null,'',location.pathname+location.search)}catch(e){}}
+ // N409: zapamiętane liczby – tylko, gdy człowiek wszedł zwyczajnie (adres filmu, link z liczbami i wysłany wynik mają pierwszeństwo)
+ if(LB){const z=LB.odczyt(c);ZAP_JEST=!!z;if(z&&!OD&&!FV&&!P.has('film')&&!c.in.some(x=>hasP(x.id))&&!(c.lista&&P.get('k'))){
+  const f=z.f?widokNr(z.f):null;if(z.e&&!przyc(z.e))BRAK_PRZ=true;else{if(f)FV=f;const s=LB.zestaw(window.ILE,c,z.v,baz(z.e));if(s&&(!z.f||f)){ZAP=z;ZAP.v=s;DOPRZ=z.e||null;Object.entries(s).forEach(([k,w])=>P.set(k,w))}else FV=null}}}
+ if(FV)Object.entries(FV.params).forEach(([k,w])=>{if(!hasP(k))P.set(k,w)});
+ if(DOPRZ)Object.entries(baz(DOPRZ)).forEach(([k,w])=>{if(!hasP(k))P.set(k,w)});
  if(c.id==='abonament'){const ln=el('a','cmpl','Porównaj oferty wszystkich sieci →');ln.href=(window.ILE_BAZA||'')+'/abonamenty/';const sh=$('share'),ak=sh&&(sh.closest('.akcje')||sh);if(ak)ak.parentNode.insertBefore(ln,ak)}
  const fb=$('filmy'),fl=ODCINKI.filter(o=>o.id===c.id&&opub(o)).sort((x,y)=>x.nr-y.nr);if(fb)fb.hidden=!fl.length;
  if(fb&&fl.length)fl.forEach(o=>fb.appendChild(blokFilmu(o)));   // N408: do dnia publikacji nic o filmie
@@ -98,9 +113,10 @@ function kalk(c){
    const oo=ODCINKI.find(x=>x.nr===n);if(oo&&opub(oo))ktag.appendChild(playIcon(oo))});
   ktag.appendChild(document.createTextNode(' · '))}
  ktag.appendChild(document.createTextNode(CATS[c.cat]));}
+ if(FV)c.wst=Object.assign({set:FV.params,film:FV.nr},FW[FV.nr]);
  // N404: liczby z filmu – adres ma dokładnie parametry odcinka (krótki adres /N, karta filmu); podpis pola mówi wtedy „z filmu #N”, a nie „Twoja liczba”
  const FI=ODCINKI.find(o=>o.id===c.id&&o.params&&Object.keys(o.params).length&&Object.entries(o.params).every(([k,w])=>P.get(k)===String(w))&&c.in.every(x=>x.id in o.params||!hasP(x.id)));
- window.ILE.film=FI?{nr:FI.nr,params:FI.params}:null;
+ window.ILE.film=FV?null:FI?{nr:FI.nr,params:FI.params}:null;window.ILE.od=OD?OD.v:null;
  // N404: pola z tym samym `wsp` pytają o to samo (spalanie) dla innego paliwa. Własna liczba człowieka idzie za nim na nowe paliwo (nie ginie po cichu; pole ma
  // wtedy napis „Twoja liczba” i powrót do przykładu), a pola, które sam zmienił albo przywrócił, zostają jego. Liczba z filmu i cena litra nie przechodzą.
  const RUSZONE=new Set(),wspolne=()=>c.in.filter(x=>x.wsp&&!$('f_'+x.id).closest('.f').hidden).map(x=>{const w=$('f_'+x.id).value.trim(),f=window.ILE.film;
@@ -126,11 +142,11 @@ function kalk(c){
   ZA.forEach(x=>{const d=$('f_'+x.id).closest('.f');if(d)zw.appendChild(d)});box.appendChild(zaawD);
   zaawD.open=ZA.some(x=>{if(!hasP(x.id))return false;const w=P.get(x.id);return x.chk||x.opt||x.txt?String(w)!==String(x.v):num(w)!==num(x.v)})}
 
- let items=[];const LK='ile_lampki_v1';
- if(c.lista){
+ let items=[];try{localStorage.removeItem('ile_lampki_v1')}catch(e){}   // N409: dawny zapis lampek bez kliknięcia – już nie zapisujemy (zapis tylko przy gwiazdce)
+ let rysLista=()=>{};if(c.lista){
   const zS=z=>z.map(i=>[i.nm.replace(/[|;]/g,' '),i.w,i.n,i.h,i.o==='1'?'1':'0'].join('|')).join(';');
   const zP=t=>t.split(';').map(q=>{const a=q.split('|');return{nm:a[0]||'',w:a[1]||'',n:a[2]||'1',h:a[3]||'',o:a[4]==='1'?'1':'0'}}).filter(i=>i.w!=='').slice(0,20);
-  try{const kk=P.get('k')||((P.get('z')||'').indexOf('|')>=0?P.get('z'):'');if(kk)items=zP(kk);else if(P.has('w'))items=[{nm:'Lampki',w:P.get('w'),n:P.get('n')||'1',h:P.get('h')||'24',o:'0'}];else{const sv=localStorage.getItem(LK);if(sv)items=zP(sv)}}catch(e){}
+  try{const kk=P.get('k')||((P.get('z')||'').indexOf('|')>=0?P.get('z'):'');if(kk)items=zP(kk);else if(P.has('w'))items=[{nm:'Lampki',w:P.get('w'),n:P.get('n')||'1',h:P.get('h')||'24',o:'0'}];else{const sv=(OD&&OD.l)||(ZAP&&ZAP.l);if(sv)items=zP(sv)}}catch(e){}
   if(!items.length)items=LISTA_DOMYSLNA.map(z=>Object.assign({},z));
   c.zS=zS;
   const lw=el('div','llist');const lb=el('div','ladd');
@@ -151,7 +167,7 @@ function kalk(c){
   const tc=el('div','kchips');tc.setAttribute('aria-label','Gotowe zestawy – dodają nową pozycję');
   c.pre.forEach(([lab,set])=>{const b=el('button','chip',lab);b.type='button';b.onclick=()=>add(set);tc.appendChild(b)});
   const wr=el('div','lwrap');wr.appendChild(lw);wr.appendChild(lb);wr.appendChild(el('p','small','Gotowe zestawy (dodają nową pozycję):'));wr.appendChild(tc);
-  box.insertBefore(wr,box.firstChild);rys();
+  box.insertBefore(wr,box.firstChild);rys();rysLista=rys;
  }
  function ustaw(id,val){const e=$('f_'+id);if(!e)return;if(e.type==='checkbox'){e.checked=String(val)==='1';return}e.value=val;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(val))))}   // N266: ptaszki i przyciski też
  function wartosci(){const v={};let bad=false;c.in.forEach(x=>{const e=$('f_'+x.id);v[x.id]=x.chk?(e.checked?1:0):x.txt?e.value.trim():num(e.value)});
@@ -162,21 +178,25 @@ function kalk(c){
   return{v,bad}}  // ukryte pola: nie liczą się (wartość domyślna)
  // N393: „Inne przykłady” (wiersze z budowy: inne_przyklady.js) – „Wstaw” zmienia liczby, nazwy, linijkę „Przykład” i źródło z datą
  function nazwyPol(P){[1,2,3].forEach(i=>{const e=$('f_c'+i),q=$('f_q'+i);if(!e||!q)return;const n=P?P.n[i-1]:c.in.find(x=>x.id==='c'+i).l.split(': ')[0],g=e.closest('.grupa');
-  if(g){const h=g.querySelector('h3');if(h&&h.textContent!==n)h.textContent=n}else [[e,'cena'],[q,'ilość']].forEach(([z,t])=>{z.closest('.f').querySelector('label > span').textContent=n+': '+t})})}
+  if(g){const h=g.querySelector('h3');if(h&&h.textContent!==n)h.textContent=n}else [[e,'cena'],[q,(P&&P.il)||'ilość']].forEach(([z,t])=>{z.closest('.f').querySelector('label > span').textContent=n+': '+t})})}
  const SP=$('przyklady'),etyk={};
  if(SP){const dz=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'}),W=[...SP.querySelectorAll('.w')];W.forEach(w=>{if(w.dataset.do<dz)w.hidden=true});   // cena bez świeżego odczytu – wiersz znika też bez nowej budowy strony
   const D=SP.querySelector('details');if(D&&!D.querySelector('.w:not([hidden])'))D.hidden=true;
   if(W.filter(w=>!w.hidden).length<2){SP.hidden=true;const a=$('przyk-a');if(a)a.hidden=true}
   SP.addEventListener('click',ev=>{const b=ev.target.closest('button.w');if(b)wstaw(b)})}
- function opisPrzykladu(b){const w=c.wst;SP.querySelectorAll('button.w').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));x.querySelector('u').textContent=x===b?'✓ Wstawione':'Wstaw'});
+ function opisPrzykladu(b){const w=c.wst;widokFilmu();if(SP)SP.querySelectorAll('button.w').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));x.querySelector('u').textContent=x===b?'✓ Wstawione':'Wstaw'});
   c.in.forEach(x=>{const s=$('f_'+x.id).closest('.f').querySelector('label > span'),n=w&&w.lab&&w.lab[x.id];if(n){if(!(x.id in etyk))etyk[x.id]=s.textContent;s.textContent=n}else if(x.id in etyk){s.textContent=etyk[x.id];delete etyk[x.id]}});
-  const z=$('zrl');if(z){if(!z.dataset.t)z.dataset.t=z.firstChild.nodeValue;z.firstChild.nodeValue=w?w.zrl+' · ':z.dataset.t}
+  const z=$('zrl');if(z){if(!z.dataset.t)z.dataset.t=z.firstChild.nodeValue;z.firstChild.nodeValue=w&&w.zrl?w.zrl+' · ':z.dataset.t}
   document.querySelectorAll('.zfilmu,.dorank').forEach(e=>{e.hidden=!!w})}   // wynik filmu i porada dotyczą pierwszego przykładu
- const czyscAdres=()=>{try{const Q=new URLSearchParams(location.search);c.in.forEach(x=>Q.delete(x.id));history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q.toString():''))}catch(e){}};
- function wstaw(b){c.wst=JSON.parse(b.dataset.w);opisPrzykladu(b);c.in.forEach(x=>ustaw(x.id,c.wst.set[x.id]!=null?c.wst.set[x.id]:x.v));czyscAdres();run();
+ // N409: widok filmu – tytuł, pytanie, okruszek i źródło mówią o urządzeniu z filmu; pytania i tabela o domyślnym produkcie są schowane
+ const TF={};function widokFilmu(){const w=c.wst&&c.wst.film?c.wst:null,U=(k,e,t)=>{if(!e)return;if(!(k in TF))TF[k]=e.textContent;e.textContent=w?t:TF[k]};if(!w&&!('h1'in TF))return;if(!('h1'in TF))TF.h1=c.h1||c.st||c.t;
+  U('h1',$('h1'),w&&w.h1);U('i',document.querySelector('.pyt'),w&&w.i);U('okr',document.querySelector('.okr span[aria-current]'),w&&w.okr);
+  if(!('tytul'in TF))TF.tytul=document.title;document.title=w?w.h1+' | Ile Naprawdę':TF.tytul;document.querySelectorAll('.faq,.tabela').forEach(e=>{e.hidden=!!w});
+  let z=$('zr-film');if(w&&w.zr&&$('cs')){if(!z){z=el('p',null);z.id='zr-film';$('cs').before(z);z.className='mono-s'}z.textContent=w.zr}else if(z)z.remove()}
+ const czyscAdres=()=>{try{const Q=new URLSearchParams(location.search);Q.delete('film');c.in.forEach(x=>Q.delete(x.id));history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q.toString():''))}catch(e){}};
+ function wstaw(b){OD=null;window.ILE.od=null;c.wst=JSON.parse(b.dataset.w);opisPrzykladu(b);c.in.forEach(x=>ustaw(x.id,c.wst.set[x.id]!=null?c.wst.set[x.id]:x.v));czyscAdres();run();
   const y=$('wynik').getBoundingClientRect().top+scrollY-110;scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
  function run(){const {v,bad}=wartosci();$('cerr').hidden=!bad;if(bad)return;
-  if(c.lista){try{localStorage.setItem(LK,c.zS(items))}catch(e){}}
   const r=c.f(v);const cl=$('cl');cl.innerHTML='';
   {const IK=window.ILE,KD=IK.KOSZYK&&IK.KOSZYK[c.id],kin=document.querySelector('#kosz .kosz-in');if(KD&&KD.dyn&&kin){try{kin.innerHTML=IK.koszykHtml(IK.koszyk(c,null,v),(function(){try{return JSON.parse(document.getElementById('kosz').dataset.h||'{}')}catch(e){return{}}})())}catch(e){}}}   // N266: „Co jest w cenie?” liczone z wyboru (Wigilia: osoby i potrawy)
   r.l.forEach(([a,b,m])=>{if(/NaN|Infinity|∞/.test(String(b)))b='–';/* N287: zamiast „∞ zł” / „NaN%” */const d=el('div','line');d.appendChild(el('span','l',a));d.appendChild(el('span','fill'));const rr=el('span','r',b);if(m)rr.appendChild(el('small','sub',m));d.appendChild(rr);cl.appendChild(d)});
@@ -194,16 +214,16 @@ function kalk(c){
  // N159: „Przywróć domyślne” (c.reset) – widoczny tylko gdy któreś pole różni się od wartości domyślnej; czyści też liczby z adresu
  if(c.reset){const rb=el('button','rst',SP?'Wróć do pierwszego przykładu':'Przywróć domyślne');rb.type='button';rb.id='rst';rb.hidden=true;box.after(rb);
   const zm=()=>c.in.some(x=>{const e=$('f_'+x.id);return x.chk?(e.checked?'1':'0')!==x.v:x.opt?e.value!==String(x.v):x.txt?e.value.trim()!==x.v:!(e.value.trim()===String(x.v).trim()||num(e.value)===num(x.v))});
-  window.__rstChk=()=>{rb.hidden=!(zm()||c.wst)};
-  rb.onclick=()=>{RUSZONE.clear();if(c.wst){c.wst=null;opisPrzykladu(null)}c.in.forEach(x=>{const e=$('f_'+x.id);if(x.chk)e.checked=x.v==='1';else{e.value=x.v;const g=e.closest('.fopt');if(g)g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.v===String(x.v))))}});
+  window.__rstChk=()=>{const F=c.wst&&c.wst.film;rb.hidden=!(F?c.in.some(x=>zmienione(x)):zm()||c.wst);rb.textContent=F?'Wróć do przykładu z filmu':SP?'Wróć do pierwszego przykładu':'Przywróć domyślne'};
+  rb.onclick=()=>{RUSZONE.clear();OD=null;window.ILE.od=null;if(c.wst&&!c.wst.film){c.wst=null;opisPrzykladu(null)}c.in.forEach(x=>ustaw(x.id,baza(x)));if(c.lista){items=LISTA_DOMYSLNA.map(z=>Object.assign({},z));rysLista()}
    try{const Q=new URLSearchParams(location.search);c.in.forEach(x=>Q.delete(x.id));history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q.toString():'')+location.hash)}catch(e){}
-   run();rb.hidden=true};setTimeout(window.__rstChk,0)}
+   run();rb.hidden=true;if(LB)pasek()};setTimeout(window.__rstChk,0)}
  function link(){const q=new URLSearchParams();c.in.forEach(x=>{const e=$('f_'+x.id);q.set(x.id,x.chk?(e.checked?'1':'0'):e.value.trim())});if(c.lista)q.set('k',c.zS(items));return location.origin+(window.__p0?window.__p0.split('?')[0].split('#')[0]:location.pathname)+'?'+q.toString()}
  const msg=$('msg');
  // N229: „Udostępnij” (N234; dawniej „Wyślij jako obrazek”, obrazek.js) – obrazek z wynikiem powstaje w przeglądarce, niczego nie wysyłamy. Kwoty użytkownika są TYLKO na obrazku:
  // wiadomość to „Sprawdź swoje:” + krótki adres z ?z=obraz (bez liczb). Na #53 napis przycisku „Udostępnij komuś, kto pali” (c.ud.l).
  if(window.ILE_OBRAZ)$('share').onclick=()=>{const w=wartosci();if(w.bad){msg.textContent='Popraw liczby – wtedy zrobię obrazek.';return}
-  const r=c.f(w.v),h=$('h1');window.ILE_OBRAZ.wyslij(window.ILE_OBRAZ.zKalkulatora(c,r,w.v,h?h.textContent.trim():''),{msg})};
+  const r=c.f(w.v),h=$('h1');window.ILE_OBRAZ.wyslij(Object.assign(window.ILE_OBRAZ.zKalkulatora(c,r,w.v,h?h.textContent.trim():''),linkWyniku()),{msg})};
  // N234: „Zapisz obrazek w telefonie” pod „Udostępnij” – sam plik PNG
  if(window.ILE_OBRAZ&&$('share-zap'))$('share-zap').onclick=()=>{const w=wartosci();if(w.bad){msg.textContent='Popraw liczby – wtedy zrobię obrazek.';return}
   const r=c.f(w.v),h=$('h1');window.ILE_OBRAZ.zapisz(window.ILE_OBRAZ.zKalkulatora(c,r,w.v,h?h.textContent.trim():''),{msg})};
@@ -217,8 +237,46 @@ function kalk(c){
  const sc=x=>(c.rel&&c.rel.includes(x.id)?2:0)+(x.cat===c.cat?1:0),inne=KALK.filter(x=>x.id!==c.id).sort((a,b)=>sc(b)-sc(a)).slice(0,3),mini=$('mini');
  if(mini&&!mini.children.length)inne.forEach(x=>{const a=el('a');a.href=url(x.id);const ee=ODCINKI.filter(o=>o.id===x.id).map(o=>o.nr).sort((p,q)=>q-p)[0];
   a.appendChild(el('small',null,(ee?'#'+ee+' · ':'')+CATS[x.cat]));a.appendChild(el('p',null,x.krot));mini.appendChild(a)});
+ // ---------- N409: gwiazdka z liczbami i wysłany wynik (liczby.js) ----------
+ function baza(x){return String(c.wst&&c.wst.set&&c.wst.set[x.id]!=null?c.wst.set[x.id]:x.v)}
+ function wart(x){const e=$('f_'+x.id);return x.chk?(e.checked?'1':'0'):e.value.trim()}
+ function inna(x,b){const w=wart(x);return x.chk||x.opt||x.txt?w!==b:!(w===b.trim()||num(w)===num(b))}
+ function zmienione(x){return !$('f_'+x.id).closest('.f').hidden&&inna(x,baza(x))}
+ const listaMoja=()=>c.lista&&c.zS(items)!==c.zS(LISTA_DOMYSLNA)?c.zS(items):null;
+ const przyklad=()=>{const b=c.wst&&!c.wst.film&&SP&&SP.querySelector('button.w.on b');return b?b.textContent:''};
+ // liczby zmienione przez człowieka (pole nietknięte zostaje przy cenie z automatu); caly = razem z liczbami wstawionego przykładu (do wysłania: odbiorca ma widzieć dokładnie ten wynik)
+ const moje=caly=>{const o={v:{}},e=przyklad();c.in.forEach(x=>{const b=caly&&e?String(x.v):baza(x);if(!$('f_'+x.id).closest('.f').hidden&&inna(x,b)&&(!LB||LB.sprawdz(c,x.id,wart(x))!=null))o.v[x.id]=wart(x)});if(e)o.e=e;const l=listaMoja();if(l&&LB&&LB.lista(l))o.l=l;return o};
+ const saMoje=o=>Object.keys(o.v).length>0||!!o.l;
+ // link „Udostępnij”: stały adres kalkulatora + liczby po „#”; bez zmian w polach = krótki adres jak dotąd
+ function linkWyniku(){if(!LB)return{};const o=moje(true),h=LB.doAdresu(o);if(!h)return c.wst&&c.wst.film?{link:window.ILE_OBRAZ.link('/kalkulatory/'+c.id+'/')+'&film='+c.wst.film}:{};
+  return{link:window.ILE_OBRAZ.link('/kalkulatory/'+c.id+'/')+(c.wst&&c.wst.film?'&film='+c.wst.film:'')+h}}
+ const LZ=LB&&$('lz-z'),LG=LB&&$('lz-g'),LU=LB&&$('lz-u'),gw=$('ul-gw');
+ const guzik=(t,f)=>{const b=el('button','lz-b',t);b.type='button';b.onclick=f;return b};
+ let kom='';
+ function zapiszMoje(){const o=moje(),d={v:o.v};if(o.l)d.l=o.l;if(o.e)d.e=o.e;if(c.wst&&c.wst.film)d.f=String(c.wst.film);
+  if(LB.zapisz(c.id,d)){ZAP=LB.odczyt(c);ZAP_JEST=true;kom='zapisane'}else kom='blad';pasek()}
+ const takieSame=()=>{const z=LB.odczyt(c);if(!z)return false;const o=moje(),n=x=>Object.keys(x.v).sort().map(k=>{const p=c.in.find(y=>y.id===k);return k+'='+(p&&(p.opt||p.chk||p.txt)?x.v[k]:num(x.v[k]))}).join('&')+'|'+(x.e||'')+'|'+(x.l||'');return n(o)===n(z)&&(z.f||'')===String(c.wst&&c.wst.film||'')};
+ function pasek(){if(!LZ)return;const w=wartosci(),o=moje(),sa=saMoje(o)&&!w.bad,gwiazda=gw&&gw.getAttribute('aria-pressed')==='true',te=takieSame();
+  LZ.textContent='';const dd=z=>z&&z.d?' '+z.d.slice(8)+'.'+z.d.slice(5,7):'';
+  if(kom==='blad')LZ.appendChild(el('span',null,'Ta przeglądarka nie pozwala zapisać liczb.'));
+  else if(te&&sa){LZ.appendChild(el('span',null,(kom==='zapisane'?'★ Zapamiętane w tym telefonie.':'★ Twoje liczby, zapamiętane w tym telefonie'+dd(LB.odczyt(c))+'.')));LZ.appendChild(guzik('Usuń liczby',()=>{LB.usun(c.id);ZAP=null;ZAP_JEST=false;kom='usuniete';pasek()}))}
+  else if(kom==='usuniete')LZ.appendChild(el('span',null,'Usunięte z tego telefonu.'));
+  else if(sa){LZ.appendChild(guzik(ZAP_JEST?'☆ Zapamiętaj nowe liczby':'☆ Zapamiętaj moje liczby',()=>{if(gw&&!gwiazda)gw.click();else zapiszMoje()}));LZ.appendChild(el('span',null,'Tylko w tym telefonie. Nic nie wysyłamy.'))}
+  else if(ZAP_JEST&&!BRAK_PRZ){const a=el('a','lz-b','Wstaw moje zapamiętane liczby');a.href=location.pathname;LZ.appendChild(a)}
+  else if(BRAK_PRZ&&ZAP_JEST){LZ.appendChild(el('span',null,'Zapamiętany przykład jest już nieaktualny – wpisz liczby jeszcze raz.'));LZ.appendChild(guzik('Usuń liczby',()=>{LB.usun(c.id);ZAP_JEST=false;kom='usuniete';pasek()}))}
+  if(kom)LZ.setAttribute('role','status');   // czytnik ekranu słyszy skutek kliknięcia (przy wczytaniu – nie)
+  LZ.hidden=!LZ.childNodes.length;
+  // napis nad polami: czyje to liczby
+  const tuOd=OD&&c.in.every(x=>!(x.id in OD.v)||!inna(x,String(OD.v[x.id])))&&(!OD.l||c.zS(items)===OD.l);
+  LG.textContent='';LG.hidden=!tuOd;if(tuOd){LG.appendChild(el('span',null,'To liczby od osoby, która to wysłała.'));LG.appendChild(guzik('Pokaż zwykły przykład',()=>{$('rst').click();LG.hidden=true}))}
+  if(LU)LU.hidden=!saMoje(moje(true))||w.bad}
+ if(LZ){const po=()=>setTimeout(()=>{if(kom&&kom!=='blad'&&!takieSame())kom='';pasek()},0);box.addEventListener('input',po);box.addEventListener('change',po);box.addEventListener('click',po);if(SP)SP.addEventListener('click',po);
+  // gwiazdka: ulubione.js zapisał już id; liczby dokładamy tylko, gdy człowiek jakieś zmienił. Zdjęcie gwiazdki kasuje też liczby.
+  if(gw)gw.addEventListener('click',()=>setTimeout(()=>{if(gw.getAttribute('aria-pressed')==='true'){if(saMoje(moje())&&!wartosci().bad)zapiszMoje();else pasek()}else{if(LB.odczyt(c)){LB.usun(c.id);kom='usuniete'}ZAP=null;ZAP_JEST=false;pasek()}},0));
+  setTimeout(pasek,0)}
+ if(DOPRZ&&przyc(DOPRZ)){const b=przyc(DOPRZ);c.wst=JSON.parse(b.dataset.w);opisPrzykladu(b)}else if(FV)opisPrzykladu(null);
  if(c.start)c.start(ustaw,P);   // N266: zgodność pól na starcie (Wigilia: ?p=12 z adresu → ptaszki 12 potraw)
- run();
+ run();document.body.classList.remove('fw-cz');
 }
 
 /* ---------- start ---------- */

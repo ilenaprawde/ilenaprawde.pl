@@ -3,9 +3,10 @@
 //   TYLKO po kliknięciu gwiazdki.
 // • Ostatnio używane: najwyżej 4 kalkulatory, w których człowiek coś zmienił w polach (sam podgląd strony się nie liczy). Zapis (ile_ostatnie_v1)
 //   TYLKO, jeśli wcześniej jednym kliknięciem włączył „Pamiętaj ostatnie” (ile_ostatnie_zgoda_v1 = '1').
-// • Zapisujemy wyłącznie identyfikatory kalkulatorów – nigdy kwot ani liczb wpisanych przez człowieka. Nic nie wysyłamy.
+// • Tu zapisujemy wyłącznie identyfikatory kalkulatorów. Liczby wpisane przez człowieka zapisuje przy tej samej gwiazdce liczby.js (N409: ile_liczby_v1,
+//   tylko po kliknięciu, tylko pola zmienione). Nic nie wysyłamy.
 // • Wiersz „Twoje kalkulatory” (#ul): na /kalkulatory/ zawsze (z „Pamiętaj ostatnie” i „Wyczyść”), na głównej tylko gdy coś jest zapisane.
-//   „Wyczyść” kasuje wszystko z tego wiersza: ulubione, ostatnie i zgodę „Pamiętaj ostatnie”.
+//   „Wyczyść” kasuje wszystko z tego wiersza: ulubione, ostatnie, zapamiętane liczby i zgodę „Pamiętaj ostatnie”.
 // Nazwy kalkulatorów: <script type="application/json" id="ul-dane"> (id → [krótka nazwa, klasa koloru kategorii]) – tylko na stronach z wierszem.
 (function () {
   var KU = 'ile_ulubione_v1', KO = 'ile_ostatnie_v1', KZ = 'ile_ostatnie_zgoda_v1', MAX_O = 4, MAX_U = 12;
@@ -70,7 +71,7 @@
     box.hidden = puste && !zawsze;
   }
   if (zg) zg.addEventListener('click', function () { try { localStorage.setItem(KZ, '1'); } catch (e) { } rysuj(); });
-  wy.addEventListener('click', function () { try { [KU, KO, KZ].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { } rysuj(); });
+  wy.addEventListener('click', function () { try { [KU, KO, KZ, 'ile_liczby_v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { } rysuj(); });
   window.addEventListener('pageshow', rysuj);   // powrót strzałką „wstecz” z kalkulatora – świeża lista
   rysuj();
 })();
