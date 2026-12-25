@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olsztyn-potancowka-sylwestrowa-2026-swieta@ilenaprawde.pl
+DTSTAMP:20261225T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T210000
+DTEND;TZID=Europe/Warsaw:20261231T010000
+SUMMARY:Potańcówka sylwestrowa na Targu Rybnym w Olsztynie – za darmo
+LOCATION:Olsztyn
+DESCRIPTION:0 zł wstęp wolny. Wspólne powitanie Nowego Roku przy tanec
+ znych przebojach. Zagra DJ Jack Grand. Warunki: Bez fajerwerków. Zabawa
+  potrwa do 1:00 w nocy. Sprawdź u organizatora: https://mok.olsztyn.pl/
+ wydarzenia/potancowka-sylwestrowa-2026/
+URL:https://mok.olsztyn.pl/wydarzenia/potancowka-sylwestrowa-2026/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Potańcówka sylwestrowa na Targu Rybnym w Olsztynie – za d
+ armo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

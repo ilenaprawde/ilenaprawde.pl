@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:grudziadz-lodowisko-park-miejski-2026-12@ilenaprawde.pl
+DTSTAMP:20261225T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T100000
+DTEND;TZID=Europe/Warsaw:20261226T194500
+SUMMARY:Grudziądz – lodowisko w Parku Miejskim – 12 zł
+LOCATION:Grudziądz
+DESCRIPTION:12 zł za osobę · rodzina 2+2: 42 zł. Lodowisko w Parku Mi
+ ejskim czynne codziennie. 45 minut jazdy za 12 zł\, ulgowy 9 zł. Warun
+ ki: Przerwa 13:45–16:00\, wejścia o pełnych godzinach. W niedzielę 
+ do 11:45 tylko dzieci do 12 lat z opiekunami. Sprawdź u organizatora: h
+ ttps://grudziadz.pl/artykul/69/25208/lodowisko-w-parku-miejskim-rozpoczy
+ na-sezon-zimowy
+URL:https://grudziadz.pl/artykul/69/25208/lodowisko-w-parku-miejskim-rozp
+ oczyna-sezon-zimowy
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Grudziądz – lodowisko w Parku Miejskim – 12 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
