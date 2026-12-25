@@ -8,9 +8,13 @@ on:
         description: "N399: tak = te same testy przy WŁĄCZONYM widoku „W okolicy” (tylko w tym przebiegu, nic nie zapisuje na stronie)"
         required: false
         default: "nie"
+      dla_mediow:
+        description: "N411: tak = te same testy przy WŁĄCZONYM nowym układzie /dla-mediow/ (tylko w tym przebiegu)"
+        required: false
+        default: "nie"
   push:
     branches: [main]
-    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "przypomnij.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_atrakcje.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json", "dane/seo_auto.json", "test_zdania.js", "strony_zmiany.js", "dane/zmiany_2027.json", "test_urzedowe.js", "test_taryfy2027.js", "test_strzalki.js", "strony_weekend.js", "strony_tydzien.js", "test_filtry.js", "test_mapa.js", "mapa_polski.js", "mapa_polski_dane.js", "dopiski.js", "test_zalozenia.js", "test_zalozenia_wyjatki.json", "uklad.js", "uklad.css", "uklad_dane.js", "test_uklad.js", "pola.js", "test_pola.js", "test_wykres.js", "liczby.js", "ulubione.js", "test_serwer.js", "test_liczby.js", "test_film.js", "test_powrot.js", "test_ulubione.js", "test_licznik.js", "dane/weekend_wydania.json", "strony_okolica.js", "okolica.css", "test_okolica.js", "dane/w_okolicy.json", "strony_ramka.js", "test_ramka.js"]
+    paths: ["test_prerender.py", "prerender.js", "zbuduj.js", "app.js", "nowy.js", "dane.js", "seo_frazy.js", "test_seo.js", "test_szukaj.js", "szukaj.js", "test_prostota.js", "rachunki.js", "strony_rachunki.js", "test_rachunki.js", "proba.css", "obrazek.js", "przypomnij.js", "test_obrazek.js", "test_porzadek.js", "mapa_strony.json", "strony_ceny.js", "strony_atrakcje.js", "strony_n214.js", "szukaj_indeks.js", "strony_info.js", "dane/poprawki.json", "dane/seo_auto.json", "test_zdania.js", "strony_zmiany.js", "dane/zmiany_2027.json", "test_urzedowe.js", "test_taryfy2027.js", "test_strzalki.js", "strony_weekend.js", "strony_tydzien.js", "test_filtry.js", "test_mapa.js", "mapa_polski.js", "mapa_polski_dane.js", "dopiski.js", "test_zalozenia.js", "test_zalozenia_wyjatki.json", "uklad.js", "uklad.css", "uklad_dane.js", "test_uklad.js", "pola.js", "test_pola.js", "test_wykres.js", "liczby.js", "ulubione.js", "test_serwer.js", "test_liczby.js", "test_film.js", "test_powrot.js", "test_ulubione.js", "test_licznik.js", "dane/weekend_wydania.json", "strony_okolica.js", "okolica.css", "test_okolica.js", "dane/w_okolicy.json", "strony_ramka.js", "test_ramka.js", "strony_media.js", "dla_mediow.css", "test_media.js", "strony_raporty.js", "dane/dla_mediow.json"]
 
 permissions:
   contents: read
@@ -32,6 +36,12 @@ jobs:
         run: |
           pip install --quiet pillow
           node -e "const f='dane/w_okolicy.json',fs=require('fs'),d=JSON.parse(fs.readFileSync(f,'utf8'));d.wlaczone=true;fs.writeFileSync(f,JSON.stringify(d))"
+          CI=true node zbuduj.js | tail -n 3
+      - name: N411 – budowa z włączonym nowym układem /dla-mediow/ (tylko na próbę, bez commitu)
+        if: github.event.inputs.dla_mediow == 'tak'
+        run: |
+          pip install --quiet pillow
+          node -e "const f='dane/dla_mediow.json',fs=require('fs'),d=JSON.parse(fs.readFileSync(f,'utf8'));d.wlaczone=true;fs.writeFileSync(f,JSON.stringify(d))"
           CI=true node zbuduj.js | tail -n 3
       - run: python test_prerender.py
       # N226: wyszukiwarka i kontrola SEO zbudowanej strony (tytuły, opisy, canonical, sitemap, JSON-LD, linki wewnętrzne, 25 fraz z seo_frazy.js)
@@ -69,6 +79,8 @@ jobs:
       - run: node test_okolica.js --duzo
       # N410: ramka „Co robić w okolicy” (/osadz/okolica/<woj>/) – daty próbne, prawdziwy iframe z innej domeny, 300/375/700 px, bez zapisu, liczba = strona województwa
       - run: node test_ramka.js
+      # N411: /dla-mediow/ – cztery kafelki na pierwszym ekranie, jedna otwarta część, stałe linki i dawne kotwice, „Wstecz”, bez JS, bez zapisu
+      - run: node test_media.js
       # N397: nowy układ kalkulatora (próba /proba/<id>/) – wyniki = żywa strona, pierwsze pole na pierwszym ekranie, 320 px, czcionka 130%, czytnik
       - run: node test_uklad.js --tabela
       # N404: wybór paliwa, „i” z prawdziwą datą odczytu, „Twoja cena” i powrót jednego pola, liczby z filmu

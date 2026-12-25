@@ -142,8 +142,15 @@ ${srodek}
 `;
 }
 
+// wysyłka „Zapytaj o wyliczenie” – jeden skrypt dla obu układów /dla-mediow/
+const wylJs = zglUrl => `<script>(function(){var f=document.getElementById('fwyl');if(!f)return;var t=document.getElementById('twyl'),m=document.getElementById('mwyl'),b=document.getElementById('bwyl'),t0=Date.now();
+f.addEventListener('submit',function(e){e.preventDefault();var x=t.value.trim();if(!x){m.textContent='Napisz, co mamy wyliczyć.';m.className='pmsg zle';t.focus();return}
+b.disabled=true;m.className='pmsg';m.textContent='Wysyłam…';
+fetch('${zglUrl}',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rodzaj:'pomysl',tekst:x.slice(0,500),id:'dla-mediow',strona:location.origin+location.pathname,www:document.getElementById('wwyl').value,ms:Date.now()-t0})})
+.then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){m.textContent=j.ok?'Dzięki! Pytanie dotarło.':(j.tekst||'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)t.value='';b.disabled=false})
+.catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>`;
 // Gotowe tematy (3–6), kalendarz zmian (60 dni), wykresy do pobrania, zasady cytowania, „Zapytaj o wyliczenie” (Worker /zgloszenie, rodzaj pomysl, id dla-mediow)
-function mediaSekcje({ RR = [], IX = null, SIX = null, IX_SVG = null, topZm = [], ZMIANY = [], dzis, baza = '', zglUrl, ikona: ik }) {
+function mediaSekcje({ RR = [], IX = null, SIX = null, IX_SVG = null, topZm = [], ZMIANY = [], dzis, baza = '', zglUrl, ikona: ik, czesci = false }) {
   const T = [];
   const R = RR[0];
   if (R) T.push({ ik: 'bus', t: R.tytul, zd: liczby(R).slice(0, 2).join(' '), u: adres(R), l: 'Raport z tabelą, wykresem i danymi' });
@@ -151,14 +158,15 @@ function mediaSekcje({ RR = [], IX = null, SIX = null, IX_SVG = null, topZm = []
   if (topZm.length) T.push({ ik: 'trending-up', t: 'Co zmieniło się w cenach w tym tygodniu?', zd: topZm.slice(0, 2).map(t => t.zd).join(' ') + (topZm.slice(0, 2).some(t => /^koszyk-/.test(t.id)) ? ' Ceny zakupów z konkretnego sklepu, nie średnia dla Polski.' : ''), u: '/ceny/', l: 'Ceny dziś' });
   const Zr = ZMIANY.filter(Z => dzis <= `${Z.rok}-01-31` && Z.W).pop();
   if (Zr) T.push({ ik: 'calendar', t: `Co drożeje od stycznia ${Zr.rok}?`, zd: Zr.W.sumaZd + ' ' + Zr.pozycje.filter(p => p.grupa !== 'kazdy' && p.kw > 0 && p.top).slice(0, 1).map(p => p.zd.replace('{kw}', zl(p.kw))).join(''), u: Zr.adres, l: 'Lista zmian ze źródłami' });
+  // r = kwota w skali roku – kolejność „najważniejszych” w nowym układzie (N411)
   const tematy = T.slice(0, 6).map(x => `<li class="dm-tem"><h3>${ik(x.ik)}${esc(x.t)}</h3><p>${esc(x.zd)}</p><p class="rk-l"><a href="${baza}${x.u}">${esc(x.l)} →</a></p></li>`).join('\n');
   // kalendarz zmian: najbliższe 60 dni – tylko z danych o zmianach z datą (dane/zmiany_RRRR.json, raporty); nic nie dopisujemy ręcznie
   const do60 = new Date(Date.parse(dzis + 'T12:00:00Z') + 60 * 864e5).toISOString().slice(0, 10);
   const K = [];
-  ZMIANY.forEach(Z => { Z.pozycje.filter(p => p.kw && !p.raport).forEach(p => { const d = p.od || `${Z.rok}-01-01`; if (d >= dzis && d <= do60) K.push({ d, t: p.zd.replace('{kw}', zl(p.kw)), u: Z.adres + '#z-' + p.id, n: 'Źródło i wyliczenie' }); }); });
+  ZMIANY.forEach(Z => { Z.pozycje.filter(p => p.kw && !p.raport).forEach(p => { const d = p.od || `${Z.rok}-01-01`; if (d >= dzis && d <= do60) K.push({ d, t: p.zd.replace('{kw}', zl(p.kw)), u: Z.adres + '#z-' + p.id, n: 'Źródło i wyliczenie', r: p.okres === 'miesiąc' ? p.kw * 12 : p.kw }); }); });
   RR.forEach(Rp => Rp.miasta.forEach(x => {
-    if (x.zmiana && x.zmiana.od >= dzis && x.zmiana.od <= do60) K.push({ d: x.zmiana.od, t: `Bilet miesięczny ${x.w}: ${zl(x.zmiana.cena)} zamiast ${zl(x.cena)}.`, u: adres(Rp) + '#' + x.slug, n: 'Źródło w raporcie' });
-    const p = x.mieszkaniec && x.mieszkaniec.pozniej; if (p && p.od >= dzis && p.od <= do60) K.push({ d: p.od, t: `Bilet dla mieszkańca ${x.w}: ${zl(p.cena)} zamiast ${zl(x.mieszkaniec.cena)}.`, u: adres(Rp) + '#' + x.slug, n: 'Źródło w raporcie' });
+    if (x.zmiana && x.zmiana.od >= dzis && x.zmiana.od <= do60) K.push({ d: x.zmiana.od, t: `Bilet miesięczny ${x.w}: ${zl(x.zmiana.cena)} zamiast ${zl(x.cena)}.`, u: adres(Rp) + '#' + x.slug, n: 'Źródło w raporcie', r: Math.abs(x.zmiana.cena - x.cena) * 12 });
+    const p = x.mieszkaniec && x.mieszkaniec.pozniej; if (p && p.od >= dzis && p.od <= do60) K.push({ d: p.od, t: `Bilet dla mieszkańca ${x.w}: ${zl(p.cena)} zamiast ${zl(x.mieszkaniec.cena)}.`, u: adres(Rp) + '#' + x.slug, n: 'Źródło w raporcie', r: Math.abs(p.cena - x.mieszkaniec.cena) * 12 });
   }));
   K.sort((a, b) => a.d.localeCompare(b.d));
   const dni = [...new Set(K.map(k => k.d))];
@@ -168,6 +176,7 @@ function mediaSekcje({ RR = [], IX = null, SIX = null, IX_SVG = null, topZm = []
   RR.forEach(Rp => wyk.push(`<li>${esc(Rp.tytul)}: <a href="/img/raporty/${Rp.id}.png" download>PNG</a> · <a href="/img/raporty/${Rp.id}.svg" download>SVG</a> · <a href="${baza}${adres(Rp)}">raport</a></li>`));
   if (IX && IX_SVG) wyk.push(`<li>Indeks cen – ${esc(SIX.nazwaPelna(IX))}: <a href="${IX_SVG}" download>SVG</a> · <a href="${baza}/indeks/${IX.miesiac}/">indeks</a></li>`);
   else wyk.push('<li>Wykres Indeksu cen pojawi się tu sam z pierwszym pełnym wydaniem (1. dnia miesiąca).</li>');
+  if (czesci) return { tematy, K, wyk, dataD };   // N411: nowy układ /dla-mediow/ (strony_media.js) – te same dane
   return `<style>.dm-tl{list-style:none;margin:0;padding:0}.dm-tem{border-top:1px solid var(--linia,#e5e0d5);padding:10px 0}.dm-tem h3{margin:0 0 4px;font-size:18px;display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;color:var(--tekst,#1a1a1a)}.dm-tem p{margin:4px 0;font-size:16px}
 .dm-kal{padding-left:20px}.dm-kal li{margin:0 0 8px;font-size:16px}.dm-kal ul{padding-left:18px;margin:6px 0 0}</style>
 <h2 id="tematy">Gotowe tematy</h2>
@@ -193,13 +202,8 @@ ${kal}
 <form id="fwyl" novalidate><label for="twyl">Co mamy wyliczyć?</label><textarea id="twyl" maxlength="500" rows="3" placeholder="Np. ile rodzina 2+2 wyda na bilety miesięczne w Krakowie przez rok?"></textarea>
 <input class="sr" tabindex="-1" autocomplete="off" id="wwyl" aria-hidden="true"><button class="cta" type="submit" id="bwyl">Wyślij pytanie</button>
 <p class="pmsg" id="mwyl" role="status" aria-live="polite"></p><p class="pinf">Nie wpisuj danych osobowych. Jeśli potrzebujesz odpowiedzi, napisz też maila (kontakt niżej).</p></form>
-<script>(function(){var f=document.getElementById('fwyl');if(!f)return;var t=document.getElementById('twyl'),m=document.getElementById('mwyl'),b=document.getElementById('bwyl'),t0=Date.now();
-f.addEventListener('submit',function(e){e.preventDefault();var x=t.value.trim();if(!x){m.textContent='Napisz, co mamy wyliczyć.';m.className='pmsg zle';t.focus();return}
-b.disabled=true;m.className='pmsg';m.textContent='Wysyłam…';
-fetch('${zglUrl}',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rodzaj:'pomysl',tekst:x.slice(0,500),id:'dla-mediow',strona:location.origin+location.pathname,www:document.getElementById('wwyl').value,ms:Date.now()-t0})})
-.then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){m.textContent=j.ok?'Dzięki! Pytanie dotarło.':(j.tekst||'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)t.value='';b.disabled=false})
-.catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>
+${wylJs(zglUrl)}
 `;
 }
 
-module.exports = { wczytaj, adres, opisSeo, liczby, tresc, ld, lista, LIC_ZDANIE, zl, dataD, indeksSvg, mediaSekcje };
+module.exports = { wczytaj, adres, opisSeo, liczby, tresc, ld, lista, LIC_ZDANIE, zl, dataD, indeksSvg, mediaSekcje, wylJs, LIC };

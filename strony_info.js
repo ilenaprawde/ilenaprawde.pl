@@ -336,7 +336,7 @@ const KOPIUJ = `<script>document.addEventListener('click',function(e){var b=e.ta
 function ok(){var s=b.textContent;b.textContent='Skopiowano ✓';setTimeout(function(){b.textContent=s},2500)}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,function(){t.select()});else{t.select();try{document.execCommand('copy');ok()}catch(x){}}})</script>`;
 const wklejBlok = (c, baza = '') => `<details class="wklej" id="wklej"><summary>Wklej u siebie</summary>
-   <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="${baza}/dla-mediow/">Jak to zrobić →</a></p>
+   <p class="small">Masz bloga albo stronę? Wklej ten kalkulator za darmo – bez reklam i ciasteczek. <a href="${baza}/dla-mediow/${require('./strony_media.js').WL() ? '#kalkulator' : ''}">Jak to zrobić →</a></p>
    <textarea id="kod-${c.id}" class="kod" rows="4" readonly aria-label="Kod do wklejenia">${esc(kod(c))}</textarea>
    <button type="button" class="kopiuj" data-kod="kod-${c.id}">Kopiuj kod</button>
   </details>`;
@@ -526,4 +526,4 @@ ${WYSOKOSC_JS}
 `;
 }
 
-module.exports = { polaI, stanyAuto, NOTA_LEKI, KALK_LEKI, notaLeki, oNas, zasady5, kontekstLiczb, jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };
+module.exports = { WYS_WYC, odm, esc, ORIGIN, polaI, stanyAuto, NOTA_LEKI, KALK_LEKI, notaLeki, oNas, zasady5, kontekstLiczb, jakLiczymy, dlaMediow, przykladMedia, STALY_MEDIA, osadz, wklejBlok, kod, KOPIUJ, wczytaj, KONTAKT, skadLiczby, zrodloKalk, linijkaZrodla, URZEDOWE };

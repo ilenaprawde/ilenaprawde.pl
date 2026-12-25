@@ -141,6 +141,15 @@ function listaMiast(D) {
 }
 
 // ---------- /dla-mediow/ i strona województwa ----------
+// wybór województwa i miasta, podgląd i kod – wspólne dla obu układów /dla-mediow/ (N411: w nowym część otwiera i przewija strony_media.js)
+const wyborJs = (baza, nowa = false) => `<script>(function(){${KOD_JS}
+var w=document.getElementById('ro-w'),m=document.getElementById('ro-m'),D=null;
+function kod(){var o=m.options[m.selectedIndex],x={w:w.value,wn:w.options[w.selectedIndex].text,v:m.value,n:o.getAttribute('data-n')||'',h:o.getAttribute('data-h')||''};
+document.getElementById('kod-okolica').value=kodR(x);var p=document.getElementById('ro-p'),u='${baza}${KAT_A}'+x.w+'/'+(x.v?'?miasto='+x.v:'');if(p.getAttribute('src')!==u)p.setAttribute('src',u)}
+function miasta(){while(m.options.length>1)m.remove(1);m.value='';((D||{})[w.value]||{miasta:[]}).miasta.forEach(function(x){var o=document.createElement('option');o.value=x.v;o.textContent=x.n+' ('+x.ile+')';o.setAttribute('data-n',x.n);o.setAttribute('data-h',x.h);m.appendChild(o)})}
+function adres(){var h=${nowa ? '/^#(?:okolica|portal)=([a-z-]+)$/' : '/^#okolica=([a-z-]+)$/'}.exec(location.hash);if(!h||![].some.call(w.options,function(o){return o.value===h[1]}))return;w.value=h[1];miasta();kod()${nowa ? '' : ";document.getElementById('okolica').scrollIntoView()"}}
+w.addEventListener('change',function(){miasta();kod()});m.addEventListener('change',kod);adres();addEventListener('hashchange',adres);
+fetch('${baza}${KAT_A}miasta.json').then(function(r){return r.json()}).then(function(d){D=d;var v=m.value;miasta();m.value=v;if(m.selectedIndex<0)m.value='';kod()}).catch(function(){})})()</script>`;
 const sekcjaMedia = (baza = '') => { const [n0, s0] = WOJ[0], o = { w: s0, wn: n0, v: '', n: '', h: '' };
   return `<h2 id="okolica">Co robić w okolicy – ramka na Twoją stronę</h2>
 <p>Dla portali lokalnych: 5–6 najbliższych darmowych i tanich wyjść w Twoim mieście albo województwie. Za darmo, bez reklam i ciasteczek. Oferty zmieniają się same.</p>
@@ -151,14 +160,7 @@ const sekcjaMedia = (baza = '') => { const [n0, s0] = WOJ[0], o = { w: s0, wn: n
 <textarea id="kod-okolica" class="kod" rows="5" readonly aria-label="Kod ramki do wklejenia">${escR(kod(o))}</textarea>
 <button type="button" class="kopiuj" data-kod="kod-okolica">Kopiuj kod</button>
 <p class="small">Wklej kod w trybie HTML (WordPress: blok „Własny HTML”). Gdy w mieście nie ma ofert, ramka pokazuje całe województwo.</p>
-<script>(function(){${KOD_JS}
-var w=document.getElementById('ro-w'),m=document.getElementById('ro-m'),D=null;
-function kod(){var o=m.options[m.selectedIndex],x={w:w.value,wn:w.options[w.selectedIndex].text,v:m.value,n:o.getAttribute('data-n')||'',h:o.getAttribute('data-h')||''};
-document.getElementById('kod-okolica').value=kodR(x);var p=document.getElementById('ro-p'),u='${baza}${KAT_A}'+x.w+'/'+(x.v?'?miasto='+x.v:'');if(p.getAttribute('src')!==u)p.setAttribute('src',u)}
-function miasta(){while(m.options.length>1)m.remove(1);m.value='';((D||{})[w.value]||{miasta:[]}).miasta.forEach(function(x){var o=document.createElement('option');o.value=x.v;o.textContent=x.n+' ('+x.ile+')';o.setAttribute('data-n',x.n);o.setAttribute('data-h',x.h);m.appendChild(o)})}
-function adres(){var h=/^#okolica=([a-z-]+)$/.exec(location.hash);if(!h||![].some.call(w.options,function(o){return o.value===h[1]}))return;w.value=h[1];miasta();kod();document.getElementById('okolica').scrollIntoView()}
-w.addEventListener('change',function(){miasta();kod()});m.addEventListener('change',kod);adres();addEventListener('hashchange',adres);
-fetch('${baza}${KAT_A}miasta.json').then(function(r){return r.json()}).then(function(d){D=d;var v=m.value;miasta();m.value=v;if(m.selectedIndex<0)m.value='';kod()}).catch(function(){})})()</script>
+${wyborJs(baza)}
 `; };
 // strona województwa w „W okolicy”: dyskretny zwinięty link na dole
 const wklejWoj = (s, baza = '') => `<details class="zgl we-mst"><summary>Wklej te oferty na swoją stronę</summary><p class="pyt">Prowadzisz portal albo stronę miasta? <a href="${baza}/dla-mediow/#okolica=${s}">Weź gotową ramkę za darmo</a>. <a href="${baza}${KAT_A}${s}/">Zobacz, jak wygląda</a>.</p></details>`;
@@ -181,4 +183,4 @@ if (require.main === module) {
   else if (co === 'kod' && m) { const x = dlaMiasta(D, m, '', process.argv.includes('--samo-miasto')); if (!x) { console.error(`Nie znam miasta „${m}” – podaj województwo albo nazwę z: node strony_ramka.js lista`); process.exit(1); } console.log(`${x.adres}\nOfert dziś: ${x.ile}\n\n${x.kod}`); }
   else { console.log('Użycie: node strony_ramka.js kod "Białystok" [--samo-miasto] | node strony_ramka.js lista'); process.exit(2); }
 }
-module.exports = { KAT_A, WYS, ramka, wybierzR, minelaR, daneR, miasta, strona, listaMiast, sekcjaMedia, wklejWoj, kod, dlaMiasta, wczytajDane };
+module.exports = { KAT_A, WYS, ramka, wybierzR, minelaR, daneR, miasta, strona, listaMiast, sekcjaMedia, wyborJs, wklejWoj, kod, dlaMiasta, wczytajDane };

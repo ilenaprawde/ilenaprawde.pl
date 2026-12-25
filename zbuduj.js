@@ -83,6 +83,7 @@ const SZM = require('./strony_zmiany.js');
 const SRP = require('./strony_raporty.js');   // N364: dział Raporty – /raporty/ i /raporty/<id>/ (raporty dla mediów, dane/raporty/*-strona.json z fabryki)
 const RAPORTY = SRP.wczytaj();
 { const RB = RAPORTY.find(R => R.rodzaj === 'bilety'); if (RB) SC.ustawRaport({ u: SRP.adres(RB), t: RB.tytul }); }   // N364: link z /ceny/transport/
+const SMED = require('./strony_media.js');   // N411: /dla-mediow/ z kafelkami
 const SI = require('./strony_info.js');   // N259: /jak-liczymy/, /dla-mediow/, /osadz/<id>/ (kalkulator do wklejenia)   // N239: /ceny/zmiany-RRRR/ – co zdrożeje od 1 stycznia (dane/zmiany_RRRR.json)
 const ZMIANY = SZM.wczytaj();
 const PY = process.platform === 'win32' ? 'python' : 'python3';   // N202: chmura/Actions (Linux) nie mają polecenia `python`
@@ -1290,7 +1291,7 @@ ${analityka}
   let strInfo;   // N359: używana też po Indeksie (/o-nas/)
   // ---- N259: dział Informacje – /jak-liczymy/ (źródła i częstotliwość z eksportu fabryki, ostatnio sprawdzone ceny, rejestr poprawek) i /dla-mediow/ ----
   {
-    strInfo = (plik, S, okr, menu = '') => zapisz(cel(plik), glowa(head({ title: S.tytul + ' | Ile Naprawdę', desc: S.opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: S.ld })) + `
+    strInfo = (plik, S, okr, menu = '', { proba = false, css = '' } = {}) => { const h = (proba ? glowaProby : glowa)(head({ title: S.tytul + ' | Ile Naprawdę', desc: S.opis, canonical: ORIGIN + '/' + plik.replace(/index\.html$/, ''), ld: S.ld })).replace(proba ? UKLAD_CSS + '\n' : '', '').replace('</head>', css + '</head>') + `
 <body class="dz-zakupy doc info" data-baza="${BAZA}">
 ${banerPremium({ k: true, stop: 'codzienne życie?', baza: BAZA, menu })}
 <main class="col nad">
@@ -1298,25 +1299,28 @@ ${banerPremium({ k: true, stop: 'codzienne życie?', baza: BAZA, menu })}
 ${okruszki(okr, BAZA)}
 ${S.html}
 </section>
-${stopkaN}
+${proba ? stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '') : stopkaN}
 </main>
 ${SI.KOPIUJ}
-${analityka}
+${proba ? '' : analityka}
 </body>
 </html>
-`);
+`; if (proba) PROBY.push(['proba/' + plik, h]); else zapisz(cel(plik), h); };
     const JL = SI.jakLiczymy({ I: window.ILE, CD: CENY_D, poprawki: SI.wczytaj(fs), baza: BAZA });
     JL_LASTMOD = JL.lastmod;
     strInfo('jak-liczymy/index.html', JL, [['Jak liczymy']]);
     // N364: /dla-mediow/ – Gotowe tematy, Kalendarz zmian cen (60 dni), Wykresy do pobrania (raporty + wykres Indeksu jako SVG z podpisem), Zasady cytowania, Zapytaj o wyliczenie
-    const DM_DODATKI = (() => {
+    // N411: nowy układ (kafelki) – strony_media.js; przełącznik dane/dla_mediow.json: wyłączony = dotychczasowa strona + próba /proba/dla-mediow/, włączony = nowy układ na żywo
+    const DM_MEDIA = (() => {
       const dzisM = dataPL(Date.now()), IXp = SIX.wydania().find(W => !W.probny && !SIX.niepelne(W)) || null;
       let ixSvg = null;
       if (IXp) { const plik = `img/wykresy/indeks-${IXp.miesiac}.svg`, t = SRP.indeksSvg(IXp, SIX);
         if (t) { let st = null; try { st = fs.readFileSync(plik, 'utf8'); } catch (e) {} if (st !== t) zapisz(plik, t); ixSvg = '/' + plik; } }
-      return SRP.mediaSekcje({ RR: RAPORTY, IX: IXp, SIX, IX_SVG: ixSvg, topZm: SC.top(CENY.P.filter(p => SC.swieza(p, DZIS_C)), 3), ZMIANY, dzis: dzisM, baza: BAZA, zglUrl: ZGL_URL, ikona: ik => N214.ikona(ik, 'tik m') });
+      return { RR: RAPORTY, IX: IXp, SIX, IX_SVG: ixSvg, topZm: SC.top(CENY.P.filter(p => SC.swieza(p, DZIS_C)), 3), ZMIANY, dzis: dzisM, baza: BAZA, zglUrl: ZGL_URL, ikona: ik => N214.ikona(ik, 'tik m') };
     })();
-    strInfo('dla-mediow/index.html', SI.dlaMediow({ I: window.ILE, katUrl, ikona: ik => N214.ikona(ik, 'tik m'), baza: BAZA, CD: CENY_D, sezon: (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })(), dzis: process.env.SEZON_DZIS || dataPL(Date.now()), dodatki: DM_DODATKI }), [['Dla mediów']]);   // N268: przykład z sezonu; N364: dodatki
+    const DM_O = { I: window.ILE, katUrl, ikona: ik => N214.ikona(ik, 'tik m'), baza: BAZA, CD: CENY_D, sezon: (() => { try { return JSON.parse(fs.readFileSync('dane/sezon.json', 'utf8')); } catch (e) { return null; } })(), dzis: process.env.SEZON_DZIS || dataPL(Date.now()), media: DM_MEDIA };   // N268: przykład z sezonu; N364: dodatki
+    const dmNowa = proba => strInfo('dla-mediow/index.html', SMED.strona(DM_O), [['Dla mediów']], '', { proba, css: `<link rel="stylesheet" href="/dla_mediow.css?v=${V('dla_mediow.css')}">\n` });
+    if (SMED.WL()) dmNowa(false); else { strInfo('dla-mediow/index.html', SI.dlaMediow(Object.assign({ dodatki: SRP.mediaSekcje(DM_MEDIA) }, DM_O)), [['Dla mediów']]); dmNowa(true); }
   }
 
   // ---- N214: /oszczednosci/ – ranking oszczędności (prerender: cała lista w HTML; „Moje” = oszczednosci.js) ----
@@ -1919,6 +1923,7 @@ ${analityka}
     [['proba/index.html', '/'], ['proba/pizza/index.html', '/kalkulatory/pizza/'], ['proba/glowna-baner/index.html', '/'], ['proba/abonamenty/index.html', '/abonamenty/'],
      ['proba/promocje-pizza/index.html', '/promocje-pizza/'], ['proba/prywatnosc/index.html', '/prywatnosc/'], ['proba/regulamin/index.html', '/regulamin/'], ['proba/404.html', '/'],
      ...(OKOL ? [['proba/okazje/index.html', '/okazje/'], ['proba/w-okolicy/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/w-okolicy/${w}/index.html`, `/weekend/${w}/`])] : []),   // N399: po włączeniu adres próby prowadzi do żywej strony
+     ...(SMED.WL() ? [['proba/dla-mediow/index.html', '/dla-mediow/']] : []),   // N411
      ...UKLAD.PO_PROBIE.map(id => [`proba/${id}/index.html`, `/kalkulatory/${id}/`]),   // N401: skończona próba układu → żywy kalkulator
      ...KALK.map(c => [`proba/kalkulatory/${c.id}/index.html`, `/kalkulatory/${c.id}/`])].forEach(([p, d]) => prz(p, d));
     PROBY.forEach(([p, h]) => zapisz(p, h));   // N397: /proba/<id>/ – działające strony próby (uklad_dane.js → PROBA)
