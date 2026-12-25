@@ -1654,6 +1654,8 @@ ${analityka}
   {
     const dzisB = dataPL(Date.now()), DW = SW.wczytaj(fs, dzisB, OKOL ? console.log : undefined), DT = ST.wczytaj(fs, dzisB, OKOL ? console.log : undefined), D = SO.dane(DW, DT, window.ILE);
     OKOLICA_D = D;
+    // N410: ramki „Co robić w okolicy” do wklejenia na portalach lokalnych – /osadz/okolica/<woj>/ (adres stały) + lista miast dla /dla-mediow/ i fabryki
+    { const RO = require('./strony_ramka.js'); SW.WOJ.forEach(([, w]) => zapisz(cel(`osadz/okolica/${w}/index.html`), RO.strona(w, D, analityka))); zapisz(cel('osadz/okolica/miasta.json'), JSON.stringify(RO.listaMiast(D))); }
     const proba = !OKOL, sc = proba ? SO.PROBA : SO.ADRES, wT = new Set(DT.karty.map(k => k.id)), md = x => crypto.createHash('md5').update(x).digest('hex').slice(0, 8), css = `<link rel="stylesheet" href="/okolica.css?v=${V('okolica.css')}">\n</head>`;
     // próba nie ma własnych plików .ics – korzysta z tych, które są już na stronie; po włączeniu wszystkie są w /weekend/przypomnij/
     // N400: atrakcje (OKAZJE, dane.js) – bilet na sezon z terminem dostaje to samo przypomnienie co na /okazje/ (przed końcem promocji), z linkiem do karty w „W okolicy”; w próbie własne pliki .ics

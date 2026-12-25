@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=ce85696f">
+<link rel="stylesheet" href="/proba.css?v=18f7f8fb">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/okolica.css?v=36c63ee1">
 </head>
@@ -280,6 +280,8 @@ K.forEach(function (k) { var x = gd(k) + gq(k); (P[x] = P[x] || []).push(k); });
 Object.keys(P).sort().forEach(function (x) { out = out.concat(przeplot(P[x], gm, ost, n)); });
 return out;
 }
+function zyjeO(k, dz) { return k.D.length > 0 || !!k.n && (!k.n[2] || k.n[2] >= dz); }
+function razO(A, odk) { var b = {}; return A.filter(function (k) { if (!k.s || odk[k.id]) return true; if (b[k.s]) return false; return b[k.s] = true; }); }
 function odmO(n) { return n === 1 ? 'oferta' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'oferty' : 'ofert'; }
 function zdanieO(n, all, f) { return f ? n + ' z ' + all + ' ofert.' : n + ' ' + odmO(n) + ' na najbliższe dni.'; }
 function FORM(g) { var fw = g('fwe'); if (!fw) return; var t0 = Date.now(), ms = g('we-ms'), bt = g('we-bt');
@@ -295,7 +297,7 @@ var dz = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(
 var s = g('we-woj'), msc = g('we-msc'), dla = g('we-dla'), dn = g('we-dni'), inf = g('we-inf'), nied = g('we-nied'), wc = g('we-wiec'), z0 = g('we-0f'), OL = g('we-l'), zi = g('we-ile'), f = all('#we-f button');
 var fv = '', fd = '', dS = {}, pin = '', lim = NAR, odk = {}, pliki = {}, tura = 0, SK = null, B = [], byId = {}, akt = s && s.value;
 function od(D) { return D.filter(function (x) { return x >= dz; }); }
-function zyje(k) { return k.D.length > 0 || !!k.n && (!k.n[2] || k.n[2] >= dz); }   // N400: k.n = karta bez dnia [zakup min. N dni przed, sezon, kup do]
+function zyje(k) { return zyjeO(k, dz); }
 function wDniu(k, d) { return k.n ? k.n[0] > 0 && d >= plusD(dz, k.n[0]) : k.D.indexOf(d) >= 0; }
 function zSkrotu(P) { return P.k.map(function (x) { var bz = typeof x[3] !== 'string'; return { n: bz ? x[3] : null, w: P.w[x[0]], r: RR[x[1]], z: x[2] & 1, a: x[2] & 2, D: bz ? [] : od(x[3].split('').map(function (c) { return P.d[ZN.indexOf(c)]; })), s: x[4], q: x[1] === 'n' ? 1 : 0, id: x[5], m: P.m && P.m[x[6]], al: x[7] || '', el: null }; }); }
 var EL = all('.we-k'), L = PL ? zSkrotu(PL) : EL.map(function (e) { var d = e.dataset; return { n: d.n ? [+d.wyp, +d.rok, d.do] : null, id: d.id, w: akt, m: d.miasto, r: d.rodzaj, z: +d.z, a: +d.a, q: +d.q, D: od(d.dni.split(' ')), s: +d.s || 0, al: d.al || '', b: +d.b, el: e }; }).sort(function (a, b) { return a.b - b.b; });
@@ -313,7 +315,7 @@ function maK(k, v) { return !v || k.r === v; }
 function maO(k, v) { return !v || (v === 'dzieci' ? k.z : k.a); }
 function wM(k, o) { return !o || !o.value || ('|' + o.dataset.m + '|').indexOf('|' + k.m + '|') >= 0; }
 function opc() { return msc && msc.value ? msc.options[msc.selectedIndex] : null; }
-function raz(A, bezO) { var b = {}; return A.filter(function (k) { if (!k.s || (!bezO && odk[k.id])) return true; if (b[k.s]) return false; return b[k.s] = true; }); }   // sieć w kilku miastach liczy się raz: pierwszy lokal, który pasuje do filtrów
+function raz(A, bezO) { return razO(A, bezO ? {} : odk); }   // sieć w kilku miastach liczy się raz: pierwszy lokal, który pasuje do filtrów
 function licz(fn) { return raz(L.filter(fn)).length; }
 function mapa() { if (!SK) return; var c = {}, A = SK.filter(function (k) { return maD(k) && maO(k, fd) && maK(k, fv); }), P = {}, n; A.forEach(function (k) { (P[k.w] = P[k.w] || []).push(k); });
 function ileW(w) { return w === 'polska' ? raz(A, 1).length : raz(P[w] || [], 1).length; }
@@ -355,7 +357,7 @@ h.slice(1).split('&').forEach(function (x) { var i = x.indexOf('='); if (i > 0) 
 var r = P.rodzaj || '', x; for (x in RN) if (RN[x] === r) r = x; rodz(f.length && RN[r] ? r : ''); kto(dla && (P.dla === 'dzieci' || P.dla === 'znajomi') ? P.dla : '');
 ustaw('dni' in P ? dniZ(P.dni) : start());
 v = P.miasto; o = msc && v && [].filter.call(msc.options, function (y) { return y.value === v; })[0]; if (msc) msc.value = o ? v : ''; odN();
-if ('miasto' in P && !o && inf && L.length && !L.every(function (k) { return slug(k.m) === v; })) { inf.textContent = PL ? 'Tego miasta nie ma na liście większych miast. Wybierz województwo – tam są też mniejsze miejscowości.' : 'Nie mamy teraz ofert dla tego miasta. Pokazujemy całe województwo.'; inf.hidden = false; } }
+if ('miasto' in P && !o && inf && L.length && !L.every(function (k) { return slug(k.m) === v; })) { inf.textContent = PL ? 'Tego miasta nie ma na liście większych miast. Wybierz województwo – tam są też mniejsze miejscowości.' : BRAK_MIASTA; inf.hidden = false; } }
 function cel(v) { try { localStorage.setItem(KL, v); } catch (e) {} var q = /[?&](z=[a-z]{2,12})(&|$)/i.exec(location.search); return (document.body.dataset.baza || '') + OP.sc + (v === 'polska' ? '' : v + '/') + (q ? '?' + q[1] : '') + (!L.length ? (/^#[a-z]+=/.test(location.hash) ? location.hash.replace(/([#&])miasto=[^&]*&?/, '$1') : '') : hasz(true) || (start().length ? '#dni=wszystkie' : '')); }
 if (s) s.addEventListener('change', function () { if (s.value) location.href = cel(s.value); });
 all('.mp a').forEach(function (a) { a.addEventListener('click', function () { a.setAttribute('href', cel(a.dataset.w)); }); });
@@ -381,7 +383,7 @@ var o = window.ILE_OBRAZ.zWeekendu(Object.assign({}, d, { gdzie: k.m + ' · ' + 
 if (L.length) { zAdresu(); window.addEventListener('hashchange', zAdresu); }
 FORM(g);
 }
-var slug=t => String(t).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+var slug=t => String(t).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),BRAK_MIASTA="Nie mamy teraz ofert dla tego miasta. Pokazujemy całe województwo.";
 przegladarka(12);(function obrys() {
 [].forEach.call(document.querySelectorAll('.mp-s'), function (s) {
 var o = s.querySelector('.mp-ob'), f = function (a) { var c = a || s.querySelector('a[aria-current]'); if (c) o.setAttribute('href', '#mp-' + c.dataset.w); else o.removeAttribute('href'); o.classList.toggle('mp-tu', !!a); };

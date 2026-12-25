@@ -399,7 +399,7 @@ function dlaMediow({ I, katUrl, ikona, baza = '', sezon = null, dzis = new Date(
   const html = `<h1>${tytul}</h1>
 <p class="lead">Piszesz o cenach, rachunkach albo oszczędzaniu? Weź gotowy temat z liczbami albo wklej u siebie nasz kalkulator – czytelnik od razu sprawdzi swoją kwotę.</p>
 ${zasady5(baza)}
-${dodatki}<h2 id="wklej">Kalkulator na Twoją stronę</h2>
+${dodatki}${require('./strony_ramka.js').sekcjaMedia(baza)}<h2 id="wklej">Kalkulator na Twoją stronę</h2>
 <h3>Jak wkleić</h3>
 <ol class="jl-lista">
 <li>Wybierz kalkulator z listy niżej.</li>

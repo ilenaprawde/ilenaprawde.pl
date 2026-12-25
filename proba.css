@@ -1016,6 +1016,8 @@ html{scroll-padding-top:calc(var(--pmh) + 12px)}   /* kotwice, focus przy Tab i 
 .dm-ram-pod{margin:10px 0 6px;font-weight:700}
 .dm-ramka{border:1px dashed var(--linia);border-radius:12px;padding:2px;max-width:660px;box-sizing:border-box}
 .dm-ramka iframe{display:block}.dm-okno{position:relative;overflow:hidden}.dm-okno::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}.dm-caly{display:block;text-align:center;font-weight:600;margin:6px 8px 8px}
+/* N410: /dla-mediow/ – ramka „Co robić w okolicy” */
+.dm-ok{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;max-width:360px}.dm-ok label{font-size:14px;margin-top:6px}.dm-ok select{min-height:44px;width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--linia);border-radius:10px;background:var(--karta);color:var(--tekst)}.dm-ro{max-width:726px}
 .dm-osobno{margin:4px 0 12px}
 /* N273: duży wykres Indeksu – przyciski-legenda (włącz/wyłącz linię), kropki z dymkiem, oś zł / % (indeks_wykres.js) */
 .ix-pok{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--tekst)}

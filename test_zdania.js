@@ -220,7 +220,7 @@ async function przegladarka(KOR) {
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const B = `http://127.0.0.1:${srv.address().port}`, bledy = [];
   const adresy = (fs.readFileSync(path.join(KOR, 'sitemap.xml'), 'utf8').match(/<loc>[^<]*/g) || []).map(x => x.slice(5).replace(/^https?:\/\/[^/]+/, ''));
-  adresy.push('/indeks/', '/tydzien/', '/nie-ma-takiej-strony/', '/osadz/czajnik/', '/osadz/wigilia/', '/osadz/pensja-netto/');
+  adresy.push('/indeks/', '/tydzien/', '/nie-ma-takiej-strony/', '/osadz/czajnik/', '/osadz/wigilia/', '/osadz/pensja-netto/', '/osadz/okolica/podlaskie/');
   const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
   const sprawdzTekst = (adres, t) => t.split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).forEach(l => bledyTekstu(l).forEach(e => bledy.push(`${adres} (po JS): ${e} – „${l.slice(0, 160)}”`)));
   for (const a of adresy) {

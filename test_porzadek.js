@@ -71,7 +71,8 @@ for (const u of Object.keys(strony).filter(x => tech(x) && !strony[x].przekier))
   if (mapaSt.includes(u)) blad(u, 'strona techniczna w sitemap');
   if (!can.startsWith(ORIGIN + '/') || !istnieje(can.slice(ORIGIN.length))) blad(u, `strona techniczna: canonical na nieistniejący adres (${can || 'brak'})`);
   if (/<script[^>]+src="(?:https?:)?\/\//.test(s.h)) blad(u, 'strona techniczna: skrypt spoza ilenaprawde.pl');
-  if (!s.linkiPelne.some(l => l.startsWith(ORIGIN + '/kalkulatory/') || l.startsWith('/kalkulatory/'))) blad(u, 'strona techniczna: brak linku do pełnego kalkulatora');
+  const cel = (MAPA.techniczne.find(z => z.cel && new RegExp(z.wzor).test(u)) || { cel: '/kalkulatory/' }).cel;   // N410: ramka „Co robić w okolicy” prowadzi do /weekend/
+  if (!s.linkiPelne.some(l => l.startsWith(ORIGIN + cel) || l.startsWith(cel))) blad(u, `strona techniczna: brak linku do pełnej strony (${cel})`);
   const wejscie = Object.values(strony).some(x => x !== s && !x.plik.startsWith('proba/') && x.linki.includes(u)), bezLinkow = MAPA.techniczne.some(z => z.bez_linkow && new RegExp(z.wzor).test(u));   // N397: próba układu – celowo bez linków
   if (bezLinkow ? wejscie : !wejscie) blad(u, bezLinkow ? 'strona próby: jest do niej link ze strony' : 'strona techniczna: żadna strona do niej nie linkuje');
 }

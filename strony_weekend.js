@@ -218,11 +218,16 @@ const zDziecmi = k => dlaK(k) === 'dzieci' || (dlaK(k) === 'wszyscy' && !DOROSLI
 const zeZnajomymi = k => dlaK(k) === 'znajomi' || (dlaK(k) === 'wszyscy' && !TYLKO_DZIECI.test(tekstW(k)));
 const sekK = k => [0, 1, 2].includes(k.sek) ? k.sek : (k.stala ? 2 : (k.rodzaj === 'darmo' ? 0 : 1));
 // N371 (decyzja właściciela 20.12.2026): miejsce stałe/sezonowe bez godzin na stronie organizatora (bg: true) – zamiast godzin jedna linijka z linkiem
-const BEZ_GODZIN = 'Godziny i ewentualne zamknięcia sprawdź przed wyjściem';
+const BEZ_GODZIN = 'Godziny i ewentualne zamknięcia sprawdź przed wyjściem', SEANSE = 'Godziny seansów sprawdź w repertuarze';
 
 // N388: długie warunki albo wyliczenie (> 28 słów) – każda część po średniku w osobnej linii (czytelniej na telefonie; test_zdania max 30 słów)
 const linie = (t, esc) => t.split(/\s+/).length > 28 ? t.split(/;\s+/).map(esc).join(';<br>') : esc(t);
 
+// N373: promocja – „180 zł zamiast 260 zł (−30%)”, pod spodem za co (np. za tor na godzinę, do 6 osób). N410: ta sama cena na karcie i w ramce /osadz/okolica/
+function cenaK(k) {
+  const zaCo = (k.pod || '').replace(/\s*zamiast .*$/, '');
+  return { kw: k.kwT || (k.kw === 0 ? '0\u00a0zł' : kwota(k.kw)), pod: k.zw != null ? `zamiast ${kwota(k.zw)}${zaCo ? ' · ' + zaCo : ''}` : k.pod || (k.rodzaj === 'darmo' ? 'wstęp wolny' : '') };
+}
 const SIEC_MAX = 15;   // N391: w Całej Polsce sieć bywa w kilkudziesięciu miastach
 function karta(k, h) {
   const { esc, ikona, udostepnij } = h;
@@ -231,15 +236,13 @@ function karta(k, h) {
   const ics = h.icsHref ? h.icsHref(k) : `${h.sc || '/weekend'}/przypomnij/${k.id}.ics`;   // N399: haczyki h.icsHref, h.atr, h.kiedyTxt, h.warHtml – tylko „W okolicy” (strony_okolica.js); bez nich karta jak dotąd
   const dla = dlaK(k), sw = !!h.swieta, dniS = k.dni.map(d => d.d).sort();
   const inne = (h.siecInne || {})[k.id] || [];   // N375: ta sama promocja sieci w innych miastach województwa
-  // N373: promocja – „180 zł zamiast 260 zł (−30%)”, pod spodem za co (np. za tor na godzinę, do 6 osób)
-  const zaCo = (k.pod || '').replace(/\s*zamiast .*$/, '');
-  const pod = k.zw != null ? `zamiast ${kwota(k.zw)}${zaCo ? ' · ' + esc(zaCo) : ''}` : esc(k.pod || (k.rodzaj === 'darmo' ? 'wstęp wolny' : ''));
+  const C = cenaK(k), pod = esc(C.pod);
   return `<li class="we-k" id="w-${k.id}" data-id="${k.id}" data-rodzaj="${k.rodzaj}" data-z="${zDziecmi(k) ? 1 : 0}" data-a="${zeZnajomymi(k) ? 1 : 0}" data-q="${grupaK(k)}" data-miasto="${esc(k.miasto)}" data-dni="${dniS.join(' ')}"${(h.siec2 || new Set()).has(k.id) ? ' data-siec2="1"' : ''}${k.tyg ? ` data-tyg="1" data-g="${esc(k.bg ? (k.dop || '') : godziny(k.dni[0]))}"` : ''}${h.atr ? h.atr(k) : ''}>
  <p class="we-r"><b class="we-zn we-${k.rodzaj}">${esc(RODZAJ[k.rodzaj])}${k.rodzaj === 'taniej' && k.proc ? ` −${k.proc}%` : ''}</b>${dorosli(k) ? ' <b class="we-zn we-18">Od 18 lat</b>' : ''}${dorosli(k) ? '' : DLA[dla] ? ' ' + DLA[dla] : (k.dzieci ? ' z dziećmi' : '')}</p>
- <p class="we-kw"><b>${k.kwT ? esc(k.kwT) : k.kw === 0 ? '0\u00a0zł' : kwota(k.kw)}</b><span>${pod}</span></p>
+ <p class="we-kw"><b>${esc(C.kw)}</b><span>${pod}</span></p>
  <h3 class="we-t">${esc(k.t)}</h3>
  <p class="we-g">${ikona('map-pin', 'tik m')}${esc(k.miasto)}${h.polska ? ', ' + esc(wojNazwa(k.woj)) : ''} · <span class="we-kd">${esc(h.kiedyTxt ? h.kiedyTxt(k) : k.tyg ? kiedyTyg(k, h.dzis) : kiedy(k, sw))}</span></p>
- <p class="we-o">${esc(k.opis)}</p>${k.bg ? (k.rep ? `\n <p class="we-w we-bg">Godziny seansów sprawdź w repertuarze: <a href="${esc(k.rep)}" target="_blank" rel="noopener nofollow">repertuar kina</a>.</p>` : `\n <p class="we-w we-bg">${BEZ_GODZIN}: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">strona organizatora</a>.</p>`) : ''}${inne.length ? `\n <p class="we-w we-siec">Ta sama promocja także w: ${inne.slice(0, SIEC_MAX).map(([id, m]) => `<a href="#w-${id}" data-pokaz="${id}">${esc(m)}</a>`).join(', ')}${inne.length > SIEC_MAX ? ` i jeszcze ${inne.length - SIEC_MAX} – wybierz województwo` : ''}.</p>` : ''}
+ <p class="we-o">${esc(k.opis)}</p>${k.bg ? (k.rep ? `\n <p class="we-w we-bg">${SEANSE}: <a href="${esc(k.rep)}" target="_blank" rel="noopener nofollow">repertuar kina</a>.</p>` : `\n <p class="we-w we-bg">${BEZ_GODZIN}: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">strona organizatora</a>.</p>`) : ''}${inne.length ? `\n <p class="we-w we-siec">Ta sama promocja także w: ${inne.slice(0, SIEC_MAX).map(([id, m]) => `<a href="#w-${id}" data-pokaz="${id}">${esc(m)}</a>`).join(', ')}${inne.length > SIEC_MAX ? ` i jeszcze ${inne.length - SIEC_MAX} – wybierz województwo` : ''}.</p>` : ''}
  ${k.osz && k.rodzaj !== 'niedroga' ? `<p class="we-w"><b>Taniej o:</b> ${kwota(k.osz)} ${k.za === 'rodzina' ? 'na rodzinę 2+2' : k.za === 'grupa' ? 'na grupę' : k.za === 'brak' ? 'niż zwykle' : 'na osobę'}.</p>` : ''}
  ${h.warHtml ? h.warHtml(k) : k.war ? `<p class="we-w"><b>Warunki:</b> ${linie(k.war, esc)}</p>` : ''}
  ${k.rez ? `<p class="we-w"><b>Rezerwacja:</b> ${esc(k.rez)}</p>` : ''}
@@ -599,4 +602,4 @@ if (require.main === module) {
   process.exit(bl.length ? 1 : 0);
 }
 
-module.exports = { dorosli, OKOL, terminyHtml, mapaDane, linie, godziny, DUZE, KATEG, DLA, widok, wszystkieKarty, wczytajFerie, terminFerii, zakresFerii, miastaZwin, mapaPL, mapaWoj, filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, NIEDROGIE, POLSKA, zDziecmi, zeZnajomymi, ileOfert, odmOf, wyborDla, wyborMiastaPL, glowaDla, bazowa, uloz, grupaK, polska, polskaDane, planWydan, zapowiedz, zapHtml, okresW, okresNazwa, slug, miejscowosci, przeplot, wSkrypt, PUSTO, INFO, linijkaFerii, ILE_NARAZ, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };
+module.exports = { cenaK, SEANSE, kwota, tylkoSenior, TYLKO_DZIECI, tekstW, dorosli, OKOL, terminyHtml, mapaDane, linie, godziny, DUZE, KATEG, DLA, widok, wszystkieKarty, wczytajFerie, terminFerii, zakresFerii, miastaZwin, mapaPL, mapaWoj, filtrDni, sieci, kiedyTyg, listaKart, filtry, wyborMiasta, wyborWoj, wyroznione, NOTA, odmPom, dataKr, dataSl, dzienTyg, BEZ_GODZIN, NIEDROGIE, POLSKA, zDziecmi, zeZnajomymi, ileOfert, odmOf, wyborDla, wyborMiastaPL, glowaDla, bazowa, uloz, grupaK, polska, polskaDane, planWydan, zapowiedz, zapHtml, okresW, okresNazwa, slug, miejscowosci, przeplot, wSkrypt, PUSTO, INFO, linijkaFerii, ILE_NARAZ, WOJ, MIASTA, miastaWoj, miastaTekst, zglosMiejsce, RODZAJ, KAT, wojNazwa, wMiejscowniku, zakresWeekendu, wczytaj, blKarty, karta, stronaWoj, stronaWybor, zakladki, JS, daneObrazka, ics, seoWoj, kwota };

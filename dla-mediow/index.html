@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ile Naprawdę">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="/proba.css?v=ce85696f">
+<link rel="stylesheet" href="/proba.css?v=18f7f8fb">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="dz-zakupy doc info" data-baza="">
@@ -87,6 +87,27 @@ b.disabled=true;m.className='pmsg';m.textContent='Wysyłam…';
 fetch('https://ilenaprawde-bot.ilenaprawde.workers.dev/zgloszenie',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rodzaj:'pomysl',tekst:x.slice(0,500),id:'dla-mediow',strona:location.origin+location.pathname,www:document.getElementById('wwyl').value,ms:Date.now()-t0})})
 .then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){m.textContent=j.ok?'Dzięki! Pytanie dotarło.':(j.tekst||'Nie udało się wysłać.');m.className='pmsg '+(j.ok?'ok':'zle');if(j.ok)t.value='';b.disabled=false})
 .catch(function(){m.textContent='Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.';m.className='pmsg zle';b.disabled=false})})})()</script>
+<h2 id="okolica">Co robić w okolicy – ramka na Twoją stronę</h2>
+<p>Dla portali lokalnych: 5–6 najbliższych darmowych i tanich wyjść w Twoim mieście albo województwie. Za darmo, bez reklam i ciasteczek. Oferty zmieniają się same.</p>
+<div class="dm-ok"><label for="ro-w">Województwo</label><select id="ro-w"><option value="dolnoslaskie">dolnośląskie</option><option value="kujawsko-pomorskie">kujawsko-pomorskie</option><option value="lubelskie">lubelskie</option><option value="lubuskie">lubuskie</option><option value="lodzkie">łódzkie</option><option value="malopolskie">małopolskie</option><option value="mazowieckie">mazowieckie</option><option value="opolskie">opolskie</option><option value="podkarpackie">podkarpackie</option><option value="podlaskie">podlaskie</option><option value="pomorskie">pomorskie</option><option value="slaskie">śląskie</option><option value="swietokrzyskie">świętokrzyskie</option><option value="warminsko-mazurskie">warmińsko-mazurskie</option><option value="wielkopolskie">wielkopolskie</option><option value="zachodniopomorskie">zachodniopomorskie</option></select>
+<label for="ro-m">Miasto lub gmina</label><select id="ro-m"><option value="">Całe województwo</option></select></div>
+<p class="dm-ram-pod">Tak wygląda ramka:</p>
+<div class="dm-ramka dm-ro"><iframe id="ro-p" src="/osadz/okolica/dolnoslaskie/" title="Podgląd ramki „Co robić w okolicy”" style="width:100%;height:760px;border:0" loading="lazy"></iframe></div>
+<textarea id="kod-okolica" class="kod" rows="5" readonly aria-label="Kod ramki do wklejenia">&lt;iframe src=&quot;https://ilenaprawde.pl/osadz/okolica/dolnoslaskie/&quot; title=&quot;Co robić w okolicy: województwo dolnośląskie – ilenaprawde.pl&quot; style=&quot;width:100%;max-width:720px;height:760px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:14px&quot;&gt;Co robić w okolicy: &lt;a href=&quot;https://ilenaprawde.pl/weekend/dolnoslaskie/?z=osadz&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;województwo dolnośląskie – ilenaprawde.pl&lt;/a&gt;&lt;/p&gt;</textarea>
+<button type="button" class="kopiuj" data-kod="kod-okolica">Kopiuj kod</button>
+<p class="small">Wklej kod w trybie HTML (WordPress: blok „Własny HTML”). Gdy w mieście nie ma ofert, ramka pokazuje całe województwo.</p>
+<script>(function(){function kodR(o) {   // o = { w: 'podlaskie', wn: 'podlaskie', v: 'bialystok-okolice' | '', n: 'Białystok i okolice', h: hasz miasta na stronie województwa }
+  var u = 'https://ilenaprawde.pl/osadz/okolica/' + o.w + '/' + (o.v ? '?miasto=' + o.v : ''), nz = o.v ? o.n : 'województwo ' + o.wn;
+  return '<iframe src="' + u + '" title="Co robić w okolicy: ' + nz + ' – ilenaprawde.pl" style="width:100%;max-width:720px;height:760px;border:0" loading="lazy"></iframe>\n<p style="font-size:14px">Co robić w okolicy: <a href="https://ilenaprawde.pl/weekend/' + o.w + '/?z=osadz' + (o.v && o.h ? '#miasto=' + o.h : '') + '" target="_blank" rel="noopener">' + nz + ' – ilenaprawde.pl</a></p>';
+}
+var w=document.getElementById('ro-w'),m=document.getElementById('ro-m'),D=null;
+function kod(){var o=m.options[m.selectedIndex],x={w:w.value,wn:w.options[w.selectedIndex].text,v:m.value,n:o.getAttribute('data-n')||'',h:o.getAttribute('data-h')||''};
+document.getElementById('kod-okolica').value=kodR(x);var p=document.getElementById('ro-p'),u='/osadz/okolica/'+x.w+'/'+(x.v?'?miasto='+x.v:'');if(p.getAttribute('src')!==u)p.setAttribute('src',u)}
+function miasta(){while(m.options.length>1)m.remove(1);m.value='';((D||{})[w.value]||{miasta:[]}).miasta.forEach(function(x){var o=document.createElement('option');o.value=x.v;o.textContent=x.n+' ('+x.ile+')';o.setAttribute('data-n',x.n);o.setAttribute('data-h',x.h);m.appendChild(o)})}
+function adres(){var h=/^#okolica=([a-z-]+)$/.exec(location.hash);if(!h||![].some.call(w.options,function(o){return o.value===h[1]}))return;w.value=h[1];miasta();kod();document.getElementById('okolica').scrollIntoView()}
+w.addEventListener('change',function(){miasta();kod()});m.addEventListener('change',kod);adres();addEventListener('hashchange',adres);
+fetch('/osadz/okolica/miasta.json').then(function(r){return r.json()}).then(function(d){D=d;var v=m.value;miasta();m.value=v;if(m.selectedIndex<0)m.value='';kod()}).catch(function(){})})()</script>
 <h2 id="wklej">Kalkulator na Twoją stronę</h2>
 <h3>Jak wkleić</h3>
 <ol class="jl-lista">
