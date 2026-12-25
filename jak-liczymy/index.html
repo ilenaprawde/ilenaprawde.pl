@@ -33,6 +33,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="/proba.css?v=18f7f8fb">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/dla_mediow.css?v=b8e20e50">
+<link rel="stylesheet" href="/kafelki.css?v=8c5e89be">
 </head>
 <body class="dz-zakupy doc info" data-baza="">
 <header class="ban k sam" id="ban"><div class="bin">
@@ -42,32 +44,42 @@
 <main class="col nad">
 <section class="card tresc">
 <nav class="okr" aria-label="Jesteś tutaj"><a href="/">Start</a> › <span aria-current="page">Jak liczymy</span></nav>
+<div class="dmn" id="dmn" data-cz="">
 <h1>Jak liczymy i skąd bierzemy ceny?</h1>
-<p class="lead">Każdy kalkulator liczy prostym wzorem na prawdziwych cenach z nazwanych sklepów i serwisów. Większość cen sprawdza automat, a każdą liczbę możesz zmienić na swoją.</p>
-<section class="zasady5" id="zasady" aria-labelledby="hzas">
+<div class="dmn-wyb" id="wybor">
+<p class="lead">Liczymy prostym wzorem na prawdziwych cenach z nazwanych sklepów i serwisów.</p>
+<nav class="dmn-kafle" aria-label="Co chcesz sprawdzić?">
+<a class="dmn-kaf" href="#zasady"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8"/><path d="M14 19l2 2l4 -4"/><path d="M9 8h4"/><path d="M9 12h2"/></svg><span><b>Nasze zasady</b><small>5 zasad, których się trzymamy</small></span></a>
+<a class="dmn-kaf" href="#skad"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg><span><b>Skąd ceny</b><small>Źródła i ostatnio sprawdzone ceny</small></span></a>
+<a class="dmn-kaf" href="#poprawki"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg><span><b>Poprawki</b><small>Co zmieniliśmy i dlaczego</small></span></a>
+<a class="dmn-kaf" href="/o-nas/#jak"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg><span><b>Kto to robi</b><small>O nas i kontakt</small></span></a>
+</nav>
+</div>
+<section class="dmn-cz" id="zasady"><a class="dmn-wr" href="#wybor">← Wróć do wyboru</a>
 <h2 id="hzas">5 zasad Ile Naprawdę</h2>
 <ol class="jl-lista z5">
 <li><b>Każda cena ma źródło i datę.</b> Widać je pod wynikiem każdego kalkulatora.</li>
 <li><b>Pokazujemy, jak powstał wynik.</b> Wzór i cały rachunek są w „Pokaż wyliczenie”.</li>
 <li><b>Uwzględniamy dodatkowe koszty i warunki.</b> Na przykład cenę po promocji i to, czego kwota nie obejmuje.</li>
 <li><b>Nie dostajemy prowizji za polecane oferty.</b> Nie mamy linków partnerskich.</li>
-<li><b>Błędy poprawiamy jawnie.</b> Każda poprawka ma datę i powód – <a href="/jak-liczymy/#poprawki">zobacz poprawki</a>.</li>
+<li><b>Błędy poprawiamy jawnie.</b> Każda poprawka ma datę i powód – <a href="#poprawki">zobacz poprawki</a>.</li>
 </ol>
+<p>Każdą liczbę w kalkulatorze możesz zmienić na swoją.</p>
+<p>Nie mamy reklamodawców ani sponsorów. Każde obliczenie sprawdzamy wzorem i testem przed publikacją. <a href="/o-nas/#jak">Kto to robi →</a></p>
 </section>
-<section class="skad" id="skad" aria-labelledby="hskad">
+<section class="dmn-cz" id="skad"><a class="dmn-wr" href="#wybor">← Wróć do wyboru</a>
 <h2 id="hskad">Skąd mamy liczby?</h2>
 <p>Każda kwota na ilenaprawde.pl ma źródło i datę. Ceny bierzemy ze stron sklepów, firm i urzędów oraz z porównywarek cen, a nie z ogłoszeń czy forów.</p>
 <ul class="jl-lista">
 <li><b>Większość cen sprawdza automat</b> – codziennie, co tydzień albo raz w miesiącu. Nową cenę w kalkulatorze wpisuje dopiero wtedy, gdy dwa odczyty dadzą ten sam wynik. Jeśli cena zmieni się o ponad 30%, automat sprawdza ją jeszcze raz następnego dnia i wpisuje dopiero wtedy, gdy w oba dni jest taka sama. Pozostałe ceny sprawdzamy ręcznie – pod wynikiem każdego kalkulatora jest napisane, jak.</li>
 <li><b>Liczymy jednym wzorem.</b> Kalkulator, film i obrazek do udostępnienia liczą tak samo, więc przy tych samych liczbach kwota wszędzie się zgadza. Film pokazuje ceny z dnia nagrania.</li>
 <li><b>Pokazujemy założenia.</b> Pod każdym wynikiem jest napisane, na jakim przykładzie liczymy, a przy zakupach z listy – co obejmuje kwota, a czego nie.</li>
-<li><b>Poprawki są jawne.</b> Każdą zmianę wzoru albo stałej liczby zapisujemy na stronie „Jak liczymy” z datą i powodem – <a href="/jak-liczymy/#poprawki">poprawki</a>.</li>
+<li><b>Poprawki są jawne.</b> Każdą zmianę wzoru albo stałej liczby zapisujemy na stronie „Jak liczymy” z datą i powodem – <a href="#poprawki">poprawki</a>.</li>
 <li><b>Nie bierzemy prowizji.</b> Nie mamy linków partnerskich i nikt nam nie płaci za pokazanie oferty.</li>
 </ul>
 <p>Masz uwagę do liczby? Napisz: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a></p>
-</section>
-<h2>Skąd ceny i jak często je sprawdzamy</h2>
-<h3 class="jl-cz">Codziennie</h3>
+<h3 class="s">Skąd ceny i jak często je sprawdzamy</h3>
+<details class="dmn-wiecej"><summary>Codziennie (8)</summary>
 <ul class="jl-zr">
 <li><b><a href="https://www.frisco.pl" target="_blank" rel="noopener nofollow">frisco.pl</a></b> – Chleb, Masło, Mleko, Jajka, Cukier, Mąka, Ryż, Makaron, Herbata, Filet z kurczaka, Ser żółty, Jogurt naturalny, Twaróg, Parówki, Szynka, Jabłka, Banany, Pomidory, Cebula, Marchew, Płatki owsiane, Kasza gryczana, Płyn do naczyń, Papier toaletowy, Chleb żytni, Chleb tostowy, Bagietka, Bułka wrocławska, Mleko pełne Łaciate, Mleko świeże, Mleko Kanka, Śmietana 18%, Kefir, Maślanka, Serek wiejski, Serek homogenizowany, Ser mozzarella, Jogurt pitny, Mięso mielone wieprzowe, Mięso mielone wieprzowo-wołowe, Mięso mielone z indyka, Schab, Karkówka, Podudzia z kurczaka, Udo z kurczaka, Boczek wędzony, Kiełbasa śląska, Kabanosy, Pasztet, Polędwica sopocka, Salami, Tuńczyk w puszce, Łosoś wędzony, Makrela w sosie pomidorowym, Sardynki w oleju, Pomarańcze, Mandarynki, Cytryny, Gruszki, Winogrona, Kiwi, Ogórki, Papryka czerwona, Kapusta biała, Czosnek, Sałata lodowa, Pieczarki, Kapusta kiszona, Ogórki kiszone, Kasza pęczak, Kasza manna, Płatki kukurydziane, Bułka tarta, Sól, Makaron świderki, Fasola Jaś, Fasola czerwona w puszce, Oliwa z oliwek, Margaryna Kasia, Margaryna Flora, Smalec, Masło klarowane, Pieprz, Ketchup, Majonez, Musztarda, Ocet, Kostki rosołowe, Drożdże suszone, Czekolada Wedel, Czekolada Milka, Wafle familijne, Ciastka Pieguski, Herbatniki, Baton zbożowy, Żelki, Kinder Bueno, Coca-Cola, Sok pomarańczowy Hortex, Sok pomarańczowy Tymbark, Woda Cisowianka (zgrzewka), Napój owsiany, Kawa rozpuszczalna Jacobs, Kawa rozpuszczalna Cronat, Kawa mielona Eduscho, Kawa ziarnista 1 kg, Herbata zielona, Kakao, Pierogi ruskie, Pierogi z mięsem, Warzywa na patelnię, Bukiet warzyw mrożony, Pizza mrożona, Paluszki rybne, Zupa jarzynowa mrożona, Proszek do prania Ariel, Proszek do prania Bryza, Płyn do płukania, Tabletki do zmywarki Somat, Płyn do WC Domestos, Płyn uniwersalny Ajax, Płyn uniwersalny Sidolux, Worki na śmieci, Ręcznik papierowy, Pasta do zębów Colgate, Pasta do zębów Blend-a-med, Mydło w płynie, Szampon Schauma, Żel pod prysznic Palmolive, Antyperspirant Rexona, Podpaski Bella, Chusteczki higieniczne, Pieluchy Pampers, Pieluchy Huggies, Chusteczki nawilżane Pampers, Mleko modyfikowane Bebilon 2, Mleko modyfikowane NAN 2, Kaszka BoboVita, Karma sucha dla psa Chappi, Karma sucha dla psa Purina, Karma mokra dla kota Felix, Karma dla kota Gourmet, Żwirek dla kota</li>
 <li><b><a href="https://www.autocentrum.pl/paliwa/ceny-paliw/" target="_blank" rel="noopener nofollow">autocentrum.pl</a></b> – Benzyna 95, Diesel, LPG, Benzyna 95, diesel i LPG w 16 województwach</li>
@@ -78,7 +90,8 @@
 <li><b><a href="https://www.t-mobile.pl/abonament-komorkowy" target="_blank" rel="noopener nofollow">t-mobile.pl</a></b> – Abonament T-Mobile</li>
 <li><b><a href="https://virginmobile.pl/abonament" target="_blank" rel="noopener nofollow">virginmobile.pl</a></b> – Abonament Virgin Mobile S</li>
 </ul>
-<h3 class="jl-cz">Co tydzień (poniedziałek)</h3>
+</details>
+<details class="dmn-wiecej"><summary>Co tydzień (poniedziałek) (45)</summary>
 <ul class="jl-zr">
 <li><b>oficjalne cenniki 42 atrakcji dla rodzin</b> – bilet dla dorosłego i dla rodziny 2+2 (parki wodne, termy, zoo, centra nauki – lista na stronie Ceny dziś)</li>
 <li><b><a href="https://www.frisco.pl" target="_blank" rel="noopener nofollow">frisco.pl</a></b> – Składniki na domową pizzę, Mrożone frytki, Ziemniaki, Woda w butelkach, Kawa w kapsułkach, Kawa mielona, Kapsułki do prania, Proszek do prania, Świeży brokuł, Mrożone brokuły, Mintaj mrożony, Koncentrat pomidorowy, Śledzie a’la matjas, Śmietana 18%, Pszenica na kutię, Miód, Orzechy włoskie, Rodzynki, Groch łuskany, Olej rzepakowy</li>
@@ -126,7 +139,8 @@
 <li><b><a href="https://zkmgdynia.pl/taryfa/bilety-okresowe/" target="_blank" rel="noopener nofollow">zkmgdynia.pl</a></b> – Bilet miesięczny w Gdyni</li>
 <li><b><a href="https://ztm.gda.pl/bilety/bilety-okresowe,a,3020" target="_blank" rel="noopener nofollow">ztm.gda.pl</a></b> – Bilet miesięczny w Gdańsku</li>
 </ul>
-<h3 class="jl-cz">Ręcznie, przy zmianie oferty</h3>
+</details>
+<details class="dmn-wiecej"><summary>Ręcznie, przy zmianie oferty (5)</summary>
 <ul class="jl-zr">
 <li><b><a href="https://www.apple.com/pl/apple-music/" target="_blank" rel="noopener nofollow">apple.com</a></b> – Apple Music</li>
 <li><b><a href="https://www.bookbeat.com/pl" target="_blank" rel="noopener nofollow">bookbeat.com</a></b> – BookBeat</li>
@@ -134,89 +148,13 @@
 <li><b><a href="https://promocja.player.pl/black-week-3-miesiace-w-cenie-2-promocja" target="_blank" rel="noopener nofollow">player.pl</a></b> – Player</li>
 <li><b><a href="https://www.spotify.com/pl/premium/" target="_blank" rel="noopener nofollow">spotify.com</a></b> – Spotify Duo</li>
 </ul>
+</details>
 <p class="small">Lista powstaje sama z ustawień automatów (373 cen sprawdzanych automatem). Ceny paliw to średnia w Polsce, prąd – taryfa z opłatą za dystrybucję.</p>
-<p>Ceny sklepów i paliw pokazujemy tylko z nazwą źródła i nie dajemy ich do pobrania. Do pobrania są tylko nasze wyliczenia – <a href="/indeks/">Indeks</a>.</p>
 <p class="small">Od 03.12.2026 automat zapisuje codziennie także ceny tych samych produktów w sklepie <a href="https://delio.com.pl" target="_blank" rel="noopener nofollow">delio</a> (50 produktów). Na razie tylko do historii – porównanie sklepów pokażemy po kilku miesiącach.</p><p class="small">Od 18.12.2026 automat zapisuje codziennie ceny 30 leków bez recepty – to samo opakowanie w 2 aptekach internetowych. Na razie tylko do historii. Podajemy tylko ceny, nie porady.</p>
-<h2 id="sprawdzone">Ostatnio sprawdzone ceny</h2>
-<p>Najnowszy odczyt: 25 grudnia 2026. Zmiany cen tydzień do tygodnia – <a href="/ceny/">Ceny dziś</a>.</p>
-<div class="jl-tab"><table class="jl-ceny"><thead><tr><th scope="col">Co</th><th scope="col">Cena</th></tr></thead><tbody>
-<tr><th scope="row">Prąd – Tauron G11, z dystrybucją<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>0,9741 zł/kWh</td></tr>
-<tr><th scope="row">Prąd G12 – tańsze godziny (Tauron)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>0,6362 zł/kWh</td></tr>
-<tr><th scope="row">Prąd G12 – droższe godziny (Tauron)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>1,0769 zł/kWh</td></tr>
-<tr><th scope="row">Gaz ziemny – myORLEN, taryfa dla domów (paliwo gazowe z VAT, bez opłat za dystrybucję)<small>sprawdzone <time datetime="2026-12-15">15.12.2026</time></small></th><td>0,2427 zł/kWh</td></tr>
-<tr><th scope="row">Gaz – opłata abonamentowa myORLEN, grupa W-1.1 (gaz tylko do kuchenki; taryfa dla domów, z VAT)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>4,12 zł/mies.</td></tr>
-<tr><th scope="row">Gaz – opłata abonamentowa myORLEN, grupa W-3.6 (ogrzewanie domu gazem; taryfa dla domów, z VAT)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>7,87 zł/mies.</td></tr>
-<tr><th scope="row">Drewno opałowe (sosna, S4) w Nadleśnictwie Gorlice – za 1 m³ z VAT, na składzie w lesie<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>221,40 zł/m³</td></tr>
-<tr><th scope="row">Drewno opałowe (sosna, S4, 0,5–1,5 m) w Nadleśnictwie Miechów – za 1 m³ z VAT, na składzie<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>233,70 zł/m³</td></tr>
-<tr><th scope="row">Wywóz śmieci w Warszawie – blok (zabudowa wielolokalowa), za gospodarstwo domowe<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>85,00 zł/mies.</td></tr>
-<tr><th scope="row">Wywóz śmieci w Warszawie – dom jednorodzinny, za gospodarstwo domowe (bez kompostownika)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>107,00 zł/mies.</td></tr>
-<tr><th scope="row">Benzyna 95 – średnia w Polsce<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>5,69 zł/l</td></tr>
-<tr><th scope="row">Diesel (ON) – średnia w Polsce<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>6,77 zł/l</td></tr>
-<tr><th scope="row">LPG (autogaz) – średnia w Polsce<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>3,79 zł/l</td></tr>
-<tr><th scope="row">Bilet ZTM Warszawa 20-minutowy, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>3,40 zł/bilet</td></tr>
-<tr><th scope="row">Bilet ZTM Warszawa 75-minutowy, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>4,4 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Warszawie – 30 dni, strefa 1 (miasto), wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>110,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Warszawie dla mieszkańca – z Kartą Warszawiaka, 30 dni, strefy 1+2, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>98,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Krakowie – strefa I, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>193,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Krakowie dla mieszkańca – z biletem Mieszkańca, strefa I, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>99,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Poznaniu – 30 dni, strefa A (Poznań), wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>199,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Poznaniu dla mieszkańca – Bilet Metropolitalny dla płacących PIT lokalnie, 30 dni, strefa A, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>119,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Gdańsku – cały Gdańsk, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>117,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Gdyni – cała Gdynia, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>115,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Szczecinie – wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>140,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Bydgoszczy – miesięczny lub 30-dniowy, strefa I, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>112,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Katowicach – 30 dni, jedno miasto GZM, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>119,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Częstochowie – 30 dni, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>130,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Elblągu – 30 dni, strefa miejska, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>108,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Koszalinie – 30 dni, wszystkie autobusy, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>118,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Legnicy – 30 dni, strefa miejska, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>120,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Grudziądzu – 30 dni, wszystkie dni tygodnia, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>98,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Gorzowie Wlkp. – linie w mieście, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>154,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Płocku – 30 dni, strefa miejska, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>146,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Zielonej Górze – 30 dni, strefa A (miasto), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>90,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny we Wrocławiu – 30 dni, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>110,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny we Wrocławiu dla mieszkańca – w taryfie Nasz Wrocław (mieszkańcy płacący PIT we Wrocławiu), 30 dni, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>90,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Lublinie – 30 dni, strefa 1 (Lublin), wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>142,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Lublinie dla mieszkańca – z Lubelską Kartą Miejską (PIT w Lublinie), 30 dni, strefy 1+2 (bilet bez karty: strefa 1), wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>96,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Rzeszowie – 30 dni, strefa A (miasto), cała sieć, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>125,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Białymstoku – 30 dni, strefa 1 (miasto), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>140,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Opolu – 30 dni, wszystkie linie miejskie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>121,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Radomiu – 30 dni, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>99,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Bielsku-Białej – 30 dni, cała sieć, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>140,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Bielsku-Białej dla mieszkańca – BBbilet (mieszkający i rozliczający PIT w Bielsku-Białej), 30 dni, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>120,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Tarnowie – 1 miesiąc, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>150,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Tarnowie dla mieszkańca – z Tarnowską Kartą Miejską PREMIUM (podatek i opłata za śmieci w Tarnowie), 1 miesiąc, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>10,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Słupsku – GO30, miesięczny, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>104,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Słupsku dla mieszkańca – GO30 ze Słupską Kartą Mieszkańca, miesięczny, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>96,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Rybniku – 30 dni, strefa 0 (Rybnik), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>84,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Rybniku dla mieszkańca – z kartą RYBKA (meldunek stały albo PIT w Rybniku), 30 dni, strefa 0 (Rybnik), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>70,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Jaworznie – 30 dni, cała sieć PKM, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>100,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Jastrzębiu-Zdroju – miesięczny, jedno miasto (S1), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>140,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Nowym Sączu – miesięczny, strefa miejska, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>120,00 zł/bilet</td></tr>
-<tr><th scope="row">Bilet miesięczny w Siedlcach – miesiąc lub 30 dni, strefa I (miasto), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>100,00 zł/bilet</td></tr>
-<tr><th scope="row">Play Oferta S (abonament)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>45,00 zł/mies.</td></tr>
-<tr><th scope="row">Virgin Mobile S (abonament)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>20,00 zł/mies.</td></tr>
-<tr><th scope="row">nju mobile – abonament mono<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>31,00 zł/mies.</td></tr>
-<tr><th scope="row">Plus Oferta S 6 GB (abonament)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>40,00 zł/mies.</td></tr>
-<tr><th scope="row">T-Mobile Oferta Nielimitowana (abonament)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>75,00 zł/mies.</td></tr>
-<tr><th scope="row">Red Bull MOBILE (subskrypcja)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>30,00 zł/mies.</td></tr>
-<tr><th scope="row">Netflix – plan Podstawowy<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>37,00 zł/mies.</td></tr>
-<tr><th scope="row">HBO Max – plan Podstawowy<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>29,99 zł/mies.</td></tr>
-<tr><th scope="row">Disney+ – plan Standard<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>34,99 zł/mies.</td></tr>
-<tr><th scope="row">Amazon Prime – plan miesięczny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>15,50 zł/mies.</td></tr>
-<tr><th scope="row">Spotify Premium Individual<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>26,99 zł/mies.</td></tr>
-<tr><th scope="row">Spotify Premium Family (do 6 kont)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>45,99 zł/mies.</td></tr>
-<tr><th scope="row">Spotify Premium Duo<small>sprawdzone <time datetime="2026-11-29">29.11.2026</time></small></th><td>36,99 zł/mies.</td></tr>
-<tr><th scope="row">Apple Music<small>sprawdzone <time datetime="2026-11-29">29.11.2026</time></small></th><td>26,99 zł/mies.</td></tr>
-<tr><th scope="row">Empik Go Flex<small>sprawdzone <time datetime="2026-11-29">29.11.2026</time></small></th><td>24,99 zł/mies.</td></tr>
-<tr><th scope="row">BookBeat<small>sprawdzone <time datetime="2026-11-29">29.11.2026</time></small></th><td>22,99 zł/mies.</td></tr>
-<tr><th scope="row">Player<small>sprawdzone <time datetime="2026-11-29">29.11.2026</time></small></th><td>15,00 zł/mies.</td></tr>
-<tr><th scope="row">Allegro Smart! – na rok<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>59,90 zł/rok</td></tr>
-<tr><th scope="row">Allegro Smart! – na miesiąc<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>14,99 zł/mies.</td></tr>
-<tr><th scope="row">Allegro: Paczkomat InPost bez Smart!<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>10,95 zł/paczka</td></tr>
-<tr><th scope="row">Media Markt – kurier poniżej progu darmowej dostawy<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>14,99 zł/dostawa</td></tr>
-<tr><th scope="row">Media Markt – darmowa dostawa od<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>99,00 zł</td></tr>
-<tr><th scope="row">Materiały do ocieplenia ścian na 1 m² – Castorama (styropian Yetico Alfa 15 cm, klej Atlas Grawis U, siatka Kreisel, tynk Q-Cover)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>83,18 zł/m²</td></tr>
+<h3 class="s" id="sprawdzone">Ostatnio sprawdzone ceny</h3>
+<p>Najnowszy odczyt: 25 grudnia 2026. Zmiany cen tydzień do tygodnia i szukanie jednej ceny – <a href="/ceny/">Ceny dziś</a>.</p>
+<details class="dmn-wiecej"><summary>Jedzenie i chemia (169)</summary>
+<table class="jl-ceny"><thead><tr><th scope="col">Co</th><th scope="col">Cena</th></tr></thead><tbody>
 <tr><th scope="row">Paracetamol 500 mg, 20 tabletek zwykłych<small>sprawdzone <time datetime="2026-12-22">22.12.2026</time></small></th><td>2,99 zł/opak.</td></tr>
 <tr><th scope="row">Paracetamol 500 mg, 24 tabletki powlekane<small>sprawdzone <time datetime="2026-12-22">22.12.2026</time></small></th><td>15,19 zł/opak.</td></tr>
 <tr><th scope="row">Paracetamol 500 mg, 16 tabletek musujących<small>sprawdzone <time datetime="2026-12-22">22.12.2026</time></small></th><td>12,69 zł/opak.</td></tr>
@@ -386,13 +324,118 @@
 <tr><th scope="row">Karma dla kotów - Wybór smaków w galaretce 4x85g FELIX® 340 g (Frisco.pl)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>11,99 zł/opak.</td></tr>
 <tr><th scope="row">Pokarm dla kotów - mus z drobiem (puszka) GOURMET 85 g (Frisco.pl)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>5,19 zł/puszka</td></tr>
 <tr><th scope="row">Żwirek bentonitowy uniwersalny SUPER BENEK 5 l (Frisco.pl)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>18,29 zł/opak.</td></tr>
-</tbody></table></div>
-<h2 id="poprawki">Poprawki</h2>
+</tbody></table>
+</details>
+<details class="dmn-wiecej"><summary>Paliwa (3)</summary>
+<table class="jl-ceny"><thead><tr><th scope="col">Co</th><th scope="col">Cena</th></tr></thead><tbody>
+<tr><th scope="row">Benzyna 95 – średnia w Polsce<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>5,69 zł/l</td></tr>
+<tr><th scope="row">Diesel (ON) – średnia w Polsce<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>6,77 zł/l</td></tr>
+<tr><th scope="row">LPG (autogaz) – średnia w Polsce<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>3,79 zł/l</td></tr>
+</tbody></table>
+</details>
+<details class="dmn-wiecej"><summary>Prąd, gaz, opał i śmieci (10)</summary>
+<table class="jl-ceny"><thead><tr><th scope="col">Co</th><th scope="col">Cena</th></tr></thead><tbody>
+<tr><th scope="row">Prąd – Tauron G11, z dystrybucją<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>0,9741 zł/kWh</td></tr>
+<tr><th scope="row">Prąd G12 – tańsze godziny (Tauron)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>0,6362 zł/kWh</td></tr>
+<tr><th scope="row">Prąd G12 – droższe godziny (Tauron)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>1,0769 zł/kWh</td></tr>
+<tr><th scope="row">Gaz ziemny – myORLEN, taryfa dla domów (paliwo gazowe z VAT, bez opłat za dystrybucję)<small>sprawdzone <time datetime="2026-12-15">15.12.2026</time></small></th><td>0,2427 zł/kWh</td></tr>
+<tr><th scope="row">Gaz – opłata abonamentowa myORLEN, grupa W-1.1 (gaz tylko do kuchenki; taryfa dla domów, z VAT)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>4,12 zł/mies.</td></tr>
+<tr><th scope="row">Gaz – opłata abonamentowa myORLEN, grupa W-3.6 (ogrzewanie domu gazem; taryfa dla domów, z VAT)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>7,87 zł/mies.</td></tr>
+<tr><th scope="row">Drewno opałowe (sosna, S4) w Nadleśnictwie Gorlice – za 1 m³ z VAT, na składzie w lesie<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>221,40 zł/m³</td></tr>
+<tr><th scope="row">Drewno opałowe (sosna, S4, 0,5–1,5 m) w Nadleśnictwie Miechów – za 1 m³ z VAT, na składzie<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>233,70 zł/m³</td></tr>
+<tr><th scope="row">Wywóz śmieci w Warszawie – blok (zabudowa wielolokalowa), za gospodarstwo domowe<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>85,00 zł/mies.</td></tr>
+<tr><th scope="row">Wywóz śmieci w Warszawie – dom jednorodzinny, za gospodarstwo domowe (bez kompostownika)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>107,00 zł/mies.</td></tr>
+</tbody></table>
+</details>
+<details class="dmn-wiecej"><summary>Abonamenty i serwisy (17)</summary>
+<table class="jl-ceny"><thead><tr><th scope="col">Co</th><th scope="col">Cena</th></tr></thead><tbody>
+<tr><th scope="row">Play Oferta S (abonament)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>45,00 zł/mies.</td></tr>
+<tr><th scope="row">Virgin Mobile S (abonament)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>20,00 zł/mies.</td></tr>
+<tr><th scope="row">nju mobile – abonament mono<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>31,00 zł/mies.</td></tr>
+<tr><th scope="row">Plus Oferta S 6 GB (abonament)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>40,00 zł/mies.</td></tr>
+<tr><th scope="row">T-Mobile Oferta Nielimitowana (abonament)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>75,00 zł/mies.</td></tr>
+<tr><th scope="row">Red Bull MOBILE (subskrypcja)<small>sprawdzone <time datetime="2026-12-25">25.12.2026</time></small></th><td>30,00 zł/mies.</td></tr>
+<tr><th scope="row">Netflix – plan Podstawowy<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>37,00 zł/mies.</td></tr>
+<tr><th scope="row">HBO Max – plan Podstawowy<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>29,99 zł/mies.</td></tr>
+<tr><th scope="row">Disney+ – plan Standard<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>34,99 zł/mies.</td></tr>
+<tr><th scope="row">Amazon Prime – plan miesięczny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>15,50 zł/mies.</td></tr>
+<tr><th scope="row">Spotify Premium Individual<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>26,99 zł/mies.</td></tr>
+<tr><th scope="row">Spotify Premium Family (do 6 kont)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>45,99 zł/mies.</td></tr>
+<tr><th scope="row">Spotify Premium Duo<small>sprawdzone <time datetime="2026-11-29">29.11.2026</time></small></th><td>36,99 zł/mies.</td></tr>
+<tr><th scope="row">Apple Music<small>sprawdzone <time datetime="2026-11-29">29.11.2026</time></small></th><td>26,99 zł/mies.</td></tr>
+<tr><th scope="row">Empik Go Flex<small>sprawdzone <time datetime="2026-11-29">29.11.2026</time></small></th><td>24,99 zł/mies.</td></tr>
+<tr><th scope="row">BookBeat<small>sprawdzone <time datetime="2026-11-29">29.11.2026</time></small></th><td>22,99 zł/mies.</td></tr>
+<tr><th scope="row">Player<small>sprawdzone <time datetime="2026-11-29">29.11.2026</time></small></th><td>15,00 zł/mies.</td></tr>
+</tbody></table>
+</details>
+<details class="dmn-wiecej"><summary>Dostawa i bilety (47)</summary>
+<table class="jl-ceny"><thead><tr><th scope="col">Co</th><th scope="col">Cena</th></tr></thead><tbody>
+<tr><th scope="row">Bilet ZTM Warszawa 20-minutowy, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>3,40 zł/bilet</td></tr>
+<tr><th scope="row">Bilet ZTM Warszawa 75-minutowy, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>4,4 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Warszawie – 30 dni, strefa 1 (miasto), wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>110,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Warszawie dla mieszkańca – z Kartą Warszawiaka, 30 dni, strefy 1+2, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>98,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Krakowie – strefa I, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>193,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Krakowie dla mieszkańca – z biletem Mieszkańca, strefa I, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>99,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Poznaniu – 30 dni, strefa A (Poznań), wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>199,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Poznaniu dla mieszkańca – Bilet Metropolitalny dla płacących PIT lokalnie, 30 dni, strefa A, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>119,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Gdańsku – cały Gdańsk, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>117,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Gdyni – cała Gdynia, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>115,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Szczecinie – wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>140,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Bydgoszczy – miesięczny lub 30-dniowy, strefa I, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>112,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Katowicach – 30 dni, jedno miasto GZM, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>119,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Częstochowie – 30 dni, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>130,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Elblągu – 30 dni, strefa miejska, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>108,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Koszalinie – 30 dni, wszystkie autobusy, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>118,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Legnicy – 30 dni, strefa miejska, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>120,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Grudziądzu – 30 dni, wszystkie dni tygodnia, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>98,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Gorzowie Wlkp. – linie w mieście, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>154,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Płocku – 30 dni, strefa miejska, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>146,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Zielonej Górze – 30 dni, strefa A (miasto), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>90,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny we Wrocławiu – 30 dni, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>110,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny we Wrocławiu dla mieszkańca – w taryfie Nasz Wrocław (mieszkańcy płacący PIT we Wrocławiu), 30 dni, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>90,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Lublinie – 30 dni, strefa 1 (Lublin), wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>142,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Lublinie dla mieszkańca – z Lubelską Kartą Miejską (PIT w Lublinie), 30 dni, strefy 1+2 (bilet bez karty: strefa 1), wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>96,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Rzeszowie – 30 dni, strefa A (miasto), cała sieć, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>125,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Białymstoku – 30 dni, strefa 1 (miasto), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>140,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Opolu – 30 dni, wszystkie linie miejskie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>121,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Radomiu – 30 dni, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>99,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Bielsku-Białej – 30 dni, cała sieć, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>140,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Bielsku-Białej dla mieszkańca – BBbilet (mieszkający i rozliczający PIT w Bielsku-Białej), 30 dni, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>120,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Tarnowie – 1 miesiąc, wszystkie linie, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>150,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Tarnowie dla mieszkańca – z Tarnowską Kartą Miejską PREMIUM (podatek i opłata za śmieci w Tarnowie), 1 miesiąc, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>10,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Słupsku – GO30, miesięczny, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>104,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Słupsku dla mieszkańca – GO30 ze Słupską Kartą Mieszkańca, miesięczny, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>96,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Rybniku – 30 dni, strefa 0 (Rybnik), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>84,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Rybniku dla mieszkańca – z kartą RYBKA (meldunek stały albo PIT w Rybniku), 30 dni, strefa 0 (Rybnik), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>70,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Jaworznie – 30 dni, cała sieć PKM, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>100,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Jastrzębiu-Zdroju – miesięczny, jedno miasto (S1), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>140,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Nowym Sączu – miesięczny, strefa miejska, normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>120,00 zł/bilet</td></tr>
+<tr><th scope="row">Bilet miesięczny w Siedlcach – miesiąc lub 30 dni, strefa I (miasto), normalny<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>100,00 zł/bilet</td></tr>
+<tr><th scope="row">Allegro Smart! – na rok<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>59,90 zł/rok</td></tr>
+<tr><th scope="row">Allegro Smart! – na miesiąc<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>14,99 zł/mies.</td></tr>
+<tr><th scope="row">Allegro: Paczkomat InPost bez Smart!<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>10,95 zł/paczka</td></tr>
+<tr><th scope="row">Media Markt – kurier poniżej progu darmowej dostawy<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>14,99 zł/dostawa</td></tr>
+<tr><th scope="row">Media Markt – darmowa dostawa od<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>99,00 zł</td></tr>
+<tr><th scope="row">Materiały do ocieplenia ścian na 1 m² – Castorama (styropian Yetico Alfa 15 cm, klej Atlas Grawis U, siatka Kreisel, tynk Q-Cover)<small>sprawdzone <time datetime="2026-12-21">21.12.2026</time></small></th><td>83,18 zł/m²</td></tr>
+</tbody></table>
+</details>
+<h3 class="s">Czy mogę użyć tych danych?</h3>
+<p><b>Nasze wyliczenia – CC BY 4.0. Ceny źródłowe należą do sklepów i serwisów, podajemy je z nazwą źródła.</b></p>
+<details class="dmn-wiecej" id="licencja"><summary>Pokaż szczegóły licencji</summary>
+<p>Na licencji CC BY 4.0 (z podaniem źródła: ilenaprawde.pl) udostępniamy zmiany cen w zł i %, zmiany grup w %, wartości indeksu i metodę – pliki do pobrania są w <a href="/indeks/">Indeksie</a>. Pojedynczych cen produktów ze sklepów i cen paliw z serwisów nie ma w plikach do pobrania – na stronie pokazujemy je z nazwą źródła.</p>
+</details>
+<p>Masz bloga albo portal? <a href="/dla-mediow/">Wklej nasz kalkulator u siebie →</a></p>
+</section>
+<section class="dmn-cz" id="poprawki"><a class="dmn-wr" href="#wybor">← Wróć do wyboru</a>
+<h2>Poprawki</h2>
 <p>Tu zapisujemy każdą zmianę w liczbach i wzorach kalkulatorów. Zmiany samych cen przez automat widać na stronie <a href="/ceny/">Ceny dziś</a>.</p>
 <ul class="jl-popr">
 <li><time datetime="2026-12-25">25.12.2026</time> · <b><a href="/kalkulatory/stopien/">1°C mniej w domu</a></b><br>Przykład liczy teraz 1 stopień mniej (z 22 na 21°C): ok. 294 zł za sezon. Wcześniej liczył 2 stopnie (z 22 na 20°C): ok. 587 zł. Wzór bez zmian. <span class="jl-dl">Dlaczego: Tytuł i filmy mówią o jednym stopniu, więc wynik ma mówić o tym samym.</span></li>
 <li><time datetime="2026-12-24">24.12.2026</time> · <b><a href="/kalkulatory/pensja-netto/">Pensja: ile na rękę</a></b><br>Kwotę „na rękę przez rok” przy wysokiej pensji liczymy z drugim progiem podatku (32%). Przy 15 000 zł brutto: ok. 120 200 zł zamiast ok. 126 667 zł. Płaca minimalna i pensje do ok. 11 900 zł bez zmian. <span class="jl-dl">Dlaczego: Dawniej mnożyliśmy pierwszy miesiąc przez 12.</span></li>
 <li><time datetime="2026-12-24">24.12.2026</time> · <b><a href="/kalkulatory/suszarka/">Suszarka do ubrań</a></b><br>Ciepło z kaloryfera liczymy dzisiejszą ceną gazu: 0,31 zł zamiast 0,33 zł za kilowatogodzinę. Koszt suszarki bez zmian. <span class="jl-dl">Dlaczego: Cena gazu spadła, a liczba była wpisana na stałe.</span></li>
+</ul>
+<details class="dmn-wiecej"><summary>Pokaż wszystkie (45)</summary>
+<ul class="jl-popr">
 <li><time datetime="2026-12-24">24.12.2026</time> · <b><a href="/kalkulatory/pizza/">Pizza: Pyszne.pl, aplikacja czy dom</a></b><br>Prąd do pieczenia w domu liczymy tą samą ceną co na całej stronie: 0,97 zł zamiast 1,10 zł. <span class="jl-dl">Dlaczego: To było jedyne miejsce z inną ceną prądu.</span></li>
 <li><time datetime="2026-12-24">24.12.2026</time> · <b><a href="/kalkulatory/woda/">Woda: butelki czy dzbanek</a></b><br>Wkłady do dzbanka liczymy w całych sztukach. Przykład bez zmian. <span class="jl-dl">Dlaczego: Nie da się kupić części wkładu.</span></li>
 <li><time datetime="2026-12-24">24.12.2026</time> · <b><a href="/kalkulatory/farelka/">Farelka i grzejnik olejowy</a></b><br>Kwota roczna to teraz sezon grzania: 180 dni (ok. 6 miesięcy), a nie 365. W przykładzie ok. 1052 zł zamiast ok. 2133 zł. Godzina i miesiąc bez zmian. Liczbę dni wpiszesz swoją. <span class="jl-dl">Dlaczego: Nikt nie grzeje farelką w lipcu – kwota za cały rok była ok. 2 razy za duża.</span></li>
@@ -436,13 +479,20 @@
 <li><time datetime="2026-12-01">01.12.2026</time> · <b><a href="/kalkulatory/trzynasta-emerytura/">13. i 14. emerytura na rękę</a></b><br>Kalkulator 13. i 14. emerytury liczy na kwotach z 2026 r. (najniższa emerytura 1978,49 zł). Kwoty na 2027 r. wpiszemy po waloryzacji w marcu 2027 r. <span class="jl-dl">Dlaczego: Kwot na 2027 r. ZUS jeszcze nie ogłosił – nie zgadujemy.</span></li>
 <li><time datetime="2026-11-30">30.11.2026</time> · <b><a href="/kalkulatory/wigilia/">Wigilia: gotować czy zamówić</a></b><br>Usunęliśmy pole „godziny gotowania” i wyliczenie „zł za godzinę gotowania”. Zdanie wyniku: „Zostaje Ci ok. X zł, jeśli ugotujesz wszystko sam.” Kwota oszczędności bez zmian. <span class="jl-dl">Dlaczego: Założenie 6 godzin było nierealne – przygotowanie 7 potraw to zwykle 1–2 dni.</span></li>
 </ul>
+</details>
 <p>Znalazłeś błąd w liczbach? Kliknij „Zgłoś błąd w liczbach” pod wynikiem kalkulatora albo napisz: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a> – poprawimy i dopiszemy tutaj.</p>
-<h2 id="licencja">Czy mogę użyć tych danych?</h2>
-<p><b>Nasze wyliczenia – CC BY 4.0. Ceny źródłowe należą do sklepów i serwisów, podajemy je z nazwą źródła.</b></p>
-<p>Na licencji CC BY 4.0 (z podaniem źródła: ilenaprawde.pl) udostępniamy zmiany cen w zł i %, zmiany grup w %, wartości indeksu i metodę – pliki do pobrania są w <a href="/indeks/">Indeksie</a>. Pojedynczych cen produktów ze sklepów i cen paliw z serwisów nie ma w plikach do pobrania – na stronie pokazujemy je z nazwą źródła.</p>
-<h2>Kto to robi</h2>
-<p>Ile Naprawdę to niezależny projekt, bez reklamodawców i sponsorów. Filmy i strona powstają z pomocą AI, a każde obliczenie sprawdzamy wzorem i testem przed publikacją. To nie jest porada finansowa.</p>
-<p>Kontakt: <a href="mailto:ilenaprawde@gmail.com">ilenaprawde@gmail.com</a>. Masz bloga albo portal? <a href="/dla-mediow/">Wklej nasz kalkulator u siebie →</a></p>
+</section>
+</div>
+<style>.js .dmn[data-cz=zasady] #zasady,.js .dmn[data-cz=skad] #skad,.js .dmn[data-cz=poprawki] #poprawki{display:block}</style>
+<script>(function(){var r=document.getElementById('dmn'),M={"zasady":"zasady","hzas":"zasady","skad":"skad","hskad":"skad","sprawdzone":"skad","licencja":"skad","poprawki":"poprawki"};if(!r)return;
+function pokaz(e){var h=location.hash.slice(1).split('=')[0],c=Object.prototype.hasOwnProperty.call(M,h)?M[h]:'',z=false,el;
+if(!z)r.setAttribute('data-cz',c);
+el=document.getElementById(h);if(el&&el.tagName==='DETAILS')el.open=true;
+if(!c){if(e&&h==='wybor')scrollTo(0,0);return}
+var s=document.getElementById(c);el=document.getElementById(h);if(!el||h===c||el.contains(s)||s.querySelector('h2')===el)el=s;el.scrollIntoView();
+if(e&&!z){var t=s.querySelector('h2');t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}
+pokaz();addEventListener('hashchange',pokaz);
+})()</script>
 </section>
 <footer class="pstop"><picture><source type="image/webp" srcset="/img/awatar/awatar-56.webp?v=n175 1x, /img/awatar/awatar-112.webp?v=n175 2x"><img class="awa" src="/img/awatar/awatar-56.png?v=n175" srcset="/img/awatar/awatar-56.png?v=n175 1x, /img/awatar/awatar-112.png?v=n175 2x" width="56" height="56" alt=""></picture><p>Oglądaj na <a href="https://www.youtube.com/@ilenaprawde" rel="noopener">YouTube</a> / <a href="https://www.tiktok.com/@ilenaprawde" rel="noopener">TikToku</a> / <a href="https://www.facebook.com/ilenaprawde" target="_blank" rel="noopener" aria-label="Ile Naprawdę na Facebooku">Facebooku</a><br>Ceny i okazje co tydzień: <a href="https://t.me/ilenaprawde" target="_blank" rel="noopener" aria-label="Kanał Ile Naprawdę na Telegramie">Telegram</a></p></footer>
 <div class="stopka"><p class="st-o"><b class="st-has">Ile Naprawdę – zanim wydasz, sprawdź.</b> Ceny ze źródła, w większości sprawdzane automatycznie. Treści przygotowujemy z udziałem AI i sprawdzamy obliczenia. To nie jest porada finansowa.</p>
