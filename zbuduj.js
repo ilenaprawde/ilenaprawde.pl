@@ -953,7 +953,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
   KALK.filter(c => !c.bezListy).forEach(c => {
     const w = wynikKafelka(c), odc = ODCINKI.filter(o => o.id === c.id && !o.plan);
     SZ_IK.add(c.ik);
-    szE.push({ typ: 'kalk', u: `/kalkulatory/${c.id}/`, h: c.haslo, n: [c.krot, ...odc.map(o => o.nazwa || '')].join(' '), w: [w && w.tekst, katDla(c).nazwa].filter(Boolean).join(' · '), ik: c.ik, dz: DZ[c.cat],
+    szE.push({ typ: 'kalk', u: `/kalkulatory/${c.id}/`, h: c.haslo, n: [c.krot, ...odc.filter(o => !window.ILE.FILM_WIDOK[o.nr]).map(o => o.nazwa || '')].join(' ') /* N416: film o innej rzeczy niż kalkulator (lodówka w „urzadzenie”) liczy się słabiej niż własna nazwa */, w: [w && w.tekst, katDla(c).nazwa].filter(Boolean).join(' · '), ik: c.ik, dz: DZ[c.cat],
       s: [c.t, c.k, c.szukaj, katDla(c).nazwa, c.st, c.h1, ...odc.map(o => (o.nazwa || '') + ' ' + (o.tytul || ''))].filter(Boolean).join(' ') });
   });
   STR.forEach(x => { SZ_IK.add(x.ik || 'calculator'); szE.push({ typ: 'strona', u: x.href, h: x.nazwa, w: x.tag + (x.am ? ' · ' + x.am : ''), ik: x.ik || 'calculator', dz: DZ[x.cat], s: x.szukaj + ' ' + KATEGORIE[x.cat].nazwa, waga: -0.2 }); });
