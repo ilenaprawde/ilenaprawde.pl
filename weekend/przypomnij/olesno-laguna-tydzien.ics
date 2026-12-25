@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olesno-laguna-tydzien@ilenaprawde.pl
+DTSTAMP:20261225T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T120000
+DTEND;TZID=Europe/Warsaw:20261228T204500
+SUMMARY:Pływalnia Oleska Laguna – godzina za 18 zł od 12:00
+LOCATION:Olesno
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 48 zł. Kryta pływalnia ze 
+ zjeżdżalnią i jacuzzi. Warunki: Jacuzzi i zjeżdżalnia w cenie\, sau
+ na płatna osobno. Rano (6:00–12:00) bilet poranny 14 zł. Sprawdź u 
+ organizatora: https://www.oleskalaguna.pl/cennik/
+URL:https://www.oleskalaguna.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Oleska Laguna – godzina za 18 zł od 12:00
+END:VALARM
+END:VEVENT
+END:VCALENDAR

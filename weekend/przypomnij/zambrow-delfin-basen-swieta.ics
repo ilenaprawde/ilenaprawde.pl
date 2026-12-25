@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zambrow-delfin-basen-swieta@ilenaprawde.pl
+DTSTAMP:20261225T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T080000
+DTEND;TZID=Europe/Warsaw:20261227T160000
+SUMMARY:Pływalnia Delfin w Zambrowie – godzina za 18 zł do 16:00
+LOCATION:Zambrów
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 64 zł. Basen sportowy\, rek
+ reacyjny ze zjeżdżalnią i sauny w cenie biletu. Warunki: Bilet na 60 
+ minut\, za każde dodatkowe 5 minut dopłata. Od poniedziałku do piątk
+ u do 16:00 bilet 16 zł\, ulgowy 12 zł. Ulgowy: dzieci i młodzież szk
+ olna z legitymacją. Wodny tor przeszkód do 30 grudnia. Sprawdź u orga
+ nizatora: https://basendelfin.com.pl/
+URL:https://basendelfin.com.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Delfin w Zambrowie – godzina za 18 zł do 16:00
+END:VALARM
+END:VEVENT
+END:VCALENDAR

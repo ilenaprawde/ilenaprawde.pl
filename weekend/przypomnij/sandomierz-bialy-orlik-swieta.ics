@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sandomierz-bialy-orlik-swieta@ilenaprawde.pl
+DTSTAMP:20261225T050000Z
+DTSTART;TZID=Europe/Warsaw:20261226T120000
+DTEND;TZID=Europe/Warsaw:20261226T180000
+SUMMARY:Lodowisko Biały Orlik w Sandomierzu – 5 zł za 45 minut
+LOCATION:Sandomierz
+DESCRIPTION:5 zł za osobę · rodzina 2+2: 20 zł. Miejskie lodowisko cz
+ ynne przez całe święta\, także w sylwestra i Nowy Rok. Warunki: Wej
+ ście na 45 minut. Wypożyczenie łyżew 10 zł za 45 minut. W dni powsz
+ ednie i 27.12 przerwa techniczna 15:00–16:00\, ostatnie wejście godzi
+ nę przed zamknięciem. Sprawdź u organizatora: https://www.mosir.sando
+ mierz.pl/mosir/nasze-obiekty/31-kompleks-rekreacyjny/243-lodowisko-bialy
+ -orlik
+URL:https://www.mosir.sandomierz.pl/mosir/nasze-obiekty/31-kompleks-rekre
+ acyjny/243-lodowisko-bialy-orlik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Biały Orlik w Sandomierzu – 5 zł za 45 minut
+END:VALARM
+END:VEVENT
+END:VCALENDAR

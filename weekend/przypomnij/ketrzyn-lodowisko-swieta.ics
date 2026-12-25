@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ketrzyn-lodowisko-swieta@ilenaprawde.pl
+DTSTAMP:20261225T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T090000
+DTEND;TZID=Europe/Warsaw:20261228T200000
+SUMMARY:Lodowisko w Kętrzynie – 10 zł za godzinę\, uczniowie 6 zł
+LOCATION:Kętrzyn
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 32 zł. Miejskie lodowisko w
+  amfiteatrze przy ul. Kajki. Warunki: Wejście na 60 minut. Uczniowie do
+  18 lat 6 zł. Wypożyczenie łyżew 5 zł za godzinę. Przerwa technicz
+ na: w tygodniu 15:00–16:00\, w weekend 14:00–15:00. Godziny w dni ś
+ wiąteczne sprawdź przed wyjściem. | Wejście na 60 minut. Uczniowie d
+ o 18 lat 6 zł. Wypożyczenie łyżew 5 zł za godzinę. Przerwa technic
+ zna 15:00–16:00. Sprawdź u organizatora: https://www.mosir-ketrzyn.pl
+ /index.php/obiekty/lodowisko/
+URL:https://www.mosir-ketrzyn.pl/index.php/obiekty/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Kętrzynie – 10 zł za godzinę\, uczniowie 6 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

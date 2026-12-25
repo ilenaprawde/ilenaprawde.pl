@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zabki-lodowisko-sezonowe-swieta@ilenaprawde.pl
+DTSTAMP:20261225T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T150000
+DTEND;TZID=Europe/Warsaw:20261227T200000
+SUMMARY:Lodowisko sezonowe w Ząbkach – 10 zł\, dzieci 5 zł
+LOCATION:Ząbki
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 30 zł. Miejskie lodowisko s
+ ezonowe\, czynne codziennie po południu. Warunki: Dzieci i młodzież p
+ łacą 5 zł po okazaniu legitymacji szkolnej lub studenckiej. Wypożycz
+ enie łyżew 10 zł za godzinę (kaucja 20 zł). Godziny w dni świątec
+ zne sprawdź przed wyjściem. Sprawdź u organizatora: https://mosirzabk
+ i.pl/lodowisko-sezonowe-2026-2027-otwarcie-juz-dzis/
+URL:https://mosirzabki.pl/lodowisko-sezonowe-2026-2027-otwarcie-juz-dzis/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko sezonowe w Ząbkach – 10 zł\, dzieci 5 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
