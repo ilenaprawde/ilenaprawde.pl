@@ -55,8 +55,8 @@ const SEO = {
  // N250: strony konkretnych urządzeń – tylko z prawdziwym przykładem (model, moc, źródło, data), wspólny wzór MOC_F z dane.js
  farelka: { st: 'Ile prądu zużywa farelka? Koszt godziny', h1: 'Farelka i grzejnik olejowy: ile kosztuje godzina?',
   sd: x => [`Godzina grzania farelką albo grzejnikiem olejowym ${pl(x.v.w)} W kosztuje ${x.w('Godzina grzania')}.`, `Przy ${pl(x.v.h)} godz. dziennie to ${x.w('Miesięcznie')} miesięcznie.`, 'Wpisz moc i czas grzania.'] },
- 'koc-elektryczny': { st: 'Ile prądu zużywa koc elektryczny? Noc w zł', h1: 'Ile kosztuje noc z kocem elektrycznym?',
-  sd: x => [`Noc z kocem elektrycznym ${pl(x.v.w)} W (${pl(x.v.h)} godz.) kosztuje ${x.w('Jedna noc')}, miesiąc nocy – ${x.w('Miesiąc nocy')}.`, 'Farelka przez tę samą noc zużywa 12,5 razy więcej prądu.', 'Wpisz moc koca.'] },
+ 'koc-elektryczny': { st: 'Ile prądu zużywa koc elektryczny? Koszt', h1: 'Ile kosztuje grzanie kocem elektrycznym?',
+  sd: x => [`Koc elektryczny ${pl(x.v.w)} W kosztuje ${x.w('Dziennie')} dziennie (${pl(x.v.h)} godz.), miesięcznie ${x.w('Miesięcznie')}.`, 'Farelka przez ten sam czas zużywa 12,5 razy więcej prądu.', 'Wpisz moc koca.'] },
  pralka: { st: 'Ile kosztuje jedno pranie? Prąd i woda', h1: 'Ile kosztuje jedno pranie?',
   sd: x => [`Jedno pranie w pralce kosztuje ${x.w('Jedno pranie')}: ${x.w('Prąd na pranie')} prąd i ${x.w('Woda na pranie')} woda.`, `Pranie ${razy(x.v.tyg)} w tygodniu to ${zl(x.r.sv)} rocznie.`, 'Wpisz zużycie z etykiety swojej pralki.'] },
  suszarka: { st: 'Suszarka z pompą ciepła: ile zużywa prądu?', h1: 'Ile prądu zużywa suszarka do ubrań?',   // N250: fraza z Search Console

@@ -102,8 +102,8 @@
    jest = true;
    const g = el('div', 'rozb');
    // N408: dzień i miesiąc z wierszy rachunku, gdy są (dojazd: dzień jazdy, nie rok ÷ 365; farelka i koc: miesiąc grzania, kwota za sezon)
-   const wR = re => { const w = r.l.find(([a]) => re.test(a)), x = w ? liczba(w[1]) : NaN; return isFinite(x) ? x : null; }, dzR = wR(/^(Dziennie|Jedna noc)$/), miR = wR(/^(Miesięcznie|Miesiąc nocy)$/);
-   [[c.id === 'dojazd' ? 'za dzień jazdy' : c.id === 'koc-elektryczny' ? 'jedna noc' : 'dziennie', dzR != null ? dzR : r.sv / 365], ['miesięcznie', miR != null ? miR : r.sv / 12], [r.sez ? 'za sezon' : 'rocznie', r.sv]].forEach(([n, x]) => { const t = el('div', 'kaf'); t.appendChild(el('b', null, x < 10 ? x.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł' : zlc(x))); t.appendChild(el('span', null, n)); g.appendChild(t); });
+   const wR = re => { const w = r.l.find(([a]) => re.test(a)), x = w ? liczba(w[1]) : NaN; return isFinite(x) ? x : null; }, dzR = wR(/^Dziennie$/), miR = wR(/^Miesięcznie$/);
+   [[c.id === 'dojazd' ? 'za dzień jazdy' : 'dziennie', dzR != null ? dzR : r.sv / 365], ['miesięcznie', miR != null ? miR : r.sv / 12], [r.sez ? 'za sezon' : 'rocznie', r.sv]].forEach(([n, x]) => { const t = el('div', 'kaf'); t.appendChild(el('b', null, x < 10 ? x.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł' : zlc(x))); t.appendChild(el('span', null, n)); g.appendChild(t); });
    W.appendChild(g);
   }
   W.hidden = !jest;
