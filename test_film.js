@@ -26,7 +26,9 @@ const SLOWO = { 78: /herbat/i, 79: /pieluch/i, 83: /płatk|mis/i, 93: /prosz|pra
     ok(SLOWO[nr].test(s.h1) && SLOWO[nr].test([s.pola, s.zd, s.prz, s.okr].join(' ')), T('strona mówi o produkcie z filmu'), s.pola);
     ok(!OBCE[nr].test([s.h1, s.zd, s.pola, s.prz, s.okr, s.pyt, s.faq].join(' ')), T('bez słów o innym produkcie'), [s.zd, s.pola, s.prz, s.pyt].join(' ‖ ').slice(0, 400));
     const kw = [...s.zd.replace(/(\d)[\s\u00a0](?=\d{3})/g, '$1').matchAll(/(\d+(?:,\d+)?)\s*(zł|gr)/g)].map(m => I.num(m[1]) / (m[2] === 'gr' ? 100 : 1));
-    ok(kw.some(x => Math.abs(x - o.kwota) <= Math.max(0.0051, o.kwota * 0.03)), T(`kwota z filmu (${o.kwota}) w zdaniu wyniku`), s.zd);
+    // 26.12: ceny paliwa zmieniają się codziennie, a filmu pilnuje filmy_ceny.py 7 dni przed emisją – film paliwowy dalej niż 7 dni: wystarczy kwota w zdaniu
+    const paliwoDaleko = /^(dojazd|sto-km|tankowanie|lpg)$/.test(o.id) && Date.parse(o.pa) - Date.now() > 7 * 864e5;
+    ok(paliwoDaleko ? kw.length > 0 : kw.some(x => Math.abs(x - o.kwota) <= Math.max(0.0051, o.kwota * 0.03)), T(`kwota z filmu (${o.kwota}) w zdaniu wyniku`), s.zd);
     ok(!s.rst && s.wid === 'visible' && s.sw <= 375 && s.y < 667, T('wynik widoczny na pierwszym ekranie, bez „Wróć”'), s);
     ok(/filmu #/.test(s.prz), T('linijka „Przykład z filmu”'), s.prz);
     const id = await p.evaluate(() => { const e = [...document.querySelectorAll('#cf input[inputmode]')].find(x => x.offsetParent); e.value = e.value === '7' ? '3' : '7'; e.dispatchEvent(new Event('input', { bubbles: true })); return e.id; }); await p.waitForTimeout(60);
