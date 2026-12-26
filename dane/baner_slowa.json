@@ -1,40 +1,35 @@
 {
- "data": "2026-12-25",
+ "data": "2026-12-26",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "Wigilia?",
   "karp?",
   "abonament?",
   "prąd w święta?",
-  "siłownia?",
   "Netflix?",
-  "wyjazd zimą?",
+  "siłownia?",
   "sylwester?",
   "prąd?",
+  "Wigilia?",
   "Sylwester?"
  ],
  "sezon": "Sylwester?",
- "film_wczoraj": {
-  "nr": 44,
-  "id": "wigilia",
-  "slowo": "Wigilia?"
- },
+ "film_wczoraj": null,
  "zrodla": {
-  "ruch": "ruch_2026-12-25.json",
-  "yt": "yt_2026-12-25.json"
+  "ruch": "ruch_2026-12-26.json",
+  "yt": "yt_2026-12-26.json"
  },
  "wyniki": {
   "karp": {
    "strona": 13,
-   "yt": 1075,
-   "razem": 1088,
+   "yt": 1086,
+   "razem": 1099,
    "slowo": "karp?"
   },
   "abonament": {
    "strona": 9,
-   "yt": 113,
-   "razem": 122,
+   "yt": 114,
+   "razem": 123,
    "slowo": "abonament?"
   },
   "prad-swieta": {
@@ -43,47 +38,47 @@
    "razem": 38,
    "slowo": "prąd w święta?"
   },
-  "silownia": {
-   "strona": 0,
-   "yt": 34,
-   "razem": 34,
-   "slowo": "siłownia?"
-  },
   "streaming": {
    "strona": 14,
-   "yt": 18,
-   "razem": 32,
+   "yt": 24,
+   "razem": 38,
    "slowo": "Netflix?"
   },
-  "wyjazd": {
-   "strona": 16,
-   "yt": 15,
-   "razem": 31,
-   "slowo": "wyjazd zimą?"
+  "silownia": {
+   "strona": 0,
+   "yt": 29,
+   "razem": 29,
+   "slowo": "siłownia?"
   },
   "sylwester": {
    "strona": 18,
-   "yt": 5,
-   "razem": 23,
+   "yt": 8,
+   "razem": 26,
    "slowo": "sylwester?"
-  },
-  "wigilia": {
-   "strona": 16,
-   "yt": 2,
-   "razem": 18,
-   "slowo": "Wigilia?"
   },
   "g12": {
    "strona": 0,
-   "yt": 17,
-   "razem": 17,
+   "yt": 19,
+   "razem": 19,
    "slowo": "prąd?"
+  },
+  "wigilia": {
+   "strona": 16,
+   "yt": 3,
+   "razem": 19,
+   "slowo": "Wigilia?"
   },
   "podzial-abonamentu": {
    "strona": 0,
-   "yt": 16,
-   "razem": 16,
+   "yt": 12,
+   "razem": 12,
    "slowo": "plan rodzinny?"
+  },
+  "garaz": {
+   "strona": 3,
+   "yt": 6,
+   "razem": 9,
+   "slowo": "garaż?"
   },
   "obnizka": {
    "strona": 0,
@@ -93,15 +88,9 @@
   },
   "lek-dawka": {
    "strona": 0,
-   "yt": 7,
-   "razem": 7,
-   "slowo": "tabletka?"
-  },
-  "garaz": {
-   "strona": 3,
-   "yt": 3,
+   "yt": 6,
    "razem": 6,
-   "slowo": "garaż?"
+   "slowo": "tabletka?"
   },
   "allegro-smart": {
    "strona": 0,
@@ -111,8 +100,8 @@
   },
   "drukarka": {
    "strona": 0,
-   "yt": 4,
-   "razem": 4,
+   "yt": 5,
+   "razem": 5,
    "slowo": "drukarka?"
   },
   "ogrzewanie": {
@@ -139,17 +128,17 @@
    "razem": 2,
    "slowo": "bilet do kina?"
   },
-  "led": {
-   "strona": 0,
-   "yt": 2,
-   "razem": 2,
-   "slowo": "żarówka?"
-  },
   "lpg": {
    "strona": 0,
    "yt": 2,
    "razem": 2,
    "slowo": "tankowanie?"
+  },
+  "podroz": {
+   "strona": 0,
+   "yt": 2,
+   "razem": 2,
+   "slowo": "podróż?"
   },
   "airfryer": {
    "strona": 0,
@@ -157,29 +146,17 @@
    "razem": 1,
    "slowo": "airfryer?"
   },
-  "akcyza-alkohol": {
-   "strona": 1,
-   "yt": 0,
-   "razem": 1,
-   "slowo": "akcyza?"
-  },
   "cena-jednostkowa": {
    "strona": 1,
    "yt": 0,
    "razem": 1,
    "slowo": "promocja 2+1?"
   },
-  "opony": {
+  "led": {
    "strona": 0,
    "yt": 1,
    "razem": 1,
-   "slowo": "komplet opon?"
-  },
-  "podroz": {
-   "strona": 0,
-   "yt": 1,
-   "razem": 1,
-   "slowo": "podróż?"
+   "slowo": "żarówka?"
   },
   "sto-km": {
    "strona": 1,
@@ -187,11 +164,17 @@
    "razem": 1,
    "slowo": "100 km jazdy?"
   },
-  "telefon": {
+  "wspolne-rozliczenie": {
+   "strona": 1,
+   "yt": 0,
+   "razem": 1,
+   "slowo": "PIT małżonków?"
+  },
+  "wyjazd": {
    "strona": 0,
    "yt": 1,
    "razem": 1,
-   "slowo": "ładowanie?"
+   "slowo": "wyjazd zimą?"
   }
  }
 }
