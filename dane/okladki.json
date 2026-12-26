@@ -595,6 +595,241 @@
    "big": "349,90 zł",
    "sub": "Standard, rok z góry · gdzie haczyk?",
    "gora": "Stała cena Disney+ do 2029?"
+  },
+  "123": {
+   "big": "36 zł",
+   "sub": "ponad 2000 litrów wody",
+   "gora": "Kapiący kran przez rok:"
+  },
+  "124": {
+   "big": "+183 zł",
+   "sub": "na rękę co miesiąc",
+   "gora": "Mniej niż 26 lat, najniższa pensja:"
+  },
+  "125": {
+   "big": "13,33 zł",
+   "sub": "zamiast 19,99 zł",
+   "gora": "Promocja 2+1, jedna sztuka:"
+  },
+  "127": {
+   "big": "ok. 160 zł",
+   "sub": "z wyważeniem, 4 koła",
+   "gora": "Jedna wymiana opon:"
+  },
+  "128": {
+   "big": "93 gr",
+   "sub": "– w 40 stopniach (w 60: 1,27 zł)",
+   "gora": "Ile kosztuje jedno pranie?"
+  },
+  "129": {
+   "big": "11,79 zł",
+   "sub": "– ściółkowe (z wolnego wybiegu 13,99 zł)",
+   "gora": "Ile kosztuje 10 jajek?"
+  },
+  "130": {
+   "big": "55 gr",
+   "sub": "– woda z octem (płyn 10,49 zł)",
+   "gora": "Ile kosztuje pół litra?"
+  },
+  "131": {
+   "big": "30,10 zł",
+   "sub": "Ty dopłacasz 0 zł",
+   "gora": "1,5% podatku przy najniższej pensji:"
+  },
+  "132": {
+   "big": "ok. 5 zł",
+   "sub": "– domowy (ze sklepu 10,69 zł)",
+   "gora": "Za co płacisz w słoiku majonezu?"
+  },
+  "134": {
+   "big": "14,98 zł",
+   "sub": "– duży worek, 50 litrów (mały 12,98 zł)",
+   "gora": "Ile kosztuje worek ziemi?"
+  },
+  "135": {
+   "big": "40 zł",
+   "sub": "Za tyle upieczesz cały duży",
+   "gora": "Pół kilo sernika z cukierni:"
+  },
+  "136": {
+   "big": "od 11,59 zł",
+   "sub": "za 50 tabletek (znana marka 24,99 zł)",
+   "gora": "Paracetamol 500 mg: ile kosztuje?"
+  },
+  "137": {
+   "big": "95 zł",
+   "sub": "albo 71 zł z większej butelki",
+   "gora": "Płyn do płukania przez rok:"
+  },
+  "138": {
+   "big": "ok. 10 zł",
+   "sub": "Co jest w niej najdroższe?",
+   "gora": "Kilogram domowej babki:"
+  },
+  "139": {
+   "big": "3,45 zł",
+   "sub": "– woda grzana gazem (prądem 6,37 zł)",
+   "gora": "Ile kosztuje kąpiel w wannie?"
+  },
+  "141": {
+   "big": "9 zł",
+   "sub": "tyle zostaje przy żarówkach LED",
+   "gora": "Zmiana czasu, światło do jesieni:"
+  },
+  "142": {
+   "big": "ok. 11 zł",
+   "sub": "– domowa sałatka za kilogram (gotowa ok. 25 zł)",
+   "gora": "Sałatka jarzynowa: opłaca się kroić?"
+  },
+  "143": {
+   "big": "16 gr",
+   "sub": "ciepłej: 50 gr",
+   "gora": "Wiadro zimnej wody z kranu:"
+  },
+  "144": {
+   "big": "25% taniej",
+   "sub": "tyle wychodzi na jednej sztuce",
+   "gora": "Druga sztuka −50%:"
+  },
+  "145": {
+   "big": "128 zł",
+   "sub": "zostaje od kwietnia do września",
+   "gora": "Sznurek zamiast suszarki:"
+  },
+  "146": {
+   "big": "1,26 zł",
+   "sub": "tylko tyle zostaje z pełnego baku",
+   "gora": "Paliwo 10 gr taniej, 5 km dalej:"
+  },
+  "148": {
+   "big": "1,25 zł",
+   "sub": "za prąd",
+   "gora": "Godzina koszenia trawnika:"
+  },
+  "149": {
+   "big": "od 5,99 zł",
+   "sub": "za litr (z puszki 12,70 zł)",
+   "gora": "Ile kosztuje litr coli?"
+  },
+  "150": {
+   "big": "448 zł",
+   "sub": "prawie tyle zostaje po roku",
+   "gora": "Jeden papieros dziennie mniej:"
+  },
+  "151": {
+   "big": "24 zł",
+   "sub": "jedno ładowanie: 6 gr",
+   "gora": "Rok ładowania laptopa:"
+  },
+  "152": {
+   "big": "od 1 zł",
+   "sub": "za godzinę (Trójmiasto 9 zł)",
+   "gora": "Ile kosztuje godzina na rowerze?"
+  },
+  "153": {
+   "big": "7,32 zł",
+   "sub": "– litr z zapasu (z butelki 22,58 zł)",
+   "gora": "Ile kosztuje litr mydła?"
+  },
+  "155": {
+   "big": "7,24 zł",
+   "sub": "prąd: 1,35 zł · woda: 5,89 zł",
+   "gora": "Godzina z myjką ciśnieniową:"
+  },
+  "156": {
+   "big": "3,24 zł",
+   "sub": "– domowe za 450 g (gotowe 9,69 zł)",
+   "gora": "Ile kosztuje 450 g pierogów?"
+  },
+  "157": {
+   "big": "25 przejazdów",
+   "sub": "przykład z Warszawy: 110 zł i 4,40 zł",
+   "gora": "Bilet miesięczny opłaca się od:"
+  },
+  "158": {
+   "big": "43 gr",
+   "sub": "przez cały rok: 156 zł",
+   "gora": "Lodówka przez całą dobę:"
+  },
+  "159": {
+   "big": "od 17,50 zł",
+   "sub": "za 10 km i 25 minut (Traficar 32,78 zł)",
+   "gora": "Ile za 10 km autem na minuty?"
+  },
+  "160": {
+   "big": "182,40 zł",
+   "sub": "najwyżej tyle mniej podatku",
+   "gora": "Ulga na internet we dwoje:"
+  },
+  "162": {
+   "big": "98,70 zł",
+   "sub": "na każde 10 tysięcy litrów",
+   "gora": "Ścieki za podlewanie ogródka:"
+  },
+  "163": {
+   "big": "8,79 zł",
+   "sub": "– kilogram luzem (w woreczkach 13,98 zł)",
+   "gora": "Ile kosztuje kilogram ryżu?"
+  },
+  "164": {
+   "big": "ok. 428 zł",
+   "sub": "zostaje przez pół roku",
+   "gora": "Rowerem zamiast autem, 5 km do pracy:"
+  },
+  "165": {
+   "big": "ok. 347 zł",
+   "sub": "mniej przez rok",
+   "gora": "Bojler grzany nocą:"
+  },
+  "166": {
+   "big": "od 7,49 zł",
+   "sub": "za 20 kapsułek (znana marka 19,49 zł)",
+   "gora": "Ibuprofen 400 mg: ile kosztuje?"
+  },
+  "169": {
+   "big": "od 22 zł",
+   "sub": "dla 4 osób (karkówka 33 zł)",
+   "gora": "Ile kosztuje mięso na grilla?"
+  },
+  "170": {
+   "big": "2,69 zł",
+   "sub": "– porcja z pudełka (na patyku 10,69 zł)",
+   "gora": "Ile kosztuje porcja lodów?"
+  },
+  "171": {
+   "big": "51 gr",
+   "sub": "– kwasek z kilograma (odkamieniacz 2,47 zł)",
+   "gora": "Ile kosztuje odkamienienie czajnika?"
+  },
+  "172": {
+   "big": "11 gr",
+   "sub": "za 10 km hulajnogą (autem 3,24 zł)",
+   "gora": "Ile kosztuje 10 km jazdy?"
+  },
+  "173": {
+   "big": "1,93 zł",
+   "sub": "za godzinę na prąd (na węgiel 4,66 zł)",
+   "gora": "Ile kosztuje godzina grillowania?"
+  },
+  "174": {
+   "big": "256 zł",
+   "sub": "za bak benzyny (diesel 305 zł, gaz 171 zł)",
+   "gora": "Ile kosztuje pełny bak?"
+  },
+  "179": {
+   "big": "1,72 zł",
+   "sub": "– domowa, 1,5 litra (z butelki 7,29 zł)",
+   "gora": "Ile kosztuje dzbanek herbaty mrożonej?"
+  },
+  "183": {
+   "big": "59,90 zł",
+   "sub": "– za rok z góry (co miesiąc: 179,88 zł)",
+   "gora": "Ile kosztuje rok Smart!?"
+  },
+  "186": {
+   "big": "19,99 zł",
+   "sub": "zamiast 39,99 zł – audiobooki i ebooki",
+   "gora": "Empik Go Smart: ile płacisz za 30 dni?"
   }
  }
 }
