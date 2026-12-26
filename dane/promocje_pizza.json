@@ -1,12 +1,12 @@
 {
- "sprawdzono": "2026-12-25T07:31+01:00",
+ "sprawdzono": "2026-12-26T07:31+01:00",
  "sieci": [
   {
    "id": "dominos",
    "nazwa": "Domino's",
    "regulamin": "https://www.dominospizza.pl/DominosPizza/media/files/regulaminy/Regulamin-promocji.pdf",
-   "ok": false,
-   "sprawdzono": "2026-12-24T12:01+01:00",
+   "ok": true,
+   "sprawdzono": "2026-12-26T07:31+01:00",
    "odczyt_regulaminu": "2026-12-23T12:01:26+01:00",
    "promocje": [
     {
@@ -31,17 +31,15 @@
      "warunki": "rabat w wysokości -30%",
      "kod_wartosc": null
     }
-   ],
-   "blad": "HTTP 403",
-   "nieaktualne_od": "2026-12-24T12:01+01:00"
+   ]
   },
   {
    "id": "tpizza",
    "nazwa": "T-Pizza (dawna Telepizza)",
    "regulamin": "https://www.tpizza.pl/regulamin-promocji/",
    "ok": true,
-   "sprawdzono": "2026-12-25T07:31+01:00",
-   "odczyt_regulaminu": "2026-12-25T07:31:30+01:00",
+   "sprawdzono": "2026-12-26T07:31+01:00",
+   "odczyt_regulaminu": "2026-12-26T07:31:49+01:00",
    "promocje": [
     {
      "nazwa": "Super Uno Classic",
