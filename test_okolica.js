@@ -103,7 +103,8 @@ global.window = global.window || {}; require('./dane.js'); const ILE = Object.as
 // ---------- 5. przeglądarka ----------
 (async () => {
   let chromium; try { ({ chromium } = require('playwright')); } catch (e) { console.log('test_okolica: brak modułu playwright – część w przeglądarce pominięta'); process.exit(bl.length ? 1 : 0); }
-  const dz = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date()), dni = [...Array(12)].map((_, i) => plus(dz, i)), wk = SO.weekendD(dni, dz), pw = SO.tydzienD(dni), P = { rodzaj: 'taniej', kw: 20, zw: 40, proc: 50, sek: 0, dla: 'znajomi', pod: 'za godzinę', co: 20 };
+  // 26.12: karty próbne na STAŁY czwartek (zegar przeglądarki też) – w sobotę „dziś” = weekend i liczby próbne się rozjeżdżały, choć strona działała
+  const dz = '2027-01-14', dni = [...Array(12)].map((_, i) => plus(dz, i)), wk = SO.weekendD(dni, dz), pw = SO.tydzienD(dni), P = { rodzaj: 'taniej', kw: 20, zw: 40, proc: 50, sek: 0, dla: 'znajomi', pod: 'za godzinę', co: 20 };
   const tylkoPw = pw.filter(d => d !== dz && d !== plus(dz, 1)).slice(0, 3);
   // podlaskie: sieć w dwóch miastach, karta połączona (weekend + tydzień), gminy podmiejskie; opolskie: 1 karta; mazowieckie: 14; lubuskie puste
   const W = [k('Białystok', wk, { id: 'zoo-bialystok', t: 'Zoo Białystok – wstęp wolny', org: 'Zoo' }), k('Wasilków', wk), k('Choroszcz', [wk[0]], P), k('Suwałki', wk, Object.assign({ siec: 'proba-siec' }, P)), k('Opole', wk, { woj: 'opolskie' })];
@@ -117,7 +118,7 @@ global.window = global.window || {}; require('./dane.js'); const ILE = Object.as
 <script>window.UD=[];window.ILE_OBRAZ={zWeekendu:function(d){return d},wyslij:function(o){UD.push(o)},zapisz:function(){}};window.ILE_OKOL=${SO.wSkrypt(op)};window.ILE_WEEKEND=${SO.wSkrypt(s ? SO.obrazek(L) : PLD.ob)};${s ? '' : `window.ILE_KARTY=${SO.wSkrypt(PLD.pelny)};`}${JS_T}</script></body></html>`; };
   ['', ...SW.WOJ.map(w => w[1])].forEach(s => { PL['/weekend/' + (s ? s + '/' : '')] = html(s, false, 1); PL['/w-tygodniu/' + (s ? s + '/' : '')] = html(s, true, 1); });
   let pobr = [], awaria = false; const pliki = { '/weekend/skrot.json': PLD.skrot }; Object.entries(PLD.pliki).forEach(([w, x]) => { pliki[`/weekend/karty-${w}.json`] = x; });
-  const b = await chromium.launch(), kon = async (w, o) => { const c = await b.newContext(Object.assign({ viewport: { width: w, height: 667 }, isMobile: w < 700, hasTouch: w < 700, reducedMotion: 'reduce', acceptDownloads: true }, o || {}));
+  const b = await chromium.launch(), kon = async (w, o) => { const c = await b.newContext(Object.assign({ viewport: { width: w, height: 667 }, isMobile: w < 700, hasTouch: w < 700, reducedMotion: 'reduce', acceptDownloads: true }, o || {})); await c.clock.setFixedTime(new Date(dz + 'T09:00:00+01:00'));
     await c.route('**/*', r => { const u = new URL(r.request().url()).pathname; if (PL[u]) return r.fulfill({ contentType: 'text/html; charset=utf-8', body: PL[u] }); if (pliki[u]) { pobr.push(u); return awaria ? r.abort() : r.fulfill({ contentType: 'application/json', body: JSON.stringify(pliki[u]) }); }
       const m = /przypomnij\/(.+)\.ics$/.exec(u), x = m && D.karty.find(y => y.id === m[1]); return x ? r.fulfill({ contentType: 'text/calendar', body: SW.ics(x, '20270101T000000Z') }) : r.abort(); }); return c; };
   const c = await kon(375), p = await c.newPage(); p.on('pageerror', e => ok(false, 'błąd JS ' + e.message));
