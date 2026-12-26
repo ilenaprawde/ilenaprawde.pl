@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:elk-lodowisko-dni-powszednie-tydzien@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Lodowisko w Ełku w tygodniu – 15 zł\, rodzina 54 zł

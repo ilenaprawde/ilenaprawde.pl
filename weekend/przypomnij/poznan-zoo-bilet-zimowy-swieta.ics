@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:poznan-zoo-bilet-zimowy-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261226T090000
 DTEND;TZID=Europe/Warsaw:20261226T160000
 SUMMARY:Zoo w Poznaniu – rodzina 35 zł\, czynne też w święta

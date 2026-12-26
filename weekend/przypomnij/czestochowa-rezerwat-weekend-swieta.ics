@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:czestochowa-rezerwat-weekend-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T110000
 DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Rezerwat Archeologiczny w Częstochowie – 10 zł\, rodzina 25 z

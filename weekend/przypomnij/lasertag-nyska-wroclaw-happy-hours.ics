@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lasertag-nyska-wroclaw-happy-hours@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T120000
 DTEND;TZID=Europe/Warsaw:20261228T150000
 SUMMARY:Laser Tag Nyska Wrocław: arena na 2 h 40% taniej w południe

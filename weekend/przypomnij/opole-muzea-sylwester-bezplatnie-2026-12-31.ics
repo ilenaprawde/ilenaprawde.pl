@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:opole-muzea-sylwester-bezplatnie-2026-12-31@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261231T093000
 DTEND;TZID=Europe/Warsaw:20261231T150000
 SUMMARY:Muzeum Śląska Opolskiego – w sylwestra za darmo

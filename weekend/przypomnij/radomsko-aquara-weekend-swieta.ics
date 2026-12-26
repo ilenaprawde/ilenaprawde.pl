@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:radomsko-aquara-weekend-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T093000
 DTEND;TZID=Europe/Warsaw:20261227T213000
 SUMMARY:Basen Aquara w Radomsku – 20 zł\, rodzina 60 zł

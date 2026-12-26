@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:crazycarts-bytom-m1-tani-wtorek@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T130000
 DTEND;TZID=Europe/Warsaw:20261229T210000
 SUMMARY:Crazy Carts M1: Tani Wtorek – 10 min jazdy za 25 zł

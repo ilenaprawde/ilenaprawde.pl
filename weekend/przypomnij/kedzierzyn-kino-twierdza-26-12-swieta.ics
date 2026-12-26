@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kedzierzyn-kino-twierdza-26-12-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261226T121500
 DTEND;TZID=Europe/Warsaw:20261226T141500
 SUMMARY:Kino Twierdza w Kędzierzynie-Koźlu w święta – film za 18 z

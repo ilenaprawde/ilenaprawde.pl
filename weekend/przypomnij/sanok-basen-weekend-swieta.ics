@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:sanok-basen-weekend-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T064500
 DTEND;TZID=Europe/Warsaw:20261227T213000
 SUMMARY:Sanok: basen w weekend – 19 zł

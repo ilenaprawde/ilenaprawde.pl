@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gdansk-spichlerz-blekitny-baranek-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T090000
 DTEND;TZID=Europe/Warsaw:20261227T170000
 SUMMARY:Spichlerz Błękitny Baranek w Gdańsku – 14 zł\, rodzina 37 z

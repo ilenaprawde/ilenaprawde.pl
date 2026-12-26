@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:elblag-kryta-plywalnia-popoludnie-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T150000
 DTEND;TZID=Europe/Warsaw:20261228T220000
 SUMMARY:Kryta Pływalnia w Elblągu – godzina po południu za 17 zł

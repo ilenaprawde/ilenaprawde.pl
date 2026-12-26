@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-historii-polski-piatek-tydzien@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20270108T100000
 DTEND;TZID=Europe/Warsaw:20270108T180000
 SUMMARY:Muzeum Historii Polski – w piątek za darmo

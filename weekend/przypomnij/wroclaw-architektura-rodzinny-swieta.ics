@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-architektura-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T100000
 DTEND;TZID=Europe/Warsaw:20261227T170000
 SUMMARY:Muzeum Architektury we Wrocławiu – rodzina 40 zł

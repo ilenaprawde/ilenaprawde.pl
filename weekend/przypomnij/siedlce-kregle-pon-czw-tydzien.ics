@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:siedlce-kregle-pon-czw-tydzien@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T170000
 DTEND;TZID=Europe/Warsaw:20261228T190000
 SUMMARY:Kręgle w Siedlcach od pon. do czw. po 17:00 – tor za 36 zł

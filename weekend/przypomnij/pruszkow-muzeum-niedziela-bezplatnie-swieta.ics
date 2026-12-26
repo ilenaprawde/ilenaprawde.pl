@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:pruszkow-muzeum-niedziela-bezplatnie-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20270103T110000
 DTEND;TZID=Europe/Warsaw:20270103T170000
 SUMMARY:Pruszków: muzeum hutnictwa w niedzielę za darmo

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:zambrow-delfin-basen-tydzien@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T080000
 DTEND;TZID=Europe/Warsaw:20261228T160000
 SUMMARY:Pływalnia Delfin w Zambrowie – godzina za 16 zł do 16:00

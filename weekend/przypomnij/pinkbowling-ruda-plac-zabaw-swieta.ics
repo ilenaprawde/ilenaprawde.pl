@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:pinkbowling-ruda-plac-zabaw-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T110000
 DTEND;TZID=Europe/Warsaw:20261227T220000
 SUMMARY:Pink Bowling Ruda Śląska – godzina na placu zabaw za 20 zł

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:grudziadz-lodowisko-park-miejski-2026-12@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261226T100000
 DTEND;TZID=Europe/Warsaw:20261226T194500
 SUMMARY:Grudziądz – lodowisko w Parku Miejskim – 12 zł

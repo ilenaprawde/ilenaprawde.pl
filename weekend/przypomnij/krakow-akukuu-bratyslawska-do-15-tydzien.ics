@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-akukuu-bratyslawska-do-15-tydzien@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T120000
 DTEND;TZID=Europe/Warsaw:20261228T150000
 SUMMARY:Akukuu Bratysławska: godzina zabawy do 15:00 za 20 zł

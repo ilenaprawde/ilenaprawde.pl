@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kraina-alicji-katowice-happy-hours-tydzien@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20270107T120000
 DTEND;TZID=Europe/Warsaw:20270107T140000
 SUMMARY:Kraina Alicji Katowice: Happy Hours w sali zabaw

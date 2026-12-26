@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:poznan-muzeum-armii-poznan-wtorek-tydzien@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T100000
 DTEND;TZID=Europe/Warsaw:20261229T160000
 SUMMARY:Muzeum Armii Poznań – we wtorek za darmo

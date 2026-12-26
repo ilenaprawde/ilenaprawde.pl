@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:szczecin-enea-lodowisko-ulgowy-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261226T120000
 DTEND;TZID=Europe/Warsaw:20261226T220000
 SUMMARY:Lodowisko przy Enea Arenie – uczeń\, student\, emeryt 18 zł

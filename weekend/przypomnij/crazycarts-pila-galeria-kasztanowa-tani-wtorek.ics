@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:crazycarts-pila-galeria-kasztanowa-tani-wtorek@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T110000
 DTEND;TZID=Europe/Warsaw:20261229T210000
 SUMMARY:Crazy Carts Galeria Kasztanowa: Tani Wtorek – 10 min jazdy za 2

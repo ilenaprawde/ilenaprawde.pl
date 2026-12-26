@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kielce-palac-biskupow-1zl-do-26-lat-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T090000
 DTEND;TZID=Europe/Warsaw:20261227T170000
 SUMMARY:Pałac Biskupów w Kielcach – do 26 lat za 1 zł

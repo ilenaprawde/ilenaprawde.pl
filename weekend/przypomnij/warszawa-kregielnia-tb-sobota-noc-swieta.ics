@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-kregielnia-tb-sobota-noc-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T230000
 DTEND;TZID=Europe/Warsaw:20270102T010000
 SUMMARY:Kręgielnia TB: w sobotę po 23:00 tor za 80 zł

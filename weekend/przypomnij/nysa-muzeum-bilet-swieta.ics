@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:nysa-muzeum-bilet-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T090000
 DTEND;TZID=Europe/Warsaw:20261229T154500
 SUMMARY:Muzeum Powiatowe w Nysie – bilet 20 zł

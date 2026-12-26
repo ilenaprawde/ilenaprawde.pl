@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krol-kul-lodz-kregle-do-16-tydzien@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T100000
 DTEND;TZID=Europe/Warsaw:20261229T160000
 SUMMARY:Król Kul Łódź: kręgle do 16:00 – 89 zł za tor

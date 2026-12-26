@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:torun-aqua-emeryci-14-zl-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T070000
 DTEND;TZID=Europe/Warsaw:20261228T150000
 SUMMARY:Aqua Toruń: emeryci i renciści do 15:00 za 14 zł

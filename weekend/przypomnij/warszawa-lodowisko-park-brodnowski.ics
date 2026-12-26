@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-lodowisko-park-brodnowski@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261226T103000
 DTEND;TZID=Europe/Warsaw:20261226T123000
 SUMMARY:Lodowisko w Parku Bródnowskim – wstęp wolny

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:swarzedz-wodny-raj-pora-dla-seniora-tydzien@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T063000
 DTEND;TZID=Europe/Warsaw:20261228T140000
 SUMMARY:Wodny Raj w Swarzędzu: od 60 lat – basen za 18 zł

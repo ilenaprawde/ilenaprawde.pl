@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lublin-interlinia-wspolne-czytanie-11-stycznia@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20270111T170000
 DTEND;TZID=Europe/Warsaw:20270111T200000
 SUMMARY:Lublin: wieczór wspólnego czytania za darmo

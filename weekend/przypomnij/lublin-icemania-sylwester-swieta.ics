@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lublin-icemania-sylwester-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261231T091500
 DTEND;TZID=Europe/Warsaw:20261231T154500
 SUMMARY:Icemania w Lublinie w sylwestra – 19 zł\, rodzina 60 zł

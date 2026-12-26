@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:jastrzebie-koncerty-organowe-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261227T154500
 DTEND;TZID=Europe/Warsaw:20261227T174500
 SUMMARY:Koncerty organowe w Jastrzębiu-Zdroju – za darmo

@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kolobrzeg-kino-rck-swiateczne-seanse-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261226T120000
 DTEND;TZID=Europe/Warsaw:20261226T140000
 SUMMARY:Kino RCK w Kołobrzegu – świąteczne filmy po 18 zł

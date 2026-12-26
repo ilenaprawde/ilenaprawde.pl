@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:szczecin-zamek-tarasy-darmo-swieta@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261228T060000
 DTEND;TZID=Europe/Warsaw:20261228T230000
 SUMMARY:Tarasy zamku w Szczecinie – spacer za darmo

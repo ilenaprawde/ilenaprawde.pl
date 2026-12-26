@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:volt-lodz-studenckie-poranki-tydzien@ilenaprawde.pl
-DTSTAMP:20261225T050000Z
+DTSTAMP:20261226T050000Z
 DTSTART;TZID=Europe/Warsaw:20261229T080000
 DTEND;TZID=Europe/Warsaw:20261229T150000
 SUMMARY:Volt Łódź: ścianka dla studentów za 20 zł we wt. i czw.
