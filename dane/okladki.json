@@ -232,54 +232,54 @@
    "gora": "Ile kosztuje odesłanie prezentu?"
   },
   "47": {
-   "big": "+98 zł",
-   "sub": "na rękę co miesiąc",
-   "gora": "Płaca minimalna od 1 stycznia 2027"
+   "big": "50 zł, 100 zł czy 150 zł?",
+   "sub": "o tyle więcej na rękę co miesiąc?",
+   "gora": "Najniższa krajowa od stycznia:"
   },
   "48": {
-   "big": "+289 zł",
-   "sub": "na rękę co miesiąc od stycznia (366 zł brutto)",
+   "big": "ile więcej?",
+   "sub": "renta wdowia od stycznia 2027",
    "gora": "Twoja mama jest wdową?"
   },
   "49": {
-   "big": "0 zł podwyżki",
-   "sub": "stawki bez zmian",
-   "gora": "Opłata mocowa na rachunku za prąd 2027"
+   "big": "63 zł czy 355 zł?",
+   "sub": "rocznie – zależy od zużycia prądu",
+   "gora": "Opłata mocowa na rachunku za prąd:"
   },
   "50": {
-   "big": "91 zł",
-   "sub": "mniej podatku – jeszcze za 2026 r.",
-   "gora": "Ulga na internet znika od 2027 r."
+   "big": "przepadła?",
+   "sub": "kto jeszcze ją odliczy",
+   "gora": "Ulga na internet od 2027 roku:"
   },
   "51": {
-   "big": "5,39 zł",
-   "sub": "za każdą sekundę pokazu",
-   "gora": "Fajerwerki na własnym podwórku:"
+   "big": "która tańsza?",
+   "sub": "cena za minutę pokazu",
+   "gora": "Fajerwerki: mała czy duża bateria?"
   },
   "52": {
-   "big": "41,40 zł",
-   "sub": "w kieszeni – do 25 stycznia",
-   "gora": "Dobra okazja: abonament RTV za rok z góry"
+   "big": "co miesiąc czy raz na rok?",
+   "sub": "zniżka do 25 stycznia",
+   "gora": "Abonament RTV w 2027:"
   },
   "53": {
-   "big": "8957 zł",
-   "sub": "tyle kosztuje przez rok",
-   "gora": "Paczka papierosów dziennie"
+   "big": "ile przez rok?",
+   "sub": "średnia cena paczki: 24,54 zł",
+   "gora": "Paczka papierosów dziennie:"
   },
   "54": {
-   "big": "od 4,48 zł",
-   "sub": "– domowe, mrożone z airfryera albo z piekarnika",
-   "gora": "Ile kosztuje pół kilo frytek?"
+   "big": "mrożone czy domowe?",
+   "sub": "jedne są ponad 2 razy droższe",
+   "gora": "Pół kilo frytek:"
   },
   "55": {
-   "big": "1599 zł",
-   "sub": "– rocznie za wodę z butelek dla dwojga",
-   "gora": "Ile kosztuje woda dla dwojga przez rok?"
+   "big": "butelki czy dzbanek?",
+   "sub": "co wychodzi taniej",
+   "gora": "Woda dla dwojga na rok:"
   },
   "56": {
-   "big": "ponad 3200 zł",
-   "sub": "tyle zostaje z biletem zamiast auta",
-   "gora": "Do pracy w mieście, rocznie:"
+   "big": "auto czy bilet?",
+   "sub": "przykład z Warszawy, 500 km w miesiącu",
+   "gora": "Do pracy w mieście:"
   },
   "57": {
    "big": "1,93 zł",
@@ -611,6 +611,11 @@
    "sub": "zamiast 19,99 zł",
    "gora": "Promocja 2+1, jedna sztuka:"
   },
+  "126": {
+   "big": "157 zł czy 44 zł?",
+   "sub": "zwykłe czy akumulatorki?",
+   "gora": "Baterie do pada na rok:"
+  },
   "127": {
    "big": "ok. 160 zł",
    "sub": "z wyważeniem, 4 koła",
@@ -640,6 +645,11 @@
    "big": "ok. 5 zł",
    "sub": "– domowy (ze sklepu 10,69 zł)",
    "gora": "Za co płacisz w słoiku majonezu?"
+  },
+  "133": {
+   "big": "72 zł?",
+   "sub": "Ile zapłacisz teraz?",
+   "gora": "A4 Katowice–Kraków, tam i z powrotem:"
   },
   "134": {
    "big": "14,98 zł",
@@ -671,6 +681,11 @@
    "sub": "– woda grzana gazem (prądem 6,37 zł)",
    "gora": "Ile kosztuje kąpiel w wannie?"
   },
+  "140": {
+   "big": "19 zł czy 32 zł?",
+   "sub": "za kilogram: cały czy piersi?",
+   "gora": "Kurczak na święta:"
+  },
   "141": {
    "big": "9 zł",
    "sub": "tyle zostaje przy żarówkach LED",
@@ -700,6 +715,11 @@
    "big": "1,26 zł",
    "sub": "tylko tyle zostaje z pełnego baku",
    "gora": "Paliwo 10 gr taniej, 5 km dalej:"
+  },
+  "147": {
+   "big": "120 zł za kilogram?",
+   "sub": "sklep czy parapet?",
+   "gora": "Szczypiorek:"
   },
   "148": {
    "big": "1,25 zł",
@@ -731,6 +751,11 @@
    "sub": "– litr z zapasu (z butelki 22,58 zł)",
    "gora": "Ile kosztuje litr mydła?"
   },
+  "154": {
+   "big": "6 zł czy 22 zł?",
+   "sub": "Ile to daje przez rok?",
+   "gora": "Ostrze do golenia:"
+  },
   "155": {
    "big": "7,24 zł",
    "sub": "prąd: 1,35 zł · woda: 5,89 zł",
@@ -761,6 +786,11 @@
    "sub": "najwyżej tyle mniej podatku",
    "gora": "Ulga na internet we dwoje:"
   },
+  "161": {
+   "big": "9,39 zł czy 8,99 zł?",
+   "sub": "mała czy duża paczka?",
+   "gora": "Te same chipsy:"
+  },
   "162": {
    "big": "98,70 zł",
    "sub": "na każde 10 tysięcy litrów",
@@ -785,6 +815,11 @@
    "big": "od 7,49 zł",
    "sub": "za 20 kapsułek (znana marka 19,49 zł)",
    "gora": "Ibuprofen 400 mg: ile kosztuje?"
+  },
+  "168": {
+   "big": "342 zł czy 1,28 zł?",
+   "sub": "butelka czy bidon, cały rok",
+   "gora": "Woda na trening:"
   },
   "169": {
    "big": "od 22 zł",
@@ -816,6 +851,11 @@
    "sub": "za bak benzyny (diesel 305 zł, gaz 171 zł)",
    "gora": "Ile kosztuje pełny bak?"
   },
+  "175": {
+   "big": "5 zł czy 16 gr?",
+   "sub": "worek czy własna zamrażarka?",
+   "gora": "Lód na majówkę:"
+  },
   "179": {
    "big": "1,72 zł",
    "sub": "– domowa, 1,5 litra (z butelki 7,29 zł)",
@@ -830,6 +870,26 @@
    "big": "19,99 zł",
    "sub": "zamiast 39,99 zł – audiobooki i ebooki",
    "gora": "Empik Go Smart: ile płacisz za 30 dni?"
+  },
+  "187": {
+   "big": "2,72 zł czy 6,05 zł?",
+   "sub": "za 20 gramów białka",
+   "gora": "Białko: baton czy serek?"
+  },
+  "188": {
+   "big": "20 km",
+   "sub": "Ile zostaje na paliwie?",
+   "gora": "Do pracy: sam czy z kolegą?"
+  },
+  "189": {
+   "big": "48 zł, 13 zł czy 8 zł?",
+   "sub": "dowóz · mrożona · domowa",
+   "gora": "Pizza w piątek: która najtańsza?"
+  },
+  "190": {
+   "big": "27 zł czy 24 zł?",
+   "sub": "Gdzie jest więcej czekolady?",
+   "gora": "Bombonierka czy tabliczki?"
   }
  }
 }
