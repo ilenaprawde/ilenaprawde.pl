@@ -282,14 +282,14 @@
    "gora": "Do pracy w mieście:"
   },
   "57": {
-   "big": "1,93 zł",
-   "sub": "za godzinę – farelka i grzejnik olejowy tyle samo",
-   "gora": "Ile kosztuje godzina grzania (2000 W)?"
+   "big": "farelka czy olejowy?",
+   "sub": "co bierze mniej prądu?",
+   "gora": "Zimno w pokoju:"
   },
   "58": {
-   "big": "38 zł",
-   "sub": "zimą – latem 32 zł",
-   "gora": "Ile kosztuje 100 km po mieście?"
+   "big": "2 zł, 6 zł czy 10 zł?",
+   "sub": "benzyna, jazda po mieście",
+   "gora": "Mróz: ile drożej za 100 km?"
   },
   "59": {
    "big": "17 lat",
@@ -302,9 +302,9 @@
    "gora": "2 kawy dziennie z kapsułek:"
   },
   "61": {
-   "big": "7230 zł",
-   "sub": "nocleg ze śniadaniem i narty",
-   "gora": "6 dni ferii w górach, rodzina 2+2:"
+   "big": "hotel czy narty?",
+   "sub": "co kosztuje więcej?",
+   "gora": "Ferie w Zakopanem, 4 osoby:"
   },
   "62": {
    "big": "1,21 zł",
@@ -332,19 +332,19 @@
    "gora": "Tydzień na zwolnieniu lekarskim:"
   },
   "67": {
-   "big": "od 21 zł",
-   "sub": "– świeży albo mrożony",
-   "gora": "Ile kosztuje kilogram brokuła na talerzu?"
+   "big": "świeży czy mrożony?",
+   "sub": "ile kosztuje kilogram na talerzu?",
+   "gora": "Brokuł zimą:"
   },
   "68": {
-   "big": "2012 zł",
-   "sub": "mniej podatku za 2026 rok",
-   "gora": "Wspólne rozliczenie, gdy pracuje jedno:"
+   "big": "razem czy osobno?",
+   "sub": "gdy pracuje jedno z was",
+   "gora": "Mąż i żona, podatek za 2026:"
   },
   "69": {
-   "big": "200 zł",
-   "sub": "rocznie zostaje w kieszeni",
-   "gora": "Bilet 90-dniowy zamiast 30-dniowego:"
+   "big": "na 30 czy na 90 dni?",
+   "sub": "co wychodzi taniej?",
+   "gora": "Bilet w Warszawie:"
   },
   "70": {
    "big": "7000 zł",
@@ -562,29 +562,29 @@
    "gora": "Godzina odkurzania:"
   },
   "114": {
-   "big": "137 zł",
-   "sub": "rocznie mniej z taryfą nocną",
-   "gora": "Sprawdź 5 rachunków · 1/5 · prąd"
+   "big": "taryfa zwykła czy nocna?",
+   "sub": "co wychodzi taniej?",
+   "gora": "Prąd z Taurona:"
   },
   "115": {
-   "big": "620 zł",
-   "sub": "mniej przez 2 lata – ta sama sieć",
-   "gora": "Sprawdź 5 rachunków · 2/5 · telefon"
+   "big": "Play czy Virgin Mobile?",
+   "sub": "jeden abonament jest ponad 2 razy droższy",
+   "gora": "Ta sama sieć:"
   },
   "116": {
-   "big": "1057 zł",
-   "sub": "rocznie mniej – serwisy po kolei",
-   "gora": "Sprawdź 5 rachunków · 3/5 · seriale"
+   "big": "naraz czy po kolei?",
+   "sub": "ile kosztuje cały rok?",
+   "gora": "4 serwisy z filmami:"
   },
   "117": {
-   "big": "143 zł",
-   "sub": "miesięcznie – samo paliwo, krótkie dojazdy",
-   "gora": "Sprawdź 5 rachunków · 4/5 · auto"
+   "big": "40 zł, 90 zł czy 140 zł?",
+   "sub": "ile za paliwo na miesiąc?",
+   "gora": "4 krótkie trasy autem dziennie:"
   },
   "118": {
-   "big": "294 zł",
-   "sub": "mniej w sezonie za 1°C",
-   "gora": "Sprawdź 5 rachunków · 5/5 · ogrzewanie"
+   "big": "22 czy 21 stopni?",
+   "sub": "ile daje jeden stopień przez sezon?",
+   "gora": "W domu:"
   },
   "119": {
    "big": "10 zł",
