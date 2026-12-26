@@ -29,7 +29,7 @@ const akc = r => { const W = { 1: ['p', .5], 2: ['w', .75], 3: ['e', .5] }[r], a
 // x: { v (wartości pól przykładu), r (wynik: l = wiersze, sk, sv, svt), w(etykieta|RegExp) → wartość wiersza, wiersz(…) → [etykieta, wartość] }
 const SEO = {
  // N393 (Search Console 22.12.2026: 20 fraz „ile żappsów to złotówka”, „100 żappsów ile to zł”, „żappsy ile to pln” – 672 wyświetlenia, 1 kliknięcie, poz. 5,3);
- // było (automat N264, 7.12): „Ile zabsow to zlotowka?”. Kwoty z tego samego wzoru co kalkulator (hot dog 1390 żappsów = 6,99 zł).
+ // było (automat N264, 7.12): „Ile zabsow to zlotowka?”. Kwoty z tego samego wzoru co kalkulator (hot dog 1390 żappsów = ZAPPS_HD).
  zappsy: { st: 'Ile to zł: 100, 500, 1000 żappsów?', h1: 'Żappsy w Żabce: ile to zł?',
   i: () => { const z = window.ILE.zappsZl; return `100 żappsów to ok. ${gr(z(100))}, 500 – ok. ${zl(z(500))}, 1000 – ok. ${zl(z(1000))}. Wpisz, ile wydajesz w Żabce w tygodniu.`; },
   sd: () => { const z = window.ILE.zappsZl; return [`100 żappsów to ok. ${gr(z(100))}, 500 – ok. ${zl(z(500))}, 1000 – ok. ${zl(z(1000))}.`, `1 zł to ok. ${Math.round(1 / z(1))} żappsów.`, 'Liczymy z hot doga w aplikacji Żappka.']; } },

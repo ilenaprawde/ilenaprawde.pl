@@ -20,7 +20,7 @@ const ile = D => D.W.filter(Boolean).length, nazwy = D => D.W.filter(Boolean).ma
   wym(ile(stare(3).opakowanie) === 4 && ile(stare(4).opakowanie) === 3, 'cena codzienna: 3 dni – jest, 4 dni – wiersz znika');
   const sp = n => ile(swieze(p => { p('spotify-family').ostatni_ok = plus(-n); })['podzial-abonamentu']);
   wym(sp(9) === 4 && sp(10) === 0, 'cena cotygodniowa: 9 dni – jest, 10 dni – znika');
-  const Z = d => ile(IP.wiersze(I, CD, d).zappsy); wym(Z('2027-01-13') > 0 && Z('2027-01-14') === 0, 'odczyt ręczny żappsów (29.11.2026): 45 dni – jest, 46 – znika');
+  const Z = d => ile(IP.wiersze(I, CD, d).zappsy); wym(Z('2027-02-09') > 0 && Z('2027-02-10') === 0, 'odczyt ręczny żappsów (26.12.2026): 45 dni – jest, 46 – znika');
   { // N394: leki – odczyt automatem raz w tygodniu (N395): 9 dni od daty w danych, brak jednej ceny = całego wiersza nie ma, para zgodna w 4 cechach, bez nazw handlowych (test_leki.js)
     const LK = JSON.parse(fs.readFileSync('dane/leki_przyklady.json', 'utf8')), po = (n, f) => { const L = JSON.parse(JSON.stringify(LK)); L.pary.forEach(p => { p.odczyt = plus(-n); delete p.brak; }); if (f) f(L.pary); return ile(IP.wiersze(I, CD, dzis, L).zamiennik); };
     wym(po(0) === LK.pary.length && po(9) === LK.pary.length && po(10) === 0, 'leki: 9 dni – są, 10 – znikają');

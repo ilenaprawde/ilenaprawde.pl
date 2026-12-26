@@ -332,6 +332,17 @@
    "krotko": "1 żarówka, 3 godziny dziennie."
   },
   {
+   "id": "zappsy",
+   "porada": "Żabka: zbieraj żappsy w aplikacji",
+   "zl_rok": 52.5,
+   "grupa": null,
+   "kalkulator": "zappsy",
+   "odcinek": 33,
+   "zalezy": "Zależy od tego, ile wydajesz w Żabce.",
+   "przyklad": "50 zł tygodniowo w Żabce, żappsy wymienione na hot dogi.",
+   "krotko": "50 zł tygodniowo w Żabce."
+  },
+  {
    "id": "zamiennik",
    "porada": "Tańszy zamiennik leku – ta sama substancja",
    "zl_rok": 50.6,
@@ -341,17 +352,6 @@
    "zalezy": "Zależy od tego, ile leków kupujesz.",
    "przyklad": "Ibuprofen 200 mg, 50 tabletek, przy 2 opakowaniach w roku.",
    "krotko": "Przy 2 opakowaniach w roku."
-  },
-  {
-   "id": "zappsy",
-   "porada": "Żabka: zbieraj żappsy w aplikacji",
-   "zl_rok": 48.93,
-   "grupa": null,
-   "kalkulator": "zappsy",
-   "odcinek": 33,
-   "zalezy": "Zależy od tego, ile wydajesz w Żabce.",
-   "przyklad": "50 zł tygodniowo w Żabce, żappsy wymienione na hot dogi.",
-   "krotko": "50 zł tygodniowo w Żabce."
   },
   {
    "id": "karp",

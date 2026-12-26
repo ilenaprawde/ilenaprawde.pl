@@ -72,8 +72,8 @@ function wiersze(I, CD, dzis, LEKI = JSON.parse(fs.readFileSync(__dirname + '/da
     return Object.assign({ nazwa: `Spotify Family na ${n} ${os}`, op: [`Cały plan: ${zl2(p('c'))} miesięcznie`, `Własny plan: ${zl2(p('p'))} miesięcznie`, `Każdy płaci ${I.zlc(I.wrs(r, /^Mniej rocznie na osobę/))} mniej w roku`],
       kwTxt: zl2(r.sv).replace(',00', ''), pod: 'na osobę miesięcznie', w: { set, prz: `Przykład: Spotify Premium Family na ${n} ${os} zamiast Premium Individual (${zrP(c)}).` } }, { do: wspolne([sf, si]).do, zrl: `Ceny sprawdza automat u źródła · stan na ${stan(c)}` });
   };
-  // ---- żappsy: tylko do czytania (kalkulator pyta o zakupy w tygodniu); wartość z hot doga, odczyt ręczny 29.11.2026 (fabryka odcinki/odc33_aplikacje/DANE.md) ----
-  const ZAP_D = '2026-11-29', ZAP_DO = dodaj(ZAP_D, SC.LIMIT_DNI('ręcznie'));
+  // ---- żappsy: tylko do czytania (kalkulator pyta o zakupy w tygodniu); wartość z hot doga, odczyt ręczny 26.12.2026 (N427: gazetka Żabki 16–29.12.2026; wcześniej 29.11.2026, fabryka odcinki/odc33_aplikacje/DANE.md) ----
+  const ZAP_D = '2026-12-26', ZAP_DO = dodaj(ZAP_D, SC.LIMIT_DNI('ręcznie'));
   const gr = x => x < 0.995 ? `${Math.round(x * 100)} gr` : zl2(Math.round(x * 100) / 100), zap = (nazwa, kwTxt, op) => ZAP_DO >= dzis ? { nazwa, op, kwTxt, pod: '', do: ZAP_DO } : null;
   const hd = K('zappsy').in.find(x => x.id === 'p').v, zapZl = n => zap(`${n} żappsów`, 'ok. ' + gr(I.zappsZl(n)), [`dostaniesz je za zakupy za ${n / 4} zł`]);
 
@@ -88,9 +88,9 @@ function wiersze(I, CD, dzis, LEKI = JSON.parse(fs.readFileSync(__dirname + '/da
 
   return {
     zamiennik: { W: LEKI.pary.map(lek), st: W => `Ceny z aptek internetowych, ${[...new Set(W.map(w => dpl(w.odczyt)))].join(' i ')}. W innych aptekach mogą być inne.` },
-    zappsy: { h: 'Ile to zł: 100, 500, 1000 żappsów?', lnk: 'zobacz, ile to 100, 500 i 1000 żappsów ↓', op: 'Liczymy z hot doga: 1390 żappsów w aplikacji albo 6,99 zł w kasie.', wid: 4,
+    zappsy: { h: 'Ile to zł: 100, 500, 1000 żappsów?', lnk: 'zobacz, ile to 100, 500 i 1000 żappsów ↓', op: `Liczymy z hot doga: 1390 żappsów w aplikacji albo ${zl2(I.zappsZl(hd))} w kasie.`, wid: 4,
       W: [zap('1 zł', `ok. ${Math.round(1 / I.zappsZl(1))} żappsów`, ['tyle żappsów jest warta złotówka']), zapZl(100), zapZl(500), zapZl(1000), zap(`${hd} żappsów`, zl2(I.zappsZl(hd)), ['hot dog']), zap('Zakupy za 1 zł', 'ok. ' + gr(I.zappsZl(4)), ['4 żappsy'])],
-      st: () => 'Źródło: subiektywnieofinansach.pl, 3.11.2026 (odczyt 29.11.2026). Żabka nie podaje stałego kursu.' },
+      st: () => 'Cena w kasie: gazetka Żabki, 26.12.2026. Cena w żappsach: subiektywnieofinansach.pl, 3.11.2026. Żabka nie podaje stałego kursu.' },
     farelka: { W: [
       moc('farelka', 'Grzejnik olejowy', 'RAVANSON OH-09', 'MediaMarkt.pl', 2000, '3 godziny dziennie', { h: '3' }, 'Moc grzejnika'),
       moc('farelka', 'Farelka, 1 godzina dziennie', 'RAVANSON FH-2000RW', 'MediaMarkt.pl', 2000, '1 godzina dziennie', { h: '1' }, 'Moc grzejnika'),
