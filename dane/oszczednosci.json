@@ -14,17 +14,6 @@
    "krotko": "Paczka papierosów dziennie."
   },
   {
-   "id": "komunikacja",
-   "porada": "Do pracy komunikacją zamiast autem",
-   "zl_rok": 3294.3,
-   "grupa": null,
-   "kalkulator": "auto-czy-bilet",
-   "odcinek": 56,
-   "zalezy": "Zależy od tego, czy płacisz za parking i ile jeździsz. Liczymy tylko paliwo i parking.",
-   "przyklad": "Warszawa: bilet 30-dniowy ZTM 110 zł zamiast 500 km autem w miesiącu i 2 godzin płatnego parkowania dziennie.",
-   "krotko": "500 km autem w miesiącu, płatny parking."
-  },
-  {
    "id": "pit-razem",
    "porada": "PIT razem z mężem lub żoną",
    "zl_rok": 2011.8,
@@ -88,6 +77,17 @@
    "zalezy": "Zależy od tego, jak często zamawiasz.",
    "przyklad": "2 duże margherity raz w miesiącu: aplikacja pizzerii zamiast Pyszne.pl.",
    "krotko": "2 duże pizze raz w miesiącu."
+  },
+  {
+   "id": "komunikacja",
+   "porada": "Do pracy komunikacją zamiast autem",
+   "zl_rok": 680.7,
+   "grupa": null,
+   "kalkulator": "auto-czy-bilet",
+   "odcinek": 56,
+   "zalezy": "Zależy od tego, ile jeździsz i czy płacisz za parking. Jeździcie we dwoje? Taniej może wyjść auto.",
+   "przyklad": "Warszawa: bilet 30-dniowy ZTM 110 zł zamiast 500 km autem w miesiącu (samo paliwo, bez parkingu).",
+   "krotko": "500 km autem w miesiącu, bez parkingu."
   },
   {
    "id": "opony",
