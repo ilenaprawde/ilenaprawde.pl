@@ -21,3 +21,4 @@
 .ol-w{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
 .ol-w>.mp-z[open]{flex:1 1 100%}
 .ol-pl{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700}
+.ol-cz a{display:inline-flex;align-items:center;gap:6px;min-height:44px}

@@ -69,6 +69,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // ---------- SEO podstron kalkulatorów (N101): tytuł, opis, „Jak liczymy”, „Pytania”, JSON-LD, okładka OG, lastmod ----------
 const { execFileSync } = require('child_process');
 const prerender = require('./prerender.js');   // N185
+const SPW = require('./strony_powiadom.js');   // N435: „Na co czekasz?” i „Powiadom mnie”
 const N214 = require('./strony_n214.js');   // N214: /oszczednosci/, /okazje/, „Wynik z filmu”, ikony
 const SC = require('./strony_ceny.js');
 const IP = require('./inne_przyklady.js');   // N393: „Inne przykłady” pod polami (zastępują przyciski, „Przykładowe warianty” i pytanie „Ile wyszło w filmie”)
@@ -991,7 +992,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
       SZ_CZ.push([k, /^[A-ZĄĆĘŁŃÓŚŹŻ0-9+]{2,}$/.test(w) || /Serwisy|Abonamenty/.test(p.grupa) ? w : w.toLowerCase()]); }); }
   const SZ_TXT = `// N219: indeks wyszukiwarki „Czego szukasz?” – GENERUJE zbuduj.js z dane.js (KATEGORIE, KATALOG, KALK, STRONY, SYNONIMY). Nie edytuj ręcznie.\nwindow.ILE_SZUKAJ=${JSON.stringify({ syn: window.ILE.SYNONIMY, i: szI, e: szE, cz: SZ_CZ }).replace(/</g, '\\u003c')};\nif(typeof module!=='undefined')module.exports=window.ILE_SZUKAJ;\n`;
   { let st = null; try { st = fs.readFileSync('szukaj_indeks.js', 'utf8'); } catch (e) {} if (st !== SZ_TXT) zapisz('szukaj_indeks.js', SZ_TXT); }
-  const SZ_HTML = `<form class="card szukaj" id="szf" role="search" action="${BAZA}/kalkulatory/" method="get"><label class="sz-l" for="q">${N214.ikona('search', 'tik')}Czego szukasz?</label><input id="q" name="q" type="search" placeholder="np. prąd, Netflix, paczka" autocomplete="off" enterkeyhint="search"><div class="sz-w" id="szw" aria-live="polite" hidden></div></form>`;
+  const SZ_HTML = `<form class="card szukaj" id="szf" role="search" action="${BAZA}/kalkulatory/" method="get"><label class="sz-l" for="q">${N214.ikona('search', 'tik')}Czego szukasz?</label><input id="q" name="q" type="search" placeholder="np. prąd, Netflix, paczka" autocomplete="off" enterkeyhint="search"><div class="sz-w" id="szw"${SPW.ustawienia().szukaj ? ' data-czekam="1"' : ''} aria-live="polite" hidden></div></form>`;
   const SZ_SKRYPTY = `<script src="/szukaj_indeks.js?v=${V('szukaj_indeks.js')}" defer></script>\n<script src="/szukaj.js?v=${VER.sz}" defer></script>`;
   // N329 (decyzja Pawła 15.12.2026): „Ulubione” i „Ostatnio używane” bez konta – logika i zasady zapisu w ulubione.js (zapis tylko po kliknięciu,
   // same identyfikatory kalkulatorów, nigdy kwoty). Wiersz „Twoje kalkulatory”: /kalkulatory/ zawsze (z „Pamiętaj ostatnie”), główna tylko gdy coś zapisane.
@@ -1249,7 +1250,7 @@ ${proba ? '' : analityka}
     const nowa = proba => owin('promocje-pizza/index.html', SZW.pizza(Object.assign({ ikona: n => N214.ikona(n, 'tik'), baza: BAZA }, PZ_N)), 'pizza?', 'pzpage zwn', 'promocje-pizza/index.html', '', [['Okazje', '/okazje/'], ['Promocje na pizzę dziś']], 'oka', { proba, css: CSS_KAF + CSS_ZW });
     nowa(!SZW.WL.pizza()); if (!SZW.WL.pizza()) owin('promocje-pizza/index.html', czysc(srodek(p, /<main class="wrap">([\s\S]*?)<\/main>/)) + '\n' + skr, 'pizza?', 'pzpage', 'promocje-pizza/index.html', '', [['Okazje', '/okazje/'], ['Promocje na pizzę dziś']], 'oka');
   }
-  [['prywatnosc/index.html', 'strony_zrodlo/prywatnosc.html'], ['regulamin/index.html', 'strony_zrodlo/regulamin.html']].forEach(([f, zr]) => owin(f, czysc(srodek(fs.readFileSync(zr, 'utf8'), /<main class="paper doc">([\s\S]*?)<\/main>/)), 'codzienne życie?', 'doc', zr, '', [[/^prywat/.test(f) ? 'Prywatność' : 'Regulamin']]));
+  [['prywatnosc/index.html', 'strony_zrodlo/prywatnosc.html'], ['regulamin/index.html', 'strony_zrodlo/regulamin.html']].forEach(([f, zr]) => owin(f, czysc(srodek(/^prywat/.test(f) ? SPW.wstawPrywatnosc(fs.readFileSync(zr, 'utf8'), SPW.ustawienia()) : fs.readFileSync(zr, 'utf8'), /<main class="paper doc">([\s\S]*?)<\/main>/)), 'codzienne życie?', 'doc', zr, '', [[/^prywat/.test(f) ? 'Prywatność' : 'Regulamin']]));
   {   // N165: porównywarka abonamentów – dane i działanie bez zmian (abonamenty.js), nowy wygląd
     const a = fs.readFileSync('abonamenty/index.html', 'utf8');
     // N413: nowy układ („Najtaniej dziś”, wybór sieci, lista zwinięta) – strony_zwarte.js; przełącznik dane/uklad_abonamenty.json
@@ -1528,14 +1529,37 @@ ${analityka}
     const sortK = OK.length > 1 ? `<div class="ok-sort" id="ok-sort" role="group" aria-label="Kolejność okazji"><span>Pokaż:</span><button type="button" data-s="naj" aria-pressed="true">${N214.ikona('sparkles', 'tik m')}Najlepsze</button><button type="button" data-s="now" aria-pressed="false">${N214.ikona('clock', 'tik m')}Najnowsze</button></div>` : '';
     const wOk = OKOL ? '/weekend/' : SO.PROBA, wOkol = bezAtr ? `<p class="pyt ok-wyj"><a href="${BAZA}${wOk}">${N214.ikona('map-pin', 'tik m')}${OKOL ? 'Szukasz wyjść i atrakcji? Zobacz „W okolicy”' : 'Wyjścia i atrakcje znajdziesz w zakładce W okolicy'}</a></p>\n` : '';
     const wOkolJS = bezAtr ? `<script>(function(){var A=${SW.wSkrypt(Object.fromEntries(OKW.filter(N214.jestAtrakcja).map(o => [o.id, SW.WOJ.find(w => w[0] === o.woj)[1]])))};function f(){var h=location.hash,m=/^#o-([a-z0-9-]+)$/.exec(h),w=/^#woj=([a-z-]+)$/.exec(h),u=m&&A[m[1]]?A[m[1]]+'/'+location.search+'#w-'+m[1]:w?(w[1]==='polska'?'':w[1]+'/')+location.search:null;if(u!==null)location.replace(${JSON.stringify(BAZA + wOk)}+u)}f();addEventListener('hashchange',f)${OKOL ? ";try{localStorage.removeItem('ile_okazje_woj_v1')}catch(e){}" : ''}})()</script>\n` : '';
-    const zapO = t => prOk ? PROBY.push(['proba/okazje/index.html', t]) : zapisz(cel('okazje/index.html'), t), cssO = g => bezAtr ? g.replace('</head>', `<link rel="stylesheet" href="/okolica.css?v=${V('okolica.css')}">\n</head>`) : g;
+    const zapO = t => prOk ? PROBY.push(['proba/okazje/index.html', t]) : zapisz(cel('okazje/index.html'), t), cssO = g => (bezAtr ? g.replace('</head>', `<link rel="stylesheet" href="/okolica.css?v=${V('okolica.css')}">\n</head>`) : g).replace('</head>', prOk ? '</head>' : `<link rel="stylesheet" href="/czekam.css?v=${V('czekam.css')}">\n</head>`);
+    // N435: „Na co czekasz?” – indeks ofert (okazje + „W okolicy”) pobierany dopiero po dotknięciu pola; przyciski „Powiadom mnie” tylko dla włączonych kanałów (dane/powiadom.json)
+    const PW_U = SPW.ustawienia(), PW_H = { ikona: (n, k) => N214.ikona(n, k), baza: BAZA };
+    let PW_V = '';
+    if (!prOk) {
+      const ix = JSON.stringify(SPW.indeks(window.ILE, dzisB)); PW_V = crypto.createHash('md5').update(ix).digest('hex').slice(0, 8); zapisz(cel('okazje/szukaj.json'), ix);
+      const cssP = `<link rel="stylesheet" href="/czekam.css?v=${V('czekam.css')}">\n`, czysta = stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '');
+      const strP = (tytulP, opisP, tresc, wst) => glowaProby(head({ title: tytulP, desc: opisP, canonical: ORIGIN + '/okazje/', ld: ldOkr([['Okazje', '/okazje/']], ORIGIN + '/okazje/', tytulP, opisP) })).replace('<title>Próba – ', wst ? '<title>Próba – ' : '<title>').replace(UKLAD_CSS + '\n', '').replace('</head>', `<meta name="referrer" content="no-referrer">\n${cssP}</head>`) + `
+<body class="dz-abonamenty rkpage okpage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA, menu: 'oka' })}
+<main class="col nad">
+${tresc}
+${czysta}
+</main>
+${SPW.skrypty(V)}
+</body>
+</html>
+`;
+      zapisz(cel('powiadom/index.html'), strP('Powiadomienia o okazjach | Ile Naprawdę', 'Potwierdzenie albo usunięcie powiadomienia o okazji.', SPW.strona(PW_H), false));   // z linku w mailu; noindex, bez licznika i statystyk (w adresie jednorazowy kod)
+      PROBY.push(['proba/powiadom/index.html', strP('Powiadom mnie o okazji | Ile Naprawdę', 'Próba: na co czekasz i powiadomienie, gdy pojawi się promocja.', `<section class="card rk-glowa">${okruszki([['Okazje', '/okazje/'], ['Powiadom mnie']], BAZA)}<p class="uk-znak ol-znak">Próba: nic nie wysyła i nic nie zapisuje</p><h1>Dobre okazje <mark>teraz</mark></h1></section>
+${SPW.blok({ szukaj: true, email: true, telegram: true, bot: 'przyklad_bot' }, PW_H, PW_V, { proba: true })}
+<section class="card" id="ck-podglad" hidden></section>`, true)]);
+    }
     zapO(cssO((prOk ? glowaProby : glowa)(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/', ld: ldOkr([['Okazje', '/okazje/']], ORIGIN + '/okazje/', bezSuf(tytul), opis) }))) + `
 <body class="dz-abonamenty rkpage okpage" data-baza="${BAZA}">
 ${wOkolJS}${banerPremium({ staly: ['Sprawdzone', 'oferty'], baza: BAZA, menu: 'oka' })}
 <main class="col nad">
 <section class="card rk-glowa">${okruszki([['Okazje']], BAZA)}${OKOL && !prOk ? '' : SW.zakladki('okazje', BAZA, prOk ? SO.PROBA : undefined)}${prOk ? '<p class="uk-znak ol-znak">Próba: „Okazje” bez mapy</p>' : ''}<h1>Dobre okazje <mark>teraz</mark></h1>
 ${wOkol}<div class="${mapaO ? 'mp-uk' : ''}">${mapaO}<div>${filtrW}<p class="pyt ok-nota">Okazje wybieramy sami. Nie dostajemy prowizji. Każdą ofertę sprawdzamy u źródła.</p>
-<p class="pyt ok-dt">Dotknij okazję – zobaczysz warunki, cenę później i przypomnienie.</p>${sortK}</div></div></section>
+<p class="pyt ok-dt">Dotknij okazję – zobaczysz warunki, cenę później i przypomnienie.</p>${prOk || !PW_U.szukaj ? sortK : ''}</div></div></section>
+${prOk || !PW_U.szukaj ? '' : SPW.blok(PW_U, PW_H, PW_V) + '\n' + sortK}
 ${WYR.length ? `<h2 class="ok-sek" id="ok-naj">${N214.ikona('sparkles', 'tik')}Najlepsze teraz</h2>\n<ol class="rk-lista ok-lista" id="ok-l-naj" aria-labelledby="ok-naj">\n${WYR.map(o => karta(o, true)).join('\n')}\n</ol>` : ''}
 ${RESZTA.length || WOJ.length || sortK ? `<h2 class="ok-sek" id="ok-inne"${RESZTA.length ? '' : ' hidden'}>${N214.ikona('discount', 'tik')}Pozostałe okazje</h2>\n<ol class="rk-lista ok-lista" id="ok-l-inne" aria-labelledby="ok-inne"${RESZTA.length ? '' : ' hidden'}>\n${RESZTA.map(o => karta(o, false)).join('\n')}\n</ol>` : ''}
 <section class="card" id="ok-0"${OK.length ? ' hidden' : ''}><p class="pyt">Teraz nie mamy sprawdzonej okazji. Nowe dodajemy, gdy tylko je sprawdzimy u źródła.</p></section>
@@ -1589,7 +1613,7 @@ document.querySelectorAll('.ok-obr,.ok-zap').forEach(function(b){b.addEventListe
 <script>window.ILE_LISTA&&window.ILE_LISTA.zKotwicy(false)</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
 <script src="/przypomnij.js?v=${V('przypomnij.js')}" defer></script>
-${prOk ? '' : analityka}
+${prOk || !PW_U.szukaj ? '' : SPW.skrypty(V) + '\n'}${prOk ? '' : analityka}
 </body>
 </html>
 `);
@@ -1683,7 +1707,7 @@ ${analityka}
     // N400: atrakcje (OKAZJE, dane.js) – bilet na sezon z terminem dostaje to samo przypomnienie co na /okazje/ (przed końcem promocji), z linkiem do karty w „W okolicy”; w próbie własne pliki .ics
     D.karty.filter(k => k.bezD).forEach(k => { const o = N214.okazje(window.ILE, dzisB).find(x => x.id === k.id); if (o && N214.przypTryb(o, window.ILE) === 'koniec') k.bezD.ics = N214.ICS.icsTekst(Object.assign({}, o, { po: '', odn: o.odnawia, rez: '', kon: 1, adr: `weekend/${k.woj}/#w-${k.id}` }), dzisB, new Date(Date.parse(dzisB + 'T05:00:00Z'))); });
     const plikIcs = (k, teraz) => k.bezD ? k.bezD.ics : SW.ics(k, teraz), film = nr => { const op = ODCINKI.find(x => x.nr === nr); return op && opubB(op) ? `<p class="rk-l"><a href="https://youtube.com/shorts/${op.yt}" target="_blank" rel="noopener">${N214.ikona('play', 'tik m')}Film #${nr}</a></p>` : ''; };
-    const hZ = { esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL, proba, film, ics: k => `${proba && k.atr ? '/proba/w-okolicy' : proba && wT.has(k.id) ? '/w-tygodniu' : '/weekend'}/przypomnij/${k.id}.ics` };
+    const PW2 = SPW.ustawienia(), hZ = { czekam: PW2.email || PW2.telegram, esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL, proba, film, ics: k => `${proba && k.atr ? '/proba/w-okolicy' : proba && wT.has(k.id) ? '/w-tygodniu' : '/weekend'}/przypomnij/${k.id}.ics` };
     if (proba) D.karty.filter(k => k.atr && plikIcs(k, '')).forEach(k => PROBY.push([`proba/w-okolicy/przypomnij/${k.id}.ics`, plikIcs(k, dzisB.replace(/-/g, '') + 'T050000Z')]));
     // N413: nowy układ (niskie karty, 3 najlepsze oferty w Całej Polsce) – przełącznik dane/uklad_okolica.json; wyłączony = widok jak dotąd + próba /proba/weekend/…
     const wersjaW = (nowy, probaN) => {

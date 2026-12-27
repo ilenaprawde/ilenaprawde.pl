@@ -15,7 +15,7 @@
   // jak licznik odwiedzin: bez testów automatycznych (?test=1, webdriver) i bez przeglądarki z wyborem „nie licz mnie” (?nieliczmnie – /prywatnosc/)
   try { if (navigator.webdriver || /[?&]test=1(&|$)/.test(location.search) || localStorage.getItem('nie_licz')) return; } catch (e) { /* brak pamięci = liczymy */ }
   var URL_L = 'https://ilenaprawde-bot.ilenaprawde.workers.dev/l';
-  var ZD = { wejscie: 1, oblicz: 1, ulubione: 1, przypomnienie: 1, udostepnij: 1, powiazany: 1, dotyczy: 1, przyklad: 1, szukaj_ceny: 1, szukaj_ceny_klik: 1, szukaj_ceny_brak: 1 };
+  var ZD = { wejscie: 1, oblicz: 1, ulubione: 1, przypomnienie: 1, udostepnij: 1, powiazany: 1, dotyczy: 1, przyklad: 1, szukaj_ceny: 1, szukaj_ceny_klik: 1, szukaj_ceny_brak: 1, czekam_jest: 1, czekam_brak: 1, czekam_zapis: 1 };
   var raz = {};
   var b = document.body || {}, ds = b.dataset || {};
   var kalk = ds.strona === 'kalk' && ds.id ? ds.id : '';
@@ -56,6 +56,8 @@
     document.addEventListener('input', pole, true);
     document.addEventListener('change', pole, true);
   }
+  // N435: „Na co czekasz?” (/okazje/) – tylko zdarzenie: była oferta / brak promocji / kliknięte „Powiadom mnie”; nigdy wpisany tekst ani e-mail
+  document.addEventListener('czekam', function (e) { if (/^(jest|brak|zapis)$/.test(e.detail)) slij('czekam_' + e.detail, 'okazje'); });
   // N344: „Szukaj ceny” – patrzymy tylko, CZY jest wynik (.czs-r) albo komunikat „nie śledzimy” (.czs-0), nie co wpisano
   var dzial = (/^\/ceny\/([a-z-]{2,30})\/?$/.exec(location.pathname) || [])[1] || 'ceny', czT = null;
   function czStan() {

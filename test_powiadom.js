@@ -1,0 +1,47 @@
+// N435: test „Na co czekasz?” i „Powiadom mnie” w przeglądarce (telefon 375 px, bez sieci – Worker udawany). Uruchom po budowie: node test_powiadom.js
+'use strict';
+const fs = require('fs'), D = require('./czekam_dopasuj.js'), T = require('./czekam_teksty.js'), SPW = require('./strony_powiadom.js');
+(async () => {
+  const { B, nowy, ok, koniec, wyslane } = await require('./test_serwer.js')(), czyt = f => fs.readFileSync(f, 'utf8'), IX = JSON.parse(czyt('okazje/szukaj.json')), U = SPW.ustawienia(), dzis = IX.d;
+  // 1. indeks
+  ok(IX.k.length > 50 && new Set(IX.k.map(k => k.i)).size === IX.k.length && IX.k.every(k => k.i && k.t && /^\/(okazje|weekend|promocje-pizza)\//.test(k.u)) && !/undefined|NaN/.test(JSON.stringify(IX)), 'indeks: karty z id, tytułem i linkiem', IX.k.length);
+  const zla = IX.k.filter(k => { const [a, h] = k.u.split('#'), f = '.' + a + 'index.html'; return !fs.existsSync(f) || (h && !czyt(f).includes(`id="${h}"`) && !czyt(f).includes(k.i)); }); ok(!zla.length, 'każdy wynik prowadzi do istniejącej karty', zla.slice(0, 3));
+  ok(IX.n.every(n => D.norm(n).length > 1 && !['zakazane', 'dane', 'link', 'dlugi'].includes(D.sprawdz(n, IX))), 'znane nazwy przechodzą sprawdzenie', IX.n.filter(n => ['zakazane', 'dane', 'link', 'dlugi'].includes(D.sprawdz(n, IX))));
+  // 2. szukanie: wielkość liter, polskie znaki, odmiana, literówki
+  const s = h => D.szukaj(h, IX.k, IX, dzis), x = IX.k.find(k => /^Spotify Premium/.test(k.t)); if (x) for (const h of ['spotify', 'SPOTIFY', 'spotifaj', 'spotfiy', 'spotify premium']) ok(s(h).some(k => k.i === x.i), 'szukanie: ' + h);
+  ok(D.popraw('netlfix', IX.n, IX) === 'Netflix' && D.popraw('sutnago', IX.n, IX) === 'Suntago' && D.toSamo('energylandja', 'energylandia') && D.popraw('Netflix', IX.n, IX) === '' && D.popraw('julinka', IX.n, IX) === '', 'literówka poprawiona na znaną nazwę');
+  ok(D.ladnie('netflix', IX.n) === 'Netflix' && D.ladnie('julinek park', IX.n) === 'Julinek park' && D.podpowiedzi('jul', IX.n).includes('Julinek'), 'podpowiedzi i ładny zapis');
+  for (const [h, p] of [['Netflix', ''], ['park wodny Julinek', ''], ['basen Gdańsk', ''], ['kino w Białymstoku', ''], ['Pyszne.pl', ''], ['kino', 'ogolne'], ['Gdańsk', 'ogolne'], ['tani bilet', 'ogolne'], ['whisky', 'zakazane'], ['jan@wp.pl', 'dane'], ['http://x.pl', 'link']]) ok(D.sprawdz(h, IX) === p, `sprawdzenie „${h}” → ${p || 'dobre'}`, D.sprawdz(h, IX));
+  // 3. strona na żywo: tylko włączone kanały
+  const p = await nowy(), wid = i => p.evaluate(i => { const e = document.getElementById(i); return !!e && e.offsetParent !== null; }, i), txt = i => p.evaluate(i => (document.getElementById(i) || { innerText: '' }).innerText, i);
+  const wpisz = async h => { await p.fill('#ck-q', h); await p.press('#ck-q', 'Enter'); await p.waitForTimeout(350); };
+  const H = czyt('okazje/index.html'); ok(/id="ck-f2"/.test(H) === U.email && /id="ck-tg"/.test(H) === U.telegram, 'wyłączony kanał = brak pola i przycisku'); ok(!/checkbox/.test(SPW.blok({ szukaj: true, email: true, telegram: true, bot: 'x_bot' }, { ikona: () => '', baza: '' }, '')), 'bez kratki');
+  ok(/id="powiadomienia"/.test(czyt('prywatnosc/index.html')) === (U.email || U.telegram), '/prywatnosc/: punkt o powiadomieniach razem z funkcją');
+  if (U.szukaj) {
+    await p.idz('/okazje/'); ok(!wyslane.some(u => /szukaj\.json/.test(u)), 'indeks pobierany dopiero po dotknięciu pola');
+    await wpisz('spotify'); ok(!x || /Spotify Premium/.test(await txt('ck-w')) && !(await wid('ck-brak')), 'jest oferta → widać ją od razu, bez „Powiadom mnie”'); ok(!x || await p.evaluate(() => /#o-/.test(document.querySelector('.ck-k').href)), 'wynik prowadzi do karty');
+    await wpisz('netlfix'); if (!s('Netflix').some(k => D.pasuje('Netflix', k, IX))) ok(/^Netflix: dziś brak promocji\./.test(await txt('ck-zg')), 'brak promocji: zdanie z poprawioną nazwą', await txt('ck-zg'));
+    await wpisz('kino'); ok(/Dopisz nazwę albo miasto/.test(await txt('ck-w')) && !(await wid('ck-brak')) && await p.evaluate(() => document.querySelectorAll('.ck-k').length) <= 3, '„kino”: 3 pierwsze wyniki i prośba o nazwę albo miasto', await txt('ck-w'));
+    await wpisz('<img src=x onerror=alert(1)>'); ok(!(await p.evaluate(() => document.querySelector('#czekam img'))) && /bez adresu strony/.test(await txt('ck-w')), 'wpisany kod HTML nie działa'); await wpisz(''); ok(!(await txt('ck-w')), 'puste pole = nic');
+    await p.idz('/okazje/#czekam=Julinek'); await p.waitForTimeout(500); ok((await txt('ck-w') + await txt('ck-zg')).includes('Julinek'), 'link z głównej wyszukiwarki (#czekam=…) szuka sam');
+    ok(await p.evaluate(() => !document.cookie && !localStorage.length), 'bez cookies i bez zapisu w przeglądarce'); await p.idz('/'); await p.fill('#q', 'julinek'); await p.waitForTimeout(300); ok(await p.evaluate(() => [...document.querySelectorAll('#szw a')].some(a => /\/okazje\/#czekam=julinek$/.test(a.href))), 'główna wyszukiwarka bez wyniku → link do okazji (hasło po „#”)');
+  }
+  // 4. próba: cały przebieg z atrapą
+  await p.idz('/proba/powiadom/'); const przed = wyslane.length; await wpisz('zupełnie nowe miejsce'); ok(await wid('ck-f2') && await wid('ck-tg') && (await txt('ck-zg')) === T.zgoda('Zupełnie nowe miejsce'), 'próba: zdanie zgody, e-mail i Telegram', await txt('ck-zg'));
+  const men = await p.evaluate(() => [...document.querySelectorAll('#czekam input:not(.ck-pu),#czekam button,#czekam a')].filter(e => e.offsetParent).map(e => [e.id || e.textContent, Math.round(e.getBoundingClientRect().height)]).filter(x => x[1] < 44)); ok(!men.length, 'pola i przyciski ≥ 44 px', men); ok(await p.evaluate(() => document.documentElement.scrollWidth <= 375), 'bez przewijania w bok');
+  await p.fill('#ck-e', 'zly'); await p.click('#ck-b2'); ok(/poprawny adres/.test(await txt('ck-msg2')), 'zły e-mail → podpowiedź'); await p.fill('#ck-e', 'a@b.pl'); await p.click('#ck-b2'); await p.waitForTimeout(600); ok(/^Sprawdź pocztę/.test(await txt('ck-msg2')) && !(await wid('ck-f2')), 'po zapisie: „Sprawdź pocztę”, formularz znika');
+  const r = () => p.frames().find(f => f !== p.mainFrame()); ok(/Powiadomić Cię o promocji/.test(await r().evaluate(() => document.body.innerText)), 'próba: podgląd maila'); await r().click('a'); await p.click('#ck-podglad button'); await p.waitForTimeout(500); ok(/jest promocja/.test(await r().evaluate(() => document.body.innerText)), 'próba: mail z okazją po potwierdzeniu');
+  ok(!wyslane.slice(przed).some(u => !u.startsWith(B)), 'próba niczego nie wysyła', wyslane.slice(przed).filter(u => !u.startsWith(B))); const PH = czyt('proba/powiadom/index.html'); ok(/noindex/.test(PH) && !/licznik\.js|cloudflareinsights/.test(PH), 'próba: noindex, bez licznika');
+  // 5. /powiadom/ z udawanym Workerem
+  const kod = 'A'.repeat(22), P = czyt('powiadom/index.html'); ok(/noindex/.test(P) && /no-referrer/.test(P) && !/licznik\.js|cloudflareinsights/.test(P) && !czyt('sitemap.xml').includes('/powiadom/'), '/powiadom/: noindex, bez licznika (kod w adresie), poza sitemap');
+  const zap = []; let odp = {}; await p.context().route('**/powiadom/*', q => { const u = q.request().url(); if (!u.includes('workers.dev')) return q.fallback(); zap.push([u.split('/').pop(), JSON.parse(q.request().postData())]); return q.fulfill({ status: odp.st || 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: JSON.stringify(odp[u.split('/').pop()] || {}) }); });
+  await p.addInitScript(() => { window.ILE_TEST = 1; });
+  odp = { info: { ok: true, stan: 'czeka', h: 'Netflix' }, potwierdz: { ok: true } }; await p.idz('/powiadom/?t=' + kod); await p.waitForTimeout(300); ok(zap.length === 1 && zap[0][0] === 'info' && /Czekasz na „Netflix”/.test(await txt('ck-ph')) && await wid('ck-ok'), 'link z maila: samo otwarcie nie potwierdza, jest jeden przycisk', zap); ok(!/t=A/.test(p.url()), 'kod znika z paska adresu');
+  await p.click('#ck-ok'); await p.waitForTimeout(300); ok(zap[1][0] === 'potwierdz' && zap[1][1].t === kod && /^Gotowe/.test(await txt('ck-ph')) && !(await wid('ck-ok')), '„Tak, powiadom mnie” → gotowe');
+  odp = { info: { ok: true, stan: 'brak' } }; await p.idz('/powiadom/?t=' + kod); await p.waitForTimeout(300); ok(/już nie działa/.test(await txt('ck-ph')) && /24 godzin/.test(await txt('ck-pp')) && !(await wid('ck-ok')), 'wygasły link: jasno, co zrobić');
+  odp = { usun: { ok: true, h: 'Netflix' } }; zap.length = 0; await p.idz('/powiadom/?u=' + kod); await p.waitForTimeout(300); ok(zap.length === 1 && zap[0][0] === 'usun' && /^Usunięte/.test(await txt('ck-ph')), '„Usuń” z maila = jedno kliknięcie'); await p.idz('/powiadom/'); ok(!zap.slice(1).length && !(await wid('ck-ok')), 'bez kodu – zwykła informacja');
+  // 6. teksty: krótkie zdania, polityka zgodna z kodem
+  const pr = SPW.prywatnosc({ email: true, telegram: true }); ok(/24 godzinach/.test(pr) && /12 miesięcy/.test(pr) && /Cloudflare/.test(pr) && /Brevo/.test(pr) && /Telegram/.test(pr) && /UODO/.test(pr) && !/nie śledzimy/i.test(pr), 'polityka: czas, odbiorcy, prawa; bez obietnicy „nie śledzimy”'); ok(!/Brevo/.test(SPW.prywatnosc({ email: false, telegram: true })) && SPW.prywatnosc({}) === '', 'polityka tylko dla włączonego kanału');
+  ok(SPW.wstawPrywatnosc(czyt('strony_zrodlo/prywatnosc.html'), { email: true }).includes('id="powiadomienia"'), 'punkt da się wstawić'); ok(!p.bledyJs.length, 'bez błędów JS', p.bledyJs);
+  await koniec('Powiadom mnie');
+})();

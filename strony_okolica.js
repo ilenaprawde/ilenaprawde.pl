@@ -193,7 +193,8 @@ const swietaHtml = (D, h) => D.swieta ? `<p class="pyt we-ferie">${h.ikona('cale
 const NOWE = 'Nowe oferty codziennie po 10:00. Karta znika po swoim dniu.';
 const NOTA = SW.NOTA.replace(' Województwo to nie', ' Stałe promocje („co tydzień”) sprawdzamy co tydzień, w święta i ferie codziennie – firmy potrafią je wyłączyć. Województwo to nie');
 const MINELY = '<section class="card" id="we-past" hidden><p class="pyt">Te oferty już minęły. Nowe codziennie po 10:00.</p></section>';
-const formularz = (s, h) => SW.zglosMiejsce(s, h).replace('Znasz darmowe albo tanie miejsce na weekend?', 'Znasz darmowe albo tanie miejsce?');
+// N435: link do „Na co czekasz?” na /okazje/ (szuka też tutaj) – tylko gdy powiadomienia są włączone; pole i zapis są w jednym miejscu
+const formularz = (s, h) => (h.czekam ? `<p class="pyt ol-cz"><a href="${h.baza}/okazje/#czekam">${h.ikona('bell', 'tik m')}Czekasz na konkretne miejsce? Powiadomimy Cię o promocji</a></p>\n` : '') + SW.zglosMiejsce(s, h).replace('Znasz darmowe albo tanie miejsce na weekend?', 'Znasz darmowe albo tanie miejsce?');
 const znakProby = h => h.proba ? '<p class="uk-znak ol-znak">Próba: nowa zakładka „W okolicy”</p>' : '';
 
 const pytanie = (s, tydz) => { const w = s ? ' w ' + wMiejscowniku(wojNazwa(s)) : ''; return tydz ? `Co taniej w tygodniu${w}?` : `Co robić${w} w weekend i w tygodniu?`; };

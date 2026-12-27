@@ -91,6 +91,7 @@ jobs:
       # N388: filtry „Na weekend” i „W tygodniu” (miasto lub gmina, okolice, „także w”, link #miasto=…, pusty wynik, „Pokaż więcej”) na kartach próbnych
       - run: node test_przyklady.js   # N393: „Inne przykłady” – kwota w wierszu = kwota po „Wstaw”, świeżość, nazwy i data
       - run: node test_leki.js   # N394: leki bez nazw handlowych, notatka przy kalkulatorach leków
+      - run: node test_powiadom.js   # N435: „Na co czekasz?” i „Powiadom mnie”
       - run: node test_filtry.js
       # N398: mapa Polski (16 województw, linki, liczby = lista, pole dotyku 44 px na 375 i 320 px, klawiatura, bez JS, ?z=, wydanie świąteczne)
       - run: node test_mapa.js

@@ -167,6 +167,7 @@
         a.addEventListener('click', function () { var ta = document.getElementById('tpom'); if (ta) { ukryj.forEach(function (x) { x.hidden = false; }); if (!ta.value) { ta.value = t; ta.dispatchEvent(new Event('input')); } setTimeout(function () { ta.focus(); }, 50); } });
         p.appendChild(a);
         box.appendChild(p);
+        if (box.dataset.czekam) { var o = el('p', 'sz-0'), l = el('a', 'sz-pom', 'Sprawdź w okazjach →'); o.appendChild(document.createTextNode('Szukasz promocji? ')); l.href = B + '/okazje/#czekam=' + encodeURIComponent(t.slice(0, 60)); o.appendChild(l); box.appendChild(o); }   // N435: hasło po „#”, nie idzie na serwer
         return;
       }
       var g = el('div', 'kt-grid');

@@ -1,0 +1,22 @@
+/* N435: „Na co czekasz?” na /okazje/, /powiadom/ i /proba/powiadom/ */
+.ck h2{margin:0 0 10px}.ck h2 label{font:inherit;color:inherit}
+.ck-r{display:flex;gap:8px;margin:0}.ck-r input{flex:1;min-width:0}
+.ck input[type=search],.ck input[type=email]{box-sizing:border-box;height:48px;padding:0 14px;font:inherit;font-size:17px;border:2px solid #111;border-radius:12px;background:#fff;color:#111}
+.ck .ck-r .cta,.ck #ck-b2,.ck-tgb,.ck-po .cta,#ck-podglad .cta{min-height:48px;margin:0;padding:0 18px;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;box-sizing:border-box}
+.ck-pod{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.ck-pod[hidden]{display:none}
+.ck-p{min-height:44px;padding:0 14px;font:inherit;font-size:16px;border:1px solid #b9b2a1;border-radius:22px;background:#fff;color:#111;cursor:pointer}
+.ck-t{margin:16px 0 8px;font-size:17px;font-weight:700}.ck-n{margin:12px 0 0;font-size:15px}
+.ck-l{list-style:none;margin:0;padding:0}.ck-l li{margin:0 0 8px}
+.ck-k{display:block;padding:12px 14px;border:1px solid #ddd5c4;border-radius:12px;color:#111;text-decoration:none;background:#fff}
+.ck-k b,.ck-k span,.ck-k small{display:block}.ck-k b{font-size:16px;line-height:1.35}.ck-k span{margin-top:4px;font-size:16px}.ck-k small{margin-top:4px;font-size:14px;color:#5c574c}
+.ck-w2{min-height:44px;padding:0 14px;font:inherit;font-size:16px;font-weight:700;border:0;background:none;text-decoration:underline;color:#111;cursor:pointer}
+.ck-zg{margin:16px 0 12px;font-size:17px;line-height:1.45}
+#ck-f2 label{display:block;margin:0 0 6px;font-size:16px}#ck-f2 input[type=email]{width:100%;margin:0 0 10px}#ck-f2 .cta,.ck-tgb{width:100%!important}
+.ck-tg{margin:10px 0 0}.ck .ck-tgb{background:#fff;color:#111;border:2px solid #111;text-decoration:none}
+.ck [hidden]{display:none!important}
+.ck-pu{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.ck-msg{margin:12px 0 0;font-size:16px;font-weight:700}.ck-msg:empty{display:none}
+.ck-pr{margin:12px 0 0;font-size:15px}.ck .ck-pr a,.ck-po .ck-pr a{display:inline-block;padding:11px 0;color:#111;background:none;border:0;border-radius:0;font-weight:400;font-size:15px;text-decoration:underline}
+.ck{scroll-margin-top:104px}.okpage .ck+.ok-sort{margin:0 0 4px;padding:0 4px}#ck-podglad{scroll-margin-top:104px}
+.ck-if{width:100%;border:1px solid #ddd5c4;border-radius:12px;background:#f3efe6;min-height:200px}
+.ck-dy{white-space:pre-line;max-width:320px;margin:10px 0;padding:12px 14px;border-radius:14px;background:#e6f1fb;font-size:16px;line-height:1.45;overflow-wrap:anywhere}

@@ -33,7 +33,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="/proba.css?v=18f7f8fb">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/okolica.css?v=36c63ee1">
+<link rel="stylesheet" href="/okolica.css?v=8e8918ff">
+<link rel="stylesheet" href="/czekam.css?v=6ef814f1">
 </head>
 <body class="dz-abonamenty rkpage okpage" data-baza="">
 <script>(function(){var A={"legendia-bilet-sezonowy-2027":"slaskie","suntago-online-14-dni":"mazowieckie","aqua-lublin-rodzinny":"lubelskie","termy-maltanskie-rodzinny-2h":"wielkopolskie","aquapark-wroclaw-rodzinny":"dolnoslaskie","tarnowskie-termy-razem-razniej":"wielkopolskie","termy-uniejow-rodzinny-4h":"lodzkie","termy-cieplickie-rodzinny-bez-limitu":"dolnoslaskie","hydropolis-rodzinny":"dolnoslaskie","mlyn-wiedzy-rodzinny":"kujawsko-pomorskie","flypark-poznan-szalona-sroda":"wielkopolskie"};function f(){var h=location.hash,m=/^#o-([a-z0-9-]+)$/.exec(h),w=/^#woj=([a-z-]+)$/.exec(h),u=m&&A[m[1]]?A[m[1]]+'/'+location.search+'#w-'+m[1]:w?(w[1]==='polska'?'':w[1]+'/')+location.search:null;if(u!==null)location.replace("/weekend/"+u)}f();addEventListener('hashchange',f);try{localStorage.removeItem('ile_okazje_woj_v1')}catch(e){}})()</script>
@@ -46,7 +47,17 @@
 <section class="card rk-glowa"><nav class="okr" aria-label="Jesteś tutaj"><a href="/">Start</a> › <span aria-current="page">Okazje</span></nav><h1>Dobre okazje <mark>teraz</mark></h1>
 <p class="pyt ok-wyj"><a href="/weekend/"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></svg>Szukasz wyjść i atrakcji? Zobacz „W okolicy”</a></p>
 <div class=""><div><p class="pyt ok-nota">Okazje wybieramy sami. Nie dostajemy prowizji. Każdą ofertę sprawdzamy u źródła.</p>
-<p class="pyt ok-dt">Dotknij okazję – zobaczysz warunki, cenę później i przypomnienie.</p><div class="ok-sort" id="ok-sort" role="group" aria-label="Kolejność okazji"><span>Pokaż:</span><button type="button" data-s="naj" aria-pressed="true"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></svg>Najlepsze</button><button type="button" data-s="now" aria-pressed="false"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg>Najnowsze</button></div></div></div></section>
+<p class="pyt ok-dt">Dotknij okazję – zobaczysz warunki, cenę później i przypomnienie.</p></div></div></section>
+<section class="card ck" id="czekam" aria-labelledby="ck-h" data-w="https://ilenaprawde-bot.ilenaprawde.workers.dev" data-i="/okazje/szukaj.json?v=86c0e53a" data-bot="">
+<h2 id="ck-h"><label for="ck-q">Na co czekasz?</label></h2>
+<form id="ck-f" class="ck-r" role="search" action="#"><input id="ck-q" type="search" autocomplete="off" enterkeyhint="search" maxlength="60" placeholder="np. Netflix, Julinek"><button type="submit" class="cta">Sprawdź</button></form>
+<div id="ck-pod" class="ck-pod" hidden></div>
+<div id="ck-w" role="status" aria-live="polite"></div>
+<div id="ck-brak" hidden><p class="ck-zg" id="ck-zg"></p>
+
+
+<p class="msg ck-msg" id="ck-msg2" role="status" aria-live="polite"></p></div></section>
+<div class="ok-sort" id="ok-sort" role="group" aria-label="Kolejność okazji"><span>Pokaż:</span><button type="button" data-s="naj" aria-pressed="true"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></svg>Najlepsze</button><button type="button" data-s="now" aria-pressed="false"><svg class="tik m" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg>Najnowsze</button></div>
 <h2 class="ok-sek" id="ok-naj"><svg class="tik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></svg>Najlepsze teraz</h2>
 <ol class="rk-lista ok-lista" id="ok-l-naj" aria-labelledby="ok-naj">
 <li class="rk ok ok-wyr" id="o-empik-go-smart-rok-polowa-ceny" data-do="2027-01-14" data-id="empik-go-smart-rok-polowa-ceny" data-dni="30" data-mm="0" data-rodzaj="zakup" data-t="Empik Go Smart: rok po 19,99 zł zamiast 39,99 zł" data-r="0" data-w="0" data-dod="2026-12-27" data-termin="2027-01-14" data-przyp="koniec">
@@ -212,7 +223,7 @@
 <p class="st-l" aria-label="Informacje"><a href="/o-nas/">O nas</a><a href="/jak-liczymy/">Jak liczymy</a><a href="/indeks/">Indeks cen</a><a href="/dla-mediow/">Dla mediów</a></p>
 <p class="st-l"><a href="/prywatnosc/">Prywatność</a><a href="/regulamin/">Regulamin</a></p>
 <p class="st-c">Strona nie używa ciasteczek. Liczymy tylko anonimowe odwiedziny i zbiorcze kliknięcia – bez danych osób.</p></div>
-<script src="/licznik.js?v=87af992b" defer></script>
+<script src="/licznik.js?v=174b3015" defer></script>
 </main>
 <script>(function(){function icsDzien(dzis,dni,mm,termin,tydz){var t=new Date(dzis+'T12:00:00Z');if(tydz>0){do{t.setUTCDate(t.getUTCDate()+1)}while((t.getUTCDay()||7)!==tydz);return t.toISOString().slice(0,10)}if(termin){var x=new Date(termin+'T12:00:00Z');x.setUTCDate(x.getUTCDate()-3);t.setUTCDate(t.getUTCDate()+1);return(x>t?x:t).toISOString().slice(0,10)}if(mm>0){var d=t.getUTCDate();t.setUTCDate(1);t.setUTCMonth(t.getUTCMonth()+mm);t.setUTCDate(Math.min(d,new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate()));t.setUTCDate(t.getUTCDate()-3)}else t.setUTCDate(t.getUTCDate()+Math.max(1,dni-3));return t.toISOString().slice(0,10)}
 function icsTekst(o,dzis,teraz){var dz=icsDzien(dzis,o.dni,o.mm,(o.termin||o.kon)&&o.do,o.tydz),y=+dz.slice(0,4),m=+dz.slice(5,7),d=+dz.slice(8,10);
@@ -271,6 +282,9 @@ document.querySelectorAll('.ok-obr,.ok-zap').forEach(function(b){b.addEventListe
 <script>window.ILE_LISTA&&window.ILE_LISTA.zKotwicy(false)</script>
 <script src="/obrazek.js?v=54fcfdca"></script>
 <script src="/przypomnij.js?v=8d391403" defer></script>
+<script src="/czekam_dopasuj.js?v=a0c5888a" defer></script>
+<script src="/czekam_teksty.js?v=cbf7b049" defer></script>
+<script src="/czekam.js?v=2dc7f175" defer></script>
 <!-- Cloudflare Web Analytics (bez ciasteczek; pomijany przy testach automatycznych i ?test=1). Znacznik promocji ?z=fb: na czas wysłania odwiedzin ścieżka to /z-fb/..., potem wraca oryginalny adres --><script>(function(){try{if(window.__nb||navigator.webdriver||/[?&]test=1(&|$)/.test(location.search))return}catch(e){}try{var q=location.search,ls=window.localStorage,cicho=/[?&]nieliczmnie=cicho(&|$)/.test(q),stop=/[?&]nieliczmnie(=|&|$)/.test(q),wroc=/[?&]liczmnie(=|&|$)/.test(q);function msg(t){if(cicho)return;var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;background:#0F1115;color:#F4EFE3;font:600 14px system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 4px 18px #0006;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}if(wroc){try{ls.removeItem('nie_licz')}catch(e){}msg('Ta przeglądarka jest znów liczona w statystykach.')}else if(stop){try{ls.setItem('nie_licz','1')}catch(e){}msg('Ta przeglądarka nie jest liczona w statystykach.');return}else if(ls.getItem('nie_licz')==='1')return}catch(e){}var o=null;try{var m=/[?&]z=([a-z]{2,12})(&|$)/i.exec(location.search);if(m&&history.replaceState){o=location.pathname+location.search+location.hash;window.__p0=o;history.replaceState(null,'','/z-'+m[1].toLowerCase()+location.pathname+location.search)}}catch(e){}function back(){if(o){try{history.replaceState(null,'',o)}catch(e){}o=null}}try{new PerformanceObserver(function(l,ob){l.getEntries().forEach(function(e){if(e.name.indexOf('cdn-cgi/rum')>0){ob.disconnect();setTimeout(back,300)}})}).observe({type:'resource',buffered:true})}catch(e){}setTimeout(back,8000);var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "433148455d314f7e988566097f1515ce"}');s.onerror=back;document.head.appendChild(s)})()</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
