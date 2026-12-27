@@ -6,7 +6,7 @@
   "swieta": true,
   "nazwa": "Na święta i Nowy Rok"
  },
- "wydanie": "2026-12-25",
+ "wydanie": "2026-12-27",
  "karty": [
   {
    "dla": "wszyscy",
@@ -4866,6 +4866,40 @@
   },
   {
    "dla": "wszyscy",
+   "sek": 0,
+   "id": "lublin-skansen-bezplatny-poniedzialek-2026-12-28",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Lublin",
+   "t": "Skansen w Lublinie – poniedziałek 28.12 za darmo",
+   "org": "Muzeum Wsi Lubelskiej",
+   "url": "https://skansen.lublin.pl/",
+   "kat": "zoo",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "10:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "komunikat muzeum: dzień bezpłatnego wstępu w poniedziałek 28.12.2026 od 10:00; w dniach 28–31 grudnia muzeum czynne 10:00–15:00",
+   "war": "Wejdź najpóźniej o 14:00. W dni bezpłatne zwykle nie zwiedza się wnętrz chałup – sprawdź przed wyjściem.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Spacer między dawnymi wiejskimi domami – w ten dzień bez biletu.",
+   "zrd": "2026-12-27",
+   "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
    "sek": 2,
    "zw": 34.99,
    "proc": 28,
@@ -5742,6 +5776,75 @@
    "rez": "",
    "dzieci": false,
    "opis": "Renesansowa kamienica z obrazami malarzy, którzy pokochali Kazimierz.",
+   "zrd": "2026-12-27",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "opole-lubelskie-lodowisko-swieta",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Opole Lubelskie",
+   "t": "Kryte lodowisko w Opolu Lubelskim – 17 zł za sesję",
+   "org": "Gmina Opole Lubelskie",
+   "url": "https://opolelubelskie.pl/aktualnosc/lodowisko-rusza-27-listopada",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-28",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "10:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 17,
+   "pod": "za osobę · rodzina 2+2: 64 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 17,
+   "cr": 64,
+   "podstawa": "cennik na sezon 2026/2027: bilet normalny 17 zł/sesja, ulgowy (do 18 lat) 15 zł/sesja; rodzina 2+2 = 2 × 17 zł + 2 × 15 zł = 64 zł",
+   "war": "Bilet na jedną sesję (ok. godziny). Łyżwy z wypożyczalni 15 zł (z biletem ulgowym 13 zł), pingwinek 12 zł. Bezpłatny parking.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko ze sztucznym mrożeniem przy ul. Fabrycznej – jeździsz bez względu na pogodę.",
    "zrd": "2026-12-27",
    "stala": true,
    "adres": ""
@@ -7061,6 +7164,75 @@
    "rez": "",
    "dzieci": false,
    "opis": "Bilet i łyżwy bez limitu czasu, więc można jeździć całe popołudnie.",
+   "zrd": "2026-12-27",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "swiebodzin-lodowisko-swieta",
+   "woj": "lubuskie",
+   "wojN": "lubuskie",
+   "miasto": "Świebodzin",
+   "t": "Lodowisko w Świebodzinie – wstęp 20 zł, ulgowy 17 zł",
+   "org": "Ośrodek Sportu i Rekreacji w Świebodzinie",
+   "url": "https://www.osir.swiebodzin.pl/aktualnosci/948-zapraszamy-na-lodowisko",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "09:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2026-12-28",
+     "od": "09:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "09:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "09:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "09:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "09:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "09:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "09:00",
+     "do": "20:30"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 74 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 74,
+   "podstawa": "cennik lodowiska: bilet normalny 20 zł, ulgowy 17 zł; rodzina 2+2 = 2 × 20 zł + 2 × 17 zł = 74 zł",
+   "war": "Łyżwy z wypożyczalni 15 zł, kask 3 zł, szafka 8 zł. Przerwa techniczna 15:00–15:30.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Sezonowe lodowisko przy stadionie miejskim OSiR, czynne codziennie.",
    "zrd": "2026-12-27",
    "stala": true,
    "adres": ""
@@ -8845,6 +9017,47 @@
    "zrd": "2026-12-27",
    "stala": true,
    "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "wadowice-basen-delfin-swieta",
+   "woj": "malopolskie",
+   "wojN": "małopolskie",
+   "miasto": "Wadowice",
+   "t": "Basen Delfin w Wadowicach – od 14 zł za godzinę",
+   "org": "Kryta Pływalnia „Delfin” w Wadowicach (MOSiR Wadowice)",
+   "url": "https://mosir.wadowice.pl/ogloszenia/basen-powraca-w-nowej-odslonie-lepsza-woda-wiecej-bezpieczenstwa-i-nowe-mozliwosci/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-06",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę · rodzina 2+2: 66 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 18,
+   "cr": 66,
+   "podstawa": "cennik, soboty, niedziele i święta: normalny 14 zł (6:15–12:00) albo 18 zł (12:00–21:45), ulgowy 11 zł albo 15 zł – za 1 godzinę; rodzina 2+2 po 12:00 = 2 × 18 zł + 2 × 15 zł = 66 zł",
+   "war": "Opłata za 1 godzinę. Przed południem taniej (14 zł). Po grudniowej przerwie basen otwiera się 27 grudnia; w okresie świątecznym zmieniony harmonogram.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryta pływalnia z jacuzzi po grudniowym remoncie – nowe filtry i oświetlenie.",
+   "zrd": "2026-12-27",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
   },
   {
    "dla": "wszyscy",
@@ -15132,6 +15345,50 @@
    "rez": "",
    "dzieci": true,
    "opis": "Baseny i jacuzzi przy ul. Sucharskiego w Augustowie.",
+   "zrd": "2026-12-27",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "grajewo-plywalnia-swieta",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Grajewo",
+   "t": "Pływalnia Miejska w Grajewie – 16 zł za godzinę z sauną",
+   "org": "Miejski Ośrodek Sportu i Rekreacji w Grajewie",
+   "url": "https://mosirgrajewo.pl/obiektysportowe/plywalnia-miejska/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "10:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 60,
+   "podstawa": "cennik pływalni, sobota–niedziela 10:00–22:00: normalny 16 zł/godz., ulgowy (dzieci, młodzież, studenci do 25 lat) 14 zł/godz.; rodzina 2+2 = 2 × 16 zł + 2 × 14 zł = 60 zł",
+   "war": "Sauny w cenie biletu. Dzieci do 4 lat bezpłatnie. Po godzinie dopłata za każdą minutę.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska pływalnia ze zjeżdżalnią dla dzieci i saunami w cenie biletu.",
    "zrd": "2026-12-27",
    "stala": true,
    "adres": ""
@@ -23457,6 +23714,40 @@
   {
    "dla": "wszyscy",
    "sek": 0,
+   "id": "swinoujscie-sylwester-miejski-2026-12-31",
+   "woj": "zachodniopomorskie",
+   "wojN": "zachodniopomorskie",
+   "miasto": "Świnoujście",
+   "t": "Sylwester Miejski na promenadzie w Świnoujściu – za darmo",
+   "org": "Miejski Dom Kultury w Świnoujściu",
+   "url": "https://www.mdk.swinoujscie.pl/sylwester-miejski-na-promenadzie-w-swinoujsciu",
+   "kat": "koncert",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-31",
+     "od": "21:00",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "kalendarz wydarzeń miasta: Sylwester Miejski 31.12.2026, Promenada – „Wstęp wolny”",
+   "war": "Impreza pod gołym niebem, przy ul. Żeromskiego (na wysokości Galerii „Promenada”). Ubierz się ciepło.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Plenerowa zabawa sylwestrowa z muzyką na scenie i wspólnym odliczaniem do północy.",
+   "zrd": "2026-12-27",
+   "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 0,
    "id": "swinoujscie-koncert-choru-logos-swieta",
    "woj": "zachodniopomorskie",
    "wojN": "zachodniopomorskie",
@@ -24199,6 +24490,52 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "szczecinek-muzeum-regionalne-swieta",
+   "woj": "zachodniopomorskie",
+   "wojN": "zachodniopomorskie",
+   "miasto": "Szczecinek",
+   "t": "Muzeum Regionalne w Szczecinku – bilet 10 zł, ulgowy 5 zł",
+   "org": "Muzeum Regionalne w Szczecinku",
+   "url": "https://muzeum.szczecinek.pl/kontakt/cennik.html",
+   "kat": "muzeum",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę · rodzina 2+2: 30 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 10,
+   "cr": 30,
+   "podstawa": "cennik: bilet normalny 10 zł, ulgowy 5 zł; rodzina 2+2 = 2 × 10 zł + 2 × 5 zł = 30 zł",
+   "war": "Muzeum czynne od wtorku do niedzieli. W piątki wstęp na ekspozycje jest bezpłatny.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Dzieje miasta i regionu od średniowiecza – malarstwo, srebra, broń i pamiątki garnizonowe.",
+   "zrd": "2026-12-27",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "drawsko-lodowisko-swieta",
    "woj": "zachodniopomorskie",
    "wojN": "zachodniopomorskie",
@@ -24782,6 +25119,17 @@
     "kw": 18,
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-27"
+   },
+   {
+    "t": "Lodowisko w Świebodzinie – wstęp 20 zł, ulgowy 17 zł",
+    "miasto": "Świebodzin",
+    "org": "Ośrodek Sportu i Rekreacji w Świebodzinie",
+    "url": "https://www.osir.swiebodzin.pl/aktualnosci/948-zapraszamy-na-lodowisko",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 74 zł",
+    "kat": "lodowisko",
     "rodzaj": "niedroga",
     "zrd": "2026-12-27"
    },
@@ -26243,6 +26591,17 @@
     "zrd": "2026-12-27"
    },
    {
+    "t": "Muzeum Regionalne w Szczecinku – bilet 10 zł, ulgowy 5 zł",
+    "miasto": "Szczecinek",
+    "org": "Muzeum Regionalne w Szczecinku",
+    "url": "https://muzeum.szczecinek.pl/kontakt/cennik.html",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-27"
+   },
+   {
     "t": "Taras widokowy Morskiego Centrum Nauki w Szczecinie – 10 zł",
     "miasto": "Szczecin",
     "org": "Morskie Centrum Nauki w Szczecinie",
@@ -26911,6 +27270,17 @@
     "zrd": "2026-12-27"
    },
    {
+    "t": "Kryte lodowisko w Opolu Lubelskim – 17 zł za sesję",
+    "miasto": "Opole Lubelskie",
+    "org": "Gmina Opole Lubelskie",
+    "url": "https://opolelubelskie.pl/aktualnosc/lodowisko-rusza-27-listopada",
+    "kw": 17,
+    "pod": "za osobę · rodzina 2+2: 64 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-27"
+   },
+   {
     "t": "Tomaszów Lubelski: kryta pływalnia – 20 zł",
     "miasto": "Tomaszów Lubelski",
     "org": "Kryta Pływalnia w Tomaszowie Lubelskim",
@@ -27155,6 +27525,17 @@
     "zrd": "2026-12-27"
    },
    {
+    "t": "Basen Delfin w Wadowicach – od 14 zł za godzinę",
+    "miasto": "Wadowice",
+    "org": "Kryta Pływalnia „Delfin” w Wadowicach (MOSiR Wadowice)",
+    "url": "https://mosir.wadowice.pl/ogloszenia/basen-powraca-w-nowej-odslonie-lepsza-woda-wiecej-bezpieczenstwa-i-nowe-mozliwosci/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 66 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-27"
+   },
+   {
     "t": "Muzeum w Bochni – bilet 20 zł",
     "miasto": "Bochnia",
     "org": "Muzeum im. prof. Stanisława Fischera w Bochni",
@@ -27260,17 +27641,6 @@
     "url": "https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/",
     "kw": 15,
     "pod": "za osobę · rodzina 2+2: 44 zł",
-    "kat": "muzeum",
-    "rodzaj": "niedroga",
-    "zrd": "2026-12-27"
-   },
-   {
-    "t": "Skansen w Szymbarku – bilet 16 zł",
-    "miasto": "Szymbark",
-    "org": "Skansen Wsi Pogórzańskiej w Szymbarku",
-    "url": "https://www.muzeum.gorlice.pl/dla-zwiedzajcych/bilety-wstepu",
-    "kw": 16,
-    "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
     "zrd": "2026-12-27"

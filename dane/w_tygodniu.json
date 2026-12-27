@@ -10,7 +10,7 @@
   "nazwa": "Na święta i Nowy Rok",
   "pub": "2026-12-24"
  },
- "wydanie": "2026-12-25",
+ "wydanie": "2026-12-27",
  "karty": [
   {
    "dla": "wszyscy",
@@ -7284,6 +7284,62 @@
    "adres": "",
    "tyg": [
     1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "opole-lubelskie-lodowisko-tydzien",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Opole Lubelskie",
+   "t": "Kryte lodowisko w Opolu Lubelskim – 17 zł za sesję",
+   "org": "Gmina Opole Lubelskie",
+   "url": "https://opolelubelskie.pl/aktualnosc/lodowisko-rusza-27-listopada",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "10:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 17,
+   "pod": "za osobę · rodzina 2+2: 64 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 17,
+   "cr": 64,
+   "podstawa": "cennik na sezon 2026/2027: bilet normalny 17 zł/sesja, ulgowy (do 18 lat) 15 zł/sesja; rodzina 2+2 = 2 × 17 zł + 2 × 15 zł = 64 zł",
+   "war": "Bilet na jedną sesję (ok. godziny). Łyżwy z wypożyczalni 15 zł (z biletem ulgowym 13 zł), pingwinek 12 zł. Bezpłatny parking.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko ze sztucznym mrożeniem przy ul. Fabrycznej – jeździsz bez względu na pogodę.",
+   "zrd": "2026-12-27",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
     3,
     4,
     5
@@ -18605,6 +18661,92 @@
    "rez": "",
    "dzieci": true,
    "opis": "Baseny i jacuzzi przy ul. Sucharskiego. Rano i do 15:00 bilet jest najtańszy.",
+   "zrd": "2026-12-27",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "grajewo-plywalnia-do-15-tydzien",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Grajewo",
+   "t": "Pływalnia Miejska w Grajewie – 13 zł za godzinę do 15:00",
+   "org": "Miejski Ośrodek Sportu i Rekreacji w Grajewie",
+   "url": "https://mosirgrajewo.pl/obiektysportowe/plywalnia-miejska/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "06:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "06:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "06:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "06:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "06:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "06:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "06:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "06:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "06:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "06:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 13,
+   "pod": "za osobę · rodzina 2+2: 48 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 13,
+   "cr": 48,
+   "podstawa": "cennik pływalni, poniedziałek–piątek 6:00–15:00: normalny 13 zł/godz., ulgowy (dzieci, młodzież, studenci do 25 lat) 11 zł/godz.; rodzina 2+2 = 2 × 13 zł + 2 × 11 zł = 48 zł",
+   "war": "Po 15:00 bilet 15 zł (sauny w cenie od 15:00). Dzieci do 4 lat bezpłatnie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska pływalnia ze zjeżdżalnią dla dzieci – rano i w południe taniej.",
    "zrd": "2026-12-27",
    "stala": true,
    "adres": "",
