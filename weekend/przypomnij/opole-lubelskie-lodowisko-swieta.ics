@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-lubelskie-lodowisko-swieta@ilenaprawde.pl
+DTSTAMP:20261227T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T210000
+SUMMARY:Kryte lodowisko w Opolu Lubelskim – 17 zł za sesję
+LOCATION:Opole Lubelskie
+DESCRIPTION:17 zł za osobę · rodzina 2+2: 64 zł. Zadaszone lodowisko 
+ ze sztucznym mrożeniem przy ul. Fabrycznej – jeździsz bez względu n
+ a pogodę. Warunki: Bilet na jedną sesję (ok. godziny). Łyżwy z wypo
+ życzalni 15 zł (z biletem ulgowym 13 zł)\, pingwinek 12 zł. Bezpłat
+ ny parking. Sprawdź u organizatora: https://opolelubelskie.pl/aktualnos
+ c/lodowisko-rusza-27-listopada
+URL:https://opolelubelskie.pl/aktualnosc/lodowisko-rusza-27-listopada
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kryte lodowisko w Opolu Lubelskim – 17 zł za sesję
+END:VALARM
+END:VEVENT
+END:VCALENDAR

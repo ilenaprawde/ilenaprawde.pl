@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:grajewo-plywalnia-swieta@ilenaprawde.pl
+DTSTAMP:20261227T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T220000
+SUMMARY:Pływalnia Miejska w Grajewie – 16 zł za godzinę z sauną
+LOCATION:Grajewo
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 60 zł. Miejska pływalnia z
+ e zjeżdżalnią dla dzieci i saunami w cenie biletu. Warunki: Sauny w c
+ enie biletu. Dzieci do 4 lat bezpłatnie. Po godzinie dopłata za każd
+ ą minutę. Sprawdź u organizatora: https://mosirgrajewo.pl/obiektyspor
+ towe/plywalnia-miejska/
+URL:https://mosirgrajewo.pl/obiektysportowe/plywalnia-miejska/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Miejska w Grajewie – 16 zł za godzinę z sauną
+END:VALARM
+END:VEVENT
+END:VCALENDAR

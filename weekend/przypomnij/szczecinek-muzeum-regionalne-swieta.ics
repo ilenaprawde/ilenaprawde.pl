@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:szczecinek-muzeum-regionalne-swieta@ilenaprawde.pl
+DTSTAMP:20261227T050000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Muzeum Regionalne w Szczecinku – bilet 10 zł\, ulgowy 5 zł
+LOCATION:Szczecinek
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 30 zł. Dzieje miasta i regi
+ onu od średniowiecza – malarstwo\, srebra\, broń i pamiątki garnizo
+ nowe. Warunki: Muzeum czynne od wtorku do niedzieli. W piątki wstęp na
+  ekspozycje jest bezpłatny. Godziny i ewentualne zamknięcia sprawdź p
+ rzed wyjściem. Sprawdź u organizatora: https://muzeum.szczecinek.pl/ko
+ ntakt/cennik.html
+URL:https://muzeum.szczecinek.pl/kontakt/cennik.html
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Regionalne w Szczecinku – bilet 10 zł\, ulgowy 5 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
