@@ -32,7 +32,7 @@ const MAX_SLOW = 30;
 const W_TOKU = [];
 const wToku = b => { const a = (/^(\S+)/.exec(b) || [])[1] || '', d = new Date().toISOString().slice(0, 10); return W_TOKU.find(w => w.re.test(a) && d <= w.do); };
 const PRZYIMKI_DOP = /^(do|od|ponad|sprzed|z|ze|dla|około|powyżej|poniżej|przed|bez|zamiast|wobec|spośród|u|niż|ok\.|ostatnich|kolejnych|pierwszych|najbliższych|koszt|kosztu|koszty|cena|ceny|wartość|suma)$/i;   // po nich dopełniacz („od 2 lat”, „koszt 24 miesięcy”, „ostatnich 24 miesięcy”)
-const MARKI_POWTORZENIA = /^(ole)$/i;   // nazwy z powtórzeniem („Ole Ole!”)
+const MARKI_POWTORZENIA = /^(ole|five)$/i;   // nazwy z powtórzeniem („Ole Ole!”, firma Plus Five Five)
 const JEDN = [   // [wzorzec formy, nominativ: 1 / 2–4 / 5+ / ułamek, formy dozwolone tylko po przyimku z dopełniaczem]
   { re: /^(rok|lata|lat|roku)$/, f: ['rok', 'lata', 'lat', 'roku'], dop: ['lat', 'roku'] },
   { re: /^(dzień|dni|dnia)$/, f: ['dzień', 'dni', 'dni', 'dnia'], dop: ['dnia', 'dni'] },
