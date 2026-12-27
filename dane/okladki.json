@@ -347,29 +347,29 @@
    "gora": "Bilet w Warszawie:"
   },
   "70": {
-   "big": "7000 zł",
-   "sub": "rodzina dostaje całą kwotę",
+   "big": "cała kwota czy część?",
+   "sub": "ile dostaje rodzina?",
    "gora": "Zasiłek pogrzebowy z ZUS:"
   },
   "71": {
-   "big": "+366 zł",
-   "sub": "co miesiąc – dodatek pielęgnacyjny z ZUS",
+   "big": "ile dodatku?",
+   "sub": "co miesiąc do emerytury",
    "gora": "Tata skończył 75 lat?"
   },
   "72": {
-   "big": "2525 zł",
-   "sub": "przy średniej emeryturze kobiet, kwoty 2026",
-   "gora": "13. i 14. emerytura na rękę:"
+   "big": "ile trafi na konto?",
+   "sub": "przy średniej emeryturze kobiet",
+   "gora": "Trzynastka i czternastka:"
   },
   "73": {
-   "big": "34 876 zł",
-   "sub": "zwrot po ok. 17 latach",
-   "gora": "Docieplenie ścian domu 150 m²:"
+   "big": "5 lat, 10 czy 17 lat?",
+   "sub": "ściany domu 150 m²",
+   "gora": "Docieplenie domu zwraca się przez:"
   },
   "74": {
-   "big": "360 zł",
-   "sub": "rocznie zostaje w kieszeni",
-   "gora": "Kino 2 razy w miesiącu, zawsze w środę:"
+   "big": "środa czy karta?",
+   "sub": "co taniej przez cały rok?",
+   "gora": "Cinema City, 2 razy w miesiącu:"
   },
   "75": {
    "big": "390 zł czy 316 zł?",
