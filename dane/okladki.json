@@ -292,9 +292,9 @@
    "gora": "Mróz: ile drożej za 100 km?"
   },
   "59": {
-   "big": "17 lat",
-   "sub": "tyle trwa zwrot – 181 zł rocznie",
-   "gora": "Nowa lodówka tylko dla oszczędności prądu:"
+   "big": "5 lat, 10 czy 17 lat?",
+   "sub": "tylko na prądzie",
+   "gora": "Nowa lodówka zwraca się przez:"
   },
   "60": {
    "big": "kapsułka czy mielona?",
@@ -307,28 +307,28 @@
    "gora": "Ferie w Zakopanem, 4 osoby:"
   },
   "62": {
-   "big": "1,21 zł",
-   "sub": "woda 77 gr, prąd 44 gr",
-   "gora": "Jedno pranie, prąd i woda:"
+   "big": "prąd czy woda?",
+   "sub": "co kosztuje więcej?",
+   "gora": "Jedno pranie:"
   },
   "63": {
-   "big": "2224 zł",
-   "sub": "1112,04 zł na każde dziecko",
-   "gora": "Ulga na dwoje dzieci, PIT za 2026:"
+   "big": "dopłata czy zwrot?",
+   "sub": "podatek za 2026 rok",
+   "gora": "Dwoje dzieci, najniższa pensja:"
   },
   "64": {
-   "big": "46 gr",
-   "sub": "na najwyższym ustawieniu",
-   "gora": "Koc elektryczny, 3 godziny:"
+   "big": "koc czy farelka?",
+   "sub": "jedno 12 razy droższe",
+   "gora": "Grzanie przez 3 godziny:"
   },
   "65": {
-   "big": "+91 zł",
-   "sub": "rocznie – ta sama marka, 4 prania w tygodniu",
-   "gora": "Kapsułki do prania zamiast proszku:"
+   "big": "kapsułka czy proszek?",
+   "sub": "ta sama marka",
+   "gora": "Persil na jedno pranie:"
   },
   "66": {
-   "big": "−157 zł",
-   "sub": "na rękę przy płacy minimalnej 2027",
+   "big": "157 zł, 400 zł czy 900 zł?",
+   "sub": "ile zniknie z wypłaty?",
    "gora": "Tydzień na zwolnieniu lekarskim:"
   },
   "67": {
@@ -372,74 +372,74 @@
    "gora": "Kino 2 razy w miesiącu, zawsze w środę:"
   },
   "75": {
-   "big": "74 zł",
-   "sub": "zostaje w kieszeni – bilet rodzinny",
+   "big": "390 zł czy 316 zł?",
+   "sub": "od czego to zależy?",
    "gora": "Aquapark Wrocław, rodzina 2+2:"
   },
   "76": {
-   "big": "21 gr",
-   "sub": "tyle prądu – ferie po 4 godziny dziennie: 11,64 zł",
-   "gora": "Konsola do gier, godzina grania:"
+   "big": "2 gr, 21 gr czy 2 zł?",
+   "sub": "ile kosztuje prąd?",
+   "gora": "Godzina grania na PlayStation 5:"
   },
   "77": {
-   "big": "9900 zł",
-   "sub": "tyle kary – rok temu 9610 zł",
-   "gora": "Auto bez OC ponad 14 dni w 2027:"
+   "big": "grozi ci kara?",
+   "sub": "auto stoi w garażu",
+   "gora": "OC skończyło się 3 tygodnie temu:"
   },
   "78": {
-   "big": "30 gr",
-   "sub": "torebka, cukier i prąd z czajnika",
+   "big": "torebka, cukier czy prąd?",
+   "sub": "co kosztuje najwięcej?",
    "gora": "Kubek herbaty z cukrem:"
   },
   "79": {
-   "big": "77 zł",
-   "sub": "mniej z dużej paczki",
-   "gora": "150 pieluch w miesiącu, rozmiar 5:"
+   "big": "duża paczka czy mała?",
+   "sub": "cena jednej sztuki",
+   "gora": "Pieluchy, rozmiar 5:"
   },
   "80": {
-   "big": "1118 zł",
-   "sub": "rocznie mniej niż na benzynie",
-   "gora": "Auto na gaz, 15 tys. km rocznie:"
+   "big": "gaz się jeszcze opłaca?",
+   "sub": "benzyna czy LPG",
+   "gora": "15 tysięcy kilometrów rocznie:"
   },
   "81": {
-   "big": "70 zł",
-   "sub": "zostaje w kieszeni – 2 miesiące gratis",
-   "gora": "Disney+ Standard za cały rok z góry:"
+   "big": "420 zł czy 350 zł?",
+   "sub": "ten sam plan, dwa sposoby płacenia",
+   "gora": "Disney+ na cały rok:"
   },
   "82": {
-   "big": "96 zł",
-   "sub": "lodowisko – najtańsze wyjście",
-   "gora": "Ferie w Warszawie, rodzina 2+2:"
+   "big": "lodowisko, termy czy Kopernik?",
+   "sub": "gdzie zapłacicie najwięcej?",
+   "gora": "Ferie w Warszawie, 4 osoby:"
   },
   "83": {
-   "big": "191 zł",
-   "sub": "mniej – owsiane zamiast kukurydzianych",
-   "gora": "Miska płatków codziennie przez rok:"
+   "big": "owsiane czy kukurydziane?",
+   "sub": "które są 2 razy droższe?",
+   "gora": "Miska płatków na śniadanie:"
   },
   "84": {
-   "big": "601 zł",
-   "sub": "rocznie mniej za prąd",
-   "gora": "5 prostych zmian w domu:"
+   "big": "czajnik, taryfa czy airfryer?",
+   "sub": "co obniży go najmocniej?",
+   "gora": "Rachunek za prąd:"
   },
   "85": {
-   "big": "104 zł",
-   "sub": "rocznie mniej – tańsza marka",
-   "gora": "Mleko, 2 litry tygodniowo:"
+   "big": "Łaciate czy tańsze?",
+   "sub": "ile to daje przez rok?",
+   "gora": "Litr mleka z tej samej półki:"
   },
   "87": {
-   "big": "146 zł",
-   "sub": "więcej za masło niż za margarynę",
-   "gora": "Kostka masła tygodniowo przez rok:"
+   "big": "50 zł, 100 zł czy 150 zł?",
+   "sub": "ile więcej płacisz?",
+   "gora": "Masło zamiast margaryny, przez rok:"
   },
   "88": {
-   "big": "93 zł",
-   "sub": "zostaje w kieszeni – bilet rodzinny",
-   "gora": "Aqua Lublin: ile zapłaci rodzina 2+2?"
+   "big": "4 bilety czy jeden?",
+   "sub": "3 godziny na basenie",
+   "gora": "Aqua Lublin, rodzina 2+2:"
   },
   "89": {
-   "big": "100 zł",
-   "sub": "miesięcznie różnicy – saszetki czy puszki",
-   "gora": "Mokra karma dla kota, 2 porcje dziennie:"
+   "big": "saszetki czy puszki?",
+   "sub": "2 porcje dziennie",
+   "gora": "Mokra karma dla kota, miesiąc:"
   },
   "90": {
    "big": "120 zł",
@@ -447,9 +447,9 @@
    "gora": "Ferie w Trójmieście, rodzina 2+2:"
   },
   "91": {
-   "big": "27,98 zł",
-   "sub": "za kilogram z indyka – najtaniej",
-   "gora": "Ile kosztuje kilogram mielonego?"
+   "big": "indyk czy wieprzowe?",
+   "sub": "gdzie jest więcej mięsa?",
+   "gora": "Dwie paczki mielonego po 13,99 zł:"
   },
   "92": {
    "big": "52 zł",
@@ -457,29 +457,29 @@
    "gora": "Ferie w Małopolsce, rodzina 2+2:"
   },
   "93": {
-   "big": "126 zł",
-   "sub": "rocznie mniej – duża paczka",
-   "gora": "Proszek do prania, 4 prania w tygodniu:"
+   "big": "Ariel czy Bryza?",
+   "sub": "mała paczka i duża",
+   "gora": "Proszek na jedno pranie:"
   },
   "94": {
-   "big": "od 9,19 zł",
-   "sub": "za 50 tabletek (znana marka 34,49 zł)",
-   "gora": "Ibuprofen 200 mg, 50 tabletek: ile kosztuje?"
+   "big": "34 zł czy 9 zł?",
+   "sub": "czym się różnią?",
+   "gora": "Ibuprofen 200 mg, 50 tabletek:"
   },
   "95": {
-   "big": "54 zł",
-   "sub": "zostaje w kieszeni – pakiet rodzinny",
-   "gora": "Tarnowskie Termy: ile zapłaci rodzina 2+2?"
+   "big": "4 bilety czy pakiet?",
+   "sub": "2 godziny, rodzina 2+2",
+   "gora": "Tarnowskie Termy, 4 osoby:"
   },
   "96": {
-   "big": "2224 zł",
-   "sub": "sprawdź 3 ulgi, zanim zaakceptujesz PIT",
-   "gora": "PIT za 2026: ulga na dwoje dzieci"
+   "big": "która ulga daje najwięcej?",
+   "sub": "sprawdź 3, zanim klikniesz",
+   "gora": "Podatek za 2026 rok:"
   },
   "97": {
-   "big": "204 zł",
-   "sub": "rocznie mniej",
-   "gora": "Spotify Premium Duo zamiast 2 kont"
+   "big": "2 konta czy jeden plan?",
+   "sub": "ile zostaje przez rok?",
+   "gora": "Spotify dla pary:"
   },
   "98": {
    "big": "+4,23 zł",
@@ -492,73 +492,73 @@
    "stamp": "3 zmiany cen"
   },
   "100": {
-   "big": "27 zł",
-   "sub": "rocznie – taryfy prądu na 2027",
-   "gora": "Router włączony na noc:"
+   "big": "3 zł, 27 zł czy 100 zł?",
+   "sub": "ile zostaje po roku?",
+   "gora": "Router wyłączony na noc:"
   },
   "101": {
-   "big": "ile kosztuje?",
-   "sub": "sprawdzamy na taryfach prądu na 2027",
+   "big": "ile to przez rok?",
+   "sub": "nikt przy nim nie pracuje",
    "gora": "Komputer włączony całą dobę:"
   },
   "102": {
-   "big": "84 gr",
-   "sub": "rocznie – taryfy prądu na 2027",
-   "gora": "Ładowarka zostawiona w gniazdku:"
+   "big": "84 gr, 8 zł czy 84 zł?",
+   "sub": "bez telefonu na kablu",
+   "gora": "Ładowarka cały rok w gniazdku:"
   },
   "103": {
-   "big": "ile kosztuje?",
-   "sub": "sprawdzamy na taryfach prądu na 2027",
-   "gora": "Wieczór przed telewizorem:"
+   "big": "31 gr czy 47 gr?",
+   "sub": "dlaczego jeden wieczór droższy?",
+   "gora": "Ten sam telewizor, ten sam film:"
   },
   "104": {
-   "big": "228 zł",
-   "sub": "za prąd – taryfy na 2027",
-   "gora": "Duża zamrażarka, cały rok:"
+   "big": "lodówka czy zamrażarka?",
+   "sub": "co bierze więcej?",
+   "gora": "Prąd przez cały rok:"
   },
   "105": {
-   "big": "ile kosztuje?",
-   "sub": "sprawdzamy na taryfach na 2027",
+   "big": "prąd czy woda?",
+   "sub": "co kosztuje więcej?",
    "gora": "Jedno mycie w zmywarce:"
   },
   "106": {
-   "big": "32 gr",
-   "sub": "za paliwo – ceny z grudnia",
-   "gora": "Jeden kilometr autem:"
+   "big": "3 gr, 33 gr czy 3 zł?",
+   "sub": "ile kosztuje samo paliwo?",
+   "gora": "Kilometr autem po bułki:"
   },
   "107": {
-   "big": "opłaca się?",
-   "sub": "sprawdzamy na cenach paliwa z grudnia",
-   "gora": "5 km dalej po tańsze zakupy:"
+   "big": "opłaca się jechać?",
+   "sub": "samo paliwo tam i z powrotem",
+   "gora": "Tańszy sklep 5 kilometrów dalej:"
   },
   "108": {
-   "big": "6 gr",
-   "sub": "3 minuty – taryfy prądu na 2027",
-   "gora": "Odgrzanie obiadu w mikrofalówce:"
+   "big": "mikrofalówka czy piekarnik?",
+   "sub": "jedno 11 razy droższe",
+   "gora": "Odgrzanie obiadu:"
   },
   "109": {
-   "big": "ile kosztuje?",
-   "sub": "sprawdzamy na taryfach prądu na 2027",
+   "big": "7 gr, 67 gr czy 7 zł?",
+   "sub": "ile kosztuje prąd?",
    "gora": "Jedno pieczenie w piekarniku:"
   },
   "110": {
-   "big": "51 gr",
-   "sub": "za prąd – taryfy na 2027",
-   "gora": "Kwadrans suszenia włosów:"
+   "big": "kwadrans czy 10 minut?",
+   "sub": "ile to daje przez rok?",
+   "gora": "Suszenie włosów codziennie:"
   },
   "111": {
-   "big": "ile kosztuje?",
-   "sub": "sprawdzamy na taryfach prądu na 2027",
-   "gora": "Grzałka w łazience, 2 godziny dziennie:"
+   "big": "210 zł czy 2500 zł?",
+   "sub": "prąd przez jedną zimę",
+   "gora": "Ten sam grzejnik w łazience:"
   },
   "112": {
-   "big": "2,31 zł",
-   "sub": "za prąd – taryfy na 2027",
-   "gora": "Godzina prasowania:"
+   "big": "telewizor, odkurzacz czy żelazko?",
+   "sub": "co bierze najwięcej prądu?",
+   "gora": "Godzina pracy w domu:"
   },
   "113": {
-   "big": "ile kosztuje?",
-   "sub": "sprawdzamy na taryfach prądu na 2027",
+   "big": "8 gr, 87 gr czy 8 zł?",
+   "sub": "ile kosztuje prąd?",
    "gora": "Godzina odkurzania:"
   },
   "114": {
@@ -617,14 +617,14 @@
    "gora": "Promocja 2+1, jedna sztuka:"
   },
   "126": {
-   "big": "157 zł czy 44 zł?",
-   "sub": "zwykłe czy akumulatorki?",
-   "gora": "Baterie do pada na rok:"
+   "big": "zwykłe czy akumulatorki?",
+   "sub": "2 godziny grania dziennie",
+   "gora": "Baterie do pada na cały rok:"
   },
   "127": {
-   "big": "ok. 160 zł",
-   "sub": "z wyważeniem, 4 koła",
-   "gora": "Jedna wymiana opon:"
+   "big": "300 zł, 800 zł czy 1600 zł?",
+   "sub": "dwa razy w roku",
+   "gora": "Wymiana opon przez 5 lat:"
   },
   "128": {
    "big": "93 gr",
@@ -632,9 +632,9 @@
    "gora": "Ile kosztuje jedno pranie?"
   },
   "129": {
-   "big": "11,79 zł",
-   "sub": "– ściółkowe (z wolnego wybiegu 13,99 zł)",
-   "gora": "Ile kosztuje 10 jajek?"
+   "big": "skąd 22 gr różnicy?",
+   "sub": "rozmiar L",
+   "gora": "Dwa jajka tej samej marki:"
   },
   "130": {
    "big": "55 gr",
@@ -652,14 +652,14 @@
    "gora": "Za co płacisz w słoiku majonezu?"
   },
   "133": {
-   "big": "72 zł?",
-   "sub": "Ile zapłacisz teraz?",
-   "gora": "A4 Katowice–Kraków, tam i z powrotem:"
+   "big": "ile teraz na bramkach?",
+   "sub": "wcześniej 72 zł",
+   "gora": "A4 Katowice–Kraków i z powrotem:"
   },
   "134": {
-   "big": "14,98 zł",
-   "sub": "– duży worek, 50 litrów (mały 12,98 zł)",
-   "gora": "Ile kosztuje worek ziemi?"
+   "big": "20 czy 50 litrów?",
+   "sub": "ile dopłacasz za duży worek?",
+   "gora": "Ziemia do kwiatów z Castoramy:"
   },
   "135": {
    "big": "40 zł",
@@ -667,14 +667,14 @@
    "gora": "Pół kilo sernika z cukierni:"
   },
   "136": {
-   "big": "od 11,59 zł",
-   "sub": "za 50 tabletek (znana marka 24,99 zł)",
-   "gora": "Paracetamol 500 mg: ile kosztuje?"
+   "big": "25 zł czy 12 zł?",
+   "sub": "czym się różnią?",
+   "gora": "Paracetamol 500 mg, 50 tabletek:"
   },
   "137": {
-   "big": "95 zł",
-   "sub": "albo 71 zł z większej butelki",
-   "gora": "Płyn do płukania przez rok:"
+   "big": "mniejsza czy większa?",
+   "sub": "ta sama marka",
+   "gora": "Płyn do płukania na cały rok:"
   },
   "138": {
    "big": "ok. 10 zł",
@@ -682,13 +682,13 @@
    "gora": "Kilogram domowej babki:"
   },
   "139": {
-   "big": "3,45 zł",
-   "sub": "– woda grzana gazem (prądem 6,37 zł)",
-   "gora": "Ile kosztuje kąpiel w wannie?"
+   "big": "3,45 zł czy 6,37 zł?",
+   "sub": "od czego to zależy?",
+   "gora": "Jedna kąpiel w wannie:"
   },
   "140": {
-   "big": "19 zł czy 32 zł?",
-   "sub": "za kilogram: cały czy piersi?",
+   "big": "cały czy w kawałkach?",
+   "sub": "co taniej za kilogram?",
    "gora": "Kurczak na święta:"
   },
   "141": {
@@ -712,24 +712,24 @@
    "gora": "Druga sztuka −50%:"
   },
   "145": {
-   "big": "128 zł",
-   "sub": "zostaje od kwietnia do września",
-   "gora": "Sznurek zamiast suszarki:"
+   "big": "suszarka czy sznurek?",
+   "sub": "ile zostaje w kieszeni?",
+   "gora": "Suszenie prania do września:"
   },
   "146": {
-   "big": "1,26 zł",
+   "big": "1,17 zł",
    "sub": "tylko tyle zostaje z pełnego baku",
    "gora": "Paliwo 10 gr taniej, 5 km dalej:"
   },
   "147": {
-   "big": "120 zł za kilogram?",
-   "sub": "sklep czy parapet?",
+   "big": "sklep czy parapet?",
+   "sub": "ile kosztuje kilogram?",
    "gora": "Szczypiorek:"
   },
   "148": {
-   "big": "1,25 zł",
-   "sub": "za prąd",
-   "gora": "Godzina koszenia trawnika:"
+   "big": "33 zł, 100 zł czy 300 zł?",
+   "sub": "ile kosztuje prąd?",
+   "gora": "Cały sezon koszenia trawnika:"
   },
   "149": {
    "big": "od 5,99 zł",
@@ -758,12 +758,12 @@
   },
   "154": {
    "big": "6 zł czy 22 zł?",
-   "sub": "Ile to daje przez rok?",
-   "gora": "Ostrze do golenia:"
+   "sub": "ile to daje przez rok?",
+   "gora": "Dwa ostrza Gillette:"
   },
   "155": {
-   "big": "7,24 zł",
-   "sub": "prąd: 1,35 zł · woda: 5,89 zł",
+   "big": "prąd czy woda?",
+   "sub": "co kosztuje więcej?",
    "gora": "Godzina z myjką ciśnieniową:"
   },
   "156": {
@@ -777,8 +777,8 @@
    "gora": "Bilet miesięczny opłaca się od:"
   },
   "158": {
-   "big": "43 gr",
-   "sub": "przez cały rok: 156 zł",
+   "big": "4 gr, 43 gr czy 4 zł?",
+   "sub": "ile kosztuje prąd?",
    "gora": "Lodówka przez całą dobę:"
   },
   "159": {
@@ -792,9 +792,9 @@
    "gora": "Ulga na internet we dwoje:"
   },
   "161": {
-   "big": "9,39 zł czy 8,99 zł?",
-   "sub": "mała czy duża paczka?",
-   "gora": "Te same chipsy:"
+   "big": "mała czy duża paczka?",
+   "sub": "która kosztuje mniej?",
+   "gora": "Te same chipsy Lay’s:"
   },
   "162": {
    "big": "98,70 zł",
@@ -807,9 +807,9 @@
    "gora": "Ile kosztuje kilogram ryżu?"
   },
   "164": {
-   "big": "ok. 428 zł",
-   "sub": "zostaje przez pół roku",
-   "gora": "Rowerem zamiast autem, 5 km do pracy:"
+   "big": "autem czy rowerem?",
+   "sub": "ile kosztuje paliwo?",
+   "gora": "5 kilometrów do pracy:"
   },
   "165": {
    "big": "ok. 347 zł",
@@ -817,14 +817,14 @@
    "gora": "Bojler grzany nocą:"
   },
   "166": {
-   "big": "od 7,49 zł",
-   "sub": "za 20 kapsułek (znana marka 19,49 zł)",
-   "gora": "Ibuprofen 400 mg: ile kosztuje?"
+   "big": "19 zł czy 7 zł?",
+   "sub": "w którym jest go więcej?",
+   "gora": "Ibuprofen 400 mg, 20 kapsułek:"
   },
   "168": {
-   "big": "342 zł czy 1,28 zł?",
-   "sub": "butelka czy bidon, cały rok",
-   "gora": "Woda na trening:"
+   "big": "butelka czy bidon?",
+   "sub": "3 treningi w tygodniu",
+   "gora": "Woda na trening przez rok:"
   },
   "169": {
    "big": "od 22 zł",
@@ -857,9 +857,9 @@
    "gora": "Ile kosztuje pełny bak?"
   },
   "175": {
-   "big": "5 zł czy 16 gr?",
-   "sub": "worek czy własna zamrażarka?",
-   "gora": "Lód na majówkę:"
+   "big": "kupić czy zrobić?",
+   "sub": "15 zł czy 48 gr",
+   "gora": "Lód na majówkę, 3 kilogramy:"
   },
   "179": {
    "big": "1,72 zł",
@@ -877,24 +877,24 @@
    "gora": "Empik Go Smart: ile płacisz za 30 dni?"
   },
   "187": {
-   "big": "2,72 zł czy 6,05 zł?",
-   "sub": "za 20 gramów białka",
-   "gora": "Białko: baton czy serek?"
+   "big": "baton czy serek?",
+   "sub": "20 gramów białka",
+   "gora": "Białko: skąd taniej?"
   },
   "188": {
-   "big": "20 km",
-   "sub": "Ile zostaje na paliwie?",
-   "gora": "Do pracy: sam czy z kolegą?"
+   "big": "sam czy z kolegą?",
+   "sub": "ile płacisz za paliwo?",
+   "gora": "20 kilometrów do pracy:"
   },
   "189": {
-   "big": "48 zł, 13 zł czy 8 zł?",
-   "sub": "dowóz · mrożona · domowa",
-   "gora": "Pizza w piątek: która najtańsza?"
+   "big": "Żabka czy Da Grasso?",
+   "sub": "margherita, ceny z grudnia",
+   "gora": "Pizza w piątek:"
   },
   "190": {
-   "big": "27 zł czy 24 zł?",
-   "sub": "Gdzie jest więcej czekolady?",
-   "gora": "Bombonierka czy tabliczki?"
+   "big": "pudełko czy tabliczki?",
+   "sub": "gdzie jest jej więcej?",
+   "gora": "Czekolada Wedla na walentynki:"
   }
  }
 }
