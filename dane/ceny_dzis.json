@@ -19646,6 +19646,207 @@
    }
   },
   {
+   "id": "sok-tloczony",
+   "nazwa": "Sok pomarańczowy tłoczony ANDROS 1 l (Frisco.pl)",
+   "krotko": "Sok pomarańczowy tłoczony",
+   "r": "m",
+   "ik": "bottle",
+   "grupa": "Napoje",
+   "j": "zł/l",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "zal": "przy litrze tygodniowo"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     19.59
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "154712"
+   ],
+   "opak": {
+    "ilosc": 1.0,
+    "j": "l",
+    "cena_za": 19.59,
+    "j_za": "zł/l"
+   }
+  },
+  {
+   "id": "jogurt-maly",
+   "nazwa": "Jogurt naturalny KANKA 180 g (Frisco.pl)",
+   "krotko": "Mały jogurt naturalny",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Nabiał i jajka",
+   "j": "zł/szt.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 104,
+    "zal": "przy 2 jogurtach tygodniowo"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     1.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "142615"
+   ],
+   "opak": {
+    "ilosc": 0.18,
+    "j": "kg",
+    "cena_za": 10.5,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "jogurt-duzy",
+   "nazwa": "Jogurt naturalny KANKA 400 g (Frisco.pl)",
+   "krotko": "Duży jogurt naturalny",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Nabiał i jajka",
+   "j": "zł/szt.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "zal": "przy jednym jogurcie tygodniowo"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     2.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "142614"
+   ],
+   "opak": {
+    "ilosc": 0.4,
+    "j": "kg",
+    "cena_za": 7.48,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "mozzarella-tarta",
+   "nazwa": "Ser mozzarella tarty APETINA 200 g (Frisco.pl)",
+   "krotko": "Tarta mozzarella",
+   "r": "z",
+   "ik": "shopping-cart",
+   "grupa": "Nabiał i jajka",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "za": "opakowanie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     9.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "142383"
+   ],
+   "opak": {
+    "ilosc": 0.2,
+    "j": "kg",
+    "cena_za": 49.95,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "parmezan-tarty",
+   "nazwa": "Parmezan tarty PARMAREGGIO 60 g (Frisco.pl)",
+   "krotko": "Parmezan tarty",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Nabiał i jajka",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "za": "opakowanie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     9.69
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "43693"
+   ],
+   "opak": {
+    "ilosc": 0.06,
+    "j": "kg",
+    "cena_za": 161.5,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "parmezan-kawalek",
+   "nazwa": "Parmezan w kawałku VIRGILIO 150 g (Frisco.pl)",
+   "krotko": "Parmezan w kawałku",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Nabiał i jajka",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "za": "kawałek"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     24.19
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "136083"
+   ],
+   "opak": {
+    "ilosc": 0.15,
+    "j": "kg",
+    "cena_za": 161.27,
+    "j_za": "zł/kg"
+   }
+  },
+  {
    "id": "czekolada-milka",
    "nazwa": "Czekolada mleczna Alpine Milk MILKA 90 g (Frisco.pl)",
    "krotko": "Czekolada Milka",
