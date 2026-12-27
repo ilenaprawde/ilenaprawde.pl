@@ -297,9 +297,9 @@
    "gora": "Nowa lodówka tylko dla oszczędności prądu:"
   },
   "60": {
-   "big": "+1533 zł",
-   "sub": "rocznie więcej niż z kawy mielonej",
-   "gora": "2 kawy dziennie z kapsułek:"
+   "big": "kapsułka czy mielona?",
+   "sub": "ile naprawdę kosztuje?",
+   "gora": "Jedna filiżanka kawy:"
   },
   "61": {
    "big": "hotel czy narty?",
@@ -595,6 +595,11 @@
    "big": "349,90 zł",
    "sub": "Standard, rok z góry · gdzie haczyk?",
    "gora": "Stała cena Disney+ do 2029?"
+  },
+  "122": {
+   "big": "+5,63 zł",
+   "sub": "Mrożone brokuły",
+   "stamp": "4 zmiany cen"
   },
   "123": {
    "big": "36 zł",
