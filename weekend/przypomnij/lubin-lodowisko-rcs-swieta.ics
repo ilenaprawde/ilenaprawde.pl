@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lubin-lodowisko-rcs-swieta@ilenaprawde.pl
-DTSTAMP:20261226T050000Z
-DTSTART;TZID=Europe/Warsaw:20261226T110000
-DTEND;TZID=Europe/Warsaw:20261226T203000
+DTSTAMP:20261227T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T203000
 SUMMARY:Lodowisko w Lubinie w święta – 20 zł
 LOCATION:Lubin
 DESCRIPTION:20 zł za osobę. Tor łyżwiarski pod gołym niebem. Uczniow

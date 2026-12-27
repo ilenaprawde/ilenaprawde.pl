@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-schindler-bilet-rodzinny@ilenaprawde.pl
-DTSTAMP:20261226T050000Z
-DTSTART;TZID=Europe/Warsaw:20261226T100000
-DTEND;TZID=Europe/Warsaw:20261226T180000
+DTSTAMP:20261227T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T090000
+DTEND;TZID=Europe/Warsaw:20261227T200000
 SUMMARY:Fabryka Schindlera z biletem rodzinnym
 LOCATION:Kraków
 DESCRIPTION:120 zł rodzina 2+2 zamiast 210 zł. Wystawa o Krakowie w cza

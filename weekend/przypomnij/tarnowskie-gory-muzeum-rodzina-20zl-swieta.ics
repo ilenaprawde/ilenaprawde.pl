@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:tarnowskie-gory-muzeum-rodzina-20zl-swieta@ilenaprawde.pl
-DTSTAMP:20261226T050000Z
-DTSTART;TZID=Europe/Warsaw:20261226T100000
-DTEND;TZID=Europe/Warsaw:20261226T150000
+DTSTAMP:20261227T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T120000
+DTEND;TZID=Europe/Warsaw:20261227T170000
 SUMMARY:Muzeum w Tarnowskich Górach – 15 zł\, rodzina 20 zł
 LOCATION:Tarnowskie Góry
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 20 zł. Wystawy o historii m

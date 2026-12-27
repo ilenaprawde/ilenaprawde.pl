@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:szczecin-muzeum-historia-sobota-darmo-swieta@ilenaprawde.pl
-DTSTAMP:20261226T050000Z
-DTSTART;TZID=Europe/Warsaw:20261226T100000
-DTEND;TZID=Europe/Warsaw:20261226T160000
+DTSTAMP:20261227T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T180000
 SUMMARY:Muzeum Historii Szczecina – w sobotę za darmo
 LOCATION:Szczecin
 DESCRIPTION:0 zł wstęp wolny. Muzeum o dziejach miasta przy ul. Księci

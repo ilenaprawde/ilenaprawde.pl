@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-krzysztofory-wystawa-stala-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20261226T050000Z
-DTSTART;TZID=Europe/Warsaw:20261226T100000
-DTEND;TZID=Europe/Warsaw:20261226T180000
+DTSTAMP:20261227T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T100000
+DTEND;TZID=Europe/Warsaw:20261227T180000
 SUMMARY:Pałac Krzysztofory: historia Krakowa – rodzina 68 zł
 LOCATION:Kraków
 DESCRIPTION:68 zł rodzina 2+2 zamiast 126 zł. Wystawa o historii miasta

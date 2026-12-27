@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:poznan-baseny-posir-16-zl-swieta@ilenaprawde.pl
-DTSTAMP:20261226T050000Z
-DTSTART;TZID=Europe/Warsaw:20261226T140000
-DTEND;TZID=Europe/Warsaw:20261226T220000
+DTSTAMP:20261227T050000Z
+DTSTART;TZID=Europe/Warsaw:20261227T060000
+DTEND;TZID=Europe/Warsaw:20261227T160000
 SUMMARY:Baseny POSiR w Poznaniu – świąteczna cena 16 zł
 LOCATION:Poznań
 DESCRIPTION:16 zł za osobę. Pięć miejskich basenów w jednej niskiej 
