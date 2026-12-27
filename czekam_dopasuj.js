@@ -5,7 +5,7 @@
 // Karta w indeksie (indeks = {k: karty, m: miasta, n: znane nazwy, us: usługi ogólnopolskie}): {i: id, t: tytuł, o: organizator, m: miasto ('' = cała Polska), k: kategoria, p: cena, d: do kiedy (RRRR-MM-DD albo ''), u: adres, w: województwo ('' = cała Polska), z: 1 = tylko do szukania, r: 'n' = zwykła niska cena}
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.ILE_DOPASUJ = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var MAX = 40;
+  var MAX = 40, NARAZ = 5;   // długość jednej nazwy, ile nazw w jednym zapisie (N438)
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[’'`]/g, '').replace(/[^a-z0-9+]+/g, ' ').trim(); }
   function slowa(s) { return norm(s).split(' ').filter(Boolean); }
   var STOP = /^(i|a|w|we|z|ze|na|do|od|dla|po|o|u|za|przy|kolo|k|sie|to|the|lub|albo|czekam|chce|szukam|poprosze|jakas|jakis|jakies)$/;
@@ -21,6 +21,10 @@
   var IMIONA = /^(adam|agnieszk|aleksand|andrzej|ann[ay]|bartosz|beat|dariusz|dorot|ew[ay]|grzegorz|halin|iren|jan|janusz|jerzy|joann|jozef|juli|kamil|karolin|katarzyn|krystyn|krzysztof|lukasz|maciej|magdalen|malgorzat|marcin|marek|mari[an]|mariusz|marta|mateusz|michal|monik|natali|pawel|patryk|piotr|rafal|robert|ryszard|stanislaw|sylwi|szymon|tadeusz|tomasz|urszul|wojciech|zofi)/;
   var WULG = /(kurw|chuj|pierdol|jeban|jebac|pizd|skurw|dziwk|kutas|spierdal|wypierdal|zajeb|pojeb)/;
 
+  // N438: „Netflix, Julinek” = dwie nazwy (przecinek, średnik, nowa linia; nigdy „i” ani „oraz” – to bywa część nazwy; „1,5” zostaje razem) → lista bez powtórek
+  function rozdziel(t) {
+    var jest = {}; return String(t || '').replace(/(\d),(?=\d)/g, '$1\u0001').split(/[,;\n\r]+/).map(function (x) { return x.replace(/\u0001/g, ',').replace(/\s+/g, ' ').trim(); }).filter(function (x) { var n = norm(x) || x; if (!x || jest['_' + n]) return false; jest['_' + n] = 1; return true; });
+  }
   // to samo słowo mimo odmiany: wspólny początek, różnica długości ≤ 2; krótkie słowa (≤ 3) dokładnie, 4 litery: cały początek
   function toSamo(a, b) {
     if (a === b) return true;
@@ -77,6 +81,7 @@
   // OSTROŻNE dopasowanie do wysyłki: wszystkie nazwy z hasła są w tytule, organizatorze albo mieście; miasto dokładnie to; rodzaj miejsca się nie kłóci
   // k.z = tylko do szukania, k.r === 'n' = zwykła niska cena (nie promocja) → nigdy; hasło = usługa ogólnopolska („Play”) → tylko oferty ogólnopolskie (nie „Inca Play” w Łodzi)
   function pasuje(h, k, K) {
+    var C = rozdziel(h); if (C.length > 1) return C.some(function (x) { return pasuje(x, k, K); });   // zapis sprzed N438 „Netflix, Julinek” w jednym polu
     if (k.z || k.r === 'n' || sprawdz(h, K)) return false;
     var a = analiza(h, K); przygotuj(k);
     if (k.m && k.w && K && (K.us || []).some(function (x) { return norm(x) === norm(h); })) return false;
@@ -130,5 +135,5 @@
     var z = (nazwy || []).filter(function (x) { return norm(x) === n; })[0];
     return z && z.length <= MAX ? z : t === t.toLowerCase() ? t.charAt(0).toUpperCase() + t.slice(1) : t;
   }
-  return { MAX: MAX, norm: norm, slowa: slowa, toSamo: toSamo, analiza: analiza, sprawdz: sprawdz, pasuje: pasuje, szukaj: szukaj, podpowiedzi: podpowiedzi, popraw: popraw, ladnie: ladnie, grupa: grupa };
+  return { MAX: MAX, NARAZ: NARAZ, rozdziel: rozdziel, norm: norm, slowa: slowa, toSamo: toSamo, analiza: analiza, sprawdz: sprawdz, pasuje: pasuje, szukaj: szukaj, podpowiedzi: podpowiedzi, popraw: popraw, ladnie: ladnie, grupa: grupa };
 });
