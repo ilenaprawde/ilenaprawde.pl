@@ -1550,7 +1550,8 @@ ${SPW.skrypty(V)}
       zapisz(cel('powiadom/index.html'), strP('Powiadomienia o okazjach | Ile Naprawdę', 'Potwierdzenie albo usunięcie powiadomienia o okazji.', SPW.strona(PW_H), false));   // z linku w mailu; noindex, bez licznika i statystyk (w adresie jednorazowy kod)
       PROBY.push(['proba/powiadom/index.html', strP('Powiadom mnie o okazji | Ile Naprawdę', 'Próba: na co czekasz i powiadomienie, gdy pojawi się promocja.', `<section class="card rk-glowa">${okruszki([['Okazje', '/okazje/'], ['Powiadom mnie']], BAZA)}<p class="uk-znak ol-znak">Próba: nic nie wysyła i nic nie zapisuje</p><h1>Dobre okazje <mark>teraz</mark></h1></section>
 ${SPW.blok({ szukaj: true, email: true, telegram: true, bot: 'przyklad_bot' }, PW_H, PW_V, { proba: true })}
-<section class="card" id="ck-podglad" hidden></section>`, true)]);
+<section class="card" id="ck-podglad" hidden></section>
+<section class="card"><details><summary>Tak będzie w polityce prywatności</summary>${SPW.prywatnosc({ email: true, telegram: true })}</details></section>`, true)]);   // N437: ten sam tekst, który wejdzie do /prywatnosc/
     }
     zapO(cssO((prOk ? glowaProby : glowa)(head({ title: tytul, desc: opis, canonical: ORIGIN + '/okazje/', ld: ldOkr([['Okazje', '/okazje/']], ORIGIN + '/okazje/', bezSuf(tytul), opis) }))) + `
 <body class="dz-abonamenty rkpage okpage" data-baza="${BAZA}">

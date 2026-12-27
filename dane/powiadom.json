@@ -1,5 +1,5 @@
 {
- "_info": "N435: przełączniki „Na co czekasz?” na /okazje/. wyszukiwarka = pole szukania okazji; email / telegram = przyciski „Powiadom mnie” (osobno – można ruszyć z tym, co gotowe). false = przycisku nie ma, a Worker nie przyjmuje zapisów i nic nie wysyła. bot = nazwa bota Telegram dla widzów bez @ (NIE bot automatów); pusta = kanał Telegram wyłączony. Włączenie dopiero po sekretach (BREVO_API_KEY, WIDZ_BOT_TOKEN) i zgodzie Pawła. Opis: fabryka docs/OPERACJE.md → „Powiadom mnie o okazji”.",
+ "_info": "N435: przełączniki „Na co czekasz?” na /okazje/. wyszukiwarka = pole szukania okazji; email / telegram = przyciski „Powiadom mnie” (osobno – można ruszyć z tym, co gotowe). false = przycisku nie ma, a Worker nie przyjmuje zapisów i nic nie wysyła. bot = nazwa bota Telegram dla widzów bez @ (NIE bot automatów); pusta = kanał Telegram wyłączony. Włączenie dopiero po sekretach (RESEND_API_KEY i RESEND_WEBHOOK_SECRET; WIDZ_BOT_TOKEN) i zgodzie Pawła. Opis: fabryka docs/OPERACJE.md → „Powiadom mnie o okazji”.",
  "wyszukiwarka": true,
  "email": false,
  "telegram": false,

@@ -83,18 +83,21 @@
     if (h0) { try { q.value = decodeURIComponent(h0[1]).slice(0, 60); } catch (e) { /* zły adres – puste pole */ } S.scrollIntoView(); if (q.value) szukaj(); }
   }
 
-  // ---------- /powiadom/: ?t= potwierdzenie (dopiero po kliknięciu przycisku), ?u= usunięcie (od razu – obiecujemy jedno kliknięcie) ----------
+  // ---------- /powiadom/: ?t= potwierdzenie (dopiero po kliknięciu przycisku), ?u= usunięcie: od razu po otwarciu (obiecujemy jedno kliknięcie), a przez pierwsze 10 minut od wysłania maila – przyciskiem, bo wtedy linki otwierają filtry poczty (N437; ?w= chwila wysłania) ----------
   function potwierdzenie() {
     var P = $('ck-po'); if (!P) return;
-    var m = /[?&]([tu])=([A-Za-z0-9_-]{16,64})/.exec(location.search), H = $('ck-ph'), O = $('ck-pp'), W = P.dataset.w;
+    var m = /[?&]([tu])=([A-Za-z0-9_-]{16,64})/.exec(location.search), wys = /[?&]w=([a-z0-9]{5,8})(?:&|$)/.exec(location.search), H = $('ck-ph'), O = $('ck-pp'), W = P.dataset.w;
     if (!m) return;
     try { history.replaceState(null, '', location.pathname); } catch (e) { /* kod zostaje w pasku – trudno */ }
     function pokaz(h, o) { H.textContent = h; O.textContent = o; }
     var WYG = ['Ten link już nie działa', 'Bez kliknięcia kasujemy zapis po 24 godzinach. Wejdź w Okazje i wpisz nazwę jeszcze raz.'];
     if (m[1] === 'u') {
-      pokaz('Usuwam…', '');
-      if (navigator.webdriver && !window.ILE_TEST) { pokaz('Powiadomienia o okazjach', ''); return; }   // automat otwierający linki z poczty nie wypisuje człowieka
-      wyslij(W, 'usun', { t: m[2] }).then(function (o) { if (!o.ok) throw 0; pokaz('Usunięte', o.h ? 'Nie napiszemy już o „' + o.h + '”. Twój zapis jest skasowany.' : 'Ten zapis jest już skasowany.'); }).catch(function () { pokaz('Nie udało się usunąć', 'Otwórz link jeszcze raz albo odpisz na nasz mail.'); });
+      var kiedy = wys ? parseInt(wys[1], 36) * 1000 : 0, stary = kiedy && Date.now() - kiedy > 6e5;
+      if (navigator.webdriver && !window.ILE_TEST) return;   // automat nie wypisuje człowieka
+      var usun = function () { $('ck-pb').hidden = true; pokaz('Usuwam…', ''); wyslij(W, 'usun', { t: m[2] }).then(function (o) { if (!o.ok) throw 0; pokaz('Usunięte', o.h ? 'Nie napiszemy już o „' + o.h + '”. Twój zapis jest skasowany.' : 'Ten zapis jest już skasowany.'); }).catch(function () { pokaz('Nie udało się usunąć', 'Otwórz link jeszcze raz albo odpisz na nasz mail.'); }); };
+      if (stary) return usun();
+      pokaz('Nie pisać już do Ciebie?', 'Kliknij, a od razu skasujemy ten zapis.');
+      $('ck-ok').textContent = 'Usuń powiadomienie'; $('ck-pb').hidden = false; $('ck-ok').addEventListener('click', usun);
       return;
     }
     pokaz('Chwileczkę…', '');
