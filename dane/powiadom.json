@@ -3,6 +3,6 @@
  "wyszukiwarka": true,
  "email": true,
  "od": "2026-12-27",
- "telegram": false,
- "bot": ""
+ "telegram": true,
+ "bot": "ilenaprawde_okazje_bot"
 }

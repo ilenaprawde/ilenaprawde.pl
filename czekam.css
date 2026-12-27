@@ -23,3 +23,4 @@
 .ck{scroll-margin-top:104px}.okpage .ck+.ok-sort{margin:0 0 4px;padding:0 4px}#ck-podglad{scroll-margin-top:104px}
 .ck-if{width:100%;border:1px solid #ddd5c4;border-radius:12px;background:#f3efe6;min-height:200px}
 .ck-dy{white-space:pre-line;max-width:320px;margin:10px 0;padding:12px 14px;border-radius:14px;background:#e6f1fb;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.ck-po h1{text-align:left}@media (min-width:760px){.ck-po{width:100%;max-width:640px;margin-left:auto;margin-right:auto;box-sizing:border-box}}
