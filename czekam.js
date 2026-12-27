@@ -61,7 +61,7 @@
       e.preventDefault(); var a = $('ck-e').value.trim(), b = $('ck-b2');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)) { msg.textContent = 'Wpisz poprawny adres e-mail.'; $('ck-e').focus(); return; }
       b.disabled = true; msg.textContent = 'Wysyłam…';
-      (proba ? Promise.resolve({ ok: true, tekst: 'Sprawdź pocztę i kliknij „Potwierdź”. Link działa 24 godziny.' }) : wyslij(S.dataset.w, 'zapis', { e: a, h: haslo, www: $('ck-www').value, ms: Date.now() - t0 }))
+      (proba ? Promise.resolve({ ok: true, tekst: 'Sprawdź pocztę i kliknij „Potwierdź”. Nie ma maila? Zajrzyj do zakładki Oferty i do spamu. Link działa 24 godziny.' }) : wyslij(S.dataset.w, 'zapis', { e: a, h: haslo, www: $('ck-www').value, ms: Date.now() - t0 }))
         .then(function (o) { b.disabled = false; if (o.ok) { gotowe(o.tekst); if (proba) podglad('mail'); } else msg.textContent = o.tekst || BLAD; }, function () { b.disabled = false; msg.textContent = BLAD; });
     });
     if (tg) tg.addEventListener('click', function (e) { S.dispatchEvent(new CustomEvent('czekam', { bubbles: true, detail: 'zapis' })); if (proba) { e.preventDefault(); podglad('tg'); } });

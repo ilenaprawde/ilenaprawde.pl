@@ -15,7 +15,9 @@
 
   var RAMA = 'margin:0;padding:24px 12px;background:#f3efe6;font-family:Arial,Helvetica,sans-serif;color:#1d1d1b', KARTA = 'max-width:480px;margin:0 auto;background:#fffdf7;border-radius:14px;padding:24px 22px',
     P = 'margin:0 0 16px;font-size:16px;line-height:1.5', GUZ = 'display:inline-block;background:#111;color:#fff;text-decoration:none;font-size:17px;font-weight:bold;padding:14px 22px;border-radius:10px', MALE = 'margin:18px 0 0;font-size:13px;line-height:1.5;color:#5c574c';
-  function rama(tresc) { return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="' + RAMA + '"><div style="' + KARTA + '"><p style="margin:0 0 18px;font-size:15px;font-weight:bold">Ile Naprawdę</p>' + tresc + '</div></body></html>'; }
+  // logo w mailu: stały plik z naszej strony, ten sam adres dla wszystkich (bez znacznika osoby – nie śledzimy otwarć)
+  var LOGO = STRONA + '/img/app/ikona-192.png';
+  function rama(tresc) { return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="' + RAMA + '"><div style="' + KARTA + '"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px"><tr><td style="padding:0 12px 0 0"><img src="' + LOGO + '" width="56" height="56" alt="" style="display:block;border:0;border-radius:12px"></td><td style="font-size:18px;font-weight:bold;color:#1d1d1b;line-height:1.3">Ile Naprawdę</td></tr></table>' + tresc + '</div></body></html>'; }
   function mailPotwierdz(h, adres) {
     return { temat: 'Potwierdź: ' + h, html: rama('<h1 style="margin:0 0 14px;font-size:22px;line-height:1.3">Powiadomić Cię o promocji „' + esc(h) + '”?</h1><p style="' + P + '">Kliknij i potwierdź. Napiszemy tylko wtedy, gdy pojawi się promocja.</p><p style="margin:0 0 16px"><a href="' + esc(adres) + '" style="' + GUZ + '">Potwierdź</a></p>'
       + '<p style="' + MALE + '">Link działa 24 godziny. Bez kliknięcia sami skasujemy Twój adres. To nie Ty? Nic nie rób.</p>'),
