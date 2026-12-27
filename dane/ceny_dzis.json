@@ -19212,6 +19212,440 @@
    }
   },
   {
+   "id": "owsianka-saszetka",
+   "nazwa": "Owsianka malinowa instant NESVITA 45 g (Frisco.pl)",
+   "krotko": "Owsianka w saszetce",
+   "r": "z",
+   "ik": "tools-kitchen-2",
+   "grupa": "Produkty sypkie i konserwy",
+   "j": "zł/szt.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "zal": "przy jednej saszetce tygodniowo"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     3.59
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "14898"
+   ],
+   "opak": {
+    "ilosc": 0.045,
+    "j": "kg",
+    "cena_za": 79.78,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "owsianka-tania",
+   "nazwa": "Owsianka z truskawkami instant KUPIEC 50 g (Frisco.pl)",
+   "krotko": "Owsianka z truskawkami",
+   "r": "z",
+   "ik": "tools-kitchen-2",
+   "grupa": "Produkty sypkie i konserwy",
+   "j": "zł/szt.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "zal": "przy jednej saszetce tygodniowo"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     2.35
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "16083"
+   ],
+   "opak": {
+    "ilosc": 0.05,
+    "j": "kg",
+    "cena_za": 47.0,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "platki-gorskie",
+   "nazwa": "Płatki owsiane górskie MELVIT 500 g (Frisco.pl)",
+   "krotko": "Płatki górskie",
+   "r": "mn",
+   "ik": "tools-kitchen-2",
+   "grupa": "Produkty sypkie i konserwy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 26,
+    "zal": "przy jednej paczce na dwa tygodnie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     4.49
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "134932"
+   ],
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 8.98,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "mus-tubka",
+   "nazwa": "Mus jabłkowo-bananowy w tubce KUBUŚ 100 g (Frisco.pl)",
+   "krotko": "Mus w tubce",
+   "r": "m",
+   "ik": "salad",
+   "grupa": "Dla dziecka",
+   "j": "zł/szt.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 104,
+    "zal": "przy 2 tubkach tygodniowo"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     3.09
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "38899"
+   ],
+   "opak": {
+    "ilosc": 0.1,
+    "j": "kg",
+    "cena_za": 30.9,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "jablka-ligol",
+   "nazwa": "Jabłka Ligol FRISCO FRESH, ok. 800 g (Frisco.pl)",
+   "krotko": "Jabłka Ligol",
+   "r": "mn",
+   "ik": "salad",
+   "grupa": "Owoce",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "x": 52,
+    "zal": "przy jednym opakowaniu tygodniowo"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     3.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "16258"
+   ],
+   "opak": {
+    "ilosc": 0.8,
+    "j": "kg",
+    "cena_za": 4.99,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "marchew-slupki",
+   "nazwa": "Marchew obrana, słupki FRISCO FRESH 500 g (Frisco.pl)",
+   "krotko": "Marchew w słupkach",
+   "r": "z",
+   "ik": "salad",
+   "grupa": "Warzywa",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "za": "opakowanie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     8.69
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "105465"
+   ],
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 17.38,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "ziemniaki-obrane",
+   "nazwa": "Ziemniaki obrane FRISCO FRESH 1 kg (Frisco.pl)",
+   "krotko": "Ziemniaki obrane",
+   "r": "mn",
+   "ik": "salad",
+   "grupa": "Warzywa",
+   "j": "zł/kg",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "za": "kilogram"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     8.69
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "157137"
+   ],
+   "opak": {
+    "ilosc": 1.0,
+    "j": "kg",
+    "cena_za": 8.69,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "popcorn-mikrofala",
+   "nazwa": "Popcorn solony do mikrofali BAKALLAND 90 g (Frisco.pl)",
+   "krotko": "Popcorn do mikrofali",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Słodycze i bakalie",
+   "j": "zł/szt.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "za": "torebkę"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     3.19
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "10434"
+   ],
+   "opak": {
+    "ilosc": 0.09,
+    "j": "kg",
+    "cena_za": 35.44,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "popcorn-mikrofala-tani",
+   "nazwa": "Popcorn z solą do mikrofali BESKIDZKIE 90 g (Frisco.pl)",
+   "krotko": "Popcorn z solą",
+   "r": "m",
+   "ik": "shopping-cart",
+   "grupa": "Słodycze i bakalie",
+   "j": "zł/szt.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "za": "torebkę"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     1.99
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "104817"
+   ],
+   "opak": {
+    "ilosc": 0.09,
+    "j": "kg",
+    "cena_za": 22.11,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "popcorn-ziarno",
+   "nazwa": "Popcorn, ziarno do prażenia HEBAR 500 g (Frisco.pl)",
+   "krotko": "Ziarno na popcorn",
+   "r": "n",
+   "ik": "shopping-cart",
+   "grupa": "Produkty sypkie i konserwy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "za": "paczkę"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     9.29
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "123301"
+   ],
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 18.58,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "cukier-puder-tuba",
+   "nazwa": "Cukier puder w tubie DIAMANT 250 g (Frisco.pl)",
+   "krotko": "Cukier puder w tubie",
+   "r": "m",
+   "ik": "tools-kitchen-2",
+   "grupa": "Produkty sypkie i konserwy",
+   "j": "zł/szt.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "za": "opakowanie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     6.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "104489"
+   ],
+   "opak": {
+    "ilosc": 0.25,
+    "j": "kg",
+    "cena_za": 27.56,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "cukier-puder",
+   "nazwa": "Cukier puder DIAMANT 500 g (Frisco.pl)",
+   "krotko": "Cukier puder",
+   "r": "m",
+   "ik": "tools-kitchen-2",
+   "grupa": "Produkty sypkie i konserwy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "za": "torebkę"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     2.39
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "132664"
+   ],
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 4.78,
+    "j_za": "zł/kg"
+   }
+  },
+  {
+   "id": "cukier-kostka",
+   "nazwa": "Cukier biały w kostkach DIAMANT 500 g (Frisco.pl)",
+   "krotko": "Cukier w kostkach",
+   "r": "m",
+   "ik": "tools-kitchen-2",
+   "grupa": "Produkty sypkie i konserwy",
+   "j": "zł/opak.",
+   "zrodlo": "frisco.pl",
+   "skutek": {
+    "za": "opakowanie"
+   },
+   "co": "codziennie",
+   "url": "https://www.frisco.pl",
+   "odczyty": [
+    [
+     "2026-12-27",
+     8.89
+    ]
+   ],
+   "ostatnia_proba": "2026-12-27",
+   "ostatni_ok": "2026-12-27",
+   "bledy": 0,
+   "fr": [
+    "117181"
+   ],
+   "opak": {
+    "ilosc": 0.5,
+    "j": "kg",
+    "cena_za": 17.78,
+    "j_za": "zł/kg"
+   }
+  },
+  {
    "id": "czekolada-milka",
    "nazwa": "Czekolada mleczna Alpine Milk MILKA 90 g (Frisco.pl)",
    "krotko": "Czekolada Milka",
