@@ -94,7 +94,7 @@ Object.assign(UKLAD, {
   'sto-km': { pal: true, ik: { ...PALIWA.ik, km: 'car' }, u: { ...PALIWA.u, km: 'km' }, n: { ...PALIWA.n, km: ['Ile jeździsz rocznie', 'w kilometrach'] } },
   lpg: { ik: { km: 'car', sb: 'gas-station', pb: 'cash', sg: 'flame', pg: 'cash', c: 'receipt', dk: 'shield-check' }, u: { km: 'km', sb: 'l', pb: 'zł', sg: 'l', pg: 'zł' },
     n: { km: ['Ile jeździsz rocznie', 'w kilometrach'], sb: ['Spalanie benzyny', 'litrów na 100 km'], sg: ['Spalanie LPG', 'litrów na 100 km'], pb: ['Benzyna 95 – cena litra', 'średnia w Polsce'], pg: ['LPG – cena litra', 'średnia w Polsce'] } },
-  'auto-czy-bilet': { ik: { km: 'car', ...PALIWA.ik, pk: 'map-pin', bil: 'bus' }, u: { km: 'km', ...PALIWA.u }, n: { ...PALIWA.n, km: ['Ile jeździsz autem w miesiącu', 'w kilometrach'] } },
+  'auto-czy-bilet': { ik: { km: 'car', ...PALIWA.ik, pkr: 'map-pin', ph: 'cash', pg: 'clock', pd: 'calendar', pk: 'receipt', bil: 'bus', os: 'users' }, u: { km: 'km', pg: 'godz.', pd: 'dni', ...PALIWA.u }, n: { ...PALIWA.n, os: ['Ile osób jedzie razem', 'każda kupuje własny bilet'], km: ['Ile jeździsz autem w miesiącu', 'w kilometrach'] } },
   'bilet-okresowy': { ik: { a: 'ticket', b: 'bus' } },
   'kara-oc': { ik: { p: 'car', d: 'calendar' } },
   // pensja, podatki, świadczenia

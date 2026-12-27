@@ -35,6 +35,7 @@
   }
   // wszystkie pola albo nic: jedno złe = nie zgadujemy, zostaje przykład. baza = liczby widoku filmu / przykładu, na które nakładamy
   function zestaw(I, c, v, baza) {
+    if (c.stare) v = c.stare(v || {});   // N428: stary link bez nowego pola (np. parking) – patrz dane.js → stare
     var o = {}, k = Object.keys(v || {}); if (k.length > 40) return null;
     for (var i = 0; i < k.length; i++) { var w = sprawdz(c, k[i], v[k[i]]); if (w == null) return null; o[k[i]] = w; }
     return daWynik(I, c, Object.assign({}, baza, o)) ? o : null;
@@ -62,7 +63,7 @@
   function zapiszW(j) { try { if (Object.keys(j).length) G.localStorage.setItem(KL, JSON.stringify(j)); else G.localStorage.removeItem(KL); return true; } catch (e) { return false; } }
   function odczyt(c) {
     var o = wszystko()[c.id]; if (!o || typeof o !== 'object' || !o.v || typeof o.v !== 'object') return null;
-    return { v: o.v, d: /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', f: /^\d{1,3}$/.test(o.f) ? String(o.f) : '', e: typeof o.e === 'string' ? o.e.slice(0, 60) : '', l: c.lista ? lista(o.l) : null };
+    return { v: c.stare ? c.stare(o.v) : o.v, d: /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', f: /^\d{1,3}$/.test(o.f) ? String(o.f) : '', e: typeof o.e === 'string' ? o.e.slice(0, 60) : '', l: c.lista ? lista(o.l) : null };
   }
   function zapisz(id, o) {
     var j = wszystko(); delete j[id]; var k = Object.keys(j); while (k.length >= MAX) delete j[k.shift()];

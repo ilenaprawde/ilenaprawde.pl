@@ -92,7 +92,7 @@ const SEO = {
   sd: x => [`LPG zamiast benzyny przy ${pl(x.v.km)} km rocznie: ${x.w('LPG rocznie')} zamiast ${x.w('Benzyna rocznie')} za paliwo.`, `Instalacja za ${zl(x.v.c)} zwraca się po ${x.w('Zwrot instalacji')}`, 'Wpisz swoje spalanie i ceny.'] },
  opony: { st: 'Opony całoroczne czy zimowe: co taniej?',
   sd: x => { const c = x.wiersz(/^Całoroczne \(/); return [`Opony przez ${(/\((.*)\)/.exec(c[0]) || [, ''])[1]} przy ${pl(x.v.km)} km rocznie: całoroczne ${c[1]}, dwa komplety (zimowe i letnie) z wymianami ${x.w(/^Dwa komplety razem/)}.`, 'Liczymy tylko koszty.']; } },
- 'auto-czy-bilet': { sd: x => [`Auto w mieście (${pl(x.v.km)} km miesięcznie, paliwo i parkowanie): ${x.w('Auto miesięcznie')}. Bilet miesięczny: ${x.w('Bilet miesięcznie')}.`, `Różnica: ${zl(x.r.sv)} rocznie.`, 'Wpisz swoje koszty.'] },
+ 'auto-czy-bilet': { sd: x => [`Paliwo na ${pl(x.v.km)} km miesięcznie: ${x.w('Auto miesięcznie')}, bilet miesięczny: ${x.w('Bilet miesięcznie')}.`, `Różnica: ${zl(x.r.sv)} rocznie.`, 'Płacisz za parking? Dolicz go i sprawdź swój dojazd.'] },
  podroz: { st: 'Auto czy pociąg: co taniej w podróży?',
   sd: x => [`Podróż ${pl(x.v.km)} km${x.v.tz ? ' tam i z powrotem' : ''} dla ${pl(x.v.dd + x.v.dz)} osób: auto ${x.w('Auto: paliwo i opłaty')}, pociąg od ${x.w(/^Pociąg wolniejszy/)}, autobus ${x.w(/^Autobus/)}.`, 'Wpisz ceny swoich biletów.'] },
  // ---------- Zakupy, paczki, apteka ----------

@@ -20,7 +20,7 @@ const WARIANTY = {   // 2–4 warianty dobrane do kalkulatora (nadpisują pola; 
   dojazd: [['2 przejazdy dziennie', { k: '2' }], ['4 przejazdy dziennie (przykład)', {}], ['6 przejazdów dziennie', { k: '6' }]],
   'sto-km': [['10 000 km rocznie', { km: '10000' }], ['15 000 km (przykład)', {}], ['30 000 km rocznie', { km: '30000' }]],
   lpg: [['10 000 km rocznie', { km: '10000' }], ['15 000 km (przykład)', {}], ['30 000 km rocznie', { km: '30000' }]],
-  'auto-czy-bilet': [['300 km w miesiącu', { km: '300' }], ['500 km (przykład)', {}], ['1 000 km w miesiącu', { km: '1000' }]],
+  'auto-czy-bilet': [['300 km w miesiącu', { km: '300' }], ['500 km (przykład)', {}], ['500 km i parking 2 godziny dziennie', { pkr: '2' }], ['500 km, dwie osoby w aucie', { os: '2' }]],
   podroz: [['1 dorosły', { dd: '1', dz: '0' }], ['2 dorosłych + 2 dzieci (przykład)', {}], ['4 dorosłych', { dd: '4', dz: '0' }]],
   'allegro-smart': [['6 paczek w roku', { n: '6' }], ['12 paczek (przykład)', {}], ['24 paczki w roku', { n: '24' }]],
   pizza: [['1 raz w miesiącu', { n: '1' }], ['2 razy w miesiącu', { n: '2' }], ['4 razy w miesiącu', { n: '4' }]],

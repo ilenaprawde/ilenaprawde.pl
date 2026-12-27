@@ -37,7 +37,11 @@ const D = {
     { gdy: 'pal=2', t: `Diesle palą na drodze średnio o 18,1% więcej niż w katalogu (Komisja Europejska, auta z 2021 r.). Wtedy dojazd kosztuje ${k.z({ pal: '2', spd: k.wiecej('spd', 1.181) })} rocznie.` }, ZIMA, LPG_START, 'Liczymy samo paliwo, bez napraw, opon i ubezpieczenia.'],
   'sto-km': k => [{ gdy: 'pal=1', t: `Auta benzynowe palą na drodze średnio o 23,7% więcej niż w katalogu (Komisja Europejska, auta z 2021 r.). Wtedy 100 km kosztuje ${k.w(/^Na 100 km/, { sp: k.wiecej('sp', 1.237) })}.` },
     { gdy: 'pal=2', t: `Diesle palą na drodze średnio o 18,1% więcej niż w katalogu (Komisja Europejska, auta z 2021 r.). Wtedy 100 km kosztuje ${k.w(/^Na 100 km/, { pal: '2', spd: k.wiecej('spd', 1.181) })}.` }, ZIMA, LPG_START, 'Liczymy samo paliwo, bez napraw, opon i ubezpieczenia.'],
-  'auto-czy-bilet': k => [`Najwięcej zmienia parkowanie. Parkujesz za darmo? Auto wyjdzie drożej o ${k.z({ pk: '0' })} rocznie.`, 'Auto liczymy bez napraw, opon i ubezpieczenia – z nimi różnica rośnie.'],
+  'auto-czy-bilet': k => [`Płacisz za parking? W Warszawie 2 godziny dziennie w płatnej strefie to ${k.zl(k.num1('pk'))} miesięcznie. Autem wydasz wtedy ${k.z({ pkr: '2' })} więcej rocznie niż z biletem.`,
+    k.W0({ os: '2' }) < 0 ? `Jeździcie we dwoje? Dwa bilety kosztują ${k.zl(2 * k.num1('bil'))} miesięcznie, więc autem wydacie ${k.z({ os: '2' })} mniej rocznie.` : 'Jeździcie we dwoje? Każda osoba potrzebuje własnego biletu, a paliwo płacicie raz.',
+    { gdy: 'pal=1', t: `Auta benzynowe palą na drodze średnio o 23,7% więcej niż w katalogu (Komisja Europejska, auta z 2021 r.). Wtedy autem wydasz ${k.z({ sp: k.wiecej('sp', 1.237) })} więcej rocznie niż z biletem.` },
+    { gdy: 'pal=2', t: `Diesle palą na drodze średnio o 18,1% więcej niż w katalogu (Komisja Europejska, auta z 2021 r.). Wtedy autem wydasz ${k.z({ pal: '2', spd: k.wiecej('spd', 1.181) })} więcej rocznie niż z biletem.` }, ZIMA, LPG_START,
+    'Auto liczymy bez napraw, opon i ubezpieczenia – z nimi auto kosztuje więcej.'],
   podroz: () => ['Auto liczymy bez parkowania i napraw. Pociąg i autobus – bez dojazdu na dworzec.', 'Ceny biletów zmieniają się codziennie – wpisz te, które widzisz w sklepie.'],
   opony: k => [`Trwałość opon to nasze założenie: 40 000 km sezonowe i 35 000 km całoroczne. Całoroczne wytrzymają 50 000 km? Wyjdą taniej o ${k.z({ tc: '50000' })}.`,
     `Drugi komplet masz już na felgach? Wymiana kół kosztuje 80 zł zamiast 160 zł. Całoroczne wyjdą wtedy taniej o ${k.zlc(k.sv() - 2 * k.num1('l') * (k.num1('wy') - k.num1('wk')))}.`],
@@ -69,6 +73,7 @@ function pomoc(I, c) {
   const L = (cc, z) => I.licz(cc, z), nbsp = t => String(t).replace(/ zł$/, '\u00a0zł');
   const W = (cc, re, z) => I.wrs(L(cc, z).r, re);
   const k = {
+    W0: z => { const r = L(c, z).r; return /TAŃSZE/.test(r.sk) ? -r.sv : r.sv; },   // auto czy bilet: < 0 = auto taniej
     sv: z => +L(c, z).r.sv, z: z => nbsp(k.zlok(Math.abs(k.sv(z)))), zlc: x => nbsp(k.zlok(x)), zl: x => nbsp(I.zl(x).replace(/^-/, '').replace(/,00(?= zł)/, '')),
     zlok: x => (Math.abs(x) >= 100 && Math.abs(x - Math.round(x)) >= 0.005 ? 'ok. ' : '') + (Math.abs(x) >= 100 ? I.zlc(x) : I.zl(Math.abs(x))),
     num: (re, z) => W(c, re, z), num0: re => W(c, re), num1: id => I.num(c.in.find(x => x.id === id).v), pole: id => c.in.find(x => x.id === id).v,
@@ -112,6 +117,9 @@ const Z = {
   'bilet-okresowy': (k, dat) => { const a = k.num1('a'), b = k.num1('b'); return {
     'Ile kosztuje bilet 30-dniowy i 90-dniowy w Warszawie?': `Bilet imienny normalny, strefa 1: 30-dniowy ${k.zl(a)}, 90-dniowy ${k.zl(b)} (${dat}); ulgowe o połowę taniej. Strefa 1+2: 180 zł i 460 zł (wtp.waw.pl, 1.12.2026).`,
     'Ile zaoszczędzę na bilecie 90-dniowym?': `W strefie 1: ${k.zl(3 * a - b)} na każde 90 dni (3 × ${k.zl(a)} = ${k.zl(3 * a)} zamiast ${k.zl(b)}), czyli ${k.zl(4 * (3 * a - b))} rocznie przy 4 biletach 90-dniowych zamiast 12 biletów 30-dniowych. W strefie 1+2: 80 zł na 90 dni.` }; },
+  'auto-czy-bilet': (k, dat, I) => { const b = k.num1('bil'), a = k.num(/^Auto miesięcznie/), d = k.W0({ os: '2' }); return {
+    'Czy parking jest doliczony?': `Nie, bo każdy ma inny: firmowy, darmowy albo płatny. Zaznacz „Płacę za godziny” albo „Płacę co miesiąc”. Przykład: 2 godziny dziennie w płatnej strefie w Warszawie przez 22 dni to ${k.zl(k.num1('pk'))} miesięcznie.`,
+    'Jeździmy we dwoje jednym autem. Co taniej?': `${d < 0 ? 'W przykładzie auto' : 'W przykładzie nadal bilety'}. Dwa bilety kosztują ${k.zl(2 * b)} miesięcznie, a paliwo na 500 km ${k.zl(a)}. Liczbę osób zmienisz pod polami, w „${require('./uklad_dane.js').nazwaZaaw(I.KALK.find(x => x.id === 'auto-czy-bilet'))}”.` }; },
   'podzial-abonamentu': k => { const o = n => k.zl(k.num(/^Na osobę: miesięcznie/, { n: String(n) })); return {
     'Dlaczego przy mniejszej liczbie osób wychodzi drożej?': `Cena planu jest stała, więc dzielisz ją przez mniej osób. Family za ${k.zl(k.num1('c'))} to ${o(6)} na osobę przy 6 osobach, ${o(4)} przy 4 i ${o(3)} przy 3.` }; },
   'allegro-smart': (k, dat) => ({

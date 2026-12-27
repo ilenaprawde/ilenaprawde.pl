@@ -101,6 +101,7 @@ function kalk(c){
  // N409: zapamiętane liczby – tylko, gdy człowiek wszedł zwyczajnie (adres filmu, link z liczbami i wysłany wynik mają pierwszeństwo)
  if(LB){const z=LB.odczyt(c);ZAP_JEST=!!z;if(z&&!OD&&!FV&&!P.has('film')&&!c.in.some(x=>hasP(x.id))&&!(c.lista&&P.get('k'))){
   const f=z.f?widokNr(z.f):null;if(z.e&&!przyc(z.e))BRAK_PRZ=true;else{if(f)FV=f;const s=LB.zestaw(window.ILE,c,z.v,baz(z.e));if(s&&(!z.f||f)){ZAP=z;ZAP.v=s;DOPRZ=z.e||null;Object.entries(s).forEach(([k,w])=>P.set(k,w))}else FV=null}}}
+ if(c.stare){const s={};c.in.forEach(x=>{if(hasP(x.id))s[x.id]=P.get(x.id)});Object.entries(c.stare(s)).forEach(([k,w])=>P.set(k,w))}   // N428: dawny link ?pk=… (parking) bez pola wyboru
  if(FV)Object.entries(FV.params).forEach(([k,w])=>{if(!hasP(k))P.set(k,w)});
  if(DOPRZ)Object.entries(baz(DOPRZ)).forEach(([k,w])=>{if(!hasP(k))P.set(k,w)});
  if(c.id==='abonament'){const ln=el('a','cmpl','Porównaj oferty wszystkich sieci →');ln.href=(window.ILE_BAZA||'')+'/abonamenty/';const sh=$('share'),ak=sh&&(sh.closest('.akcje')||sh);if(ak)ak.parentNode.insertBefore(ln,ak)}

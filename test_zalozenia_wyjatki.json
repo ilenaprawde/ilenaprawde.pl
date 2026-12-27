@@ -6,6 +6,7 @@
  },
  "obnizka": {"0.7": "próg słowa „tylko” w zdaniu wyniku – nie zmienia kwoty"},
  "promocja-start": {"0.3": "próg słowa „mało” w dopisku – nie zmienia kwoty", "1.9": "dobór słów w dopisku (dwa razy więcej) – nie zmienia kwoty", "2.1": "dobór słów w dopisku (dwa razy więcej) – nie zmienia kwoty", "1.2": "dobór słów w dopisku (ile razy więcej) – nie zmienia kwoty"},
+ "auto-czy-bilet": {"31": "granica dni w miesiącu – tylko sprawdza wpis, nie zmienia kwoty"},
  "opony": {"80000": "zakres szukania przebiegu, przy którym koszty są równe – nie zmienia kwoty"},
  "wspolne-rozliczenie": {"0.09": "składka zdrowotna – liczona razem z podatkiem, nie wpływa na wynik tego kalkulatora"},
  "akcyza-alkohol": {"0.7": "pojemność butelki z przycisku „wódka 0,7 l”"},
