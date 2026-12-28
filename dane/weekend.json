@@ -10408,6 +10408,98 @@
   {
    "dla": "dzieci",
    "sek": 2,
+   "id": "warszawa-lodowisko-ursus-keniga",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko w Ursusie, ul. Keniga – za darmo",
+   "org": "Urząd Dzielnicy Ursus",
+   "url": "https://ursus.um.warszawa.pl/",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-26",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-28",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-31",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-01",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-04",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-05",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-06",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "wstęp bezpłatny: go2warsaw.pl (oficjalny serwis miasta, „Admission free”) i strona lodowiska, sprawdzone 28.12.2026",
+   "war": "Bezpłatny wstęp i sprzęt. W dni nauki rano jeżdżą tu szkoły. Czynne, jeśli pozwala pogoda. W święta inne godziny.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko przy Szkole Podstawowej nr 11. Łyżwy, kaski i pingwinki do nauki też są za darmo.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": "ul. Keniga 20, Warszawa-Ursus",
+   "bg": true,
+   "dop": "",
+   "reczna": true
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
    "id": "warszawa-lodowisko-wilanow",
    "woj": "mazowieckie",
    "wojN": "mazowieckie",
