@@ -10500,6 +10500,93 @@
   {
    "dla": "dzieci",
    "sek": 2,
+   "id": "warszawa-lodowisko-wesola",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko w Wesołej – za darmo",
+   "org": "Urząd Dzielnicy Wesoła",
+   "url": "https://wesola.um.warszawa.pl/lodowisko",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-26",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-28",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-31",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-04",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-05",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-06",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "wstęp bezpłatny: go2warsaw.pl (oficjalny serwis miasta, „Admission free”) i strona lodowiska, sprawdzone 28.12.2026",
+   "war": "Wstęp wolny, za łyżwy zwrotna kaucja 10 zł. Czynne, jeśli pozwala pogoda. W święta inne godziny.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Sezonowe lodowisko dzielnicy z wypożyczalnią łyżew i chodzikami dla najmłodszych.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": "ul. Armii Krajowej 72, Warszawa-Wesoła",
+   "bg": true,
+   "dop": "",
+   "reczna": true
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
    "id": "warszawa-lodowisko-wilanow",
    "woj": "mazowieckie",
    "wojN": "mazowieckie",
