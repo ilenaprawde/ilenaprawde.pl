@@ -3920,6 +3920,98 @@
    "adres": ""
   },
   {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "lodz-lodowisko-port-lodz",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Łódź",
+   "t": "Lodowisko w Porcie Łódź – 18 zł, ulgowy 14 zł",
+   "org": "Port Łódź",
+   "url": "https://www.portlodz.pl/pl/wydarzenia/lodowisko",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-26",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-28",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-31",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-01",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-04",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-05",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-06",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 18,
+   "cr": null,
+   "podstawa": "cennik Portu Łódź 2026/2027: normalny 18 zł, ulgowy 14 zł",
+   "war": "Łyżwy 10 zł, kask dla początkujących za darmo. Parking obok bezpłatny.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Ślizgawka na krytym parkingu, więc deszcz nie przeszkadza.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": "ul. Pabianicka 245, Łódź",
+   "bg": true,
+   "dop": "",
+   "reczna": true
+  },
+  {
    "dla": "wszyscy",
    "sek": 2,
    "id": "lowicz-miniskansen-spacer-8zl-swieta",
