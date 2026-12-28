@@ -11145,6 +11145,83 @@
    "reczna": true
   },
   {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "warszawa-lodowisko-saska-kepa",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko na Saskiej Kępie – wstęp za darmo",
+   "org": "Zespół Szkół Łączności",
+   "url": "https://zsl.waw.pl/lodowisko",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-28",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-04",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-05",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-06",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "wstęp bezpłatny: go2warsaw.pl (oficjalny serwis miasta, „Admission free”) i strona lodowiska, sprawdzone 28.12.2026",
+   "war": "Za darmo jest wstęp, łyżwy kosztują 10 zł za pierwszą godzinę. Nieczynne 31 grudnia i 1 stycznia.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryte lodowisko przy Zespole Szkół Łączności, więc pogoda nie przeszkadza.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": "al. Stanów Zjednoczonych 24, Warszawa",
+   "bg": true,
+   "dop": "",
+   "reczna": true
+  },
+  {
    "dla": "wszyscy",
    "sek": 2,
    "id": "warszawa-miejsce-projektow-zachety-swieta",
