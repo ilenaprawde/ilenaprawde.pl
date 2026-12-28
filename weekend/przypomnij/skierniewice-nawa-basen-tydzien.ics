@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:skierniewice-nawa-basen-tydzien@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T061000
+DTEND;TZID=Europe/Warsaw:20270107T214500
+SUMMARY:Pływalnia NAWA w Skierniewicach – 15 zł\, dzieci 7\,50 zł
+LOCATION:Skierniewice
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 45 zł. Miejska pływalnia p
+ rzy ul. Prusa 6a – bilet na 65 minut\, dzieci do 4 lat wchodzą bezpł
+ atnie. Warunki: Bilet na 65 minut. Ostatnie wejście o 20:50. Dzieci do 
+ 4 lat bezpłatnie. Sprawdź u organizatora: https://nawa-skierniewice.pl
+ /cennik/
+URL:https://nawa-skierniewice.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia NAWA w Skierniewicach – 15 zł\, dzieci 7\,50 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
