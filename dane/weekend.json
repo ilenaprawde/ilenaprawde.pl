@@ -21632,6 +21632,96 @@
    "adres": "Elbląg"
   },
   {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "olsztyn-lodowisko-ukiel",
+   "woj": "warminsko-mazurskie",
+   "wojN": "warmińsko-mazurskie",
+   "miasto": "Olsztyn",
+   "t": "Lodowisko Ukiel w Olsztynie – 20 zł, ulgowy 15 zł",
+   "org": "OSiR Olsztyn",
+   "url": "https://osir.olsztyn.pl/index.php/slider/lyzwiarstwo-zaczyna-sie-od-milego-piatku",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-26",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-27",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-28",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-01",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-06",
+     "od": "9:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "cennik OSiR 2026/2027: normalny 20 zł, ulgowy 15 zł za 45 minut",
+   "war": "Wejścia o pełnych godzinach na 45 minut. Przerwa 14:00–15:00. Mieszkańcy z aplikacją Nasz Olsztyn: 16 zł i 12 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Ślizgawka nad jeziorem Ukiel. Łyżwy wypożyczysz na miejscu za 20 zł, ulgowo 15 zł.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": "ul. Kapitańska 23, Olsztyn",
+   "reczna": true
+  },
+  {
    "dla": "wszyscy",
    "sek": 2,
    "id": "olecko-basen-weekend-rano-swieta",
