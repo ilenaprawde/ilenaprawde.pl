@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-lodowisko-port-lodz@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Lodowisko w Porcie Łódź – 18 zł\, ulgowy 14 zł
+LOCATION:Łódź
+DESCRIPTION:18 zł za osobę. Ślizgawka na krytym parkingu\, więc deszc
+ z nie przeszkadza. Warunki: Łyżwy 10 zł\, kask dla początkujących z
+ a darmo. Parking obok bezpłatny. Godziny i ewentualne zamknięcia spraw
+ dź przed wyjściem. Sprawdź u organizatora: https://www.portlodz.pl/pl
+ /wydarzenia/lodowisko
+URL:https://www.portlodz.pl/pl/wydarzenia/lodowisko
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Porcie Łódź – 18 zł\, ulgowy 14 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

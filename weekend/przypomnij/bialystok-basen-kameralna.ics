@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bialystok-basen-kameralna@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Pływalnia Kameralna w Białymstoku – 19 zł za godzinę
+LOCATION:Białystok
+DESCRIPTION:19 zł za osobę. Najtańszy z miejskich basenów. Przed wyj
+ ściem sprawdź\, czy są wolne tory. Warunki: Ulgowy 16 zł. Od poniedz
+ iałku do piątku do 16:15 taniej: 14 zł\, ulgowy 11 zł. Pływalnia Sp
+ ortowa do 16:15: 15 zł\, ulgowy 11 zł. Godziny i ewentualne zamknięci
+ a sprawdź przed wyjściem. Sprawdź u organizatora: https://miejskoakty
+ wni.pl/cennik-plywalni-kameralnej-1039
+URL:https://miejskoaktywni.pl/cennik-plywalni-kameralnej-1039
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Kameralna w Białymstoku – 19 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

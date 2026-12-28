@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:radom-lodowisko-korty@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T090000
+DTEND;TZID=Europe/Warsaw:20261228T210000
+SUMMARY:Lodowisko MOSiR w Radomiu – rodzina 40 zł\, w tygodniu 30 zł
+LOCATION:Radom
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 40 zł. Miejska ślizgawka p
+ rzy kortach. Bilet rodzinny jest dla 3–5 osób. Warunki: W tygodniu bi
+ let 15 zł\, ulgowy 10 zł\, w weekend 20 zł i 15 zł. Cena za 60 minut
+ . Łyżwy 10 zł. Przerwa 14:00–15:00. Sprawdź u organizatora: https:
+ //mosir.radom.pl/lodowisko/
+URL:https://mosir.radom.pl/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko MOSiR w Radomiu – rodzina 40 zł\, w tygodniu 30 
+ zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
