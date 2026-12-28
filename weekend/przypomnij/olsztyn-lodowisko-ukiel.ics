@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olsztyn-lodowisko-ukiel@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T090000
+DTEND;TZID=Europe/Warsaw:20261228T210000
+SUMMARY:Lodowisko Ukiel w Olsztynie – 20 zł\, ulgowy 15 zł
+LOCATION:Olsztyn
+DESCRIPTION:20 zł za osobę. Ślizgawka nad jeziorem Ukiel. Łyżwy wypo
+ życzysz na miejscu za 20 zł\, ulgowo 15 zł. Warunki: Wejścia o pełn
+ ych godzinach na 45 minut. Przerwa 14:00–15:00. Mieszkańcy z aplikacj
+ ą Nasz Olsztyn: 16 zł i 12 zł. Sprawdź u organizatora: https://osir.
+ olsztyn.pl/index.php/slider/lyzwiarstwo-zaczyna-sie-od-milego-piatku
+URL:https://osir.olsztyn.pl/index.php/slider/lyzwiarstwo-zaczyna-sie-od-m
+ ilego-piatku
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Ukiel w Olsztynie – 20 zł\, ulgowy 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

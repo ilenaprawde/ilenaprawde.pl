@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-saska-kepa@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Lodowisko na Saskiej Kępie – wstęp za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Kryte lodowisko przy Zespole Szkół Łą
+ czności\, więc pogoda nie przeszkadza. Warunki: Za darmo jest wstęp\,
+  łyżwy kosztują 10 zł za pierwszą godzinę. Nieczynne 31 grudnia i 
+ 1 stycznia. Godziny i ewentualne zamknięcia sprawdź przed wyjściem. S
+ prawdź u organizatora: https://zsl.waw.pl/lodowisko
+URL:https://zsl.waw.pl/lodowisko
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko na Saskiej Kępie – wstęp za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR
