@@ -188,6 +188,8 @@ function dlaHtml(L) {
   return `<div class="we-wf"><label for="we-dla">Dla kogo</label><select id="we-dla"><option value="">Dla wszystkich</option><option value="dzieci" data-n="Z dziećmi">Z dziećmi (${W.filter(SW.zDziecmi).length})</option><option value="znajomi" data-n="Ze znajomymi">Ze znajomymi (${W.filter(SW.zeZnajomymi).length})</option></select></div>`;
 }
 const filtry = (L, D, miasto) => { const f = miasto + dlaHtml(L); return `${dniHtml(L, D.dzis)}${f ? `<div class="we-sel ol-sel">${f}</div>` : ''}${SW.filtry(L)}`; };
+// 28.12.2026 (prośba właściciela): „Czego szukasz?” – szuka w tej samej liście (indeks /okazje/szukaj.json i czekam_dopasuj.js, pobierane dopiero po dotknięciu pola); tekst człowieka tylko w polu i w adresie po „#”
+const szukajHtml = (L, h) => L.length < 2 || !h.szuk ? '' : `<form class="ol-sz" id="ol-sz" role="search" action="#"><label for="we-q">Czego szukasz?</label><input id="we-q" type="search" autocomplete="off" enterkeyhint="search" maxlength="40" placeholder="np. łyżwy, basen, jarmark" data-i="${h.szuk.i}" data-j="${h.szuk.j}"${h.czekam ? ` data-cz="${h.baza}/okazje/#czekam"` : ''}><p class="pyt" id="we-szi" role="status" aria-live="polite" hidden></p></form>`;
 const ileHtml = L => { const n = ileOfert(L); return `<p class="pyt we-d ol-ile" id="we-ile" role="status" aria-live="polite">${zdanieO(n, n, false)}</p>`; };
 const swietaHtml = (D, h) => D.swieta ? `<p class="pyt we-ferie">${h.ikona('calendar', 'tik m')}Święta i Nowy Rok: przed wyjściem sprawdź, czy miejsce jest otwarte.</p>` : '';
 const NOWE = 'Nowe oferty codziennie po 10:00. Karta znika po swoim dniu.';
@@ -205,7 +207,7 @@ function stronaWojN(s, D, h0) {
   const st1 = x => `<li><b>${x.kw === 0 ? '0\u00a0zł' : kwota(x.kw)}</b> ${esc(x.pod || '')} – <a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.t)}</a> (${esc(x.miasto)}; cennik sprawdzony ${dataKr(x.zrd)})</li>`;
   return `<section class="card rk-glowa">${h.okruszki}
 <h1>${esc(pytanie(s, h.tydz))}</h1>
-<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}<a class="ol-pl" id="ol-pl" href="${h.baza}${h.sc}#polska">Cała Polska</a></div>${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) + swietaHtml(D, h) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
+<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}<a class="ol-pl" id="ol-pl" href="${h.baza}${h.sc}#polska">Cała Polska</a></div>${szukajHtml(L, h)}${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) + swietaHtml(D, h) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
 ${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista"><ol class="we-l zw-l" id="we-l">\n${uloz(SW.bazowa(L), k => k.miasto, 2, D.dzis).map(k => kartaN(k, h)).join('\n')}\n</ol>${L.length > ILE_NARAZ ? WIEC : ''}</div>
 ${SW.PUSTO}
 ${MINELY}` : ''}
@@ -220,7 +222,7 @@ function stronaWoj(s, D, h0) {
   const st1 = x => `<li><b>${x.kw === 0 ? '0\u00a0zł' : kwota(x.kw)}</b> ${esc(x.pod || '')} – <a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.t)}</a> (${esc(x.miasto)}; cennik sprawdzony ${dataKr(x.zrd)})</li>`;
   return `<section class="card rk-glowa">${h.okruszki}${h.proba ? SW.zakladki('okolica', h.baza, h.sc) : ''}${znakProby(h)}
 <h1>${esc(pytanie(s, h.tydz))}</h1>
-${swietaHtml(D, h)}<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}<a class="ol-pl" id="ol-pl" href="${h.baza}${h.sc}#polska">Cała Polska</a></div>${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
+${swietaHtml(D, h)}<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}<a class="ol-pl" id="ol-pl" href="${h.baza}${h.sc}#polska">Cała Polska</a></div>${szukajHtml(L, h)}${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
 ${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista"><ol class="we-l" id="we-l">\n${uloz(SW.bazowa(L), k => k.miasto, 2, D.dzis).map(k => SW.karta(k, h)).join('\n')}\n</ol>${L.length > ILE_NARAZ ? WIEC : ''}</div>
 ${SW.PUSTO}
 ${MINELY}` : ''}
@@ -249,7 +251,7 @@ function stronaPolskaN(D, h) {
   return `<section class="card rk-glowa ol-nowa">${h.okruszki}
 <h1>${esc(pytanie('', h.tydz))}</h1>
 <p class="pyt we-d">Darmowe i tanie wyjścia. Wybierz swoje województwo.</p>
-<div class="mp-uk"><details class="mp-z ol-mp" id="ol-mp"><summary>${MP.mini('')}<span>Wybierz na mapie</span></summary>${SW.mapaPL(D, h.baza, '', esc, h.sc)}</details><script>if(matchMedia('(min-width:760px)').matches)document.getElementById('ol-mp').open=true</script><div class="ol-wyb"><div class="we-sel ol-1">${SW.wyborWoj(D, h.baza, '', esc, h.sc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${L.length ? '' : '<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert. <b>Nowe oferty codziennie po 10:00.</b></p>'}${SW.INFO}</div></div></section>
+<div class="mp-uk"><details class="mp-z ol-mp" id="ol-mp"><summary>${MP.mini('')}<span>Wybierz na mapie</span></summary>${SW.mapaPL(D, h.baza, '', esc, h.sc)}</details><script>if(matchMedia('(min-width:760px)').matches)document.getElementById('ol-mp').open=true</script><div class="ol-wyb"><div class="we-sel ol-1">${SW.wyborWoj(D, h.baza, '', esc, h.sc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${szukajHtml(L, h)}${L.length ? '' : '<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert. <b>Nowe oferty codziennie po 10:00.</b></p>'}${SW.INFO}</div></div></section>
 ${SW.wyroznione('', D, h)}${P ? `<div id="ol-cz" data-p="3"><section class="card ol-fil" id="ol-fil" aria-labelledby="hfi"><h2 id="hfi">Wszystkie oferty</h2>${filtry(L, D, SW.wyborMiastaPL(L, esc))}${ileHtml(L)}</section>
 <div class="ol-3"><h2 class="we-sh" id="h3n">3 najlepsze oferty</h2><p class="pyt">Codziennie z innych trzech województw.</p></div>
 <div id="we-lista">${P.html}</div>
@@ -264,7 +266,7 @@ function stronaPolska(D, h) {
   const { esc, ikona } = h, L = D.karty, P = h.pl;
   return `<section class="card rk-glowa">${h.okruszki}${h.proba ? SW.zakladki('okolica', h.baza, h.sc) : ''}${znakProby(h)}
 <h1>${esc(pytanie('', h.tydz))}</h1>
-${swietaHtml(D, h)}${L.length ? '' : '<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert. <b>Nowe oferty codziennie po 10:00.</b></p>'}<div class="mp-uk">${SW.mapaPL(D, h.baza, '', esc, h.sc)}<div><div class="we-sel ol-1">${SW.wyborWoj(D, h.baza, '', esc, h.sc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${L.length ? filtry(L, D, SW.wyborMiastaPL(L, esc)) + ileHtml(L) : ''}${SW.INFO}</div></div></section>
+${swietaHtml(D, h)}${L.length ? '' : '<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert. <b>Nowe oferty codziennie po 10:00.</b></p>'}<div class="mp-uk">${SW.mapaPL(D, h.baza, '', esc, h.sc)}<div><div class="we-sel ol-1">${SW.wyborWoj(D, h.baza, '', esc, h.sc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${szukajHtml(L, h)}${L.length ? filtry(L, D, SW.wyborMiastaPL(L, esc)) + ileHtml(L) : ''}${SW.INFO}</div></div></section>
 ${SW.wyroznione('', D, h)}${P ? `<div id="we-lista">${P.html}</div>
 ${SW.PUSTO}
 ${MINELY}
@@ -280,10 +282,11 @@ function przegladarka(NAR) {
   var dz = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date()), ZN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', RR = { d: 'darmo', t: 'taniej', n: 'niedroga' }, RN = { darmo: 'darmo', taniej: 'promocje', niedroga: 'niedrogie' };
   var s = g('we-woj'), msc = g('we-msc'), dla = g('we-dla'), dn = g('we-dni'), inf = g('we-inf'), nied = g('we-nied'), wc = g('we-wiec'), z0 = g('we-0f'), OL = g('we-l'), zi = g('we-ile'), f = all('#we-f button');
   var fv = '', fd = '', dS = {}, pin = '', lim = NAR, odk = {}, pliki = {}, tura = 0, SK = null, B = [], byId = {}, akt = s && s.value;
+  var sz = g('we-q'), szi = g('we-szi'), fs = null, fq = '', IX = null;   // fs = id kart pasujących do hasła (null = bez szukania)
   function od(D) { return D.filter(function (x) { return x >= dz; }); }
   /*N*/
   var cz = g('ol-cz'), wsz = false;   // Cała Polska: wsz = cała lista z filtrami, inaczej 3 najlepsze; na stronie województwa zawsze cała lista
-  function pelny() { return !cz || !PL || wsz || !!pin || wyb().length > 0 || !!fv || !!fd || !!(msc && msc.value); }
+  function pelny() { return !cz || !PL || wsz || !!pin || wyb().length > 0 || !!fv || !!fd || !!fs || !!(msc && msc.value); }
   function krotki(k) { var a = k.el.querySelector('.we-k1'), b = k.el.querySelector('.we-ki'); if (a && k.kd) { a.textContent = krotkoO(k.kd); b.hidden = k.kd.indexOf(' · ') < 0; } }
   /*-N*/
   function zyje(k) { return zyjeO(k, dz); }
@@ -304,21 +307,23 @@ function przegladarka(NAR) {
   function maD(k) { var i, a = false; for (i in dS) if (dS[i]) { a = true; if (wDniu(k, i)) return true; } return !a; }
   function maK(k, v) { return !v || k.r === v; }
   function maO(k, v) { return !v || (v === 'dzieci' ? k.z : k.a); }
-  function wM(k, o) { return !o || !o.value || ('|' + o.dataset.m + '|').indexOf('|' + k.m + '|') >= 0; }
+  function wS(k) { return !fs || !!fs[k.id] || !!k.al && k.al.split(' ').some(function (i) { return fs[i]; }); }
+  function wM(k, o) { return wS(k) && wMi(k, o); }
+  function wMi(k, o) { return !o || !o.value || ('|' + o.dataset.m + '|').indexOf('|' + k.m + '|') >= 0; }
   function opc() { return msc && msc.value ? msc.options[msc.selectedIndex] : null; }
   function raz(A, bezO) { return razO(A, bezO ? {} : odk); }   // sieć w kilku miastach liczy się raz: pierwszy lokal, który pasuje do filtrów
   function licz(fn) { return raz(L.filter(fn)).length; }
-  function mapa() { if (!SK) return; var c = {}, A = SK.filter(function (k) { return maD(k) && maO(k, fd) && maK(k, fv); }), P = {}, n; A.forEach(function (k) { (P[k.w] = P[k.w] || []).push(k); });
+  function mapa() { if (!SK) return; var c = {}, A = SK.filter(function (k) { return wS(k) && maD(k) && maO(k, fd) && maK(k, fv); }), P = {}, n; A.forEach(function (k) { (P[k.w] = P[k.w] || []).push(k); });
     function ileW(w) { return w === 'polska' ? raz(A, 1).length : raz(P[w] || [], 1).length; }
     all('.mp').forEach(function (m) { var T = all('.mp-t text', m); all('svg a', m).forEach(function (a, i) { n = ileW(a.dataset.w); c[a.dataset.w] = n; a.setAttribute('aria-label', a.dataset.n + ', ' + (n ? n + ' ' + odmO(n) : 'oferty wkrótce')); var t = T[i].querySelector('.mp-n'); if (t) t.textContent = n || ''; }); });
     if (s) [].forEach.call(s.options, function (o) { o.textContent = o.textContent.replace(/ \(\d+\)$/, '') + ' (' + ileW(o.value) + ')'; }); }
-  function przelicz(n) { var o = opc(), all0 = licz(function (k) { return wM(k, o); });
+  function przelicz(n) { var o = opc(), all0 = licz(function (k) { return wMi(k, o); });
     f.forEach(function (b) { var c = licz(function (k) { return wM(k, o) && maD(k) && maO(k, fd) && maK(k, b.dataset.f); }), i = b.querySelector('i'); if (i) i.textContent = '(' + c + ')'; b.classList.toggle('we-zero', !c); });
     if (dla) [].forEach.call(dla.options, function (x) { if (x.value) x.textContent = x.dataset.n + ' (' + licz(function (k) { return wM(k, o) && maD(k) && maO(k, x.value) && maK(k, fv); }) + ')'; });
     if (msc) [].forEach.call(msc.options, function (x) { if (x.value) x.textContent = x.dataset.n + ' (' + licz(function (k) { return wM(k, x) && maD(k) && maO(k, fd) && maK(k, fv); }) + ')'; });
     B.forEach(function (b) { var v = b.dataset.d, A = v === 'weekend' ? WK : [v]; b.setAttribute('aria-pressed', (v ? A.every(function (d) { return dS[d]; }) : !wyb().length) ? 'true' : 'false');
       if (v) b.classList.toggle('we-zero', !L.some(function (k) { return wM(k, o) && maO(k, fd) && maK(k, fv) && A.some(function (d) { return wDniu(k, d); }); })); });
-    if (zi) zi.textContent = zdanieO(n, all0, !!(wyb().length || fv || fd)); if (nied) nied.hidden = fv !== 'niedroga'; mapa(); }
+    if (zi) zi.textContent = zdanieO(n, all0, !!(wyb().length || fv || fd || fs)); if (nied) nied.hidden = fv !== 'niedroga'; mapa(); }
   // --- treść karty: najbliższy dzień z wybranych (tekst, przypomnienie) ---
   function godziny(k) { var e = k.el.dataset, h = (e.h || '').split('|'), W = e.dni.split(' '); return k.D.map(function (d) { return h.length > 1 ? h[W.indexOf(d)] : h[0]; }); }
   function opisz(k) { var e = k.el.querySelector('.we-kd'); if (k.n) { k.kd = kiedyB(k.n[0], k.n[1], k.n[2], dz); if (e) e.textContent = k.kd; return; } if (e) e.textContent = k.kd = kiedyO(k.D, godziny(k), k.el.dataset.tg, dS);
@@ -335,30 +340,44 @@ function przegladarka(NAR) {
     /*-N*/
     var V = U.slice(0, lim); przelicz(m);
     function koniec(blad) { V = V.filter(function (k) { return k.el; }); OL.classList.remove('we-lad'); var od = {}; V.forEach(function (k, j) { od[k.id] = 1; opisz(k); /*N*/krotki(k); /*-N*/if (OL.children[j] !== k.el) OL.insertBefore(k.el, OL.children[j] || null); k.el.hidden = false; });
-      [].forEach.call(OL.children, function (e) { if (!od[e.dataset.id]) e.hidden = true; }); if (z0) z0.hidden = m > 0 || !L.length;
+      [].forEach.call(OL.children, function (e) { if (!od[e.dataset.id]) e.hidden = true; }); if (z0) { z0.hidden = m > 0 || !L.length; pusto(m); }
       if (wc) { wc.hidden = !blad && m <= lim; wc.firstChild.textContent = blad ? 'Spróbuj jeszcze raz' : 'Pokaż więcej (' + (m - lim) + ')'; } if (blad && inf) { inf.textContent = 'Nie udało się wczytać ofert. Sprawdź internet.'; inf.hidden = false; } /*N*/if (cz) { cz.dataset.p = pln ? '' : '3'; if (!pln && wc) wc.hidden = !blad; g('ol-wsz').textContent = 'Pokaż wszystkie (' + m + ')'; } /*-N*/if (po) po(); }
     var br = {}; V.forEach(function (k) { if (!k.el) br[k.w] = 1; }); br = Object.keys(br); if (!br.length) return koniec();
     OL.classList.add('we-lad'); if (wc) wc.firstChild.textContent = 'Wczytuję…';
     Promise.all(br.map(pobierz)).then(function (R) { if (t !== tura) return; V.forEach(function (k) { if (k.el) return; var x = R[br.indexOf(k.w)][k.id]; if (!x) return; var d = document.createElement('ol'); d.innerHTML = x[0]; k.el = d.firstElementChild; (window.ILE_WEEKEND = window.ILE_WEEKEND || {})[k.id] = x[1]; }); koniec(); }).catch(function () { if (t === tura) koniec(true); }); }
+  // „basen”: bez kręgli, które prowadzi park wodny (liczy się rodzaj z tytułu)
+  // --- „Czego szukasz?”: hasło nigdzie nie jest wysyłane, dopasowanie w przeglądarce (ten sam kod co „Na co czekasz?”) ---
+  function pusto(m) { var p = g('we-0s'), a; if (szi && fs) { szi.textContent = m ? (PL ? 'Lista jest niżej: ' + m + ' ' + odmO(m) + '.' : '') : 'Nic nie znaleźliśmy.'; szi.hidden = !szi.textContent; }
+    if (!sz) return; if (!p) { p = document.createElement('p'); p.id = 'we-0s'; p.className = 'pyt'; z0.insertBefore(p, z0.lastElementChild); } p.textContent = ''; p.hidden = !fs || m > 0; if (p.hidden) return;
+    if (!PL) { a = document.createElement('a'); a.href = cel0('polska'); a.textContent = 'Szukaj „' + fq + '” w całej Polsce'; p.appendChild(a); }
+    if (sz.dataset.cz) { if (!PL) p.appendChild(document.createElement('br')); a = document.createElement('a'); a.href = sz.dataset.cz; a.textContent = 'Powiadom mnie, gdy pojawi się promocja'; p.appendChild(a); } }
+  function indeks() { if (!IX) { IX = Promise.all([fetch(sz.dataset.i).then(function (r) { if (!r.ok) throw 0; return r.json(); }), window.ILE_DOPASUJ ? 1 : new Promise(function (ok, zle) { var e = document.createElement('script'); e.src = sz.dataset.j; e.onload = ok; e.onerror = zle; document.head.appendChild(e); })]).then(function (R) { return R[0]; }); IX.catch(function () { IX = null; }); } return IX; }
+  function bezS() { fs = null; fq = ''; if (szi) szi.hidden = true; }
+  function szuk(zapis) { var q = sz.value.replace(/\s+/g, ' ').trim(); if (q === fq && (fs || !q)) return; if (q.length < 2) { if (fs) { bezS(); odN(); if (zapis) adres(); } return; }
+    indeks().then(function (X) { if (sz.value.replace(/\s+/g, ' ').trim() !== q) return; var D = window.ILE_DOPASUJ, W = D.slowa(q), G = W.map(D.grupa).filter(Boolean), R = D.szukaj(q, X.k, X, dz).filter(function (k) { var T = D.slowa(k.t).map(D.grupa).filter(Boolean); return !G.length || !T.length || T.some(function (x) { return G.indexOf(x) >= 0; }); });
+      if (!R.length) R = X.k.filter(function (k) { var T = D.slowa(k.t + ' ' + k.o + ' ' + k.m); return W.length && W.every(function (w) { return T.some(function (x) { return D.toSamo(w, x) || w.length > 3 && x.indexOf(w) === 0; }); }); });
+      fs = {}; fq = q; R.forEach(function (k) { fs[k.i] = 1; }); odN(); if (zapis) adres(); }, function () { szi.textContent = 'Nie udało się wczytać wyszukiwarki. Sprawdź internet i spróbuj jeszcze raz.'; szi.hidden = false; }); }
   function odN() { lim = NAR; pin = ''; if (inf) inf.hidden = true; pokaz(); }
   // --- adres po „#”: miasto, rodzaj, dla, dni (bez zapisu w przeglądarce) ---
-  function hasz(bezM) { var h = [], d = dniAdres(); if (!bezM && msc && msc.value) h.push('miasto=' + msc.value); if (fv) h.push('rodzaj=' + RN[fv]); if (fd) h.push('dla=' + fd); if (d) h.push('dni=' + d); return h.length ? '#' + h.join('&') : ''; }
+  function hasz(bezM) { var h = [], d = dniAdres(); if (!bezM && msc && msc.value) h.push('miasto=' + msc.value); if (fq) h.push('szukaj=' + encodeURIComponent(fq)); if (fv) h.push('rodzaj=' + RN[fv]); if (fd) h.push('dla=' + fd); if (d) h.push('dni=' + d); return h.length ? '#' + h.join('&') : ''; }
   function adres() { try { history.replaceState(null, '', location.pathname + location.search + (hasz() || (start().length ? '#dni=wszystkie' : /*N*/cz ? '#wszystkie' : /*-N*/''))); } catch (e) {} }
   function rodz(v) { fv = v; f.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.f === v ? 'true' : 'false'); }); }
   function kto(v) { fd = v; if (dla) dla.value = v; }
   function start() { return OP.st === 'tydzien' ? TY : OP.we && /[?&]z=(fbweekend|tgkanal|organizator|grupa)(&|$)/.test(location.search) ? WK : []; }   // /w-tygodniu/ = dni pon.–pt.; link z posta „na weekend” = najbliższy weekend
-  function idz(id) { var k = byId[id]; if (!k || !zyje(k)) return false; dS = {}; odk[k.id] = 1; rodz(''); kto(''); if (msc && !wM(k, opc())) msc.value = ''; lim = NAR; pin = k.id; if (inf) inf.hidden = true; pokaz(function () { /*N*/var de = k.el && k.el.querySelector('details'); if (de) de.open = true; /*-N*/if (k.el) k.el.scrollIntoView({ block: 'start' }); }); return true; }
+  function idz(id) { var k = byId[id]; if (!k || !zyje(k)) return false; dS = {}; odk[k.id] = 1; rodz(''); kto(''); if (sz) { sz.value = ''; bezS(); } if (msc && !wM(k, opc())) msc.value = ''; lim = NAR; pin = k.id; if (inf) inf.hidden = true; pokaz(function () { /*N*/var de = k.el && k.el.querySelector('details'); if (de) de.open = true; /*-N*/if (k.el) k.el.scrollIntoView({ block: 'start' }); }); return true; }
   function zAdresu() { var h = location.hash, P = {}, o, v; if (/^#w-/.test(h)) { if (idz(h.slice(3))) return; h = ''; }
-    h.slice(1).split('&').forEach(function (x) { var i = x.indexOf('='); if (i > 0) try { v = decodeURIComponent(x.slice(i + 1)); P[x.slice(0, i)] = x.slice(0, i) === 'dni' ? v : slug(v); } catch (e) { P[x.slice(0, i)] = ''; } });
+    h.slice(1).split('&').forEach(function (x) { var i = x.indexOf('='); if (i > 0) try { v = decodeURIComponent(x.slice(i + 1)); P[x.slice(0, i)] = /^(dni|szukaj)$/.test(x.slice(0, i)) ? v : slug(v); } catch (e) { P[x.slice(0, i)] = ''; } });
     var r = P.rodzaj || '', x; for (x in RN) if (RN[x] === r) r = x; rodz(f.length && RN[r] ? r : ''); kto(dla && (P.dla === 'dzieci' || P.dla === 'znajomi') ? P.dla : '');
     ustaw('dni' in P ? dniZ(P.dni) : start());
     /*N*/
     wsz = h === '#wszystkie' || /=/.test(h) || start().length > 0;
     /*-N*/
+    if (sz) { v = (P.szukaj || '').slice(0, 40); if (v !== fq) { sz.value = v; bezS(); if (v) szuk(); } }
     v = P.miasto; o = msc && v && [].filter.call(msc.options, function (y) { return y.value === v; })[0]; if (msc) msc.value = o ? v : ''; odN();
     if ('miasto' in P && !o && inf && L.length && !L.every(function (k) { return slug(k.m) === v; })) { inf.textContent = PL ? 'Tego miasta nie ma na liście większych miast. Wybierz województwo – tam są też mniejsze miejscowości.' : BRAK_MIASTA; inf.hidden = false; } /*N*/if (cz && h === '#wszystkie') g('ol-fil').scrollIntoView(); /*-N*/}
   // --- zdarzenia ---
-  function cel(v) { try { localStorage.setItem(KL, v); } catch (e) {} var q = /[?&](z=[a-z]{2,12})(&|$)/i.exec(location.search); return (document.body.dataset.baza || '') + OP.sc + (v === 'polska' ? '' : v + '/') + (q ? '?' + q[1] : '') + (!L.length ? (/^#[a-z]+=/.test(location.hash) ? location.hash.replace(/([#&])miasto=[^&]*&?/, '$1') : '') : hasz(true) || (start().length ? '#dni=wszystkie' : '')); }
+  function cel(v) { try { localStorage.setItem(KL, v); } catch (e) {} return cel0(v); }
+  function cel0(v) { var q = /[?&](z=[a-z]{2,12})(&|$)/i.exec(location.search); return (document.body.dataset.baza || '') + OP.sc + (v === 'polska' ? '' : v + '/') + (q ? '?' + q[1] : '') + (!L.length ? (/^#[a-z]+=/.test(location.hash) ? location.hash.replace(/([#&])miasto=[^&]*&?/, '$1') : '') : hasz(true) || (start().length ? '#dni=wszystkie' : '')); }
   if (s) s.addEventListener('change', function () { if (s.value) location.href = cel(s.value); });
   all('.mp a').forEach(function (a) { a.addEventListener('click', function () { a.setAttribute('href', cel(a.dataset.w)); }); });
   var zp = g('we-zap'); if (zp) { var w0 = ''; try { w0 = localStorage.getItem(KL) || ''; } catch (e) {} var o0 = s && w0 !== 'polska' && [].filter.call(s.options, function (x) { return x.value === w0; })[0];
@@ -369,11 +388,13 @@ function przegladarka(NAR) {
   if (dn) { if (DD.length < 2) dn.hidden = true; else { dn.innerHTML = ''; dniPas(DD, dz).forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.dataset.d = x[0]; b.textContent = x[1]; dn.appendChild(b); B.push(b);
     b.addEventListener('click', function () { var v = x[0], A = v === 'weekend' ? WK : [v], wl = v && A.every(function (d) { return dS[d]; }); if (!v) dS = {}; else A.forEach(function (d) { dS[d] = !wl; }); odN(); adres(); }); }); } }
   f.forEach(function (b) { b.addEventListener('click', function () { rodz(b.dataset.f); odN(); adres(); }); });
+  if (sz) { var czS = 0; sz.addEventListener('focus', function () { indeks().catch(function () {}); }); sz.addEventListener('input', function () { clearTimeout(czS); czS = setTimeout(function () { szuk(1); }, 350); });
+    g('ol-sz').addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(czS); szuk(1); sz.blur(); }); }
   if (dla) dla.addEventListener('change', function () { kto(dla.value); odN(); adres(); });
   if (msc) msc.addEventListener('change', function () { odN(); adres(); });
   if (wc) wc.firstChild.addEventListener('click', function () { var p = {}; all('.we-k:not([hidden])').forEach(function (e) { p[e.id] = 1; }); if (inf) inf.hidden = true; if (all('.we-k:not([hidden])').length >= lim) lim += NAR;
     pokaz(function () { var n = all('.we-k:not([hidden])').filter(function (e) { return !p[e.id]; })[0]; if (n) { n.tabIndex = -1; n.focus({ preventScroll: true }); } }); });
-  if (g('we-wsz')) g('we-wsz').addEventListener('click', function () { dS = {}; rodz(''); kto(''); if (msc) msc.value = ''; odN(); adres(); });
+  if (g('we-wsz')) g('we-wsz').addEventListener('click', function () { dS = {}; rodz(''); kto(''); if (msc) msc.value = ''; if (sz) { sz.value = ''; bezS(); } odN(); adres(); });
   if (OL) OL.addEventListener('click', function (e) { var a = e.target.closest('[data-pokaz]'), c = e.target.closest('.we-ics'), b = e.target.closest('.we-obr,.we-zap');
     if (a) { if (idz(a.dataset.pokaz)) { e.preventDefault(); try { history.replaceState(null, '', location.pathname + location.search + '#w-' + a.dataset.pokaz); } catch (x) {} } return; }
     if (c && c._d && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && window.fetch) { e.preventDefault();   // plik .ics na wybrany dzień (z pliku serwera – ta sama treść, inna data)

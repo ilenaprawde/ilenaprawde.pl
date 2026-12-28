@@ -22,3 +22,7 @@
 .ol-w>.mp-z[open]{flex:1 1 100%}
 .ol-pl{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700}
 .ol-cz a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+/* 28.12.2026: „Czego szukasz?” nad filtrami */
+.ol-sz{margin:12px 0 4px}.ol-sz label{display:block;font-size:16px;font-weight:700;line-height:1.3;margin:0 0 4px}
+.ol-sz input{box-sizing:border-box;width:100%;max-width:520px;height:48px;padding:0 14px;font:inherit;font-size:17px;border:2px solid #111;border-radius:12px;background:#fff;color:#111}
+.ol-sz .pyt{margin:6px 0 0}#we-0s a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}

@@ -33,6 +33,9 @@ Paliwo auta = zawsze wspólne pola `PAL`, `SPAL…`, `CENY_PAL` z `dane.js` (ben
 ## Liczby człowieka, link z wynikiem, wejścia z filmów (N409, 25.12.2026)
 Gwiazdka zapamiętuje w telefonie pola zmienione przez człowieka (`ile_liczby_v1`, tylko po kliknięciu), „Udostępnij” wkłada je do adresu wyłącznie po „#” (nigdy po „?”, nigdy do liczników). Wartości z adresu i pamięci sprawdza jedno miejsce: `liczby.js` (zakres, znane pole, znana opcja; nic jako HTML). Pole niezmienione = dzisiejsza cena. Film o innej rzeczy niż przykład kalkulatora: `FILM_WIDOK` w `dane.js` (`/N` → `?film=N`). „W okolicy” wraca na województwo wybrane przez człowieka, adres ma pierwszeństwo. Po zmianie: `node test_liczby.js`, `node test_film.js`, `node test_powrot.js` (0 błędów). Opis: `fabryka/docs/ARCHITEKTURA.md` §2u.
 
+## „Czego szukasz?” w „W okolicy” (28.12.2026)
+Pole nad filtrami na `/weekend/` i stronach województw (`szukajHtml`, `szuk()` w `strony_okolica.js`): ten sam indeks `okazje/szukaj.json` i `czekam_dopasuj.js` co „Na co czekasz?”, pobierane dopiero po dotknięciu pola. Hasło tylko w polu i po „#” (`#szukaj=…`), nigdy do liczników. Nowy rodzaj miejsca z synonimami = wiersz w `GRUPY` (`czekam_dopasuj.js`, kopia w fabryce). Po zmianie: `node test_okolica_szukaj.js` i `node test_okolica.js` (0 błędów).
+
 ## Atrakcje w „W okolicy” (N400, 23.12.2026)
 Przełącznik `dane/w_okolicy.json`: `true` = atrakcje (`OKAZJE` z `kat:'atrakcje'`) są tylko w `/weekend/<woj>/`, a `/okazje/` ma wyłącznie oferty ogólnopolskie, bez mapy; `false` = jak dotąd + próby `/proba/w-okolicy/` i `/proba/okazje/`. Kartę robi `strony_atrakcje.js` (dni tylko z warunków oferty: `wtyg`, `tydz`, tekst; nic nie zgadujemy). Link do okazji zawsze przez `miejsce(o)` w `strony_n214.js`. Po zmianie: `node test_okolica.js` przy wyłączonym i włączonym (0 błędów). Opis: `fabryka/docs/OPERACJE.md` → „Atrakcje w „W okolicy””.
 
