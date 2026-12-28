@@ -1,26 +1,27 @@
 {
- "data": "2026-12-27",
+ "data": "2026-12-28",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
+  "ZUS i podatek?",
   "sylwester?",
-  "karp?",
   "Wigilia?",
   "prąd w święta?",
   "Netflix?",
   "podróż autem?",
+  "karp?",
   "1°C w domu?",
-  "bilet do kina?",
+  "akcyza?",
   "Sylwester?"
  ],
  "sezon": "Sylwester?",
  "film_wczoraj": {
-  "nr": 46,
-  "id": "paczki",
-  "slowo": null
+  "nr": 47,
+  "id": "pensja-netto",
+  "slowo": "ZUS i podatek?"
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-27.json",
+  "ruch": "ruch_2026-12-28.json",
   "yt": null
  },
  "wyniki": {
@@ -30,11 +31,11 @@
    "razem": 18,
    "slowo": "sylwester?"
   },
-  "karp": {
+  "pensja-netto": {
    "strona": 16,
    "yt": 0,
    "razem": 16,
-   "slowo": "karp?"
+   "slowo": "ZUS i podatek?"
   },
   "wigilia": {
    "strona": 16,
@@ -60,11 +61,23 @@
    "razem": 9,
    "slowo": "podróż autem?"
   },
+  "karp": {
+   "strona": 3,
+   "yt": 0,
+   "razem": 3,
+   "slowo": "karp?"
+  },
   "stopien": {
    "strona": 3,
    "yt": 0,
    "razem": 3,
    "slowo": "1°C w domu?"
+  },
+  "akcyza-alkohol": {
+   "strona": 2,
+   "yt": 0,
+   "razem": 2,
+   "slowo": "akcyza?"
   },
   "kino-unlimited": {
    "strona": 2,
@@ -78,17 +91,17 @@
    "razem": 2,
    "slowo": "ogrzewanie?"
   },
-  "akcyza-alkohol": {
-   "strona": 1,
-   "yt": 0,
-   "razem": 1,
-   "slowo": "akcyza?"
-  },
   "cena-jednostkowa": {
    "strona": 1,
    "yt": 0,
    "razem": 1,
    "slowo": "promocja 2+1?"
+  },
+  "podzial-abonamentu": {
+   "strona": 1,
+   "yt": 0,
+   "razem": 1,
+   "slowo": "plan rodzinny?"
   },
   "sto-km": {
    "strona": 1,
