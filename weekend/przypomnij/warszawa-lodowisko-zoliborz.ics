@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-zoliborz@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T080000
+DTEND;TZID=Europe/Warsaw:20261228T220000
+SUMMARY:Lodowisko na Żoliborzu w Warszawie – 15 zł\, ulgowy 9 zł
+LOCATION:Warszawa
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 48 zł. Ślizgawka pod dache
+ m przy ul. Potockiej. Rodzina 2+2 zapłaci 48 zł. Warunki: Ceny od 1 st
+ ycznia 2027. Przerwa 15:00–16:00. Łyżwy lub kask 15 zł. Czynne\, je
+ śli pozwala pogoda. Sprawdź u organizatora: https://sport.um.warszawa.
+ pl/waw/osir-zoliborz/-/lodowisko-1
+URL:https://sport.um.warszawa.pl/waw/osir-zoliborz/-/lodowisko-1
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko na Żoliborzu w Warszawie – 15 zł\, ulgowy 9 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olsztyn-lodowisko-pieczewo@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T210000
+SUMMARY:Lodowisko na Pieczewie w Olsztynie – 20 zł\, ulgowy 15 zł
+LOCATION:Olsztyn
+DESCRIPTION:20 zł za osobę. Osiedlowa ślizgawka przy ul. Jeziołowicza
+ . W weekend czynna od rana. Warunki: Wejścia o pełnych godzinach na 45
+  minut. Wtorek–czwartek 17:00–18:45 zajęte na treningi. Mieszkańcy
+  z aplikacją: 16 zł i 12 zł. Sprawdź u organizatora: https://osir.ol
+ sztyn.pl/index.php/slider/lyzwiarstwo-zaczyna-sie-od-milego-piatku
+URL:https://osir.olsztyn.pl/index.php/slider/lyzwiarstwo-zaczyna-sie-od-m
+ ilego-piatku
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko na Pieczewie w Olsztynie – 20 zł\, ulgowy 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
