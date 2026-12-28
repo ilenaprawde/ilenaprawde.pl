@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:opole-wodna-nuta-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T060000
-DTEND;TZID=Europe/Warsaw:20261227T220000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T060000
+DTEND;TZID=Europe/Warsaw:20270102T220000
 SUMMARY:Basen Wodna Nuta w Opolu – 16 zł od osoby dla rodziny
 LOCATION:Opole
 DESCRIPTION:16 zł za osobę. Basen sportowy i rekreacyjny z jacuzzi i rw

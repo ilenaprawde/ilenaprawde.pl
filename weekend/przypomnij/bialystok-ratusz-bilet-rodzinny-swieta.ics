@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bialystok-ratusz-bilet-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T170000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Ratusz w Białymstoku – 14 zł\, rodzina 28 zł
 LOCATION:Białystok
 DESCRIPTION:14 zł za osobę · rodzina 2+2: 28 zł. Muzeum w ratuszu na 

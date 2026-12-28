@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bytom-muzeum-gornoslaskie-niedziela-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T120000
-DTEND;TZID=Europe/Warsaw:20261227T170000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T120000
+DTEND;TZID=Europe/Warsaw:20270103T170000
 SUMMARY:Muzeum Górnośląskie w Bytomiu – w niedzielę za darmo
 LOCATION:Bytom
 DESCRIPTION:0 zł wstęp wolny. Przyroda\, dawne życie na wsi i polskie 

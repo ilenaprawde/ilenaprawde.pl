@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:sosnowiec-lodowisko-wieczor-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T160000
-DTEND;TZID=Europe/Warsaw:20261227T200000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T160000
+DTEND;TZID=Europe/Warsaw:20270103T200000
 SUMMARY:Lodowisko w Sosnowcu – wieczorem za 10 zł
 LOCATION:Sosnowiec
 DESCRIPTION:10 zł za osobę. Lodowisko przy ul. 11 Listopada\, otwarte t

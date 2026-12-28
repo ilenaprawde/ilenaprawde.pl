@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:zagan-arena-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T200000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T200000
 SUMMARY:Żagań: basen Arena w święta i weekendy – 20 zł
 LOCATION:Żagań
 DESCRIPTION:20 zł za osobę. Basen otwarty już w drugi dzień świąt. 

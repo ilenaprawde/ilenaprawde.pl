@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gorzow-ogrod-muzealny-darmo-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T180000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T160000
 SUMMARY:Ogród przy willi muzeum w Gorzowie – za darmo
 LOCATION:Gorzów Wielkopolski
 DESCRIPTION:0 zł wstęp wolny. Spacer po ogrodzie przy zabytkowej willi\

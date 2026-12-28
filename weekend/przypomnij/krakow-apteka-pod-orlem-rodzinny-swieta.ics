@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-apteka-pod-orlem-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T090000
-DTEND;TZID=Europe/Warsaw:20261227T170000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Apteka pod Orłem – rodzina 44 zł
 LOCATION:Kraków
 DESCRIPTION:44 zł rodzina 2+2. Wystawa w dawnej aptece Tadeusza Pankiewi

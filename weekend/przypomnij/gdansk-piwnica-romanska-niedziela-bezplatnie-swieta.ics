@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gdansk-piwnica-romanska-niedziela-bezplatnie-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T170000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T100000
+DTEND;TZID=Europe/Warsaw:20270103T170000
 SUMMARY:Piwnica Romańska w Gdańsku – w niedzielę za darmo
 LOCATION:Gdańsk
 DESCRIPTION:0 zł wstęp wolny. Średniowieczna piwnica w środku Gdańsk

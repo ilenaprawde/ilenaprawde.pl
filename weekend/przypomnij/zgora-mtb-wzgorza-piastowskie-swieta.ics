@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:zgora-mtb-wzgorza-piastowskie-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T120000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T100000
+DTEND;TZID=Europe/Warsaw:20270103T120000
 SUMMARY:Niedzielna jazda rowerami górskimi w Zielonej Górze – za darm
  o
 LOCATION:Zielona Góra

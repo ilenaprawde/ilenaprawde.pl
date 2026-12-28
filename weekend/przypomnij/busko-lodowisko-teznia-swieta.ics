@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:busko-lodowisko-teznia-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T210000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T100000
+DTEND;TZID=Europe/Warsaw:20261228T200000
 SUMMARY:Busko-Zdrój: lodowisko przy tężni – 12 zł
 LOCATION:Busko-Zdrój
 DESCRIPTION:12 zł za osobę · rodzina 2+2: 40 zł. Ślizgawka obok tę

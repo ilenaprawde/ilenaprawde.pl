@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:swidnica-lodowisko-ulgowy-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
 SUMMARY:Lodowisko w Świdnicy: uczniowie i seniorzy 16 zł za godzinę
 LOCATION:Świdnica
 DESCRIPTION:16 zł za osobę. Kryte lodowisko. Kask dla dziecka jest w ce

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bielsko-falatowka-niedziela-rodzina-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T170000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T100000
+DTEND;TZID=Europe/Warsaw:20270103T170000
 SUMMARY:Fałatówka w Bielsku-Białej – w niedzielę rodzina 45 zł
 LOCATION:Bielsko-Biała
 DESCRIPTION:45 zł rodzina 2+2. Oddział Muzeum Historycznego w Bielsku-B

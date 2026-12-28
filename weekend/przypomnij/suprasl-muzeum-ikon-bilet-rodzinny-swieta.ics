@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:suprasl-muzeum-ikon-bilet-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T170000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Muzeum Ikon w Supraślu – 20 zł\, rodzina 38 zł
 LOCATION:Supraśl
 DESCRIPTION:20 zł za osobę · rodzina 2+2: 38 zł. Duża kolekcja ikon 

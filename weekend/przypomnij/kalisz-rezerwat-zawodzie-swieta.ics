@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kalisz-rezerwat-zawodzie-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T153000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T153000
 SUMMARY:Rezerwat Archeologiczny w Kaliszu – rodzina 40 zł
 LOCATION:Kalisz
 DESCRIPTION:20 zł za osobę · rodzina 2+2: 40 zł. Rekonstrukcje średn

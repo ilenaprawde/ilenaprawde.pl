@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:chorzow-planetarium-seans-rodzina-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T093000
-DTEND;TZID=Europe/Warsaw:20261227T190000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T143000
+DTEND;TZID=Europe/Warsaw:20261228T190000
 SUMMARY:Planetarium w Chorzowie – seans dla rodziny za 50 zł
 LOCATION:Chorzów
 DESCRIPTION:20 zł za osobę · rodzina 2+2: 50 zł. Trzy kwadranse filmu

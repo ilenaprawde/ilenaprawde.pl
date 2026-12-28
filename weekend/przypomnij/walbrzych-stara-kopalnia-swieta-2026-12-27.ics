@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:walbrzych-stara-kopalnia-swieta-2026-12-27@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T180000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T100000
+DTEND;TZID=Europe/Warsaw:20261231T120000
 SUMMARY:Stara Kopalnia w Wałbrzychu w święta – bilet rodzinny 140 z
  ł
 LOCATION:Wałbrzych

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:santok-muzeum-grodu-bilet-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T170000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Muzeum Grodu Santok – 14 zł\, rodzina 44 zł
 LOCATION:Santok
 DESCRIPTION:14 zł za osobę · rodzina 2+2: 44 zł. Małe muzeum o dawny

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:jelenia-gora-termy-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T090000
-DTEND;TZID=Europe/Warsaw:20261227T190000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T190000
 SUMMARY:Termy Cieplickie – rodzina 139 zł za 2 godziny
 LOCATION:Jelenia Góra
 DESCRIPTION:139 zł rodzina 2+2 zamiast 174 zł. Zjeżdżalnie\, rwąca r

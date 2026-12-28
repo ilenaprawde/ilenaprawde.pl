@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:zgierz-muzeum-niedziela-bezplatnie-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T160000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T100000
+DTEND;TZID=Europe/Warsaw:20270103T160000
 SUMMARY:Muzeum w Zgierzu: w niedzielę za darmo
 LOCATION:Zgierz
 DESCRIPTION:0 zł wstęp wolny. Historia miasta tkaczy i kolejne wystawy 

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:tomaszow-lubelski-plywalnia-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T080000
-DTEND;TZID=Europe/Warsaw:20261227T220000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T080000
+DTEND;TZID=Europe/Warsaw:20270102T220000
 SUMMARY:Tomaszów Lubelski: kryta pływalnia – 20 zł
 LOCATION:Tomaszów Lubelski
 DESCRIPTION:20 zł za osobę. Miejski basen czynny od rana do wieczora\, 

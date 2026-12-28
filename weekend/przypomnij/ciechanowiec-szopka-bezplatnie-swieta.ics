@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ciechanowiec-szopka-bezplatnie-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T090000
-DTEND;TZID=Europe/Warsaw:20261227T153000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20261228T090000
+DTEND;TZID=Europe/Warsaw:20261228T153000
 SUMMARY:Ciechanowiec: żywa szopka w skansenie za darmo
 LOCATION:Ciechanowiec
 DESCRIPTION:0 zł wstęp wolny. Szopka w drewnianym kościele i szopka ze

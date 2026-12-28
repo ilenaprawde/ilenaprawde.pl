@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:maurzyce-skansen-spacer-10zl-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T153000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T153000
 SUMMARY:Skansen w Maurzycach koło Łowicza – spacer za 10 zł
 LOCATION:Maurzyce
 DESCRIPTION:10 zł za osobę. Spacer po skansenie niedaleko Łowicza. Zim

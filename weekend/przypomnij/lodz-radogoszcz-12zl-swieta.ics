@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lodz-radogoszcz-12zl-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T160000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T170000
 SUMMARY:Muzeum na Radogoszczu w Łodzi – bilet za 12 zł
 LOCATION:Łódź
 DESCRIPTION:12 zł za osobę. Miejsce pamięci w dawnym więzieniu z czas

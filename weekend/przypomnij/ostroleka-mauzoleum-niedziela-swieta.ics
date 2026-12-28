@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ostroleka-mauzoleum-niedziela-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T150000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T100000
+DTEND;TZID=Europe/Warsaw:20270103T150000
 SUMMARY:Mauzoleum bitwy pod Ostrołęką – w niedzielę za darmo
 LOCATION:Ostrołęka
 DESCRIPTION:0 zł wstęp wolny. Pomnik i wystawa o bitwie z 1831 roku. Wa

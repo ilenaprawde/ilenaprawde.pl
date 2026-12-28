@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lowicz-plywalnia-13-15-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T130000
-DTEND;TZID=Europe/Warsaw:20261227T150000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T130000
+DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Łowicz: pływalnia w weekend 13–15 za 18 zł
 LOCATION:Łowicz
 DESCRIPTION:18 zł za osobę · rodzina 2+2: 60 zł. Tańsze pływanie w 

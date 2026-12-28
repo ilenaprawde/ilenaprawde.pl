@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wadowice-basen-delfin-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
 SUMMARY:Basen Delfin w Wadowicach – od 14 zł za godzinę
 LOCATION:Wadowice
 DESCRIPTION:18 zł za osobę · rodzina 2+2: 66 zł. Kryta pływalnia z j

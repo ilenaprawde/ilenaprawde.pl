@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:olecko-basen-weekend-rano-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T070000
-DTEND;TZID=Europe/Warsaw:20261227T120000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T070000
+DTEND;TZID=Europe/Warsaw:20270102T120000
 SUMMARY:Olecko: basen w weekend do 12:00 – 13 zł
 LOCATION:Olecko
 DESCRIPTION:13 zł za osobę. Poranne pływanie w weekend. Do 3 stycznia 

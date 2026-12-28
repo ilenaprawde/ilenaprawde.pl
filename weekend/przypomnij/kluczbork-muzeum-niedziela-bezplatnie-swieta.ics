@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kluczbork-muzeum-niedziela-bezplatnie-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;TZID=Europe/Warsaw:20261227T100000
-DTEND;TZID=Europe/Warsaw:20261227T140000
+DTSTAMP:20261228T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T100000
+DTEND;TZID=Europe/Warsaw:20270103T140000
 SUMMARY:Muzeum w Kluczborku: w niedzielę za darmo
 LOCATION:Kluczbork
 DESCRIPTION:0 zł wstęp wolny. Muzeum patrona pszczelarzy: ule\, histori

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:szczecin-floating-arena-basen-swieta@ilenaprawde.pl
-DTSTAMP:20261227T050000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
 SUMMARY:Basen Floating Arena w Szczecinie – 20 zł za godzinę
 LOCATION:Szczecin
 DESCRIPTION:20 zł za osobę. Duży\, 50-metrowy basen sportowy. Uczniowi
