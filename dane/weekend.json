@@ -10226,6 +10226,98 @@
   {
    "dla": "dzieci",
    "sek": 2,
+   "id": "warszawa-lodowisko-palac-kultury",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko pod Pałacem Kultury w Warszawie – za darmo",
+   "org": "Aktywna Warszawa",
+   "url": "https://sport.um.warszawa.pl/waw/aktywna-warszawa/palac-kultury-i-nauki",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-26",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-28",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-31",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-01",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-04",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-05",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-06",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "wstęp bezpłatny: go2warsaw.pl (oficjalny serwis miasta, „Admission free”) i strona lodowiska, sprawdzone 28.12.2026",
+   "war": "Wstęp wolny, za łyżwy tylko kaucja. Czynne, jeśli pozwala pogoda. W święta inne godziny.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Duże miejskie lodowisko w samym centrum, obok jarmarku. Są łyżwy i chodziki dla dzieci.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": "plac Defilad 1, Warszawa",
+   "bg": true,
+   "dop": "",
+   "reczna": true
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
    "id": "warszawa-lodowisko-park-brodnowski",
    "woj": "mazowieckie",
    "wojN": "mazowieckie",
@@ -10311,6 +10403,98 @@
    "zrd": "2026-12-20",
    "stala": true,
    "adres": "Park Bródnowski, Warszawa-Targówek",
+   "reczna": true
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "warszawa-lodowisko-wilanow",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko na Plaży Wilanów – za darmo",
+   "org": "Urząd Dzielnicy Wilanów",
+   "url": "https://wilanow.um.warszawa.pl/-/wilanowskie-lodowisko-rusza-5-grudn-1",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-26",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-28",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-31",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-01",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-04",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-05",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-06",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "wstęp bezpłatny: go2warsaw.pl (oficjalny serwis miasta, „Admission free”) i strona lodowiska, sprawdzone 28.12.2026",
+   "war": "Wstęp wolny. Łyżwy wypożyczysz na miejscu. W święta inne godziny.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko dzielnicy Wilanów, czynne codziennie, także po południu.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": "Plaża Wilanów, Warszawa",
+   "bg": true,
+   "dop": "",
    "reczna": true
   },
   {
@@ -10601,6 +10785,93 @@
    "zrd": "2026-12-28",
    "stala": true,
    "adres": ""
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "warszawa-lodowisko-rynek-starego-miasta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko na Rynku Starego Miasta – za darmo",
+   "org": "Aktywna Warszawa",
+   "url": "https://sport.um.warszawa.pl/waw/aktywna-warszawa/rynek-starego-miasta",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-28",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-31",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-01",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-04",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-05",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-06",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "wstęp bezpłatny: go2warsaw.pl (oficjalny serwis miasta, „Admission free”) i strona lodowiska, sprawdzone 28.12.2026",
+   "war": "Wstęp wolny, łyżwy 15 zł za godzinę. Po odwilży albo deszczu bywa zamknięte. W święta inne godziny.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Ślizgawka na Rynku Starego Miasta. Na miejscu wypożyczysz łyżwy, kask i chodzik.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": "Rynek Starego Miasta, Warszawa",
+   "bg": true,
+   "dop": "",
+   "reczna": true
   },
   {
    "dla": "wszyscy",
