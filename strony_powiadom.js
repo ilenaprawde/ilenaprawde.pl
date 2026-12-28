@@ -14,6 +14,11 @@ const WORKER = 'https://ilenaprawde-bot.ilenaprawde.workers.dev';
 const ustawienia = () => { const u = czytaj('dane/powiadom.json'), bot = /^[A-Za-z0-9_]{5,32}$/.test(u.bot || '') ? u.bot : ''; return { szukaj: u.wyszukiwarka === true, email: u.email === true, telegram: u.telegram === true && !!bot, bot }; };
 const zw = t => String(t || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 
+// co jeszcze jest na miejscu: tylko z opisu albo „w cenie” w warunkach (nie „bez sauny”, nie „sauna płatna osobno”)
+function naMiejscu(k) {
+  const o = zw(k.opis).toLowerCase().replace(/bez (saun|jacuzzi)\S*/g, ''), w = zw(k.war).toLowerCase(), jest = s => o.includes(s) || new RegExp(`${s}[^.,;]{0,12} w cenie|w cenie[^.]*${s}(?!\\S* (jest )?płatn)`).test(w), x = [...(jest('saun') ? ['sauna'] : []), ...(jest('jacuzzi') ? ['spa'] : [])];
+  return x.length ? { x } : {};
+}
 function indeks(I, dzis, okolica) {
   const okol = SW.OKOL(), O = N214.naOkazjach(N214.okazje(I, dzis), okol), karty = [];
   O.forEach(o => { const z = I.okazjaZdanie(o, N214.kwota); karty.push({ i: o.id, t: o.t, o: '', m: o.miasto || '', k: '', p: zw(z.tekst), d: o.do || '', u: '/okazje/#o-' + o.id }); });
@@ -21,7 +26,7 @@ function indeks(I, dzis, okolica) {
   if (okol) {
     const ob = SO.obrazek(DO.karty, dzis);
     DO.karty.forEach(k => { const x = ob[k.id], jedno = !k.stala && k.dni.length, d = k.okDo || (jedno ? k.dni[k.dni.length - 1].d : ''), kiedy = k.bezD ? '' : zw(x.gdzie).split(' · ').slice(1).join(' · ');
-      karty.push(Object.assign({ i: k.id, t: k.t, o: k.org === k.t ? '' : zw(k.org), m: k.miasto, w: k.woj, k: k.kat, p: zw(x.kk + (x.pod ? ' ' + x.pod : '')) + (kiedy ? ' · ' + kiedy : ''), d, u: `/weekend/${k.woj}/#w-${k.id}` }, k.rodzaj === 'niedroga' ? { r: 'n' } : {})); });   // r: 'n' = zwykła niska cena, nie promocja – pokazujemy w wynikach, ale nie wysyłamy
+      karty.push(Object.assign({ i: k.id, t: k.t, o: k.org === k.t ? '' : zw(k.org), m: k.miasto, w: k.woj, k: k.kat, p: zw(x.kk + (x.pod ? ' ' + x.pod : '')) + (kiedy ? ' · ' + kiedy : ''), d, u: `/weekend/${k.woj}/#w-${k.id}` }, k.rodzaj === 'niedroga' ? { r: 'n' } : {}, naMiejscu(k))); });   // r: 'n' = zwykła niska cena, nie promocja – pokazujemy w wynikach, ale nie wysyłamy
   }
   (czytaj('dane/promocje_pizza.json').sieci || []).filter(s => s.ok && (s.promocje || []).some(p => (!p.do || p.do >= dzis) && (!p.od || p.od <= dzis))).forEach(s => karty.push({ i: 'pz-' + s.id, t: s.nazwa + ' – promocje na pizzę dziś', o: '', m: '', k: '', p: 'sprawdzone w regulaminie', d: '', u: '/promocje-pizza/#pz-' + s.id, z: 1 }));
   const miasta = [...new Set(DO.karty.map(k => k.miasto).concat(...SW.WOJ.map(([, s]) => { const m = SW.miastaWoj(s); return m.m.concat(m.g); })).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pl'));

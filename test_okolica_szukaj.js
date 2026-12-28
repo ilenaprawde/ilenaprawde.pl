@@ -7,6 +7,11 @@ let ile = 0; const bl = [], ok = (w, o, x) => { ile++; if (!w) { bl.push(o); con
 const typ = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const S = http.createServer((q, r) => { let p = path.join(__dirname, decodeURIComponent(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': typ[path.extname(p)] || 'text/plain' }); r.end(e ? '' : d); }); });
 const IX = JSON.parse(fs.readFileSync(path.join(__dirname, 'okazje/szukaj.json'), 'utf8')), wW = w => IX.k.filter(k => k.w === w);
+{ // 28.12.2026 (uwaga właściciela): „sauna” pokazywała tężnię – rodzaj miejsca tylko z tytułu, kategorii o jednym znaczeniu albo „na miejscu” (x)
+  const D = require('./czekam_dopasuj.js'), K = [['a', 'Tężnia solankowa w Siedlcach – 14 zł', 'spa', 'Park Wodny Siedlce', 'Siedlce'], ['b', 'Sauny miejskie – 20 zł', 'spa', 'MOSiR', 'Siedlce'], ['c', 'Basen miejski – 15 zł', 'basen', 'MOSiR', 'Siedlce', ['sauna']], ['d', 'Kręgle od pon. do czw.', 'rozrywka', 'Park Wodny Siedlce', 'Siedlce'], ['e', 'Skansen – 10 zł', 'zoo', 'Muzeum Wsi', 'Siedlce'], ['f', 'Zoo zimą – 20 zł', 'zoo', 'Miasto', 'Siedlce']].map(([i, t, k, o, m, x]) => ({ i, t, k, o, m, w: 'mazowieckie', x })), X = { m: ['Siedlce'], us: [] }, sz = q => D.szukaj(q, K, X).map(k => k.i).sort().join('');
+  ok(sz('sauna') === 'bc', 'sauna: bez tężni, z basenem, który ma saunę', sz('sauna')); ok(sz('basen') === 'c', 'basen: bez kręgli i tężni z parku wodnego', sz('basen')); ok(sz('zoo') === 'f', 'zoo: bez skansenu', sz('zoo')); ok(sz('kręgle') === 'd' && sz('tężnia') === 'a', 'kręgle, tężnia');
+  ok(!D.pasuje('sauna Siedlce', K[0], X) && !D.pasuje('sauna Siedlce', K[2], X) && D.pasuje('sauna Siedlce', K[1], X), 'powiadomienie o saunie tylko, gdy sauna jest w tytule');
+}
 (async () => {
   await new Promise(r => S.listen(0, r)); const A = `http://localhost:${S.address().port}`, b = await chromium.launch(), p = await b.newPage({ viewport: { width: 375, height: 667 } }), adresy = [];
   p.on('pageerror', e => ok(false, 'błąd skryptu', e.message)); p.on('request', r => adresy.push(r.url()));

@@ -2,7 +2,7 @@
 //   strona (czekam.js – wyszukiwarka na /okazje/), Worker (telegram/powiadom.mjs – sprawdzenie hasła przy zapisie), automat (silnik/powiadom.mjs – komu wysłać).
 // Kopia w fabryce: telegram/czekam_dopasuj.js – pilnuje jej silnik/test_powiadom.mjs (pliki muszą być identyczne). Nic nie wysyła i nic nie zapisuje.
 // Dwa tryby: szukaj() – hojny (literówki, odmiana), dla człowieka, który patrzy na wynik; pasuje() – ostrożny, dla wysyłki: lepiej nie wysłać niż wysłać nie to.
-// Karta w indeksie (indeks = {k: karty, m: miasta, n: znane nazwy, us: usługi ogólnopolskie}): {i: id, t: tytuł, o: organizator, m: miasto ('' = cała Polska), k: kategoria, p: cena, d: do kiedy (RRRR-MM-DD albo ''), u: adres, w: województwo ('' = cała Polska), z: 1 = tylko do szukania, r: 'n' = zwykła niska cena}
+// Karta w indeksie (indeks = {k: karty, m: miasta, n: znane nazwy, us: usługi ogólnopolskie}): {i: id, t: tytuł, o: organizator, m: miasto ('' = cała Polska), k: kategoria, p: cena, d: do kiedy (RRRR-MM-DD albo ''), u: adres, w: województwo ('' = cała Polska), z: 1 = tylko do szukania, r: 'n' = zwykła niska cena, x: co jeszcze jest na miejscu (['sauna'] przy basenie z sauną) – tylko do szukania, nigdy do wysyłki}
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.ILE_DOPASUJ = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   var MAX = 40, NARAZ = 5;   // długość jednej nazwy, ile nazw w jednym zapisie (N438)
@@ -10,11 +10,12 @@
   function slowa(s) { return norm(s).split(' ').filter(Boolean); }
   var STOP = /^(i|a|w|we|z|ze|na|do|od|dla|po|o|u|za|przy|kolo|k|sie|to|the|lub|albo|czekam|chce|szukam|poprosze|jakas|jakis|jakies)$/;
   // rodzaje miejsc: słowo z hasła = każde słowo z tej samej grupy na karcie („park wodny” = „aquapark”, „basen”, „termy”)
-  var GRUPY = [['basen', /^(basen|plywaln|aquapark|aquaparc|wodn[aey]|kapielisk|term(y|ach|ami|om)?$)/], ['spa', /^(saun|spa$|jacuzz|balia|bani[aie]$)/], ['lodowisko', /^(lodowisk|lyzw)/],
-    ['kino', /^(kin(o|a|ie|em|ach|u)$|film|seans)/], ['teatr', /^(teatr|spektakl|filharmon|oper[ayeo]$)/], ['koncert', /^koncer/], ['muzeum', /^(muze|wystaw|galeri|skansen)/], ['zoo', /^(zoo$|oceanari|palmiarn|ogrod)/],
-    ['nauka', /^(nauki$|planetari|eksperyment)/], ['linowy', /^(linow|wspinacz|sciank)/], ['trampoliny', /^trampol/], ['kregle', /^(kregl|kregiel|bowling|bilard)/], ['gokarty', /^gokart/], ['escape', /^escape/], ['zabaw', /^zabaw/],
+  var GRUPY = [['basen', /^(basen|plywaln|aquapark|aquaparc|wodn[aey]|kapielisk|term(y|ach|ami|om)?$)/], ['sauna', /^saun/], ['spa', /^(spa$|jacuzz|balia|bani[aie]$)/], ['lodowisko', /^(lodowisk|lyzw)/],
+    ['kino', /^(kin(o|a|ie|em|ach|u)$|film|seans)/], ['teatr', /^(teatr|spektakl|filharmon|oper[ayeo]$)/], ['koncert', /^koncer/], ['muzeum', /^(muze|wystaw|skansen)/], ['zoo', /^(zoo$|oceanari)/], ['ogrod', /^(palmiarn|ogrod)/],
+    ['nauka', /^(nauki$|e(ks|x)peryment)/], ['planetarium', /^planetari/], ['linowy', /^(linow|wspinacz|sciank)/], ['trampoliny', /^trampol/], ['kregle', /^(kregl|kregiel|bowling|bilard)/], ['gokarty', /^gokart/], ['escape', /^escape/], ['zabaw', /^zabaw/],
     ['pizza', /^pizz/], ['narty', /^(nart|narc|stok(u|i|ow)?$|wyciag|snowboard)/], ['dinozaury', /^dinoz/], ['silownia', /^(silown|fitness)/], ['paintball', /^(paintball|laser)/]];
-  var KAT = { basen: 'basen', spa: 'spa', lodowisko: 'lodowisko', kino: 'kino', teatr: 'teatr', koncert: 'koncert', muzeum: 'muzeum', zoo: 'zoo', nauka: 'nauka' };
+  // 28.12.2026: tylko kategorie, w których jest jeden rodzaj miejsc. „spa” to też tężnie i groty solne, „zoo” – skanseny i parki, więc tam liczy się samo słowo z tytułu
+  var KAT = { basen: 'basen', lodowisko: 'lodowisko', kino: 'kino', teatr: 'teatr', koncert: 'koncert', muzeum: 'muzeum' };
   // słowa, które same nic nie mówią – nie mogą być całym hasłem i nie decydują o dopasowaniu
   var OGOLNE = /^(park(u|i|ow)?|rozrywk\w*|atrakcj\w*|bilet\w*|wejsci\w*|wejsciow\w*|wstep\w*|promocj\w*|okazj\w*|znizk\w*|rabat\w*|kod(y|u|ow)?|tani\w*|taniej|darmo\w*|bezplatn\w*|gratis|karnet\w*|abonament\w*|subskrypcj\w*|premium|miesiac\w*|rok|dzieck\w*|dzieci\w*|rodzin\w*|weekend\w*|feri\w*|swiet\w*|swiat|wakacj\w*|sklep\w*|zakup\w*|internet\w*|telefon\w*|prad\w*|gaz|gazu|paliw\w*|benzyn\w*|jedzeni\w*|obiad\w*|restauracj\w*|kaw[ayeo]|ksiaz\w*|audiobook\w*|muzyk\w*|serial\w*|streaming\w*|telewizj\w*|sport\w*|miasto|miasta|wycieczk\w*|hotel\w*|nocleg\w*|pociag\w*|autobus\w*|lot|loty|samolot\w*|zabawk\w*|ubrani\w*|buty|kosmetyk\w*|lek|leki|apteka|sal[aei]|centrum|cen[aey]|oferta|oferty|cos|wszystko|wydarzeni\w*|imprez\w*)$/;
   var ZAKAZ = /(^| )(alkohol\w*|piw[oaek]\w{0,2}|wodk[aieou]\w*|wodek|win[oa]|winem|whisk\w+|likier\w*|browar\w*|papieros\w*|tyton\w*|iqos|glo|vape\w*|e papieros\w*|cygar\w*|lotto|totolot\w*|kasyn\w*|bukmacher\w*|zaklady|sts|betclic|superbet|fortuna|hazard\w*|poker\w*|bank|banku|banki|bankow\w*|mbank\w*|pko|pekao|santander|erste|ing|millennium|alior|revolut|kredyt\w*|pozyczk\w*|chwilowk\w*|konto|lokat[ay]|krypto\w*|bitcoin\w*|narkotyk\w*|marihuan\w*|porn\w*|sex\w*|seks\w*|erotyk\w*|erotycz\w*|escort)( |$)/;
@@ -74,7 +75,8 @@
     if (k._w) return k;
     var W = slowa([k.t, k.o].filter(Boolean).join(' ')), g = [];
     W.forEach(function (w) { var x = grupa(w); if (x && g.indexOf(x) < 0) g.push(x); });
-    var kg = KAT[k.k] || ''; k._gt = g; k._g = kg && g.indexOf(kg) < 0 ? g.concat(kg) : g; k._w = W; k._m = miastoSl(k.m);
+    var kg = KAT[k.k] || '', gt = slowa(k.t).map(grupa).filter(Boolean); k._gt = g; k._g = kg && gt.indexOf(kg) < 0 ? gt.concat(kg) : gt;   // rodzaj miejsca z tytułu i kategorii, nigdy z nazwy organizatora (kręgle prowadzone przez park wodny to nie basen)
+    k._w = W; k._m = miastoSl(k.m);
     return k;
   }
   function toMiasto(a, k) { return !a.m.length || (k._m.length === a.m.length && k._m.every(function (s, i) { return toSamo(a.m[i], s); })); }
@@ -107,7 +109,7 @@
         if (k._w.concat(k._m).some(function (x) { return literowka(w, x); })) { p += 3; return true; }
         return false; });
       if (!ok) return;
-      if (a.g.length) { var g = a.g.some(function (x) { return k._g.indexOf(x) >= 0; }); if (!g && !a.n.length) return; if (g) p += 4; }
+      if (a.g.length) { var g = a.g.some(function (x) { return k._g.indexOf(x) >= 0; }), gx = !g && a.g.some(function (x) { return (k.x || []).indexOf(x) >= 0; }); if (!g && !gx && !a.n.length) return; if (g) p += 4; if (gx) p += 2; }
       out.push({ k: k, p: p, nr: nr });
     });
     var naj = out.reduce(function (m, x) { return Math.max(m, x.p); }, 0);   // jest trafienie dokładne – literówki nie dokładamy

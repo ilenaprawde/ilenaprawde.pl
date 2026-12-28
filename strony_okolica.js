@@ -345,7 +345,6 @@ function przegladarka(NAR) {
     var br = {}; V.forEach(function (k) { if (!k.el) br[k.w] = 1; }); br = Object.keys(br); if (!br.length) return koniec();
     OL.classList.add('we-lad'); if (wc) wc.firstChild.textContent = 'Wczytuję…';
     Promise.all(br.map(pobierz)).then(function (R) { if (t !== tura) return; V.forEach(function (k) { if (k.el) return; var x = R[br.indexOf(k.w)][k.id]; if (!x) return; var d = document.createElement('ol'); d.innerHTML = x[0]; k.el = d.firstElementChild; (window.ILE_WEEKEND = window.ILE_WEEKEND || {})[k.id] = x[1]; }); koniec(); }).catch(function () { if (t === tura) koniec(true); }); }
-  // „basen”: bez kręgli, które prowadzi park wodny (liczy się rodzaj z tytułu)
   // --- „Czego szukasz?”: hasło nigdzie nie jest wysyłane, dopasowanie w przeglądarce (ten sam kod co „Na co czekasz?”) ---
   function pusto(m) { var p = g('we-0s'), a; if (szi && fs) { szi.textContent = m ? (PL ? 'Lista jest niżej: ' + m + ' ' + odmO(m) + '.' : '') : 'Nic nie znaleźliśmy.'; szi.hidden = !szi.textContent; }
     if (!sz) return; if (!p) { p = document.createElement('p'); p.id = 'we-0s'; p.className = 'pyt'; z0.insertBefore(p, z0.lastElementChild); } p.textContent = ''; p.hidden = !fs || m > 0; if (p.hidden) return;
@@ -354,7 +353,7 @@ function przegladarka(NAR) {
   function indeks() { if (!IX) { IX = Promise.all([fetch(sz.dataset.i).then(function (r) { if (!r.ok) throw 0; return r.json(); }), window.ILE_DOPASUJ ? 1 : new Promise(function (ok, zle) { var e = document.createElement('script'); e.src = sz.dataset.j; e.onload = ok; e.onerror = zle; document.head.appendChild(e); })]).then(function (R) { return R[0]; }); IX.catch(function () { IX = null; }); } return IX; }
   function bezS() { fs = null; fq = ''; if (szi) szi.hidden = true; }
   function szuk(zapis) { var q = sz.value.replace(/\s+/g, ' ').trim(); if (q === fq && (fs || !q)) return; if (q.length < 2) { if (fs) { bezS(); odN(); if (zapis) adres(); } return; }
-    indeks().then(function (X) { if (sz.value.replace(/\s+/g, ' ').trim() !== q) return; var D = window.ILE_DOPASUJ, W = D.slowa(q), G = W.map(D.grupa).filter(Boolean), R = D.szukaj(q, X.k, X, dz).filter(function (k) { var T = D.slowa(k.t).map(D.grupa).filter(Boolean); return !G.length || !T.length || T.some(function (x) { return G.indexOf(x) >= 0; }); });
+    indeks().then(function (X) { if (sz.value.replace(/\s+/g, ' ').trim() !== q) return; var D = window.ILE_DOPASUJ, W = D.slowa(q), R = D.szukaj(q, X.k, X, dz);
       if (!R.length) R = X.k.filter(function (k) { var T = D.slowa(k.t + ' ' + k.o + ' ' + k.m); return W.length && W.every(function (w) { return T.some(function (x) { return D.toSamo(w, x) || w.length > 3 && x.indexOf(w) === 0; }); }); });
       fs = {}; fq = q; R.forEach(function (k) { fs[k.i] = 1; }); odN(); if (zapis) adres(); }, function () { szi.textContent = 'Nie udało się wczytać wyszukiwarki. Sprawdź internet i spróbuj jeszcze raz.'; szi.hidden = false; }); }
   function odN() { lim = NAR; pin = ''; if (inf) inf.hidden = true; pokaz(); }
