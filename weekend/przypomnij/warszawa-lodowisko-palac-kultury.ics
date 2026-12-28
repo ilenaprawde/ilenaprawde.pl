@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-palac-kultury@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Lodowisko pod Pałacem Kultury w Warszawie – za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Duże miejskie lodowisko w samym centrum\
+ , obok jarmarku. Są łyżwy i chodziki dla dzieci. Warunki: Wstęp woln
+ y\, za łyżwy tylko kaucja. Czynne\, jeśli pozwala pogoda. W święta 
+ inne godziny. Godziny i ewentualne zamknięcia sprawdź przed wyjściem.
+  Sprawdź u organizatora: https://sport.um.warszawa.pl/waw/aktywna-warsz
+ awa/palac-kultury-i-nauki
+URL:https://sport.um.warszawa.pl/waw/aktywna-warszawa/palac-kultury-i-nau
+ ki
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko pod Pałacem Kultury w Warszawie – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

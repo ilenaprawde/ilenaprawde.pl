@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-wilanow@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Lodowisko na Plaży Wilanów – za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Zadaszone lodowisko dzielnicy Wilanów\, 
+ czynne codziennie\, także po południu. Warunki: Wstęp wolny. Łyżwy 
+ wypożyczysz na miejscu. W święta inne godziny. Godziny i ewentualne z
+ amknięcia sprawdź przed wyjściem. Sprawdź u organizatora: https://wi
+ lanow.um.warszawa.pl/-/wilanowskie-lodowisko-rusza-5-grudn-1
+URL:https://wilanow.um.warszawa.pl/-/wilanowskie-lodowisko-rusza-5-grudn-
+ 1
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko na Plaży Wilanów – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

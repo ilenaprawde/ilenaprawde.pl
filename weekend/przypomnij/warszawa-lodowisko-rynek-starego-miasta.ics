@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-rynek-starego-miasta@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Lodowisko na Rynku Starego Miasta – za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Ślizgawka na Rynku Starego Miasta. Na mi
+ ejscu wypożyczysz łyżwy\, kask i chodzik. Warunki: Wstęp wolny\, ły
+ żwy 15 zł za godzinę. Po odwilży albo deszczu bywa zamknięte. W św
+ ięta inne godziny. Godziny i ewentualne zamknięcia sprawdź przed wyj
+ ściem. Sprawdź u organizatora: https://sport.um.warszawa.pl/waw/aktywn
+ a-warszawa/rynek-starego-miasta
+URL:https://sport.um.warszawa.pl/waw/aktywna-warszawa/rynek-starego-miast
+ a
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko na Rynku Starego Miasta – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR
