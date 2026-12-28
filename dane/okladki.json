@@ -441,20 +441,10 @@
    "sub": "2 porcje dziennie",
    "gora": "Mokra karma dla kota, miesiąc:"
   },
-  "90": {
-   "big": "120 zł",
-   "sub": "centrum nauki – najtańszy dzień",
-   "gora": "Ferie w Trójmieście, rodzina 2+2:"
-  },
   "91": {
    "big": "indyk czy wieprzowe?",
    "sub": "gdzie jest więcej mięsa?",
    "gora": "Dwie paczki mielonego po 13,99 zł:"
-  },
-  "92": {
-   "big": "52 zł",
-   "sub": "lodowisko – najtańsze wyjście",
-   "gora": "Ferie w Małopolsce, rodzina 2+2:"
   },
   "93": {
    "big": "Ariel czy Bryza?",
@@ -736,11 +726,6 @@
    "sub": "za litr (z puszki 12,70 zł)",
    "gora": "Ile kosztuje litr coli?"
   },
-  "150": {
-   "big": "448 zł",
-   "sub": "prawie tyle zostaje po roku",
-   "gora": "Jeden papieros dziennie mniej:"
-  },
   "151": {
    "big": "24 zł",
    "sub": "jedno ładowanie: 6 gr",
@@ -930,6 +915,26 @@
    "big": "w kostkach czy sypki?",
    "sub": "ile razy droższe są kostki?",
    "gora": "Ten sam cukier:"
+  },
+  "198": {
+   "big": "damy ci znać",
+   "sub": "mailem albo na Telegramie",
+   "gora": "Czekasz na promocję?"
+  },
+  "199": {
+   "big": "z kartonu czy z pomarańczy?",
+   "sub": "co wychodzi taniej?",
+   "gora": "Szklanka soku pomarańczowego:"
+  },
+  "200": {
+   "big": "dwa małe czy jeden duży?",
+   "sub": "co wychodzi taniej?",
+   "gora": "Jogurt naturalny, ta sama marka:"
+  },
+  "201": {
+   "big": "tarta czy w kostce?",
+   "sub": "co wychodzi taniej?",
+   "gora": "Mozzarella na pizzę, 200 g:"
   }
  }
 }
