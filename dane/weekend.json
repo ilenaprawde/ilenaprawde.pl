@@ -6,7 +6,7 @@
   "swieta": true,
   "nazwa": "Na święta i Nowy Rok"
  },
- "wydanie": "2026-12-27",
+ "wydanie": "2026-12-28",
  "karty": [
   {
    "dla": "wszyscy",
@@ -4585,6 +4585,60 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "skierniewice-nawa-basen-dni-powszednie-swieta",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Skierniewice",
+   "t": "Pływalnia NAWA w Skierniewicach w tygodniu – 15 zł, dzieci 7,50 zł",
+   "org": "Pływalnia Miejska „NAWA” w Skierniewicach",
+   "url": "https://nawa-skierniewice.pl/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-28",
+     "od": "06:10",
+     "do": "21:45"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "06:10",
+     "do": "21:45"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "06:10",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "06:10",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "06:10",
+     "do": "21:45"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 45 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 45,
+   "podstawa": "cennik: od poniedziałku do piątku dorosły 15 zł / 65 min, dzieci i młodzież do 18 lat 7,50 zł; rodzina 2+2 = 2 × 15 zł + 2 × 7,50 zł = 45 zł",
+   "war": "Bilet na 65 minut. Ostatnie wejście o 20:50. Dzieci do 4 lat bezpłatnie. Godziny w sylwestra i święta mogą być inne – sprawdź przed wyjściem.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska pływalnia przy ul. Prusa 6a – bilet na 65 minut, dzieci do 4 lat wchodzą bezpłatnie.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "belchatow-plywalnia-powiatowa-swieta",
    "woj": "lodzkie",
    "wojN": "łódzkie",
@@ -4790,6 +4844,45 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pamiątki łódzkich sportowców i stanowiska do sprawdzenia się w sporcie. Można też zagrać w szachy.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "skierniewice-nawa-basen-weekend-swieta",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Skierniewice",
+   "t": "Pływalnia NAWA w Skierniewicach – 20 zł, dzieci 10 zł",
+   "org": "Pływalnia Miejska „NAWA” w Skierniewicach",
+   "url": "https://nawa-skierniewice.pl/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "06:10",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "06:10",
+     "do": "21:45"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 60,
+   "podstawa": "cennik: w sobotę, niedzielę i święta dorosły 20 zł / 65 min, dzieci i młodzież do 18 lat 10 zł; rodzina 2+2 = 2 × 20 zł + 2 × 10 zł = 60 zł",
+   "war": "Bilet na 65 minut. Ostatnie wejście o 20:50. Dzieci do 4 lat bezpłatnie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska pływalnia przy ul. Prusa 6a – bilet na 65 minut, dzieci do 4 lat wchodzą bezpłatnie.",
    "zrd": "2026-12-28",
    "stala": true,
    "adres": ""
@@ -16908,6 +17001,65 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "sopot-galeria-sztuki-rodzina-swieta",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Sopot",
+   "t": "Państwowa Galeria Sztuki w Sopocie – 20 zł, rodzina 30 zł",
+   "org": "Państwowa Galeria Sztuki w Sopocie",
+   "url": "https://pgs.pl/ceny-biletow/",
+   "kat": "muzeum",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-27",
+     "od": "10:00",
+     "do": "17:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "10:00",
+     "do": "17:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "10:00",
+     "do": "17:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "11:00",
+     "do": "18:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "17:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "10:00",
+     "do": "17:00"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 30 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 30,
+   "podstawa": "cennik: normalny 20 zł, rodzinny 30 zł (najwyżej 2 dorosłych i dzieci do 18 lat) – rodzina 2+2 płaci 30 zł",
+   "war": "Bilet kup najpóźniej pół godziny przed zamknięciem. W święta sprawdź godziny przed wyjściem.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Wystawy sztuki przy placu Zdrojowym. Uczniowie i studenci płacą 10 zł.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "gdansk-muzeum-narodowe-rodzina-swieta",
    "woj": "pomorskie",
    "wojN": "pomorskie",
@@ -26108,6 +26260,17 @@
     "zrd": "2026-12-28"
    },
    {
+    "t": "Państwowa Galeria Sztuki w Sopocie – 20 zł, rodzina 30 zł",
+    "miasto": "Sopot",
+    "org": "Państwowa Galeria Sztuki w Sopocie",
+    "url": "https://pgs.pl/ceny-biletow/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 30 zł",
+    "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-28"
+   },
+   {
     "t": "Muzeum Narodowe w Gdańsku – uczniowie i studenci za 1 zł",
     "miasto": "Gdańsk",
     "org": "Muzeum Narodowe w Gdańsku",
@@ -28105,7 +28268,8 @@
     "Gorlice",
     "Wadowice",
     "Limanowa",
-    "Mszana Dolna"
+    "Mszana Dolna",
+    "Sucha Beskidzka"
    ],
    "g": [
     "Wieliczka",
@@ -28307,7 +28471,9 @@
     "Racibórz",
     "Lubliniec",
     "Cieszyn",
-    "Żywiec"
+    "Żywiec",
+    "Wodzisław Śląski",
+    "Myszków"
    ],
    "g": [
     "Mikołów",

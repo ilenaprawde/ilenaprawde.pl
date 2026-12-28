@@ -10,7 +10,7 @@
   "nazwa": "Na święta i Nowy Rok",
   "pub": "2026-12-24"
  },
- "wydanie": "2026-12-27",
+ "wydanie": "2026-12-28",
  "karty": [
   {
    "dla": "wszyscy",
@@ -5380,6 +5380,62 @@
    "stala": true,
    "adres": "",
    "tyg": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "skierniewice-nawa-basen-tydzien",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Skierniewice",
+   "t": "Pływalnia NAWA w Skierniewicach – 15 zł, dzieci 7,50 zł",
+   "org": "Pływalnia Miejska „NAWA” w Skierniewicach",
+   "url": "https://nawa-skierniewice.pl/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "06:10",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "06:10",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "06:10",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "06:10",
+     "do": "21:45"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 45 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 45,
+   "podstawa": "cennik: od poniedziałku do piątku dorosły 15 zł / 65 min, dzieci i młodzież do 18 lat 7,50 zł; rodzina 2+2 = 2 × 15 zł + 2 × 7,50 zł = 45 zł",
+   "war": "Bilet na 65 minut. Ostatnie wejście o 20:50. Dzieci do 4 lat bezpłatnie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska pływalnia przy ul. Prusa 6a – bilet na 65 minut, dzieci do 4 lat wchodzą bezpłatnie.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
     3,
     4,
     5
