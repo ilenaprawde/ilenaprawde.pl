@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-wesola@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Lodowisko w Wesołej – za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Sezonowe lodowisko dzielnicy z wypożycza
+ lnią łyżew i chodzikami dla najmłodszych. Warunki: Wstęp wolny\, za
+  łyżwy zwrotna kaucja 10 zł. Czynne\, jeśli pozwala pogoda. W świę
+ ta inne godziny. Godziny i ewentualne zamknięcia sprawdź przed wyjści
+ em. Sprawdź u organizatora: https://wesola.um.warszawa.pl/lodowisko
+URL:https://wesola.um.warszawa.pl/lodowisko
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Wesołej – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

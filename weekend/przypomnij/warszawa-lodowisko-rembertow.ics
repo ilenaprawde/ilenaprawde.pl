@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-rembertow@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Lodowisko w Rembertowie – za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Zadaszone lodowisko przy Szkole Podstawow
+ ej nr 376. Wypożyczalnia łyżew jest bezpłatna. Warunki: Wstęp wolny
+ \, łyżwy za zwrotną kaucją 10 zł. W święta inne godziny. Godziny 
+ i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u organizato
+ ra: https://www.sp376.pl/zapraszamy-na-rembertowskie-lodowisko-w-sezonie
+ -2026-2027/
+URL:https://www.sp376.pl/zapraszamy-na-rembertowskie-lodowisko-w-sezonie-
+ 2026-2027/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Rembertowie – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

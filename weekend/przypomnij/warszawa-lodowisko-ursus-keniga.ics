@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-ursus-keniga@ilenaprawde.pl
+DTSTAMP:20261228T050000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Lodowisko w Ursusie\, ul. Keniga – za darmo
+LOCATION:Warszawa
+DESCRIPTION:0 zł wstęp wolny. Lodowisko przy Szkole Podstawowej nr 11. 
+ Łyżwy\, kaski i pingwinki do nauki też są za darmo. Warunki: Bezpła
+ tny wstęp i sprzęt. W dni nauki rano jeżdżą tu szkoły. Czynne\, je
+ śli pozwala pogoda. W święta inne godziny. Godziny i ewentualne zamkn
+ ięcia sprawdź przed wyjściem. Sprawdź u organizatora: https://ursus.
+ um.warszawa.pl/
+URL:https://ursus.um.warszawa.pl/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Ursusie\, ul. Keniga – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR
