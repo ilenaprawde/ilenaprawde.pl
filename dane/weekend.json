@@ -11646,6 +11646,96 @@
    "reczna": true
   },
   {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "radom-lodowisko-korty",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Radom",
+   "t": "Lodowisko MOSiR w Radomiu – rodzina 40 zł, w tygodniu 30 zł",
+   "org": "MOSiR Radom",
+   "url": "https://mosir.radom.pl/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-26",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-27",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-28",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-01",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-06",
+     "od": "9:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 40 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 40,
+   "podstawa": "cennik MOSiR 2026/2027: rodzinny 40 zł w weekend i 30 zł w tygodniu, normalny 20 zł i 15 zł",
+   "war": "W tygodniu bilet 15 zł, ulgowy 10 zł, w weekend 20 zł i 15 zł. Cena za 60 minut. Łyżwy 10 zł. Przerwa 14:00–15:00.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska ślizgawka przy kortach. Bilet rodzinny jest dla 3–5 osób.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": "ul. Bulwarowa 19, Radom",
+   "reczna": true
+  },
+  {
    "dla": "wszyscy",
    "sek": 2,
    "id": "warszawa-lazienki-mlodzi-1zl-swieta",
@@ -15869,6 +15959,98 @@
    "zrd": "2026-12-28",
    "stala": true,
    "adres": ""
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "bialystok-basen-kameralna",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Białystok",
+   "t": "Pływalnia Kameralna w Białymstoku – 19 zł za godzinę",
+   "org": "BOSiR Białystok",
+   "url": "https://miejskoaktywni.pl/cennik-plywalni-kameralnej-1039",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-26",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-28",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-31",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-01",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-04",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-05",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-06",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 19,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 19,
+   "cr": null,
+   "podstawa": "cennik BOSiR (odczyt 28.12.2026): normalny 14 zł do 16:15 w dni powszednie, 19 zł później i w weekend",
+   "war": "Ulgowy 16 zł. Od poniedziałku do piątku do 16:15 taniej: 14 zł, ulgowy 11 zł. Pływalnia Sportowa do 16:15: 15 zł, ulgowy 11 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Najtańszy z miejskich basenów. Przed wyjściem sprawdź, czy są wolne tory.",
+   "zrd": "2026-12-28",
+   "stala": true,
+   "adres": "Białystok",
+   "bg": true,
+   "dop": "",
+   "reczna": true
   },
   {
    "dla": "wszyscy",
