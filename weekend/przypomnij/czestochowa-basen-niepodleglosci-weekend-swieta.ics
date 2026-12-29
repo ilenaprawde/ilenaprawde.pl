@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czestochowa-basen-niepodleglosci-weekend-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T080000
+DTEND;TZID=Europe/Warsaw:20270102T194500
+SUMMARY:Pływalnia w Częstochowie\, al. Niepodległości – weekend 19 
+ zł
+LOCATION:Częstochowa
+DESCRIPTION:19 zł za osobę. Miejska pływalnia z wieżą do skoków i b
+ asenem 25 metrów. Warunki: Część torów bywa zajęta – sprawdź gr
+ afik na stronie pływalni. Sprawdź u organizatora: https://mosir.pl/cen
+ nik/
+URL:https://mosir.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia w Częstochowie\, al. Niepodległości – weekend
+  19 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sucha-beskidzka-lodowisko-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T200000
+SUMMARY:Lodowisko w Suchej Beskidzkiej – 11 zł\, ulgowy 9 zł
+LOCATION:Sucha Beskidzka
+DESCRIPTION:11 zł za osobę · rodzina 2+2: 40 zł. Sezonowe lodowisko 
+ „Biały Orlik” przy centrum sportu „Babia Góra”\, czynne codzie
+ nnie. Warunki: Każdy następny kwadrans: normalny 2\,50 zł\, ulgowy 2 
+ zł. Łyżwy 10 zł za pierwszą godzinę. Dzieci do 7 lat bezpłatnie. 
+ Przerwa techniczna 15:30–16:00. Sprawdź u organizatora: https://sucha
+ -beskidzka.pl/pl/1018/0/lodowisko-sezonowe-bialy-orlik-.html
+URL:https://sucha-beskidzka.pl/pl/1018/0/lodowisko-sezonowe-bialy-orlik-.
+ html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Suchej Beskidzkiej – 11 zł\, ulgowy 9 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

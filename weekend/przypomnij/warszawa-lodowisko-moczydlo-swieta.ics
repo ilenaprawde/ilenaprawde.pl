@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-moczydlo-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T210000
+SUMMARY:Lodowisko Moczydło na Woli – 16 zł\, ulgowy 11 zł
+LOCATION:Warszawa
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 54 zł. Zadaszone lodowisko 
+ przy ul. Górczewskiej 69/73\, bilet na całą ślizgawkę. Warunki: Trz
+ y ślizgawki dziennie\, przerwy 13:00–14:00 i 17:00–18:00. Łyżwy 1
+ 0 zł za godzinę\, kask 7 zł. Sprawdź u organizatora: https://go2wars
+ aw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/
+URL:https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Moczydło na Woli – 16 zł\, ulgowy 11 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

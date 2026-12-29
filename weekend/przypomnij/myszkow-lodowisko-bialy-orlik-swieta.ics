@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:myszkow-lodowisko-bialy-orlik-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T200000
+SUMMARY:Lodowisko w Myszkowie – wstęp i łyżwy za darmo
+LOCATION:Myszków
+DESCRIPTION:0 zł wstęp wolny. Darmowy wstęp\, łyżwy\, kaski i jeźdz
+ iki dla najmłodszych. Myszków\, ul. Leśna 1. Warunki: Przerwa 14:15
+ –15:15. Przy złej pogodzie może być nieczynne\, zadzwoń: 510 751 6
+ 46. Sprawdź u organizatora: https://www.mosirmyszkow.pl/aktualnosci/917
+URL:https://www.mosirmyszkow.pl/aktualnosci/917
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Myszkowie – wstęp i łyżwy za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

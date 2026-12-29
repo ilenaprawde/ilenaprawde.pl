@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-targowek-labiszynska-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T140000
+DTEND;TZID=Europe/Warsaw:20261229T210000
+SUMMARY:Lodowisko na Targówku\, Łabiszyńska – 15 zł\, ulgowy 9 zł
+LOCATION:Warszawa
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 48 zł. Lodowisko w hali\, w
+ ięc pogoda nie przeszkadza. Adres: ul. Łabiszyńska 20. Warunki: W śr
+ odku dnia są przerwy na czyszczenie lodu. Łyżwy 12 zł za godzinę\, 
+ kask 2 zł. Sprawdź u organizatora: https://go2warsaw.pl/lodowiska-w-wa
+ rszawie-w-sezonie-2026-2027/
+URL:https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko na Targówku\, Łabiszyńska – 15 zł\, ulgowy 9 
+ zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

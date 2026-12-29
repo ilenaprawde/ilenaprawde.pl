@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bochnia-basen-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T213000
+SUMMARY:Kryta pływalnia w Bochni – godzina 20 zł\, ulgowy 16 zł
+LOCATION:Bochnia
+DESCRIPTION:20 zł za osobę. Miejska pływalnia czynna od rana do wieczo
+ ra. Dzieci do 3 lat wchodzą za darmo. Warunki: Przed 10:00 taniej: 18 z
+ ł\, ulgowy 14 zł. Rodzina z dzieckiem: 18 zł dorosły\, 14 zł dzieck
+ o. Sprawdź u organizatora: https://basenbochnia.pl/wp-content/uploads/2
+ 026/01/Bochnia_kryta_plywalnia_cennik_www.pdf
+URL:https://basenbochnia.pl/wp-content/uploads/2026/01/Bochnia_kryta_plyw
+ alnia_cennik_www.pdf
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kryta pływalnia w Bochni – godzina 20 zł\, ulgowy 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

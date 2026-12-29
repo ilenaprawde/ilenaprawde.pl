@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorlice-basen-do-14-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T060000
+DTEND;TZID=Europe/Warsaw:20270102T140000
+SUMMARY:Basen w Gorlicach do 14:00 – rodzina 60 zł za 100 minut
+LOCATION:Gorlice
+DESCRIPTION:18 zł za osobę · rodzina 2+2: 60 zł. Bilet rodzinny jest 
+ na 100 minut\, zwykły na 70 minut. Warunki: Cena na wejścia do 14:00. 
+ Później normalny 21 zł\, rodzinny 2+2 72 zł. Sprawdź u organizatora
+ : https://www.osir.gorlice.pl/cenniki
+URL:https://www.osir.gorlice.pl/cenniki
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen w Gorlicach do 14:00 – rodzina 60 zł za 100 minut
+END:VALARM
+END:VEVENT
+END:VCALENDAR

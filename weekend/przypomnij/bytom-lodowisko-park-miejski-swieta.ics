@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bytom-lodowisko-park-miejski-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T160000
+DTEND;TZID=Europe/Warsaw:20261229T204500
+SUMMARY:Lodowisko w Parku Miejskim w Bytomiu – 8 zł
+LOCATION:Bytom
+DESCRIPTION:8 zł za osobę · rodzina 2+2: 32 zł. Lodowisko pod chmurk
+ ą przy ul. Wrocławskiej\, obok kąpieliska. Warunki: Ślizgawka trwa 4
+ 5 minut\, wejścia o pełnych godzinach. Łyżwy 8 zł\, szafka 10 zł z
+ wrotne. Sprawdź u organizatora: https://osir.bytom.pl/lodowisko-plenero
+ we
+URL:https://osir.bytom.pl/lodowisko-plenerowe
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Parku Miejskim w Bytomiu – 8 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

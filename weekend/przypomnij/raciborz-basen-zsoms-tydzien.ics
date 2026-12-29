@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:raciborz-basen-zsoms-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T191500
+DTEND;TZID=Europe/Warsaw:20270107T200000
+SUMMARY:Pływalnia ZSOMS w Raciborzu – 10 zł\, ulgowy 8 zł
+LOCATION:Racibórz
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 36 zł. Szkolna pływalnia o
+ twarta wieczorem dla mieszkańców\, 45 minut w wodzie. Warunki: Wejści
+ e tylko o podanych godzinach. W ferie i święta sprawdź\, czy pływaln
+ ia działa. Sprawdź u organizatora: https://www.smsraciborz.pl/nasze-dy
+ scypliny/kryta-plywalnia-zsoms
+URL:https://www.smsraciborz.pl/nasze-dyscypliny/kryta-plywalnia-zsoms
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia ZSOMS w Raciborzu – 10 zł\, ulgowy 8 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

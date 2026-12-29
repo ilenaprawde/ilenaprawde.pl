@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gniezno-plywalnia-jolenty-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Pływalnia przy ul. Jolenty w Gnieźnie – 19 zł\, ulgowy 17 z
+ ł
+LOCATION:Gniezno
+DESCRIPTION:19 zł za osobę. Kryta pływalnia miejska. W tygodniu bilet 
+ jest o złotówkę tańszy. Warunki: Każda minuta ponad godzinę 35 gr.
+  Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u o
+ rganizatora: https://www.basengniezno.pl/userfiles/files/CennikPDF/Cenni
+ k1plywalnia.pdf
+URL:https://www.basengniezno.pl/userfiles/files/CennikPDF/Cennik1plywalni
+ a.pdf
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia przy ul. Jolenty w Gnieźnie – 19 zł\, ulgowy 1
+ 7 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

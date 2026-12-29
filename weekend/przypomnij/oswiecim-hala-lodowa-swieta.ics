@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:oswiecim-hala-lodowa-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Hala Lodowa w Oświęcimiu – 15 zł\, rodzina 54 zł
+LOCATION:Oświęcim
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 54 zł. Kryta hala\, więc p
+ ogoda nie przeszkadza. Warunki: Ślizgawki według harmonogramu na stron
+ ie. Łyżwy 12 zł. Z Kartą Mieszkańca 11\,25 zł. Godziny i ewentualn
+ e zamknięcia sprawdź przed wyjściem. Sprawdź u organizatora: https:/
+ /mosir.oswiecim.pl/hala-lodowa/cennik/
+URL:https://mosir.oswiecim.pl/hala-lodowa/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Hala Lodowa w Oświęcimiu – 15 zł\, rodzina 54 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

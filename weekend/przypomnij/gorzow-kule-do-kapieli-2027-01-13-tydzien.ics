@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-kule-do-kapieli-2027-01-13-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270113T170000
+DTEND;TZID=Europe/Warsaw:20270113T190000
+SUMMARY:Prezent na Dzień Babci: dzieci robią kule do kąpieli – 20 z
+ ł
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:20 zł za osobę. Dzieci robią pachnące kule i sól do kąp
+ ieli na prezent. Warunki: Klub Zodiak\, ul. Słoneczna 62a. Zapisy: 785 
+ 187 282\, liczba miejsc ograniczona. Płatność gotówką. Sprawdź u o
+ rganizatora: https://mckgorzow.pl/event/kule-i-sol-do-kapieli-prezenty-n
+ a-dzien-babci-i-dziadka-warsztaty-dla-dzieci/
+URL:https://mckgorzow.pl/event/kule-i-sol-do-kapieli-prezenty-na-dzien-ba
+ bci-i-dziadka-warsztaty-dla-dzieci/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Prezent na Dzień Babci: dzieci robią kule do kąpieli – 2
+ 0 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

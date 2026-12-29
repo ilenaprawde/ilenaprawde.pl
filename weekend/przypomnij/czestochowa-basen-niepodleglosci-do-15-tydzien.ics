@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czestochowa-basen-niepodleglosci-do-15-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T060000
+DTEND;TZID=Europe/Warsaw:20270107T150000
+SUMMARY:Pływalnia w Częstochowie\, al. Niepodległości – do 15:00 za
+  16 zł
+LOCATION:Częstochowa
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 54 zł. Miejska pływalnia p
+ rzy al. Niepodległości z wieżą do skoków. Warunki: Od poniedziałku
+  do piątku do 15:00\; później 19 zł. Część torów bywa zajęta 
+ – sprawdź grafik. Sprawdź u organizatora: https://mosir.pl/cennik/
+URL:https://mosir.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia w Częstochowie\, al. Niepodległości – do 15:0
+ 0 za 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

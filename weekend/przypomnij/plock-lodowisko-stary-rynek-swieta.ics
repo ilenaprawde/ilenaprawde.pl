@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:plock-lodowisko-stary-rynek-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T210000
+SUMMARY:Lodowisko na Starym Rynku w Płocku – 15 zł
+LOCATION:Płock
+DESCRIPTION:15 zł za osobę. Blisko 600 m² lodu przed ratuszem\, do ko
+ ńca lutego. Warunki: Wejścia o pełnych godzinach\, przerwa 14:00–15
+ :00. Są też bilety ulgowe i rodzinne. Łyżwy na miejscu. Sprawdź u o
+ rganizatora: https://nowy.plock.eu/mieszkaniec/zapraszamy-na-lodowisko/
+URL:https://nowy.plock.eu/mieszkaniec/zapraszamy-na-lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko na Starym Rynku w Płocku – 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

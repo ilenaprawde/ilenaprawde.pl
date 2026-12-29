@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gliwice-basen-olimpijczyk-rodzina-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Pływalnia Olimpijczyk w Gliwicach – rodzina 48 zł
+LOCATION:Gliwice
+DESCRIPTION:48 zł rodzina 2+2. Największa kryta pływalnia miasta\, z b
+ asenem 50-metrowym dzielonym na tory. Warunki: Bez biletu rodzinnego: no
+ rmalny 21 zł\, ulgowy 15 zł. Z Gliwicką Kartą Mieszkańca rodzina p
+ łaci 34 zł. Godziny i ewentualne zamknięcia sprawdź przed wyjściem.
+  Sprawdź u organizatora: https://sport.gliwice.eu/sites/default/files/h
+ tml_page/attachments/Cennik_Olimpijczyk_0.pdf
+URL:https://sport.gliwice.eu/sites/default/files/html_page/attachments/Ce
+ nnik_Olimpijczyk_0.pdf
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Olimpijczyk w Gliwicach – rodzina 48 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

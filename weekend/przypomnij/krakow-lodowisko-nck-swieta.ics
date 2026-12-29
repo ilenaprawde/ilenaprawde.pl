@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krakow-lodowisko-nck-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T203000
+SUMMARY:Lodowisko NCK w Krakowie – 14 zł\, rodzina 52 zł
+LOCATION:Kraków
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 52 zł. Ślizgawka w sercu N
+ owej Huty\, przed Nowohuckim Centrum Kultury. Warunki: Ślizgawka trwa 4
+ 5 minut. Łyżwy\, kask lub pingwinek po 12 zł. Sprawdź u organizatora
+ : https://nck.krakow.pl/oferta/lodowisko/
+URL:https://nck.krakow.pl/oferta/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko NCK w Krakowie – 14 zł\, rodzina 52 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

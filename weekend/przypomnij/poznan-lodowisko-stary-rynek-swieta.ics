@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poznan-lodowisko-stary-rynek-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T110000
+DTEND;TZID=Europe/Warsaw:20261229T210000
+SUMMARY:Lodowisko na Starym Rynku w Poznaniu – 20 zł\, ulgowy 15 zł
+LOCATION:Poznań
+DESCRIPTION:20 zł za osobę. Ślizgawka wśród kamienic\, ostatnie dni 
+ – działa do 6 stycznia. Warunki: Wejścia o pełnych godzinach. Łyż
+ wy 15 zł. Godziny w sylwestra i Nowy Rok sprawdź na miejscu. Sprawdź 
+ u organizatora: https://visitpoznan.pl/lodowisko-na-starym-rynku
+URL:https://visitpoznan.pl/lodowisko-na-starym-rynku
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko na Starym Rynku w Poznaniu – 20 zł\, ulgowy 15 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

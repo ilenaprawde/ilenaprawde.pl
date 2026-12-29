@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-basen-muszelka-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T060000
+DTEND;TZID=Europe/Warsaw:20270102T220000
+SUMMARY:Pływalnia Muszelka w Rzeszowie – 16 zł za godzinę\, ulgowy 1
+ 4 zł
+LOCATION:Rzeszów
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 60 zł. Miejska kryta pływa
+ lnia\, 60 minut od wejścia do wyjścia. Warunki: Senior 60+ płaci 10 z
+ ł. Z Rzeszowską Kartą Rodziny połowa ceny. Sprawdź u organizatora: 
+ https://rosir.pl/nasze-obiekty/plywalnia-kryta-muszelka/cennik/
+URL:https://rosir.pl/nasze-obiekty/plywalnia-kryta-muszelka/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Muszelka w Rzeszowie – 16 zł za godzinę\, ulgo
+ wy 14 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:suwalki-lodowisko-sp11-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T110000
+DTEND;TZID=Europe/Warsaw:20270102T194500
+SUMMARY:Lodowisko w Suwałkach – 10 zł za 45 minut
+LOCATION:Suwałki
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 40 zł. Kryte lodowisko przy
+  Szkole Podstawowej nr 11\, ul. Szpitalna 66. Warunki: Łyżwy 8 zł\, k
+ ask 3 zł. Wejścia według harmonogramu na stronie. Sprawdź u organiza
+ tora: https://osir.suwalki.pl/nasze-obiekty/lodowisko/
+URL:https://osir.suwalki.pl/nasze-obiekty/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Suwałkach – 10 zł za 45 minut
+END:VALARM
+END:VEVENT
+END:VCALENDAR

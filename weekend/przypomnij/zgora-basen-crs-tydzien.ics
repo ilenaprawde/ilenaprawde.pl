@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zgora-basen-crs-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T060000
+DTEND;TZID=Europe/Warsaw:20261229T210000
+SUMMARY:Basen CRS w Zielonej Górze – w tygodniu 15 zł za godzinę
+LOCATION:Zielona Góra
+DESCRIPTION:15 zł za osobę · rodzina 2+2: 54 zł. Basen sportowy i rek
+ reacyjny ze zjeżdżalniami w Centrum Rekreacyjno-Sportowym. Warunki: Os
+ tatnie wejście o 20:00. Atrakcje działają od 10:00\, wcześniej tylko
+  basen sportowy. Sprawdź u organizatora: https://www.mosir.zgora.pl/obi
+ ekty/basen-centrum-rekreacyjno-sportowego/
+URL:https://www.mosir.zgora.pl/obiekty/basen-centrum-rekreacyjno-sportowe
+ go/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen CRS w Zielonej Górze – w tygodniu 15 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

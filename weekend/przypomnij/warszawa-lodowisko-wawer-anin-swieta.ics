@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:warszawa-lodowisko-wawer-anin-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T204500
+SUMMARY:Lodowisko w Aninie – 13 zł za 90 minut\, ulgowy 8 zł
+LOCATION:Warszawa
+DESCRIPTION:13 zł za osobę · rodzina 2+2: 42 zł. Zadaszone lodowisko 
+ przy ul. V Poprzecznej 22 w Wawrze. Warunki: Sesje po 90 minut\, pierwsz
+ a o 9:00\, ostatnia o 19:30. Łyżwy z wypożyczalni osobno. Sprawdź u 
+ organizatora: https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-
+ 2027/
+URL:https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Aninie – 13 zł za 90 minut\, ulgowy 8 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

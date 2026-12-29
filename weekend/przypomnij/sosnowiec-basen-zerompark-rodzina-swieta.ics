@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sosnowiec-basen-zerompark-rodzina-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T061500
+DTEND;TZID=Europe/Warsaw:20261229T213000
+SUMMARY:ŻeromPark w Sosnowcu – basen dla rodziny 2+2 za 59 zł
+LOCATION:Sosnowiec
+DESCRIPTION:59 zł rodzina 2+2. Basen sportowy\, brodzik z atrakcjami i w
+ anny z hydromasażem. Warunki: Dziecko do 7 lat wchodzi z rodzicem bezp
+ łatnie. Bilet normalny 23 zł\, ulgowy 15 zł. Sprawdź u organizatora:
+  https://www.mosir.sosnowiec.pl/obiekty-mosir/plywalnia-kryta-i-silownia
+ .html
+URL:https://www.mosir.sosnowiec.pl/obiekty-mosir/plywalnia-kryta-i-silown
+ ia.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:ŻeromPark w Sosnowcu – basen dla rodziny 2+2 za 59 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

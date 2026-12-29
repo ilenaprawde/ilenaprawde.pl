@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wlodawa-basen-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T200000
+SUMMARY:Basen we Włodawie – godzina 17 zł\, ulgowy 15 zł
+LOCATION:Włodawa
+DESCRIPTION:17 zł za osobę. Miejska pływalnia. W weekend jest tańszy 
+ bilet na 2 godziny dla rodziny. Warunki: W weekend od 3 osób: 2 godziny
+  po 20 zł od osoby. Dzieci do 3 lat za darmo. | Dzieci do 3 lat za darm
+ o. Dwie godziny: 25 zł\, ulgowy 20 zł. Sprawdź u organizatora: http:/
+ /mosir.wlodawa.eu/cennik-od-01-01-2026-r/
+URL:http://mosir.wlodawa.eu/cennik-od-01-01-2026-r/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen we Włodawie – godzina 17 zł\, ulgowy 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

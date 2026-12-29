@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gliwice-lodowisko-tafla-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Lodowisko Tafla w Gliwicach – rodzina 2+2 za 50 zł
+LOCATION:Gliwice
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 50 zł. Kryte lodowisko poli
+ techniki przy ul. Akademickiej 29. Warunki: Cena za godzinę. Zniżka ro
+ dzinna od dwójki dzieci. Łyżwy 12 zł\, szafka 5 zł zwrotne. Rozkła
+ d ślizgawek na stronie. Godziny i ewentualne zamknięcia sprawdź przed
+  wyjściem. Sprawdź u organizatora: https://www.polsl.pl/rjo6-os/wp-con
+ tent/uploads/sites/719/2026/11/Cennik-lodowisko-2027.pdf
+URL:https://www.polsl.pl/rjo6-os/wp-content/uploads/sites/719/2026/11/Cen
+ nik-lodowisko-2027.pdf
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Tafla w Gliwicach – rodzina 2+2 za 50 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

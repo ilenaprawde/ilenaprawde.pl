@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:opole-lodowisko-toyota-park-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T210000
+SUMMARY:Lodowisko w Toyota Park w Opolu – 14 zł\, ulgowy 10 zł
+LOCATION:Opole
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 48 zł. Aż 1800 m² lodu pr
+ zy ul. Oleskiej 70. Warunki: Lodowisko pod chmurką – przy odwilży by
+ wa zamknięte\, sprawdź stronę. Łyżwy 10 zł. Sprawdź u organizator
+ a: https://mosir.opole.pl/obiekty/lodowisko-sezonowe/
+URL:https://mosir.opole.pl/obiekty/lodowisko-sezonowe/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Toyota Park w Opolu – 14 zł\, ulgowy 10 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

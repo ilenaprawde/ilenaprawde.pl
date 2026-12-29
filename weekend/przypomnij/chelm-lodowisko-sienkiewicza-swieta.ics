@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:chelm-lodowisko-sienkiewicza-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T190000
+SUMMARY:Lodowisko w Chełmie – 17 zł\, ulgowy 13 zł
+LOCATION:Chełm
+DESCRIPTION:17 zł za osobę · rodzina 2+2: 60 zł. Lodowisko pod chmurk
+ ą przy ul. Sienkiewicza 22. Warunki: Z wypożyczeniem łyżew 25 zł\, 
+ ulgowy 21 zł. Sprawdź u organizatora: https://mosir.chelm.pl/otwarcie-
+ lodowiska-przy-ul-sienkiewicza/
+URL:https://mosir.chelm.pl/otwarcie-lodowiska-przy-ul-sienkiewicza/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Chełmie – 17 zł\, ulgowy 13 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bytom-basen-osir-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T060000
+DTEND;TZID=Europe/Warsaw:20261229T220000
+SUMMARY:Pływalnia kryta w Bytomiu – 14 zł za godzinę
+LOCATION:Bytom
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 48 zł. Basen pływacki i re
+ kreacyjny przy ul. Parkowej 1. Warunki: Ostatnie wejście w dni powszedn
+ ie o 19:00\, w weekend o 19:30. Do godziny dolicza się 15 minut na prze
+ branie. Sprawdź u organizatora: https://osir.bytom.pl/nasze-obiekty/ply
+ walnie/plywalnia-kryta/
+URL:https://osir.bytom.pl/nasze-obiekty/plywalnie/plywalnia-kryta/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia kryta w Bytomiu – 14 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

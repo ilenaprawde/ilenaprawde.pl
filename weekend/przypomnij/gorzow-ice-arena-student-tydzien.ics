@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-ice-arena-student-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Ice Arena w Gorzowie – studencki czwartek za 15 zł
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:15 zł za osobę. Godzina na zadaszonym lodowisku przy Słowi
+ ance. Warunki: Dla studentów do 26 lat z ważną legitymacją. Łyżwy 
+ 12 zł. Godziny i ewentualne zamknięcia sprawdź przed wyjściem. Spraw
+ dź u organizatora: https://slowianka.pl/oferta-promocyjna-sezon-2026-20
+ 27/
+URL:https://slowianka.pl/oferta-promocyjna-sezon-2026-2027/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Ice Arena w Gorzowie – studencki czwartek za 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

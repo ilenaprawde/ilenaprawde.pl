@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:radzyn-basen-14-15-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T140000
+DTEND;TZID=Europe/Warsaw:20270102T150000
+SUMMARY:Basen w Radzyniu Podlaskim – o 14:00 za 10 zł\, ulgowy 7 zł
+LOCATION:Radzyń Podlaski
+DESCRIPTION:10 zł za osobę zamiast 20 zł. Najtańsza godzina na miejsk
+ iej pływalni. Warunki: Wejście między 14:00 a 14:59\, bilet na godzin
+ ę. O innej porze normalny 20 zł\, ulgowy 14 zł. Sprawdź u organizato
+ ra: https://mosir-radzyn.pl/bilety/
+URL:https://mosir-radzyn.pl/bilety/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen w Radzyniu Podlaskim – o 14:00 za 10 zł\, ulgowy 7 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

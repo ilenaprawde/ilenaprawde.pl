@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-basen-matuszczaka-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T060000
+DTEND;TZID=Europe/Warsaw:20261229T150000
+SUMMARY:Pływalnia Matuszczaka w Rzeszowie – do 15:00 za 16 zł
+LOCATION:Rzeszów
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 60 zł. Miejska pływalnia p
+ rzy ul. Matuszczaka\, 60 minut od wejścia do wyjścia. Warunki: Od poni
+ edziałku do piątku do 15:00\; później 18 zł. Senior 60+ zawsze pła
+ ci 12 zł. Sprawdź u organizatora: https://rosir.pl/nasze-obiekty/plywa
+ lnia-kryta-matuszczaka/cennik/
+URL:https://rosir.pl/nasze-obiekty/plywalnia-kryta-matuszczaka/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Matuszczaka w Rzeszowie – do 15:00 za 16 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

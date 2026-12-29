@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wodzislaw-lodowisko-trzy-wzgorza-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T200000
+SUMMARY:Lodowisko w Wodzisławiu Śląskim – 10 zł\, ulgowy 7 zł
+LOCATION:Wodzisław Śląski
+DESCRIPTION:10 zł za osobę · rodzina 2+2: 34 zł. Miejskie lodowisko w
+  Rodzinnym Parku Rozrywki „Trzy Wzgórza”\, dla rodzin i znajomych. 
+ Warunki: Wejście o pełnej godzinie na 45 minut\, na tafli najwyżej 10
+ 0 osób. Łyżwy z wypożyczalni 8 zł\, kask 3 zł. Przerwa na czyszcze
+ nie lodu 14:00–15:00. Sprawdź u organizatora: https://wodzislaw-slask
+ i.pl/aktualnosci/miejskie-lodowisko-otwarte-26-grudnia-.html
+URL:https://wodzislaw-slaski.pl/aktualnosci/miejskie-lodowisko-otwarte-26
+ -grudnia-.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Wodzisławiu Śląskim – 10 zł\, ulgowy 7 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

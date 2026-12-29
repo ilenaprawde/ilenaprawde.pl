@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rzeszow-basen-delfin-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T060000
+DTEND;TZID=Europe/Warsaw:20270102T220000
+SUMMARY:Pływalnia Delfin w Rzeszowie – 16 zł za godzinę\, ulgowy 14 
+ zł
+LOCATION:Rzeszów
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 60 zł. Miejska kryta pływa
+ lnia\, 60 minut od wejścia do wyjścia. Warunki: Senior 60+ płaci 10 z
+ ł. Z Rzeszowską Kartą Rodziny połowa ceny. Sprawdź u organizatora: 
+ https://rosir.pl/nasze-obiekty/plywalnia-kryta-delfin/cennik-krytej-plyw
+ alni-delfin/
+URL:https://rosir.pl/nasze-obiekty/plywalnia-kryta-delfin/cennik-krytej-p
+ lywalni-delfin/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Delfin w Rzeszowie – 16 zł za godzinę\, ulgowy
+  14 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

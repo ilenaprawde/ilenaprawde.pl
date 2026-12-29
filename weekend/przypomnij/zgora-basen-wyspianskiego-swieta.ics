@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zgora-basen-wyspianskiego-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T063000
+DTEND;TZID=Europe/Warsaw:20261229T220000
+SUMMARY:Basen przy Wyspiańskiego w Zielonej Górze – 6 zł
+LOCATION:Zielona Góra
+DESCRIPTION:6 zł za osobę · rodzina 2+2: 22 zł. Najtańszy basen w mi
+ eście\, sportowy\, bez zjeżdżalni. Warunki: Część torów bywa zaj
+ ęta – dostępność torów jest na stronie. Sprawdź u organizatora: 
+ https://www.mosir.zgora.pl/obiekty/kompleks-sportowy-ul-wyspianskiego/
+URL:https://www.mosir.zgora.pl/obiekty/kompleks-sportowy-ul-wyspianskiego
+ /
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen przy Wyspiańskiego w Zielonej Górze – 6 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

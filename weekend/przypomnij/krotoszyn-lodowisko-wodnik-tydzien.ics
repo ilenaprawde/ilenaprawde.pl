@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krotoszyn-lodowisko-wodnik-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T130000
+DTEND;TZID=Europe/Warsaw:20261229T210000
+SUMMARY:Lodowisko Wodnik w Krotoszynie – w tygodniu 16 zł za 2 godziny
+LOCATION:Krotoszyn
+DESCRIPTION:16 zł za osobę · rodzina 2+2: 56 zł. Bilet na całe 2 god
+ ziny jazdy. Dzieci do 5 lat wchodzą za darmo. Warunki: Przerwa 16:00–
+ 17:00. Łyżwy 12 zł. Sprawdź u organizatora: https://csir.krotoszyn.p
+ l/strona-4271-lodowisko_przy_ul_mahle_4.html
+URL:https://csir.krotoszyn.pl/strona-4271-lodowisko_przy_ul_mahle_4.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Wodnik w Krotoszynie – w tygodniu 16 zł za 2 god
+ ziny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

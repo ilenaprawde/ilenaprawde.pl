@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kielce-basen-foka-rodzina-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Pływalnia Foka w Kielcach – 20 zł\, rodzina 52 zł
+LOCATION:Kielce
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 52 zł. Miejska pływalnia\,
+  25 metrów. Warunki: Bilet na 60 minut. Wolne miejsca na każdą godzin
+ ę są w tabeli na stronie. Godziny i ewentualne zamknięcia sprawdź pr
+ zed wyjściem. Sprawdź u organizatora: https://mosir.kielce.eu/pl/obiek
+ ty/baseny/foka
+URL:https://mosir.kielce.eu/pl/obiekty/baseny/foka
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Foka w Kielcach – 20 zł\, rodzina 52 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

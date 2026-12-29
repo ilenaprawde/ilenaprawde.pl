@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gdansk-plywalnia-stogi-rodzina-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Pływalnia Stogi w Gdańsku – godzina 20 zł\, rodzina 52 zł
+LOCATION:Gdańsk
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 52 zł. Miejski basen z cen
+ ą za godzinę w weekend. Dzieci do 4 lat wchodzą za darmo. Warunki: Ce
+ ny weekendowe. Dłuższy pobyt kosztuje 28–33 gr za minutę. Godziny i
+  ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u organizator
+ a: https://plywalniegdansk.pl/plywalnia-stogi/cennik/
+URL:https://plywalniegdansk.pl/plywalnia-stogi/cennik/
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Stogi w Gdańsku – godzina 20 zł\, rodzina 52 z
+ ł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:krosno-lodowisko-kryte-weekend-rano-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T130000
+SUMMARY:Kryte lodowisko w Krośnie – 18 zł do 13:00 w weekend
+LOCATION:Krosno
+DESCRIPTION:18 zł za osobę. Zadaszone lodowisko MOSiR – można jeźdz
+ ić bez względu na pogodę. Warunki: Wejścia o stałych godzinach: 9:0
+ 0\, 10:30\, 12:00 (po 1 godzinie). Po 13:00 drożej (normalny 20 zł). 
+ Łyżwy 12 zł\, kask dla dzieci 5 zł. Sprawdź u organizatora: https:/
+ /mosirkrosno.pl/obiekty/lodowisko-kryte/
+URL:https://mosirkrosno.pl/obiekty/lodowisko-kryte/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Kryte lodowisko w Krośnie – 18 zł do 13:00 w weekend
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-muzeum-sportu-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270113T100000
+DTEND;TZID=Europe/Warsaw:20270113T160000
+SUMMARY:Muzeum Sportu w Łodzi – w środę za darmo
+LOCATION:Łódź
+DESCRIPTION:0 zł wstęp wolny. Pamiątki łódzkich sportowców i stanow
+ iska do sprawdzenia się w sporcie. Można też zagrać w szachy. Warunk
+ i: Za darmo wystawy stałe. Wejdź najpóźniej 45 minut przed zamknięc
+ iem. Sprawdź u organizatora: https://muzeum-lodz.pl/en/museum-of-sports
+ -and-tourism-plan-your-visit/
+URL:https://muzeum-lodz.pl/en/museum-of-sports-and-tourism-plan-your-visi
+ t/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Sportu w Łodzi – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

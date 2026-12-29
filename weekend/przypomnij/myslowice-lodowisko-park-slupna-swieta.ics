@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:myslowice-lodowisko-park-slupna-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T200000
+SUMMARY:Lodowisko w Parku Słupna w Mysłowicach – wstęp wolny
+LOCATION:Mysłowice
+DESCRIPTION:0 zł wstęp wolny. Darmowa ślizgawka w parku\, czynna siede
+ m dni w tygodniu. Warunki: Przerwa: 13:00–15:00\, w sobotę do 16:15. 
+ Łyżwy 10 zł\, pingwinki do nauki jazdy bezpłatne. Sprawdź u organiz
+ atora: https://mosir.myslowice.pl/obiekty/lodowisko
+URL:https://mosir.myslowice.pl/obiekty/lodowisko
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Parku Słupna w Mysłowicach – wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

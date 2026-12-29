@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:jaslo-lodowisko-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Lodowisko w Jaśle – godzina 14 zł\, rodzina 40 zł
+LOCATION:Jasło
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 40 zł. Im więcej osób\, t
+ ym taniej. Można też kupić bilet na 2 godziny. Warunki: W poniedział
+ ki nieczynne. Bilet rodzinny od 3 osób\, najwyżej 2 dorosłych. Godzin
+ y i ewentualne zamknięcia sprawdź przed wyjściem. Sprawdź u organiza
+ tora: https://mosir-jaslo.pl/db/text_cennik/a87cf60312.pdf
+URL:https://mosir-jaslo.pl/db/text_cennik/a87cf60312.pdf
+BEGIN:VALARM
+TRIGGER:PT8H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Jaśle – godzina 14 zł\, rodzina 40 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

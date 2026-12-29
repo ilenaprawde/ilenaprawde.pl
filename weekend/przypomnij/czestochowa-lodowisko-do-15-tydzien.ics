@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czestochowa-lodowisko-do-15-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T150000
+SUMMARY:Lodowisko w Częstochowie – do 15:00 za 14 zł
+LOCATION:Częstochowa
+DESCRIPTION:14 zł za osobę · rodzina 2+2: 46 zł. Zadaszone lodowisko 
+ w centrum\, przy ul. Boya-Żeleńskiego. Warunki: Od poniedziałku do pi
+ ątku do 15:00\; później 19 zł. Kask wypożyczysz za darmo\, łyżwy 
+ 11 zł za godzinę. Sprawdź u organizatora: https://mosir.pl/cennik/
+URL:https://mosir.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Częstochowie – do 15:00 za 14 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

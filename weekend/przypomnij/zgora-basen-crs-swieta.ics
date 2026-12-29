@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zgora-basen-crs-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T070000
+DTEND;TZID=Europe/Warsaw:20270102T210000
+SUMMARY:Basen CRS w Zielonej Górze – weekend 19 zł za godzinę
+LOCATION:Zielona Góra
+DESCRIPTION:19 zł za osobę. Basen sportowy i rekreacyjny ze zjeżdżaln
+ iami w Centrum Rekreacyjno-Sportowym. Warunki: Ostatnie wejście o 20:00
+ . Atrakcje działają od 9:00\, wcześniej tylko basen sportowy. Potrzeb
+ ny obcisły strój. Sprawdź u organizatora: https://www.mosir.zgora.pl/
+ obiekty/basen-centrum-rekreacyjno-sportowego/
+URL:https://www.mosir.zgora.pl/obiekty/basen-centrum-rekreacyjno-sportowe
+ go/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen CRS w Zielonej Górze – weekend 19 zł za godzinę
+END:VALARM
+END:VEVENT
+END:VCALENDAR

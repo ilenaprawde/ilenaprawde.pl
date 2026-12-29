@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:katowice-basen-burowiec-ulgowy-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T060000
+DTEND;TZID=Europe/Warsaw:20261229T220000
+SUMMARY:Basen Burowiec w Katowicach – uczeń\, student\, emeryt 12\,50 
+ zł
+LOCATION:Katowice
+DESCRIPTION:12\,50 zł za osobę. Miejski basen w dzielnicy Burowiec\, cz
+ ynny codziennie od 6:00. Warunki: Ulga z ważną legitymacją\, do 26. r
+ oku życia. Dzieci do 3 lat bezpłatnie. 1 stycznia nieczynne. Sprawdź 
+ u organizatora: https://burowiec.wodociagi.katowice.pl/cennik
+URL:https://burowiec.wodociagi.katowice.pl/cennik
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Basen Burowiec w Katowicach – uczeń\, student\, emeryt 12\
+ ,50 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

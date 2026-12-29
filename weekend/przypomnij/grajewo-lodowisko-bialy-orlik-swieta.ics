@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:grajewo-lodowisko-bialy-orlik-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T203000
+SUMMARY:Lodowisko w Grajewie – wstęp wolny
+LOCATION:Grajewo
+DESCRIPTION:0 zł wstęp wolny. Sezonowe lodowisko na Orliku przy ul. 11 
+ Listopada. Przyjdź z własnymi łyżwami. Warunki: Czynne od grudnia do
+  lutego\, jeśli pozwala pogoda. Łyżwy z wypożyczalni 15 zł za godzi
+ nę. Sprawdź u organizatora: https://mosirgrajewo.pl/obiektysportowe/lo
+ dowisko/
+URL:https://mosirgrajewo.pl/obiektysportowe/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko w Grajewie – wstęp wolny
+END:VALARM
+END:VEVENT
+END:VCALENDAR

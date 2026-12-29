@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lodz-muzeum-wlokiennictwa-sroda-bezplatnie-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270113T120000
+DTEND;TZID=Europe/Warsaw:20270113T170000
+SUMMARY:Muzeum Włókiennictwa w Łodzi – w środę za darmo
+LOCATION:Łódź
+DESCRIPTION:0 zł wstęp wolny. Dawna fabryka przy ul. Piotrkowskiej 282.
+  W środę wystawy stałe bez płacenia. Warunki: Za darmo wystawy stał
+ e\, czasowe są płatne. Weź bezpłatną wejściówkę z kasy. Sprawdź
+  u organizatora: https://cmwl.pl/public/informacje/godziny-otwarcia
+URL:https://cmwl.pl/public/informacje/godziny-otwarcia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Muzeum Włókiennictwa w Łodzi – w środę za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

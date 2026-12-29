@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czestochowa-czas-prochu-2027-01-13-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270113T170000
+DTEND;TZID=Europe/Warsaw:20270113T190000
+SUMMARY:Ratusz w Częstochowie – spotkanie o dawnej broni za 1 zł
+LOCATION:Częstochowa
+DESCRIPTION:1 zł za osobę. Opowieść o broni palnej ze zbiorów muzeum
+ \, prowadzi Mariusz Grzyb. Warunki: Ratusz\, aleja NMP 45. Sprawdź u or
+ ganizatora: https://muzeumczestochowa.pl/aktualnosci/wydarzenia-w-muzeum
+ -czestochowskim-w-styczniu-2027-roku/5898
+URL:https://muzeumczestochowa.pl/aktualnosci/wydarzenia-w-muzeum-czestoch
+ owskim-w-styczniu-2027-roku/5898
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Ratusz w Częstochowie – spotkanie o dawnej broni za 1 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

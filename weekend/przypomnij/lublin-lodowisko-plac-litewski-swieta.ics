@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lublin-lodowisko-plac-litewski-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T110000
+DTEND;TZID=Europe/Warsaw:20270102T214500
+SUMMARY:Lodowisko na Placu Litewskim w Lublinie – 5 zł
+LOCATION:Lublin
+DESCRIPTION:5 zł za osobę · rodzina 2+2: 20 zł. Dwie ślizgawki z muz
+ yką w samym centrum miasta. Warunki: Łyżwy 12 zł za godzinę\, kask 
+ 5 zł. Wejścia według harmonogramu na stronie. Sprawdź u organizatora
+ : https://mosir.lublin.pl/obiekty/lodowisko-litewski/
+URL:https://mosir.lublin.pl/obiekty/lodowisko-litewski/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko na Placu Litewskim w Lublinie – 5 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

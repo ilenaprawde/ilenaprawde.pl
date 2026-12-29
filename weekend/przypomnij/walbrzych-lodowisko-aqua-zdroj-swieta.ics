@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:walbrzych-lodowisko-aqua-zdroj-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T100000
+DTEND;TZID=Europe/Warsaw:20261229T190000
+SUMMARY:Lodowisko przed Aqua Zdrojem w Wałbrzychu – 20 zł
+LOCATION:Wałbrzych
+DESCRIPTION:20 zł za osobę. Zimowa ślizgawka obok aquaparku\, działa 
+ do 14 lutego. Warunki: Wejścia o pełnych godzinach\, przerwa 15:00–1
+ 6:00. Łyżwy 10 zł. Dzieci tylko z dorosłym. Sprawdź u organizatora:
+  https://aqua-zdroj.pl/aktualnosci/835-lodowisko-przed-aqua-zdrojem-ofic
+ jalnie-otwarte
+URL:https://aqua-zdroj.pl/aktualnosci/835-lodowisko-przed-aqua-zdrojem-of
+ icjalnie-otwarte
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko przed Aqua Zdrojem w Wałbrzychu – 20 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

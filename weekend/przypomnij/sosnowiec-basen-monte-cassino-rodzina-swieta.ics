@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sosnowiec-basen-monte-cassino-rodzina-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T150000
+DTEND;TZID=Europe/Warsaw:20261229T213000
+SUMMARY:Pływalnia Monte Cassino w Sosnowcu – rodzina 2+2 za 59 zł
+LOCATION:Sosnowiec
+DESCRIPTION:59 zł rodzina 2+2. Miejska kryta pływalnia z brodzikiem dla
+  dzieci. Warunki: Dziecko do 7 lat wchodzi z rodzicem bezpłatnie. W dni
+  powszednie między 8:00 a 15:00 pływalnia jest dla szkół. Sprawdź u
+  organizatora: https://www.mosir.sosnowiec.pl/obiekty-mosir/plywalnia-kr
+ yta-1.html
+URL:https://www.mosir.sosnowiec.pl/obiekty-mosir/plywalnia-kryta-1.html
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Monte Cassino w Sosnowcu – rodzina 2+2 za 59 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

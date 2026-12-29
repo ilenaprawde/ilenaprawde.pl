@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kielce-lodowisko-telegraf-rodzinny-swieta@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T213000
+SUMMARY:Lodowisko Telegraf w Kielcach – rodzina po 25 zł zamiast 30 z
+ ł
+LOCATION:Kielce
+DESCRIPTION:25 zł za osobę zamiast 30 zł. Zadaszone lodowisko pod Tele
+ grafem\, wejścia co półtorej godziny. Warunki: Co najmniej 3 osoby\, 
+ w tym jedno dziecko. Łyżwy 15 zł\, kask 5 zł. Sprawdź u organizator
+ a: https://telegrafkielce.pl/cennik-zima/
+URL:https://telegrafkielce.pl/cennik-zima/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Telegraf w Kielcach – rodzina po 25 zł zamiast 3
+ 0 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

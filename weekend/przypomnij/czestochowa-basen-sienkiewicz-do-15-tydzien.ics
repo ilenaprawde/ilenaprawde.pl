@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czestochowa-basen-sienkiewicz-do-15-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T060000
+DTEND;TZID=Europe/Warsaw:20261229T150000
+SUMMARY:Pływalnia Sienkiewicz w Częstochowie – do 15:00 za 18 zł
+LOCATION:Częstochowa
+DESCRIPTION:18 zł za osobę. Dwa baseny: 25-metrowy i mały rekreacyjny 
+ do nauki pływania. Warunki: Od poniedziałku do piątku do 15:00\; pó
+ źniej 21 zł\, ulgowy 18 zł. Sprawdź u organizatora: https://mosir.pl
+ /cennik/
+URL:https://mosir.pl/cennik/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Sienkiewicz w Częstochowie – do 15:00 za 18 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

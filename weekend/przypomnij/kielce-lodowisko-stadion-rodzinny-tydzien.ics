@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kielce-lodowisko-stadion-rodzinny-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T143000
+DTEND;TZID=Europe/Warsaw:20270107T213000
+SUMMARY:Lodowisko Stadion w Kielcach – rodzina po 20 zł zamiast 25 zł
+LOCATION:Kielce
+DESCRIPTION:20 zł za osobę zamiast 25 zł. Zadaszone lodowisko przy sto
+ ku\, osiem ślizgawek w weekendowy dzień. Warunki: Bilet dla rodziny 2+
+ 1. Łyżwy 15 zł\, kask 5 zł. Bilet jest na jedną ślizgawkę. Sprawd
+ ź u organizatora: https://stadion.kielce.pl/lodowisko/
+URL:https://stadion.kielce.pl/lodowisko/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lodowisko Stadion w Kielcach – rodzina po 20 zł zamiast 25
+  zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olsztyn-basen-uwm-rano-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T070000
+DTEND;TZID=Europe/Warsaw:20261229T153000
+SUMMARY:Pływalnia Uniwersytecka w Olsztynie – do 15:30 za 19 zł
+LOCATION:Olsztyn
+DESCRIPTION:19 zł za osobę. Uniwersytecka pływalnia z sauną i jacuzzi
+  na Kortowie. Warunki: Po 15:30 bilet kosztuje 23 zł\, ulgowy 20 zł. S
+ prawdź u organizatora: https://plywalnia.uwm.edu.pl/
+URL:https://plywalnia.uwm.edu.pl/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Pływalnia Uniwersytecka w Olsztynie – do 15:30 za 19 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
