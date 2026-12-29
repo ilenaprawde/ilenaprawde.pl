@@ -6,7 +6,7 @@
   "swieta": true,
   "nazwa": "Na święta i Nowy Rok"
  },
- "wydanie": "2026-12-28",
+ "wydanie": "2026-12-29",
  "karty": [
   {
    "dla": "wszyscy",
@@ -1733,6 +1733,101 @@
   },
   {
    "dla": "wszyscy",
+   "sek": 2,
+   "id": "lubin-basen-ustronie-swieta",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Lubin",
+   "t": "Basen Ustronie w Lubinie – 16 zł, ulgowy 13 zł",
+   "org": "Regionalne Centrum Sportowe w Lubinie",
+   "url": "https://www.rcslubin.pl/obiekty/basen-kryty-ustronie",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 48 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 48,
+   "podstawa": "cennik: normalny 16 zł, ulgowy 13 zł za 60 minut; bilet rodzinny 2+2: 4 × 12 zł = 48 zł",
+   "war": "Bilet rodzinny od 3 osób. Godziny otwarcia na bieżący tydzień są na stronie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryty basen sportowy z saunami.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "walbrzych-lodowisko-aqua-zdroj-swieta",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Wałbrzych",
+   "t": "Lodowisko przed Aqua Zdrojem w Wałbrzychu – 20 zł",
+   "org": "Aqua-Zdrój Wałbrzych",
+   "url": "https://aqua-zdroj.pl/aktualnosci/835-lodowisko-przed-aqua-zdrojem-oficjalnie-otwarte",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "10:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "10:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "10:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "10:00",
+     "do": "19:00"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "cennik: normalny 20 zł, ulgowy 16 zł za 50 minut",
+   "war": "Wejścia o pełnych godzinach, przerwa 15:00–16:00. Łyżwy 10 zł. Dzieci tylko z dorosłym.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zimowa ślizgawka obok aquaparku, działa do 14 lutego.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
    "sek": 0,
    "zw": 12,
    "proc": 41,
@@ -3159,6 +3254,47 @@
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "torun-lodowisko-tor-tor-swieta",
+   "woj": "kujawsko-pomorskie",
+   "wojN": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "t": "Lodowisko Tor-Tor w Toruniu – rodzina 2+2 za 52 zł",
+   "org": "MOSiR Toruń",
+   "url": "https://www.mosirtorun.pl/images/2026/2025-21-10%20_%20TorTor%20_%20cennik%202026_KS.pdf",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 18,
+   "cr": 52,
+   "podstawa": "cennik 2026: normalny 18 zł, ulgowy 14 zł; bilet rodzinny 2+2: 2 × 15 zł + 2 × 11 zł = 52 zł",
+   "war": "Dzieci do 5 lat bezpłatnie. Łyżwy 15 zł. Godziny ślizgawek są w kalendarzu na stronie MOSiR.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryte lodowisko przy ul. Bema, ślizgawki publiczne po 50 minut.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
   },
   {
    "dla": "wszyscy",
@@ -4947,6 +5083,84 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "lowicz-basen-weekend-13-15-swieta",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Łowicz",
+   "t": "Basen OSiR w Łowiczu – w weekend o 13:00 18 zł",
+   "org": "OSiR Łowicz",
+   "url": "http://www.osir.lowicz.pl/2026/Cennik/p%C5%82ywalnia.pdf",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "13:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "13:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 18,
+   "cr": 60,
+   "podstawa": "cennik na 2026 rok: normalny w weekend 13:00–15:00 18 zł, ulgowy 12 zł za godzinę; rodzina 2+2: 2 × 18 zł + 2 × 12 zł = 60 zł",
+   "war": "Tańszy bilet dla dorosłych tylko na wejścia 13:00–15:00. O innej porze 22 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia. Uczniowie i studenci do 26 lat płacą 12 zł.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "skierniewice-nawa-basen-swieta",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Skierniewice",
+   "t": "Pływalnia Nawa w Skierniewicach – 20 zł, uczniowie 10 zł",
+   "org": "Pływalnia Miejska Nawa",
+   "url": "https://nawa-skierniewice.pl/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "6:10",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "6:10",
+     "do": "21:45"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 60,
+   "podstawa": "cennik: w weekend dorośli 20 zł, dzieci i młodzież do 18 lat 10 zł; rodzina 2+2: 2 × 20 zł + 2 × 10 zł = 60 zł",
+   "war": "Bilet na 65 minut. W tygodniu uczniowie płacą 7,50 zł. Dzieci do 4 lat za darmo.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia czynna od rana do wieczora.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "skierniewice-nawa-basen-weekend-swieta",
    "woj": "lodzkie",
    "wojN": "łódzkie",
@@ -4979,6 +5193,47 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska pływalnia przy ul. Prusa 6a – bilet na 65 minut, dzieci do 4 lat wchodzą bezpłatnie.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 0,
+   "zw": 20,
+   "proc": 50,
+   "id": "radzyn-basen-14-15-swieta",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Radzyń Podlaski",
+   "t": "Basen w Radzyniu Podlaskim – o 14:00 za 10 zł, ulgowy 7 zł",
+   "org": "MOSiR Radzyń Podlaski",
+   "url": "https://mosir-radzyn.pl/bilety/",
+   "kat": "basen",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "14:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "14:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę zamiast 20 zł",
+   "osz": 10,
+   "za": "osoba",
+   "co": 10,
+   "cr": 34,
+   "podstawa": "cennik „happy hours” na wejścia 14:00–15:00: normalny 10 zł, ulgowy 7 zł; rodzina 2+2: 2 × 10 zł + 2 × 7 zł = 34 zł",
+   "war": "Wejście między 14:00 a 14:59, bilet na godzinę. O innej porze normalny 20 zł, ulgowy 14 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Najtańsza godzina na miejskiej pływalni.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
@@ -6326,6 +6581,65 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "chelm-lodowisko-sienkiewicza-swieta",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Chełm",
+   "t": "Lodowisko w Chełmie – 17 zł, ulgowy 13 zł",
+   "org": "MOSiR Chełm",
+   "url": "https://mosir.chelm.pl/otwarcie-lodowiska-przy-ul-sienkiewicza/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "9:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "9:00",
+     "do": "19:00"
+    }
+   ],
+   "kw": 17,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 17,
+   "cr": 60,
+   "podstawa": "cennik: normalny 17 zł, ulgowy 13 zł; rodzina 2+2: 2 × 17 zł + 2 × 13 zł = 60 zł",
+   "war": "Z wypożyczeniem łyżew 25 zł, ulgowy 21 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko pod chmurką przy ul. Sienkiewicza 22.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "lublin-icemania-sylwester-swieta",
    "woj": "lubelskie",
    "wojN": "lubelskie",
@@ -6353,6 +6667,94 @@
    "rez": "",
    "dzieci": true,
    "opis": "Lodowisko przy Alejach Zygmuntowskich. W sylwestra czynne do 15:45.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "lublin-lodowisko-plac-litewski-swieta",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Lublin",
+   "t": "Lodowisko na Placu Litewskim w Lublinie – 5 zł",
+   "org": "MOSiR Lublin",
+   "url": "https://mosir.lublin.pl/obiekty/lodowisko-litewski/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "11:00",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "11:00",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "11:00",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "11:00",
+     "do": "21:45"
+    }
+   ],
+   "kw": 5,
+   "pod": "za osobę · rodzina 2+2: 20 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 5,
+   "cr": 20,
+   "podstawa": "cennik: bilet wstępu na jedną tercję 5 zł od osoby; rodzina 2+2: 4 × 5 zł = 20 zł",
+   "war": "Łyżwy 12 zł za godzinę, kask 5 zł. Wejścia według harmonogramu na stronie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Dwie ślizgawki z muzyką w samym centrum miasta.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "wlodawa-basen-swieta",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Włodawa",
+   "t": "Basen we Włodawie – godzina 17 zł, ulgowy 15 zł",
+   "org": "MOSiR Włodawa",
+   "url": "http://mosir.wlodawa.eu/cennik-od-01-01-2026-r/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "12:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 17,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 17,
+   "cr": null,
+   "podstawa": "cennik od 1.01.2026: normalny 17 zł, ulgowy 15 zł za 60 minut",
+   "war": "W weekend od 3 osób: 2 godziny po 20 zł od osoby. Dzieci do 3 lat za darmo.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia. W weekend jest tańszy bilet na 2 godziny dla rodziny.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
@@ -7556,6 +7958,65 @@
    "dop": ""
   },
   {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "zgora-basen-wyspianskiego-swieta",
+   "woj": "lubuskie",
+   "wojN": "lubuskie",
+   "miasto": "Zielona Góra",
+   "t": "Basen przy Wyspiańskiego w Zielonej Górze – 6 zł",
+   "org": "MOSiR Zielona Góra",
+   "url": "https://www.mosir.zgora.pl/obiekty/kompleks-sportowy-ul-wyspianskiego/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "6:30",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:30",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "7:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:30",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "6:30",
+     "do": "22:00"
+    }
+   ],
+   "kw": 6,
+   "pod": "za osobę · rodzina 2+2: 22 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 6,
+   "cr": 22,
+   "podstawa": "cennik: normalny 6 zł, ulgowy 5 zł za 45 minut; rodzina 2+2: 2 × 6 zł + 2 × 5 zł = 22 zł",
+   "war": "Część torów bywa zajęta – dostępność torów jest na stronie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Najtańszy basen w mieście, sportowy, bez zjeżdżalni.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
    "dla": "dzieci",
    "sek": 2,
    "id": "kostrzyn-basen-tor-przeszkod-swieta",
@@ -7595,6 +8056,45 @@
    "adres": "",
    "bg": true,
    "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "zgora-basen-crs-swieta",
+   "woj": "lubuskie",
+   "wojN": "lubuskie",
+   "miasto": "Zielona Góra",
+   "t": "Basen CRS w Zielonej Górze – weekend 19 zł za godzinę",
+   "org": "MOSiR Zielona Góra",
+   "url": "https://www.mosir.zgora.pl/obiekty/basen-centrum-rekreacyjno-sportowego/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "7:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "7:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 19,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 19,
+   "cr": null,
+   "podstawa": "cennik na weekendy i święta: normalny 19 zł, ulgowy 16 zł za godzinę",
+   "war": "Ostatnie wejście o 20:00. Atrakcje działają od 9:00, wcześniej tylko basen sportowy. Potrzebny obcisły strój.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Basen sportowy i rekreacyjny ze zjeżdżalniami w Centrum Rekreacyjno-Sportowym.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
   },
   {
    "dla": "dzieci",
@@ -9724,6 +10224,144 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "sucha-beskidzka-lodowisko-swieta",
+   "woj": "malopolskie",
+   "wojN": "małopolskie",
+   "miasto": "Sucha Beskidzka",
+   "t": "Lodowisko w Suchej Beskidzkiej – 11 zł, ulgowy 9 zł",
+   "org": "Miejskie Centrum Sportu i Rekreacji „Babia Góra” w Suchej Beskidzkiej",
+   "url": "https://sucha-beskidzka.pl/pl/1018/0/lodowisko-sezonowe-bialy-orlik-.html",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "10:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 11,
+   "pod": "za osobę · rodzina 2+2: 40 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 11,
+   "cr": 40,
+   "podstawa": "cennik lodowiska w sezonie 2026/27: bilet normalny (pierwsza godzina) 11 zł, ulgowy 9 zł; rodzina 2+2 = 2 × 11 zł + 2 × 9 zł = 40 zł",
+   "war": "Każdy następny kwadrans: normalny 2,50 zł, ulgowy 2 zł. Łyżwy 10 zł za pierwszą godzinę. Dzieci do 7 lat bezpłatnie. Przerwa techniczna 15:30–16:00.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Sezonowe lodowisko „Biały Orlik” przy centrum sportu „Babia Góra”, czynne codziennie.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "krakow-lodowisko-nck-swieta",
+   "woj": "malopolskie",
+   "wojN": "małopolskie",
+   "miasto": "Kraków",
+   "t": "Lodowisko NCK w Krakowie – 14 zł, rodzina 52 zł",
+   "org": "Nowohuckie Centrum Kultury",
+   "url": "https://nck.krakow.pl/oferta/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "9:00",
+     "do": "18:30"
+    },
+    {
+     "d": "2027-01-01",
+     "od": "13:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "9:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "9:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-06",
+     "od": "9:00",
+     "do": "20:30"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 52,
+   "podstawa": "cennik NCK: normalny 14 zł, ulgowy 12 zł za 45 minut; rodzina 2+2: 2 × 14 zł + 2 × 12 zł = 52 zł",
+   "war": "Ślizgawka trwa 45 minut. Łyżwy, kask lub pingwinek po 12 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Ślizgawka w sercu Nowej Huty, przed Nowohuckim Centrum Kultury.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "zakopane-muzeum-makuszynskiego-swieta",
    "woj": "malopolskie",
    "wojN": "małopolskie",
@@ -9770,6 +10408,57 @@
    "stala": true,
    "adres": "",
    "ukryta": "2026-12-29"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "krakow-lodowa-arena-ksos-swieta",
+   "woj": "malopolskie",
+   "wojN": "małopolskie",
+   "miasto": "Kraków",
+   "t": "Lodowa Arena KSOS w Krakowie – 16 zł, rodzina 56 zł",
+   "org": "Krakowski Szkolny Ośrodek Sportowy",
+   "url": "https://centrum.ksos.pl/stm-sidebar/lodowa-arena-cennik/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 56 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 56,
+   "podstawa": "cennik: normalny 16 zł, ulgowy 12 zł za 60 minut; rodzina 2+2: 2 × 16 zł + 2 × 12 zł = 56 zł",
+   "war": "Godziny ślizgawek i bilety są na stronie. Łyżwy 10 zł, kask 5 zł. Z Krakowską Kartą Rodzinną 8 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Nowa kryta hala lodowa przy al. Powstania Warszawskiego.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
   },
   {
    "dla": "wszyscy",
@@ -9845,6 +10534,166 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy o harcerstwie i o Forcie Jugowice przy ul. Fortecznej 28.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "gorlice-lodowisko-swieta",
+   "woj": "malopolskie",
+   "wojN": "małopolskie",
+   "miasto": "Gorlice",
+   "t": "Lodowisko w Gorlicach – rodzina 40 zł, dorosły 15 zł",
+   "org": "OSiR Gorlice",
+   "url": "https://www.osir.gorlice.pl/cenniki",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 40 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 40,
+   "podstawa": "cennik lodowiska: dorośli 15 zł, uczniowie 12 zł, bilet rodzinny 2+2 40 zł za jedną ślizgawkę",
+   "war": "Cena za jedną ślizgawkę. Dzieci do 3 lat za darmo.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Bilet rodzinny jest dla 2 dorosłych i 2 dzieci albo 1 dorosłego i 3 dzieci.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "oswiecim-hala-lodowa-swieta",
+   "woj": "malopolskie",
+   "wojN": "małopolskie",
+   "miasto": "Oświęcim",
+   "t": "Hala Lodowa w Oświęcimiu – 15 zł, rodzina 54 zł",
+   "org": "MOSiR Oświęcim",
+   "url": "https://mosir.oswiecim.pl/hala-lodowa/cennik/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 54 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 54,
+   "podstawa": "cennik od 1.11.2026: ślizgawka normalny 15 zł, ulgowy 12 zł; rodzina 2+2: 2 × 15 zł + 2 × 12 zł = 54 zł",
+   "war": "Ślizgawki według harmonogramu na stronie. Łyżwy 12 zł. Z Kartą Mieszkańca 11,25 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Kryta hala, więc pogoda nie przeszkadza.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "gorlice-basen-do-14-swieta",
+   "woj": "malopolskie",
+   "wojN": "małopolskie",
+   "miasto": "Gorlice",
+   "t": "Basen w Gorlicach do 14:00 – rodzina 60 zł za 100 minut",
+   "org": "OSiR Gorlice",
+   "url": "https://www.osir.gorlice.pl/cenniki",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "6:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "6:00",
+     "do": "14:00"
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 18,
+   "cr": 60,
+   "podstawa": "cennik na wejścia 6:00–14:00: normalny 18 zł, bilet rodzinny 2+2 60 zł za 100 minut",
+   "war": "Cena na wejścia do 14:00. Później normalny 21 zł, rodzinny 2+2 72 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Bilet rodzinny jest na 100 minut, zwykły na 70 minut.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "bochnia-basen-swieta",
+   "woj": "malopolskie",
+   "wojN": "małopolskie",
+   "miasto": "Bochnia",
+   "t": "Kryta pływalnia w Bochni – godzina 20 zł, ulgowy 16 zł",
+   "org": "Kryta Pływalnia w Bochni",
+   "url": "https://basenbochnia.pl/wp-content/uploads/2026/01/Bochnia_kryta_plywalnia_cennik_www.pdf",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "21:30"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "cennik od 1.01.2026: normalny 20 zł, ulgowy 16 zł za 60 minut",
+   "war": "Przed 10:00 taniej: 18 zł, ulgowy 14 zł. Rodzina z dzieckiem: 18 zł dorosły, 14 zł dziecko.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia czynna od rana do wieczora. Dzieci do 3 lat wchodzą za darmo.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
@@ -12856,6 +13705,582 @@
    "adres": ""
   },
   {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-wlochy-malownicza-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko we Włochach – 10 zł za sesję",
+   "org": "Urząd Dzielnicy Włochy",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "9:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-01",
+     "od": "15:30",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-06",
+     "od": "15:30",
+     "do": "21:00"
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę · rodzina 2+2: 40 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 10,
+   "cr": 40,
+   "podstawa": "cennik: 10 zł za sesję, dzieci do 6. roku życia bezpłatnie; rodzina 2+2: 4 × 10 zł = 40 zł",
+   "war": "Dzieci do 6. roku życia wchodzą bezpłatnie. Łyżwy 10 zł za sesję.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko przy szkole na ul. Malowniczej 31.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-ochota-rokosowska-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko na Ochocie – 11 zł, ulgowy 7 zł",
+   "org": "OSiR Ochota",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "8:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "8:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "8:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "8:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 11,
+   "pod": "za osobę · rodzina 2+2: 36 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 11,
+   "cr": 36,
+   "podstawa": "cennik: normalny 11 zł, ulgowy 7 zł; rodzina 2+2: 2 × 11 zł + 2 × 7 zł = 36 zł",
+   "war": "Codziennie przerwa 15:00–16:00. Łyżwy 20 zł za godzinę, najlepiej weź własne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Duże zadaszone lodowisko przy ul. Rokosowskiej 10.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-wawer-anin-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko w Aninie – 13 zł za 90 minut, ulgowy 8 zł",
+   "org": "OSiR Wawer",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "9:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "9:00",
+     "do": "20:45"
+    }
+   ],
+   "kw": 13,
+   "pod": "za osobę · rodzina 2+2: 42 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 13,
+   "cr": 42,
+   "podstawa": "cennik: normalny 13 zł, ulgowy 8 zł; rodzina 2+2: 2 × 13 zł + 2 × 8 zł = 42 zł (za 90 minut)",
+   "war": "Sesje po 90 minut, pierwsza o 9:00, ostatnia o 19:30. Łyżwy z wypożyczalni osobno.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko przy ul. V Poprzecznej 22 w Wawrze.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "plock-lodowisko-stary-rynek-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Płock",
+   "t": "Lodowisko na Starym Rynku w Płocku – 15 zł",
+   "org": "Urząd Miasta Płocka",
+   "url": "https://nowy.plock.eu/mieszkaniec/zapraszamy-na-lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-01",
+     "od": "15:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "9:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": null,
+   "podstawa": "strona miasta: jednorazowe wejście, bilet normalny 15 zł",
+   "war": "Wejścia o pełnych godzinach, przerwa 14:00–15:00. Są też bilety ulgowe i rodzinne. Łyżwy na miejscu.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Blisko 600 m² lodu przed ratuszem, do końca lutego.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-bialoleka-strumykowa-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko na Białołęce – 15 zł za 90 minut, ulgowy 12 zł",
+   "org": "Białołęcki Ośrodek Sportu",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "15:30",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "15:30",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "15:30",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "15:30",
+     "do": "21:00"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 54 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 54,
+   "podstawa": "cennik: normalny 15 zł, ulgowy 12 zł; rodzina 2+2: 2 × 15 zł + 2 × 12 zł = 54 zł (za 90 minut)",
+   "war": "W dni powszednie do 15:00 pierwszeństwo mają szkoły. Łyżwy 15 zł, kask 5 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko pod chmurką przy ul. Strumykowej 21.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-gubinowska-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko przy Gubinowskiej w Wilanowie – 15 zł za 90 minut",
+   "org": "Centrum Sportu Wilanów",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "16:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "16:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "8:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-01",
+     "od": "14:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "16:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "16:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-06",
+     "od": "14:00",
+     "do": "21:30"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 54 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 54,
+   "podstawa": "cennik: normalny 15 zł, ulgowy 12 zł; rodzina 2+2: 2 × 15 zł + 2 × 12 zł = 54 zł (za 90 minut)",
+   "war": "Wejścia co dwie godziny. Łyżwy 15 zł za sesję.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko przy ul. Gubinowskiej 28/30. Czynne też w Nowy Rok po południu.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-koneser-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Praska Ślizgawka w Koneserze – 15 zł za 75 minut",
+   "org": "Centrum Praskie Koneser",
+   "url": "https://koneser.eu/wp-content/uploads/2026/12/Harmonogram-cennik-Slizgawka-PL-2026.pdf",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "10:15",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "10:15",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "10:15",
+     "do": "14:30"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:15",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:15",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "10:15",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "10:15",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-06",
+     "od": "10:15",
+     "do": "22:00"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": null,
+   "podstawa": "cennik: wstęp na lodowisko 15 zł za sesję 75 minut",
+   "war": "Dzieci do 10 lat z dorosłym i legitymacją wchodzą bezpłatnie w ferie i przerwę świąteczną. Łyżwy 15 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko na placu Konesera na Pradze. Siedem sesji dziennie, między nimi krótkie przerwy.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-targowek-labiszynska-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko na Targówku, Łabiszyńska – 15 zł, ulgowy 9 zł",
+   "org": "OSiR Targówek",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "14:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "14:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "14:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "14:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 48 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 48,
+   "podstawa": "cennik: normalny 15 zł, ulgowy 9 zł; rodzina 2+2: 2 × 15 zł + 2 × 9 zł = 48 zł (za 60 minut)",
+   "war": "W środku dnia są przerwy na czyszczenie lodu. Łyżwy 12 zł za godzinę, kask 2 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko w hali, więc pogoda nie przeszkadza. Adres: ul. Łabiszyńska 20.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-moczydlo-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko Moczydło na Woli – 16 zł, ulgowy 11 zł",
+   "org": "Ośrodek Moczydło (Aktywna Warszawa)",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "9:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 54 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 54,
+   "podstawa": "cennik: normalny 16 zł, ulgowy 11 zł; rodzina 2+2: 2 × 16 zł + 2 × 11 zł = 54 zł",
+   "war": "Trzy ślizgawki dziennie, przerwy 13:00–14:00 i 17:00–18:00. Łyżwy 10 zł za godzinę, kask 7 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko przy ul. Górczewskiej 69/73, bilet na całą ślizgawkę.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
    "dla": "dzieci",
    "sek": 2,
    "id": "pruszkow-muzeum-bilet-swieta",
@@ -12939,6 +14364,45 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejsce do twórczej zabawy w Starej Kordegardzie w parku.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "warszawa-sggw-basen-rodzina-swieta",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Basen SGGW w weekend – rodzina 2+2 za 60 zł",
+   "org": "Obiekty Sportowe SGGW",
+   "url": "https://obiektysportowe.sggw.edu.pl/cennik/cennik-plywalnia/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "7:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "7:00",
+     "do": "21:30"
+    }
+   ],
+   "kw": 60,
+   "pod": "rodzina 2+2",
+   "osz": null,
+   "za": "rodzina",
+   "co": null,
+   "cr": 60,
+   "podstawa": "bilet rodzinny: 2 dorosłych i 2 dzieci do 15 lat 60 zł za 60 minut",
+   "war": "Bilet rodzinny działa w weekendy, święta i ferie. W dni powszednie dorosły płaci 22 zł, dziecko 15 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Godzina na uczelnianym basenie na Ursynowie, taniej dla całej rodziny.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
@@ -13741,6 +15205,65 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "opole-lodowisko-toyota-park-swieta",
+   "woj": "opolskie",
+   "wojN": "opolskie",
+   "miasto": "Opole",
+   "t": "Lodowisko w Toyota Park w Opolu – 14 zł, ulgowy 10 zł",
+   "org": "MOSiR Opole",
+   "url": "https://mosir.opole.pl/obiekty/lodowisko-sezonowe/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "10:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 48 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 48,
+   "podstawa": "cennik: normalny 14 zł, ulgowy 10 zł; rodzina 2+2: 2 × 14 zł + 2 × 10 zł = 48 zł",
+   "war": "Lodowisko pod chmurką – przy odwilży bywa zamknięte, sprawdź stronę. Łyżwy 10 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Aż 1800 m² lodu przy ul. Oleskiej 70.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "prudnik-muzeum-bilet-swieta",
    "woj": "opolskie",
    "wojN": "opolskie",
@@ -13937,6 +15460,45 @@
    "zrd": "2026-12-29",
    "stala": true,
    "adres": "ul. św. Wojciecha 9, Opole"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "brzeg-aquapark-swieta",
+   "woj": "opolskie",
+   "wojN": "opolskie",
+   "miasto": "Brzeg",
+   "t": "Aquapark w Brzegu – godzina 15 zł, rodzina 50 zł",
+   "org": "MOSiR Brzeg",
+   "url": "https://mosir.brzeg.pl/obiekty/aquapark",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "7:30",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "7:30",
+     "do": "20:30"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 50 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 50,
+   "podstawa": "cennik: normalny 15 zł, ulgowy 10 zł za godzinę; rodzina 2+2: 2 × 15 zł + 2 × 10 zł = 50 zł",
+   "war": "Przerwa 15:15–16:15. Do 1 stycznia zamknięty z powodu prac. Dwie godziny: 21 zł, ulgowy 15 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Mały miejski aquapark. Od 2 stycznia znów otwarty.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
   },
   {
    "dla": "wszyscy",
@@ -15268,6 +16830,164 @@
    "adres": ""
   },
   {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "jaslo-lodowisko-swieta",
+   "woj": "podkarpackie",
+   "wojN": "podkarpackie",
+   "miasto": "Jasło",
+   "t": "Lodowisko w Jaśle – godzina 14 zł, rodzina 40 zł",
+   "org": "MOSiR Jasło",
+   "url": "https://mosir-jaslo.pl/db/text_cennik/a87cf60312.pdf",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 40 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 40,
+   "podstawa": "cennik: normalny 14 zł, ulgowy 11 zł, bilet rodzinny 10 zł od osoby za godzinę; rodzina 2+2: 4 × 10 zł = 40 zł",
+   "war": "W poniedziałki nieczynne. Bilet rodzinny od 3 osób, najwyżej 2 dorosłych.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Im więcej osób, tym taniej. Można też kupić bilet na 2 godziny.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "rzeszow-basen-delfin-swieta",
+   "woj": "podkarpackie",
+   "wojN": "podkarpackie",
+   "miasto": "Rzeszów",
+   "t": "Pływalnia Delfin w Rzeszowie – 16 zł za godzinę, ulgowy 14 zł",
+   "org": "ROSiR Rzeszów",
+   "url": "https://rosir.pl/nasze-obiekty/plywalnia-kryta-delfin/cennik-krytej-plywalni-delfin/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "6:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 60,
+   "podstawa": "cennik na weekendy: normalny 16 zł, ulgowy 14 zł; rodzina 2+2: 2 × 16 zł + 2 × 14 zł = 60 zł",
+   "war": "Senior 60+ płaci 10 zł. Z Rzeszowską Kartą Rodziny połowa ceny.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska kryta pływalnia, 60 minut od wejścia do wyjścia.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "rzeszow-basen-muszelka-swieta",
+   "woj": "podkarpackie",
+   "wojN": "podkarpackie",
+   "miasto": "Rzeszów",
+   "t": "Pływalnia Muszelka w Rzeszowie – 16 zł za godzinę, ulgowy 14 zł",
+   "org": "ROSiR Rzeszów",
+   "url": "https://rosir.pl/nasze-obiekty/plywalnia-kryta-muszelka/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "6:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 60,
+   "podstawa": "cennik na weekendy: normalny 16 zł, ulgowy 14 zł; rodzina 2+2: 2 × 16 zł + 2 × 14 zł = 60 zł",
+   "war": "Senior 60+ płaci 10 zł. Z Rzeszowską Kartą Rodziny połowa ceny.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska kryta pływalnia, 60 minut od wejścia do wyjścia.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "rzeszow-basen-rosir-swieta",
+   "woj": "podkarpackie",
+   "wojN": "podkarpackie",
+   "miasto": "Rzeszów",
+   "t": "Pływalnia ROSiR w Rzeszowie – 16 zł za godzinę, ulgowy 14 zł",
+   "org": "ROSiR Rzeszów",
+   "url": "https://rosir.pl/nasze-obiekty/plywalnia-kryta-rosir/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "6:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 60,
+   "podstawa": "cennik na weekendy: normalny 16 zł, ulgowy 14 zł; rodzina 2+2: 2 × 16 zł + 2 × 14 zł = 60 zł",
+   "war": "Senior 60+ płaci 10 zł. Z Rzeszowską Kartą Rodziny połowa ceny.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska kryta pływalnia, 60 minut od wejścia do wyjścia.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
    "dla": "dzieci",
    "sek": 2,
    "id": "rzeszow-muzeum-dobranocek-16-zl-swieta",
@@ -15302,6 +17022,45 @@
    "rez": "",
    "dzieci": true,
    "opis": "Muzeum o dawnych bajkach na dobranoc przy ul. Mickiewicza 13.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "krosno-lodowisko-kryte-weekend-rano-swieta",
+   "woj": "podkarpackie",
+   "wojN": "podkarpackie",
+   "miasto": "Krosno",
+   "t": "Kryte lodowisko w Krośnie – 18 zł do 13:00 w weekend",
+   "org": "Miejski Ośrodek Sportu i Rekreacji w Krośnie",
+   "url": "https://mosirkrosno.pl/obiekty/lodowisko-kryte/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "09:00",
+     "do": "13:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "09:00",
+     "do": "13:00"
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 18,
+   "cr": null,
+   "podstawa": "cennik – taryfa I (soboty, niedziele i święta do 13:00): bilet normalny za 1 godzinę 18 zł, ulgowy 15 zł, dzieci do lat 7 – 9 zł",
+   "war": "Wejścia o stałych godzinach: 9:00, 10:30, 12:00 (po 1 godzinie). Po 13:00 drożej (normalny 20 zł). Łyżwy 12 zł, kask dla dzieci 5 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko MOSiR – można jeździć bez względu na pogodę.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
@@ -15837,6 +17596,45 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska ślizgawka przy ul. Mariańskiej, dwa dni bez biletu.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "grajewo-lodowisko-bialy-orlik-swieta",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Grajewo",
+   "t": "Lodowisko w Grajewie – wstęp wolny",
+   "org": "MOSiR Grajewo",
+   "url": "https://mosirgrajewo.pl/obiektysportowe/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "20:30"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona MOSiR: wstęp na lodowisko jest bezpłatny",
+   "war": "Czynne od grudnia do lutego, jeśli pozwala pogoda. Łyżwy z wypożyczalni 15 zł za godzinę.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Sezonowe lodowisko na Orliku przy ul. 11 Listopada. Przyjdź z własnymi łyżwami.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
@@ -16779,6 +18577,45 @@
    "rez": "",
    "dzieci": false,
    "opis": "Jedna z najstarszych synagog w Polsce i spacer po małym miasteczku.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "suwalki-lodowisko-sp11-swieta",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Suwałki",
+   "t": "Lodowisko w Suwałkach – 10 zł za 45 minut",
+   "org": "OSiR Suwałki",
+   "url": "https://osir.suwalki.pl/nasze-obiekty/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "11:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "11:00",
+     "do": "19:45"
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę · rodzina 2+2: 40 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 10,
+   "cr": 40,
+   "podstawa": "cennik: wejście jednorazowe 10 zł za tercję 45 minut; rodzina 2+2: 4 × 10 zł = 40 zł",
+   "war": "Łyżwy 8 zł, kask 3 zł. Wejścia według harmonogramu na stronie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryte lodowisko przy Szkole Podstawowej nr 11, ul. Szpitalna 66.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
@@ -18250,6 +20087,45 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "gdynia-basen-karwiny-swieta",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Gdynia",
+   "t": "Basen Karwiny w Gdyni – 18 zł, ulgowy 12 zł",
+   "org": "Basen Karwiny – ZSP nr 2 w Gdyni",
+   "url": "http://basenkarwiny.zsp2.gdynia.pl/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 18,
+   "cr": 60,
+   "podstawa": "cennik: normalny 18 zł, ulgowy 12 zł; rodzina 2+2: 2 × 18 zł + 2 × 12 zł = 60 zł (za 45 minut)",
+   "war": "31 grudnia, 1 i 6 stycznia nieczynne. Z Kartą Mieszkańca 15 zł i 10 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Szkolny basen otwarty dla wszystkich, ul. Staffa 10.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "gdansk-osrodek-kultury-morskiej-swieta",
    "woj": "pomorskie",
    "wojN": "pomorskie",
@@ -18280,6 +20156,122 @@
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "wejherowo-lodowisko-nanice-swieta",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Wejherowo",
+   "t": "Lodowisko w Wejherowie – 20 zł, z Kartą Mieszkańca 10 zł",
+   "org": "Zespół Rekreacyjno-Sportowy w Wejherowie",
+   "url": "https://zrs-wejherowo.pl/lodowisko",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-30",
+     "od": "15:50",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "20:50"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "20:50"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "cennik: bilet normalny 20 zł, z Kartą Mieszkańca 10 zł",
+   "war": "Wejścia na 60 minut. Łyżwy 10 zł, kask 5 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Sezonowe lodowisko przy ul. Nanickiej.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "gdansk-plywalnia-chelm-rodzina-swieta",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Gdańsk",
+   "t": "Pływalnia Chełm w Gdańsku – godzina 20 zł, rodzina 52 zł",
+   "org": "Gdański Ośrodek Sportu",
+   "url": "https://plywalniegdansk.pl/plywalnia-chelm/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 52,
+   "podstawa": "cennik biletów aquaparkowych za godzinę: normalny 20 zł, rodzinny 13 zł od osoby (co najmniej 1 dziecko do 16 lat, najwyżej 2 opiekunów); rodzina 2+2: 4 × 13 zł = 52 zł",
+   "war": "Ceny weekendowe. Dłuższy pobyt kosztuje 28–33 gr za minutę.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejski basen z ceną za godzinę w weekend. Dzieci do 4 lat wchodzą za darmo.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "gdansk-plywalnia-stogi-rodzina-swieta",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Gdańsk",
+   "t": "Pływalnia Stogi w Gdańsku – godzina 20 zł, rodzina 52 zł",
+   "org": "Gdański Ośrodek Sportu",
+   "url": "https://plywalniegdansk.pl/plywalnia-stogi/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 52,
+   "podstawa": "cennik biletów aquaparkowych za godzinę: normalny 20 zł, rodzinny 13 zł od osoby (co najmniej 1 dziecko do 16 lat, najwyżej 2 opiekunów); rodzina 2+2: 4 × 13 zł = 52 zł",
+   "war": "Ceny weekendowe. Dłuższy pobyt kosztuje 28–33 gr za minutę.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejski basen z ceną za godzinę w weekend. Dzieci do 4 lat wchodzą za darmo.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
   },
   {
    "dla": "znajomi",
@@ -19053,6 +21045,65 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "myslowice-lodowisko-park-slupna-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Mysłowice",
+   "t": "Lodowisko w Parku Słupna w Mysłowicach – wstęp wolny",
+   "org": "MOSiR Mysłowice",
+   "url": "https://mosir.myslowice.pl/obiekty/lodowisko",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "9:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona MOSiR: wstęp na lodowisko jest całkowicie bezpłatny",
+   "war": "Przerwa: 13:00–15:00, w sobotę do 16:15. Łyżwy 10 zł, pingwinki do nauki jazdy bezpłatne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Darmowa ślizgawka w parku, czynna siedem dni w tygodniu.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "sosnowiec-palac-schoena-sylwester-2026-12-31",
    "woj": "slaskie",
    "wojN": "śląskie",
@@ -19250,6 +21301,45 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum w Gliwicach o Żydach z Górnego Śląska.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "myszkow-lodowisko-bialy-orlik-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Myszków",
+   "t": "Lodowisko w Myszkowie – wstęp i łyżwy za darmo",
+   "org": "MOSiR Myszków",
+   "url": "https://www.mosirmyszkow.pl/aktualnosci/917",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona MOSiR: wstęp bezpłatny, bezpłatna wypożyczalnia łyżew i kasków",
+   "war": "Przerwa 14:15–15:15. Przy złej pogodzie może być nieczynne, zadzwoń: 510 751 646.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Darmowy wstęp, łyżwy, kaski i jeździki dla najmłodszych. Myszków, ul. Leśna 1.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
@@ -20017,6 +22107,606 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "bytom-lodowisko-park-miejski-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Bytom",
+   "t": "Lodowisko w Parku Miejskim w Bytomiu – 8 zł",
+   "org": "OSiR Bytom",
+   "url": "https://osir.bytom.pl/lodowisko-plenerowe",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "16:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "16:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "16:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "16:00",
+     "do": "20:45"
+    }
+   ],
+   "kw": 8,
+   "pod": "za osobę · rodzina 2+2: 32 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 8,
+   "cr": 32,
+   "podstawa": "cennik: ślizgawka 8 zł od osoby; rodzina 2+2: 4 × 8 zł = 32 zł",
+   "war": "Ślizgawka trwa 45 minut, wejścia o pełnych godzinach. Łyżwy 8 zł, szafka 10 zł zwrotne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko pod chmurką przy ul. Wrocławskiej, obok kąpieliska.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "wodzislaw-lodowisko-trzy-wzgorza-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Wodzisław Śląski",
+   "t": "Lodowisko w Wodzisławiu Śląskim – 10 zł, ulgowy 7 zł",
+   "org": "Urząd Miasta Wodzisławia Śląskiego",
+   "url": "https://wodzislaw-slaski.pl/aktualnosci/miejskie-lodowisko-otwarte-26-grudnia-.html",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "09:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "09:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2026-12-31",
+     "od": "09:00",
+     "do": "14:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "09:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "09:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę · rodzina 2+2: 34 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 10,
+   "cr": 34,
+   "podstawa": "komunikat miasta: bilet normalny na 45 minut 10 zł, ulgowy 7 zł; rodzina 2+2 = 2 × 10 zł + 2 × 7 zł = 34 zł",
+   "war": "Wejście o pełnej godzinie na 45 minut, na tafli najwyżej 100 osób. Łyżwy z wypożyczalni 8 zł, kask 3 zł. Przerwa na czyszczenie lodu 14:00–15:00.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejskie lodowisko w Rodzinnym Parku Rozrywki „Trzy Wzgórza”, dla rodzin i znajomych.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "katowice-basen-brynow-ulgowy-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Katowice",
+   "t": "Basen Brynów w Katowicach – uczeń, student, emeryt 12,50 zł",
+   "org": "Basen Brynów – Katowickie Wodociągi",
+   "url": "https://brynow.wodociagi.katowice.pl/cennik",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "6:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 12.5,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 12.5,
+   "cr": null,
+   "podstawa": "cennik: bilet ulgowy 12,50 zł za 60 minut, normalny 25 zł",
+   "war": "Ulga z ważną legitymacją, do 26. roku życia. Dzieci do 3 lat bezpłatnie. 1 stycznia nieczynne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejski basen w dzielnicy Brynów, czynny codziennie od 6:00.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "katowice-basen-burowiec-ulgowy-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Katowice",
+   "t": "Basen Burowiec w Katowicach – uczeń, student, emeryt 12,50 zł",
+   "org": "Basen Burowiec – Katowickie Wodociągi",
+   "url": "https://burowiec.wodociagi.katowice.pl/cennik",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "6:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 12.5,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 12.5,
+   "cr": null,
+   "podstawa": "cennik: bilet ulgowy 12,50 zł za 60 minut, normalny 25 zł",
+   "war": "Ulga z ważną legitymacją, do 26. roku życia. Dzieci do 3 lat bezpłatnie. 1 stycznia nieczynne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejski basen w dzielnicy Burowiec, czynny codziennie od 6:00.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "bytom-basen-osir-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Bytom",
+   "t": "Pływalnia kryta w Bytomiu – 14 zł za godzinę",
+   "org": "OSiR Bytom",
+   "url": "https://osir.bytom.pl/nasze-obiekty/plywalnie/plywalnia-kryta/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "6:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 48 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 48,
+   "podstawa": "cennik: normalny 14 zł, ulgowy 10 zł; rodzina 2+2: 2 × 14 zł + 2 × 10 zł = 48 zł (za godzinę)",
+   "war": "Ostatnie wejście w dni powszednie o 19:00, w weekend o 19:30. Do godziny dolicza się 15 minut na przebranie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Basen pływacki i rekreacyjny przy ul. Parkowej 1.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "chorzow-basen-powstancow-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Chorzów",
+   "t": "Basen przy placu Powstańców w Chorzowie – 14 zł",
+   "org": "MORiS Chorzów",
+   "url": "https://moris.chorzow.pl/baseny/powstancow/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "10:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "10:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 50 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 50,
+   "podstawa": "cennik: normalny 14 zł, ulgowy 11 zł za godzinę; rodzina 2+2: 2 × 14 zł + 2 × 11 zł = 50 zł",
+   "war": "Dzieci do 3 lat bezpłatnie. Część godzin zajmują szkoły – grafik jest na stronie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Basen z ruchomym dnem i dwiema wannami z hydromasażem.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "gliwice-lodowisko-tafla-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Gliwice",
+   "t": "Lodowisko Tafla w Gliwicach – rodzina 2+2 za 50 zł",
+   "org": "Ośrodek Sportu Politechniki Śląskiej",
+   "url": "https://www.polsl.pl/rjo6-os/wp-content/uploads/sites/719/2026/11/Cennik-lodowisko-2027.pdf",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 50 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 50,
+   "podstawa": "cennik 2026/2027: normalny 20 zł, ulgowy 12 zł; rodzina 2+2: 2 × 15 zł + 2 × 10 zł = 50 zł",
+   "war": "Cena za godzinę. Zniżka rodzinna od dwójki dzieci. Łyżwy 12 zł, szafka 5 zł zwrotne. Rozkład ślizgawek na stronie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryte lodowisko politechniki przy ul. Akademickiej 29.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "gliwice-basen-olimpijczyk-rodzina-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Gliwice",
+   "t": "Pływalnia Olimpijczyk w Gliwicach – rodzina 48 zł",
+   "org": "MZUK Gliwice",
+   "url": "https://sport.gliwice.eu/sites/default/files/html_page/attachments/Cennik_Olimpijczyk_0.pdf",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 48,
+   "pod": "rodzina 2+2",
+   "osz": null,
+   "za": "rodzina",
+   "co": null,
+   "cr": 48,
+   "podstawa": "cennik od 8.09.2026: bilet rodzinny 48 zł za godzinę (do 2 dorosłych i 3 dzieci do 16 lat)",
+   "war": "Bez biletu rodzinnego: normalny 21 zł, ulgowy 15 zł. Z Gliwicką Kartą Mieszkańca rodzina płaci 34 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Największa kryta pływalnia miasta, z basenem 50-metrowym dzielonym na tory.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "gliwice-baseny-delfin-mewa-rodzina-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Gliwice",
+   "t": "Pływalnie Delfin i Mewa w Gliwicach – rodzina 48 zł",
+   "org": "MZUK Gliwice",
+   "url": "https://sport.gliwice.eu/sites/default/files/html_page/attachments/Cennik_Kryte_Plywalnie_Delfin_Mewa_Neptun_1.pdf",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 48,
+   "pod": "rodzina 2+2",
+   "osz": null,
+   "za": "rodzina",
+   "co": null,
+   "cr": 48,
+   "podstawa": "cennik od 8.09.2026: bilet rodzinny 48 zł za godzinę (do 2 dorosłych i 3 dzieci do 16 lat)",
+   "war": "Bez biletu rodzinnego: normalny 21 zł, ulgowy 15 zł. Z Gliwicką Kartą Mieszkańca rodzina płaci 34 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Jeden bilet na godzinę dla całej rodziny, nawet z trójką dzieci.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "sosnowiec-basen-monte-cassino-rodzina-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Sosnowiec",
+   "t": "Pływalnia Monte Cassino w Sosnowcu – rodzina 2+2 za 59 zł",
+   "org": "MOSiR Sosnowiec",
+   "url": "https://www.mosir.sosnowiec.pl/obiekty-mosir/plywalnia-kryta-1.html",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "15:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "15:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "6:15",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "15:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "15:00",
+     "do": "21:30"
+    }
+   ],
+   "kw": 59,
+   "pod": "rodzina 2+2",
+   "osz": null,
+   "za": "rodzina",
+   "co": null,
+   "cr": 59,
+   "podstawa": "cennik 2026: bilet rodzinny 2+2 59 zł za godzinę bez karty, 39 zł z Kartą Miejską",
+   "war": "Dziecko do 7 lat wchodzi z rodzicem bezpłatnie. W dni powszednie między 8:00 a 15:00 pływalnia jest dla szkół.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska kryta pływalnia z brodzikiem dla dzieci.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "sosnowiec-basen-zerompark-rodzina-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Sosnowiec",
+   "t": "ŻeromPark w Sosnowcu – basen dla rodziny 2+2 za 59 zł",
+   "org": "MOSiR Sosnowiec",
+   "url": "https://www.mosir.sosnowiec.pl/obiekty-mosir/plywalnia-kryta-i-silownia.html",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "6:15",
+     "do": "21:30"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:15",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "6:15",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:15",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "6:15",
+     "do": "21:30"
+    }
+   ],
+   "kw": 59,
+   "pod": "rodzina 2+2",
+   "osz": null,
+   "za": "rodzina",
+   "co": null,
+   "cr": 59,
+   "podstawa": "cennik 2026: bilet rodzinny 2+2 59 zł za godzinę bez karty, 39 zł z Kartą Miejską",
+   "war": "Dziecko do 7 lat wchodzi z rodzicem bezpłatnie. Bilet normalny 23 zł, ulgowy 15 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Basen sportowy, brodzik z atrakcjami i wanny z hydromasażem.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "bytom-muzeum-gornoslaskie-sobota-swieta",
    "woj": "slaskie",
    "wojN": "śląskie",
@@ -20438,6 +23128,84 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "czestochowa-basen-niepodleglosci-weekend-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Częstochowa",
+   "t": "Pływalnia w Częstochowie, al. Niepodległości – weekend 19 zł",
+   "org": "MOSiR Częstochowa",
+   "url": "https://mosir.pl/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "8:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "8:00",
+     "do": "19:45"
+    }
+   ],
+   "kw": 19,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 19,
+   "cr": null,
+   "podstawa": "cennik na weekendy i święta: normalny 19 zł, ulgowy 14 zł za godzinę",
+   "war": "Część torów bywa zajęta – sprawdź grafik na stronie pływalni.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska pływalnia z wieżą do skoków i basenem 25 metrów.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "czestochowa-lodowisko-weekend-swieta",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Częstochowa",
+   "t": "Lodowisko w Częstochowie – weekend 19 zł, ulgowy 12 zł",
+   "org": "MOSiR Częstochowa",
+   "url": "https://mosir.pl/cennik/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 19,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 19,
+   "cr": null,
+   "podstawa": "cennik na weekendy i święta: normalny 19 zł, ulgowy 12 zł za godzinę",
+   "war": "Przerwy na lód: 12:30, 15:00 i 17:30. Kask wypożyczysz za darmo, łyżwy 11 zł za godzinę.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko w centrum, przy ul. Boya-Żeleńskiego.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "sosnowiec-palac-schoena-weekend-swieta",
    "woj": "slaskie",
    "wojN": "śląskie",
@@ -20709,6 +23477,88 @@
    "opis": "Miejskie lodowisko czynne przez całe święta, także w sylwestra i Nowy Rok.",
    "zrd": "2026-12-29",
    "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "zw": 30,
+   "proc": 16,
+   "id": "kielce-lodowisko-stadion-rodzinny-swieta",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Lodowisko Stadion w Kielcach – rodzina po 25 zł zamiast 30 zł",
+   "org": "Stadion Kielce",
+   "url": "https://stadion.kielce.pl/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "21:30"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 30 zł",
+   "osz": 5,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "bilet rodzinny 2+1 w weekend 25 zł od osoby; zwykły bilet 30 zł",
+   "war": "Bilet dla rodziny 2+1. Łyżwy 15 zł, kask 5 zł. Bilet jest na jedną ślizgawkę.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko przy stoku, osiem ślizgawek w weekendowy dzień.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "zw": 30,
+   "proc": 16,
+   "id": "kielce-lodowisko-telegraf-rodzinny-swieta",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Lodowisko Telegraf w Kielcach – rodzina po 25 zł zamiast 30 zł",
+   "org": "Telegraf Kielce",
+   "url": "https://telegrafkielce.pl/cennik-zima/",
+   "kat": "lodowisko",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "21:30"
+    }
+   ],
+   "kw": 25,
+   "pod": "za osobę zamiast 30 zł",
+   "osz": 5,
+   "za": "osoba",
+   "co": 25,
+   "cr": null,
+   "podstawa": "bilet rodzinny w weekend 25 zł od osoby; zwykły bilet na godzinę 30 zł",
+   "war": "Co najmniej 3 osoby, w tym jedno dziecko. Łyżwy 15 zł, kask 5 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko pod Telegrafem, wejścia co półtorej godziny.",
+   "zrd": "2026-12-29",
+   "stala": true,
    "adres": ""
   },
   {
@@ -21734,6 +24584,170 @@
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "kielce-basen-foka-rodzina-swieta",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Pływalnia Foka w Kielcach – 20 zł, rodzina 52 zł",
+   "org": "MOSiR Kielce",
+   "url": "https://mosir.kielce.eu/pl/obiekty/baseny/foka",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 52,
+   "podstawa": "cennik MOSiR: normalny 20 zł, ulgowy 15 zł, bilet rodzinny 13 zł od osoby za 60 minut; rodzina 2+2: 4 × 13 zł = 52 zł",
+   "war": "Bilet na 60 minut. Wolne miejsca na każdą godzinę są w tabeli na stronie.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia, 25 metrów.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "kielce-basen-jurajska-rodzina-swieta",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Pływalnia Jurajska w Kielcach – 20 zł, rodzina 52 zł",
+   "org": "MOSiR Kielce",
+   "url": "https://mosir.kielce.eu/pl/obiekty/baseny/plywalnia-jurajska.html",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 52,
+   "podstawa": "cennik MOSiR: normalny 20 zł, ulgowy 15 zł, bilet rodzinny 13 zł od osoby za 60 minut; rodzina 2+2: 4 × 13 zł = 52 zł",
+   "war": "Bilet na 60 minut. Wolne miejsca na każdą godzinę są w tabeli na stronie.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia, 25 metrów.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "kielce-basen-mors-rodzina-swieta",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Pływalnia Mors w Kielcach – 20 zł, rodzina 52 zł",
+   "org": "MOSiR Kielce",
+   "url": "https://mosir.kielce.eu/pl/obiekty/baseny/mors",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 52,
+   "podstawa": "cennik MOSiR: normalny 20 zł, ulgowy 15 zł, bilet rodzinny 13 zł od osoby za 60 minut; rodzina 2+2: 4 × 13 zł = 52 zł",
+   "war": "Bilet na 60 minut. Wolne miejsca na każdą godzinę są w tabeli na stronie.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia, 25 metrów.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "kielce-basen-orka-rodzina-swieta",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Pływalnia Orka w Kielcach – 20 zł, rodzina 52 zł",
+   "org": "MOSiR Kielce",
+   "url": "https://mosir.kielce.eu/pl/obiekty/baseny/orka",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 52,
+   "podstawa": "cennik MOSiR: normalny 20 zł, ulgowy 15 zł, bilet rodzinny 13 zł od osoby za 60 minut; rodzina 2+2: 4 × 13 zł = 52 zł",
+   "war": "Bilet na 60 minut. Wolne miejsca na każdą godzinę są w tabeli na stronie.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia, 25 metrów.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
   },
   {
    "dla": "znajomi",
@@ -24803,6 +27817,65 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "poznan-lodowisko-stary-rynek-swieta",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Poznań",
+   "t": "Lodowisko na Starym Rynku w Poznaniu – 20 zł, ulgowy 15 zł",
+   "org": "Poznańska Lokalna Organizacja Turystyczna",
+   "url": "https://visitpoznan.pl/lodowisko-na-starym-rynku",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "11:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "11:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "11:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "11:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "11:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "11:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "cennik: normalny 20 zł, ulgowy 15 zł za 45 minut",
+   "war": "Wejścia o pełnych godzinach. Łyżwy 15 zł. Godziny w sylwestra i Nowy Rok sprawdź na miejscu.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Ślizgawka wśród kamienic, ostatnie dni – działa do 6 stycznia.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "konin-lodowisko-nowy-rok-swieta",
    "woj": "wielkopolskie",
    "wojN": "wielkopolskie",
@@ -24850,6 +27923,86 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska ślizgawka za Galerią nad Jeziorem, czynna także w Nowy Rok po południu.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "gniezno-plywalnia-jolenty-swieta",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Gniezno",
+   "t": "Pływalnia przy ul. Jolenty w Gnieźnie – 20 zł, ulgowy 18 zł",
+   "org": "GOSiR Gniezno",
+   "url": "https://www.basengniezno.pl/userfiles/files/CennikPDF/Cennik1plywalnia.pdf",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "cennik: w weekend normalny 20 zł, ulgowy 18 zł za 60 minut",
+   "war": "Każda minuta ponad godzinę 35 gr.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Kryta pływalnia miejska. W tygodniu bilet jest o złotówkę tańszy.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "krotoszyn-lodowisko-wodnik-swieta",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Krotoszyn",
+   "t": "Lodowisko Wodnik w Krotoszynie – 20 zł za 2 godziny",
+   "org": "CSiR Krotoszyn",
+   "url": "https://csir.krotoszyn.pl/strona-4271-lodowisko_przy_ul_mahle_4.html",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-02",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "10:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "cennik 2026/2027: w weekend normalny 20 zł, ulgowy 15 zł za 2 godziny",
+   "war": "Przerwy 13:00–14:00 i 17:00–18:00. Łyżwy 12 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Bilet na całe 2 godziny jazdy. Dzieci do 5 lat wchodzą za darmo.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": ""
@@ -26490,6 +29643,28 @@
     "kat": "basen",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"
+   },
+   {
+    "t": "Basen przy Wyspiańskiego w Zielonej Górze – 6 zł",
+    "miasto": "Zielona Góra",
+    "org": "MOSiR Zielona Góra",
+    "url": "https://www.mosir.zgora.pl/obiekty/kompleks-sportowy-ul-wyspianskiego/",
+    "kw": 6,
+    "pod": "za osobę · rodzina 2+2: 22 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Basen CRS w Zielonej Górze – weekend 19 zł za godzinę",
+    "miasto": "Zielona Góra",
+    "org": "MOSiR Zielona Góra",
+    "url": "https://www.mosir.zgora.pl/obiekty/basen-centrum-rekreacyjno-sportowego/",
+    "kw": 19,
+    "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
    }
   ],
   "mazowieckie": [
@@ -26813,13 +29988,13 @@
     "zrd": "2026-12-29"
    },
    {
-    "t": "Pruszków: muzeum hutnictwa – rodzina 35 zł",
-    "miasto": "Pruszków",
-    "org": "Muzeum Starożytnego Hutnictwa Mazowieckiego",
-    "url": "https://mshm.pl/dla-zwiedzajacych/",
-    "kw": 20,
-    "pod": "za osobę · rodzina 2+2: 35 zł",
-    "kat": "muzeum",
+    "t": "Lodowisko na Ochocie – 11 zł, ulgowy 7 zł",
+    "miasto": "Warszawa",
+    "org": "OSiR Ochota",
+    "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+    "kw": 11,
+    "pod": "za osobę · rodzina 2+2: 36 zł",
+    "kat": "lodowisko",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"
    }
@@ -26888,6 +30063,17 @@
     "kw": 10,
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko w Toyota Park w Opolu – 14 zł, ulgowy 10 zł",
+    "miasto": "Opole",
+    "org": "MOSiR Opole",
+    "url": "https://mosir.opole.pl/obiekty/lodowisko-sezonowe/",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 48 zł",
+    "kat": "lodowisko",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"
    },
@@ -27134,6 +30320,61 @@
     "kat": "muzeum",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko w Jaśle – godzina 14 zł, rodzina 40 zł",
+    "miasto": "Jasło",
+    "org": "MOSiR Jasło",
+    "url": "https://mosir-jaslo.pl/db/text_cennik/a87cf60312.pdf",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 40 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia Delfin w Rzeszowie – 16 zł za godzinę, ulgowy 14 zł",
+    "miasto": "Rzeszów",
+    "org": "ROSiR Rzeszów",
+    "url": "https://rosir.pl/nasze-obiekty/plywalnia-kryta-delfin/cennik-krytej-plywalni-delfin/",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia Muszelka w Rzeszowie – 16 zł za godzinę, ulgowy 14 zł",
+    "miasto": "Rzeszów",
+    "org": "ROSiR Rzeszów",
+    "url": "https://rosir.pl/nasze-obiekty/plywalnia-kryta-muszelka/cennik/",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia ROSiR w Rzeszowie – 16 zł za godzinę, ulgowy 14 zł",
+    "miasto": "Rzeszów",
+    "org": "ROSiR Rzeszów",
+    "url": "https://rosir.pl/nasze-obiekty/plywalnia-kryta-rosir/cennik/",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Kryte lodowisko w Krośnie – 18 zł do 13:00 w weekend",
+    "miasto": "Krosno",
+    "org": "Miejski Ośrodek Sportu i Rekreacji w Krośnie",
+    "url": "https://mosirkrosno.pl/obiekty/lodowisko-kryte/",
+    "kw": 18,
+    "pod": "za osobę",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
    }
   ],
   "podlaskie": [
@@ -27189,6 +30430,17 @@
     "kw": 0,
     "pod": "wstęp wolny",
     "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko w Grajewie – wstęp wolny",
+    "miasto": "Grajewo",
+    "org": "MOSiR Grajewo",
+    "url": "https://mosirgrajewo.pl/obiektysportowe/lodowisko/",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "lodowisko",
     "rodzaj": "darmo",
     "zrd": "2026-12-29"
    },
@@ -27277,6 +30529,17 @@
     "kw": 20,
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko w Suwałkach – 10 zł za 45 minut",
+    "miasto": "Suwałki",
+    "org": "OSiR Suwałki",
+    "url": "https://osir.suwalki.pl/nasze-obiekty/lodowisko/",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 40 zł",
+    "kat": "lodowisko",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"
    }
@@ -27490,6 +30753,50 @@
     "kat": "muzeum",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"
+   },
+   {
+    "t": "Basen Karwiny w Gdyni – 18 zł, ulgowy 12 zł",
+    "miasto": "Gdynia",
+    "org": "Basen Karwiny – ZSP nr 2 w Gdyni",
+    "url": "http://basenkarwiny.zsp2.gdynia.pl/",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko w Wejherowie – 20 zł, z Kartą Mieszkańca 10 zł",
+    "miasto": "Wejherowo",
+    "org": "Zespół Rekreacyjno-Sportowy w Wejherowie",
+    "url": "https://zrs-wejherowo.pl/lodowisko",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia Chełm w Gdańsku – godzina 20 zł, rodzina 52 zł",
+    "miasto": "Gdańsk",
+    "org": "Gdański Ośrodek Sportu",
+    "url": "https://plywalniegdansk.pl/plywalnia-chelm/cennik/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 52 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia Stogi w Gdańsku – godzina 20 zł, rodzina 52 zł",
+    "miasto": "Gdańsk",
+    "org": "Gdański Ośrodek Sportu",
+    "url": "https://plywalniegdansk.pl/plywalnia-stogi/cennik/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 52 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
    }
   ],
   "slaskie": [
@@ -27523,6 +30830,17 @@
     "kw": 0,
     "pod": "wstęp wolny",
     "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko w Parku Słupna w Mysłowicach – wstęp wolny",
+    "miasto": "Mysłowice",
+    "org": "MOSiR Mysłowice",
+    "url": "https://mosir.myslowice.pl/obiekty/lodowisko",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "lodowisko",
     "rodzaj": "darmo",
     "zrd": "2026-12-29"
    },
@@ -27578,6 +30896,17 @@
     "kw": 0,
     "pod": "wstęp wolny",
     "kat": "muzeum",
+    "rodzaj": "darmo",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko w Myszkowie – wstęp i łyżwy za darmo",
+    "miasto": "Myszków",
+    "org": "MOSiR Myszków",
+    "url": "https://www.mosirmyszkow.pl/aktualnosci/917",
+    "kw": 0,
+    "pod": "wstęp wolny",
+    "kat": "lodowisko",
     "rodzaj": "darmo",
     "zrd": "2026-12-29"
    },
@@ -27703,6 +31032,72 @@
     "zrd": "2026-12-29"
    },
    {
+    "t": "Lodowisko w Parku Miejskim w Bytomiu – 8 zł",
+    "miasto": "Bytom",
+    "org": "OSiR Bytom",
+    "url": "https://osir.bytom.pl/lodowisko-plenerowe",
+    "kw": 8,
+    "pod": "za osobę · rodzina 2+2: 32 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko w Wodzisławiu Śląskim – 10 zł, ulgowy 7 zł",
+    "miasto": "Wodzisław Śląski",
+    "org": "Urząd Miasta Wodzisławia Śląskiego",
+    "url": "https://wodzislaw-slaski.pl/aktualnosci/miejskie-lodowisko-otwarte-26-grudnia-.html",
+    "kw": 10,
+    "pod": "za osobę · rodzina 2+2: 34 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia kryta w Bytomiu – 14 zł za godzinę",
+    "miasto": "Bytom",
+    "org": "OSiR Bytom",
+    "url": "https://osir.bytom.pl/nasze-obiekty/plywalnie/plywalnia-kryta/",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 48 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko Tafla w Gliwicach – rodzina 2+2 za 50 zł",
+    "miasto": "Gliwice",
+    "org": "Ośrodek Sportu Politechniki Śląskiej",
+    "url": "https://www.polsl.pl/rjo6-os/wp-content/uploads/sites/719/2026/11/Cennik-lodowisko-2027.pdf",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 50 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia Olimpijczyk w Gliwicach – rodzina 48 zł",
+    "miasto": "Gliwice",
+    "org": "MZUK Gliwice",
+    "url": "https://sport.gliwice.eu/sites/default/files/html_page/attachments/Cennik_Olimpijczyk_0.pdf",
+    "kw": 48,
+    "pod": "rodzina 2+2",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnie Delfin i Mewa w Gliwicach – rodzina 48 zł",
+    "miasto": "Gliwice",
+    "org": "MZUK Gliwice",
+    "url": "https://sport.gliwice.eu/sites/default/files/html_page/attachments/Cennik_Kryte_Plywalnie_Delfin_Mewa_Neptun_1.pdf",
+    "kw": 48,
+    "pod": "rodzina 2+2",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
     "t": "Muzeum Górnośląskie w Bytomiu – 10 zł, rodzina 20 zł",
     "miasto": "Bytom",
     "org": "Muzeum Górnośląskie w Bytomiu",
@@ -27732,28 +31127,6 @@
     "kw": 15,
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
-    "rodzaj": "niedroga",
-    "zrd": "2026-12-29"
-   },
-   {
-    "t": "Pływalnia w Rybniku – w sobotę o 15:00 wejście za 1 zł",
-    "miasto": "Rybnik",
-    "org": "MOSiR Rybnik",
-    "url": "https://mosir.rybnik.pl/obiekty/kompleks-akwarium-plywalnia/cennik",
-    "kw": 1,
-    "pod": "za osobę",
-    "kat": "basen",
-    "rodzaj": "niedroga",
-    "zrd": "2026-12-29"
-   },
-   {
-    "t": "Lodowisko w Bielsku-Białej – w weekend 17 zł",
-    "miasto": "Bielsko-Biała",
-    "org": "BBOSiR Bielsko-Biała",
-    "url": "https://bbosir.bielsko.pl/storage/sport-facilities/November2026/Bn2y3pqIivduo0OqImPa.pdf",
-    "kw": 17,
-    "pod": "za osobę",
-    "kat": "lodowisko",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"
    }
@@ -27899,6 +31272,28 @@
     "kw": 10,
     "pod": "za osobę",
     "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia przy ul. Jolenty w Gnieźnie – 20 zł, ulgowy 18 zł",
+    "miasto": "Gniezno",
+    "org": "GOSiR Gniezno",
+    "url": "https://www.basengniezno.pl/userfiles/files/CennikPDF/Cennik1plywalnia.pdf",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko Wodnik w Krotoszynie – 20 zł za 2 godziny",
+    "miasto": "Krotoszyn",
+    "org": "CSiR Krotoszyn",
+    "url": "https://csir.krotoszyn.pl/strona-4271-lodowisko_przy_ul_mahle_4.html",
+    "kw": 20,
+    "pod": "za osobę",
+    "kat": "lodowisko",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"
    }
@@ -28101,6 +31496,17 @@
     "kw": 49,
     "pod": "rodzina 2+2",
     "kat": "rozrywka",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Basen Ustronie w Lubinie – 16 zł, ulgowy 13 zł",
+    "miasto": "Lubin",
+    "org": "Regionalne Centrum Sportowe w Lubinie",
+    "url": "https://www.rcslubin.pl/obiekty/basen-kryty-ustronie",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 48 zł",
+    "kat": "basen",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"
    }
@@ -28459,6 +31865,17 @@
     "kat": "muzeum",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"
+   },
+   {
+    "t": "Basen OSiR w Łowiczu – w weekend o 13:00 18 zł",
+    "miasto": "Łowicz",
+    "org": "OSiR Łowicz",
+    "url": "http://www.osir.lowicz.pl/2026/Cennik/p%C5%82ywalnia.pdf",
+    "kw": 18,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
    }
   ],
   "lubelskie": [
@@ -28635,6 +32052,28 @@
     "kw": 14,
     "pod": "za osobę · rodzina 2+2: 46 zł",
     "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko w Chełmie – 17 zł, ulgowy 13 zł",
+    "miasto": "Chełm",
+    "org": "MOSiR Chełm",
+    "url": "https://mosir.chelm.pl/otwarcie-lodowiska-przy-ul-sienkiewicza/",
+    "kw": 17,
+    "pod": "za osobę · rodzina 2+2: 60 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowisko na Placu Litewskim w Lublinie – 5 zł",
+    "miasto": "Lublin",
+    "org": "MOSiR Lublin",
+    "url": "https://mosir.lublin.pl/obiekty/lodowisko-litewski/",
+    "kw": 5,
+    "pod": "za osobę · rodzina 2+2: 20 zł",
+    "kat": "lodowisko",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"
    }
@@ -28927,6 +32366,28 @@
     "zrd": "2026-12-29"
    },
    {
+    "t": "Lodowisko NCK w Krakowie – 14 zł, rodzina 52 zł",
+    "miasto": "Kraków",
+    "org": "Nowohuckie Centrum Kultury",
+    "url": "https://nck.krakow.pl/oferta/lodowisko/",
+    "kw": 14,
+    "pod": "za osobę · rodzina 2+2: 52 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Lodowa Arena KSOS w Krakowie – 16 zł, rodzina 56 zł",
+    "miasto": "Kraków",
+    "org": "Krakowski Szkolny Ośrodek Sportowy",
+    "url": "https://centrum.ksos.pl/stm-sidebar/lodowa-arena-cennik/",
+    "kw": 16,
+    "pod": "za osobę · rodzina 2+2: 56 zł",
+    "kat": "lodowisko",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
     "t": "Skansen w Szymbarku – bilet 16 zł",
     "miasto": "Szymbark",
     "org": "Skansen Wsi Pogórzańskiej w Szymbarku",
@@ -29122,6 +32583,50 @@
     "url": "https://pcs-staszow.pl/cennik/",
     "kw": 14,
     "pod": "za osobę",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia Foka w Kielcach – 20 zł, rodzina 52 zł",
+    "miasto": "Kielce",
+    "org": "MOSiR Kielce",
+    "url": "https://mosir.kielce.eu/pl/obiekty/baseny/foka",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 52 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia Jurajska w Kielcach – 20 zł, rodzina 52 zł",
+    "miasto": "Kielce",
+    "org": "MOSiR Kielce",
+    "url": "https://mosir.kielce.eu/pl/obiekty/baseny/plywalnia-jurajska.html",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 52 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia Mors w Kielcach – 20 zł, rodzina 52 zł",
+    "miasto": "Kielce",
+    "org": "MOSiR Kielce",
+    "url": "https://mosir.kielce.eu/pl/obiekty/baseny/mors",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 52 zł",
+    "kat": "basen",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-29"
+   },
+   {
+    "t": "Pływalnia Orka w Kielcach – 20 zł, rodzina 52 zł",
+    "miasto": "Kielce",
+    "org": "MOSiR Kielce",
+    "url": "https://mosir.kielce.eu/pl/obiekty/baseny/orka",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
     "zrd": "2026-12-29"

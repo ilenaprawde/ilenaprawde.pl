@@ -10,7 +10,7 @@
   "nazwa": "Na święta i Nowy Rok",
   "pub": "2026-12-24"
  },
- "wydanie": "2026-12-28",
+ "wydanie": "2026-12-29",
  "karty": [
   {
    "dla": "wszyscy",
@@ -2598,6 +2598,67 @@
    ]
   },
   {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "walbrzych-lodowisko-aqua-zdroj-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Wałbrzych",
+   "t": "Lodowisko przed Aqua Zdrojem w Wałbrzychu – 20 zł",
+   "org": "Aqua-Zdrój Wałbrzych",
+   "url": "https://aqua-zdroj.pl/aktualnosci/835-lodowisko-przed-aqua-zdrojem-oficjalnie-otwarte",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "10:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "10:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "10:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "10:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "10:00",
+     "do": "19:00"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "cennik: normalny 20 zł, ulgowy 16 zł za 50 minut",
+   "war": "Wejścia o pełnych godzinach, przerwa 15:00–16:00. Łyżwy 10 zł. Dzieci tylko z dorosłym.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zimowa ślizgawka obok aquaparku, działa do 14 lutego.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
    "dla": "dzieci",
    "sek": 2,
    "id": "klodzko-podziemia-rodzina-tydzien",
@@ -4936,6 +4997,80 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "lodz-muzeum-sportu-sroda-bezplatnie-tydzien",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Łódź",
+   "t": "Muzeum Sportu w Łodzi – w środę za darmo",
+   "org": "Muzeum Miasta Łodzi",
+   "url": "https://muzeum-lodz.pl/en/museum-of-sports-and-tourism-plan-your-visit/",
+   "kat": "muzeum",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-13",
+     "od": "10:00",
+     "do": "16:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona muzeum: środa jest dniem bezpłatnego wstępu na wystawy stałe; w inne dni bilet normalny 8 zł",
+   "war": "Za darmo wystawy stałe. Wejdź najpóźniej 45 minut przed zamknięciem.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Pamiątki łódzkich sportowców i stanowiska do sprawdzenia się w sporcie. Można też zagrać w szachy.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    3
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "lodz-muzeum-wlokiennictwa-sroda-bezplatnie-tydzien",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Łódź",
+   "t": "Muzeum Włókiennictwa w Łodzi – w środę za darmo",
+   "org": "Centralne Muzeum Włókiennictwa",
+   "url": "https://cmwl.pl/public/informacje/godziny-otwarcia",
+   "kat": "muzeum",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-13",
+     "od": "12:00",
+     "do": "17:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona muzeum: w środy wystawy stałe bezpłatnie; w inne dni bilet normalny na jedną wystawę stałą 22 zł",
+   "war": "Za darmo wystawy stałe, czasowe są płatne. Weź bezpłatną wejściówkę z kasy.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Dawna fabryka przy ul. Piotrkowskiej 282. W środę wystawy stałe bez płacenia.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    3
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "radomsko-muzeum-10zl-tydzien",
    "woj": "lodzkie",
    "wojN": "łódzkie",
@@ -5314,6 +5449,154 @@
    ],
    "siec": "helios-1990",
    "rep": "https://helios.pl/tomaszow-mazowiecki/kino-helios"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "lodz-manufaktura-lodowisko-tydzien",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Łódź",
+   "t": "Lodowisko w Manufakturze – pon.–czw. 20 zł",
+   "org": "Manufaktura",
+   "url": "https://www.manufaktura.com/wydarzenia/32339/lodowisko",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "10:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "10:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "10:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "10:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "10:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "10:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "10:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "cennik: wejście z własnymi łyżwami 20 zł od poniedziałku do czwartku, 25 zł od piątku do niedzieli",
+   "war": "Wejście razem z łyżwami z wypożyczalni 25 zł. Płatność tylko gotówką. Ostatnie wejście o 21:00.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Ponad 600 m² lodu na rynku Manufaktury.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "lodz-umed-basen-tydzien",
+   "woj": "lodzkie",
+   "wojN": "łódzkie",
+   "miasto": "Łódź",
+   "t": "Basen Uniwersytetu Medycznego w Łodzi – 20 zł",
+   "org": "Centrum Sportu Uniwersytetu Medycznego w Łodzi",
+   "url": "https://centrumsportu.umed.pl/plywalnia/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-04",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-07",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-08",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-11",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-12",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-13",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "cennik od 7.08.2026: jedno wejście na pływalnię (45 minut) 20 zł",
+   "war": "Bilet kupisz tylko za gotówkę, w kasie od poniedziałku do piątku 8:00–15:00. Godziny wejść sprawdź na stronie.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Uczelniany basen, 45 minut pływania na jedno wejście.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
   },
   {
    "dla": "wszyscy",
@@ -7228,6 +7511,67 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "lublin-lodowisko-plac-litewski-tydzien",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Lublin",
+   "t": "Lodowisko na Placu Litewskim w Lublinie – 5 zł",
+   "org": "MOSiR Lublin",
+   "url": "https://mosir.lublin.pl/obiekty/lodowisko-litewski/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "11:00",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "11:00",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "11:00",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "11:00",
+     "do": "21:45"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "11:00",
+     "do": "21:45"
+    }
+   ],
+   "kw": 5,
+   "pod": "za osobę · rodzina 2+2: 20 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 5,
+   "cr": 20,
+   "podstawa": "cennik: bilet wstępu na jedną tercję 5 zł od osoby; rodzina 2+2: 4 × 5 zł = 20 zł",
+   "war": "Łyżwy 12 zł za godzinę, kask 5 zł. Wejścia według harmonogramu na stronie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Dwie ślizgawki z muzyką w samym centrum miasta.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "bilgoraj-muzeum-bilet-tydzien",
    "woj": "lubelskie",
    "wojN": "lubelskie",
@@ -7509,6 +7853,67 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "chelm-lodowisko-sienkiewicza-tydzien",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Chełm",
+   "t": "Lodowisko w Chełmie – 17 zł, ulgowy 13 zł",
+   "org": "MOSiR Chełm",
+   "url": "https://mosir.chelm.pl/otwarcie-lodowiska-przy-ul-sienkiewicza/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "9:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "9:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "9:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "9:00",
+     "do": "19:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "9:00",
+     "do": "19:00"
+    }
+   ],
+   "kw": 17,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 17,
+   "cr": 60,
+   "podstawa": "cennik: normalny 17 zł, ulgowy 13 zł; rodzina 2+2: 2 × 17 zł + 2 × 13 zł = 60 zł",
+   "war": "Z wypożyczeniem łyżew 25 zł, ulgowy 21 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko pod chmurką przy ul. Sienkiewicza 22.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "kazimierz-kamienica-celejowska-tydzien",
    "woj": "lubelskie",
    "wojN": "lubelskie",
@@ -7611,6 +8016,67 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone lodowisko ze sztucznym mrożeniem przy ul. Fabrycznej – jeździsz bez względu na pogodę.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "wlodawa-basen-tydzien",
+   "woj": "lubelskie",
+   "wojN": "lubelskie",
+   "miasto": "Włodawa",
+   "t": "Basen we Włodawie – godzina 17 zł, ulgowy 15 zł",
+   "org": "MOSiR Włodawa",
+   "url": "http://mosir.wlodawa.eu/cennik-od-01-01-2026-r/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "13:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 17,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 17,
+   "cr": null,
+   "podstawa": "cennik od 1.01.2026: normalny 17 zł, ulgowy 15 zł za 60 minut",
+   "war": "Dzieci do 3 lat za darmo. Dwie godziny: 25 zł, ulgowy 20 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia. W weekend jest tańszy bilet na 2 godziny dla rodziny.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": "",
@@ -7846,6 +8312,40 @@
    "dzieci": true,
    "opis": "„Chmurka i Burza” – krótki film o psich siostrach dla najmłodszych.",
    "zrd": "2026-12-23",
+   "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "dzieci",
+   "sek": 1,
+   "id": "gorzow-kule-do-kapieli-2027-01-13-tydzien",
+   "woj": "lubuskie",
+   "wojN": "lubuskie",
+   "miasto": "Gorzów Wielkopolski",
+   "t": "Prezent na Dzień Babci: dzieci robią kule do kąpieli – 20 zł",
+   "org": "Miejskie Centrum Kultury w Gorzowie",
+   "url": "https://mckgorzow.pl/event/kule-i-sol-do-kapieli-prezenty-na-dzien-babci-i-dziadka-warsztaty-dla-dzieci/",
+   "kat": "dom_kultury",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-13",
+     "od": "17:00",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "strona MCK: koszt 20 zł",
+   "war": "Klub Zodiak, ul. Słoneczna 62a. Zapisy: 785 187 282, liczba miejsc ograniczona. Płatność gotówką.",
+   "rez": "telefon 785 187 282",
+   "dzieci": true,
+   "opis": "Dzieci robią pachnące kule i sól do kąpieli na prezent.",
+   "zrd": "2026-12-29",
    "stala": false,
    "adres": ""
   },
@@ -8310,6 +8810,82 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "zgora-basen-crs-tydzien",
+   "woj": "lubuskie",
+   "wojN": "lubuskie",
+   "miasto": "Zielona Góra",
+   "t": "Basen CRS w Zielonej Górze – w tygodniu 15 zł za godzinę",
+   "org": "MOSiR Zielona Góra",
+   "url": "https://www.mosir.zgora.pl/obiekty/basen-centrum-rekreacyjno-sportowego/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "6:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "6:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 54 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 54,
+   "podstawa": "cennik: normalny 15 zł, ulgowy 12 zł; rodzina 2+2: 2 × 15 zł + 2 × 12 zł = 54 zł (za godzinę)",
+   "war": "Ostatnie wejście o 20:00. Atrakcje działają od 10:00, wcześniej tylko basen sportowy.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Basen sportowy i rekreacyjny ze zjeżdżalniami w Centrum Rekreacyjno-Sportowym.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "miedzyrzecz-kasztelanka-do-15-tydzien",
    "woj": "lubuskie",
    "wojN": "lubuskie",
@@ -8720,6 +9296,67 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "zgora-basen-wyspianskiego-tydzien",
+   "woj": "lubuskie",
+   "wojN": "lubuskie",
+   "miasto": "Zielona Góra",
+   "t": "Basen przy Wyspiańskiego w Zielonej Górze – 6 zł",
+   "org": "MOSiR Zielona Góra",
+   "url": "https://www.mosir.zgora.pl/obiekty/kompleks-sportowy-ul-wyspianskiego/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "6:30",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:30",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:30",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:30",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:30",
+     "do": "22:00"
+    }
+   ],
+   "kw": 6,
+   "pod": "za osobę · rodzina 2+2: 22 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 6,
+   "cr": 22,
+   "podstawa": "cennik: normalny 6 zł, ulgowy 5 zł za 45 minut; rodzina 2+2: 2 × 6 zł + 2 × 5 zł = 22 zł",
+   "war": "Część torów bywa zajęta – dostępność torów jest na stronie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Najtańszy basen w mieście, sportowy, bez zjeżdżalni.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "nowa-sol-muzeum-bilet-tydzien",
    "woj": "lubuskie",
    "wojN": "lubuskie",
@@ -8813,6 +9450,45 @@
    "tyg": [
     4,
     5
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 2,
+   "id": "gorzow-ice-arena-student-tydzien",
+   "woj": "lubuskie",
+   "wojN": "lubuskie",
+   "miasto": "Gorzów Wielkopolski",
+   "t": "Ice Arena w Gorzowie – studencki czwartek za 15 zł",
+   "org": "Słowianka Gorzów",
+   "url": "https://slowianka.pl/oferta-promocyjna-sezon-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": null,
+   "podstawa": "promocja Studenckie Czwartki: 15 zł za 60 minut; zwykły ulgowy 18 zł",
+   "war": "Dla studentów do 26 lat z ważną legitymacją. Łyżwy 12 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Godzina na zadaszonym lodowisku przy Słowiance.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "",
+   "tyg": [
+    4
    ]
   },
   {
@@ -11520,6 +12196,67 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "sucha-beskidzka-lodowisko-tydzien",
+   "woj": "malopolskie",
+   "wojN": "małopolskie",
+   "miasto": "Sucha Beskidzka",
+   "t": "Lodowisko w Suchej Beskidzkiej – 11 zł, ulgowy 9 zł",
+   "org": "Miejskie Centrum Sportu i Rekreacji „Babia Góra” w Suchej Beskidzkiej",
+   "url": "https://sucha-beskidzka.pl/pl/1018/0/lodowisko-sezonowe-bialy-orlik-.html",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "10:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "10:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 11,
+   "pod": "za osobę · rodzina 2+2: 40 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 11,
+   "cr": 40,
+   "podstawa": "cennik lodowiska w sezonie 2026/27: bilet normalny (pierwsza godzina) 11 zł, ulgowy 9 zł; rodzina 2+2 = 2 × 11 zł + 2 × 9 zł = 40 zł",
+   "war": "Każdy następny kwadrans: normalny 2,50 zł, ulgowy 2 zł. Łyżwy 10 zł za pierwszą godzinę. Dzieci do 7 lat bezpłatnie. Przerwa techniczna 15:30–16:00.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Sezonowe lodowisko „Biały Orlik” przy centrum sportu „Babia Góra”, czynne codziennie.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "tarnow-muzeum-etnograficzne-12-zl-tydzien",
    "woj": "malopolskie",
    "wojN": "małopolskie",
@@ -11556,6 +12293,67 @@
    "stala": true,
    "adres": "",
    "tyg": [
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "krakow-lodowisko-nck-tydzien",
+   "woj": "malopolskie",
+   "wojN": "małopolskie",
+   "miasto": "Kraków",
+   "t": "Lodowisko NCK w Krakowie – 14 zł, rodzina 52 zł",
+   "org": "Nowohuckie Centrum Kultury",
+   "url": "https://nck.krakow.pl/oferta/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "13:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "13:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "13:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "13:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "13:00",
+     "do": "20:30"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 52,
+   "podstawa": "cennik NCK: normalny 14 zł, ulgowy 12 zł za 45 minut; rodzina 2+2: 2 × 14 zł + 2 × 12 zł = 52 zł",
+   "war": "Ślizgawka trwa 45 minut. Łyżwy, kask lub pingwinek po 12 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Ślizgawka w sercu Nowej Huty, przed Nowohuckim Centrum Kultury.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
     4,
     5
    ]
@@ -11613,6 +12411,69 @@
    "zrd": "2026-12-29",
    "stala": true,
    "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "krakow-lodowa-arena-ksos-tydzien",
+   "woj": "malopolskie",
+   "wojN": "małopolskie",
+   "miasto": "Kraków",
+   "t": "Lodowa Arena KSOS w Krakowie – 16 zł, rodzina 56 zł",
+   "org": "Krakowski Szkolny Ośrodek Sportowy",
+   "url": "https://centrum.ksos.pl/stm-sidebar/lodowa-arena-cennik/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-08",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-11",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-12",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-13",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 56 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 56,
+   "podstawa": "cennik: normalny 16 zł, ulgowy 12 zł za 60 minut; rodzina 2+2: 2 × 16 zł + 2 × 12 zł = 56 zł",
+   "war": "Godziny ślizgawek i bilety są na stronie. Łyżwy 10 zł, kask 5 zł. Z Krakowską Kartą Rodzinną 8 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Nowa kryta hala lodowa przy al. Powstania Warszawskiego.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "",
    "tyg": [
     1,
     2,
@@ -14640,6 +15501,189 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "warszawa-lodowisko-wlochy-malownicza-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko we Włochach – 10 zł za sesję",
+   "org": "Urząd Dzielnicy Włochy",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "9:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę · rodzina 2+2: 40 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 10,
+   "cr": 40,
+   "podstawa": "cennik: 10 zł za sesję, dzieci do 6. roku życia bezpłatnie; rodzina 2+2: 4 × 10 zł = 40 zł",
+   "war": "Dzieci do 6. roku życia wchodzą bezpłatnie. Łyżwy 10 zł za sesję.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko przy szkole na ul. Malowniczej 31.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-ochota-rokosowska-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko na Ochocie – 11 zł, ulgowy 7 zł",
+   "org": "OSiR Ochota",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "8:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "8:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "8:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "8:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "8:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 11,
+   "pod": "za osobę · rodzina 2+2: 36 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 11,
+   "cr": 36,
+   "podstawa": "cennik: normalny 11 zł, ulgowy 7 zł; rodzina 2+2: 2 × 11 zł + 2 × 7 zł = 36 zł",
+   "war": "Codziennie przerwa 15:00–16:00. Łyżwy 20 zł za godzinę, najlepiej weź własne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Duże zadaszone lodowisko przy ul. Rokosowskiej 10.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-wawer-anin-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko w Aninie – 13 zł za 90 minut, ulgowy 8 zł",
+   "org": "OSiR Wawer",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "9:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "9:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "9:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "9:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "9:00",
+     "do": "20:45"
+    }
+   ],
+   "kw": 13,
+   "pod": "za osobę · rodzina 2+2: 42 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 13,
+   "cr": 42,
+   "podstawa": "cennik: normalny 13 zł, ulgowy 8 zł; rodzina 2+2: 2 × 13 zł + 2 × 8 zł = 42 zł (za 90 minut)",
+   "war": "Sesje po 90 minut, pierwsza o 9:00, ostatnia o 19:30. Łyżwy z wypożyczalni osobno.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko przy ul. V Poprzecznej 22 w Wawrze.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "siedlce-teznia-tydzien",
    "woj": "mazowieckie",
    "wojN": "mazowieckie",
@@ -14690,6 +15734,67 @@
    "zrd": "2026-12-29",
    "stala": true,
    "adres": "ul. Jana Pawła II 8, Siedlce",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "plock-lodowisko-stary-rynek-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Płock",
+   "t": "Lodowisko na Starym Rynku w Płocku – 15 zł",
+   "org": "Urząd Miasta Płocka",
+   "url": "https://nowy.plock.eu/mieszkaniec/zapraszamy-na-lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "9:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": null,
+   "podstawa": "strona miasta: jednorazowe wejście, bilet normalny 15 zł",
+   "war": "Wejścia o pełnych godzinach, przerwa 14:00–15:00. Są też bilety ulgowe i rodzinne. Łyżwy na miejscu.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Blisko 600 m² lodu przed ratuszem, do końca lutego.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
    "tyg": [
     1,
     2,
@@ -14802,6 +15907,311 @@
    "stala": true,
    "adres": "",
    "tyg": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-bialoleka-strumykowa-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko na Białołęce – 15 zł za 90 minut, ulgowy 12 zł",
+   "org": "Białołęcki Ośrodek Sportu",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "15:30",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "15:30",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "15:30",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "15:30",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "15:30",
+     "do": "21:00"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 54 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 54,
+   "podstawa": "cennik: normalny 15 zł, ulgowy 12 zł; rodzina 2+2: 2 × 15 zł + 2 × 12 zł = 54 zł (za 90 minut)",
+   "war": "W dni powszednie do 15:00 pierwszeństwo mają szkoły. Łyżwy 15 zł, kask 5 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko pod chmurką przy ul. Strumykowej 21.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-gubinowska-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko przy Gubinowskiej w Wilanowie – 15 zł za 90 minut",
+   "org": "Centrum Sportu Wilanów",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "16:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "16:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "16:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "16:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "16:00",
+     "do": "21:30"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 54 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 54,
+   "podstawa": "cennik: normalny 15 zł, ulgowy 12 zł; rodzina 2+2: 2 × 15 zł + 2 × 12 zł = 54 zł (za 90 minut)",
+   "war": "Wejścia co dwie godziny. Łyżwy 15 zł za sesję.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko przy ul. Gubinowskiej 28/30. Czynne też w Nowy Rok po południu.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-koneser-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Praska Ślizgawka w Koneserze – 15 zł za 75 minut",
+   "org": "Centrum Praskie Koneser",
+   "url": "https://koneser.eu/wp-content/uploads/2026/12/Harmonogram-cennik-Slizgawka-PL-2026.pdf",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "10:15",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "10:15",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "10:15",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "10:15",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "10:15",
+     "do": "22:00"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": null,
+   "podstawa": "cennik: wstęp na lodowisko 15 zł za sesję 75 minut",
+   "war": "Dzieci do 10 lat z dorosłym i legitymacją wchodzą bezpłatnie w ferie i przerwę świąteczną. Łyżwy 15 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko na placu Konesera na Pradze. Siedem sesji dziennie, między nimi krótkie przerwy.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-targowek-labiszynska-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko na Targówku, Łabiszyńska – 15 zł, ulgowy 9 zł",
+   "org": "OSiR Targówek",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "14:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "14:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "14:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "14:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "14:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 48 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 48,
+   "podstawa": "cennik: normalny 15 zł, ulgowy 9 zł; rodzina 2+2: 2 × 15 zł + 2 × 9 zł = 48 zł (za 60 minut)",
+   "war": "W środku dnia są przerwy na czyszczenie lodu. Łyżwy 12 zł za godzinę, kask 2 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko w hali, więc pogoda nie przeszkadza. Adres: ul. Łabiszyńska 20.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "warszawa-lodowisko-moczydlo-tydzien",
+   "woj": "mazowieckie",
+   "wojN": "mazowieckie",
+   "miasto": "Warszawa",
+   "t": "Lodowisko Moczydło na Woli – 16 zł, ulgowy 11 zł",
+   "org": "Ośrodek Moczydło (Aktywna Warszawa)",
+   "url": "https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "9:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "9:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 54 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 54,
+   "podstawa": "cennik: normalny 16 zł, ulgowy 11 zł; rodzina 2+2: 2 × 16 zł + 2 × 11 zł = 54 zł",
+   "war": "Trzy ślizgawki dziennie, przerwy 13:00–14:00 i 17:00–18:00. Łyżwy 10 zł za godzinę, kask 7 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko przy ul. Górczewskiej 69/73, bilet na całą ślizgawkę.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
     2,
     3,
     4,
@@ -16305,6 +17715,128 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "opole-lodowisko-toyota-park-tydzien",
+   "woj": "opolskie",
+   "wojN": "opolskie",
+   "miasto": "Opole",
+   "t": "Lodowisko w Toyota Park w Opolu – 14 zł, ulgowy 10 zł",
+   "org": "MOSiR Opole",
+   "url": "https://mosir.opole.pl/obiekty/lodowisko-sezonowe/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "10:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "10:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 48 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 48,
+   "podstawa": "cennik: normalny 14 zł, ulgowy 10 zł; rodzina 2+2: 2 × 14 zł + 2 × 10 zł = 48 zł",
+   "war": "Lodowisko pod chmurką – przy odwilży bywa zamknięte, sprawdź stronę. Łyżwy 10 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Aż 1800 m² lodu przy ul. Oleskiej 70.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "brzeg-aquapark-tydzien",
+   "woj": "opolskie",
+   "wojN": "opolskie",
+   "miasto": "Brzeg",
+   "t": "Aquapark w Brzegu – godzina 15 zł, rodzina 50 zł",
+   "org": "MOSiR Brzeg",
+   "url": "https://mosir.brzeg.pl/obiekty/aquapark",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "7:30",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "7:30",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "7:30",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "7:30",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "7:30",
+     "do": "20:30"
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę · rodzina 2+2: 50 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": 50,
+   "podstawa": "cennik: normalny 15 zł, ulgowy 10 zł za godzinę; rodzina 2+2: 2 × 15 zł + 2 × 10 zł = 50 zł",
+   "war": "Przerwa 15:15–17:00. Do 1 stycznia zamknięty z powodu prac. Dwie godziny: 21 zł, ulgowy 15 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Mały miejski aquapark. Od 2 stycznia znów otwarty.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "nysa-lodowisko-frajda-tydzien",
    "woj": "opolskie",
    "wojN": "opolskie",
@@ -17133,6 +18665,310 @@
    "adres": "",
    "tyg": [
     2
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "rzeszow-basen-delfin-tydzien",
+   "woj": "podkarpackie",
+   "wojN": "podkarpackie",
+   "miasto": "Rzeszów",
+   "t": "Pływalnia Delfin w Rzeszowie – do 15:00 za 14 zł",
+   "org": "ROSiR Rzeszów",
+   "url": "https://rosir.pl/nasze-obiekty/plywalnia-kryta-delfin/cennik-krytej-plywalni-delfin/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 52,
+   "podstawa": "cennik: normalny 14 zł, ulgowy 12 zł; rodzina 2+2: 2 × 14 zł + 2 × 12 zł = 52 zł (za godzinę)",
+   "war": "Od poniedziałku do piątku do 15:00; później 16 zł. Senior 60+ zawsze płaci 10 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska kryta pływalnia, 60 minut od wejścia do wyjścia.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "rzeszow-basen-muszelka-tydzien",
+   "woj": "podkarpackie",
+   "wojN": "podkarpackie",
+   "miasto": "Rzeszów",
+   "t": "Pływalnia Muszelka w Rzeszowie – do 15:00 za 14 zł",
+   "org": "ROSiR Rzeszów",
+   "url": "https://rosir.pl/nasze-obiekty/plywalnia-kryta-muszelka/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 52,
+   "podstawa": "cennik: normalny 14 zł, ulgowy 12 zł; rodzina 2+2: 2 × 14 zł + 2 × 12 zł = 52 zł (za godzinę)",
+   "war": "Od poniedziałku do piątku do 15:00; później 16 zł. Senior 60+ zawsze płaci 10 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska kryta pływalnia, 60 minut od wejścia do wyjścia.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "rzeszow-basen-rosir-tydzien",
+   "woj": "podkarpackie",
+   "wojN": "podkarpackie",
+   "miasto": "Rzeszów",
+   "t": "Pływalnia ROSiR w Rzeszowie – do 15:00 za 14 zł",
+   "org": "ROSiR Rzeszów",
+   "url": "https://rosir.pl/nasze-obiekty/plywalnia-kryta-rosir/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 52,
+   "podstawa": "cennik: normalny 14 zł, ulgowy 12 zł; rodzina 2+2: 2 × 14 zł + 2 × 12 zł = 52 zł (za godzinę)",
+   "war": "Od poniedziałku do piątku do 15:00; później 16 zł. Senior 60+ zawsze płaci 10 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska kryta pływalnia, 60 minut od wejścia do wyjścia.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "rzeszow-basen-matuszczaka-tydzien",
+   "woj": "podkarpackie",
+   "wojN": "podkarpackie",
+   "miasto": "Rzeszów",
+   "t": "Pływalnia Matuszczaka w Rzeszowie – do 15:00 za 16 zł",
+   "org": "ROSiR Rzeszów",
+   "url": "https://rosir.pl/nasze-obiekty/plywalnia-kryta-matuszczaka/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 60 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 60,
+   "podstawa": "cennik: normalny 16 zł, ulgowy 14 zł; rodzina 2+2: 2 × 16 zł + 2 × 14 zł = 60 zł (za godzinę)",
+   "war": "Od poniedziałku do piątku do 15:00; później 18 zł. Senior 60+ zawsze płaci 12 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska pływalnia przy ul. Matuszczaka, 60 minut od wejścia do wyjścia.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
    ]
   },
   {
@@ -18990,6 +20826,67 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "grajewo-lodowisko-bialy-orlik-tydzien",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Grajewo",
+   "t": "Lodowisko w Grajewie – wstęp wolny",
+   "org": "MOSiR Grajewo",
+   "url": "https://mosirgrajewo.pl/obiektysportowe/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "8:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "8:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "8:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "8:00",
+     "do": "20:30"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "8:00",
+     "do": "20:30"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona MOSiR: wstęp na lodowisko jest bezpłatny",
+   "war": "Czynne od grudnia do lutego, jeśli pozwala pogoda. Łyżwy z wypożyczalni 15 zł za godzinę.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Sezonowe lodowisko na Orliku przy ul. 11 Listopada. Przyjdź z własnymi łyżwami.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "lomza-muzeum-czwartek-bezplatnie-tydzien",
    "woj": "podlaskie",
    "wojN": "podlaskie",
@@ -19784,6 +21681,67 @@
    "adres": "",
    "bg": true,
    "dop": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "suwalki-lodowisko-sp11-tydzien",
+   "woj": "podlaskie",
+   "wojN": "podlaskie",
+   "miasto": "Suwałki",
+   "t": "Lodowisko w Suwałkach – 10 zł za 45 minut",
+   "org": "OSiR Suwałki",
+   "url": "https://osir.suwalki.pl/nasze-obiekty/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "15:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "15:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "15:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "15:00",
+     "do": "19:45"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "15:00",
+     "do": "19:45"
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę · rodzina 2+2: 40 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 10,
+   "cr": 40,
+   "podstawa": "cennik: wejście jednorazowe 10 zł za tercję 45 minut; rodzina 2+2: 4 × 10 zł = 40 zł",
+   "war": "Łyżwy 8 zł, kask 3 zł. Wejścia według harmonogramu na stronie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryte lodowisko przy Szkole Podstawowej nr 11, ul. Szpitalna 66.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
    "tyg": [
     1,
     2,
@@ -21783,6 +23741,74 @@
   },
   {
    "dla": "wszyscy",
+   "sek": 1,
+   "id": "czestochowa-czas-prochu-2027-01-13-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Częstochowa",
+   "t": "Ratusz w Częstochowie – spotkanie o dawnej broni za 1 zł",
+   "org": "Muzeum Częstochowskie",
+   "url": "https://muzeumczestochowa.pl/aktualnosci/wydarzenia-w-muzeum-czestochowskim-w-styczniu-2027-roku/5898",
+   "kat": "wydarzenie",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-13",
+     "od": "17:00",
+     "do": ""
+    }
+   ],
+   "kw": 1,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 1,
+   "cr": null,
+   "podstawa": "strona muzeum: wstęp 1 zł",
+   "war": "Ratusz, aleja NMP 45.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Opowieść o broni palnej ze zbiorów muzeum, prowadzi Mariusz Grzyb.",
+   "zrd": "2026-12-29",
+   "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 1,
+   "id": "czestochowa-planetarium-gwiazda-2027-01-13-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Częstochowa",
+   "t": "Planetarium w Częstochowie – pokaz o Gwieździe Betlejemskiej, 19 zł",
+   "org": "Planetarium Uniwersytetu Jana Długosza w Częstochowie",
+   "url": "http://www.kinosferyczne.ujd.edu.pl/",
+   "kat": "muzeum",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-13",
+     "od": "18:00",
+     "do": ""
+    }
+   ],
+   "kw": 19,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 19,
+   "cr": null,
+   "podstawa": "strona planetarium: bilet normalny 19 zł, ulgowy 12 zł",
+   "war": "Pokaz „Tajemnica Gwiazdy Betlejemskiej”. Bilet ulgowy 12 zł. Aleja Armii Krajowej 13/15.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Środowy wieczorny pokaz pod kopułą planetarium, bez wcześniejszej grupy.",
+   "zrd": "2026-12-29",
+   "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
    "sek": 2,
    "zw": 25,
    "proc": 28,
@@ -22966,6 +24992,128 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "myslowice-lodowisko-park-slupna-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Mysłowice",
+   "t": "Lodowisko w Parku Słupna w Mysłowicach – wstęp wolny",
+   "org": "MOSiR Mysłowice",
+   "url": "https://mosir.myslowice.pl/obiekty/lodowisko",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "9:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona MOSiR: wstęp na lodowisko jest całkowicie bezpłatny",
+   "war": "Przerwa: 13:00–15:00, w sobotę do 16:15. Łyżwy 10 zł, pingwinki do nauki jazdy bezpłatne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Darmowa ślizgawka w parku, czynna siedem dni w tygodniu.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "myszkow-lodowisko-bialy-orlik-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Myszków",
+   "t": "Lodowisko w Myszkowie – wstęp i łyżwy za darmo",
+   "org": "MOSiR Myszków",
+   "url": "https://www.mosirmyszkow.pl/aktualnosci/917",
+   "kat": "lodowisko",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "9:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "9:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona MOSiR: wstęp bezpłatny, bezpłatna wypożyczalnia łyżew i kasków",
+   "war": "Przerwa 14:15–15:15. Przy złej pogodzie może być nieczynne, zadzwoń: 510 751 646.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Darmowy wstęp, łyżwy, kaski i jeździki dla najmłodszych. Myszków, ul. Leśna 1.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "sosnowiec-palac-schoena-czwartek-tydzien",
    "woj": "slaskie",
    "wojN": "śląskie",
@@ -23436,6 +25584,82 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "czestochowa-lodowisko-do-15-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Częstochowa",
+   "t": "Lodowisko w Częstochowie – do 15:00 za 14 zł",
+   "org": "MOSiR Częstochowa",
+   "url": "https://mosir.pl/cennik/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "10:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "10:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "10:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "10:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "10:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "10:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "10:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "10:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 46 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 46,
+   "podstawa": "cennik: normalny 14 zł, ulgowy 9 zł; rodzina 2+2: 2 × 14 zł + 2 × 9 zł = 46 zł (za godzinę)",
+   "war": "Od poniedziałku do piątku do 15:00; później 19 zł. Kask wypożyczysz za darmo, łyżwy 11 zł za godzinę.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko w centrum, przy ul. Boya-Żeleńskiego.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "czestochowa-muzeum-gornictwa-15zl-tydzien",
    "woj": "slaskie",
    "wojN": "śląskie",
@@ -23606,6 +25830,82 @@
    "rez": "",
    "dzieci": true,
    "opis": "Sucha strefa edukacyjna w Wodnym Parku Tychy.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "czestochowa-basen-sienkiewicz-do-15-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Częstochowa",
+   "t": "Pływalnia Sienkiewicz w Częstochowie – do 15:00 za 18 zł",
+   "org": "MOSiR Częstochowa",
+   "url": "https://mosir.pl/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 18,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 18,
+   "cr": null,
+   "podstawa": "cennik do 15:00: normalny 18 zł, ulgowy 14 zł za godzinę",
+   "war": "Od poniedziałku do piątku do 15:00; później 21 zł, ulgowy 18 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Dwa baseny: 25-metrowy i mały rekreacyjny do nauki pływania.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": "",
@@ -24286,6 +26586,67 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "bytom-lodowisko-park-miejski-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Bytom",
+   "t": "Lodowisko w Parku Miejskim w Bytomiu – 8 zł",
+   "org": "OSiR Bytom",
+   "url": "https://osir.bytom.pl/lodowisko-plenerowe",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "16:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "16:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "16:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "16:00",
+     "do": "20:45"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "16:00",
+     "do": "20:45"
+    }
+   ],
+   "kw": 8,
+   "pod": "za osobę · rodzina 2+2: 32 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 8,
+   "cr": 32,
+   "podstawa": "cennik: ślizgawka 8 zł od osoby; rodzina 2+2: 4 × 8 zł = 32 zł",
+   "war": "Ślizgawka trwa 45 minut, wejścia o pełnych godzinach. Łyżwy 8 zł, szafka 10 zł zwrotne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Lodowisko pod chmurką przy ul. Wrocławskiej, obok kąpieliska.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "bytom-muzeum-gornoslaskie-10zl-tydzien",
    "woj": "slaskie",
    "wojN": "śląskie",
@@ -24427,6 +26788,128 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "raciborz-basen-zsoms-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Racibórz",
+   "t": "Pływalnia ZSOMS w Raciborzu – 10 zł, ulgowy 8 zł",
+   "org": "ZSOMS Racibórz",
+   "url": "https://www.smsraciborz.pl/nasze-dyscypliny/kryta-plywalnia-zsoms",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "19:15",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "19:15",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "19:15",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "19:15",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "19:15",
+     "do": "20:00"
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę · rodzina 2+2: 36 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 10,
+   "cr": 36,
+   "podstawa": "cennik: normalny 10 zł, ulgowy 8 zł za 45 minut; rodzina 2+2: 2 × 10 zł + 2 × 8 zł = 36 zł",
+   "war": "Wejście tylko o podanych godzinach. W ferie i święta sprawdź, czy pływalnia działa.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Szkolna pływalnia otwarta wieczorem dla mieszkańców, 45 minut w wodzie.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "wodzislaw-lodowisko-trzy-wzgorza-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Wodzisław Śląski",
+   "t": "Lodowisko w Wodzisławiu Śląskim – 10 zł, ulgowy 7 zł",
+   "org": "Urząd Miasta Wodzisławia Śląskiego",
+   "url": "https://wodzislaw-slaski.pl/aktualnosci/miejskie-lodowisko-otwarte-26-grudnia-.html",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "09:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "09:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "09:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "09:00",
+     "do": "20:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "09:00",
+     "do": "20:00"
+    }
+   ],
+   "kw": 10,
+   "pod": "za osobę · rodzina 2+2: 34 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 10,
+   "cr": 34,
+   "podstawa": "komunikat miasta: bilet normalny na 45 minut 10 zł, ulgowy 7 zł; rodzina 2+2 = 2 × 10 zł + 2 × 7 zł = 34 zł",
+   "war": "Wejście o pełnej godzinie na 45 minut, na tafli najwyżej 100 osób. Łyżwy z wypożyczalni 8 zł, kask 3 zł. Przerwa na czyszczenie lodu 14:00–15:00.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejskie lodowisko w Rodzinnym Parku Rozrywki „Trzy Wzgórza”, dla rodzin i znajomych.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "rybnik-akwarium-11zl-tydzien",
    "woj": "slaskie",
    "wojN": "śląskie",
@@ -24535,6 +27018,189 @@
    "rez": "",
    "dzieci": false,
    "opis": "Ślizgawki co godzinę w Parku Pszczelnik. Uczniowie płacą 6 zł.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "katowice-basen-brynow-ulgowy-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Katowice",
+   "t": "Basen Brynów w Katowicach – uczeń, student, emeryt 12,50 zł",
+   "org": "Basen Brynów – Katowickie Wodociągi",
+   "url": "https://brynow.wodociagi.katowice.pl/cennik",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 12.5,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 12.5,
+   "cr": null,
+   "podstawa": "cennik: bilet ulgowy 12,50 zł za 60 minut, normalny 25 zł",
+   "war": "Ulga z ważną legitymacją, do 26. roku życia. Dzieci do 3 lat bezpłatnie. 1 stycznia nieczynne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejski basen w dzielnicy Brynów, czynny codziennie od 6:00.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "katowice-basen-burowiec-ulgowy-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Katowice",
+   "t": "Basen Burowiec w Katowicach – uczeń, student, emeryt 12,50 zł",
+   "org": "Basen Burowiec – Katowickie Wodociągi",
+   "url": "https://burowiec.wodociagi.katowice.pl/cennik",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 12.5,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 12.5,
+   "cr": null,
+   "podstawa": "cennik: bilet ulgowy 12,50 zł za 60 minut, normalny 25 zł",
+   "war": "Ulga z ważną legitymacją, do 26. roku życia. Dzieci do 3 lat bezpłatnie. 1 stycznia nieczynne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejski basen w dzielnicy Burowiec, czynny codziennie od 6:00.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "bytom-basen-osir-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Bytom",
+   "t": "Pływalnia kryta w Bytomiu – 14 zł za godzinę",
+   "org": "OSiR Bytom",
+   "url": "https://osir.bytom.pl/nasze-obiekty/plywalnie/plywalnia-kryta/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:00",
+     "do": "22:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:00",
+     "do": "22:00"
+    }
+   ],
+   "kw": 14,
+   "pod": "za osobę · rodzina 2+2: 48 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 14,
+   "cr": 48,
+   "podstawa": "cennik: normalny 14 zł, ulgowy 10 zł; rodzina 2+2: 2 × 14 zł + 2 × 10 zł = 48 zł (za godzinę)",
+   "war": "Ostatnie wejście w dni powszednie o 19:00, w weekend o 19:30. Do godziny dolicza się 15 minut na przebranie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Basen pływacki i rekreacyjny przy ul. Parkowej 1.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": "",
@@ -24684,6 +27350,67 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "czestochowa-basen-niepodleglosci-do-15-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Częstochowa",
+   "t": "Pływalnia w Częstochowie, al. Niepodległości – do 15:00 za 16 zł",
+   "org": "MOSiR Częstochowa",
+   "url": "https://mosir.pl/cennik/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:00",
+     "do": "15:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:00",
+     "do": "15:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 54 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 54,
+   "podstawa": "cennik: normalny 16 zł, ulgowy 11 zł; rodzina 2+2: 2 × 16 zł + 2 × 11 zł = 54 zł (za godzinę)",
+   "war": "Od poniedziałku do piątku do 15:00; później 19 zł. Część torów bywa zajęta – sprawdź grafik.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska pływalnia przy al. Niepodległości z wieżą do skoków.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "gliwice-dom-pamieci-20zl-tydzien",
    "woj": "slaskie",
    "wojN": "śląskie",
@@ -24722,6 +27449,185 @@
    "tyg": [
     3,
     4
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "gliwice-lodowisko-tafla-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Gliwice",
+   "t": "Lodowisko Tafla w Gliwicach – rodzina 2+2 za 50 zł",
+   "org": "Ośrodek Sportu Politechniki Śląskiej",
+   "url": "https://www.polsl.pl/rjo6-os/wp-content/uploads/sites/719/2026/11/Cennik-lodowisko-2027.pdf",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-08",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-12",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-13",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 50 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 50,
+   "podstawa": "cennik 2026/2027: normalny 20 zł, ulgowy 12 zł; rodzina 2+2: 2 × 15 zł + 2 × 10 zł = 50 zł",
+   "war": "Cena za godzinę. Zniżka rodzinna od dwójki dzieci. Łyżwy 12 zł, szafka 5 zł zwrotne. Rozkład ślizgawek na stronie.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Kryte lodowisko politechniki przy ul. Akademickiej 29.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "",
+   "tyg": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "sosnowiec-basen-monte-cassino-rodzina-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Sosnowiec",
+   "t": "Pływalnia Monte Cassino w Sosnowcu – rodzina 2+2 za 59 zł",
+   "org": "MOSiR Sosnowiec",
+   "url": "https://www.mosir.sosnowiec.pl/obiekty-mosir/plywalnia-kryta-1.html",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "15:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "15:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "15:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "15:00",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "15:00",
+     "do": "21:30"
+    }
+   ],
+   "kw": 59,
+   "pod": "rodzina 2+2",
+   "osz": null,
+   "za": "rodzina",
+   "co": null,
+   "cr": 59,
+   "podstawa": "cennik 2026: bilet rodzinny 2+2 59 zł za godzinę bez karty, 39 zł z Kartą Miejską",
+   "war": "Dziecko do 7 lat wchodzi z rodzicem bezpłatnie. W dni powszednie między 8:00 a 15:00 pływalnia jest dla szkół.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejska kryta pływalnia z brodzikiem dla dzieci.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "sosnowiec-basen-zerompark-rodzina-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Sosnowiec",
+   "t": "ŻeromPark w Sosnowcu – basen dla rodziny 2+2 za 59 zł",
+   "org": "MOSiR Sosnowiec",
+   "url": "https://www.mosir.sosnowiec.pl/obiekty-mosir/plywalnia-kryta-i-silownia.html",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "6:15",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "6:15",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "6:15",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "6:15",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "6:15",
+     "do": "21:30"
+    }
+   ],
+   "kw": 59,
+   "pod": "rodzina 2+2",
+   "osz": null,
+   "za": "rodzina",
+   "co": null,
+   "cr": 59,
+   "podstawa": "cennik 2026: bilet rodzinny 2+2 59 zł za godzinę bez karty, 39 zł z Kartą Miejską",
+   "war": "Dziecko do 7 lat wchodzi z rodzicem bezpłatnie. Bilet normalny 23 zł, ulgowy 15 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Basen sportowy, brodzik z atrakcjami i wanny z hydromasażem.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
    ]
   },
   {
@@ -24800,6 +27706,126 @@
     1
    ],
    "siec": "mk-bowling"
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "zw": 25,
+   "proc": 20,
+   "id": "kielce-lodowisko-stadion-rodzinny-tydzien",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Lodowisko Stadion w Kielcach – rodzina po 20 zł zamiast 25 zł",
+   "org": "Stadion Kielce",
+   "url": "https://stadion.kielce.pl/lodowisko/",
+   "kat": "lodowisko",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "14:30",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "14:30",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "14:30",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "14:30",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "14:30",
+     "do": "21:30"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę zamiast 25 zł",
+   "osz": 5,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "bilet rodzinny 2+1 od poniedziałku do piątku 20 zł od osoby; zwykły bilet 25 zł",
+   "war": "Bilet dla rodziny 2+1. Łyżwy 15 zł, kask 5 zł. Bilet jest na jedną ślizgawkę.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko przy stoku, osiem ślizgawek w weekendowy dzień.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "dzieci",
+   "sek": 2,
+   "zw": 25,
+   "proc": 20,
+   "id": "kielce-lodowisko-telegraf-rodzinny-tydzien",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Lodowisko Telegraf w Kielcach – rodzina po 20 zł zamiast 25 zł",
+   "org": "Telegraf Kielce",
+   "url": "https://telegrafkielce.pl/cennik-zima/",
+   "kat": "lodowisko",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "14:30",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "14:30",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "14:30",
+     "do": "21:30"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "14:30",
+     "do": "21:30"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę zamiast 25 zł",
+   "osz": 5,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "bilet rodzinny od poniedziałku do piątku 20 zł od osoby; zwykły bilet na godzinę 25 zł",
+   "war": "Co najmniej 3 osoby, w tym jedno dziecko. Łyżwy 15 zł, kask 5 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Zadaszone lodowisko pod Telegrafem, wejścia co półtorej godziny.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    4,
+    5
+   ]
   },
   {
    "dla": "wszyscy",
@@ -26444,6 +29470,258 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "kielce-basen-foka-rodzina-tydzien",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Pływalnia Foka w Kielcach – 20 zł, rodzina 52 zł",
+   "org": "MOSiR Kielce",
+   "url": "https://mosir.kielce.eu/pl/obiekty/baseny/foka",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-08",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-11",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-12",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-13",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 52,
+   "podstawa": "cennik MOSiR: normalny 20 zł, ulgowy 15 zł, bilet rodzinny 13 zł od osoby za 60 minut; rodzina 2+2: 4 × 13 zł = 52 zł",
+   "war": "Bilet na 60 minut. Wolne miejsca na każdą godzinę są w tabeli na stronie.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia, 25 metrów.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "kielce-basen-jurajska-rodzina-tydzien",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Pływalnia Jurajska w Kielcach – 20 zł, rodzina 52 zł",
+   "org": "MOSiR Kielce",
+   "url": "https://mosir.kielce.eu/pl/obiekty/baseny/plywalnia-jurajska.html",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-08",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-11",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-12",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-13",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 52,
+   "podstawa": "cennik MOSiR: normalny 20 zł, ulgowy 15 zł, bilet rodzinny 13 zł od osoby za 60 minut; rodzina 2+2: 4 × 13 zł = 52 zł",
+   "war": "Bilet na 60 minut. Wolne miejsca na każdą godzinę są w tabeli na stronie.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia, 25 metrów.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "kielce-basen-mors-rodzina-tydzien",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Pływalnia Mors w Kielcach – 20 zł, rodzina 52 zł",
+   "org": "MOSiR Kielce",
+   "url": "https://mosir.kielce.eu/pl/obiekty/baseny/mors",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-08",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-11",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-12",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-13",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 52,
+   "podstawa": "cennik MOSiR: normalny 20 zł, ulgowy 15 zł, bilet rodzinny 13 zł od osoby za 60 minut; rodzina 2+2: 4 × 13 zł = 52 zł",
+   "war": "Bilet na 60 minut. Wolne miejsca na każdą godzinę są w tabeli na stronie.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia, 25 metrów.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "kielce-basen-orka-rodzina-tydzien",
+   "woj": "swietokrzyskie",
+   "wojN": "świętokrzyskie",
+   "miasto": "Kielce",
+   "t": "Pływalnia Orka w Kielcach – 20 zł, rodzina 52 zł",
+   "org": "MOSiR Kielce",
+   "url": "https://mosir.kielce.eu/pl/obiekty/baseny/orka",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-08",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-11",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-12",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-13",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 52 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 52,
+   "podstawa": "cennik MOSiR: normalny 20 zł, ulgowy 15 zł, bilet rodzinny 13 zł od osoby za 60 minut; rodzina 2+2: 4 × 13 zł = 52 zł",
+   "war": "Bilet na 60 minut. Wolne miejsca na każdą godzinę są w tabeli na stronie.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Miejska pływalnia, 25 metrów.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "pinczow-muzeum-bilet-tydzien",
    "woj": "swietokrzyskie",
    "wojN": "świętokrzyskie",
@@ -27415,6 +30693,82 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kryty basen z częścią rekreacyjną dla dzieci.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "olsztyn-basen-uwm-rano-tydzien",
+   "woj": "warminsko-mazurskie",
+   "wojN": "warmińsko-mazurskie",
+   "miasto": "Olsztyn",
+   "t": "Pływalnia Uniwersytecka w Olsztynie – do 15:30 za 19 zł",
+   "org": "Pływalnia Uniwersytecka UWM",
+   "url": "https://plywalnia.uwm.edu.pl/",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "7:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "7:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "7:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "7:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "7:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "7:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "7:00",
+     "do": "15:30"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "7:00",
+     "do": "15:30"
+    }
+   ],
+   "kw": 19,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 19,
+   "cr": null,
+   "podstawa": "cennik: od poniedziałku do piątku 7:00–15:30 normalny 19 zł, ulgowy 15 zł za 60 minut",
+   "war": "Po 15:30 bilet kosztuje 23 zł, ulgowy 20 zł.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Uniwersytecka pływalnia z sauną i jacuzzi na Kortowie.",
    "zrd": "2026-12-29",
    "stala": true,
    "adres": "",
@@ -29607,6 +32961,82 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "krotoszyn-lodowisko-wodnik-tydzien",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Krotoszyn",
+   "t": "Lodowisko Wodnik w Krotoszynie – w tygodniu 16 zł za 2 godziny",
+   "org": "CSiR Krotoszyn",
+   "url": "https://csir.krotoszyn.pl/strona-4271-lodowisko_przy_ul_mahle_4.html",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2026-12-30",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-07",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "13:00",
+     "do": "21:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "13:00",
+     "do": "21:00"
+    }
+   ],
+   "kw": 16,
+   "pod": "za osobę · rodzina 2+2: 56 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 16,
+   "cr": 56,
+   "podstawa": "cennik 2026/2027: od poniedziałku do piątku normalny 16 zł, ulgowy 12 zł za 2 godziny; rodzina 2+2: 2 × 16 zł + 2 × 12 zł = 56 zł",
+   "war": "Przerwa 16:00–17:00. Łyżwy 12 zł.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Bilet na całe 2 godziny jazdy. Dzieci do 5 lat wchodzą za darmo.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "swarzedz-wodny-raj-pora-dla-seniora-tydzien",
    "woj": "wielkopolskie",
    "wojN": "wielkopolskie",
@@ -29817,6 +33247,84 @@
    ],
    "siec": "helios-1890",
    "rep": "https://helios.pl/pila/kino-helios"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "gniezno-plywalnia-jolenty-tydzien",
+   "woj": "wielkopolskie",
+   "wojN": "wielkopolskie",
+   "miasto": "Gniezno",
+   "t": "Pływalnia przy ul. Jolenty w Gnieźnie – 19 zł, ulgowy 17 zł",
+   "org": "GOSiR Gniezno",
+   "url": "https://www.basengniezno.pl/userfiles/files/CennikPDF/Cennik1plywalnia.pdf",
+   "kat": "basen",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-04",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-07",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-08",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-11",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-12",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-13",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 19,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 19,
+   "cr": null,
+   "podstawa": "cennik: od poniedziałku do piątku normalny 19 zł, ulgowy 17 zł za 60 minut",
+   "war": "Każda minuta ponad godzinę 35 gr.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Kryta pływalnia miejska. W tygodniu bilet jest o złotówkę tańszy.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "",
+   "bg": true,
+   "dop": "",
+   "tyg": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
   },
   {
    "dla": "wszyscy",
