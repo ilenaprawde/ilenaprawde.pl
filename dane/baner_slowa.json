@@ -1,14 +1,13 @@
 {
- "data": "2026-12-28",
+ "data": "2026-12-29",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "ZUS i podatek?",
   "sylwester?",
+  "ZUS i podatek?",
   "Wigilia?",
-  "prąd w święta?",
-  "Netflix?",
   "podróż autem?",
+  "prąd w święta?",
   "karp?",
   "1°C w domu?",
   "akcyza?",
@@ -16,12 +15,12 @@
  ],
  "sezon": "Sylwester?",
  "film_wczoraj": {
-  "nr": 47,
-  "id": "pensja-netto",
-  "slowo": "ZUS i podatek?"
+  "nr": 48,
+  "id": "renta-wdowia",
+  "slowo": null
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-28.json",
+  "ruch": "ruch_2026-12-29.json",
   "yt": null
  },
  "wyniki": {
@@ -43,23 +42,17 @@
    "razem": 16,
    "slowo": "Wigilia?"
   },
-  "prad-swieta": {
-   "strona": 15,
-   "yt": 0,
-   "razem": 15,
-   "slowo": "prąd w święta?"
-  },
-  "streaming": {
-   "strona": 14,
-   "yt": 0,
-   "razem": 14,
-   "slowo": "Netflix?"
-  },
   "auto-czy-bilet": {
    "strona": 9,
    "yt": 0,
    "razem": 9,
    "slowo": "podróż autem?"
+  },
+  "prad-swieta": {
+   "strona": 4,
+   "yt": 0,
+   "razem": 4,
+   "slowo": "prąd w święta?"
   },
   "karp": {
    "strona": 3,
@@ -79,12 +72,6 @@
    "razem": 2,
    "slowo": "akcyza?"
   },
-  "kino-unlimited": {
-   "strona": 2,
-   "yt": 0,
-   "razem": 2,
-   "slowo": "bilet do kina?"
-  },
   "ogrzewanie": {
    "strona": 2,
    "yt": 0,
@@ -97,6 +84,12 @@
    "razem": 1,
    "slowo": "promocja 2+1?"
   },
+  "kino-unlimited": {
+   "strona": 1,
+   "yt": 0,
+   "razem": 1,
+   "slowo": "bilet do kina?"
+  },
   "podzial-abonamentu": {
    "strona": 1,
    "yt": 0,
@@ -108,6 +101,12 @@
    "yt": 0,
    "razem": 1,
    "slowo": "100 km jazdy?"
+  },
+  "streaming": {
+   "strona": 1,
+   "yt": 0,
+   "razem": 1,
+   "slowo": "Netflix?"
   },
   "wspolne-rozliczenie": {
    "strona": 1,
