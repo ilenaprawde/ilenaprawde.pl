@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:drawsko-lodowisko-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T150000
-DTEND;TZID=Europe/Warsaw:20261228T190000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T150000
+DTEND;TZID=Europe/Warsaw:20261229T190000
 SUMMARY:Drawsko Pomorskie: nowe lodowisko – 12 zł
 LOCATION:Drawsko Pomorskie
 DESCRIPTION:12 zł za osobę · rodzina 2+2: 40 zł. Nowa ślizgawka przy

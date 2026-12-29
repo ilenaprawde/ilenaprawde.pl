@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-kino-pod-baranami-poniedzialek@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
 SUMMARY:Kino Pod Baranami: w poniedziałek 22\,90 zł
 LOCATION:Kraków
 DESCRIPTION:22\,90 zł za osobę zamiast 29 zł. Kino studyjne w centrum 

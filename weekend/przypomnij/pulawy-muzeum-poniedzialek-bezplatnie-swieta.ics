@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:pulawy-muzeum-poniedzialek-bezplatnie-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T080000
-DTEND;TZID=Europe/Warsaw:20261228T160000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T080000
+DTEND;TZID=Europe/Warsaw:20270104T160000
 SUMMARY:Pałac Czartoryskich w Puławach: w poniedziałek za darmo
 LOCATION:Puławy
 DESCRIPTION:0 zł wstęp wolny. Rezydencja księżnej Izabeli\, która za

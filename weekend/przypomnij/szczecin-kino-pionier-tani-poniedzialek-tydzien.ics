@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:szczecin-kino-pionier-tani-poniedzialek-tydzien@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
 SUMMARY:Kino Pionier w Szczecinie: Tani Poniedziałek – 18 zł
 LOCATION:Szczecin
 DESCRIPTION:18 zł za osobę zamiast 25 zł. Kino przy al. Wojska Polskie

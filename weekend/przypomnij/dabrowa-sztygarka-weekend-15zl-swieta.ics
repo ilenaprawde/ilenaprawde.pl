@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:dabrowa-sztygarka-weekend-15zl-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
+DTSTAMP:20261229T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T090000
 DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Muzeum Sztygarka w Dąbrowie Górniczej – 15 zł

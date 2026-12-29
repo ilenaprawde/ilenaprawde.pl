@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bydgoszcz-plywalnia-perla-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T140000
-DTEND;TZID=Europe/Warsaw:20261228T220000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T140000
+DTEND;TZID=Europe/Warsaw:20261229T220000
 SUMMARY:Pływalnia Perła w Bydgoszczy – 17 zł za 60 minut
 LOCATION:Bydgoszcz
 DESCRIPTION:17 zł za osobę. Pływalnia przy ul. Grzymały-Siedleckiego 

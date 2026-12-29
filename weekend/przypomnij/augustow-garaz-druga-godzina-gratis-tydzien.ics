@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:augustow-garaz-druga-godzina-gratis-tydzien@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T160000
-DTEND;TZID=Europe/Warsaw:20261228T210000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T160000
+DTEND;TZID=Europe/Warsaw:20261229T210000
 SUMMARY:Kręgielnia Garaż w Augustowie: druga godzina gry gratis
 LOCATION:Augustów
 DESCRIPTION:69 zł za 2 godziny gry na jednym torze\, do 6 osób zamiast 

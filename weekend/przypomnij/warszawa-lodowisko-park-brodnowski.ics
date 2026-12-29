@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-lodowisko-park-brodnowski@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T103000
-DTEND;TZID=Europe/Warsaw:20261228T123000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T103000
+DTEND;TZID=Europe/Warsaw:20261229T123000
 SUMMARY:Lodowisko w Parku Bródnowskim – wstęp wolny
 LOCATION:Warszawa
 DESCRIPTION:0 zł wstęp wolny. Bezpłatna ślizgawka z Budżetu Obywatel

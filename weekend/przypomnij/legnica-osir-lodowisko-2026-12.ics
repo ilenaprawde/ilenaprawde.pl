@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:legnica-osir-lodowisko-2026-12@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T094500
-DTEND;TZID=Europe/Warsaw:20261228T200000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T094500
+DTEND;TZID=Europe/Warsaw:20261229T200000
 SUMMARY:Legnica – sztuczne lodowisko OSiR – 15 zł
 LOCATION:Legnica
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 52 zł. Lodowisko OSiR w Par

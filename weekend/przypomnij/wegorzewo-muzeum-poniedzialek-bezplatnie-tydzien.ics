@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wegorzewo-muzeum-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T080000
-DTEND;TZID=Europe/Warsaw:20261228T153000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T080000
+DTEND;TZID=Europe/Warsaw:20270104T153000
 SUMMARY:Węgorzewo: muzeum w poniedziałek za darmo
 LOCATION:Węgorzewo
 DESCRIPTION:0 zł wstęp wolny. Mazurskie chaty\, stroje i dawne rzemios

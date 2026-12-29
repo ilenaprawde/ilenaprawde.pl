@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-kino-kijow-tani-poniedzialek@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
 SUMMARY:Kino Kijów: tani poniedziałek – 21 zł
 LOCATION:Kraków
 DESCRIPTION:21 zł za osobę zamiast 26 zł. W poniedziałek bilet do ka

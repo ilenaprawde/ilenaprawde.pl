@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kino-sokol-nowy-sacz-tanie-poniedzialki@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
+DTSTAMP:20261229T050000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
 SUMMARY:Kino Sokół w Nowym Sączu: Tanie poniedziałki
 LOCATION:Nowy Sącz
 DESCRIPTION:16 zł za osobę. Miejskie kino w centrum. W poniedziałek na

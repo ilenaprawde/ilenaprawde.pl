@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:aqua-lublin-wieczorne-plywanie-tydzien@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T203000
-DTEND;TZID=Europe/Warsaw:20261228T220000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T203000
+DTEND;TZID=Europe/Warsaw:20261229T220000
 SUMMARY:Aqua Lublin: wieczorne pływanie za 20 zł
 LOCATION:Lublin
 DESCRIPTION:20 zł za osobę. Tańsze wejście na koniec dnia\, od 20:30.

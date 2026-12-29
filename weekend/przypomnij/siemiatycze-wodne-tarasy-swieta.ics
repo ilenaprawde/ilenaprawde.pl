@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:siemiatycze-wodne-tarasy-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T061500
-DTEND;TZID=Europe/Warsaw:20261228T150000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T061500
+DTEND;TZID=Europe/Warsaw:20261229T150000
 SUMMARY:Pływalnia Wodne Tarasy w Siemiatyczach – 17 zł do 15:00
 LOCATION:Siemiatycze
 DESCRIPTION:17 zł za osobę · rodzina 2+2: 60 zł. Miejska pływalnia z

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-rynek-podziemny-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T100000
-DTEND;TZID=Europe/Warsaw:20261228T190000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T190000
 SUMMARY:Rynek Podziemny w Krakowie – rodzina 90 zł
 LOCATION:Kraków
 DESCRIPTION:90 zł rodzina 2+2 zamiast 160 zł. Podziemne muzeum pod Rynk

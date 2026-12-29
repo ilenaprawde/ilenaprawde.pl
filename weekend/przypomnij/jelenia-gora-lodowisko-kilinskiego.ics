@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:jelenia-gora-lodowisko-kilinskiego@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T140000
-DTEND;TZID=Europe/Warsaw:20261228T210000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T140000
+DTEND;TZID=Europe/Warsaw:20261229T210000
 SUMMARY:Lodowisko Termy Cieplickie przy Kilińskiego
 LOCATION:Jelenia Góra
 DESCRIPTION:18 zł za osobę. Kryte lodowisko w Cieplicach – zimą ły

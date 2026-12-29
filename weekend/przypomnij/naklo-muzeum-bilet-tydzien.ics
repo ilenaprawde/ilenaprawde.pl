@@ -3,10 +3,10 @@ VERSION:2.0
 PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:naklo-muzeum-bilet-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T090000
-DTEND;TZID=Europe/Warsaw:20261228T160000
+UID:naklo-muzeum-bilet-tydzien@ilenaprawde.pl
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270107T090000
+DTEND;TZID=Europe/Warsaw:20270107T160000
 SUMMARY:Muzeum w Nakle nad Notecią – bilet 8 zł
 LOCATION:Nakło nad Notecią
 DESCRIPTION:8 zł za osobę · rodzina 2+2: 26 zł. Dzieje Krajny\, dawne

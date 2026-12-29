@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:zakopane-muzeum-palace-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
+DTSTAMP:20261229T050000Z
 DTSTART;TZID=Europe/Warsaw:20261230T100000
 DTEND;TZID=Europe/Warsaw:20261230T180000
 SUMMARY:Muzeum Palace w Zakopanem – 20 zł\, rodzina 60 zł

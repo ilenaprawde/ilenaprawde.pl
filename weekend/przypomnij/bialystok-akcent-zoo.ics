@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bialystok-akcent-zoo@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T090000
-DTEND;TZID=Europe/Warsaw:20261228T110000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T110000
 SUMMARY:Akcent Zoo w Białymstoku – wstęp wolny
 LOCATION:Białystok
 DESCRIPTION:0 zł wstęp wolny. Miejskie zoo w Zwierzyńcu: niedźwiedzie

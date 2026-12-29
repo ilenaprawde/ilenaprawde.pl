@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:stalowa-wola-zamek-bilet-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T090000
-DTEND;TZID=Europe/Warsaw:20261228T143000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T143000
 SUMMARY:Stalowa Wola: Zamek Lubomirskich – rodzina 18 zł
 LOCATION:Stalowa Wola
 DESCRIPTION:9 zł za osobę. Historia dawnego miasteczka Rozwadów w zamk

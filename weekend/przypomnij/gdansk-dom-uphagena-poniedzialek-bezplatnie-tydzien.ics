@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gdansk-dom-uphagena-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T100000
-DTEND;TZID=Europe/Warsaw:20261228T160000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T100000
+DTEND;TZID=Europe/Warsaw:20270104T160000
 SUMMARY:Dom Uphagena w Gdańsku – w poniedziałek za darmo
 LOCATION:Gdańsk
 DESCRIPTION:0 zł wstęp wolny. Kamienica bogatego kupca z salonem i jada

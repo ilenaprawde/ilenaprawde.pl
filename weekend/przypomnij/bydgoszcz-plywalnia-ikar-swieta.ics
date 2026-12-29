@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bydgoszcz-plywalnia-ikar-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T080000
-DTEND;TZID=Europe/Warsaw:20261228T200000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T080000
+DTEND;TZID=Europe/Warsaw:20261229T200000
 SUMMARY:Pływalnia Ikar w Bydgoszczy – 15 zł za 60 minut
 LOCATION:Bydgoszcz
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 54 zł. Pływalnia przy ul. 

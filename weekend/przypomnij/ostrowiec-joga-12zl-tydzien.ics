@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ostrowiec-joga-12zl-tydzien@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T183000
-DTEND;TZID=Europe/Warsaw:20261228T203000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T183000
+DTEND;TZID=Europe/Warsaw:20261230T203000
 SUMMARY:Joga w Ostrowcu w poniedziałek i środę – 12 zł za zajęcia
 LOCATION:Ostrowiec Świętokrzyski
 DESCRIPTION:12 zł za osobę. Zajęcia jogi w grupie ogólnej. Warunki: H

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:grakula-lodz-poniedzialek@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T160000
-DTEND;TZID=Europe/Warsaw:20261228T220000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T160000
+DTEND;TZID=Europe/Warsaw:20270104T220000
 SUMMARY:Grakula Łódź: kręgle w poniedziałek po 89 zł za tor
 LOCATION:Łódź
 DESCRIPTION:89 zł za tor na godzinę 16–22 (dla 8 osób\; na torze do 

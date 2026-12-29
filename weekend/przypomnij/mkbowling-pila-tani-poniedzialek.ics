@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:mkbowling-pila-tani-poniedzialek@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T120000
-DTEND;TZID=Europe/Warsaw:20261228T220000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T120000
+DTEND;TZID=Europe/Warsaw:20270104T220000
 SUMMARY:MK Bowling Piła: Tani Poniedziałek na kręglach
 LOCATION:Piła
 DESCRIPTION:59 zł za tor na godzinę\, do 6 osób zamiast 89 zł. Tor do

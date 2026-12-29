@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:chrzanow-lodowisko-15-zl-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T090000
-DTEND;TZID=Europe/Warsaw:20261228T210000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T090000
+DTEND;TZID=Europe/Warsaw:20261229T210000
 SUMMARY:Lodowisko w Chrzanowie – 15 zł\, rodzina 42 zł
 LOCATION:Chrzanów
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 42 zł. Kryte lodowisko przy

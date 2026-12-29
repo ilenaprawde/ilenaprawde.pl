@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:rzeszow-historia-miasta-10-zl-swieta@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T083000
-DTEND;TZID=Europe/Warsaw:20261228T153000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T083000
+DTEND;TZID=Europe/Warsaw:20261230T153000
 SUMMARY:Muzeum Historii Miasta Rzeszowa – bilet 10 zł
 LOCATION:Rzeszów
 DESCRIPTION:10 zł za osobę. Historia Rzeszowa w kamienicy przy Rynku 12

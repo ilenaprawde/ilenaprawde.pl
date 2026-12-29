@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kolobrzeg-muzeum-oreza-plener-poniedzialek-tydzien@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T090000
-DTEND;TZID=Europe/Warsaw:20261228T150000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T090000
+DTEND;TZID=Europe/Warsaw:20270104T150000
 SUMMARY:Czołgi i samoloty w Kołobrzegu – w poniedziałek 10 zł
 LOCATION:Kołobrzeg
 DESCRIPTION:10 zł za osobę. Pojazdy bojowe\, działa i samoloty pod go

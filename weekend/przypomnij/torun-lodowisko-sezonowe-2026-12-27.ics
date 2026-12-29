@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:torun-lodowisko-sezonowe-2026-12-27@ilenaprawde.pl
-DTSTAMP:20261228T050000Z
-DTSTART;TZID=Europe/Warsaw:20261228T080000
-DTEND;TZID=Europe/Warsaw:20261228T210000
+DTSTAMP:20261229T050000Z
+DTSTART;TZID=Europe/Warsaw:20261229T080000
+DTEND;TZID=Europe/Warsaw:20261229T210000
 SUMMARY:Lodowisko sezonowe MOSiR przy ul. Przy Skarpie
 LOCATION:Toruń
 DESCRIPTION:18 zł za osobę · rodzina 2+2: 50 zł. Plenerowe lodowisko 
