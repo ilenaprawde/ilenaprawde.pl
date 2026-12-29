@@ -19313,6 +19313,73 @@
    "adres": ""
   },
   {
+   "dla": "dzieci",
+   "sek": 2,
+   "id": "gdansk-lodowisko-100cznia",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Gdańsk",
+   "t": "Lodowisko na 100czni w Gdańsku – 15 zł",
+   "org": "100cznia",
+   "url": "https://100czniaslizgawka.treevent.pl/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-26",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-27",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-29",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2026-12-30",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-02",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-03",
+     "od": "",
+     "do": ""
+    },
+    {
+     "d": "2027-01-05",
+     "od": "",
+     "do": ""
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": null,
+   "podstawa": "15 zł za wejście: strona sprzedaży biletów organizatora i wpis Miasta Gdańsk z 28.12, sprawdzone 29.12.2026",
+   "war": "Bilet na wybraną godzinę, przez internet albo na miejscu. Wypożyczenie łyżew osobno. W poniedziałki, 31 grudnia i 1 stycznia nieczynne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Ślizgawka pod stoczniowymi żurawiami, 350 m² lodu z widokiem na kanał i statki.",
+   "zrd": "2026-12-29",
+   "stala": true,
+   "adres": "ul. Popiełuszki 5, Gdańsk",
+   "bg": true,
+   "dop": "",
+   "reczna": true
+  },
+  {
    "dla": "wszyscy",
    "sek": 2,
    "id": "sztum-zamek-za-1-zl-8-26-lat-swieta",
