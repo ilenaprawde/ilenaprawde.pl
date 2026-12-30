@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:torun-dwor-artusa-czwartek-z-filozofia-2027-01-14@ilenaprawde.pl
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20270114T183000
+DTEND;TZID=Europe/Warsaw:20270114T203000
+SUMMARY:Dwór Artusa: czwartek z filozofią za darmo
+LOCATION:Toruń
+DESCRIPTION:0 zł wstęp wolny. Rozmowa o tym\, co nas łączy i jak zacz
+ ynać od nowa. Dla każdego\, kto lubi myśleć. Warunki: Spotkanie w sa
+ li Artus Cinema\, poziom -1. Sprawdź u organizatora: https://artus.toru
+ n.pl/events/czwartek-z-filozofia-kazdy-z-nas-jest-poczatkiem-hannah-aren
+ dt-o-narodzinach-wolnosci-i-wspolnym-swiecie/
+URL:https://artus.torun.pl/events/czwartek-z-filozofia-kazdy-z-nas-jest-p
+ oczatkiem-hannah-arendt-o-narodzinach-wolnosci-i-wspolnym-swiecie/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Dwór Artusa: czwartek z filozofią za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

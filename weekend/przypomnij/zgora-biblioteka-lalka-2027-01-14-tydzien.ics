@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:zgora-biblioteka-lalka-2027-01-14-tydzien@ilenaprawde.pl
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20270114T180000
+DTEND;TZID=Europe/Warsaw:20270114T200000
+SUMMARY:„Lalka” czytana na głos w Zielonej Górze – za darmo
+LOCATION:Zielona Góra
+DESCRIPTION:0 zł wstęp wolny. Inscenizowane czytanie powieści w biblio
+ tece przy al. Wojska Polskiego. Warunki: Czwartek\, 14 stycznia\, Sala i
+ m. Janusza Koniusza. Sprawdź u organizatora: https://biblioteka.zgora.p
+ l/index.php/wydarzenia
+URL:https://biblioteka.zgora.pl/index.php/wydarzenia
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:„Lalka” czytana na głos w Zielonej Górze – za darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

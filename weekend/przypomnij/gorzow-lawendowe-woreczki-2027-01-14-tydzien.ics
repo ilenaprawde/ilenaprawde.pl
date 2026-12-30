@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gorzow-lawendowe-woreczki-2027-01-14-tydzien@ilenaprawde.pl
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20270114T170000
+DTEND;TZID=Europe/Warsaw:20270114T190000
+SUMMARY:Prezent na Dzień Babci: szycie lawendowych woreczków – 20 zł
+LOCATION:Gorzów Wielkopolski
+DESCRIPTION:20 zł za osobę. Dzieci szyją własny upominek dla babci al
+ bo dziadka. Warunki: Klub Zodiak\, ul. Słoneczna 62a. Zapisy: 785 187 2
+ 82\, liczba miejsc ograniczona. Płatność gotówką. Sprawdź u organi
+ zatora: https://mckgorzow.pl/event/szyjemy-lawendowe-woreczki-na-dzien-b
+ abci-i-dziadka-warsztaty-dla-dzieci/
+URL:https://mckgorzow.pl/event/szyjemy-lawendowe-woreczki-na-dzien-babci-
+ i-dziadka-warsztaty-dla-dzieci/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Prezent na Dzień Babci: szycie lawendowych woreczków – 20
+  zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
