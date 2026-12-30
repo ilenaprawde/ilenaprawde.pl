@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:plock-spichlerz-bilet-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T100000
-DTEND;TZID=Europe/Warsaw:20261229T160000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T160000
 SUMMARY:Spichlerz w Płocku – 12 zł\, rodzina 24 zł
 LOCATION:Płock
 DESCRIPTION:12 zł za osobę · rodzina 2+2: 24 zł. Dział etnografii mu

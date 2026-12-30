@@ -1,6 +1,6 @@
 {
  "_info": "N214: generowane przez zbuduj.js z RANKING w dane.js (nie edytuj ręcznie). kw = zł na rok wg dzisiejszych cen w kalkulatorach.",
- "data": "2026-12-29",
+ "data": "2026-12-30",
  "pozycje": [
   {
    "id": "papierosy",
@@ -81,7 +81,7 @@
   {
    "id": "komunikacja",
    "porada": "Do pracy komunikacją zamiast autem",
-   "zl_rok": 728.58,
+   "zl_rok": 718.32,
    "grupa": null,
    "kalkulator": "auto-czy-bilet",
    "odcinek": 56,

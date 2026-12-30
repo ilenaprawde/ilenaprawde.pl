@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:siemianowice-lodowisko-pszczelnik-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T100000
-DTEND;TZID=Europe/Warsaw:20261229T200000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T200000
 SUMMARY:Lodowisko w Parku Pszczelnik – ślizgawki codziennie\, 12 zł
 LOCATION:Siemianowice Śląskie
 DESCRIPTION:12 zł za osobę · rodzina 2+2: 36 zł. Ślizgawki co godzin

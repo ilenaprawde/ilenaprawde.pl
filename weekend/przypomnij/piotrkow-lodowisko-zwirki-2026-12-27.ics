@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:piotrkow-lodowisko-zwirki-2026-12-27@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T080000
-DTEND;TZID=Europe/Warsaw:20261229T213000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T080000
+DTEND;TZID=Europe/Warsaw:20261230T213000
 SUMMARY:Kryte lodowisko w Piotrkowie – 16 zł\, rodzina 52 zł
 LOCATION:Piotrków Trybunalski
 DESCRIPTION:16 zł za osobę · rodzina 2+2: 52 zł. Nowe kryte lodowisko

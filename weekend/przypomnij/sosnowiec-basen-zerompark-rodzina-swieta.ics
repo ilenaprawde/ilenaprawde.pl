@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:sosnowiec-basen-zerompark-rodzina-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T061500
-DTEND;TZID=Europe/Warsaw:20261229T213000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T061500
+DTEND;TZID=Europe/Warsaw:20261230T213000
 SUMMARY:ŻeromPark w Sosnowcu – basen dla rodziny 2+2 za 59 zł
 LOCATION:Sosnowiec
 DESCRIPTION:59 zł rodzina 2+2. Basen sportowy\, brodzik z atrakcjami i w

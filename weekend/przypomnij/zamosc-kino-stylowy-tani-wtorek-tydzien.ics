@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:zamosc-kino-stylowy-tani-wtorek-tydzien@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
+DTSTAMP:20261230T050000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
 SUMMARY:Zamość: Tani wtorek w kinie Stylowy – 20 zł
 LOCATION:Zamość
 DESCRIPTION:20 zł za osobę zamiast 25 zł. Co wtorek każdy film taniej

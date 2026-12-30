@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:crazycarts-bytom-m1-tani-wtorek@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T130000
-DTEND;TZID=Europe/Warsaw:20261229T210000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20270105T130000
+DTEND;TZID=Europe/Warsaw:20270105T210000
 SUMMARY:Crazy Carts M1: Tani Wtorek – 10 min jazdy za 25 zł
 LOCATION:Bytom
 DESCRIPTION:25 zł za osobę zamiast 34\,99 zł. Gokarty elektryczne do d

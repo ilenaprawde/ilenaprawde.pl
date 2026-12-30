@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-miejsce-projektow-zachety-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T120000
-DTEND;TZID=Europe/Warsaw:20261229T200000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T120000
+DTEND;TZID=Europe/Warsaw:20261230T200000
 SUMMARY:Miejsce Projektów Zachęty – wystawy za darmo
 LOCATION:Warszawa
 DESCRIPTION:0 zł wstęp wolny. Mała galeria sztuki współczesnej przy 

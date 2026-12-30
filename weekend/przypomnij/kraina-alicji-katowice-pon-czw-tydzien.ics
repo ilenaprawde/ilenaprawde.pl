@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kraina-alicji-katowice-pon-czw-tydzien@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T130000
-DTEND;TZID=Europe/Warsaw:20261229T193000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T130000
+DTEND;TZID=Europe/Warsaw:20261230T193000
 SUMMARY:Kraina Alicji: godzina zabawy od poniedziałku do czwartku taniej
 LOCATION:Katowice
 DESCRIPTION:30 zł za osobę zamiast 36 zł. Sala zabaw dla dzieci przy u

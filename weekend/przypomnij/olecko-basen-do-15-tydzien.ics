@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:olecko-basen-do-15-tydzien@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T060000
-DTEND;TZID=Europe/Warsaw:20261229T150000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T060000
+DTEND;TZID=Europe/Warsaw:20261230T150000
 SUMMARY:Olecko: basen do 15:00 – 12 zł\, rodzina 28 zł
 LOCATION:Olecko
 DESCRIPTION:12 zł za osobę · rodzina 2+2: 28 zł. W dni powszednie prz

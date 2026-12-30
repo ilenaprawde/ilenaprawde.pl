@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:czestochowa-czas-prochu-2027-01-13-tydzien@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
+DTSTAMP:20261230T050000Z
 DTSTART;TZID=Europe/Warsaw:20270113T170000
 DTEND;TZID=Europe/Warsaw:20270113T190000
 SUMMARY:Ratusz w Częstochowie – spotkanie o dawnej broni za 1 zł

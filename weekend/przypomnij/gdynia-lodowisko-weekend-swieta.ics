@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gdynia-lodowisko-weekend-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T080000
-DTEND;TZID=Europe/Warsaw:20261229T210000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T080000
+DTEND;TZID=Europe/Warsaw:20261230T210000
 SUMMARY:Gdyńskie lodowisko – 16 zł\, uczniowie 10 zł
 LOCATION:Gdynia
 DESCRIPTION:16 zł za osobę · rodzina 2+2: 52 zł. Duże lodowisko mię

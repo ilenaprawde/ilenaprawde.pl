@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:elblag-elkamera-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T100000
-DTEND;TZID=Europe/Warsaw:20261229T180000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20270105T100000
+DTEND;TZID=Europe/Warsaw:20270105T180000
 SUMMARY:Podziemia biblioteki w Elblągu – 16 zł\, rodzina 36 zł
 LOCATION:Elbląg
 DESCRIPTION:16 zł za osobę · rodzina 2+2: 36 zł. Podziemia dawnego sz

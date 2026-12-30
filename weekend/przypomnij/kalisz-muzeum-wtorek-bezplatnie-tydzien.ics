@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kalisz-muzeum-wtorek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T100000
-DTEND;TZID=Europe/Warsaw:20261229T180000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20270105T100000
+DTEND;TZID=Europe/Warsaw:20270105T180000
 SUMMARY:Muzeum w Kaliszu – we wtorek za darmo
 LOCATION:Kalisz
 DESCRIPTION:0 zł wstęp wolny. Historia Kalisza i okolic na kilku wystaw

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:szczecin-motoeksperymentarium-wtorek-tydzien@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T100000
-DTEND;TZID=Europe/Warsaw:20261229T150000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20270112T100000
+DTEND;TZID=Europe/Warsaw:20270112T150000
 SUMMARY:Motoeksperymentarium w Szczecinie – we wtorek za darmo
 LOCATION:Szczecin
 DESCRIPTION:0 zł wstęp wolny. 15 interaktywnych stanowisk o budowie aut

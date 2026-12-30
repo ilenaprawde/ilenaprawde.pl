@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:pinkbowling-ruda-wtorek-kregle@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T160000
-DTEND;TZID=Europe/Warsaw:20261229T220000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20270105T160000
+DTEND;TZID=Europe/Warsaw:20270105T220000
 SUMMARY:Pink Bowling Ruda Śląska: kręgle we wtorek 40% taniej
 LOCATION:Ruda Śląska
 DESCRIPTION:60 zł za tor na godzinę po 16:00 (do 8 osób) zamiast 100 z

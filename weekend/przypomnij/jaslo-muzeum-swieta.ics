@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:jaslo-muzeum-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T080000
-DTEND;TZID=Europe/Warsaw:20261229T180000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T080000
+DTEND;TZID=Europe/Warsaw:20261230T150000
 SUMMARY:Muzeum Regionalne w Jaśle – bilet 15 zł
 LOCATION:Jasło
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Historia Jasła i Po

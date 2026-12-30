@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:sosnowiec-basen-monte-cassino-rodzina-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T150000
-DTEND;TZID=Europe/Warsaw:20261229T213000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T150000
+DTEND;TZID=Europe/Warsaw:20261230T213000
 SUMMARY:Pływalnia Monte Cassino w Sosnowcu – rodzina 2+2 za 59 zł
 LOCATION:Sosnowiec
 DESCRIPTION:59 zł rodzina 2+2. Miejska kryta pływalnia z brodzikiem dla

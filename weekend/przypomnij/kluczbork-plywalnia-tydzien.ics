@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kluczbork-plywalnia-tydzien@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T070000
-DTEND;TZID=Europe/Warsaw:20261229T220000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T070000
+DTEND;TZID=Europe/Warsaw:20261230T220000
 SUMMARY:Kluczbork: kryta pływalnia za 12 zł
 LOCATION:Kluczbork
 DESCRIPTION:12 zł za osobę · rodzina 2+2: 40 zł. Jeden z najtańszych

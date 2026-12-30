@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:rzeszow-basen-muszelka-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
+DTSTAMP:20261230T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T060000
 DTEND;TZID=Europe/Warsaw:20270102T220000
 SUMMARY:Pływalnia Muszelka w Rzeszowie – 16 zł za godzinę\, ulgowy 1

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:inowroclaw-muzeum-wystawy-stale-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T100000
-DTEND;TZID=Europe/Warsaw:20261229T170000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T170000
 SUMMARY:Muzeum w Inowrocławiu – wystawy stałe za 10 zł
 LOCATION:Inowrocław
 DESCRIPTION:10 zł za osobę · rodzina 2+2: 36 zł. Tani pomysł na godz

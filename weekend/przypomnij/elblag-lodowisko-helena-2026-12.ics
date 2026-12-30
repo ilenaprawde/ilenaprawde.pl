@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:elblag-lodowisko-helena-2026-12@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T132000
-DTEND;TZID=Europe/Warsaw:20261229T180000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T132000
+DTEND;TZID=Europe/Warsaw:20261230T180000
 SUMMARY:Elbląg – Lodowisko Helena – ślizgawka 15 zł
 LOCATION:Elbląg
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 52 zł. Kryte lodowisko MOSi

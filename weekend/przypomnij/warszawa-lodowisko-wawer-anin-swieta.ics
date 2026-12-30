@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-lodowisko-wawer-anin-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T090000
-DTEND;TZID=Europe/Warsaw:20261229T204500
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T090000
+DTEND;TZID=Europe/Warsaw:20261230T204500
 SUMMARY:Lodowisko w Aninie – 13 zł za 90 minut\, ulgowy 8 zł
 LOCATION:Warszawa
 DESCRIPTION:13 zł za osobę · rodzina 2+2: 42 zł. Zadaszone lodowisko 

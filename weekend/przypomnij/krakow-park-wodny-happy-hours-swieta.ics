@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-park-wodny-happy-hours-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T080000
-DTEND;TZID=Europe/Warsaw:20261229T090000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T080000
+DTEND;TZID=Europe/Warsaw:20261230T090000
 SUMMARY:Park Wodny w Krakowie: rano godzina za 48 zł
 LOCATION:Kraków
 DESCRIPTION:48 zł za osobę zamiast 60 zł. Hala basenowa przy ul. Dobre

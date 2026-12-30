@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lublin-misterium-slonca-instalacja-tydzien@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T100000
-DTEND;TZID=Europe/Warsaw:20261229T170000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T170000
 SUMMARY:Lublin: wielkie świecące słońce na Starym Mieście za darmo
 LOCATION:Lublin
 DESCRIPTION:0 zł wstęp wolny. Podświetlona kula o średnicy 5 metrów 

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:chorzow-basen-powstancow-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T100000
-DTEND;TZID=Europe/Warsaw:20261229T220000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T100000
+DTEND;TZID=Europe/Warsaw:20261230T220000
 SUMMARY:Basen przy placu Powstańców w Chorzowie – 14 zł
 LOCATION:Chorzów
 DESCRIPTION:14 zł za osobę · rodzina 2+2: 50 zł. Basen z ruchomym dne

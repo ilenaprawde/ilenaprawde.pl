@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ostrowiec-silownia-weekend-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T080000
-DTEND;TZID=Europe/Warsaw:20261229T180000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20261230T080000
+DTEND;TZID=Europe/Warsaw:20261230T180000
 SUMMARY:Siłownia przy pływalni w Ostrowcu – 12 zł bez limitu czasu
 LOCATION:Ostrowiec Świętokrzyski
 DESCRIPTION:12 zł za osobę. Jeden trening na siłowni\, zostajesz tak d

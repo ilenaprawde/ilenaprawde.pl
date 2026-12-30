@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bilgoraj-muzeum-wtorek-bezplatnie-swieta@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;TZID=Europe/Warsaw:20261229T090000
-DTEND;TZID=Europe/Warsaw:20261229T160000
+DTSTAMP:20261230T050000Z
+DTSTART;TZID=Europe/Warsaw:20270105T090000
+DTEND;TZID=Europe/Warsaw:20270105T160000
 SUMMARY:Muzeum w Biłgoraju: we wtorek za darmo
 LOCATION:Biłgoraj
 DESCRIPTION:0 zł wstęp wolny. Dzieje Biłgoraja\, sitarze i życie dawn

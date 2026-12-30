@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:swiecie-kino-wrzos-tani-wtorek-tydzien@ilenaprawde.pl
-DTSTAMP:20261229T050000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
+DTSTAMP:20261230T050000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
 SUMMARY:Świecie: Tani wtorek w Kinie Wrzos – 16 zł
 LOCATION:Świecie
 DESCRIPTION:16 zł za osobę. Wszystkie filmy w jednej cenie\, także w 3
