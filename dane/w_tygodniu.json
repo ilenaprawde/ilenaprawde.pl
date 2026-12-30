@@ -10,7 +10,7 @@
   "nazwa": "Na święta i Nowy Rok",
   "pub": "2026-12-24"
  },
- "wydanie": "2026-12-29",
+ "wydanie": "2026-12-30",
  "karty": [
   {
    "dla": "wszyscy",
@@ -638,6 +638,40 @@
    "dzieci": false,
    "opis": "Gościem jest Adam Kopacki, autor thrillerów i kryminałów, między innymi książki „Azyl”.",
    "zrd": "2026-12-24",
+   "stala": false,
+   "adres": "ul. Piastowska 22, Legnica"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 0,
+   "id": "legnica-biblioteka-afryka-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Legnica",
+   "t": "Legnica: opowieść o południu Afryki za darmo",
+   "org": "Legnicka Biblioteka Publiczna",
+   "url": "https://biblioteka.legnica.eu/a,286,kalendarz-imprez",
+   "kat": "biblioteka",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-14",
+     "od": "17:00",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "kalendarz imprez biblioteki: wstęp bezpłatny",
+   "war": "brak",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Legnicki podróżnik Marcin Wojciel pokaże zdjęcia z podróży do krajów Afryki Południowej.",
+   "zrd": "2026-12-30",
    "stala": false,
    "adres": "ul. Piastowska 22, Legnica"
   },
@@ -2868,6 +2902,40 @@
    "dzieci": false,
    "opis": "Tytuł filmu poznasz dopiero na sali. Przed seansem jest krótkie wprowadzenie.",
    "zrd": "2026-12-23",
+   "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 0,
+   "id": "torun-dwor-artusa-czwartek-z-filozofia-2027-01-14",
+   "woj": "kujawsko-pomorskie",
+   "wojN": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "t": "Dwór Artusa: czwartek z filozofią za darmo",
+   "org": "Centrum Kultury Dwór Artusa",
+   "url": "https://artus.torun.pl/events/czwartek-z-filozofia-kazdy-z-nas-jest-poczatkiem-hannah-arendt-o-narodzinach-wolnosci-i-wspolnym-swiecie/",
+   "kat": "dom_kultury",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-14",
+     "od": "18:30",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona Dworu Artusa: wstęp wolny",
+   "war": "Spotkanie w sali Artus Cinema, poziom -1.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Rozmowa o tym, co nas łączy i jak zaczynać od nowa. Dla każdego, kto lubi myśleć.",
+   "zrd": "2026-12-30",
    "stala": false,
    "adres": ""
   },
@@ -8274,6 +8342,40 @@
    "rep": "https://www.bck.lbl.pl/kino"
   },
   {
+   "dla": "wszyscy",
+   "sek": 0,
+   "id": "zgora-biblioteka-lalka-2027-01-14-tydzien",
+   "woj": "lubuskie",
+   "wojN": "lubuskie",
+   "miasto": "Zielona Góra",
+   "t": "„Lalka” czytana na głos w Zielonej Górze – za darmo",
+   "org": "Biblioteka wojewódzka im. Norwida w Zielonej Górze",
+   "url": "https://biblioteka.zgora.pl/index.php/wydarzenia",
+   "kat": "biblioteka",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-14",
+     "od": "18:00",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona biblioteki: wstęp wolny",
+   "war": "Czwartek, 14 stycznia, Sala im. Janusza Koniusza.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Inscenizowane czytanie powieści w bibliotece przy al. Wojska Polskiego.",
+   "zrd": "2026-12-30",
+   "stala": false,
+   "adres": ""
+  },
+  {
    "dla": "dzieci",
    "sek": 1,
    "id": "gorzow-szydelko-dla-dzieci-2027-01-tydzien",
@@ -8421,6 +8523,40 @@
    "dzieci": true,
    "opis": "Dzieci robią pachnące kule i sól do kąpieli na prezent.",
    "zrd": "2026-12-29",
+   "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "dzieci",
+   "sek": 1,
+   "id": "gorzow-lawendowe-woreczki-2027-01-14-tydzien",
+   "woj": "lubuskie",
+   "wojN": "lubuskie",
+   "miasto": "Gorzów Wielkopolski",
+   "t": "Prezent na Dzień Babci: szycie lawendowych woreczków – 20 zł",
+   "org": "Miejskie Centrum Kultury w Gorzowie",
+   "url": "https://mckgorzow.pl/event/szyjemy-lawendowe-woreczki-na-dzien-babci-i-dziadka-warsztaty-dla-dzieci/",
+   "kat": "dom_kultury",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-14",
+     "od": "17:00",
+     "do": ""
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": null,
+   "podstawa": "strona MCK: koszt 20 zł",
+   "war": "Klub Zodiak, ul. Słoneczna 62a. Zapisy: 785 187 282, liczba miejsc ograniczona. Płatność gotówką.",
+   "rez": "telefon 785 187 282",
+   "dzieci": true,
+   "opis": "Dzieci szyją własny upominek dla babci albo dziadka.",
+   "zrd": "2026-12-30",
    "stala": false,
    "adres": ""
   },
