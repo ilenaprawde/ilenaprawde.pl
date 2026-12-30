@@ -1,34 +1,35 @@
 {
- "data": "2026-12-29",
+ "data": "2026-12-30",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "sylwester?",
+  "opłata mocowa?",
   "ZUS i podatek?",
   "Wigilia?",
   "podróż autem?",
-  "prąd w święta?",
   "karp?",
+  "prąd w święta?",
   "1°C w domu?",
   "akcyza?",
+  "ogrzewanie?",
   "Sylwester?"
  ],
  "sezon": "Sylwester?",
  "film_wczoraj": {
-  "nr": 48,
-  "id": "renta-wdowia",
-  "slowo": null
+  "nr": 49,
+  "id": "oplata-mocowa",
+  "slowo": "opłata mocowa?"
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-29.json",
+  "ruch": "ruch_2026-12-30.json",
   "yt": null
  },
  "wyniki": {
-  "sylwester": {
-   "strona": 18,
+  "oplata-mocowa": {
+   "strona": 16,
    "yt": 0,
-   "razem": 18,
-   "slowo": "sylwester?"
+   "razem": 16,
+   "slowo": "opłata mocowa?"
   },
   "pensja-netto": {
    "strona": 16,
@@ -48,17 +49,17 @@
    "razem": 9,
    "slowo": "podróż autem?"
   },
-  "prad-swieta": {
-   "strona": 4,
-   "yt": 0,
-   "razem": 4,
-   "slowo": "prąd w święta?"
-  },
   "karp": {
    "strona": 3,
    "yt": 0,
    "razem": 3,
    "slowo": "karp?"
+  },
+  "prad-swieta": {
+   "strona": 3,
+   "yt": 0,
+   "razem": 3,
+   "slowo": "prąd w święta?"
   },
   "stopien": {
    "strona": 3,
@@ -107,6 +108,12 @@
    "yt": 0,
    "razem": 1,
    "slowo": "Netflix?"
+  },
+  "ulga-internet": {
+   "strona": 1,
+   "yt": 0,
+   "razem": 1,
+   "slowo": "internet?"
   },
   "wspolne-rozliczenie": {
    "strona": 1,
