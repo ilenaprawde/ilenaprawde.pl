@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:czestochowa-miejska-dzungla-2027-01-15-tydzien@ilenaprawde.pl
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270115T170000
+DTEND;TZID=Europe/Warsaw:20270115T190000
+SUMMARY:Otwarcie wystawy „Miejska dżungla” w Częstochowie – za da
+ rmo
+LOCATION:Częstochowa
+DESCRIPTION:0 zł wstęp wolny. Obrazy z miejskiego pleneru artystów pla
+ styków. Wystawa potrwa do 7 lutego. Warunki: Pawilon Wystawowy w parku 
+ Staszica. Sprawdź u organizatora: https://muzeumczestochowa.pl/aktualno
+ sci/wydarzenia-w-muzeum-czestochowskim-w-styczniu-2027-roku/5898
+URL:https://muzeumczestochowa.pl/aktualnosci/wydarzenia-w-muzeum-czestoch
+ owskim-w-styczniu-2027-roku/5898
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Otwarcie wystawy „Miejska dżungla” w Częstochowie – z
+ a darmo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

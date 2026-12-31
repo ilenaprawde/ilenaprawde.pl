@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wloclawek-lodowisko-wysoka-swieta@ilenaprawde.pl
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T110000
+DTEND;TZID=Europe/Warsaw:20270102T201000
+SUMMARY:Włocławek: Lodowisko Miejskie Wysoka – 20 zł\, ulgowy 15 zł
+LOCATION:Włocławek
+DESCRIPTION:20 zł za osobę · rodzina 2+2: 70 zł. Miejskie lodowisko p
+ rzy ul. Wysokiej\, sezon 2026/2027. Wejścia co dwie godziny. Warunki: W
+ ejścia o pełnych godzinach\, sesja 70 minut. Łyżwy 10 zł\, kask 5 z
+ ł. Przy złej pogodzie lodowisko może być nieczynne. Sprawdź u organ
+ izatora: https://www.osirwloclawek.pl/obiekt-lodowisko-miejskie-wysoka/
+URL:https://www.osirwloclawek.pl/obiekt-lodowisko-miejskie-wysoka/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Włocławek: Lodowisko Miejskie Wysoka – 20 zł\, ulgowy 15
+  zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR

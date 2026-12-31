@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Na weekend//PL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wroclaw-nfm-noworoczne-melodie-tydzien@ilenaprawde.pl
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270115T170000
+DTEND;TZID=Europe/Warsaw:20270115T190000
+SUMMARY:NFM Wrocław: Noworoczne melodie – koncert za 15 zł
+LOCATION:Wrocław
+DESCRIPTION:15 zł za osobę. Śpiewa Chór Melomana. Koncert odbywa się
+  w Sali Czerwonej. Warunki: Bilety kupisz na stronie NFM. Sprawdź u org
+ anizatora: https://www.nfm.wroclaw.pl/repertuar
+URL:https://www.nfm.wroclaw.pl/repertuar
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:NFM Wrocław: Noworoczne melodie – koncert za 15 zł
+END:VALARM
+END:VEVENT
+END:VCALENDAR
