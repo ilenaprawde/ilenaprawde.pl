@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ochla-skansen-bilet-zimowy-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T100000
-DTEND;TZID=Europe/Warsaw:20261230T150000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Skansen w Ochli – zimą 15 zł\, rodzina 30 zł
 LOCATION:Zielona Góra
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 30 zł. Stare wiejskie chaty

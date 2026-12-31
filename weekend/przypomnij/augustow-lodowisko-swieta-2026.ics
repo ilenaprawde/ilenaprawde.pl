@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:augustow-lodowisko-swieta-2026@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T150000
-DTEND;TZID=Europe/Warsaw:20261230T210000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T200000
 SUMMARY:Lodowisko w Augustowie – 15 zł za wejście
 LOCATION:Augustów
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Miejska ślizgawka w

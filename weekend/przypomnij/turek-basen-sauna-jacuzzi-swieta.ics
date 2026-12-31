@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:turek-basen-sauna-jacuzzi-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T133000
-DTEND;TZID=Europe/Warsaw:20261230T213000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T203000
 SUMMARY:Basen w Turku: pływanie\, sauna i jacuzzi za 20 zł
 LOCATION:Turek
 DESCRIPTION:20 zł za osobę. Jeden bilet na basen\, saunę i jacuzzi. Do

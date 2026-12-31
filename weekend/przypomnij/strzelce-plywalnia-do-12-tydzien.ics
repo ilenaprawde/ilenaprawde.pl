@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:strzelce-plywalnia-do-12-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T063000
-DTEND;TZID=Europe/Warsaw:20261230T120000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T063000
+DTEND;TZID=Europe/Warsaw:20270104T120000
 SUMMARY:Strzelce Opolskie: basen przed południem taniej
 LOCATION:Strzelce Opolskie
 DESCRIPTION:14 zł za osobę zamiast 19 zł. Rano i do południa godzina 

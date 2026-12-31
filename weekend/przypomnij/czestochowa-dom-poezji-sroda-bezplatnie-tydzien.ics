@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:czestochowa-dom-poezji-sroda-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T110000
-DTEND;TZID=Europe/Warsaw:20261230T173000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270113T110000
+DTEND;TZID=Europe/Warsaw:20270113T173000
 SUMMARY:Dom Poezji Haliny Poświatowskiej w Częstochowie – w środę z
  a darmo
 LOCATION:Częstochowa

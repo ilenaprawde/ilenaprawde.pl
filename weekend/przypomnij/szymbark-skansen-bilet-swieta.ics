@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:szymbark-skansen-bilet-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T090000
-DTEND;TZID=Europe/Warsaw:20261230T150000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Skansen w Szymbarku – bilet 16 zł
 LOCATION:Szymbark
 DESCRIPTION:16 zł za osobę · rodzina 2+2: 52 zł. Chaty\, wiatrak i ku

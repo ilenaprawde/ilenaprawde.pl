@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:inowroclaw-dom-kasprowicza-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T100000
-DTEND;TZID=Europe/Warsaw:20261230T150000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T160000
 SUMMARY:Dom Kasprowicza w Inowrocławiu – 4 zł\, rodzina 6 zł
 LOCATION:Inowrocław
 DESCRIPTION:4 zł za osobę · rodzina 2+2: 6 zł. Rodzinny dom poety Jan

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:pinkbowling-ruda-plac-zabaw-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T100000
-DTEND;TZID=Europe/Warsaw:20261230T220000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T100000
+DTEND;TZID=Europe/Warsaw:20270104T220000
 SUMMARY:Pink Bowling Ruda Śląska – godzina na placu zabaw za 18 zł
 LOCATION:Ruda Śląska
 DESCRIPTION:18 zł za osobę. Plac zabaw dla dzieci przy kręgielni w cen

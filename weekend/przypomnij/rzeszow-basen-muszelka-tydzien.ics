@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:rzeszow-basen-muszelka-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T060000
-DTEND;TZID=Europe/Warsaw:20261230T150000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T060000
+DTEND;TZID=Europe/Warsaw:20270104T150000
 SUMMARY:Pływalnia Muszelka w Rzeszowie – do 15:00 za 14 zł
 LOCATION:Rzeszów
 DESCRIPTION:14 zł za osobę · rodzina 2+2: 52 zł. Miejska kryta pływa

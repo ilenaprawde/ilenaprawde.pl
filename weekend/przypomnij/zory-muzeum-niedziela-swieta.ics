@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:zory-muzeum-niedziela-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
+DTSTAMP:20261231T050000Z
 DTSTART;TZID=Europe/Warsaw:20270103T140000
 DTEND;TZID=Europe/Warsaw:20270103T173000
 SUMMARY:Muzeum w Żorach – w niedzielę 12 zł\, rodzina 30 zł

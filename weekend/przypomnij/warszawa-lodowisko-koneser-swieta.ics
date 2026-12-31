@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-lodowisko-koneser-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T101500
-DTEND;TZID=Europe/Warsaw:20261230T220000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T101500
+DTEND;TZID=Europe/Warsaw:20261231T143000
 SUMMARY:Praska Ślizgawka w Koneserze – 15 zł za 75 minut
 LOCATION:Warszawa
 DESCRIPTION:15 zł za osobę. Lodowisko na placu Konesera na Pradze. Sied

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:klodzko-podziemia-rodzina-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T090000
-DTEND;TZID=Europe/Warsaw:20261230T170000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Kłodzko: podziemna trasa – rodzina 49 zł
 LOCATION:Kłodzko
 DESCRIPTION:49 zł rodzina 2+2. Pół kilometra piwnic i korytarzy pod k

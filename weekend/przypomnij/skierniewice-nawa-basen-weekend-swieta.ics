@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:skierniewice-nawa-basen-weekend-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
+DTSTAMP:20261231T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T061000
 DTEND;TZID=Europe/Warsaw:20270102T214500
 SUMMARY:Pływalnia NAWA w Skierniewicach – 20 zł\, dzieci 10 zł

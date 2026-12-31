@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krotoszyn-lodowisko-wodnik-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T130000
-DTEND;TZID=Europe/Warsaw:20261230T210000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T130000
+DTEND;TZID=Europe/Warsaw:20270104T210000
 SUMMARY:Lodowisko Wodnik w Krotoszynie – w tygodniu 16 zł za 2 godziny
 LOCATION:Krotoszyn
 DESCRIPTION:16 zł za osobę · rodzina 2+2: 56 zł. Bilet na całe 2 god

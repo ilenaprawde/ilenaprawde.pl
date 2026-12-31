@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lodz-manufaktura-lodowisko-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T100000
-DTEND;TZID=Europe/Warsaw:20261230T220000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T100000
+DTEND;TZID=Europe/Warsaw:20270104T220000
 SUMMARY:Lodowisko w Manufakturze – pon.–czw. 20 zł
 LOCATION:Łódź
 DESCRIPTION:20 zł za osobę. Ponad 600 m² lodu na rynku Manufaktury. Wa

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krosno-muzeum-jedna-wystawa-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T090000
-DTEND;TZID=Europe/Warsaw:20261230T150000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Muzeum w Krośnie: jedna wystawa za 10 zł
 LOCATION:Krosno
 DESCRIPTION:10 zł za osobę · rodzina 2+2: 36 zł. Wybierz jedną wysta

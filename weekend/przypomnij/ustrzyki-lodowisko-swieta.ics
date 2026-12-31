@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:ustrzyki-lodowisko-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
+DTSTAMP:20261231T050000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
 SUMMARY:Ustrzyki Dolne: lodowisko w Bieszczadach – 15 zł
 LOCATION:Ustrzyki Dolne
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 54 zł. Ślizgawka w sercu B

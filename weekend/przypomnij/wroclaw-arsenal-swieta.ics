@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-arsenal-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T110000
-DTEND;TZID=Europe/Warsaw:20261230T170000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T110000
+DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Arsenał Miejski we Wrocławiu – wystawy stałe za darmo
 LOCATION:Wrocław
 DESCRIPTION:0 zł wstęp wolny. Dawna broń\, mundury i znaleziska archeo

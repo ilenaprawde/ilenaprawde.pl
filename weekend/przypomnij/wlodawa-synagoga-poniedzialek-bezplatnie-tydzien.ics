@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wlodawa-synagoga-poniedzialek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
+DTSTAMP:20261231T050000Z
 DTSTART;TZID=Europe/Warsaw:20270104T090000
 DTEND;TZID=Europe/Warsaw:20270104T150000
 SUMMARY:Wielka Synagoga we Włodawie – w poniedziałek za darmo

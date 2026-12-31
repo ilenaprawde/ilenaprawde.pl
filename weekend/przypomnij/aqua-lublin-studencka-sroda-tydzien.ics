@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:aqua-lublin-studencka-sroda-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T160000
-DTEND;TZID=Europe/Warsaw:20261230T220000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270113T160000
+DTEND;TZID=Europe/Warsaw:20270113T220000
 SUMMARY:Aqua Lublin: w środę studenci płacą 30% mniej
 LOCATION:Lublin
 DESCRIPTION:21\,70 zł za osobę zamiast 31 zł. Aquapark i basen olimpij

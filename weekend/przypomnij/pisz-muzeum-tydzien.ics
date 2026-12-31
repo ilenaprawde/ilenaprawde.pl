@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:pisz-muzeum-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T080000
-DTEND;TZID=Europe/Warsaw:20261230T160000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T080000
+DTEND;TZID=Europe/Warsaw:20270104T160000
 SUMMARY:Muzeum Ziemi Piskiej – bilet 15 zł
 LOCATION:Pisz
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 44 zł. Małe muzeum w piski

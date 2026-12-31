@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gliwice-baseny-delfin-mewa-rodzina-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
+DTSTAMP:20261231T050000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
 SUMMARY:Pływalnie Delfin i Mewa w Gliwicach – rodzina 48 zł
 LOCATION:Gliwice
 DESCRIPTION:48 zł rodzina 2+2. Jeden bilet na godzinę dla całej rodzin

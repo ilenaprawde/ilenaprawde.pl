@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:leszno-muzeum-bilet-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T090000
-DTEND;TZID=Europe/Warsaw:20261230T170000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Muzeum w Lesznie – 12 zł\, rodzina 28 zł
 LOCATION:Leszno
 DESCRIPTION:12 zł za osobę · rodzina 2+2: 28 zł. Historia Leszna w no

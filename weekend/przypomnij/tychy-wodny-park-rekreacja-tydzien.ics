@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:tychy-wodny-park-rekreacja-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T100000
-DTEND;TZID=Europe/Warsaw:20261230T220000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T100000
+DTEND;TZID=Europe/Warsaw:20270104T220000
 SUMMARY:Wodny Park Tychy – godzina w tygodniu taniej niż w weekend
 LOCATION:Tychy
 DESCRIPTION:29 zł za osobę zamiast 39 zł. Baseny rekreacyjne\, brodzik

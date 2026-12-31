@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lubisfera-lubliniec-bilet-rodzinny@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T100000
-DTEND;TZID=Europe/Warsaw:20261230T200000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T200000
 SUMMARY:Lubisfera Lubliniec: cały dzień dla rodziny 320 zł
 LOCATION:Lubliniec
 DESCRIPTION:320 zł rodzina 2+2 zamiast 480 zł. Park trampolin i dmucha

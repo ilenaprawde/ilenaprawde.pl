@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:opole-lubelskie-lodowisko-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T100000
-DTEND;TZID=Europe/Warsaw:20261230T210000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T210000
 SUMMARY:Kryte lodowisko w Opolu Lubelskim – 17 zł za sesję
 LOCATION:Opole Lubelskie
 DESCRIPTION:17 zł za osobę · rodzina 2+2: 64 zł. Zadaszone lodowisko 

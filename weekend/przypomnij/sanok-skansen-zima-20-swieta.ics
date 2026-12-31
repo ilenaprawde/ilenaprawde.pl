@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:sanok-skansen-zima-20-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T090000
-DTEND;TZID=Europe/Warsaw:20261230T140000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T140000
 SUMMARY:Skansen w Sanoku zimą – każdy bilet 20 zł
 LOCATION:Sanok
 DESCRIPTION:20 zł za osobę. Jeden z największych skansenów w Polsce: 

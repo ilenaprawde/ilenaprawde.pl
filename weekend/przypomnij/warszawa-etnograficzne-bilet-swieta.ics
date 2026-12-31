@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-etnograficzne-bilet-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T100000
-DTEND;TZID=Europe/Warsaw:20261230T180000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T110000
+DTEND;TZID=Europe/Warsaw:20270102T180000
 SUMMARY:Muzeum Etnograficzne w Warszawie – 16 zł\, rodzina 42 zł
 LOCATION:Warszawa
 DESCRIPTION:16 zł za osobę · rodzina 2+2: 42 zł. Wystawy stałe i wys

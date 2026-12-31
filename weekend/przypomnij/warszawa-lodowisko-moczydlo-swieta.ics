@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-lodowisko-moczydlo-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T090000
-DTEND;TZID=Europe/Warsaw:20261230T210000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T210000
 SUMMARY:Lodowisko Moczydło na Woli – 16 zł\, ulgowy 11 zł
 LOCATION:Warszawa
 DESCRIPTION:16 zł za osobę · rodzina 2+2: 54 zł. Zadaszone lodowisko 

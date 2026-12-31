@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gdansk-muzeum-narodowe-rodzina-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T100000
-DTEND;TZID=Europe/Warsaw:20261230T170000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Muzeum Narodowe w Gdańsku – uczniowie i studenci za 1 zł
 LOCATION:Gdańsk
 DESCRIPTION:52 zł rodzina 2+2. Dawna sztuka w klasztorze pofranciszkańs

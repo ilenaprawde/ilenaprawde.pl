@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:slupsk-zamek-i-spichlerz-sroda-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T120000
-DTEND;TZID=Europe/Warsaw:20261230T160000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270113T120000
+DTEND;TZID=Europe/Warsaw:20270113T160000
 SUMMARY:Zamek i Biały Spichlerz w Słupsku – w środę za darmo
 LOCATION:Słupsk
 DESCRIPTION:0 zł wstęp wolny. W Białym Spichlerzu zobaczysz obrazy Wit

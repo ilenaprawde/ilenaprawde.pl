@@ -3,10 +3,10 @@ VERSION:2.0
 PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:pinkbowling-ruda-sroda-bilard@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T160000
-DTEND;TZID=Europe/Warsaw:20261230T220000
+UID:pinkbowling-ruda-sroda-bilard-tydzien@ilenaprawde.pl
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270113T160000
+DTEND;TZID=Europe/Warsaw:20270113T220000
 SUMMARY:Pink Bowling Ruda Śląska: bilard w środę\, druga godzina grat
  is
 LOCATION:Ruda Śląska

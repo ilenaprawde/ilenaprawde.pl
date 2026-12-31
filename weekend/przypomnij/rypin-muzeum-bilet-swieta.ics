@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:rypin-muzeum-bilet-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T090000
-DTEND;TZID=Europe/Warsaw:20261230T170000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T090000
+DTEND;TZID=Europe/Warsaw:20270104T170000
 SUMMARY:Muzeum w Rypinie – bilet 10 zł
 LOCATION:Rypin
 DESCRIPTION:10 zł za osobę · rodzina 2+2: 30 zł. Historia ziemi dobrz

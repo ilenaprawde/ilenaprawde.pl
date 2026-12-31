@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:klobka-skansen-spacer-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T100000
-DTEND;TZID=Europe/Warsaw:20261230T160000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270103T100000
+DTEND;TZID=Europe/Warsaw:20270103T160000
 SUMMARY:Skansen w Kłóbce – spacer po świętach za 10 zł
 LOCATION:Kłóbka
 DESCRIPTION:10 zł za osobę · rodzina 2+2: 34 zł. Dawna kujawska wieś

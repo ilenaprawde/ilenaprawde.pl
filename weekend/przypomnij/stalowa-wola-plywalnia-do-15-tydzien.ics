@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:stalowa-wola-plywalnia-do-15-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T070000
-DTEND;TZID=Europe/Warsaw:20261230T150000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T070000
+DTEND;TZID=Europe/Warsaw:20270104T150000
 SUMMARY:Stalowa Wola: pływalnia do 15:00 – 16 zł
 LOCATION:Stalowa Wola
 DESCRIPTION:16 zł za osobę · rodzina 2+2: 54 zł. Kryta pływalnia\, p

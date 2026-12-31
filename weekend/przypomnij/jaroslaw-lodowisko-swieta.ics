@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:jaroslaw-lodowisko-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T150000
-DTEND;TZID=Europe/Warsaw:20261230T210000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T121500
+DTEND;TZID=Europe/Warsaw:20270102T210000
 SUMMARY:Jarosław: lodowisko za 10 zł
 LOCATION:Jarosław
 DESCRIPTION:10 zł za osobę · rodzina 2+2: 40 zł. Półtorej godziny n

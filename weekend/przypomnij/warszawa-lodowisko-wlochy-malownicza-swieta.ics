@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-lodowisko-wlochy-malownicza-swieta@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;TZID=Europe/Warsaw:20261230T090000
-DTEND;TZID=Europe/Warsaw:20261230T210000
+DTSTAMP:20261231T050000Z
+DTSTART;TZID=Europe/Warsaw:20261231T090000
+DTEND;TZID=Europe/Warsaw:20261231T140000
 SUMMARY:Lodowisko we Włochach – 10 zł za sesję
 LOCATION:Warszawa
 DESCRIPTION:10 zł za osobę · rodzina 2+2: 40 zł. Zadaszone lodowisko 

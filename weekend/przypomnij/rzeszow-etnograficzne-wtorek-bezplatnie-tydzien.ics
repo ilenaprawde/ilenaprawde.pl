@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:rzeszow-etnograficzne-wtorek-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
+DTSTAMP:20261231T050000Z
 DTSTART;TZID=Europe/Warsaw:20270112T083000
 DTEND;TZID=Europe/Warsaw:20270112T153000
 SUMMARY:Muzeum Etnograficzne w Rzeszowie – we wtorek za darmo

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-lodowisko-saska-kepa@ilenaprawde.pl
-DTSTAMP:20261230T050000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
+DTSTAMP:20261231T050000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
 SUMMARY:Lodowisko na Saskiej Kępie – wstęp za darmo
 LOCATION:Warszawa
 DESCRIPTION:0 zł wstęp wolny. Kryte lodowisko przy Zespole Szkół Łą
