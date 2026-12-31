@@ -1,27 +1,27 @@
 {
- "data": "2026-12-30",
+ "data": "2026-12-31",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
+  "internet?",
   "opłata mocowa?",
   "ZUS i podatek?",
   "Wigilia?",
   "podróż autem?",
+  "1°C w domu?",
   "karp?",
   "prąd w święta?",
-  "1°C w domu?",
   "akcyza?",
-  "ogrzewanie?",
   "Sylwester?"
  ],
  "sezon": "Sylwester?",
  "film_wczoraj": {
-  "nr": 49,
-  "id": "oplata-mocowa",
-  "slowo": "opłata mocowa?"
+  "nr": 50,
+  "id": "ulga-internet",
+  "slowo": "internet?"
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-30.json",
+  "ruch": "ruch_2026-12-31.json",
   "yt": null
  },
  "wyniki": {
@@ -43,11 +43,23 @@
    "razem": 16,
    "slowo": "Wigilia?"
   },
+  "ulga-internet": {
+   "strona": 13,
+   "yt": 0,
+   "razem": 13,
+   "slowo": "internet?"
+  },
   "auto-czy-bilet": {
    "strona": 9,
    "yt": 0,
    "razem": 9,
    "slowo": "podróż autem?"
+  },
+  "stopien": {
+   "strona": 9,
+   "yt": 0,
+   "razem": 9,
+   "slowo": "1°C w domu?"
   },
   "karp": {
    "strona": 3,
@@ -61,23 +73,11 @@
    "razem": 3,
    "slowo": "prąd w święta?"
   },
-  "stopien": {
-   "strona": 3,
-   "yt": 0,
-   "razem": 3,
-   "slowo": "1°C w domu?"
-  },
   "akcyza-alkohol": {
    "strona": 2,
    "yt": 0,
    "razem": 2,
    "slowo": "akcyza?"
-  },
-  "ogrzewanie": {
-   "strona": 2,
-   "yt": 0,
-   "razem": 2,
-   "slowo": "ogrzewanie?"
   },
   "cena-jednostkowa": {
    "strona": 1,
@@ -108,12 +108,6 @@
    "yt": 0,
    "razem": 1,
    "slowo": "Netflix?"
-  },
-  "ulga-internet": {
-   "strona": 1,
-   "yt": 0,
-   "razem": 1,
-   "slowo": "internet?"
   },
   "wspolne-rozliczenie": {
    "strona": 1,
