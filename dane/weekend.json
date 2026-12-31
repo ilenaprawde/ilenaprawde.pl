@@ -6,7 +6,7 @@
   "swieta": true,
   "nazwa": "Na święta i Nowy Rok"
  },
- "wydanie": "2026-12-29",
+ "wydanie": "2026-12-31",
  "karty": [
   {
    "dla": "wszyscy",
@@ -3303,6 +3303,60 @@
    "adres": "",
    "bg": true,
    "dop": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "wloclawek-lodowisko-wysoka-swieta",
+   "woj": "kujawsko-pomorskie",
+   "wojN": "kujawsko-pomorskie",
+   "miasto": "Włocławek",
+   "t": "Włocławek: Lodowisko Miejskie Wysoka – 20 zł, ulgowy 15 zł",
+   "org": "OSiR Włocławek (dzierżawca OLIMP)",
+   "url": "https://www.osirwloclawek.pl/obiekt-lodowisko-miejskie-wysoka/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2026-12-30",
+     "od": "15:00",
+     "do": "20:10"
+    },
+    {
+     "d": "2027-01-02",
+     "od": "11:00",
+     "do": "20:10"
+    },
+    {
+     "d": "2027-01-03",
+     "od": "11:00",
+     "do": "20:10"
+    },
+    {
+     "d": "2027-01-04",
+     "od": "15:00",
+     "do": "20:10"
+    },
+    {
+     "d": "2027-01-05",
+     "od": "15:00",
+     "do": "20:10"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 70 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 70,
+   "podstawa": "cennik: bilet normalny 20 zł, ulgowy 15 zł; rodzina 2+2: 2 × 20 + 2 × 15 = 70 zł",
+   "war": "Wejścia o pełnych godzinach, sesja 70 minut. Łyżwy 10 zł, kask 5 zł. Przy złej pogodzie lodowisko może być nieczynne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejskie lodowisko przy ul. Wysokiej, sezon 2026/2027. Wejścia co dwie godziny.",
+   "zrd": "2026-12-31",
+   "stala": true,
+   "adres": "ul. Wysoka 12, Włocławek"
   },
   {
    "dla": "wszyscy",
@@ -31705,6 +31759,17 @@
     "kw": 10,
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
+    "rodzaj": "niedroga",
+    "zrd": "2026-12-31"
+   },
+   {
+    "t": "Włocławek: Lodowisko Miejskie Wysoka – 20 zł, ulgowy 15 zł",
+    "miasto": "Włocławek",
+    "org": "OSiR Włocławek (dzierżawca OLIMP)",
+    "url": "https://www.osirwloclawek.pl/obiekt-lodowisko-miejskie-wysoka/",
+    "kw": 20,
+    "pod": "za osobę · rodzina 2+2: 70 zł",
+    "kat": "lodowisko",
     "rodzaj": "niedroga",
     "zrd": "2026-12-31"
    }

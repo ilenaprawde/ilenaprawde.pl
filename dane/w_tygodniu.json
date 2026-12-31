@@ -10,7 +10,7 @@
   "nazwa": "Na święta i Nowy Rok",
   "pub": "2026-12-24"
  },
- "wydanie": "2026-12-30",
+ "wydanie": "2026-12-31",
  "karty": [
   {
    "dla": "wszyscy",
@@ -679,6 +679,40 @@
    "zrd": "2026-12-30",
    "stala": false,
    "adres": "ul. Piastowska 22, Legnica"
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 1,
+   "id": "wroclaw-nfm-noworoczne-melodie-tydzien",
+   "woj": "dolnoslaskie",
+   "wojN": "dolnośląskie",
+   "miasto": "Wrocław",
+   "t": "NFM Wrocław: Noworoczne melodie – koncert za 15 zł",
+   "org": "Narodowe Forum Muzyki",
+   "url": "https://www.nfm.wroclaw.pl/repertuar",
+   "kat": "koncert",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-15",
+     "od": "17:00",
+     "do": ""
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę",
+   "osz": null,
+   "za": "osoba",
+   "co": 15,
+   "cr": null,
+   "podstawa": "repertuar NFM: bilety od 15 zł do 15 zł",
+   "war": "Bilety kupisz na stronie NFM.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Śpiewa Chór Melomana. Koncert odbywa się w Sali Czerwonej.",
+   "zrd": "2026-12-31",
+   "stala": false,
+   "adres": ""
   },
   {
    "dla": "wszyscy",
@@ -3997,6 +4031,77 @@
    "stala": true,
    "adres": "",
    "tyg": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
+   "id": "wloclawek-lodowisko-wysoka-tydzien",
+   "woj": "kujawsko-pomorskie",
+   "wojN": "kujawsko-pomorskie",
+   "miasto": "Włocławek",
+   "t": "Włocławek: Lodowisko Miejskie Wysoka – 20 zł, ulgowy 15 zł",
+   "org": "OSiR Włocławek (dzierżawca OLIMP)",
+   "url": "https://www.osirwloclawek.pl/obiekt-lodowisko-miejskie-wysoka/",
+   "kat": "lodowisko",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "15:00",
+     "do": "20:10"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "15:00",
+     "do": "20:10"
+    },
+    {
+     "d": "2027-01-11",
+     "od": "15:00",
+     "do": "20:10"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "15:00",
+     "do": "20:10"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "15:00",
+     "do": "20:10"
+    },
+    {
+     "d": "2027-01-14",
+     "od": "15:00",
+     "do": "20:10"
+    },
+    {
+     "d": "2027-01-15",
+     "od": "15:00",
+     "do": "20:10"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 70 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 70,
+   "podstawa": "cennik: bilet normalny 20 zł, ulgowy 15 zł; rodzina 2+2: 2 × 20 + 2 × 15 = 70 zł",
+   "war": "Wejścia o pełnych godzinach, sesja 70 minut. Łyżwy 10 zł, kask 5 zł. Przy złej pogodzie lodowisko może być nieczynne.",
+   "rez": "",
+   "dzieci": true,
+   "opis": "Miejskie lodowisko przy ul. Wysokiej, sezon 2026/2027. Wejścia co dwie godziny.",
+   "zrd": "2026-12-31",
+   "stala": true,
+   "adres": "ul. Wysoka 12, Włocławek",
+   "tyg": [
+    1,
     2,
     3,
     4,
@@ -23915,6 +24020,71 @@
   {
    "dla": "wszyscy",
    "sek": 2,
+   "id": "sopot-galeria-sztuki-rodzina-tydzien",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Sopot",
+   "t": "Państwowa Galeria Sztuki w Sopocie – 20 zł, rodzina 30 zł",
+   "org": "Państwowa Galeria Sztuki w Sopocie",
+   "url": "https://pgs.pl/ceny-biletow/",
+   "kat": "muzeum",
+   "rodzaj": "niedroga",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "11:00",
+     "do": "18:00"
+    },
+    {
+     "d": "2027-01-08",
+     "od": "11:00",
+     "do": "18:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "11:00",
+     "do": "18:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "11:00",
+     "do": "18:00"
+    },
+    {
+     "d": "2027-01-14",
+     "od": "11:00",
+     "do": "18:00"
+    },
+    {
+     "d": "2027-01-15",
+     "od": "11:00",
+     "do": "18:00"
+    }
+   ],
+   "kw": 20,
+   "pod": "za osobę · rodzina 2+2: 30 zł",
+   "osz": null,
+   "za": "osoba",
+   "co": 20,
+   "cr": 30,
+   "podstawa": "cennik: normalny 20 zł, rodzinny 30 zł (najwyżej 2 dorosłych i dzieci do 18 lat) – rodzina 2+2 płaci 30 zł",
+   "war": "Bilet kup najpóźniej pół godziny przed zamknięciem.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Wystawy sztuki przy placu Zdrojowym. Uczniowie i studenci płacą 10 zł.",
+   "zrd": "2026-12-31",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 2,
    "id": "helios-gdansk-forum-superwtorek-tydzien",
    "woj": "pomorskie",
    "wojN": "pomorskie",
@@ -24225,6 +24395,40 @@
    "dzieci": false,
    "opis": "Spotkanie z autorką książki o obozie w Łagiszy i z regionalistą Adamem Szydłowskim.",
    "zrd": "2026-12-22",
+   "stala": false,
+   "adres": ""
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 0,
+   "id": "czestochowa-miejska-dzungla-2027-01-15-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Częstochowa",
+   "t": "Otwarcie wystawy „Miejska dżungla” w Częstochowie – za darmo",
+   "org": "Muzeum Częstochowskie",
+   "url": "https://muzeumczestochowa.pl/aktualnosci/wydarzenia-w-muzeum-czestochowskim-w-styczniu-2027-roku/5898",
+   "kat": "wydarzenie",
+   "rodzaj": "darmo",
+   "dni": [
+    {
+     "d": "2027-01-15",
+     "od": "17:00",
+     "do": ""
+    }
+   ],
+   "kw": 0,
+   "pod": "wstęp wolny",
+   "osz": null,
+   "za": "osoba",
+   "co": 0,
+   "cr": null,
+   "podstawa": "strona muzeum: wernisaż, wstęp wolny",
+   "war": "Pawilon Wystawowy w parku Staszica.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Obrazy z miejskiego pleneru artystów plastyków. Wystawa potrwa do 7 lutego.",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -24781,6 +24985,62 @@
     3,
     4,
     5
+   ]
+  },
+  {
+   "dla": "znajomi",
+   "sek": 2,
+   "zw": 109,
+   "proc": 18,
+   "id": "mkbowling-katowice-przed-17-tydzien",
+   "woj": "slaskie",
+   "wojN": "śląskie",
+   "miasto": "Katowice",
+   "t": "MK Bowling Katowice – kręgle przed 17:00 taniej",
+   "org": "MK Bowling Katowice",
+   "url": "https://www.mkbowling.pl/katowice/cennik/",
+   "kat": "rozrywka",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-07",
+     "od": "12:00",
+     "do": "17:00"
+    },
+    {
+     "d": "2027-01-12",
+     "od": "12:00",
+     "do": "17:00"
+    },
+    {
+     "d": "2027-01-13",
+     "od": "12:00",
+     "do": "17:00"
+    },
+    {
+     "d": "2027-01-14",
+     "od": "12:00",
+     "do": "17:00"
+    }
+   ],
+   "kw": 89,
+   "pod": "za godzinę na torze, liczymy 4 osoby zamiast 109 zł",
+   "osz": 20,
+   "za": "grupa",
+   "co": null,
+   "cr": null,
+   "podstawa": "cennik: wtorek–czwartek do 17:00 godzina na torze 89 zł, po 17:00 109 zł; różnica 20 zł, czyli 5 zł na osobę przy 4 osobach (wyliczenie Ile Naprawdę)",
+   "war": "Na torze może grać do 6 osób dorosłych. Buty 4 zł za parę. Liczy się godzina gry, nie zakupu.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Godzina gry na jednym torze od wtorku do czwartku. Po 17:00 jest drożej.",
+   "zrd": "2026-12-31",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    2,
+    3,
+    4
    ]
   },
   {
