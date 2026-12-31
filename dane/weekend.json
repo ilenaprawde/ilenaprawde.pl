@@ -65,7 +65,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Wystawa o poemacie Adama Mickiewicza, w kamienicy przy Rynku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "Rynek 6, Wrocław"
   },
@@ -121,7 +121,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Wystawy stałe w gmachu głównym muzeum.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -167,7 +167,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kolekcja sztuki współczesnej w pawilonie przy Hali Stulecia.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -213,7 +213,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Muzeum o budynkach i miastach, przy ul. Bernardyńskiej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Bernardyńska 7, Wrocław"
   },
@@ -269,7 +269,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Laser tag dla ekipy we Wrocławiu. Od poniedziałku do czwartku w południe dwie godziny na arenie o 40% taniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Nyska 61A"
   },
@@ -343,7 +343,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Dzieci i młodzież popływają na krytym basenie w świąteczną przerwę.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": "ul. Sybiraków 11, Lubin"
   },
@@ -379,7 +379,8 @@
    "opis": "„Sztuczki ze sztuką i nauką” w bibliotece, w przerwie świątecznej.",
    "zrd": "2026-12-30",
    "stala": false,
-   "adres": "ul. P. Gojawiczyńskiej 4, Legnica"
+   "adres": "ul. P. Gojawiczyńskiej 4, Legnica",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "dzieci",
@@ -411,7 +412,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Gry i zabawy na kręgielni, także dla początkujących.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": "ul. Odrodzenia 28b, Lubin"
   },
@@ -445,7 +446,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zajęcia z broni pneumatycznej na strzelnicy sportowej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": "ul. Baczynowa 3, Lubin"
   },
@@ -479,7 +480,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Teatr Czterech żegna wystawę o sztuce średniowiecznej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -555,7 +556,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -596,7 +597,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -637,7 +638,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -688,7 +689,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Małe centrum nauki dla dzieci. Rodzina 2+2 płaci 70 zł zamiast 90 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Piotra Wysockiego 29, Wałbrzych"
   },
@@ -744,7 +745,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Prawdziwa dawna kopalnia węgla, otwarta także w święta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Piotra Wysockiego 29, Wałbrzych"
   },
@@ -790,7 +791,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zjeżdżalnie, rwąca rzeka i ciepłe baseny w uzdrowisku Cieplice.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Park Zdrojowy 5, Jelenia Góra"
   },
@@ -841,7 +842,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Duży park wodny ze zjeżdżalniami i basenem z falami.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Borowska 99, Wrocław"
   },
@@ -894,7 +895,8 @@
    "opis": "Z tym biletem w ciągu 3 miesięcy wejdziesz też bezpłatnie na wystawy stałe trzech innych muzeów.",
    "zrd": "2026-12-30",
    "stala": true,
-   "adres": ""
+   "adres": "",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "wszyscy",
@@ -966,7 +968,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Świąteczne stoiska na wrocławskim Rynku, otwarte codziennie do wieczora.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "Rynek, Wrocław"
   },
@@ -1010,7 +1012,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dawna broń, mundury i znaleziska archeologiczne w dawnym arsenale.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -1054,7 +1056,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Mieszkanie i kolekcja twórcy słynnego Teatru Pantomimy.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -1098,7 +1100,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Tysiąc lat historii Wrocławia i komnaty królewskie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -1142,7 +1144,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Popiersia sławnych wrocławian w ratuszu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -1176,7 +1178,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zegary, szkło i historia ziemi kłodzkiej w dawnym konwikcie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -1210,7 +1212,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Narodowego przy ul. Traugutta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Traugutta 111/113, Wrocław"
   },
@@ -1244,7 +1246,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy stałe w gmachu głównym muzeum.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -1390,7 +1392,8 @@
    "opis": "Szopki zrobione przez dzieci: w słoiku, ze skorupek i z drewnianych łyżek.",
    "zrd": "2026-12-30",
    "stala": true,
-   "adres": "ul. Traugutta 111/113, Wrocław"
+   "adres": "ul. Traugutta 111/113, Wrocław",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "wszyscy",
@@ -1437,7 +1440,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zamek Książąt Głogowskich: dawne skarby i historia obrony Głogowa.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Brama Brzostowska 1, Głogów"
   },
@@ -1481,7 +1484,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryte lodowisko. Kask dla dziecka jest w cenie biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Śląska 33, Świdnica",
    "bg": true,
@@ -1552,7 +1555,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryte lodowisko w Cieplicach – zimą łyżwy, latem rolki. Bilet ulgowy 10 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -1611,7 +1614,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Słynna bolesławiecka ceramika od średniowiecza do dziś.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -1660,7 +1663,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy stałe w muzeum przy ul. Matejki.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Jana Matejki 28, Jelenia Góra"
   },
@@ -1729,7 +1732,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pół kilometra piwnic i korytarzy pod kłodzkim starym miastem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -1763,7 +1766,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryty basen sportowy z saunami.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -1824,7 +1827,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zimowa ślizgawka obok aquaparku, działa do 14 lutego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -1924,7 +1927,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Godzina na basenach przy ul. Bażyńskich, w poniedziałek i środę taniej niż na zwykłym bilecie ulgowym.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -1960,7 +1963,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Godzina na basenach przy ul. Bażyńskich, taniej niż na zwykłym bilecie ulgowym.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2001,7 +2004,7 @@
    "rez": "online na stronie MK Bowling albo telefonicznie",
    "dzieci": false,
    "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2035,7 +2038,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia ziemi dobrzyńskiej, od rycerzy po czasy wojny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2069,7 +2072,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dzieje Krajny, dawne rzemiosło i wystawa o psach i wilkach w sztuce.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2128,7 +2131,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Dawna kujawska wieś, młyn i park dworski niedaleko Włocławka.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2172,7 +2175,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum Stanisława Noakowskiego, oddział muzeum z Włocławka.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2216,7 +2219,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy o dawnym życiu na Kujawach. Otwarte także w drugi dzień świąt.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2280,7 +2283,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Lodowisko w Parku Miejskim czynne codziennie. 45 minut jazdy za 12 zł, ulgowy 9 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "Park Miejski, ul. Hallera, Grudziądz"
   },
@@ -2339,7 +2342,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Rodzinny dom poety Jana Kasprowicza. Jedno z najtańszych wyjść dla rodziny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2398,7 +2401,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Tani pomysł na godzinę zwiedzania po spacerze w Inowrocławiu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2489,7 +2492,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum przy ul. Spichrzowej pokazuje, jak kiedyś handlowano na Wiśle.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2533,7 +2536,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wybierz jeden budynek: Pałac Opatek, Gmach Główny albo jeden ze spichlerzy.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2592,7 +2595,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy w ratuszu na żnińskim rynku, czasowe w tej samej cenie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2646,7 +2649,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pływalnia przy ul. Goszczyńskiego 3. Godziny na święta potwierdza strona pływalni.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2700,7 +2703,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pływalnia przy ul. Swarzewskiej 10. Godziny na święta potwierdza strona pływalni.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2754,7 +2757,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pływalnia przy ul. Sardynkowej 7. Godziny na święta potwierdza strona pływalni.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2793,7 +2796,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawa o dziejach miasta. Muzeum czynne w obie niedziele świątecznego okresu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2837,7 +2840,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Spichrze nad Brdą, Centrum Pieniądza i Apteka Pod Łabędziem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -2906,7 +2909,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Plenerowe lodowisko miejskie czynne do końca lutego; rodzinny bilet godzinny taniej na osobę.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Przy Skarpie, Toruń"
   },
@@ -2965,7 +2968,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dziesiątki parowozów i wagoników oraz ruiny zamku Diabła Weneckiego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3074,7 +3077,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia ziemi dobrzyńskiej, od rycerzy po czasy wojny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3123,7 +3126,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pływalnia przy ul. Glinki 117. Godziny na święta potwierdza strona pływalni.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3172,7 +3175,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pływalnia przy ul. Golloba 7. Godziny na święta potwierdza strona pływalni.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3216,7 +3219,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pływalnia przy ul. Grzymały-Siedleckiego 11. Po południu działa cały basen i sauna. Godziny na święta potwierdza strona pływalni.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3295,7 +3298,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryte lodowisko przy ul. Bema, ślizgawki publiczne po 50 minut.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -3331,7 +3334,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wszystkie wystawy na jednym bilecie. Ankieta zajmuje około 5–6 minut.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3377,7 +3380,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dla tych, którzy wstają wcześnie: basen, zjeżdżalnie i sauna w weekend rano.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3418,7 +3421,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kręgle w Manufakturze. W poniedziałek tor na godzinę kosztuje mniej niż od wtorku do czwartku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3492,7 +3495,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Jarmark na Piotrkowskiej z karuzelami, reniferami i bezpłatnymi warsztatami dla dzieci w Chacie Mikołaja.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -3526,7 +3529,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wspólne powitanie Nowego Roku na Placu Piłsudskiego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -3677,7 +3680,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3716,7 +3719,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia miasta i wsi, pradzieje oraz wystawa o życiu w PRL.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3755,7 +3758,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia miasta tkaczy i kolejne wystawy czasowe.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3794,7 +3797,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Średniowieczny zamek otoczony fosą, z komnatami i parkiem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3833,7 +3836,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Pałac Ostrowskich z wystawami o historii miasta i przyrodzie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3872,7 +3875,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dzieje miasta tkaczy i dom pełen pamiątek po mieszkańcach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3906,7 +3909,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zamek króla Kazimierza Wielkiego i legenda diabła Boruty.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3940,7 +3943,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Pałac fabrykantów przy Manufakturze. To ostatnia darmowa środa w tym roku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -3989,7 +3992,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Lodowisko pod dachem namiotu, czynne także w drugi dzień świąt i w Nowy Rok.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -4060,7 +4063,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Ciepłe miejsce wśród egzotycznych roślin – dobre na zimny dzień, także z dziećmi.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4211,7 +4214,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Krótki spacer po małym skansenie tuż przy muzeum w Łowiczu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4280,7 +4283,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Sala zabaw obok parku trampolin, niedaleko Łodzi i Pabianic.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4324,7 +4327,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Spacer po skansenie niedaleko Łowicza. Zimą otwarty tylko w soboty, niedziele i święta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4378,7 +4381,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejsce pamięci w dawnym więzieniu z czasów wojny przy ul. Zgierskiej 147.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4427,7 +4430,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Pałac Ostrowskich z wystawami o historii miasta i przyrodzie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4476,7 +4479,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum w dawnej fabryce. Do każdego biletu na wystawę zobaczysz też działające maszyny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4530,7 +4533,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Prawdziwe parowozy i kolejowe maszyny w Karsznicach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4599,7 +4602,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Nowe kryte lodowisko miejskie, czynne codziennie do końca marca; wypożyczalnia i chodziki dla dzieci.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Żwirki 8a, Piotrków Trybunalski"
   },
@@ -4643,7 +4646,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Tańsze pływanie w środku weekendowego dnia.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4707,7 +4710,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Sztuka nowoczesna przy ul. Gdańskiej, w tym słynna Sala Neoplastyczna.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4771,7 +4774,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dom bogatej rodziny fabrykantów z ogrodem przy ul. Przędzalnianej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4815,7 +4818,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejski basen w Radomsku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4869,7 +4872,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska pływalnia przy ul. Prusa 6a – bilet na 65 minut, dzieci do 4 lat wchodzą bezpłatnie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -4908,7 +4911,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Basen 25 metrów z ciepłą wodą, ok. 29 stopni. W te dni wszystkie wejścia są dla zwykłych klientów.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -4964,7 +4967,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Muzeum przy Starym Rynku. W niedzielę otwarte tylko raz w miesiącu – teraz 3 stycznia.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5008,7 +5011,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia miasta tkaczy i kolejne wystawy czasowe.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5042,7 +5045,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dzieje miasta tkaczy i dom pełen pamiątek po mieszkańcach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5081,7 +5084,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pamiątki łódzkich sportowców i stanowiska do sprawdzenia się w sporcie. Można też zagrać w szachy.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5120,7 +5123,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska pływalnia. Uczniowie i studenci do 26 lat płacą 12 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5159,7 +5162,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska pływalnia czynna od rana do wieczora.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5198,7 +5201,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska pływalnia przy ul. Prusa 6a – bilet na 65 minut, dzieci do 4 lat wchodzą bezpłatnie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5239,7 +5242,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Najtańsza godzina na miejskiej pływalni.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5275,7 +5278,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "PGE Start gra z Górnikiem Wałbrzych w Hali Globus. Jeden bilet dla rodziców i od jednego do trojga dzieci.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -5311,7 +5314,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Aquapark i basen olimpijski w pierwszą sobotę nowego roku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5345,7 +5348,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Spacer między dawnymi wiejskimi domami – w ten dzień bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -5386,7 +5389,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5455,7 +5458,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Obrazy Krzysztofa Bartnika z prostych kształtów i kolorów, malowane akwarelą.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5524,7 +5527,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Obrazy, zdjęcia, rękodzieło i malowane figurki, które zrobiły osoby z niepełnosprawnościami.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5593,7 +5596,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Fotografie z festiwalu w Kazimierzu Dolnym, stroje ludowe i tradycyjne pająki.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5642,7 +5645,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Cyfrowa wystawa portretów kobiet, które malował Witkacy. Poziom +1.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5711,7 +5714,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wschodni Salon Sztuki: nowe prace artystów, wybrane z blisko 800 zgłoszeń. Poziom −1.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5750,7 +5753,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Słynne łukowskie amonity i wystawy o regionie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5843,7 +5846,8 @@
    "opis": "Rezydencja księżnej Izabeli, która założyła pierwsze polskie muzeum.",
    "zrd": "2026-12-30",
    "stala": true,
-   "adres": ""
+   "adres": "",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "wszyscy",
@@ -5880,7 +5884,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dzieje Biłgoraja, sitarze i życie dawnego miasta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5919,7 +5923,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dwór dziadków pisarza i zabytkowy park pod Białą Podlaską.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -5953,7 +5957,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Srebra i złota biżuteria, kamienice i dzieła malarzy z Kazimierza.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6012,7 +6016,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dzieje Biłgoraja, sitarze i życie dawnego miasta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6061,7 +6065,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dwór dziadków pisarza i zabytkowy park pod Białą Podlaską.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6100,7 +6104,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Muzeum w dawnym zespole zamkowym Radziwiłłów. Jeden bilet na wszystkie budynki.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Warszawska 12, Biała Podlaska"
   },
@@ -6229,7 +6233,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Renesansowa kamienica z obrazami malarzy, którzy pokochali Kazimierz.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6298,7 +6302,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone lodowisko ze sztucznym mrożeniem przy ul. Fabrycznej – jeździsz bez względu na pogodę.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6402,7 +6406,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejski basen czynny od rana do wieczora, ta sama cena także w weekend.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6456,7 +6460,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Słynne łukowskie amonity i wystawy o regionie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6525,7 +6529,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Spacer między dawnymi wiejskimi domami. Zimą bilety są tańsze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6579,7 +6583,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Czołgi, działa i sprzęt wojskowy z XX wieku w murach dawnej twierdzy.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6638,7 +6642,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Lodowisko pod chmurką przy ul. Sienkiewicza 22.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6672,7 +6676,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Lodowisko przy Alejach Zygmuntowskich. W sylwestra czynne do 15:45.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6721,7 +6725,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Dwie ślizgawki z muzyką w samym centrum miasta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6760,7 +6764,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska pływalnia. W weekend jest tańszy bilet na 2 godziny dla rodziny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6799,7 +6803,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Basen z jacuzzi i sauną w cenie biletu, przy ul. Polnej 34.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -6833,7 +6837,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zespół Tańca Ludowego Mali Gorzowiacy: kolędy i pastorałki.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -6867,7 +6871,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Dzieci i rodzice robią razem świecące gwiazdki z drewnianych klamerek.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -6901,7 +6905,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Koncert na dobry koniec roku w bibliotece.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -6969,7 +6973,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Gorzowska Orkiestra Dęta ćwiczy kolędy i świąteczne przeboje przed publicznością.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -7028,7 +7032,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Spacer po ogrodzie przy zabytkowej willi, ul. Warszawska 35.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7179,7 +7183,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy stałe Muzeum Ziemi Lubuskiej w niedzielę za darmo. W drugi dzień świąt muzeum jest nieczynne.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "al. Niepodległości 15, Zielona Góra"
   },
@@ -7213,7 +7217,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "W pierwszą niedzielę roku wystawy stałe bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "al. Niepodległości 15, Zielona Góra"
   },
@@ -7262,7 +7266,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Basen otwarty już w drugi dzień świąt.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7316,7 +7320,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Willa fabrykanta z wystawami o mieście, nici i dawnym przemyśle.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7360,7 +7364,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Małe muzeum o dawnym grodzie w Santoku – pomysł na wycieczkę z Gorzowa.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7404,7 +7408,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kryty basen z tanim pakietem dla rodzin.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7463,7 +7467,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Stare wiejskie chaty i wiatraki na świeżym powietrzu, z zagadkami dla dzieci.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7517,7 +7521,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dawny młyn i zagroda przy ul. Leśnej w Bogdańcu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7561,7 +7565,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Godzina pływania w poświąteczny weekend. Dzieci do 5 lat wchodzą za darmo z dorosłym.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7605,7 +7609,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum w zabytkowym spichlerzu przy ul. Fabrycznej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7649,7 +7653,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zabytkowa willa z dawnymi wnętrzami i ogrodem przy ul. Warszawskiej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7693,7 +7697,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryta pływalnia ze zjeżdżalnią, jacuzzi i brodzikiem na os. Kasztelańskim 8B.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -7764,7 +7768,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Bilet i łyżwy bez limitu czasu, więc można jeździć całe popołudnie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7833,7 +7837,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Sezonowe lodowisko przy stadionie miejskim OSiR, czynne codziennie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7902,7 +7906,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejskie lodowisko z wypożyczalnią, otwarte od rana do wieczora.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -7956,7 +7960,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Dmuchany tor na wodzie bez dopłaty – dla dzieci i odważnych rodziców.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -8017,7 +8021,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Najtańszy basen w mieście, sportowy, bez zjeżdżalni.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -8056,7 +8060,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Dmuchany tor na wodzie bez dopłaty – dla dzieci i odważnych rodziców.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -8097,7 +8101,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Basen sportowy i rekreacyjny ze zjeżdżalniami w Centrum Rekreacyjno-Sportowym.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -8138,7 +8142,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryta pływalnia w Miejskim Domu Sportu przy ul. Traugutta 5a.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -8176,7 +8180,7 @@
    "rez": "online na halacentralna.pl",
    "dzieci": false,
    "opis": "Gry w goglach albo wspólny escape room w wirtualnym świecie. Promocja kończy się z rokiem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -8423,7 +8427,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kolędy i pastorałki w wykonaniu solistów, muzyków i dzieci ze szkół muzycznych.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -8457,7 +8461,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Śpiewa dziewczęcy chór katedralny Puellae Orantes, gra kwartet smyczkowy z Krakowa.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -8525,7 +8529,7 @@
    "rez": "bezpłatna wejściówka, tel. 18 548 16 60",
    "dzieci": false,
    "opis": "Kolędy górali z Polski, Słowacji i Rumunii. Wystąpią między innymi Trebunie-Tutki.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -8559,7 +8563,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Bracia Szczepanikowie zaśpiewają polskie kolędy w kościele Najświętszego Serca Pana Jezusa.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -8640,7 +8644,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Hala basenowa przy ul. Dobrego Pasterza 126, czynna także w drugi dzień świąt.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -8681,7 +8685,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Wystawa „Machiny Leonardo da Vinci” w Hangarze Czyżyny, os. 2 Pułku Lotniczego 26a.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -8759,7 +8763,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zmienne wystawy malarstwa i sztuki regionu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -8798,7 +8802,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Chaty, wiatrak i kuźnia Pogórzan u podnóża Beskidu Niskiego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -8852,7 +8856,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Narodowego przy ul. Pijarskiej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -8906,7 +8910,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dom malarza Jana Matejki przy ul. Floriańskiej 41.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -8960,7 +8964,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dom malarza Józefa Mehoffera przy ul. Krupniczej 26.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -9014,7 +9018,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Narodowego przy placu Szczepańskim 9.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -9063,7 +9067,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum Stanisława Wyspiańskiego przy placu Sikorskiego 6.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -9117,7 +9121,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Narodowego przy ul. Kanoniczej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -9171,7 +9175,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Jeden bilet na pałac i pawilon przy ul. Piłsudskiego 12.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -9225,7 +9229,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dom kompozytora Karola Szymanowskiego przy ul. Kasprusie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -9454,7 +9458,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Seans w grocie solnej na Pływalni Miejskiej trwa 45 minut.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -9543,7 +9547,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Stroje i rzeźby ludowe oraz stała wystawa o historii i kulturze Romów.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -9672,7 +9676,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryte lodowisko przy ul. Wyszyńskiego 19. Cena za godzinę jazdy.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -9765,7 +9769,8 @@
    "stala": true,
    "adres": "",
    "bg": true,
-   "dop": ""
+   "dop": "",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "wszyscy",
@@ -9822,7 +9827,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum przy Rynku 20 w centrum Bochni. W czwartki wstęp jest bezpłatny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -9876,7 +9881,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawa czasowa w dawnej zajezdni przy ul. św. Wawrzyńca 15.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -9940,7 +9945,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone lodowisko przy ul. Wojska Polskiego 14. Dzieci do 6 lat jeżdżą za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10099,7 +10104,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawa w dawnej aptece Tadeusza Pankiewicza na placu Bohaterów Getta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10143,7 +10148,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia Podgórza w budynku przy ul. Limanowskiego 51.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10187,7 +10192,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawa o schronach z czasów zimnej wojny w prawdziwym schronie na os. Szkolnym 22.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10231,7 +10236,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Krakowa przy ul. Pomorskiej 2.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10295,7 +10300,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Sezonowe lodowisko „Biały Orlik” przy centrum sportu „Babia Góra”, czynne codziennie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10369,7 +10374,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Ślizgawka w sercu Nowej Huty, przed Nowohuckim Centrum Kultury.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10468,7 +10473,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Nowa kryta hala lodowa przy al. Powstania Warszawskiego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -10509,7 +10514,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Chaty, wiatrak i kuźnia Pogórzan u podnóża Beskidu Niskiego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10548,7 +10553,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy o harcerstwie i o Forcie Jugowice przy ul. Fortecznej 28.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10587,7 +10592,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Bilet rodzinny jest dla 2 dorosłych i 2 dzieci albo 1 dorosłego i 3 dzieci.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -10628,7 +10633,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kryta hala, więc pogoda nie przeszkadza.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -10669,7 +10674,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Bilet rodzinny jest na 100 minut, zwykły na 70 minut.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10708,7 +10713,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska pływalnia czynna od rana do wieczora. Dzieci do 3 lat wchodzą za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10746,7 +10751,8 @@
    "opis": "Nocne kręgle na Gładkiej, Ochocie, Ursynowie i Gocławiu.",
    "zrd": "2026-12-30",
    "stala": true,
-   "adres": ""
+   "adres": "",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "znajomi",
@@ -10785,7 +10791,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Bilard na Bemowie. We wtorek pierwsze dwie godziny gry przy stole są dużo tańsze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Powstańców Śląskich 126A (Bemowo)"
   },
@@ -10856,7 +10862,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Sauna w centrum Warszawy. Wejście po 20:00 tańsze, czas pobytu bez limitu. Niedziela koedukacyjna, inne dni męskie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Ptasia 2 (wejście od ul. Przechodniej)"
   },
@@ -10897,7 +10903,7 @@
    "rez": "online na stronie MK Bowling albo telefonicznie",
    "dzieci": false,
    "opis": "Tor do kręgli na godzinę w poniedziałek wieczorem taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -10986,7 +10992,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Świąteczny jarmark z domkiem Świętego Mikołaja na placu Defilad – czynny do 6 stycznia.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -11020,7 +11026,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Koncerty i powitanie Nowego Roku na placu gen. Sikorskiego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": "plac gen. Sikorskiego, Siedlce"
   },
@@ -11061,7 +11067,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -11107,7 +11113,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Jeden bilet na Pałac na Wyspie, Starą Oranżerię, Pałac Myślewicki i Stajnie Kubickiego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -11181,7 +11187,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone, oświetlone lodowisko przy ICDS. Wstęp wolny, łyżwy można wypożyczyć na miejscu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Staszica 2, Łomianki",
    "bg": true,
@@ -11767,7 +11773,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Pomnik i wystawa o bitwie z 1831 roku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Warszawska 2A, Ostrołęka"
   },
@@ -11806,7 +11812,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kurpiowskie stroje i wystawa ozdób sufitowych.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "plac gen. Józefa Bema 8, Ostrołęka"
   },
@@ -11875,7 +11881,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Spacer wśród rzeźb przy ul. Puławskiej 113a na Mokotowie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Puławska 113a, Warszawa",
    "bg": true,
@@ -11946,7 +11952,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wieczorny spacer wśród kilkumetrowych świecących postaci w dawnych strojach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -12017,7 +12023,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zimowy spacer po królewskim parku. Jest też plac zabaw w południowej części ogrodów.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -12240,7 +12246,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Mała galeria sztuki współczesnej przy ul. Gałczyńskiego 3, obok Nowego Światu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Gałczyńskiego 3, Warszawa"
   },
@@ -12274,7 +12280,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy stałe w muzeum przy Rynku 11.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "Rynek 11, Radom"
   },
@@ -12308,7 +12314,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Jak dwa tysiące lat temu wytapiano żelazo – wystawa z multimediami.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -12357,7 +12363,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "45 minut na krytej pływalni przy ul. Staszica 2.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Staszica 2, Łomianki"
   },
@@ -12421,7 +12427,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejskie lodowisko otwarte prawie przez całe święta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -12662,7 +12668,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Jeden bilet na Pałac na Wyspie, Starą Oranżerię, Pałac Myślewicki i Stajnie Kubickiego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -12716,7 +12722,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Trasa Królewska z Salą Tronową albo Trasa Muzealna z obrazami Matejki.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -12770,7 +12776,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia miasta i słynnego 7. Pułku Ułanów Lubelskich.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -12829,7 +12835,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział muzeum poświęcony Żydom z Mazowsza.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Kwiatka 7, Płock"
   },
@@ -12888,7 +12894,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum o Wiśle i okolicach Wyszogrodu przy rynku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "Rynek 1, Wyszogród"
   },
@@ -12957,7 +12963,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejskie lodowisko sezonowe, czynne codziennie po południu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -13016,7 +13022,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dział etnografii muzeum, czyli wystawy o dawnym życiu na wsi.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Kazimierza Wielkiego 11B, Płock"
   },
@@ -13085,7 +13091,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Pobyt w pomieszczeniu z solankowym powietrzem w Parku Wodnym. Kapcie są w cenie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Jana Pawła II 8, Siedlce"
   },
@@ -13144,7 +13150,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawa o tysiącu lat Płocka przy ul. Tumskiej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Tumska 8, Płock"
   },
@@ -13198,7 +13204,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Do wyboru między innymi obrazy Malczewskiego, przyroda albo zabawki świata.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "Rynek 11, Radom"
   },
@@ -13257,7 +13263,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Mundury, broń i pamiątki z największej bitwy września 1939.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -13306,7 +13312,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy karykatur i rysunków przy ul. Koziej 11.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Kozia 11, Warszawa"
   },
@@ -13375,7 +13381,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Spacer po królewskich ogrodach. Na sam dziedziniec pałacu wchodzi się za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -13434,7 +13440,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dawna wieś osadników olenderskich nad Wisłą.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "Wiączemin Polski 25"
   },
@@ -13493,7 +13499,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy stałe i wystawa familijna, czyli dla rodzin z dziećmi.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Kredytowa 1, Warszawa"
   },
@@ -13552,7 +13558,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Sztuka z lat międzywojennych w kamienicy przy ul. Kolegialnej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Kolegialna 6, Płock"
   },
@@ -13611,7 +13617,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wnętrza mieszkania urządzone w stylu secesji.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Tumska 8, Płock"
   },
@@ -13670,7 +13676,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy sztuki współczesnej w zamku przy ul. Jazdów 2.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Jazdów 2, Warszawa"
   },
@@ -13714,7 +13720,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Sala zabaw z kawiarnią dla rodziców.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -13788,7 +13794,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone lodowisko przy szkole na ul. Malowniczej 31.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -13847,7 +13853,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Duże zadaszone lodowisko przy ul. Rokosowskiej 10.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -13906,7 +13912,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone lodowisko przy ul. V Poprzecznej 22 w Wawrze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -13970,7 +13976,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Blisko 600 m² lodu przed ratuszem, do końca lutego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -14029,7 +14035,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Lodowisko pod chmurką przy ul. Strumykowej 21.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -14103,7 +14109,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone lodowisko przy ul. Gubinowskiej 28/30. Czynne też w Nowy Rok po południu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -14172,7 +14178,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Lodowisko na placu Konesera na Pradze. Siedem sesji dziennie, między nimi krótkie przerwy.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -14231,7 +14237,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Lodowisko w hali, więc pogoda nie przeszkadza. Adres: ul. Łabiszyńska 20.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -14290,7 +14296,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone lodowisko przy ul. Górczewskiej 69/73, bilet na całą ślizgawkę.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -14339,7 +14345,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Jak dwa tysiące lat temu wytapiano żelazo – wystawa z multimediami.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -14378,7 +14384,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejsce do twórczej zabawy w Starej Kordegardzie w parku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -14417,7 +14423,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Godzina na uczelnianym basenie na Ursynowie, taniej dla całej rodziny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -14451,7 +14457,7 @@
    "rez": "telefonicznie w PCK",
    "dzieci": false,
    "opis": "Świąteczny koncert w sali widowiskowej, w niedzielę po świętach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -14485,7 +14491,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zamek śląskich Piastów z książęcymi sarkofagami i dawną bronią.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": "pl. Zamkowy 1, Brzeg"
   },
@@ -14519,7 +14525,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawa i spacer pod sanktuarium w ostatni dzień roku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -14553,7 +14559,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Ostatni dzień roku wypada w czwartek, więc wystawy stałe są bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -14677,7 +14683,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Komedia „Witajcie w Laponii” o świętach w śniegu, codziennie o 16:00.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": "ul. Oleska 45, Opole"
   },
@@ -14751,7 +14757,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryta pływalnia ze zjeżdżalnią i jacuzzi.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -14800,7 +14806,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia powstań śląskich i spacer po Górze Świętej Anny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -14849,7 +14855,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Muzeum w centrum Opola, otwarte między świętami i w pierwszy weekend stycznia. Wystawy stałe i czasowe za 15 zł, ulgowy 10 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": "Mały Rynek 7, Opole"
   },
@@ -14888,7 +14894,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum patrona pszczelarzy: ule, historia miasta i wystawy czasowe.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -14957,7 +14963,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska ślizgawka na Placu Polonii Amerykańskiej, czynna od 28 grudnia do 21 lutego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -14991,7 +14997,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Prawie 30 sal w dawnym pałacu biskupów: malarstwo, rzemiosło i historia regionu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15080,7 +15086,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Jeden bilet na cały pobyt, bez liczenia minut. Czynne także w święta i Nowy Rok.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15124,7 +15130,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Basen sportowy i rekreacyjny z jacuzzi i rwącą rzeką.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Prószkowska 96, Opole"
   },
@@ -15168,7 +15174,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pływalnia z sauną w cenie biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15212,7 +15218,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum patrona pszczelarzy: ule, historia miasta i wystawy czasowe.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15271,7 +15277,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Aż 1800 m² lodu przy ul. Oleskiej 70.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15315,7 +15321,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Stary Arsenał z wystawami o historii Prudnika i okolic.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15359,7 +15365,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Prawie 30 sal w dawnym pałacu biskupów: malarstwo, rzemiosło i historia regionu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15398,7 +15404,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zamek śląskich Piastów z książęcymi sarkofagami i dawną bronią.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "pl. Zamkowy 1, Brzeg"
   },
@@ -15432,7 +15438,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy Muzeum Śląska Opolskiego w osobnym budynku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Ozimska 10, Opole"
   },
@@ -15471,7 +15477,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Śląska Opolskiego w dawnej kamienicy czynszowej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. św. Wojciecha 9, Opole"
   },
@@ -15510,7 +15516,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Mały miejski aquapark. Od 2 stycznia znów otwarty.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15561,7 +15567,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum Narodowe, Muzeum Historii Miasta oraz Muzeum Dzwonów i Fajek na jednym bilecie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15595,7 +15601,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzyka z lat 80., 90. i 2000., didżeje i pokazy laserowe na Rynku Starego Miasta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -15629,7 +15635,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Jan Karpiel-Bułecka z zespołem zagra kolędy spod Tatr i Babiej Góry.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -15704,7 +15710,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Na torze gra do 7 osób. Buty do gry są za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15755,7 +15761,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kręgielnia w Rzeszowie. W poniedziałek i wtorek wieczorem godzina gry jest tańsza, gdy bierzecie dwie godziny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15826,7 +15832,7 @@
    "rez": "bilet online na jumpworld.pl",
    "dzieci": true,
    "opis": "Godzina na trampolinach dla całej rodziny przy ul. Torowej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15865,7 +15871,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Słynna kolekcja lamp naftowych i historia nafty.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15904,7 +15910,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Nowoczesne muzeum o fabrykach i ludziach, którzy zbudowali miasto.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15943,7 +15949,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia dawnego miasteczka Rozwadów w zamku książąt.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -15982,7 +15988,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Jeden z największych skansenów w Polsce: chaty, cerkwie i galicyjski rynek.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16021,7 +16027,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Bohaterowie wieczorynek – Miś Uszatek, Reksio, Bolek i Lolek. We wtorki wstęp bezpłatny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Mickiewicza 13, Rzeszów"
   },
@@ -16105,7 +16111,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Sztuczne lodowisko czynne także w drugi dzień świąt, w sylwestra i w Nowy Rok.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16174,7 +16180,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Półtorej godziny na lodzie za 10 zł – jedna z niższych cen w regionie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16218,7 +16224,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum kultury ludowej przy Rynku 6 w centrum miasta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16282,7 +16288,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia Jasła i Podkarpacia, świąteczne zwyczaje i wystawy czasowe.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16326,7 +16332,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Galeria malarstwa i zbiory w dawnym klasztorze przy ul. 3 Maja.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16395,7 +16401,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Ślizgawka w sercu Bieszczadów, dobra po spacerze w górach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -16456,7 +16462,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Podziemny spacer w centrum Przemyśla. Wejście przy pomniku Jana III Sobieskiego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16525,7 +16531,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Lodowisko przy Podkarpackim Centrum Piłki Nożnej z wypożyczalnią łyżew.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16569,7 +16575,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Nowoczesna pływalnia pod dachem na zimowy weekend.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16628,7 +16634,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Jeden z największych skansenów w Polsce: chaty, cerkwie i galicyjski rynek.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16687,7 +16693,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia dawnego miasteczka Rozwadów w zamku książąt.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16731,7 +16737,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia Rzeszowa w kamienicy przy Rynku 12.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16790,7 +16796,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryte baseny przy ul. Sanockiej 12.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16839,7 +16845,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wybierz jedną wystawę, na przykład słynną kolekcję lamp naftowych.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16878,7 +16884,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Im więcej osób, tym taniej. Można też kupić bilet na 2 godziny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -16919,7 +16925,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska kryta pływalnia, 60 minut od wejścia do wyjścia.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16958,7 +16964,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska kryta pływalnia, 60 minut od wejścia do wyjścia.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -16997,7 +17003,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska kryta pływalnia, 60 minut od wejścia do wyjścia.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -17036,7 +17042,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Muzeum o dawnych bajkach na dobranoc przy ul. Mickiewicza 13.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -17075,7 +17081,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone lodowisko MOSiR – można jeździć bez względu na pogodę.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -17144,7 +17150,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kolędy i pastorałki w wykonaniu uczestników wojewódzkiego konkursu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -17178,7 +17184,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Ślizgawka w ostatni dzień roku bez opłaty za wstęp.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -17212,7 +17218,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejski sylwester z zespołem The Fellows i DJ EsDwa na Rynku Kościuszki. Bez fajerwerków.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -17246,7 +17252,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Magda Niewińska, Jorrgus i DJ Lukas na powitanie Nowego Roku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -17280,7 +17286,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejski sylwester z DJ-ami i wokalistką na Starym Rynku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -17459,7 +17465,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Szopka w drewnianym kościele i szopka ze zwierzętami na terenie skansenu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -17493,7 +17499,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "W niedzielę wystawa o Białymstoku z czasów młodego Zamenhofa i wystawy czasowe bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Warszawska 19, Białystok"
   },
@@ -17532,7 +17538,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Obrazy Alfreda Wierusza-Kowalskiego i historia Suwalszczyzny. W niedzielę bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -17571,7 +17577,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Stare chaty, młyn i maszyny rolnicze wokół pałacu nad Nurcem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -17610,7 +17616,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska ślizgawka przy ul. Mariańskiej, dwa dni bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -17649,7 +17655,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Sezonowe lodowisko na Orliku przy ul. 11 Listopada. Przyjdź z własnymi łyżwami.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -17738,7 +17744,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Ślizgawka w sesjach po 75 minut, także w święta i Nowy Rok.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -17777,7 +17783,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejskie lodowisko otwarte w drugi dzień świąt i w Trzech Króli.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -17938,7 +17944,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Stare chaty, dworek i maszyny rolnicze wokół pałacu nad Nurcem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18024,7 +18030,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Wystawa plenerowa Muzeum Wojska przy ul. Węglowej – czynna także w niedzielę.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Węglowa 3, Białystok"
   },
@@ -18068,7 +18074,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska sala zabaw w Parku Wodnym – zjeżdżalnia i basen z piłkami.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18112,7 +18118,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia Białegostoku w kamienicy przy ul. Warszawskiej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18156,7 +18162,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum w ratuszu na Rynku Kościuszki – malarstwo i zabytki z regionu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18215,7 +18221,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska ślizgawka w Augustowie, czynna także między świętami.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18249,7 +18255,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Baseny i jacuzzi przy ul. Sucharskiego w Augustowie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18293,7 +18299,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska pływalnia ze zjeżdżalnią dla dzieci i saunami w cenie biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18434,7 +18440,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska pływalnia z basenem sportowym i rekreacyjnym.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18503,7 +18509,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Basen sportowy, rekreacyjny ze zjeżdżalnią i sauny w cenie biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18547,7 +18553,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Duża kolekcja ikon obok klasztoru – pomysł na wycieczkę z Białegostoku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18591,7 +18597,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Jedna z najstarszych synagog w Polsce i spacer po małym miasteczku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18630,7 +18636,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryte lodowisko przy Szkole Podstawowej nr 11, ul. Szpitalna 66.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18676,7 +18682,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Cały zamek z przewodnikiem albo nagraniem w cenie. Dla uczniów, studentów i młodych do 26 lat.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18717,7 +18723,7 @@
    "rez": "online na stronie MK Bowling albo telefonicznie",
    "dzieci": false,
    "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18751,7 +18757,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Niedzielny koncert kolęd i świątecznych przebojów w spokojnych, jazzowych wersjach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -18820,7 +18826,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzyka na żywo, nauka tańca, karaoke i zabawa w słuchawkach. Pod dachem, od 16:00.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -18854,7 +18860,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dwie plenerowe zabawy: klubowa przy molo w Brzeźnie i z hitami w Jarze Wilanowskim. Bez fajerwerków.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -18929,7 +18935,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -18990,7 +18996,7 @@
    "rez": "bilety także online: bilety.gak.gda.pl",
    "dzieci": true,
    "opis": "Lodowisko w środku Gdańska. Rodzina 2+2 płaci 75 zł zamiast 100 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "Plac Zebrań Ludowych, Gdańsk"
   },
@@ -19079,7 +19085,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zoo jest otwarte każdego dnia w roku, także w święta i Nowy Rok. Zwykły bilet kosztuje 30 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19118,7 +19124,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Średniowieczna piwnica w środku Gdańska. W inne dni bilet kosztuje 10 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19152,7 +19158,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Brama Człuchowska i Kurza Stopa – muzeum w dawnych murach miasta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19188,7 +19194,8 @@
    "opis": "Kamienica bogatego kupca z salonem i jadalnią sprzed wieków. Zwykle bilet kosztuje 26 zł.",
    "zrd": "2026-12-30",
    "stala": true,
-   "adres": ""
+   "adres": "",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "wszyscy",
@@ -19222,7 +19229,8 @@
    "opis": "Nowe muzeum o obrońcach Poczty Polskiej z września 1939 r. Zwykle bilet kosztuje 15 zł.",
    "zrd": "2026-12-30",
    "stala": true,
-   "adres": ""
+   "adres": "",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "wszyscy",
@@ -19256,7 +19264,8 @@
    "opis": "Jedna z najpiękniejszych sal renesansowych w tej części Europy. Zwykle bilet kosztuje 26 zł.",
    "zrd": "2026-12-30",
    "stala": true,
-   "adres": ""
+   "adres": "",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "wszyscy",
@@ -19288,7 +19297,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum w dawnym klasztorze przy ul. Młynarskiej. W niedzielę wystawy bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19322,7 +19331,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zabytkowa willa z 1904 roku z wnętrzami i historią kurortu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19428,7 +19437,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Drugi zamek pod opieką muzeum z Malborka. Bilet za złotówkę tylko do końca grudnia.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19472,7 +19481,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zamek Książąt Pomorskich i stary młyn. W środę wystawy stałe są za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19541,7 +19550,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Nowe lodowisko na Rynku Miejskim. Godzina jazdy, dzieci i młodzież płacą 9 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -19602,7 +19611,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum o życiu dawnego Gdańska w starym spichlerzu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19658,7 +19667,8 @@
    "opis": "Nowe muzeum o obrońcach Poczty Polskiej z września 1939 r.",
    "zrd": "2026-12-30",
    "stala": true,
-   "adres": ""
+   "adres": "",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "wszyscy",
@@ -19700,7 +19710,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Duże lodowisko między Polsat Plus Areną a Centrum Riviera.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19744,7 +19754,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Ponad 90 stanowisk, przy których dzieci same sprawdzają, jak wygląda życie na różnych kontynentach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19852,7 +19862,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejski basen z cenami za godzinę między świętami. Dzieci do 4 lat wchodzą za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19906,7 +19916,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejski basen z cenami za godzinę między świętami. Dzieci do 4 lat wchodzą za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -19965,7 +19975,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy sztuki przy placu Zdrojowym. Uczniowie i studenci płacą 10 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -20014,7 +20024,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dawna sztuka w klasztorze pofranciszkańskim. Dorosły płaci 25 zł, uczeń i student 1 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -20063,7 +20073,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Średniowieczna piwnica w środku Gdańska. W niedzielę wejdziesz za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -20112,7 +20122,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia Kociewia w muzeum przy ul. Bocznej. Uczniowie płacą 8 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -20161,7 +20171,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Brama Człuchowska i Kurza Stopa – muzeum w dawnych murach miasta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -20200,7 +20210,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Szkolny basen otwarty dla wszystkich, ul. Staffa 10.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -20234,7 +20244,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Prawdziwe łodzie z całego świata, od weneckiej gondoli po azjatycki sampan. W środę 30 grudnia wstęp wolny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -20280,7 +20290,8 @@
    "opis": "Sezonowe lodowisko przy ul. Nanickiej.",
    "zrd": "2026-12-30",
    "stala": true,
-   "adres": ""
+   "adres": "",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "wszyscy",
@@ -20312,7 +20323,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejski basen z ceną za godzinę w weekend. Dzieci do 4 lat wchodzą za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -20348,7 +20359,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejski basen z ceną za godzinę w weekend. Dzieci do 4 lat wchodzą za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -20386,7 +20397,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Bilard w Ruda Śląska Plaza. W środę płacisz za godzinę, a grasz dwie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "CH Ruda Śląska Plaza, ul. 1 Maja 310"
   },
@@ -20427,7 +20438,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kręgle w Ruda Śląska Plaza. We wtorek godzina na torze jest o 40% tańsza.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "CH Ruda Śląska Plaza, ul. 1 Maja 310"
   },
@@ -20468,7 +20479,7 @@
    "rez": "online na stronie MK Bowling albo telefonicznie",
    "dzieci": false,
    "opis": "Tor do kręgli na godzinę w poniedziałek wieczorem taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -20539,7 +20550,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Park trampolin i dmuchańców. Rodzina czterech osób bawi się cały dzień za mniej niż cztery osobne bilety.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Marii Skłodowskiej-Curie 18, Lubliniec"
   },
@@ -20580,7 +20591,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Park trampolin i dmuchańców. Rodzina czterech osób bawi się cały dzień za mniej niż cztery osobne bilety.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Marii Skłodowskiej-Curie 18, Lubliniec"
   },
@@ -20624,7 +20635,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Paweł Seligman gra na organach w miejskich kościołach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -20658,7 +20669,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "DJ, koncert zespołu One Night Band i pokaz sztucznych ogni.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -20692,7 +20703,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Telewizyjny sylwester TVP2 na placu przed Spodkiem – kilkudziesięciu artystów, gwiazda zagraniczna Robbie Williams.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -20783,7 +20794,8 @@
    "opis": "Ślizgawki co godzinę przez cały okres świąteczny. Uczniowie płacą 6 zł.",
    "zrd": "2026-12-30",
    "stala": false,
-   "adres": ""
+   "adres": "",
+   "ukryta": "2026-12-31"
   },
   {
    "dla": "wszyscy",
@@ -20862,7 +20874,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -20903,7 +20915,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -20967,7 +20979,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Makieta kolejowa i galeria sztuki na piętrze dworca.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21006,7 +21018,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Przyroda, dawne życie na wsi i polskie malarstwo w gmachu przy ul. Korfantego 34.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21075,7 +21087,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Ślizgawka na placu Krakowskim, czynna do końca lutego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21119,7 +21131,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Nowe muzeum miejskie o historii uzdrowiska i górniczego miasta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21178,7 +21190,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Darmowa ślizgawka w parku, czynna siedem dni w tygodniu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21246,7 +21258,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Historycznego w Bielsku-Białej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21280,7 +21292,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Historycznego w Bielsku-Białej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21314,7 +21326,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Główny oddział Muzeum Historycznego, ul. Wzgórze 16.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21348,7 +21360,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Galeria sztuki należąca do Muzeum w Gliwicach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21382,7 +21394,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum w Gliwicach o Żydach z Górnego Śląska.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21421,7 +21433,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Darmowy wstęp, łyżwy, kaski i jeździki dla najmłodszych. Myszków, ul. Leśna 1.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21455,7 +21467,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia miasta i dawne śląskie wnętrza: kuchnia, sypialnia i salon.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21504,7 +21516,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Lodowisko przy ul. 11 Listopada, otwarte także w drugi dzień świąt.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21553,7 +21565,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy o historii miasta w zabytkowej kamienicy przy rynku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21662,7 +21674,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Lodowisko przy ul. 11 Listopada, na tafli do 45 osób naraz.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21721,7 +21733,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Spacer wśród starych chałup. W okresie świąt otwarte są wybrane wnętrza.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21770,7 +21782,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy czasowe Muzeum Śląska Cieszyńskiego, wejście od Parku Pokoju.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21814,7 +21826,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawa „Astronomia” w Śląskim Parku Nauki.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21853,7 +21865,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum z kącikami, w których dzieci grają, malują i rozwiązują zagadki.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21897,7 +21909,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia, kultura i przemysł regionu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -21951,7 +21963,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Trzy kwadranse filmu pod kopułą planetarium.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22040,7 +22052,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Plac zabaw dla dzieci przy kręgielni w centrum handlowym Plaza.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22079,7 +22091,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Historycznego w Bielsku-Białej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22118,7 +22130,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Historycznego w Bielsku-Białej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22182,7 +22194,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Godzina na dużym basenie i 10 minut gratis.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22241,7 +22253,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Lodowisko pod chmurką przy ul. Wrocławskiej, obok kąpieliska.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22364,7 +22376,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejski basen w dzielnicy Brynów, czynny codziennie od 6:00.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22423,7 +22435,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejski basen w dzielnicy Burowiec, czynny codziennie od 6:00.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22482,7 +22494,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Basen pływacki i rekreacyjny przy ul. Parkowej 1.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22521,7 +22533,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Basen z ruchomym dnem i dwiema wannami z hydromasażem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22570,7 +22582,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryte lodowisko politechniki przy ul. Akademickiej 29.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -22621,7 +22633,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Największa kryta pływalnia miasta, z basenem 50-metrowym dzielonym na tory.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -22672,7 +22684,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Jeden bilet na godzinę dla całej rodziny, nawet z trójką dzieci.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -22728,7 +22740,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska kryta pływalnia z brodzikiem dla dzieci.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22782,7 +22794,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Basen sportowy, brodzik z atrakcjami i wanny z hydromasażem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22821,7 +22833,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Przyroda, dawne życie na wsi i polskie malarstwo. W niedzielę wstęp jest za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22865,7 +22877,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy stałe o historii miasta w głównym budynku przy ul. Szafranka 9.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22909,7 +22921,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dział Etnologii Miasta, oddział Muzeum Historii Katowic na Nikiszowcu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22943,7 +22955,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Pływalnia Akwarium, promocja w każdą sobotę.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -22977,7 +22989,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum poetki Haliny Poświatowskiej przy ul. Jasnogórskiej 23.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23016,7 +23028,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Częstochowskiego przy alei NMP 47.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23050,7 +23062,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Częstochowskiego przy ul. Katedralnej 8.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23084,7 +23096,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Częstochowskiego przy ul. Łukasińskiego 20.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23123,7 +23135,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Częstochowskiego w parku Staszica.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23162,7 +23174,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Częstochowskiego przy alei NMP 45.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23201,7 +23213,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Lodowisko pod namiotem w centrum, ul. Słowackiego 27B. Dziecko do 7 lat płaci 1 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -23242,7 +23254,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska pływalnia z wieżą do skoków i basenem 25 metrów.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23281,7 +23293,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone lodowisko w centrum, przy ul. Boya-Żeleńskiego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23354,7 +23366,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Historycznego w Bielsku-Białej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23395,7 +23407,7 @@
    "rez": "online na stronie MK Bowling albo telefonicznie",
    "dzieci": false,
    "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23434,7 +23446,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dwa dni otwartych treningów dla dzieci i dorosłych.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -23468,7 +23480,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Turniej dla uczniów oraz par: dziecko z rodzicem, babcią lub dziadkiem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -23557,7 +23569,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejskie lodowisko czynne przez całe święta, także w sylwestra i Nowy Rok.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -23598,7 +23610,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone lodowisko przy stoku, osiem ślizgawek w weekendowy dzień.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23639,7 +23651,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zadaszone lodowisko pod Telegrafem, wejścia co półtorej godziny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23678,7 +23690,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kilka stałych wystaw w oddziale Muzeum Narodowego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23717,7 +23729,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Szkolna klasa pisarza w dawnym gimnazjum. W niedzielę bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23756,7 +23768,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dom pisarza z pamiątkami i park. W niedzielę wystawa stała bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23825,7 +23837,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejskie lodowisko na ul. Południowej – cała rodzina wchodzi bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23884,7 +23896,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Nowoczesne muzeum pamięci o wsiach zniszczonych w czasie wojny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23923,7 +23935,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Spacer między starymi chatami, wiatrakami i dworem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -23962,7 +23974,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Drewniana zagroda chłopska u stóp Łysogór, pokazuje życie dawnej wsi.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24001,7 +24013,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Wolne ślizgawki przez cały drugi dzień świąt i niedzielę.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24045,7 +24057,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zabytkowe wnętrza z XVII i XVIII wieku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24089,7 +24101,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum archeologiczne, zwiedza się w grupach co 30 minut.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24158,7 +24170,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Ślizgawka obok tężni solankowej – łyżwy i zdrowe powietrze w jednym.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24202,7 +24214,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Stół bilardowy na godzinę dla całej ekipy.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24271,7 +24283,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Jeden trening na siłowni, zostajesz tak długo, jak chcesz.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24340,7 +24352,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Na basenie stoi wodny tor przeszkód, w cenie zwykłego biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24409,7 +24421,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kryta pływalnia Rawszczyzna w Ostrowcu Świętokrzyskim.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24453,7 +24465,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Pałacowe wnętrza z XVII i XVIII wieku, plac Zamkowy 1.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24512,7 +24524,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wielki piec hutniczy z XIX wieku i ślady dinozaurów w jednym miejscu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24556,7 +24568,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum o dawnych dziejach Wiślicy. Zwiedza się z przewodnikiem albo audioprzewodnikiem, bez dopłaty.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24590,7 +24602,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum w pałacyku pisarza Henryka Sienkiewicza.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24624,7 +24636,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum w pałacyku pisarza Henryka Sienkiewicza.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24663,7 +24675,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryta pływalnia z jacuzzi przy ul. Oględowskiej 6.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24702,7 +24714,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska pływalnia, 25 metrów.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -24743,7 +24755,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska pływalnia, 25 metrów.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -24784,7 +24796,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska pływalnia, 25 metrów.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -24825,7 +24837,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska pływalnia, 25 metrów.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -24883,7 +24895,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Ekipa do sześciu osób na jednym torze. W dzień, od poniedziałku do czwartku, godzina kosztuje mniej niż wieczorem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -24917,7 +24929,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Powitanie Nowego Roku na parkingu przed Kinoteatrem Pasja.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -24951,7 +24963,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wspólne powitanie Nowego Roku przy tanecznych przebojach. Zagra DJ Jack Grand.",
-   "zrd": "2026-12-28",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -25030,7 +25042,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum przy ul. Sienkiewicza 1. W inne dni bilet kosztuje 18 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -25099,7 +25111,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryte lodowisko MOSiR. Ślizgawka 50 minut za 15 zł, dzieci i młodzież 11 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "Elbląg"
   },
@@ -25323,7 +25335,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Poranne pływanie w weekend. Do 3 stycznia na wodzie jest tor przeszkód.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -25392,7 +25404,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Lodowisko przy ul. Świerkowej, czynne cały tydzień.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -25456,7 +25468,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Galeria sztuki współczesnej w gotyckim kościele na elbląskiej starówce. Rodzina z dziećmi wchodzi za 25 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Kuśnierska 6, Elbląg"
   },
@@ -25525,7 +25537,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejskie lodowisko z wypożyczalnią łyżew. Dzieci płacą mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -25594,7 +25606,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Gwiazdy pod kopułą na Wzgórzu Katedralnym, tam gdzie mieszkał Kopernik.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -25653,7 +25665,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Średniowieczny szpital z wystawą o dawnej medycynie i ziołach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -25697,7 +25709,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Lodowisko przy stadionie miejskim w Ełku. W weekendy i święta 17 zł, ulgowy 14 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "Stadion Miejski, ul. Piłsudskiego 29, Ełk",
    "bg": true,
@@ -25758,7 +25770,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Krzyżacki zamek z wystawami i makietą multimedialną o historii miasta.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -25817,7 +25829,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawa o mieście i ludziach dawnego pogranicza w murach zamku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -25943,7 +25955,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum na olsztyńskiej starówce. W środę 30 grudnia wystawy stałe są za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -25997,7 +26009,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Zwierzęta i przyroda Warmii i Mazur. W środę 30 grudnia wystawy stałe są za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26066,7 +26078,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejska ślizgawka, jedno wejście trwa 45 minut.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -26132,7 +26144,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejskie lodowisko w amfiteatrze przy ul. Kajki.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26181,7 +26193,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum przy ul. Ratuszowej 5. We wtorek 29 grudnia i 5 stycznia wystawy stałe są za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26235,7 +26247,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejski basen w Elblągu. Uczniowie, studenci i seniorzy płacą 9 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26284,7 +26296,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Rycerze i Krzyżacy na ekranach i w makietach – dobre miejsce dla dzieci.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26323,7 +26335,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Podziemia dawnego szpitala, stare księgi i kopia prasy Gutenberga. Nagranie z opowieścią jest w cenie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26372,7 +26384,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum przy ul. Sienkiewicza 1. W niedzielę wystawy stałe są za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26413,7 +26425,7 @@
    "rez": "online na stronie MK Bowling albo telefonicznie",
    "dzieci": false,
    "opis": "Tor do kręgli na godzinę w poniedziałek wieczorem taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26469,7 +26481,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Ślizgawka nad Maltą. Od poniedziałku do piątku do 15:30 bilet jest tańszy niż wieczorem i w weekend.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26510,7 +26522,7 @@
    "rez": "online na stronie MK Bowling albo telefonicznie",
    "dzieci": false,
    "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26566,7 +26578,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wspinaczka bez limitu czasu przy Kinepolis. Płacisz mniej, gdy przyjdziesz przed 15:00.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26600,7 +26612,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Jak z wiekiem zmienia się pamięć i skupienie oraz jak dbać o głowę. Dla każdego, nie tylko seniorów.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -26634,7 +26646,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kolędy śpiewają lokalne chóry i zespoły. Spokojne popołudnie w Trzech Króli.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -26675,7 +26687,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26716,7 +26728,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26757,7 +26769,7 @@
    "rez": "online na crazycarts.pl",
    "dzieci": true,
    "opis": "Gokarty elektryczne do driftu w centrum handlowym. We wtorek 10 minut jazdy kosztuje mniej.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26816,7 +26828,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Ślizgawka za Galerią nad Jeziorem, czynna także w święta. Sesje zaczynają się o pełnej godzinie.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26914,7 +26926,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "85 prac 36 twórców, między innymi obrazy i rysunki. Można wejść po drodze do kina Oskard.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -26973,7 +26985,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Dom rodzinny Stanisława Staszica i galeria ze sztuką i fotografią.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27032,7 +27044,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pięć miejskich basenów w jednej niskiej cenie. Dobry sposób na ruch po świętach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27236,7 +27248,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Pływanie na dużych basenach nad Maltą, także w Nowy Rok po południu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27325,7 +27337,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Zoo jest otwarte codziennie, także w święta i w Nowy Rok. Zimą bilety są tańsze niż latem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27434,7 +27446,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Wielkopolskiego Muzeum Niepodległości o żołnierzach Armii Poznań.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27483,7 +27495,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Historia Leszna w nowej siedzibie muzeum. Tani bilet dla całej rodziny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27532,7 +27544,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum o Powstaniu Wielkopolskim z lat 1918–1919.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27581,7 +27593,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Wielkopolskiego Muzeum Niepodległości o dawnej broni i wyposażeniu wojska.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27625,7 +27637,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Pradzieje Wielkopolski i archeologia Sudanu w Pałacu Górków.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27679,7 +27691,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Galeria Malarstwa i Rzeźby w centrum miasta, czynna także w Trzech Króli.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27748,7 +27760,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Jeden bilet na basen, saunę i jacuzzi. Dobry relaks po świętach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27817,7 +27829,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Kryty basen przy ul. Koszarowej. W weekend cena jest taka sama jak w tygodniu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27861,7 +27873,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejskie muzeum przy ul. Wolności 2a. Dorosły płaci 6 zł.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27895,7 +27907,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "24 fotografie Tatr we mgle i chmurach, autor Tadeusz Topolski.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -27954,7 +27966,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Ślizgawka wśród kamienic, ostatnie dni – działa do 6 stycznia.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -28008,7 +28020,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Miejska ślizgawka za Galerią nad Jeziorem, czynna także w Nowy Rok po południu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -28047,7 +28059,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Kryta pływalnia miejska. W tygodniu bilet jest o złotówkę tańszy.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -28088,7 +28100,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Bilet na całe 2 godziny jazdy. Dzieci do 5 lat wchodzą za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -28129,7 +28141,7 @@
    "rez": "online na stronie MK Bowling albo telefonicznie",
    "dzieci": false,
    "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -28170,7 +28182,7 @@
    "rez": "online na stronie MK Bowling albo telefonicznie",
    "dzieci": false,
    "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -28211,7 +28223,7 @@
    "rez": "online na stronie MK Bowling albo telefonicznie",
    "dzieci": false,
    "opis": "Tor do kręgli na godzinę w poniedziałek taniej niż zwykle. Ekipa do sześciu osób na jednym torze.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -28245,7 +28257,7 @@
    "rez": "formularz na stronie wydarzenia",
    "dzieci": false,
    "opis": "Przebierańcy z Turoniem, Gwiazdą i Kozą idą przez miasto z kolędami i życzeniami.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -28279,7 +28291,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzyka na żywo, DJ i wspólne odliczanie pod gołym niebem.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -28313,7 +28325,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Plenerowa zabawa sylwestrowa z muzyką na scenie i wspólnym odliczaniem do północy.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -28347,7 +28359,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Miejski Chór Logos i dziecięcy chór Małe Trillo na początek roku.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -28401,7 +28413,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Rano bajki dla dzieci, wieczorem „Diuna: część trzecia”.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": false,
    "adres": ""
   },
@@ -28584,7 +28596,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum o dziejach miasta przy ul. Księcia Mściwoja II. W obie świąteczne soboty bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Księcia Mściwoja II 8, Szczecin"
   },
@@ -28623,7 +28635,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Narodowego przy placu Solidarności. W obie świąteczne soboty bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "pl. Solidarności 1, Szczecin"
   },
@@ -28662,7 +28674,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział Muzeum Narodowego przy ul. Staromłyńskiej 27. W obie świąteczne soboty bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Staromłyńska 27, Szczecin"
   },
@@ -28701,7 +28713,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Główny gmach Muzeum Narodowego nad Odrą. W obie świąteczne soboty bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "ul. Wały Chrobrego 3, Szczecin"
   },
@@ -28740,7 +28752,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawa o dawnych kolejkach wąskotorowych. W niedzielę wejście bez biletu.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -28779,7 +28791,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawy stałe przy ul. Młyńskiej bez biletu, zaraz po świętach.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -28843,7 +28855,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Darmowy spacer po tarasach Zamku Książąt Pomorskich.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -28932,7 +28944,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Duże lodowisko czynne przez całą przerwę świąteczną, także w sylwestra i Nowy Rok.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -28976,7 +28988,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Basen po remoncie, czynny w drugi dzień świąt, w sylwestra i Nowy Rok.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -29055,7 +29067,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Czynne także w drugi dzień świąt, w sylwestra i Nowy Rok.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -29099,7 +29111,7 @@
    "rez": "",
    "dzieci": true,
    "opis": "Dzieje miasta i regionu od średniowiecza – malarstwo, srebra, broń i pamiątki garnizonowe.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": "",
    "bg": true,
@@ -29346,7 +29358,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Sam taras widokowy, bez zwiedzania wystawy.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -29405,7 +29417,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Wystawa o dawnych kolejkach wąskotorowych Pomorza Zachodniego.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -29459,7 +29471,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Gmach główny muzeum archeologii i historii przy Rynku Staromiejskim.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -29503,7 +29515,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Muzeum miasta przy ul. Młyńskiej. W niedziele wystawy stałe są za darmo.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   },
@@ -29557,7 +29569,7 @@
    "rez": "",
    "dzieci": false,
    "opis": "Oddział muzeum w Stargardzie. Audioprzewodnik dla dzieci i dorosłych jest bezpłatny.",
-   "zrd": "2026-12-30",
+   "zrd": "2026-12-31",
    "stala": true,
    "adres": ""
   }
@@ -29595,7 +29607,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Morsowanie z Lodołamaczami nad Zalewem Świdnickim – za darmo",
@@ -29639,7 +29651,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Nowej Soli – bilet 10 zł",
@@ -29650,7 +29662,7 @@
     "pod": "za osobę · rodzina 2+2: 34 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Grodu Santok – 14 zł, rodzina 44 zł",
@@ -29661,7 +29673,7 @@
     "pod": "za osobę · rodzina 2+2: 44 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Zagroda Młyńska w Bogdańcu – 18 zł, rodzina 60 zł",
@@ -29672,7 +29684,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Spichlerz w Gorzowie – 18 zł, rodzina 60 zł",
@@ -29683,7 +29695,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Willa i ogród Muzeum Lubuskiego w Gorzowie – 18 zł",
@@ -29694,7 +29706,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Świebodzinie – wstęp 20 zł, ulgowy 17 zł",
@@ -29705,7 +29717,7 @@
     "pod": "za osobę · rodzina 2+2: 74 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Żary: lodowisko codziennie – 20 zł",
@@ -29716,7 +29728,7 @@
     "pod": "za osobę",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Kostrzyn: basen z torem przeszkód – 16 zł w tygodniu",
@@ -29727,7 +29739,7 @@
     "pod": "za osobę · rodzina 2+2: 54 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Basen przy Wyspiańskiego w Zielonej Górze – 6 zł",
@@ -29738,7 +29750,7 @@
     "pod": "za osobę · rodzina 2+2: 22 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Basen CRS w Zielonej Górze – weekend 19 zł za godzinę",
@@ -29749,7 +29761,7 @@
     "pod": "za osobę",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "mazowieckie": [
@@ -29795,7 +29807,7 @@
     "pod": "wstęp wolny",
     "kat": "lodowisko",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Mauzoleum bitwy pod Ostrołęką – w niedzielę za darmo",
@@ -29806,7 +29818,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Kurpiowskie w Ostrołęce – w niedzielę za darmo",
@@ -29817,7 +29829,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Park Rzeźby w Królikarni – za darmo",
@@ -29828,7 +29840,7 @@
     "pod": "wstęp wolny",
     "kat": "zoo",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Spacer po ogrodach Łazienek Królewskich – za darmo",
@@ -29839,7 +29851,7 @@
     "pod": "wstęp wolny",
     "kat": "zoo",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Miejsce Projektów Zachęty – wystawy za darmo",
@@ -29850,7 +29862,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pruszków: muzeum hutnictwa w niedzielę za darmo",
@@ -29861,7 +29873,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Basen w Łomiankach – 14 zł, rodzina 47 zł",
@@ -29872,7 +29884,7 @@
     "pod": "za osobę · rodzina 2+2: 47 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Łazienki Królewskie – od 8 do 26 lat za 1 zł",
@@ -29883,7 +29895,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Zamek Królewski w Warszawie – od 8 do 26 lat za 1 zł",
@@ -29894,7 +29906,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Mińsku Mazowieckim – bilet 10 zł",
@@ -29905,7 +29917,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Żydów Mazowieckich w Płocku – 10 zł, rodzina 20 zł",
@@ -29916,7 +29928,7 @@
     "pod": "za osobę · rodzina 2+2: 20 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Wyszogrodzie – 10 zł, rodzina 20 zł",
@@ -29927,7 +29939,7 @@
     "pod": "za osobę · rodzina 2+2: 20 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko sezonowe w Ząbkach – 10 zł, dzieci 5 zł",
@@ -29938,7 +29950,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Spichlerz w Płocku – 12 zł, rodzina 24 zł",
@@ -29949,7 +29961,7 @@
     "pod": "za osobę · rodzina 2+2: 24 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Tężnia solankowa w Siedlcach – 14 zł, rodzina 48 zł",
@@ -29960,7 +29972,7 @@
     "pod": "za osobę · rodzina 2+2: 48 zł",
     "kat": "spa",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "X wieków Płocka: wystawa o historii miasta – 15 zł, rodzina 30 zł",
@@ -29971,7 +29983,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Radomiu – jedna wystawa za 15 zł",
@@ -29982,7 +29994,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Sochaczew: muzeum bitwy nad Bzurą – 15 zł",
@@ -29993,7 +30005,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Karykatury – 15 zł, rodzina 35 zł",
@@ -30004,7 +30016,7 @@
     "pod": "za osobę · rodzina 2+2: 35 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Skansen w Wiączeminie Polskim – 15 zł, rodzina 30 zł",
@@ -30015,7 +30027,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Etnograficzne w Warszawie – 16 zł, rodzina 42 zł",
@@ -30026,7 +30038,7 @@
     "pod": "za osobę · rodzina 2+2: 42 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Wystawa art déco w Płocku – 20 zł, rodzina 40 zł",
@@ -30037,7 +30049,7 @@
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Mazowieckie w Płocku: secesja – 20 zł, rodzina 40 zł",
@@ -30048,7 +30060,7 @@
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Zamek Ujazdowski – rodzina 45 zł na wystawy",
@@ -30059,7 +30071,7 @@
     "pod": "rodzina 2+2",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lilandia w Garwolinie: godzina zabawy dwojga dzieci za 56 zł",
@@ -30070,7 +30082,7 @@
     "pod": "rodzina 2+2",
     "kat": "rozrywka",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko na Ochocie – 11 zł, ulgowy 7 zł",
@@ -30081,7 +30093,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "opolskie": [
@@ -30116,7 +30128,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Powiatowe w Nysie: w środę za darmo",
@@ -30127,7 +30139,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Basen Wodna Nuta w Opolu – 16 zł od osoby dla rodziny",
@@ -30138,7 +30150,7 @@
     "pod": "za osobę",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Kluczborku – bilet 10 zł",
@@ -30149,7 +30161,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Toyota Park w Opolu – 14 zł, ulgowy 10 zł",
@@ -30160,7 +30172,7 @@
     "pod": "za osobę · rodzina 2+2: 48 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Ziemi Prudnickiej – Arsenał za 15 zł",
@@ -30171,7 +30183,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Powiatowe w Nysie – bilet 20 zł",
@@ -30182,7 +30194,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Kamienica Czynszowa w Opolu – 10 zł, rodzina 32 zł",
@@ -30193,7 +30205,7 @@
     "pod": "za osobę · rodzina 2+2: 32 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "podkarpackie": [
@@ -30228,7 +30240,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Stalowa Wola: Muzeum COP w niedzielę za darmo",
@@ -30239,7 +30251,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Stalowa Wola: Zamek Lubomirskich w niedzielę za darmo",
@@ -30250,7 +30262,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Skansen w Sanoku: w poniedziałek za darmo",
@@ -30261,7 +30273,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Dobranocek w Rzeszowie – we wtorek wstęp za darmo",
@@ -30272,7 +30284,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Jarosław: lodowisko za 10 zł",
@@ -30283,7 +30295,7 @@
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Etnograficzne w Rzeszowie – 12 zł, rodzina 42 zł",
@@ -30294,7 +30306,7 @@
     "pod": "za osobę · rodzina 2+2: 42 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Okręgowe w Rzeszowie – 15 zł",
@@ -30305,7 +30317,7 @@
     "pod": "za osobę · rodzina 2+2: 54 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Ustrzyki Dolne: lodowisko w Bieszczadach – 15 zł",
@@ -30316,7 +30328,7 @@
     "pod": "za osobę · rodzina 2+2: 54 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Podziemia Przemyśla – krótsza trasa 16 zł, rodzina 48 zł",
@@ -30327,7 +30339,7 @@
     "pod": "za osobę · rodzina 2+2: 48 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Stalowa Wola: lodowisko miejskie – 17 zł",
@@ -30338,7 +30350,7 @@
     "pod": "za osobę · rodzina 2+2: 58 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Sanok: basen w weekend – 19 zł",
@@ -30349,7 +30361,7 @@
     "pod": "za osobę",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Skansen w Sanoku zimą – każdy bilet 20 zł",
@@ -30360,7 +30372,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Stalowa Wola: Zamek Lubomirskich – rodzina 18 zł",
@@ -30371,7 +30383,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Historii Miasta Rzeszowa – bilet 10 zł",
@@ -30382,7 +30394,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Basen Wodny Świat w Przemyślu – 18 zł za godzinę",
@@ -30393,7 +30405,7 @@
     "pod": "za osobę",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Krośnie: jedna wystawa za 10 zł",
@@ -30404,7 +30416,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Jaśle – godzina 14 zł, rodzina 40 zł",
@@ -30415,7 +30427,7 @@
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia Delfin w Rzeszowie – 16 zł za godzinę, ulgowy 14 zł",
@@ -30426,7 +30438,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia Muszelka w Rzeszowie – 16 zł za godzinę, ulgowy 14 zł",
@@ -30437,7 +30449,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia ROSiR w Rzeszowie – 16 zł za godzinę, ulgowy 14 zł",
@@ -30448,7 +30460,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Kryte lodowisko w Krośnie – 18 zł do 13:00 w weekend",
@@ -30459,7 +30471,7 @@
     "pod": "za osobę",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "podlaskie": [
@@ -30494,7 +30506,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Suwałkach – w niedzielę za darmo",
@@ -30505,7 +30517,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Ciechanowiec: skansen w poniedziałek za darmo",
@@ -30516,7 +30528,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Grajewie – wstęp wolny",
@@ -30527,7 +30539,7 @@
     "pod": "wstęp wolny",
     "kat": "lodowisko",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Ciechanowiec: spacer po skansenie – rodzina 48 zł",
@@ -30538,7 +30550,7 @@
     "pod": "za osobę · rodzina 2+2: 48 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Park Militarny Muzeum Wojska w Białymstoku – bilet 7 zł",
@@ -30549,7 +30561,7 @@
     "pod": "za osobę · rodzina 2+2: 28 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "MOSiREK w Łomży – godzina zabawy za 10,50 zł",
@@ -30560,7 +30572,7 @@
     "pod": "za osobę",
     "kat": "rozrywka",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Historyczne w Białymstoku – rodzina 28 zł",
@@ -30571,7 +30583,7 @@
     "pod": "za osobę · rodzina 2+2: 28 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Ratusz w Białymstoku – 14 zł, rodzina 28 zł",
@@ -30582,7 +30594,7 @@
     "pod": "za osobę · rodzina 2+2: 28 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia Wodne Tarasy w Siemiatyczach – 17 zł do 15:00",
@@ -30593,7 +30605,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Ikon w Supraślu – 20 zł, rodzina 38 zł",
@@ -30604,7 +30616,7 @@
     "pod": "za osobę · rodzina 2+2: 38 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Synagoga w Tykocinie – 20 zł, rodzina 40 zł",
@@ -30615,7 +30627,7 @@
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Suwałkach – 10 zł za 45 minut",
@@ -30626,7 +30638,7 @@
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "pomorskie": [
@@ -30672,7 +30684,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Chojnicach: w środę za darmo",
@@ -30683,7 +30695,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Lęborku – w niedzielę za darmo",
@@ -30694,7 +30706,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Sopotu – w niedzielę za darmo",
@@ -30705,7 +30717,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Zamek w Słupsku – jedna wystawa za 12 zł",
@@ -30716,7 +30728,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko na rynku w Starogardzie Gdańskim – 12 zł",
@@ -30727,7 +30739,7 @@
     "pod": "za osobę · rodzina 2+2: 42 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Spichlerz Błękitny Baranek w Gdańsku – 14 zł, rodzina 37 zł",
@@ -30738,18 +30750,7 @@
     "pod": "za osobę · rodzina 2+2: 37 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
-   },
-   {
-    "t": "Muzeum Poczty Polskiej w Gdańsku – 15 zł, rodzina 38 zł",
-    "miasto": "Gdańsk",
-    "org": "Muzeum Gdańska",
-    "url": "https://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/",
-    "kw": 15,
-    "pod": "za osobę · rodzina 2+2: 38 zł",
-    "kat": "muzeum",
-    "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Gdyńskie lodowisko – 16 zł, uczniowie 10 zł",
@@ -30760,7 +30761,7 @@
     "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Wystawa „Dookoła świata” w Hevelianum – 20 zł",
@@ -30771,7 +30772,7 @@
     "pod": "za osobę · rodzina 2+2: 70 zł",
     "kat": "zoo",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Wystawa „Z Energią!” w Hevelianum – bilet 20 zł",
@@ -30793,7 +30794,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Narodowe w Gdańsku – uczniowie i studenci za 1 zł",
@@ -30804,7 +30805,7 @@
     "pod": "rodzina 2+2",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Piwnica Romańska w Gdańsku – 10 zł, rodzina 26 zł",
@@ -30815,7 +30816,7 @@
     "pod": "za osobę · rodzina 2+2: 26 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Starogardzie Gdańskim – 12 zł, rodzina 40 zł",
@@ -30826,7 +30827,7 @@
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Chojnicach – rodzina 30 zł",
@@ -30837,7 +30838,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Basen Karwiny w Gdyni – 18 zł, ulgowy 12 zł",
@@ -30848,18 +30849,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
-   },
-   {
-    "t": "Lodowisko w Wejherowie – 20 zł, z Kartą Mieszkańca 10 zł",
-    "miasto": "Wejherowo",
-    "org": "Zespół Rekreacyjno-Sportowy w Wejherowie",
-    "url": "https://zrs-wejherowo.pl/lodowisko",
-    "kw": 20,
-    "pod": "za osobę",
-    "kat": "lodowisko",
-    "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia Chełm w Gdańsku – godzina 20 zł, rodzina 52 zł",
@@ -30870,7 +30860,7 @@
     "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia Stogi w Gdańsku – godzina 20 zł, rodzina 52 zł",
@@ -30881,7 +30871,7 @@
     "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "slaskie": [
@@ -30905,7 +30895,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Jastrzębiu-Zdroju – w weekend za darmo",
@@ -30916,7 +30906,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Parku Słupna w Mysłowicach – wstęp wolny",
@@ -30927,7 +30917,7 @@
     "pod": "wstęp wolny",
     "kat": "lodowisko",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Fałatówka w Bielsku-Białej – w sobotę za darmo",
@@ -30938,7 +30928,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Stara Fabryka w Bielsku-Białej – w sobotę za darmo",
@@ -30949,7 +30939,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Zamek Sułkowskich w Bielsku-Białej – w sobotę za darmo",
@@ -30960,7 +30950,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Czytelnia Sztuki w Gliwicach – w sobotę za darmo",
@@ -30971,7 +30961,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Dom Pamięci w Gliwicach – w sobotę za darmo",
@@ -30982,7 +30972,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Myszkowie – wstęp i łyżwy za darmo",
@@ -30993,7 +30983,7 @@
     "pod": "wstęp wolny",
     "kat": "lodowisko",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Tarnowskich Górach – 15 zł, rodzina 20 zł",
@@ -31004,7 +30994,7 @@
     "pod": "za osobę · rodzina 2+2: 20 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Sosnowcu – do 15:00 za 7 zł",
@@ -31015,7 +31005,7 @@
     "pod": "za osobę",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Cieszynie – galeria wystaw czasowych za 10 zł",
@@ -31026,7 +31016,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Planetarium w Chorzowie – wystawa o kosmosie za 12 zł",
@@ -31037,7 +31027,7 @@
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Żorach – w niedzielę 12 zł, rodzina 30 zł",
@@ -31048,7 +31038,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Sztygarka w Dąbrowie Górniczej – 15 zł",
@@ -31059,7 +31049,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Planetarium w Chorzowie – seans dla rodziny za 50 zł",
@@ -31070,7 +31060,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pink Bowling Ruda Śląska – godzina na placu zabaw za 20 zł",
@@ -31081,7 +31071,7 @@
     "pod": "za osobę",
     "kat": "rozrywka",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Fałatówka w Bielsku-Białej – w niedzielę rodzina 45 zł",
@@ -31092,7 +31082,7 @@
     "pod": "rodzina 2+2",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Stara Fabryka w Bielsku-Białej – w niedzielę rodzina 50 zł",
@@ -31103,7 +31093,7 @@
     "pod": "rodzina 2+2",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia Akwarium w Rybniku – 11 zł",
@@ -31114,7 +31104,7 @@
     "pod": "za osobę",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Parku Miejskim w Bytomiu – 8 zł",
@@ -31125,7 +31115,7 @@
     "pod": "za osobę · rodzina 2+2: 32 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Wodzisławiu Śląskim – 10 zł, ulgowy 7 zł",
@@ -31147,7 +31137,7 @@
     "pod": "za osobę · rodzina 2+2: 48 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko Tafla w Gliwicach – rodzina 2+2 za 50 zł",
@@ -31158,7 +31148,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia Olimpijczyk w Gliwicach – rodzina 48 zł",
@@ -31169,7 +31159,7 @@
     "pod": "rodzina 2+2",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnie Delfin i Mewa w Gliwicach – rodzina 48 zł",
@@ -31180,7 +31170,7 @@
     "pod": "rodzina 2+2",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Górnośląskie w Bytomiu – 10 zł, rodzina 20 zł",
@@ -31191,7 +31181,7 @@
     "pod": "za osobę · rodzina 2+2: 20 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Historii Katowic – 15 zł, rodzina 25 zł",
@@ -31202,7 +31192,7 @@
     "pod": "za osobę · rodzina 2+2: 25 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum na Nikiszowcu w Katowicach – 15 zł",
@@ -31213,7 +31203,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "wielkopolskie": [
@@ -31248,7 +31238,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Staszica w Pile – za darmo",
@@ -31259,7 +31249,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Armii Poznań – bilet 10 zł",
@@ -31270,7 +31260,7 @@
     "pod": "za osobę · rodzina 2+2: 32 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Lesznie – 12 zł, rodzina 28 zł",
@@ -31281,7 +31271,7 @@
     "pod": "za osobę · rodzina 2+2: 28 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Powstania Wielkopolskiego – bilet 15 zł",
@@ -31292,7 +31282,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Uzbrojenia w Poznaniu – bilet 15 zł",
@@ -31303,7 +31293,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Archeologiczne w Poznaniu – rodzina 50 zł",
@@ -31314,7 +31304,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Narodowe w Poznaniu – 20 zł, młodzi 1 zł",
@@ -31325,7 +31315,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia we Wrześni – 20 zł za godzinę",
@@ -31336,7 +31326,7 @@
     "pod": "za osobę",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Miasta Ostrowa – 6 zł, rodzina 20 zł",
@@ -31347,7 +31337,7 @@
     "pod": "za osobę · rodzina 2+2: 20 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Konin: zdjęcia gór w Wieży Ciśnień za 10 zł",
@@ -31358,7 +31348,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia przy ul. Jolenty w Gnieźnie – 20 zł, ulgowy 18 zł",
@@ -31369,7 +31359,7 @@
     "pod": "za osobę",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko Wodnik w Krotoszynie – 20 zł za 2 godziny",
@@ -31380,7 +31370,7 @@
     "pod": "za osobę",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "zachodniopomorskie": [
@@ -31404,7 +31394,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Tarasy zamku w Szczecinie – spacer za darmo",
@@ -31415,7 +31405,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Regionalne w Szczecinku – bilet 10 zł, ulgowy 5 zł",
@@ -31426,7 +31416,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Taras widokowy Morskiego Centrum Nauki w Szczecinie – 10 zł",
@@ -31437,7 +31427,7 @@
     "pod": "za osobę",
     "kat": "zoo",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum kolejek w Gryficach – 12 zł, rodzina 24 zł",
@@ -31448,7 +31438,7 @@
     "pod": "za osobę · rodzina 2+2: 24 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "dolnoslaskie": [
@@ -31461,7 +31451,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Teatru we Wrocławiu – wystawy stałe za darmo",
@@ -31472,7 +31462,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pałac Królewski we Wrocławiu – wystawy stałe za darmo",
@@ -31483,7 +31473,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Stary Ratusz we Wrocławiu – wystawy stałe za darmo",
@@ -31494,7 +31484,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Kłodzko: muzeum w sobotę za darmo",
@@ -31505,7 +31495,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Etnograficzne we Wrocławiu – w sobotę za darmo",
@@ -31516,7 +31506,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Narodowe we Wrocławiu – w sobotę za darmo",
@@ -31527,7 +31517,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w zamku w Głogowie – 15 zł, rodzina 35 zł",
@@ -31538,7 +31528,7 @@
     "pod": "za osobę · rodzina 2+2: 35 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko Termy Cieplickie przy Kilińskiego",
@@ -31549,7 +31539,7 @@
     "pod": "za osobę",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Bolesławiec: Muzeum Ceramiki – bilet 20 zł",
@@ -31560,7 +31550,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Karkonoskie w Jeleniej Górze – 20 zł",
@@ -31571,7 +31561,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Kłodzko: podziemna trasa – rodzina 49 zł",
@@ -31582,7 +31572,7 @@
     "pod": "rodzina 2+2",
     "kat": "rozrywka",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Basen Ustronie w Lubinie – 16 zł, ulgowy 13 zł",
@@ -31593,7 +31583,7 @@
     "pod": "za osobę · rodzina 2+2: 48 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "kujawsko-pomorskie": [
@@ -31606,7 +31596,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Nakle: w niedzielę za darmo",
@@ -31617,7 +31607,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Noakowskiego w Nieszawie – 10 zł",
@@ -31628,7 +31618,7 @@
     "pod": "za osobę · rodzina 2+2: 34 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Dom Kasprowicza w Inowrocławiu – 4 zł, rodzina 6 zł",
@@ -31639,7 +31629,7 @@
     "pod": "za osobę · rodzina 2+2: 6 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Inowrocławiu – wystawy stałe za 10 zł",
@@ -31650,7 +31640,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Handlu Wiślanego w Grudziądzu – 12 zł",
@@ -31661,7 +31651,7 @@
     "pod": "za osobę · rodzina 2+2: 48 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Grudziądzu – jeden budynek za 12 zł",
@@ -31672,7 +31662,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w żnińskim Magistracie – bilet 12 zł",
@@ -31683,7 +31673,7 @@
     "pod": "za osobę · rodzina 2+2: 44 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Bydgoszczy – bilet 17 zł, rodzina 50 zł",
@@ -31694,7 +31684,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Wenecja: muzeum kolejki i ruiny zamku – 20 zł",
@@ -31705,7 +31695,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Rypinie – bilet 10 zł",
@@ -31716,7 +31706,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "lodzkie": [
@@ -31729,7 +31719,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Zgierzu: w niedzielę za darmo",
@@ -31740,7 +31730,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Zamek w Oporowie: w poniedziałek za darmo",
@@ -31751,7 +31741,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Tomaszów Mazowiecki: muzeum we wtorek za darmo",
@@ -31762,7 +31752,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Zduńska Wola: muzeum we wtorek za darmo",
@@ -31773,7 +31763,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Zamek w Łęczycy: w środę za darmo",
@@ -31784,7 +31774,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Palmiarnia w Łodzi – 16 zł, rodzina 40 zł",
@@ -31795,7 +31785,7 @@
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "zoo",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Łowicz: spacer po małym skansenie za 8 zł",
@@ -31806,7 +31796,7 @@
     "pod": "za osobę",
     "kat": "zoo",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Sala zabaw Figloraj w Ksawerowie – 10 zł za godzinę",
@@ -31817,7 +31807,7 @@
     "pod": "za osobę",
     "kat": "rozrywka",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum na Radogoszczu w Łodzi – bilet za 12 zł",
@@ -31828,7 +31818,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Tomaszów Mazowiecki: muzeum w pałacu – 12 zł",
@@ -31839,7 +31829,7 @@
     "pod": "za osobę · rodzina 2+2: 38 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Włókiennictwa w Łodzi – wystawa czasowa za 15 zł",
@@ -31850,7 +31840,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Kryte lodowisko w Piotrkowie – 16 zł, rodzina 52 zł",
@@ -31861,7 +31851,7 @@
     "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Łowicz: pływalnia w weekend 13–15 za 18 zł",
@@ -31872,7 +31862,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Basen Aquara w Radomsku – 20 zł, rodzina 60 zł",
@@ -31883,7 +31873,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Basen w Bełchatowie – 19 zł za 45 minut",
@@ -31894,7 +31884,7 @@
     "pod": "za osobę",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Zgierzu – rodzina 36 zł",
@@ -31905,7 +31895,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Zduńska Wola: muzeum – 15 zł, dzieci 4 zł",
@@ -31916,7 +31906,7 @@
     "pod": "za osobę · rodzina 2+2: 38 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Sportu w Łodzi – bilet za 8 zł",
@@ -31927,7 +31917,7 @@
     "pod": "za osobę · rodzina 2+2: 26 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Basen OSiR w Łowiczu – w weekend o 13:00 18 zł",
@@ -31938,7 +31928,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "lubelskie": [
@@ -31951,7 +31941,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lublin: wystawa „Anioły są wśród nas” za darmo",
@@ -31962,7 +31952,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lublin: zdjęcia i stroje ludowe na wystawie za darmo",
@@ -31973,7 +31963,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lublin: ponad sto dzieł na wystawie w CSK za darmo",
@@ -31984,7 +31974,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Łukowie: w niedzielę za darmo",
@@ -31995,18 +31985,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
-   },
-   {
-    "t": "Pałac Czartoryskich w Puławach: w poniedziałek za darmo",
-    "miasto": "Puławy",
-    "org": "Muzeum Czartoryskich w Puławach",
-    "url": "https://muzeumczartoryskich.pulawy.pl/cennik/",
-    "kw": 0,
-    "pod": "wstęp wolny",
-    "kat": "muzeum",
-    "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Biłgoraju: we wtorek za darmo",
@@ -32017,7 +31996,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Romanów: dwór Kraszewskiego we wtorek za darmo",
@@ -32028,7 +32007,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Kazimierz Dolny: muzeum w środę za darmo",
@@ -32039,7 +32018,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Biłgoraju – bilet 10 zł",
@@ -32050,7 +32029,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Romanów: dwór Kraszewskiego – bilet 13 zł",
@@ -32061,7 +32040,7 @@
     "pod": "za osobę · rodzina 2+2: 46 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Kazimierz Dolny: Kamienica Celejowska – 17 zł",
@@ -32072,7 +32051,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Kryte lodowisko w Opolu Lubelskim – 17 zł za sesję",
@@ -32083,7 +32062,7 @@
     "pod": "za osobę · rodzina 2+2: 64 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Tomaszów Lubelski: kryta pływalnia – 20 zł",
@@ -32094,7 +32073,7 @@
     "pod": "za osobę",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Łukowie – bilet 10 zł",
@@ -32105,7 +32084,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Zamość: muzeum fortyfikacji – bilet 14 zł",
@@ -32116,7 +32095,7 @@
     "pod": "za osobę · rodzina 2+2: 46 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Chełmie – 17 zł, ulgowy 13 zł",
@@ -32127,7 +32106,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko na Placu Litewskim w Lublinie – 5 zł",
@@ -32138,7 +32117,7 @@
     "pod": "za osobę · rodzina 2+2: 20 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "malopolskie": [
@@ -32162,7 +32141,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Skansen w Szymbarku: we wtorek za darmo",
@@ -32173,7 +32152,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Arsenał Muzeum Narodowego – 18 zł, rodzina 36 zł",
@@ -32184,7 +32163,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Dom Jana Matejki – 18 zł, rodzina 36 zł",
@@ -32195,7 +32174,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Dom Józefa Mehoffera – 18 zł, rodzina 36 zł",
@@ -32206,7 +32185,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Kamienica Szołayskich – 18 zł, rodzina 36 zł",
@@ -32217,7 +32196,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Wyspiańskiego – 18 zł, rodzina 36 zł",
@@ -32228,7 +32207,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pałac Ciołka – 18 zł, rodzina 36 zł",
@@ -32239,7 +32218,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Czapskich – 18 zł, rodzina 36 zł",
@@ -32250,7 +32229,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Willa Atma w Zakopanem – 18 zł, rodzina 36 zł",
@@ -32261,7 +32240,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Grota solna w Nowym Targu – 10 zł, rodzina 32 zł",
@@ -32272,7 +32251,7 @@
     "pod": "za osobę · rodzina 2+2: 32 zł",
     "kat": "spa",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Etnograficzne w Tarnowie – 12 zł, rodzina 28 zł",
@@ -32283,7 +32262,7 @@
     "pod": "za osobę · rodzina 2+2: 28 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Chrzanowie – 15 zł, rodzina 42 zł",
@@ -32294,18 +32273,7 @@
     "pod": "za osobę · rodzina 2+2: 42 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
-   },
-   {
-    "t": "Basen Delfin w Wadowicach – od 14 zł za godzinę",
-    "miasto": "Wadowice",
-    "org": "Kryta Pływalnia „Delfin” w Wadowicach (MOSiR Wadowice)",
-    "url": "https://mosir.wadowice.pl/ogloszenia/basen-powraca-w-nowej-odslonie-lepsza-woda-wiecej-bezpieczenstwa-i-nowe-mozliwosci/",
-    "kw": 18,
-    "pod": "za osobę · rodzina 2+2: 66 zł",
-    "kat": "basen",
-    "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Bochni – bilet 20 zł",
@@ -32316,7 +32284,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Wystawa „Kuchnia od kuchni” – 20 zł, rodzina 55 zł",
@@ -32327,7 +32295,7 @@
     "pod": "za osobę · rodzina 2+2: 55 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko w Tarnowie – 45 minut za 20 zł",
@@ -32338,7 +32306,7 @@
     "pod": "za osobę",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Apteka pod Orłem – rodzina 44 zł",
@@ -32349,7 +32317,7 @@
     "pod": "rodzina 2+2",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Podgórza – rodzina 44 zł",
@@ -32360,7 +32328,7 @@
     "pod": "rodzina 2+2",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Schrony w Nowej Hucie – rodzina 44 zł",
@@ -32371,7 +32339,7 @@
     "pod": "rodzina 2+2",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Ulica Pomorska – rodzina 44 zł",
@@ -32382,7 +32350,7 @@
     "pod": "rodzina 2+2",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowisko NCK w Krakowie – 14 zł, rodzina 52 zł",
@@ -32393,7 +32361,7 @@
     "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Lodowa Arena KSOS w Krakowie – 16 zł, rodzina 56 zł",
@@ -32404,7 +32372,7 @@
     "pod": "za osobę · rodzina 2+2: 56 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Skansen w Szymbarku – bilet 16 zł",
@@ -32415,7 +32383,7 @@
     "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Harcerskie w Krakowie – 20 zł, rodzina 40 zł",
@@ -32426,7 +32394,7 @@
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Hala Lodowa w Oświęcimiu – 15 zł, rodzina 54 zł",
@@ -32437,7 +32405,7 @@
     "pod": "za osobę · rodzina 2+2: 54 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Basen w Gorlicach do 14:00 – rodzina 60 zł za 100 minut",
@@ -32448,7 +32416,7 @@
     "pod": "za osobę · rodzina 2+2: 60 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Kryta pływalnia w Bochni – godzina 20 zł, ulgowy 16 zł",
@@ -32459,7 +32427,7 @@
     "pod": "za osobę",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "swietokrzyskie": [
@@ -32472,7 +32440,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Żeromskiego w Kielcach – w niedzielę za darmo",
@@ -32483,7 +32451,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pałacyk Sienkiewicza w Oblęgorku – w niedzielę za darmo",
@@ -32494,7 +32462,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Końskie: lodowisko przy Orliku za darmo",
@@ -32505,7 +32473,7 @@
     "pod": "wstęp wolny",
     "kat": "lodowisko",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Michniów: Mauzoleum Wsi Polskich – wstęp wolny",
@@ -32516,7 +32484,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Skansen w Tokarni: w poniedziałek za darmo",
@@ -32527,7 +32495,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Bodzentyn: Zagroda Czernikiewiczów we wtorek za darmo",
@@ -32538,7 +32506,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Busko-Zdrój: lodowisko przy tężni – 12 zł",
@@ -32549,7 +32517,7 @@
     "pod": "za osobę · rodzina 2+2: 40 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Bilard w hali KSZO w Ostrowcu – w weekend godzina za 12 zł",
@@ -32560,7 +32528,7 @@
     "pod": "za osobę",
     "kat": "rozrywka",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Siłownia przy pływalni w Ostrowcu – 12 zł bez limitu czasu",
@@ -32571,7 +32539,7 @@
     "pod": "za osobę",
     "kat": "rozrywka",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Busko-Zdrój: pływalnia z torem przeszkód – 14 zł",
@@ -32582,7 +32550,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pałac Biskupów w Kielcach – zabytkowe wnętrza za 20 zł",
@@ -32593,7 +32561,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Starachowice: Muzeum Przyrody i Techniki – 20 zł",
@@ -32604,7 +32572,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum w Wiślicy – 20 zł, z przewodnikiem w cenie",
@@ -32615,7 +32583,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pałacyk Sienkiewicza w Oblęgorku – w sobotę 10 zł",
@@ -32626,7 +32594,7 @@
     "pod": "za osobę",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia w Staszowie – 14 zł za 70 minut",
@@ -32637,7 +32605,7 @@
     "pod": "za osobę",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia Foka w Kielcach – 20 zł, rodzina 52 zł",
@@ -32648,7 +32616,7 @@
     "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia Jurajska w Kielcach – 20 zł, rodzina 52 zł",
@@ -32659,7 +32627,7 @@
     "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia Mors w Kielcach – 20 zł, rodzina 52 zł",
@@ -32670,7 +32638,7 @@
     "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Pływalnia Orka w Kielcach – 20 zł, rodzina 52 zł",
@@ -32681,7 +32649,7 @@
     "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "basen",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ],
   "warminsko-mazurskie": [
@@ -32694,7 +32662,7 @@
     "pod": "wstęp wolny",
     "kat": "muzeum",
     "rodzaj": "darmo",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Elbląg – Lodowisko Helena – ślizgawka 15 zł",
@@ -32705,7 +32673,7 @@
     "pod": "za osobę · rodzina 2+2: 52 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Działdowo: lodowisko – 15 zł, dzieci 10 zł",
@@ -32716,7 +32684,7 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Galeria EL w Elblągu – bilet rodzinny 25 zł",
@@ -32727,7 +32695,7 @@
     "pod": "za osobę · rodzina 2+2: 25 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Ostróda: lodowisko przy ul. 3 Maja – 15 zł",
@@ -32738,7 +32706,7 @@
     "pod": "za osobę · rodzina 2+2: 54 zł",
     "kat": "lodowisko",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Frombork: planetarium Kopernika – seans 16 zł",
@@ -32749,7 +32717,7 @@
     "pod": "za osobę · rodzina 2+2: 56 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Frombork: dawny szpital św. Ducha – 16 zł",
@@ -32760,7 +32728,7 @@
     "pod": "za osobę · rodzina 2+2: 56 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Zamek w Kętrzynie – muzeum za 17 zł",
@@ -32771,7 +32739,7 @@
     "pod": "za osobę · rodzina 2+2: 58 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Działdowo: interaktywne muzeum krzyżackie – 10 zł",
@@ -32782,7 +32750,7 @@
     "pod": "za osobę · rodzina 2+2: 30 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Podziemia biblioteki w Elblągu – 16 zł, rodzina 36 zł",
@@ -32793,7 +32761,7 @@
     "pod": "za osobę · rodzina 2+2: 36 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    },
    {
     "t": "Muzeum Mazurskie w Szczytnie – 18 zł, rodzina 50 zł",
@@ -32804,11 +32772,11 @@
     "pod": "za osobę · rodzina 2+2: 50 zł",
     "kat": "muzeum",
     "rodzaj": "niedroga",
-    "zrd": "2026-12-30"
+    "zrd": "2026-12-31"
    }
   ]
  },
- "aktualizacja": "2026-12-30",
+ "aktualizacja": "2026-12-31",
  "miasta": {
   "dolnoslaskie": {
    "m": [
