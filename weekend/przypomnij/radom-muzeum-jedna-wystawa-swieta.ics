@@ -4,17 +4,17 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:radom-muzeum-jedna-wystawa-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270103T110000
 DTEND;TZID=Europe/Warsaw:20270103T170000
 SUMMARY:Muzeum w Radomiu – jedna wystawa za 15 zł
 LOCATION:Radom
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Do wyboru między in
- nymi obrazy Malczewskiego\, przyroda albo zabawki świata. Warunki: 1 i 
- 6 stycznia nieczynne. W sobotę wystawy stałe są za darmo. | W sobotę
-  wystawy stałe są za darmo. Ostatnie wejście godzinę przed zamknięc
- iem. Sprawdź u organizatora: https://www.muzeum.edu.pl/pl/radom/cennik-
- wystaw\,12.htm
+ nymi obrazy Malczewskiego\, przyroda albo zabawki świata. Warunki: 6 st
+ ycznia nieczynne. W sobotę wystawy stałe są za darmo. | W sobotę wys
+ tawy stałe są za darmo. Ostatnie wejście godzinę przed zamknięciem.
+  Sprawdź u organizatora: https://www.muzeum.edu.pl/pl/radom/cennik-wyst
+ aw\,12.htm
 URL:https://www.muzeum.edu.pl/pl/radom/cennik-wystaw,12.htm
 BEGIN:VALARM
 TRIGGER:-PT3H

@@ -4,16 +4,16 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kielce-palac-biskupow-1zl-do-26-lat-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T090000
 DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Pałac Biskupów w Kielcach – do 26 lat za 1 zł
 LOCATION:Kielce
 DESCRIPTION:1 zł za osobę. Zabytkowe wnętrza z XVII i XVIII wieku. War
  unki: Tylko dla osób od 8 do 26 lat. Weź dokument z datą urodzenia. N
- ieczynne 1 i 6 stycznia. | Tylko dla osób od 8 do 26 lat. Weź dokument
-  z datą urodzenia. Sprawdź u organizatora: https://mnki.pl/dawny-palac
- -biskupow-krakowskich/cennik-odp
+ ieczynne 6 stycznia. | Tylko dla osób od 8 do 26 lat. Weź dokument z d
+ atą urodzenia. Sprawdź u organizatora: https://mnki.pl/dawny-palac-bis
+ kupow-krakowskich/cennik-odp
 URL:https://mnki.pl/dawny-palac-biskupow-krakowskich/cennik-odp
 BEGIN:VALARM
 TRIGGER:-PT3H

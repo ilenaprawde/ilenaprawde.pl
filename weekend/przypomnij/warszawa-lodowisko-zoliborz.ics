@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-lodowisko-zoliborz@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
-DTSTART;TZID=Europe/Warsaw:20270101T080000
-DTEND;TZID=Europe/Warsaw:20270101T220000
+DTSTAMP:20270102T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T080000
+DTEND;TZID=Europe/Warsaw:20270102T220000
 SUMMARY:Lodowisko na Żoliborzu w Warszawie – 15 zł\, ulgowy 9 zł
 LOCATION:Warszawa
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 48 zł. Ślizgawka pod dache

@@ -1751,7 +1751,7 @@ ${probaW ? '' : analityka}
     if (!proba && OKOL) ['', ...SW.WOJ.map(w => w[1])].forEach(s => {
       const p = `weekend/${s ? s + '/' : ''}index.html`, hz = { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) };
       // 1.01.2027 (zgoda właściciela): „Zwykłe ceny” jako filtr, kalendarz, na komputerze filtry obok mapy; filtr: false = dawny przycisk i próba /proba/filtry/
-      if (ZW.U.na_zywo === true && ZW.U.filtr === true) return [p, p.replace('weekend/', 'w-tygodniu/')].forEach(q => zapisz(cel(q), ZW.filtr(fs.readFileSync(q, 'utf8'), s, hz, analityka, true).replace('</head>', CSS_ZC + '</head>')));
+      if (ZW.U.na_zywo === true && ZW.U.filtr === true) { [p, p.replace('weekend/', 'w-tygodniu/')].forEach(q => zapisz(cel(q), ZW.filtr(fs.readFileSync(q, 'utf8'), s, hz, analityka, true).replace('</head>', CSS_ZC + '</head>'))); if (!s && ZW.RESZTA) zapisz(cel('weekend/zwykle.json'), ZW.RESZTA); return; }
       PROBY.push(['proba/filtry/' + p, ZW.filtr(fs.readFileSync(p, 'utf8'), s, hz, analityka).replace('</head>', CSS_ZC + '</head>')]);
       const t = ZW.dodaj(fs.readFileSync(p, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>');
       if (ZW.U.na_zywo === true) return [p, p.replace('weekend/', 'w-tygodniu/')].forEach((q, i) => zapisz(cel(q), i ? ZW.dodaj(fs.readFileSync(q, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>') : t));

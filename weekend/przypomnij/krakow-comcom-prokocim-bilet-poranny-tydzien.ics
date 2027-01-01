@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-comcom-prokocim-bilet-poranny-tydzien@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270104T063000
 DTEND;TZID=Europe/Warsaw:20270104T140000
 SUMMARY:Basen Com-Com Zone Prokocim do 14:00 – 30 zł

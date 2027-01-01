@@ -4,15 +4,15 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wroclaw-jarmark-rynek-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T100000
 DTEND;TZID=Europe/Warsaw:20270102T210000
 SUMMARY:Jarmark Bożonarodzeniowy na Rynku we Wrocławiu – wstęp wolny
 LOCATION:Wrocław
 DESCRIPTION:0 zł wstęp wolny. Świąteczne stoiska na wrocławskim Rynk
  u\, otwarte codziennie do wieczora. Warunki: Płacisz tylko za to\, co k
- upisz. 1 stycznia nieczynny. Sprawdź u organizatora: https://www.wrocla
- w.pl/go/wydarzenia/eventy/1417327-jarmark-bozonarodzeniowy-2026
+ upisz. Sprawdź u organizatora: https://www.wroclaw.pl/go/wydarzenia/eve
+ nty/1417327-jarmark-bozonarodzeniowy-2026
 URL:https://www.wroclaw.pl/go/wydarzenia/eventy/1417327-jarmark-bozonarod
  zeniowy-2026
 BEGIN:VALARM

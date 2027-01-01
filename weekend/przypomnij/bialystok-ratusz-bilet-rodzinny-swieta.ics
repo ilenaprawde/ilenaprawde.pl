@@ -4,15 +4,15 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bialystok-ratusz-bilet-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T100000
 DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Ratusz w Białymstoku – 14 zł\, rodzina 28 zł
 LOCATION:Białystok
 DESCRIPTION:14 zł za osobę · rodzina 2+2: 28 zł. Muzeum w ratuszu na 
  Rynku Kościuszki – malarstwo i zabytki z regionu. Warunki: Ostatnie w
- ejście godzinę przed zamknięciem. 1 i 6 stycznia nieczynne. Sprawdź 
- u organizatora: https://muzeumpodlaskie.pl/oddzialy/ratusz/
+ ejście godzinę przed zamknięciem. 6 stycznia nieczynne. Sprawdź u or
+ ganizatora: https://muzeumpodlaskie.pl/oddzialy/ratusz/
 URL:https://muzeumpodlaskie.pl/oddzialy/ratusz/
 BEGIN:VALARM
 TRIGGER:-PT3H

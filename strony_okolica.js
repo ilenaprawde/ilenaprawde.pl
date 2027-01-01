@@ -238,7 +238,7 @@ const szukajHtml = (L, h) => L.length < 2 || !h.szuk ? '' : `<form class="ol-sz"
 const ileHtml = L => { const n = ileOfert(L); return `<p class="pyt we-d ol-ile" id="we-ile" role="status" aria-live="polite">${zdanieO(n, n, false)}</p>`; };
 const swietaHtml = (D, h) => D.swieta ? `<p class="pyt we-ferie">${h.ikona('calendar', 'tik m')}Święta i Nowy Rok: przed wyjściem sprawdź, czy miejsce jest otwarte.</p>` : '';
 const NOWE = 'Nowe oferty codziennie po 10:00. Karta znika po swoim dniu.';
-const NOTA = SW.NOTA.replace(' Województwo to nie', ' Stałe promocje („co tydzień”) sprawdzamy co tydzień, w święta i ferie codziennie – firmy potrafią je wyłączyć. Województwo to nie');
+const NOTA = SW.NOTA.replace(' Województwo to nie', ' Stałe promocje („co tydzień”) sprawdzamy co tydzień, w święta i ferie codziennie – firmy potrafią je wyłączyć. Województwo to nie') + ' Część miejsc i ich położenie: © autorzy OpenStreetMap (licencja ODbL). Każde z nich sprawdziliśmy na jego własnej stronie.';
 const MINELY = '<section class="card" id="we-past" hidden><p class="pyt">Te oferty już minęły. Nowe codziennie po 10:00.</p></section>';
 // N435: link do „Na co czekasz?” na /okazje/ (szuka też tutaj) – tylko gdy powiadomienia są włączone; pole i zapis są w jednym miejscu
 const formularz = (s, h) => (h.czekam ? `<p class="pyt ol-cz"><a href="${h.baza}/okazje/#czekam">${h.ikona('bell', 'tik m')}Czekasz na konkretne miejsce? Powiadomimy Cię o promocji</a></p>\n` : '') + SW.zglosMiejsce(s, h).replace('Znasz darmowe albo tanie miejsce na weekend?', 'Znasz darmowe albo tanie miejsce?');
@@ -390,6 +390,7 @@ function przegladarka(NAR) {
   // „Blisko mnie”: f(id) = odległość w km (liczy mapa w telefonie), null = zwykła kolejność
   window.ILE_BLISKO = function (x) { kmF = window.ILE_KM = x; if (x && PL) ustawW(''); odN(); };
   function bezW() { if (!fm || kmF) return; fm = null; if (window.ILE_MAPKA) window.ILE_MAPKA.calosc(); }
+  window.ILE_ODS = function () { pokaz(); };   // doczytane zwykłe ceny (strony_zwykle.js)
   window.ILE_RODZ = function (x) { var A = fg ? fg.split(',') : [], i = A.indexOf(x); if (!x) A = []; else if (i < 0) A.push(x); else A.splice(i, 1); fg = A.sort().join(); odN(); adres(); };/*-N*/
   /*N*/function ustawW(w) { wj = w; var o = s && [].filter.call(s.options, function (x) { return x.value === (w || 'polska'); })[0]; if (o) s.value = o.value; if (msc && opc() && w && !L.some(function (k) { return wMi(k, opc()); })) msc.value = '';
     if (H1) { var n = w && o ? o.textContent.replace(/ \(\d+\)$/, '').replace(/ie$/, 'im') : ''; H1.textContent = !n ? h10 : /^Co robić/.test(h10) ? h10.replace(/^Co robić/, 'Co robić w ' + n) : h10.replace(/\?$/, ' w ' + n + '?'); } }

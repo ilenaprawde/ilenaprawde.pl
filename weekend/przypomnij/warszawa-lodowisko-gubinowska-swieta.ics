@@ -4,15 +4,15 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:warszawa-lodowisko-gubinowska-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
-DTSTART;TZID=Europe/Warsaw:20270101T140000
-DTEND;TZID=Europe/Warsaw:20270101T213000
+DTSTAMP:20270102T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T213000
 SUMMARY:Lodowisko przy Gubinowskiej w Wilanowie – 15 zł za 90 minut
 LOCATION:Warszawa
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 54 zł. Zadaszone lodowisko 
- przy ul. Gubinowskiej 28/30. Czynne też w Nowy Rok po południu. Warunk
- i: Wejścia co dwie godziny. Łyżwy 15 zł za sesję. Sprawdź u organi
- zatora: https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/
+ przy ul. Gubinowskiej 28/30. Warunki: Wejścia co dwie godziny. Łyżwy 
+ 15 zł za sesję. Sprawdź u organizatora: https://go2warsaw.pl/lodowisk
+ a-w-warszawie-w-sezonie-2026-2027/
 URL:https://go2warsaw.pl/lodowiska-w-warszawie-w-sezonie-2026-2027/
 BEGIN:VALARM
 TRIGGER:-PT3H

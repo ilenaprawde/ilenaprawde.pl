@@ -4,7 +4,7 @@ const ok = (w, o, x) => { n++; if (!w) { zle++; console.log('BŁĄD', o, x === u
 const D = R.wczytajDane(), X = MP.dane(D), h = fs.readFileSync('weekend/mapa/index.html', 'utf8');
 Object.entries(MP.M.punkty).forEach(([k, p]) => ok(p.y > 49 && p.y < 54.9 && p.x > 14.1 && p.x < 24.2 && /^.{4,}, .{2,}$|\d/.test(p.a), k + ': punkt w Polsce, adres albo nazwa miejsca', p));
 MP.M.reguly.forEach(r => r.p.forEach(p => ok(MP.M.punkty[p], r.r + ': nieznany punkt ' + p)));
-const na = new Set([].concat(...X.pk.map(p => p.o.map(o => o.t + o.u))).concat(X.bez.map(o => o.t + o.u)));
+const na = new Set([].concat(...X.pk.map(p => p.o.map(o => o.i))).concat(X.bez.map(o => o.i)));
 ok(X.pk.every(p => p.o.every(o => !/^ma-/.test(o.i) || o.r === 'z' || /^(zimą zamknięte|sezonowo)$/.test(o.z))), 'sezonowe miejsca mają notatkę na mapie');
 MP.MA.forEach(k => ok(MP.M.punkty[k.p] && k.sez && /^https?:/.test(k.url) && (k.kw == null || k.kw > 0), k.id + ': miejsce tylko na mapie ma punkt, adres strony i dopisek'));
 ok(X.ile === D.karty.length + ZW.karty('', D.dzis).length + MP.MA.length && na.size >= X.ile - 25, 'każda karta jest na mapie albo na liście „Bez punktu”', [X.ile, na.size]);

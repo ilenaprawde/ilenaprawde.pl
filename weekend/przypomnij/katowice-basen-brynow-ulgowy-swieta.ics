@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:katowice-basen-brynow-ulgowy-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T060000
 DTEND;TZID=Europe/Warsaw:20270102T220000
 SUMMARY:Basen Brynów w Katowicach – uczeń\, student\, emeryt 12\,50 z
@@ -12,8 +12,8 @@ SUMMARY:Basen Brynów w Katowicach – uczeń\, student\, emeryt 12\,50 z
 LOCATION:Katowice
 DESCRIPTION:12\,50 zł za osobę. Miejski basen w dzielnicy Brynów\, czy
  nny codziennie od 6:00. Warunki: Ulga z ważną legitymacją\, do 26. ro
- ku życia. Dzieci do 3 lat bezpłatnie. 1 stycznia nieczynne. Sprawdź u
-  organizatora: https://brynow.wodociagi.katowice.pl/cennik
+ ku życia. Dzieci do 3 lat bezpłatnie. Sprawdź u organizatora: https:/
+ /brynow.wodociagi.katowice.pl/cennik
 URL:https://brynow.wodociagi.katowice.pl/cennik
 BEGIN:VALARM
 TRIGGER:-PT3H

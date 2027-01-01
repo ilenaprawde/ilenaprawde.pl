@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:jastrzebie-koncerty-organowe-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
-DTSTART;TZID=Europe/Warsaw:20270101T153000
-DTEND;TZID=Europe/Warsaw:20270101T173000
+DTSTAMP:20270102T050000Z
+DTSTART;TZID=Europe/Warsaw:20270106T173000
+DTEND;TZID=Europe/Warsaw:20270106T193000
 SUMMARY:Koncerty organowe w Jastrzębiu-Zdroju – za darmo
 LOCATION:Jastrzębie-Zdrój
 DESCRIPTION:0 zł wstęp wolny. Paweł Seligman gra na organach w miejski

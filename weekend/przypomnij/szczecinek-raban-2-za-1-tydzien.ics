@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:szczecinek-raban-2-za-1-tydzien@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270104T140000
 DTEND;TZID=Europe/Warsaw:20270104T160000
 SUMMARY:Raban w Szczecinku: poniedziałek i środa – 2 godziny za 27 z

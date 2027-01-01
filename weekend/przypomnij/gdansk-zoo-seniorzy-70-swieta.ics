@@ -4,16 +4,16 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gdansk-zoo-seniorzy-70-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
-DTSTART;TZID=Europe/Warsaw:20270101T090000
-DTEND;TZID=Europe/Warsaw:20270101T150000
+DTSTAMP:20270102T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T090000
+DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Zoo w Gdańsku w święta – po 70. roku życia za darmo
 LOCATION:Gdańsk
 DESCRIPTION:0 zł wstęp wolny. Zoo jest otwarte każdego dnia w roku\, t
- akże w święta i Nowy Rok. Zwykły bilet kosztuje 30 zł. Warunki: We
- ź dokument i odbierz bezpłatną wejściówkę w kasie albo na stronie 
- zoo. Wejście do 14:00. Sprawdź u organizatora: https://zoo.gdansk.pl/w
- izyta-w-zoo/godziny-otwarcia/
+ akże w święta. Zwykły bilet kosztuje 30 zł. Warunki: Weź dokument 
+ i odbierz bezpłatną wejściówkę w kasie albo na stronie zoo. Wejści
+ e do 14:00. Sprawdź u organizatora: https://zoo.gdansk.pl/wizyta-w-zoo/
+ godziny-otwarcia/
 URL:https://zoo.gdansk.pl/wizyta-w-zoo/godziny-otwarcia/
 BEGIN:VALARM
 TRIGGER:-PT3H

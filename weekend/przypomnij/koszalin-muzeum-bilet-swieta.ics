@@ -4,16 +4,16 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:koszalin-muzeum-bilet-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T100000
 DTEND;TZID=Europe/Warsaw:20270102T160000
 SUMMARY:Muzeum w Koszalinie – 15 zł\, rodzina 40 zł
 LOCATION:Koszalin
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 40 zł. Muzeum miasta przy u
  l. Młyńskiej. W niedziele wystawy stałe są za darmo. Warunki: Nieczy
- nne 1 i 6 stycznia. | W niedzielę wystawy stałe są za darmo. Sprawdź
-  u organizatora: https://muzeumwkoszalinie.pl/dla-zwiedzajacych/cennik-b
- iletow/
+ nne 6 stycznia. | W niedzielę wystawy stałe są za darmo. Sprawdź u o
+ rganizatora: https://muzeumwkoszalinie.pl/dla-zwiedzajacych/cennik-bilet
+ ow/
 URL:https://muzeumwkoszalinie.pl/dla-zwiedzajacych/cennik-biletow/
 BEGIN:VALARM
 TRIGGER:-PT3H

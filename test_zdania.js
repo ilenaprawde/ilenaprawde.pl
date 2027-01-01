@@ -32,7 +32,7 @@ const MAX_SLOW = 30;
 const W_TOKU = [];
 const wToku = b => { const a = (/^(\S+)/.exec(b) || [])[1] || '', d = new Date().toISOString().slice(0, 10); return W_TOKU.find(w => w.re.test(a) && d <= w.do); };
 const PRZYIMKI_DOP = /^(do|od|ponad|sprzed|z|ze|dla|około|powyżej|poniżej|przed|bez|zamiast|wobec|spośród|u|niż|ok\.|ostatnich|kolejnych|pierwszych|najbliższych|koszt|kosztu|koszty|cena|ceny|wartość|suma)$/i;   // po nich dopełniacz („od 2 lat”, „koszt 24 miesięcy”, „ostatnich 24 miesięcy”)
-const MARKI_POWTORZENIA = /^(ole|five)$/i;   // nazwy z powtórzeniem („Ole Ole!”, firma Plus Five Five)
+const MARKI_POWTORZENIA = /^(ole|five|pomi)$/i;   // nazwy z powtórzeniem („Ole Ole!”, firma Plus Five Five)
 const JEDN = [   // [wzorzec formy, nominativ: 1 / 2–4 / 5+ / ułamek, formy dozwolone tylko po przyimku z dopełniaczem]
   { re: /^(rok|lata|lat|roku)$/, f: ['rok', 'lata', 'lat', 'roku'], dop: ['lat', 'roku'] },
   { re: /^(dzień|dni|dnia)$/, f: ['dzień', 'dni', 'dni', 'dnia'], dop: ['dnia', 'dni'] },
@@ -67,7 +67,7 @@ function bledyTekstu(t) {
     const przed = s.slice(0, m.index + m[0].indexOf(m[1]));
     if (/[–\-−\/×]\s*$/.test(przed) && /\d[\s ]*[–\-−]\s*$/.test(przed)) {}   // zakres „3–5 lat”: liczy się ostatnia liczba (ta)
     const n = +m[1].replace(/[\s  ]/g, '').replace(',', '.'), ok = forma(n, J.f);
-    if (Number.isInteger(n) && n >= 1990 && n <= 2100 && /^(rok|roku|dzień|dnia)$/.test(w)) continue;   // rok kalendarzowy („za 2026 rok”, „listopad 2026 dzień po dniu”)
+    if (Number.isInteger(n) && n >= 1000 && n <= 2100 && /^(rok|roku|dzień|dnia)$/.test(w)) continue;   // rok kalendarzowy („za 2026 rok”, „listopad 2026 dzień po dniu”)
     if (w === ok) continue;
     const slowo = (/(\p{L}+\.?)\s*$/u.exec(przed.replace(/\d+[\s ]*[–\-−]\s*$/, '')) || [])[1] || '';
     if (J.dop.includes(w) && (PRZYIMKI_DOP.test(slowo) || /w ciągu\s*$/.test(przed))) continue;   // dopełniacz po przyimku

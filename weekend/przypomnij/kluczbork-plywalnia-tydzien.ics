@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kluczbork-plywalnia-tydzien@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270104T070000
 DTEND;TZID=Europe/Warsaw:20270104T220000
 SUMMARY:Kluczbork: kryta pływalnia za 12 zł

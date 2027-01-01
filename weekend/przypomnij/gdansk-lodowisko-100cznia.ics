@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gdansk-lodowisko-100cznia@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Lodowisko na 100czni w Gdańsku – 15 zł
@@ -12,9 +12,8 @@ LOCATION:Gdańsk
 DESCRIPTION:15 zł za osobę. Ślizgawka pod stoczniowymi żurawiami\, 35
  0 m² lodu z widokiem na kanał i statki. Warunki: Bilet na wybraną god
  zinę\, przez internet albo na miejscu. Wypożyczenie łyżew osobno. W 
- poniedziałki i 1 stycznia nieczynne. Godziny i ewentualne zamknięcia s
- prawdź przed wyjściem. Sprawdź u organizatora: https://100czniaslizga
- wka.treevent.pl/
+ poniedziałki. Godziny i ewentualne zamknięcia sprawdź przed wyjściem
+ . Sprawdź u organizatora: https://100czniaslizgawka.treevent.pl/
 URL:https://100czniaslizgawka.treevent.pl/
 BEGIN:VALARM
 TRIGGER:PT8H

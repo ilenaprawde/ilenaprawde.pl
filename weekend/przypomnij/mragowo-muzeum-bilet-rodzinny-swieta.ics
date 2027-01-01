@@ -4,17 +4,17 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:mragowo-muzeum-bilet-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T090000
 DTEND;TZID=Europe/Warsaw:20270102T160000
 SUMMARY:Muzeum w Mrągowie – 15 zł\, rodzina 40 zł
 LOCATION:Mrągowo
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 40 zł. Muzeum przy ul. Ratu
  szowej 5. We wtorek 5 stycznia wystawy stałe są za darmo. Warunki: Kas
- a zamyka się pół godziny wcześniej. 1 i 6 stycznia nieczynne. W nied
- ziele nieczynne. | Kasa zamyka się pół godziny wcześniej. Otwarte te
- ż w poniedziałek. Sprawdź u organizatora: https://mragowo.muzeum.olsz
- tyn.pl/1103\,Ceny-biletow-Muzeum-w-Mragowie.html
+ a zamyka się pół godziny wcześniej. 6 stycznia nieczynne. W niedziel
+ e nieczynne. | Kasa zamyka się pół godziny wcześniej. Otwarte też w
+  poniedziałek. Sprawdź u organizatora: https://mragowo.muzeum.olsztyn.
+ pl/1103\,Ceny-biletow-Muzeum-w-Mragowie.html
 URL:https://mragowo.muzeum.olsztyn.pl/1103,Ceny-biletow-Muzeum-w-Mragowie
  .html
 BEGIN:VALARM

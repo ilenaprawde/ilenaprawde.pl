@@ -4,15 +4,15 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:tykocin-synagoga-bilet-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T100000
 DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Synagoga w Tykocinie – 20 zł\, rodzina 40 zł
 LOCATION:Tykocin
 DESCRIPTION:20 zł za osobę · rodzina 2+2: 40 zł. Jedna z najstarszych
   synagog w Polsce i spacer po małym miasteczku. Warunki: Ostatnie wejś
- cie godzinę przed zamknięciem. 1 i 6 stycznia nieczynne. Sprawdź u or
- ganizatora: https://muzeumpodlaskie.pl/oddzialy/muzeum-w-tykocinie/
+ cie godzinę przed zamknięciem. 6 stycznia nieczynne. Sprawdź u organi
+ zatora: https://muzeumpodlaskie.pl/oddzialy/muzeum-w-tykocinie/
 URL:https://muzeumpodlaskie.pl/oddzialy/muzeum-w-tykocinie/
 BEGIN:VALARM
 TRIGGER:-PT3H

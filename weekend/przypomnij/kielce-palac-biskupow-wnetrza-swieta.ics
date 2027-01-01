@@ -4,16 +4,16 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kielce-palac-biskupow-wnetrza-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T090000
 DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Pałac Biskupów w Kielcach – zabytkowe wnętrza za 20 zł
 LOCATION:Kielce
 DESCRIPTION:20 zł za osobę. Pałacowe wnętrza z XVII i XVIII wieku\, p
  lac Zamkowy 1. Warunki: Cena za jedną wystawę: wnętrza zabytkowe. Nie
- czynne 1 i 6 stycznia. | Cena za jedną wystawę: wnętrza zabytkowe. Os
- tatnie wejście godzinę przed zamknięciem. Sprawdź u organizatora: ht
- tps://mnki.pl/dawny-palac-biskupow-krakowskich/cennik-odp
+ czynne 6 stycznia. | Cena za jedną wystawę: wnętrza zabytkowe. Ostatn
+ ie wejście godzinę przed zamknięciem. Sprawdź u organizatora: https:
+ //mnki.pl/dawny-palac-biskupow-krakowskich/cennik-odp
 URL:https://mnki.pl/dawny-palac-biskupow-krakowskich/cennik-odp
 BEGIN:VALARM
 TRIGGER:-PT3H

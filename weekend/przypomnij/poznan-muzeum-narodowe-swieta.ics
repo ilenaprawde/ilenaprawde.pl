@@ -4,15 +4,15 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:poznan-muzeum-narodowe-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T100000
 DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Muzeum Narodowe w Poznaniu – 20 zł\, młodzi 1 zł
 LOCATION:Poznań
 DESCRIPTION:20 zł za osobę. Galeria Malarstwa i Rzeźby w centrum miast
  a\, czynna także w Trzech Króli. Warunki: Historyczny gmach jest teraz
-  zamknięty. 1 stycznia muzeum nieczynne. Sprawdź u organizatora: https
- ://mnp.art.pl/profile/wizyta-galeria-malarstwa-i-rzezby
+  zamknięty. Sprawdź u organizatora: https://mnp.art.pl/profile/wizyta-
+ galeria-malarstwa-i-rzezby
 URL:https://mnp.art.pl/profile/wizyta-galeria-malarstwa-i-rzezby
 BEGIN:VALARM
 TRIGGER:-PT3H

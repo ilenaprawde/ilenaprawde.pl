@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lowicz-basen-weekend-13-15-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T130000
 DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Basen OSiR w Łowiczu – w weekend o 13:00 18 zł

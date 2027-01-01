@@ -4,16 +4,16 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wloclawek-muzeum-historii-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270103T110000
 DTEND;TZID=Europe/Warsaw:20270103T160000
 SUMMARY:Muzeum Historii Włocławka – 14 zł\, rodzina 46 zł
 LOCATION:Włocławek
 DESCRIPTION:14 zł za osobę · rodzina 2+2: 46 zł. Wystawa o dziejach m
- iasta. Muzeum czynne w obie niedziele świątecznego okresu. Warunki: 1 
- i 6 stycznia nieczynne. Ostatnie wejście godzinę przed zamknięciem. S
- prawdź u organizatora: https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-
- wizyte/bilety-do-muzeow
+ iasta. Muzeum czynne w obie niedziele świątecznego okresu. Warunki: 6 
+ stycznia nieczynne. Ostatnie wejście godzinę przed zamknięciem. Spraw
+ dź u organizatora: https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wizy
+ te/bilety-do-muzeow
 URL:https://muzeum.wloclawek.pl/zwiedzanie/zaplanuj-wizyte/bilety-do-muze
  ow
 BEGIN:VALARM

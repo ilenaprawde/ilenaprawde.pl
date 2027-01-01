@@ -4,14 +4,14 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bielsko-falatowka-sobota-bezplatnie-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T090000
 DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Fałatówka w Bielsku-Białej – w sobotę za darmo
 LOCATION:Bielsko-Biała
 DESCRIPTION:0 zł wstęp wolny. Oddział Muzeum Historycznego w Bielsku-B
- iałej. Warunki: Muzeum nieczynne 1 i 6 stycznia. Sprawdź u organizator
- a: https://muzeum.bielsko.pl/pl/godziny_otwarcia
+ iałej. Warunki: Muzeum nieczynne 6 stycznia. Sprawdź u organizatora: h
+ ttps://muzeum.bielsko.pl/pl/godziny_otwarcia
 URL:https://muzeum.bielsko.pl/pl/godziny_otwarcia
 BEGIN:VALARM
 TRIGGER:-PT3H

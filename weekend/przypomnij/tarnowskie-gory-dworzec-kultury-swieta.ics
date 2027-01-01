@@ -4,17 +4,17 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:tarnowskie-gory-dworzec-kultury-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T100000
 DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Dworzec Kultury w Tarnowskich Górach – makieta kolejowa za dar
  mo
 LOCATION:Tarnowskie Góry
 DESCRIPTION:0 zł wstęp wolny. Makieta kolejowa i galeria sztuki na pię
- trze dworca. Warunki: Makieta rusza co pół godziny. Nieczynne 1 i 6 st
- ycznia. | Makieta rusza co pół godziny. Ostatnie wejście pół godzin
- y przed zamknięciem. Sprawdź u organizatora: https://muzeumtg.pl/dworz
- eckultury/
+ trze dworca. Warunki: Makieta rusza co pół godziny. Nieczynne 6 styczn
+ ia. | Makieta rusza co pół godziny. Ostatnie wejście pół godziny pr
+ zed zamknięciem. Sprawdź u organizatora: https://muzeumtg.pl/dworzecku
+ ltury/
 URL:https://muzeumtg.pl/dworzeckultury/
 BEGIN:VALARM
 TRIGGER:-PT3H

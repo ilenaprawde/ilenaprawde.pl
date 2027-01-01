@@ -4,15 +4,15 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bielsko-stara-fabryka-sobota-bezplatnie-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T090000
 DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Stara Fabryka w Bielsku-Białej – w sobotę za darmo
 LOCATION:Bielsko-Biała
 DESCRIPTION:0 zł wstęp wolny. Oddział Muzeum Historycznego w Bielsku-B
- iałej. Warunki: Wystawy czasowe są płatne. Muzeum nieczynne 1 i 6 sty
- cznia. Sprawdź u organizatora: https://muzeum.bielsko.pl/pl/godziny_otw
- arcia
+ iałej. Warunki: Wystawy czasowe są płatne. Muzeum nieczynne 6 styczni
+ a. Sprawdź u organizatora: https://muzeum.bielsko.pl/pl/godziny_otwarci
+ a
 URL:https://muzeum.bielsko.pl/pl/godziny_otwarcia
 BEGIN:VALARM
 TRIGGER:-PT3H

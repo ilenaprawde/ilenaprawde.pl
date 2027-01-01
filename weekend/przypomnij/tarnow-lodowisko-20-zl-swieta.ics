@@ -4,16 +4,15 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:tarnow-lodowisko-20-zl-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T100000
 DTEND;TZID=Europe/Warsaw:20270102T204500
 SUMMARY:Lodowisko w Tarnowie – 45 minut za 20 zł
 LOCATION:Tarnów
 DESCRIPTION:20 zł za osobę. Zadaszone lodowisko przy ul. Wojska Polskie
- go 14. Dzieci do 6 lat jeżdżą za darmo. Warunki: Czynne też 1 styczn
- ia 16:00–20:45\, 6 stycznia 10:00–20:45. Przerwa 15:00–15:45. Ły
- żwy 12 zł. Sprawdź u organizatora: https://www.tosir.com.pl/cenniki-o
- biektow/cennik-lodowisko-zadaszone/
+ go 14. Dzieci do 6 lat jeżdżą za darmo. Warunki: 6 stycznia 10:00–2
+ 0:45. Przerwa 15:00–15:45. Łyżwy 12 zł. Sprawdź u organizatora: ht
+ tps://www.tosir.com.pl/cenniki-obiektow/cennik-lodowisko-zadaszone/
 URL:https://www.tosir.com.pl/cenniki-obiektow/cennik-lodowisko-zadaszone/
 BEGIN:VALARM
 TRIGGER:-PT3H

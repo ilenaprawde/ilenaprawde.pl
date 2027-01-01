@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:zgora-basen-wyspianskiego-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T070000
 DTEND;TZID=Europe/Warsaw:20270102T190000
 SUMMARY:Basen przy Wyspiańskiego w Zielonej Górze – 6 zł

@@ -4,17 +4,16 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:brzeg-aquapark-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T073000
 DTEND;TZID=Europe/Warsaw:20270102T203000
 SUMMARY:Aquapark w Brzegu – godzina 15 zł\, rodzina 50 zł
 LOCATION:Brzeg
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Mały miejski aquapa
- rk. Od 2 stycznia znów otwarty. Warunki: Przerwa 15:15–16:15. Do 1 st
- ycznia zamknięty z powodu prac. Dwie godziny: 21 zł\, ulgowy 15 zł. |
-  Przerwa 15:15–17:00. Do 1 stycznia zamknięty z powodu prac. Dwie god
- ziny: 21 zł\, ulgowy 15 zł. Sprawdź u organizatora: https://mosir.brz
- eg.pl/obiekty/aquapark
+ rk. Od 2 stycznia znów otwarty. Warunki: Przerwa 15:15–16:15. Dwie go
+ dziny: 21 zł\, ulgowy 15 zł. | Przerwa 15:15–17:00. Dwie godziny: 21
+  zł\, ulgowy 15 zł. Sprawdź u organizatora: https://mosir.brzeg.pl/ob
+ iekty/aquapark
 URL:https://mosir.brzeg.pl/obiekty/aquapark
 BEGIN:VALARM
 TRIGGER:-PT3H

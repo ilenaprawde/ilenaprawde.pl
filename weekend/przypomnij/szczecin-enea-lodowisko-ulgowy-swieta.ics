@@ -4,15 +4,15 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:szczecin-enea-lodowisko-ulgowy-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
-DTSTART;TZID=Europe/Warsaw:20270101T120000
-DTEND;TZID=Europe/Warsaw:20270101T220000
+DTSTAMP:20270102T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DTEND;TZID=Europe/Warsaw:20270102T220000
 SUMMARY:Lodowisko przy Enea Arenie – uczeń\, student\, emeryt 18 zł
 LOCATION:Szczecin
 DESCRIPTION:18 zł za osobę. Duże lodowisko czynne przez całą przerw
- ę świąteczną\, także w Nowy Rok. Warunki: Weź legitymację. Łyżw
- y z wypożyczalni 17 zł. O 13:00\, 16:00 i 19:00 są półgodzinne prze
- rwy. Sprawdź u organizatora: https://eneaarena.pl/lodowisko/
+ ę świąteczną. Warunki: Weź legitymację. Łyżwy z wypożyczalni 17
+  zł. O 13:00\, 16:00 i 19:00 są półgodzinne przerwy. Sprawdź u orga
+ nizatora: https://eneaarena.pl/lodowisko/
 URL:https://eneaarena.pl/lodowisko/
 BEGIN:VALARM
 TRIGGER:-PT3H

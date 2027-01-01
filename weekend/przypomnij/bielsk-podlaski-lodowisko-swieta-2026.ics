@@ -4,16 +4,16 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bielsk-podlaski-lodowisko-swieta-2026@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
-DTSTART;TZID=Europe/Warsaw:20270101T091500
-DTEND;TZID=Europe/Warsaw:20270101T214500
+DTSTAMP:20270102T050000Z
+DTSTART;TZID=Europe/Warsaw:20270102T091500
+DTEND;TZID=Europe/Warsaw:20270102T214500
 SUMMARY:Świąteczne lodowisko w Bielsku Podlaskim – 15 zł
 LOCATION:Bielsk Podlaski
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Ślizgawka w sesjach
-  po 75 minut\, także w święta i Nowy Rok. Warunki: Łyżwy 10 zł oso
- bno. Przerwa techniczna 15:00–16:00. Przy złej pogodzie może być za
- mknięte. Sprawdź u organizatora: https://umbielskpodlaski.pl/zapraszam
- y-na-swiateczne-lodowisko-w-bielsku-podlaskim/
+  po 75 minut\, także w święta. Warunki: Łyżwy 10 zł osobno. Przerw
+ a techniczna 15:00–16:00. Przy złej pogodzie może być zamknięte. S
+ prawdź u organizatora: https://umbielskpodlaski.pl/zapraszamy-na-swiate
+ czne-lodowisko-w-bielsku-podlaskim/
 URL:https://umbielskpodlaski.pl/zapraszamy-na-swiateczne-lodowisko-w-biel
  sku-podlaskim/
 BEGIN:VALARM

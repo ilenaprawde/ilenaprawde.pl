@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:myslowice-muzeum-8zl-tydzien@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270107T093000
 DTEND;TZID=Europe/Warsaw:20270107T153000
 SUMMARY:Muzeum Miasta Mysłowice – 8 zł w tygodniu

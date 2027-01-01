@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:cosmicbowling-bialystok-przed-18-tydzien@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270104T140000
 DTEND;TZID=Europe/Warsaw:20270104T180000
 SUMMARY:Cosmic Bowling: kręgle przed 18:00 taniej

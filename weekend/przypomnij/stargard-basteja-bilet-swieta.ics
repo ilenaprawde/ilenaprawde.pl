@@ -4,16 +4,16 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:stargard-basteja-bilet-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T100000
 DTEND;TZID=Europe/Warsaw:20270102T140000
 SUMMARY:Basteja w Stargardzie – 15 zł\, rodzina 40 zł
 LOCATION:Stargard
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 40 zł. Oddział muzeum w St
  argardzie. Audioprzewodnik dla dzieci i dorosłych jest bezpłatny. Waru
- nki: Nieczynne 1 i 6 stycznia. W sobotę do 14:00. | W czwartek wstęp j
- est wolny. Sprawdź u organizatora: https://www.muzeum-stargard.pl/godzi
- ny_otwarcia.html
+ nki: Nieczynne 6 stycznia. W sobotę do 14:00. | W czwartek wstęp jest 
+ wolny. Sprawdź u organizatora: https://www.muzeum-stargard.pl/godziny_o
+ twarcia.html
 URL:https://www.muzeum-stargard.pl/godziny_otwarcia.html
 BEGIN:VALARM
 TRIGGER:-PT3H

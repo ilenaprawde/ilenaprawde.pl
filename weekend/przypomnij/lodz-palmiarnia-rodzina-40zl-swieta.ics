@@ -4,17 +4,16 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lodz-palmiarnia-rodzina-40zl-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T090000
 DTEND;TZID=Europe/Warsaw:20270102T160000
 SUMMARY:Palmiarnia w Łodzi – 16 zł\, rodzina 40 zł
 LOCATION:Łódź
 DESCRIPTION:16 zł za osobę · rodzina 2+2: 40 zł. Ciepłe miejsce wśr
  ód egzotycznych roślin – dobre na zimny dzień\, także z dziećmi. 
- Warunki: Kasa zamyka się pół godziny wcześniej. W poniedziałki i 1 
- stycznia nieczynne. | Kasa zamyka się pół godziny wcześniej. W ponie
- działki nieczynne. Sprawdź u organizatora: https://www.botaniczny.lodz
- .pl/palmiarnia/cennik/
+ Warunki: Kasa zamyka się pół godziny wcześniej. W poniedziałki niec
+ zynne. Sprawdź u organizatora: https://www.botaniczny.lodz.pl/palmiarni
+ a/cennik/
 URL:https://www.botaniczny.lodz.pl/palmiarnia/cennik/
 BEGIN:VALARM
 TRIGGER:-PT3H

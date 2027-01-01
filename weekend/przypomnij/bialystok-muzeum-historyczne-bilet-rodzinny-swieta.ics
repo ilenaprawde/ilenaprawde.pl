@@ -4,15 +4,15 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:bialystok-muzeum-historyczne-bilet-rodzinny-swieta@ilenaprawde.pl
-DTSTAMP:20270101T050000Z
+DTSTAMP:20270102T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T100000
 DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Muzeum Historyczne w Białymstoku – rodzina 28 zł
 LOCATION:Białystok
 DESCRIPTION:14 zł za osobę · rodzina 2+2: 28 zł. Historia Białegosto
  ku w kamienicy przy ul. Warszawskiej. Warunki: Ostatnie wejście godzin
- ę przed zamknięciem. 1 i 6 stycznia nieczynne. Sprawdź u organizatora
- : https://muzeumpodlaskie.pl/oddzialy/muzeum-historyczne-w-bialymstoku/
+ ę przed zamknięciem. 6 stycznia nieczynne. Sprawdź u organizatora: ht
+ tps://muzeumpodlaskie.pl/oddzialy/muzeum-historyczne-w-bialymstoku/
 URL:https://muzeumpodlaskie.pl/oddzialy/muzeum-historyczne-w-bialymstoku/
 BEGIN:VALARM
 TRIGGER:-PT3H
