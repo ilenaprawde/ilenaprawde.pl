@@ -109,7 +109,7 @@ function przegladarka(DN, RO) {
 }
 // mapa od razu na stronie województwa (uwaga właściciela 1.01.2027): te same punkty, filtry strony działają też na mapie (strony_okolica.js → ILE_MAPKA.ustaw), po kliknięciu punktu oferty pod mapą
 function mapka(DN, RO) {
-  var g = function (i) { return document.getElementById(i); }, pole = g('mk'), pan = g('mk-p'), ile = g('mk-i'), W = window, M = W.ILE_MAPKA = { ustaw: function (x) { ids = x; rys(); } }, ids = W.ILE_MAPKA_ID || null, mapa = null, gotowa = false, akt = -1, klucz = '';
+  var g = function (i) { return document.getElementById(i); }, pole = g('mk'), pan = g('mk-p'), ile = g('mk-i'), W = window, M = W.ILE_MAPKA = { ustaw: function (x) { ids = x; rys(); } }, ids = W.ILE_MAPKA_ID || null, mapa = null, gotowa = false, akt = -1, klucz = '', gotDane = false, gotLib = false;
   function el(t, k, x) { var e = document.createElement(t); if (k) e.className = k; if (x != null) e.textContent = x; return e; }
   function lista() { var L = []; DN.forEach(function (p, i) { var o = p.o.filter(function (x) { return !ids || ids[x.i] || x.mi && ids['*'] && (ids['*'] === 1 || ids['*'].indexOf(x.mi) >= 0); }); if (o.length) L.push({ i: i, p: p, o: o }); }); return L; }
   function gl(o) { var c = {}, n = '', k; o.forEach(function (x) { c[x.g] = (c[x.g] || 0) + 1; }); for (k in c) if (!n || c[k] > c[n]) n = k; return n; }
@@ -118,7 +118,7 @@ function mapka(DN, RO) {
   function panel(L) { var x = L.filter(function (z) { return z.i === akt; })[0]; pan.textContent = ''; pan.hidden = !x; if (!x) return; var h = el('div', 'mk-h'), b = el('button', '', '×'), u = el('ul'); h.appendChild(el('b', '', x.p.a)); b.type = 'button'; b.setAttribute('aria-label', 'Zamknij'); b.addEventListener('click', function () { akt = -1; rys(); }); h.appendChild(b); pan.appendChild(h);
     x.o.forEach(function (o) { var l = el('li'), a = el('a'); a.href = /^http/.test(o.u) ? o.u : o.u.slice(o.u.indexOf('#')); if (/^http/.test(o.u)) { a.target = '_blank'; a.rel = 'noopener nofollow'; } a.appendChild(el('b', '', o.c)); a.appendChild(el('i', o.r, o.n)); a.appendChild(el('span', '', o.t)); a.appendChild(el('small', '', o.kd)); l.appendChild(a); u.appendChild(l); }); pan.appendChild(u); }
   function ramy(L, m) { if (!L.length) return; var b = new maplibregl.LngLatBounds(); L.forEach(function (x) { b.extend([x.p.x, x.p.y]); }); mapa.fitBounds(b, { padding: { top: 34, bottom: 44, left: 40, right: 48 }, maxZoom: 13, duration: m ? 500 : 0 }); }
-  function rys() { var L = lista(), k = L.map(function (x) { return x.i; }).join(); ile.textContent = L.length ? '' : 'Brak takich miejsc na mapie.'; ile.hidden = !!L.length; if (k !== klucz && !L.some(function (x) { return x.i === akt; })) akt = -1; panel(L);
+  function rys() { var L = lista(), k = L.map(function (x) { return x.i; }).join(); ile.textContent = L.length ? '' : 'Brak takich miejsc na mapie.'; ile.hidden = !!L.length || !gotDane; if (k !== klucz && !L.some(function (x) { return x.i === akt; })) akt = -1; panel(L);
     if (gotowa) { mapa.getSource('m').setData(geo(L)); mapa.setFilter('akt', ['==', ['get', 'i'], akt]); if (k !== klucz) ramy(L, true); } klucz = k; }
   function blad() { if (!gotowa) { pole.textContent = ''; pole.appendChild(el('p', '', 'Mapa się nie wczytała. Miejsca są na liście niżej.')); } }
   function start() { if (!W.maplibregl) return blad(); pole.textContent = '';
@@ -126,11 +126,14 @@ function mapka(DN, RO) {
     M.mapa = mapa; mapa.touchZoomRotate.disableRotation(); mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right'); ramy(lista());
     mapa.on('load', function () { gotowa = true; warstwy(mapa, geo(lista()), function (i) { akt = i; rys(); if (i >= 0) { mapa.easeTo({ center: [DN[i].x, DN[i].y] }); pan.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }); rys(); var a = pole.querySelector('.maplibregl-compact-show'); if (a && pole.clientWidth < 500) setTimeout(function () { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); }, 4000); });
     setTimeout(blad, 15000); }
-  rys();
-  var c = document.createElement('link'), j = document.createElement('script'); c.rel = 'stylesheet'; c.href = '/lib/maplibre/maplibre-gl.css'; document.head.appendChild(c); j.src = '/lib/maplibre/maplibre-gl.js'; j.onload = start; j.onerror = blad; document.head.appendChild(j);
+  function ruszaj() { rys(); if (W.maplibregl) start(); }
+  if (typeof DN === 'string') { var adr = DN; DN = []; fetch(adr).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (x) { DN = x; gotDane = true; if (gotLib) ruszaj(); else rys(); }).catch(blad); } else { gotDane = true; rys(); }
+  var c = document.createElement('link'), j = document.createElement('script'); c.rel = 'stylesheet'; c.href = '/lib/maplibre/maplibre-gl.css'; document.head.appendChild(c); j.src = '/lib/maplibre/maplibre-gl.js'; j.onload = function () { gotLib = true; if (gotDane) ruszaj(); }; j.onerror = blad; document.head.appendChild(j);
 }
-const mapkaHtml = (s, baza, ikona) => `<div class="mk-o"><div id="mk" role="region" aria-label="Mapa miejsc"><p>Wczytuję mapę…</p></div><p class="mk-i" id="mk-i" role="status" hidden></p><div class="mk-p" id="mk-p" hidden></div></div><a class="ol-pl ol-map" href="${baza}/weekend/mapa/#${s}">${ikona('map-pin', 'tik m')}Duża mapa i „Najbliżej mnie”</a>`;
-const mapkaJs = (s, D) => { const X = daneW(s, D), g = new Set([].concat(...X.pk.map(p => p.o.map(o => o.g)))); return `<script>(function(){${SO.zwarty(warstwy.toString())};(${SO.zwarty(mapka.toString())})(${SW.wSkrypt(X.pk)},${SW.wSkrypt(Object.fromEntries(Object.entries(RODZ).filter(([k]) => g.has(k))))})})()</script>`; };
+const mapkaHtml = (s, baza, ikona) => `<div class="mk-o"><div id="mk" role="region" aria-label="Mapa miejsc"><p>Wczytuję mapę…</p></div><p class="mk-i" id="mk-i" role="status" hidden></p><div class="mk-p" id="mk-p" hidden></div></div><a class="ol-pl ol-map" href="${baza}/weekend/mapa/${s ? '#' + s : ''}">${ikona('map-pin', 'tik m')}Duża mapa i „Najbliżej mnie”</a>`;
+// Cała Polska (s = ''): punkty z pliku /weekend/mapa/punkty.json (zapisuje zbuduj.js), żeby strona była lekka
+const punktyPL = D => JSON.stringify(dane(D).pk), skrot = t => require('crypto').createHash('sha1').update(t).digest('hex').slice(0, 8);
+const mapkaJs = (s, D) => { const X = s ? daneW(s, D) : dane(D), g = new Set([].concat(...X.pk.map(p => p.o.map(o => o.g)))); return `<script>(function(){${SO.zwarty(warstwy.toString())};(${SO.zwarty(mapka.toString())})(${s ? SW.wSkrypt(X.pk) : `'/weekend/mapa/punkty.json?v=${skrot(JSON.stringify(X.pk))}'`},${SW.wSkrypt(Object.fromEntries(Object.entries(RODZ).filter(([k]) => g.has(k))))})})()</script>`; };
 // treść żywej strony /weekend/mapa/ (nagłówek, menu i stopkę dokłada zbuduj.js)
 function strona(D, h) {
   const X = dane(D), c = {}; X.pk.forEach(p => [...new Set(p.o.map(o => o.g))].forEach(g => { c[g] = (c[g] || 0) + 1; }));
@@ -145,4 +148,4 @@ function strona(D, h) {
   return { html: gl, js: `<script src="/lib/maplibre/maplibre-gl.js"></script>\n<script>${SO.zwarty(warstwy.toString())}\n(${SO.zwarty(przegladarka.toString())})(${SW.wSkrypt(X)},${SW.wSkrypt(RODZ)})</script>`, ile: X };
 }
 const H1 = 'Co robić w okolicy? Mapa miejsc', SEO = { t: 'Co robić w okolicy? Mapa miejsc i cen | Ile Naprawdę' };
-module.exports = { MA, mapkaHtml, mapkaJs, dane, daneW, strona, SEO, punktyK, M };
+module.exports = { punktyPL, MA, mapkaHtml, mapkaJs, dane, daneW, strona, SEO, punktyK, M };

@@ -237,7 +237,7 @@ const formularz = (s, h) => (h.czekam ? `<p class="pyt ol-cz"><a href="${h.baza}
 const znakProby = h => h.proba ? '<p class="uk-znak ol-znak">Próba: nowa zakładka „W okolicy”</p>' : '';
 
 const pytanie = (s, tydz) => { const w = s ? ' w ' + wMiejscowniku(wojNazwa(s)) : ''; return tydz ? `Co taniej w tygodniu${w}?` : `Co robić${w} w weekend i w tygodniu?`; };
-// N413: strona województwa w nowym układzie – filtry jak dotąd, niskie karty, zasady i lista miast zwinięte; linki do innych województw są na mapie („Zmień województwo”)
+// N413: strona województwa w nowym układzie – filtry jak dotąd, niskie karty, zasady i lista miast zwinięte; linki do innych województw zwinięte na dole (linkiWoj)
 const zasady = t => `<details class="zgl we-mst"><summary>Jak wybieramy oferty?</summary><p class="pyt">${t}</p></details>`;
 const MM = () => require('./strony_mapa.js');   // dopiero przy użyciu (strony_mapa.js korzysta z tego pliku)
 function stronaWojN(s, D, h0) {
@@ -245,14 +245,16 @@ function stronaWojN(s, D, h0) {
   const st1 = x => `<li><b>${x.kw === 0 ? '0\u00a0zł' : kwota(x.kw)}</b> ${esc(x.pod || '')} – <a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.t)}</a> (${esc(x.miasto)}; cennik sprawdzony ${dataKr(x.zrd)})</li>`;
   return `<section class="card rk-glowa">${h.okruszki}
 <h1>${esc(pytanie(s, h.tydz))}</h1>
-<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}<a class="ol-pl" id="ol-pl" href="${h.baza}${h.sc}#polska">Cała Polska</a>${h.proba ? '' : MM().mapkaHtml(s, h.baza, ikona)}</div>${szukajHtml(L, h)}${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) + swietaHtml(D, h) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
+<div class="ol-w"><div class="we-sel ol-1">${SW.wyborWoj(D, h.baza, s, esc, h.sc)}</div><a class="ol-pl" id="ol-pl" href="${h.baza}${h.sc}#polska">Cała Polska</a>${h.proba ? '' : MM().mapkaHtml(s, h.baza, ikona)}</div>${szukajHtml(L, h)}${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) + swietaHtml(D, h) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
 ${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista"><ol class="we-l zw-l" id="we-l">\n${uloz(SW.bazowa(L), k => k.miasto, 2, D.dzis).map(k => kartaN(k, h)).join('\n')}\n</ol>${L.length > ILE_NARAZ ? WIEC : ''}</div>
 ${SW.PUSTO}
 ${MINELY}` : ''}
 ${ST.length ? `<section class="card" aria-labelledby="hst"><h2 id="hst">Stałe niedrogie miejsca w ${wm}</h2><p class="pyt">Dzień i godziny sprawdź u organizatora.</p><ul class="we-st">${ST.slice(0, 3).map(st1).join('')}</ul>${ST.length > 3 ? `<details class="zgl we-mst"><summary>Pokaż wszystkie (${ST.length})</summary><ul class="we-st">${ST.slice(3).map(st1).join('')}</ul></details>` : ''}</section>` : ''}
 ${formularz(s, h)}
-<section class="card">${SW.linijkaFerii(s, D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}${zasady(esc(NOTA))}${SW.miastaZwin(s, esc)}${h.proba ? '' : require('./strony_ramka.js').wklejWoj(s, h.baza)}</section>${h.proba ? '' : '\n' + MM().mapkaJs(s, D)}`;
+<section class="card">${SW.linijkaFerii(s, D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}${zasady(esc(NOTA))}${SW.miastaZwin(s, esc)}${linkiWoj(s, h)}${h.proba ? '' : require('./strony_ramka.js').wklejWoj(s, h.baza)}</section>${h.proba ? '' : '\n' + MM().mapkaJs(s, D)}`;
 }
+// zwykłe linki do wszystkich województw (mapa i lista wyboru działają tylko ze skryptem)
+const linkiWoj = (akt, h) => `<details class="zgl we-mst ol-wo"><summary>Wszystkie województwa</summary><p class="pyt">${WOJ.filter(w => w[1] !== akt).map(([n, w]) => `<a href="${h.baza}${h.sc}${w}/">${h.esc(n)}</a>`).join(' · ')}</p></details>`;
 // h: { esc, ikona, udostepnij, baza, zglUrl, okruszki, sc (adres listy: /weekend/ albo próba), ics(k) → adres pliku, proba, tydz (strona /w-tygodniu/) }
 function stronaWoj(s, D, h0) {
   if (h0.nowy) return stronaWojN(s, D, h0);
@@ -283,13 +285,13 @@ function polska(D, h0) {
   return { html: `<ol class="we-l${h.nowy ? ' zw-l' : ''}" id="we-l">\n${P.map(k => pliki[k.woj][k.id][0]).join('\n')}\n</ol>${WIEC}`, pierwsze: P, ob: Object.fromEntries(P.map(k => [k.id, ob[k.id]])), pliki,
     skrot: { w: W, d: dni, k: L.map(rek) }, pelny: { w: W, d: dni, m: M, k: L.map(k => rek(k).concat(k.id, M.indexOf(k.miasto), k.al.length ? [k.al.join(' ')] : [])) } };
 }
-// N413: Cała Polska – najpierw województwo (lista i zwinięta mapa z liczbami), potem 3 najlepsze oferty; filtry i cała lista po „Pokaż wszystkie” (#wszystkie) albo z linku z filtrem
+// N413: Cała Polska – najpierw województwo (lista) i mapa miejsc z całej Polski, potem 3 najlepsze oferty; filtry i cała lista po „Pokaż wszystkie” (#wszystkie) albo z linku z filtrem
 function stronaPolskaN(D, h) {
   const { esc, ikona } = h, L = D.karty, P = h.pl, n = ileOfert(L);
   return `<section class="card rk-glowa ol-nowa">${h.okruszki}
 <h1>${esc(pytanie('', h.tydz))}</h1>
 <p class="pyt we-d">Darmowe i tanie wyjścia. Wybierz swoje województwo.</p>
-<div class="mp-uk"><details class="mp-z ol-mp" id="ol-mp"><summary>${MP.mini('')}<span>Wybierz na mapie</span></summary>${SW.mapaPL(D, h.baza, '', esc, h.sc)}</details><script>if(matchMedia('(min-width:760px)').matches)document.getElementById('ol-mp').open=true</script><div class="ol-wyb"><div class="we-sel ol-1">${SW.wyborWoj(D, h.baza, '', esc, h.sc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${szukajHtml(L, h)}${L.length ? '' : '<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert. <b>Nowe oferty codziennie po 10:00.</b></p>'}${SW.INFO}</div></div></section>
+<div class="mp-uk">${h.proba ? '' : `<div>${MM().mapkaHtml('', h.baza, ikona)}</div>`}<div class="ol-wyb"><div class="we-sel ol-1">${SW.wyborWoj(D, h.baza, '', esc, h.sc)}</div><p class="pyt we-zap" id="we-zap" hidden></p>${szukajHtml(L, h)}${L.length ? '' : '<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert. <b>Nowe oferty codziennie po 10:00.</b></p>'}${SW.INFO}</div></div></section>
 ${SW.wyroznione('', D, h)}${P ? `<div id="ol-cz" data-p="3"><section class="card ol-fil" id="ol-fil" aria-labelledby="hfi"><h2 id="hfi">Wszystkie oferty</h2>${filtry(L, D, SW.wyborMiastaPL(L, esc))}${ileHtml(L)}</section>
 <div class="ol-3"><h2 class="we-sh" id="h3n">3 najlepsze oferty</h2><p class="pyt">Codziennie z innych trzech województw.</p></div>
 <div id="we-lista">${P.html}</div>
@@ -297,7 +299,7 @@ ${SW.wyroznione('', D, h)}${P ? `<div id="ol-cz" data-p="3"><section class="card
 ${SW.PUSTO}
 ${MINELY}
 ` : ''}${SW.terminyHtml(D, h)}${formularz('', h)}
-<section class="card">${swietaHtml(D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}${zasady(esc(NOTA))}</section>`;
+<section class="card">${swietaHtml(D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}${zasady(esc(NOTA))}${linkiWoj('', h)}</section>${h.proba ? '' : '\n' + MM().mapkaJs('', D)}`;
 }
 function stronaPolska(D, h) {
   if (h.nowy) return stronaPolskaN(D, h);
@@ -365,7 +367,7 @@ function przegladarka(NAR) {
   /*N*/
   function zwykle(m, pln) { if (ZW) ZW.odswiez({ v: fv, kto: fd, q: fs ? fq : '', dni: wyb().length, M: opc() ? opc().dataset.m.split('|') : null, m: m, lim: lim, ws: licz(function (k) { return wM(k, opc()) && maD(k) && maO(k, fd); }), all: licz(function (k) { return wMi(k, opc()); }), pln: pln, sa: L.length, PL: !!PL }); }
   /*-N*/
-  /*N*/function naMape() { if (PL || !g('mk')) return; var x = {}, o = opc(); L.forEach(function (k) { if (wM(k, o) && maD(k) && maO(k, fd) && maK(k, fv)) x[k.id] = 1; }); if (ZW) ZW.na(x); if (!fv && !fd && !fs && !wyb().length) x['*'] = o ? o.dataset.m.split('|') : 1; window.ILE_MAPKA_ID = x; if (window.ILE_MAPKA) window.ILE_MAPKA.ustaw(x); }/*-N*/
+  /*N*/function naMape() { if (!g('mk')) return; var x = {}, o = opc(); L.forEach(function (k) { if (wM(k, o) && maD(k) && maO(k, fd) && maK(k, fv)) x[k.id] = 1; }); if (ZW) ZW.na(x); if (!fv && !fd && !fs && !wyb().length) x['*'] = o ? o.dataset.m.split('|') : 1; window.ILE_MAPKA_ID = x; if (window.ILE_MAPKA) window.ILE_MAPKA.ustaw(x); }/*-N*/
   // --- treść karty: najbliższy dzień z wybranych (tekst, przypomnienie) ---
   function godziny(k) { var e = k.el.dataset, h = (e.h || '').split('|'), W = e.dni.split(' '); return k.D.map(function (d) { return h.length > 1 ? h[W.indexOf(d)] : h[0]; }); }
   function opisz(k) { var e = k.el.querySelector('.we-kd'); if (k.n) { k.kd = kiedyB(k.n[0], k.n[1], k.n[2], dz); if (e) e.textContent = k.kd; return; } if (e) e.textContent = k.kd = kiedyO(k.D, godziny(k), k.el.dataset.tg, dS);

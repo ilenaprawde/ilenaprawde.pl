@@ -1758,6 +1758,7 @@ ${probaW ? '' : analityka}
     // mapa miejsc (na żywo od 1.01.2027, zgoda właściciela): /weekend/mapa/ – strony_mapa.js; biblioteka i tło mapy tylko na tej stronie
     if (!proba && OKOL) { const MM = require('./strony_mapa.js'), sciez = 'weekend/mapa/index.html', kan = ORIGIN + '/weekend/mapa/', okr = [[SO.NAZWA, '/weekend/'], ['Mapa', '/weekend/mapa/']], m = MM.strona(D, { okruszki: okruszki([[SO.NAZWA, '/weekend/#polska'], ['Mapa']], BAZA) });
       const op = `${m.ile.pk.length} miejsc w całej Polsce: baseny, lodowiska, muzea, kina i sale zabaw z cenami. Wpisz adres i zobacz, co jest najbliżej.`;
+      zapisz(cel('weekend/mapa/punkty.json'), MM.punktyPL(D));   // punkty dla mapy na /weekend/ (Cała Polska)
       zapisz(cel(sciez), glowa(head({ title: MM.SEO.t, desc: op, canonical: kan, ld: ldOkr(okr, kan, bezSuf(MM.SEO.t), op) })).replace('</head>', css.replace('</head>', `<link rel="stylesheet" href="/lib/maplibre/maplibre-gl.css">\n<link rel="stylesheet" href="/mapa.css?v=${V('mapa.css')}">\n</head>`)) + `
 <body class="dz-abonamenty rkpage okpage wepage olpage mapage" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Co robić', 'w okolicy?'], baza: BAZA, menu: 'okol' })}

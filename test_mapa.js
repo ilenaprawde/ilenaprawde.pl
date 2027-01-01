@@ -38,7 +38,12 @@ function stronaOk(html, adr, sc, akt) {
 }
 // N399: „W okolicy” – włączone: stary adres /w-tygodniu/… ma mapę prowadzącą do /weekend/…; wyłączone: sprawdzamy też próbę /proba/w-okolicy/
 const OKOL = SW.OKOL(), ADR = OKOL ? '/weekend/' : '/w-tygodniu/', PROBA = '/proba/w-okolicy/';
-for (const sc of ['/weekend/', '/w-tygodniu/', ...(OKOL ? [] : [PROBA])]) for (const s of ['', ...S16]) stronaOk(fs.readFileSync(plikStr(sc + s), 'utf8'), sc + s, OKOL ? '/weekend/' : sc, s);
+// 1.01.2027 (uwaga właściciela: „Moze byc wszedzie nowa?”): na /weekend/… zamiast rysowanej mapy jest mapa miejsc (strony_mapa.js → mapka); województwo z listy, a zwykłe linki zwinięte na dole
+const NOWA = fs.readFileSync(plikStr('/weekend/'), 'utf8').includes('id="mk"');
+if (NOWA) for (const sc of ['/weekend/', '/w-tygodniu/']) for (const s of ['', ...S16]) { const t = fs.readFileSync(plikStr(sc + s), 'utf8'), O = lista(t, 'we-woj'), a = sc + s;
+  ok(!/class="mp"/.test(t) && (t.match(/id="mk"/g) || []).length === 1, a + ': jedna, nowa mapa'); ok(S16.every(x => O[x]) && O.polska && O[s || 'polska'].akt, a + ': lista 16 województw i „Cała Polska”', O);
+  const L = (/ol-wo"[^]*?<\/details>/.exec(t) || [''])[0]; ok(S16.every(x => x === s || L.includes(`href="/weekend/${x}/"`)), a + ': zwykłe linki do województw'); }
+if (!NOWA) for (const sc of ['/weekend/', '/w-tygodniu/', ...(OKOL ? [] : [PROBA])]) for (const s of ['', ...S16]) stronaOk(fs.readFileSync(plikStr(sc + s), 'utf8'), sc + s, OKOL ? '/weekend/' : sc, s);
 const OKA = fs.readFileSync(plikStr('/okazje/'), 'utf8'), JEST_O = /id="ok-woj"/.test(OKA);   // bez atrakcji nie ma filtra ani mapy (N282)
 if (JEST_O) { const A = mapaZ(OKA, '/okazje/'), O = lista(OKA, 'ok-woj'); S16.forEach(s => ok(A[s].n === ((O[SW.wojNazwa(s)] || {}).n || 0) && A[s].href === '/okazje/#woj=' + s, '/okazje/: liczba i link ' + s, [A[s], O[SW.wojNazwa(s)]])); } else ok(!/class="mp"/.test(OKA), '/okazje/ bez atrakcji: bez mapy');
 
@@ -67,7 +72,7 @@ if (JEST_O) { const A = mapaZ(OKA, '/okazje/'), O = lista(OKA, 'ok-woj'); S16.fo
   const szer = await (async () => { const c = await kon(375, 667), p = await otworz(c, '/w-tygodniu/'), x = await p.evaluate(() => { const k = document.createElement('canvas').getContext('2d'); k.font = '600 100px ' + getComputedStyle(document.body).getPropertyValue('--sans'); return k.measureText('zachodniopomorskie').width; }); await c.close(); return x > 1080; })();
   if (szer) console.log('uwaga: bardzo szeroka czcionka systemu – bez oceny nakładania napisów i pierwszego ekranu');
   for (const w of [375, 320]) { const c = await kon(w, 667);
-    for (const u of ['/weekend/', '/w-tygodniu/', '/w-tygodniu/podlaskie/', ...(OKOL ? [] : [PROBA, PROBA + 'warminsko-mazurskie/']), ...(JEST_O ? ['/okazje/'] : []), '/p/weekend/', '/p/weekend/podlaskie/']) { const p = await otworz(c, u), N = `${u} ${w} px: `;
+    for (const u of [...(NOWA ? [] : ['/weekend/', '/w-tygodniu/', '/w-tygodniu/podlaskie/']), ...(OKOL ? [] : [PROBA, PROBA + 'warminsko-mazurskie/']), ...(JEST_O ? ['/okazje/'] : []), '/p/weekend/', '/p/weekend/podlaskie/']) { const p = await otworz(c, u), N = `${u} ${w} px: `;
       const m0 = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, dol: document.querySelector('.mp-s').getBoundingClientRect().bottom, m: (e => e && e.getBoundingClientRect().height)(document.querySelector('.mp-z summary')) }));
       ok(m0.sw <= w, N + 'bez przewijania w bok', m0.sw); if (m0.m) ok(m0.m >= 44, N + 'przycisk „Zmień województwo” ≥ 44 px', m0.m);
       if (w === 375 && !szer && /^\/(weekend|w-tygodniu|okazje)\/$/.test(u)) ok(p.nowa ? p.nowa.woj <= 667 && p.nowa.mapa <= 667 : m0.dol <= 720, N + 'wybór województwa na pierwszym ekranie 667 px', p.nowa || m0.dol);
@@ -80,12 +85,12 @@ if (JEST_O) { const A = mapaZ(OKA, '/okazje/'), O = lista(OKA, 'ok-woj'); S16.fo
         const P = document.querySelector('.mp-pl').getBoundingClientRect(); return { zle, px: Math.min(...px), nach, pl: P.height }; });
       ok(!z.zle.length, N + 'palec trafia w każde województwo (44 px)', z.zle); ok(z.px >= 11, N + 'napisy na mapie ≥ 11 px', z.px); if (!szer) ok(!z.nach.length, N + 'napisy nie nachodzą na siebie', z.nach); ok(z.pl >= 44, N + '„Cała Polska” ≥ 44 px', z.pl); await p.close(); }
     await c.close(); }
-  { // klik: znacznik ?z=, filtry z adresu, zapis dopiero po wyborze; lista działa tak samo
+  if (!NOWA) { // klik: znacznik ?z=, filtry z adresu, zapis dopiero po wyborze; lista działa tak samo
     const c = await kon(375, 667), p = await otworz(c, ADR + '?z=obraz#rodzaj=darmo'), LS = () => p.evaluate(() => localStorage.getItem('ile_weekend_woj_v1'));
     ok(await LS() === null, 'przed wyborem nic nie zapisujemy'); await p.click('.mp a[data-w=opolskie]'); await p.waitForURL('**' + ADR + 'opolskie/?z=obraz#rodzaj=darmo'); ok(await LS() === 'opolskie', 'klik w mapę zapamiętuje wybór');
     await p.click('.mp-z summary'); await p.click('.mp-pl'); await p.waitForURL('**' + ADR + '?z=obraz#rodzaj=darmo'); ok(await LS() === 'polska', '„Cała Polska” zapamiętana');
     await p.selectOption('#we-woj', 'lubuskie'); await p.waitForURL('**' + ADR + 'lubuskie/?z=obraz#rodzaj=darmo'); await p.click('.mp-z summary'); await p.selectOption('#we-woj', 'slaskie'); await p.waitForURL('**' + ADR + 'slaskie/**'); ok(true, 'lista działa'); await c.close(); }
-  { // klawiatura i brak JS
+  if (!NOWA) { // klawiatura i brak JS
     const c = await kon(1280, 900), p = await otworz(c, ADR); await p.evaluate(() => { const F = [...document.querySelectorAll('a[href],button,select,input,summary')].filter(e => e.getClientRects().length && e.tabIndex >= 0), i = F.findIndex(e => e.matches('.mp a[data-w]')); F[i - 1].focus(); }); await p.keyboard.press('Tab'); const f = await p.evaluate(() => ({ w: document.activeElement.dataset.w, ob: document.querySelector('.mp-ob').getAttribute('href'), tu: document.querySelector('.mp-ob').classList.contains('mp-tu'), x: document.querySelector('.mp-s').getBoundingClientRect().right < document.querySelector('#we-woj').getBoundingClientRect().left }));
     ok(f.w === 'dolnoslaskie' && f.ob === '#mp-dolnoslaskie' && f.tu, 'klawiatura: Tab zaznacza województwo grubym obrysem', f); ok(f.x, 'komputer: mapa obok listy'); await p.keyboard.press('Enter'); await p.waitForURL('**' + ADR + 'dolnoslaskie/'); await c.close();
     const c2 = await kon(375, 667, { javaScriptEnabled: false }), p2 = await otworz(c2, ADR); if (await p2.locator('#ol-mp:not([open]) summary').count()) await p2.click('#ol-mp summary'); await p2.click('.mp a[data-w=podlaskie]'); await p2.waitForURL('**' + ADR + 'podlaskie/'); await p2.click('.mp-z summary'); await p2.click('.mp a[data-w=slaskie]'); await p2.waitForURL('**' + ADR + 'slaskie/'); ok(true, 'działa bez JS'); await c2.close(); }

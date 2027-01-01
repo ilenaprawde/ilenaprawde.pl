@@ -78,7 +78,7 @@ function filtr(html, s, h, analityka, zywo) {   // html = strona „W okolicy”
   const DUZY = "matchMedia('(min-width:900px)').matches";
   if (s) {
     ile(/(<div class="ol-w">[^]*?id="ol-pl"[^]*?<\/a><\/div>)([^]*?)(<\/section>)/, (x, a, b, c) => `<div class="fk"><div class="fk-l">${a}</div><div class="fk-p">${b}</div></div>${c}`, 'dwie kolumny');
-    html = html.replace('</body>', `<script>(function(m){if(m&&m.open)m.dispatchEvent(new Event('toggle'))})(document.querySelector('.ol-w .mp-z'))</script>\n</body>`);   // liczby na mapie liczą się z filtrami od razu
+html = html.replace(/<select id="we-woj"[^]*?<\/select>/, x => x.replace(/(<option value="([a-z-]+)"[^>]*>[^<]*\()(\d+)\)/g, (y, a, w, n) => a + (+n + karty(w === 'polska' ? '' : w, h.dzis).length) + ')'));   // liczby w liście województw razem ze zwykłymi cenami
   } else if (/id="ol-fil"/.test(html)) ile(/(<section class="card ol-fil"[^]*?<\/section>)/, x => x + `<script>if(${DUZY})(function(f,w){var d=document.createElement('div');d.className='fk-p';while(f.children[1])d.appendChild(f.children[1]);w.appendChild(d);f.className+=' fk-pusta'})(document.getElementById('ol-fil'),document.querySelector('.ol-wyb'))</script>`, 'filtry obok mapy');
   const N = K.length, doN = (re) => { html = html.replace(re, (x, a, n, b) => a + (+n + N) + b); };
   doN(/(data-f="" aria-pressed="true">Wszystkie <i>\()(\d+)(\)<\/i>)/); doN(/(id="ol-wsz" href="#wszystkie">Pokaż wszystkie \()(\d+)(\))/);   // te same liczby przed startem skryptu
