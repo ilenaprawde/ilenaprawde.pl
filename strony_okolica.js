@@ -56,6 +56,7 @@ function kiedyO(D, G, tg, S) {
 // N400: karta bez konkretnego dnia (atrakcje): wyp = zakup min. N dni przed wizytą, rok = bilet na sezon, doo = do kiedy kupić
 function kiedyB(wyp, rok, doo, dz) {
   if (wyp) return 'Wizyta od ' + krD(plusD(dz, wyp)) + ', jeśli kupisz dziś';
+  if (rok < 0) return 'Dzień i godziny sprawdź u organizatora';   // stałe miejsce
   if (rok) return (doo ? 'Kup do ' + krD(doo) + ', wizyty ' : 'Wizyty ') + (dz < rok + '-04-01' ? 'dopiero ' : '') + 'w sezonie ' + rok;
   return 'W dniu, który wybierzesz';
 }
@@ -146,8 +147,21 @@ function dane(DW, DT, I) {   // N400: I = window.ILE (dane.js) → także atrakc
   const od = L => (L || []).map(k => Object.assign({}, k, { dni: k.dni.filter(d => d.d >= dzis).sort((a, b) => a.d < b.d ? -1 : 1) })).filter(k => k.dni.length);
   let karty = polacz(od((F.karty || []).filter(k => trwa(k.woj))).concat(od(DW.karty), od(DT.karty)).map(k => bezMinionych(k, dzis)));
   if (I) karty = SA.dodaj(karty, I, dzis, F);
+  if (I) karty = zeStalymi(karty, DW.staleW || {}, dzis);
   const wyd = [DW.wydanie, DT.wydanie].filter(d => d && d <= dzis).sort();
   return { karty, okres: karty.length ? 1 : null, dzis, ferie: F, swieta: !!(DW.weekend && DW.weekend.swieta), staleW: DW.staleW || {}, wydanie: wyd[wyd.length - 1] || null };
+}
+// 1.01.2027 (właściciel: „to też nie powinno być osobno”): stałe miejsca bez znanego dnia to zwykłe karty na końcu listy („Niedrogie” / „Za darmo”), nie osobna sekcja
+function zeStalymi(karty, staleW, dzis) {
+  const out = karty.slice();
+  WOJ.forEach(([wojN, woj]) => stale(woj, { dzis, karty, staleW }).forEach(x => {
+    if (!x.miasto || !SW.KAT[x.kat]) return;
+    let id = 'stale-' + slug(x.miasto + ' ' + x.t).slice(0, 50).replace(/-+$/, ''); while (out.some(k => k.id === id)) id += '-2';
+    const cr = /rodzina 2\+2: (\d+(?:,\d\d)?) zł/.exec(x.pod || ''), darmo = x.kw === 0;
+    out.push({ id, woj, wojN, miasto: x.miasto, t: x.t, org: x.org || x.t, url: x.url, kat: x.kat, rodzaj: darmo ? 'darmo' : 'niedroga', kw: x.kw, pod: x.pod || '', cr: cr ? +cr[1].replace(',', '.') : null, co: null,
+      dla: 'wszyscy', dzieci: x.kat === 'basen' || x.kat === 'zoo', sek: 2, opis: '', war: '', rez: '', podstawa: '', zrd: x.zrd, stala: true, atr: true, dni: [], al: [], cz: [{ dni: [], war: '', rez: '' }], bezD: { wyp: 0, rok: -1, do: '' } });
+  }));
+  return out;
 }
 // „Stałe niedrogie miejsca” – sprawdzone w ostatnich 35 dniach, bez tych, które są już na liście
 function stale(s, D) {
@@ -389,7 +403,7 @@ function przegladarka(NAR) {
   function rodz(v) { fv = v; f.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.f === v ? 'true' : 'false'); }); }
   function kto(v) { fd = v; if (dla) dla.value = v; }
   function start() { return OP.st === 'tydzien' ? TY : OP.we && /[?&]z=(fbweekend|tgkanal|organizator|grupa)(&|$)/.test(location.search) ? WK : []; }   // /w-tygodniu/ = dni pon.–pt.; link z posta „na weekend” = najbliższy weekend
-  function idz(id) { var k = byId[id]; if (!k || !zyje(k)) return false; dS = {}; odk[k.id] = 1; rodz(''); kto(''); if (sz) { sz.value = ''; bezS(); } if (msc && !wM(k, opc())) msc.value = ''; lim = NAR; pin = k.id; if (inf) inf.hidden = true; pokaz(function () { /*N*/var de = k.el && k.el.querySelector('details'); if (de) de.open = true; /*-N*/if (k.el) k.el.scrollIntoView({ block: 'start' }); }); return true; }
+  function idz(id) { var k = byId[id]; if (!k || !zyje(k)) return false; dS = {}; odk[k.id] = 1; rodz(''); kto(''); if (sz) { sz.value = ''; bezS(); } if (msc && !wM(k, opc())) msc.value = ''; lim = NAR; pin = k.id; if (inf) inf.hidden = true; mapa(); pokaz(function () { /*N*/var de = k.el && k.el.querySelector('details'); if (de) de.open = true; /*-N*/if (k.el) k.el.scrollIntoView({ block: 'start' }); }); return true; }
   function zAdresu() { var h = location.hash, P = {}, o, v; if (/^#w-/.test(h)) { if (idz(h.slice(3))) return; h = ''; }
     h.slice(1).split('&').forEach(function (x) { var i = x.indexOf('='); if (i > 0) try { v = decodeURIComponent(x.slice(i + 1)); P[x.slice(0, i)] = /^(dni|szukaj)$/.test(x.slice(0, i)) ? v : slug(v); } catch (e) { P[x.slice(0, i)] = ''; } });
     var r = P.rodzaj || '', x; for (x in RN) if (RN[x] === r) r = x; rodz(f.length && RN[r] ? r : ''); kto(dla && (P.dla === 'dzieci' || P.dla === 'znajomi') ? P.dla : '');

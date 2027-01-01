@@ -57,6 +57,7 @@ return t + ' · także ' + (R.length < 3 ? R.map(function (d) { return K[dzT(d)]
 }
 function kiedyB(wyp, rok, doo, dz) {
 if (wyp) return 'Wizyta od ' + krD(plusD(dz, wyp)) + ', jeśli kupisz dziś';
+if (rok < 0) return 'Dzień i godziny sprawdź u organizatora';   // stałe miejsce
 if (rok) return (doo ? 'Kup do ' + krD(doo) + ', wizyty ' : 'Wizyty ') + (dz < rok + '-04-01' ? 'dopiero ' : '') + 'w sezonie ' + rok;
 return 'W dniu, który wybierzesz';
 }

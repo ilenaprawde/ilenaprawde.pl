@@ -99,7 +99,7 @@ function miejsce(o, wl = SW.OKOL()) { const w = o && o.kat === 'atrakcje' && wl 
 // linijki karty (haczyk warHtml w strony_okolica.js): co znaczy brak dnia, do kiedy, warunki
 function linie(k, esc) {
   const b = k.bezD, w = (n, t) => `<p class="we-w"><b>${n}:</b> ${t}</p>`;
-  return (b && b.wyp ? w('Nie na dziś', `ta cena działa, gdy kupisz bilet co najmniej ${b.wyp} dni przed wizytą.`) : b && b.rok ? w('Nie na dziś', `kupujesz teraz, a wchodzisz w sezonie ${b.rok}.`) : b ? w('Dzień i godziny', 'sprawdź u organizatora.') : '')
+  return (b && b.wyp ? w('Nie na dziś', `ta cena działa, gdy kupisz bilet co najmniej ${b.wyp} dni przed wizytą.`) : b && b.rok > 0 ? w('Nie na dziś', `kupujesz teraz, a wchodzisz w sezonie ${b.rok}.`) : b && !b.rok ? w('Dzień i godziny', 'sprawdź u organizatora.') : '')
     + (k.okDo ? w('Do kiedy', dataKr(k.okDo) + '.' + k.okDo.slice(0, 4)) : k.okKiedy && !(b && b.wyp) ? w('Do kiedy', esc(k.okKiedy)) : '') + (k.war ? w('Warunki', SW.linie(k.war, esc)) : '');
 }
 module.exports = { dodaj, aktywne, miejsce, linie, kartaZ, dniOferty, wtyg, ceny, miastoO, taSamaAtr, swieto, bezSzkoly, slug };
