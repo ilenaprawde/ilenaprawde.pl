@@ -3665,9 +3665,786 @@
    "a": "Plac Krakowski, Gliwice",
    "y": 50.2921,
    "x": 18.6729
+  },
+  "Zator, aleja 3 Maja 2": {
+   "a": "aleja 3 Maja 2, Zator",
+   "y": 49.99835,
+   "x": 19.4144
+  },
+  "Inwałd, Wadowicka 169": {
+   "a": "Wadowicka 169, Inwałd",
+   "y": 49.86814,
+   "x": 19.41147
+  },
+  "Łódź, aleja Unii Lubelskiej 4": {
+   "a": "aleja Unii Lubelskiej 4, Łódź",
+   "y": 51.76365,
+   "x": 19.4227
+  },
+  "Mszczonów, Warszawska 52": {
+   "a": "Warszawska 52, Mszczonów",
+   "y": 51.97854,
+   "x": 20.52565
+  },
+  "Czeladź, Dehnelów 2": {
+   "a": "Dehnelów 2, Czeladź",
+   "y": 50.30813,
+   "x": 19.06969
+  },
+  "Kraków, Kopernika 27": {
+   "a": "Kopernika 27, Kraków",
+   "y": 50.0637,
+   "x": 19.95524
+  },
+  "Wrocław, Sienkiewicza 23": {
+   "a": "Sienkiewicza 23, Wrocław",
+   "y": 51.11682,
+   "x": 17.04752
+  },
+  "Kletno, Kopalnia Uranu w Kletnie": {
+   "a": "Kopalnia Uranu w Kletnie, Kletno",
+   "y": 50.2481,
+   "x": 16.8448
+  },
+  "Kowary, Podgórze 54": {
+   "a": "Podgórze 54, Kowary",
+   "y": 50.76329,
+   "x": 15.84398
+  },
+  "Kowary, Zamkowa 9": {
+   "a": "Zamkowa 9, Kowary",
+   "y": 50.80112,
+   "x": 15.83027
+  },
+  "Walim, Sztolnie Walimskie": {
+   "a": "3 Maja 26, Walim",
+   "y": 50.6884,
+   "x": 16.4441
+  },
+  "Jugowice, Górna 71": {
+   "a": "Górna 71, Jugowice",
+   "y": 50.70396,
+   "x": 16.41477
+  },
+  "Kraków, aleja Jana Pawła II 39": {
+   "a": "aleja Jana Pawła II 39, Kraków",
+   "y": 50.07695,
+   "x": 19.98981
+  },
+  "Kraków, Karmelicka 3": {
+   "a": "Karmelicka 3, Kraków",
+   "y": 50.06383,
+   "x": 19.93275
+  },
+  "Kraków, Kopiec Kościuszki": {
+   "a": "aleja Waszyngtona 1, Kraków",
+   "y": 50.0549,
+   "x": 19.8934
+  },
+  "Zakopane, Piłsudskiego 38": {
+   "a": "Piłsudskiego 38, Zakopane",
+   "y": 49.28101,
+   "x": 19.9624
+  },
+  "Karpacz, Turystyczna 4": {
+   "a": "Turystyczna 4, Karpacz",
+   "y": 50.76767,
+   "x": 15.72917
+  },
+  "Karpacz, Kolejowa 3": {
+   "a": "Kolejowa 3, Karpacz",
+   "y": 50.78252,
+   "x": 15.76163
+  },
+  "Karpacz, Mickiewicza 1a": {
+   "a": "Mickiewicza 1a, Karpacz",
+   "y": 50.77388,
+   "x": 15.74987
+  },
+  "Kłodzko, Twierdza Kłodzko z podziemnym labiryntem": {
+   "a": "Grodzisko 1, Kłodzko",
+   "y": 50.4403,
+   "x": 16.6528
+  },
+  "Srebrna Góra, Kręta 4": {
+   "a": "Kręta 4, Srebrna Góra",
+   "y": 50.57402,
+   "x": 16.64227
+  },
+  "Warszawa, plac Defilad 1": {
+   "a": "plac Defilad 1, Warszawa",
+   "y": 52.23192,
+   "x": 21.00678
+  },
+  "Władysławowo, gen. Hallera 15": {
+   "a": "gen. Hallera 15, Władysławowo",
+   "y": 54.79443,
+   "x": 18.40795
+  },
+  "Warszawa, Kolejowa 8A": {
+   "a": "Kolejowa 8A, Warszawa",
+   "y": 52.22449,
+   "x": 20.9777
+  },
+  "Mory, Wspólna Droga 1": {
+   "a": "Wspólna Droga 1, Mory",
+   "y": 52.21482,
+   "x": 20.85987
+  },
+  "Katowice, Chorzowska 100": {
+   "a": "Chorzowska 100, Katowice",
+   "y": 50.26765,
+   "x": 19.00749
+  },
+  "Warszawa, Muzeum Warszawskiej Pragi": {
+   "a": "Targowa 50, Warszawa",
+   "y": 52.2517,
+   "x": 21.0395
+  },
+  "Ujazd, Zamek Krzyżtopór": {
+   "a": "Zamek Krzyżtopór, Ujazd",
+   "y": 50.714,
+   "x": 21.3104
+  },
+  "Borysew, Zoo Safari Borysew": {
+   "a": "Zoo Safari Borysew, Borysew",
+   "y": 51.8818,
+   "x": 18.9416
+  },
+  "Mamerki, Mamerki": {
+   "a": "Mamerki, Mamerki",
+   "y": 54.19,
+   "x": 21.6514
+  },
+  "Gdańsk, plac Solidarności 1": {
+   "a": "plac Solidarności 1, Gdańsk",
+   "y": 54.36101,
+   "x": 18.64937
+  },
+  "Gdańsk, Ratusz Głównego Miasta": {
+   "a": "Długa 46, Gdańsk",
+   "y": 54.3489,
+   "x": 18.6526
+  },
+  "Gdańsk, Ołowianka 1": {
+   "a": "Ołowianka 1, Gdańsk",
+   "y": 54.3524,
+   "x": 18.66017
+  },
+  "Hel, Helska 16": {
+   "a": "Helska 16, Hel",
+   "y": 54.62301,
+   "x": 18.8016
+  },
+  "Szymbark, Szymbarskich Zakładników 12": {
+   "a": "Szymbarskich Zakładników 12, Szymbark",
+   "y": 54.20646,
+   "x": 18.10735
+  },
+  "Bytów, Zamkowa 2": {
+   "a": "Zamkowa 2, Bytów",
+   "y": 54.16871,
+   "x": 17.49188
+  },
+  "Świnoujście, Ku Morzu 5": {
+   "a": "Ku Morzu 5, Świnoujście",
+   "y": 53.91699,
+   "x": 14.28572
+  },
+  "Szczecin, Kolumba 2": {
+   "a": "Kolumba 2, Szczecin",
+   "y": 53.41925,
+   "x": 14.55217
+  },
+  "Poznań, Wiankowa 2": {
+   "a": "Wiankowa 2, Poznań",
+   "y": 52.39994,
+   "x": 16.98002
+  },
+  "Biskupin, Muzeum Archeologiczne w Biskupinie": {
+   "a": "Muzeum Archeologiczne w Biskupinie, Biskupin",
+   "y": 52.7865,
+   "x": 17.7455
+  },
+  "Bydgoszcz, Exploseum": {
+   "a": "Exploseum, Bydgoszcz",
+   "y": 53.0712,
+   "x": 18.076
+  },
+  "Bydgoszcz, Mennica 10": {
+   "a": "Mennica 10, Bydgoszcz",
+   "y": 53.1229,
+   "x": 17.99492
+  },
+  "Toruń, Szeroka 35": {
+   "a": "Szeroka 35, Toruń",
+   "y": 53.01028,
+   "x": 18.60605
+  },
+  "Toruń, Chrobrego 86": {
+   "a": "Chrobrego 86, Toruń",
+   "y": 53.0403,
+   "x": 18.63302
+  },
+  "Toruń, Wały gen. Sikorskiego 19": {
+   "a": "Wały gen. Sikorskiego 19, Toruń",
+   "y": 53.01336,
+   "x": 18.60345
+  },
+  "Tomaszów Mazowiecki, Groty Nagórzyckie": {
+   "a": "Pod Grotami 2, Tomaszów Mazowiecki",
+   "y": 51.499,
+   "x": 19.9951
+  },
+  "Tomaszów Mazowiecki, Modrzewskiego 9": {
+   "a": "Modrzewskiego 9, Tomaszów Mazowiecki",
+   "y": 51.51842,
+   "x": 20.0365
+  },
+  "Pszczyna, Brama Wybrańców 1": {
+   "a": "Brama Wybrańców 1, Pszczyna",
+   "y": 49.97835,
+   "x": 18.94042
+  },
+  "Pszczyna, Żorska 5": {
+   "a": "Żorska 5, Pszczyna",
+   "y": 49.97812,
+   "x": 18.93023
+  },
+  "Ustroń, Zdrojowa 16": {
+   "a": "Zdrojowa 16, Ustroń",
+   "y": 49.71903,
+   "x": 18.83001
+  },
+  "Moszna, Zamkowa 1": {
+   "a": "Zamkowa 1, Moszna",
+   "y": 50.44044,
+   "x": 17.76797
+  },
+  "Wadowice, Kościelna 7": {
+   "a": "Kościelna 7, Wadowice",
+   "y": 49.88336,
+   "x": 19.49396
+  },
+  "Zubrzyca Górna, Orawski Park Etnograficzny": {
+   "a": "Orawski Park Etnograficzny, Zubrzyca Górna",
+   "y": 49.5705,
+   "x": 19.6329
+  },
+  "Kraków, Paderewskiego 4": {
+   "a": "Paderewskiego 4, Kraków",
+   "y": 50.06662,
+   "x": 19.94094
+  },
+  "Kraków, Krakow Arcade Museum": {
+   "a": "Krakow Arcade Museum, Kraków",
+   "y": 50.0681,
+   "x": 20.0147
+  },
+  "Poznań, Głogowska 14": {
+   "a": "Głogowska 14, Poznań",
+   "y": 52.40247,
+   "x": 16.90967
+  },
+  "Rybnik, Mościckiego 3": {
+   "a": "Mościckiego 3, Rybnik",
+   "y": 50.06204,
+   "x": 18.46786
+  },
+  "Dąbrowa Górnicza, Nemo": {
+   "a": "Nemo, Dąbrowa Górnicza",
+   "y": 50.319,
+   "x": 19.1938
+  },
+  "Sierpc, Skansen w Sierpcu": {
+   "a": "Narutowicza 64, Sierpc",
+   "y": 52.8654,
+   "x": 19.6362
+  },
+  "Opinogóra Górna, Krasińskiego 9": {
+   "a": "Krasińskiego 9, Opinogóra Górna",
+   "y": 52.90575,
+   "x": 20.71688
+  },
+  "Radom, Szydłowiecka 30": {
+   "a": "Szydłowiecka 30, Radom",
+   "y": 51.36737,
+   "x": 21.08219
+  },
+  "Szydłowiec, Sowińskiego 2": {
+   "a": "Sowińskiego 2, Szydłowiec",
+   "y": 51.22631,
+   "x": 20.85319
+  },
+  "Kozłówka, Pałac Zamoyskich": {
+   "a": "Kozłówka 3, Kozłówka",
+   "y": 51.4596,
+   "x": 22.4895
+  },
+  "Płock, Norbertańska 2": {
+   "a": "Norbertańska 2, Płock",
+   "y": 52.53689,
+   "x": 19.70081
+  },
+  "Toruń, Bydgoska 7": {
+   "a": "Bydgoska 7, Toruń",
+   "y": 53.00856,
+   "x": 18.59156
+  },
+  "Gliwice, Fredry 6": {
+   "a": "Fredry 6, Gliwice",
+   "y": 50.30179,
+   "x": 18.66919
+  },
+  "Łódź, aleja Piłsudskiego 61": {
+   "a": "aleja Piłsudskiego 61, Łódź",
+   "y": 51.76052,
+   "x": 19.4799
+  },
+  "Kórnik, Parkowa 5": {
+   "a": "Parkowa 5, Kórnik",
+   "y": 52.24497,
+   "x": 17.09919
+  },
+  "Rogów, Leśna 5b": {
+   "a": "Leśna 5b, Rogów",
+   "y": 51.82217,
+   "x": 19.90244
+  },
+  "Jelenia Góra, Zamek Chojnik": {
+   "a": "Zamek Chojnik, Jelenia Góra",
+   "y": 50.8338,
+   "x": 15.6441
+  },
+  "Lublin, aleja Warszawska 96": {
+   "a": "aleja Warszawska 96, Lublin",
+   "y": 51.26204,
+   "x": 22.50651
+  },
+  "Żywiec, Zamkowa 2": {
+   "a": "Zamkowa 2, Żywiec",
+   "y": 49.68813,
+   "x": 19.20018
+  },
+  "Drozdowo, Główna 38": {
+   "a": "Główna 38, Drozdowo",
+   "y": 53.15206,
+   "x": 22.17045
+  },
+  "Liw, Batorego 2": {
+   "a": "Batorego 2, Liw",
+   "y": 52.37354,
+   "x": 21.96991
+  },
+  "Wieliczka, Daniłowicza 10": {
+   "a": "Daniłowicza 10, Wieliczka",
+   "y": 49.98307,
+   "x": 20.05576
+  },
+  "Bochnia, Campi 15": {
+   "a": "Campi 15, Bochnia",
+   "y": 49.96906,
+   "x": 20.4172
+  },
+  "Chorzów, Promenada gen. Jerzego Ziętka 7": {
+   "a": "Promenada gen. Jerzego Ziętka 7, Chorzów",
+   "y": 50.28028,
+   "x": 18.99113
+  },
+  "Kraków, Kasy Oszczędności Miasta Krakowa 14": {
+   "a": "Kasy Oszczędności Miasta Krakowa 14, Kraków",
+   "y": 50.05522,
+   "x": 19.85498
+  },
+  "Zabrze, 3 Maja 93": {
+   "a": "3 Maja 93, Zabrze",
+   "y": 50.28958,
+   "x": 18.79145
+  },
+  "Zabrze, Wolności 408": {
+   "a": "Wolności 408, Zabrze",
+   "y": 50.29566,
+   "x": 18.80601
+  },
+  "Zakopane, Na Gubałówkę 4": {
+   "a": "Na Gubałówkę 4, Zakopane",
+   "y": 49.29853,
+   "x": 19.94546
+  },
+  "Szczecin, 1 Maja 35": {
+   "a": "1 Maja 35, Szczecin",
+   "y": 53.44342,
+   "x": 14.5757
+  },
+  "Warszawa, Wspólna 4": {
+   "a": "Wspólna 4, Warszawa",
+   "y": 52.2459,
+   "x": 21.18332
+  },
+  "Zator, Parkowa 7": {
+   "a": "Parkowa 7, Zator",
+   "y": 49.98866,
+   "x": 19.44374
+  },
+  "Rabka-Zdrój, Podhalańska 1": {
+   "a": "Podhalańska 1, Rabka-Zdrój",
+   "y": 49.60732,
+   "x": 19.94609
+  },
+  "Inwałd, Wadowicka 167": {
+   "a": "Wadowicka 167, Inwałd",
+   "y": 49.86777,
+   "x": 19.40877
+  },
+  "Krasiejów, 1 Maja 10": {
+   "a": "1 Maja 10, Krasiejów",
+   "y": 50.66002,
+   "x": 18.26741
+  },
+  "Bałtów, Bałtowski Kompleks Turystyczny": {
+   "a": "Bałtowski Kompleks Turystyczny, Bałtów",
+   "y": 51.0178,
+   "x": 21.5484
+  },
+  "Solec Kujawski, Sportowa 1": {
+   "a": "Sportowa 1, Solec Kujawski",
+   "y": 53.07952,
+   "x": 18.23448
+  },
+  "Ochaby Małe, Dream Park Ochaby": {
+   "a": "Hodowlana 2, Ochaby Małe",
+   "y": 49.8558,
+   "x": 18.7613
+  },
+  "Międzyzdroje, Nowomyśliwska 98": {
+   "a": "Nowomyśliwska 98, Międzyzdroje",
+   "y": 53.91558,
+   "x": 14.43469
+  },
+  "Niemcza, Arboretum Wojsławice": {
+   "a": "Wojsławice 2, Niemcza",
+   "y": 50.7117,
+   "x": 16.8607
+  },
+  "Ojców, Jaskinia Łokietka": {
+   "a": "Jaskinia Łokietka, Ojców",
+   "y": 50.2006,
+   "x": 19.8176
+  },
+  "Ściegny, Western City": {
+   "a": "Western City, Ściegny",
+   "y": 50.7829,
+   "x": 15.7817
+  },
+  "Kamieniec Ząbkowicki, Pałac Marianny Orańskiej": {
+   "a": "Pałac Marianny Orańskiej, Kamieniec Ząbkowicki",
+   "y": 50.5211,
+   "x": 16.8812
+  },
+  "Mościska, Farma Iluzji": {
+   "a": "Farma Iluzji, Mościska",
+   "y": 51.656,
+   "x": 21.6928
+  },
+  "Trzcianki, Magiczne Ogrody": {
+   "a": "Magiczne Ogrody, Trzcianki",
+   "y": 51.3648,
+   "x": 21.9107
+  },
+  "Parcz, Mazurolandia": {
+   "a": "Mazurolandia, Parcz",
+   "y": 54.0822,
+   "x": 21.5201
+  },
+  "Sarbsk, Foki 1": {
+   "a": "Foki 1, Sarbsk",
+   "y": 54.74051,
+   "x": 17.64506
+  },
+  "Mirachowo, Kartuska 30": {
+   "a": "Kartuska 30, Mirachowo",
+   "y": 54.3991,
+   "x": 18.04371
+  },
+  "Rogowo, Kolejowa 99": {
+   "a": "Kolejowa 99, Rogowo",
+   "y": 52.74184,
+   "x": 17.65076
+  },
+  "Trzebaw, Poznańska 1": {
+   "a": "Poznańska 1, Trzebaw",
+   "y": 52.29707,
+   "x": 16.76259
+  },
+  "Majdan, Bieszczadzka Kolejka Leśna": {
+   "a": "Bieszczadzka Kolejka Leśna, Majdan",
+   "y": 49.2058,
+   "x": 22.299
+  },
+  "Augustów, Żegluga Augustowska": {
+   "a": "Żegluga Augustowska, Augustów",
+   "y": 53.84454,
+   "x": 22.99613
+  },
+  "Pacanów, Kornela Makuszyńskiego 1": {
+   "a": "Kornela Makuszyńskiego 1, Pacanów",
+   "y": 50.3989,
+   "x": 21.04295
+  },
+  "Brojce, Hossoland": {
+   "a": "Hossoland, Brojce",
+   "y": 53.951,
+   "x": 15.3898
+  },
+  "Leszno, Park Julinek": {
+   "a": "Park Julinek, Leszno",
+   "y": 52.2757,
+   "x": 20.5926
+  },
+  "Bydgoszcz, Myślęcinek": {
+   "a": "Myślęcinek, Bydgoszcz",
+   "y": 53.1625,
+   "x": 18.033
+  },
+  "Poznań, Matejki 18": {
+   "a": "Matejki 18, Poznań",
+   "y": 52.40168,
+   "x": 16.90101
+  },
+  "Poddębice, Termy Poddębice": {
+   "a": "Termy Poddębice, Poddębice",
+   "y": 51.8856,
+   "x": 18.9548
+  },
+  "Kraków, Zamek Królewski na Wawelu": {
+   "a": "Zamek Królewski na Wawelu, Kraków",
+   "y": 50.0542,
+   "x": 19.934
+  },
+  "Kraków, Cogiteon": {
+   "a": "Cogiteon, Kraków",
+   "y": 50.0855,
+   "x": 19.9906
+  },
+  "Kraków, WOMAI": {
+   "a": "WOMAI, Kraków",
+   "y": 50.0693,
+   "x": 19.9449
+  },
+  "Chełm, Podziemia Kredowe": {
+   "a": "Podziemia Kredowe, Chełm",
+   "y": 51.133,
+   "x": 23.4713
+  },
+  "Uherce Mineralne, Bieszczadzkie Drezyny Rowerowe": {
+   "a": "Bieszczadzkie Drezyny Rowerowe, Uherce Mineralne",
+   "y": 49.4652,
+   "x": 22.3995
+  },
+  "Białowieża, Rezerwat Pokazowy Żubrów": {
+   "a": "Rezerwat Pokazowy Żubrów, Białowieża",
+   "y": 52.7062,
+   "x": 23.7995
+  },
+  "Giżycko, Twierdza Boyen": {
+   "a": "Twierdza Boyen, Giżycko",
+   "y": 54.0319,
+   "x": 21.7492
+  },
+  "Gdańsk, aleja Grunwaldzka 472C": {
+   "a": "aleja Grunwaldzka 472C, Gdańsk",
+   "y": 54.40351,
+   "x": 18.57083
+  },
+  "Hel, Morska 2": {
+   "a": "Morska 2, Hel",
+   "y": 54.60658,
+   "x": 18.80098
+  },
+  "Władysławowo, Ocean Park": {
+   "a": "Ocean Park, Władysławowo",
+   "y": 54.7892,
+   "x": 18.3943
+  },
+  "Nowęcin, Łeba Park": {
+   "a": "Łeba Park, Nowęcin",
+   "y": 54.7432,
+   "x": 17.5698
+  },
+  "Poznań, Święty Marcin 78": {
+   "a": "Święty Marcin 78, Poznań",
+   "y": 52.40761,
+   "x": 16.91979
+  },
+  "Dziekanowice, Wielkopolski Park Etnograficzny": {
+   "a": "Wielkopolski Park Etnograficzny, Dziekanowice",
+   "y": 52.514,
+   "x": 17.3814
+  },
+  "Lidzbark Warmiński, Kąpielowa 1": {
+   "a": "Kąpielowa 1, Lidzbark Warmiński",
+   "y": 54.11436,
+   "x": 20.56445
+  },
+  "Kalisz, Sportowa 10": {
+   "a": "Sportowa 10, Kalisz",
+   "y": 51.75683,
+   "x": 18.10105
+  },
+  "Koszalin, Rekreacyjna 14": {
+   "a": "Rekreacyjna 14, Koszalin",
+   "y": 54.20569,
+   "x": 16.20916
+  },
+  "Zielona Góra, Wrocławska 12a": {
+   "a": "Wrocławska 12a, Zielona Góra",
+   "y": 51.938,
+   "x": 15.51327
+  },
+  "Wałbrzych, Wrocławska 158": {
+   "a": "Wrocławska 158, Wałbrzych",
+   "y": 50.82966,
+   "x": 16.30626
+  },
+  "Świeradów-Zdrój, Kolej gondolowa SKI&SUN": {
+   "a": "Kolej gondolowa SKI&SUN, Świeradów-Zdrój",
+   "y": 50.91,
+   "x": 15.3196
+  },
+  "Nowy Dwór Mazowiecki, Twierdza Modlin": {
+   "a": "Twierdza Modlin, Nowy Dwór Mazowiecki",
+   "y": 52.4348,
+   "x": 20.6744
+  },
+  "Podzamcze, Centrum Nauki Leonardo da Vinci": {
+   "a": "Centrum Nauki Leonardo da Vinci, Podzamcze",
+   "y": 50.7826,
+   "x": 20.4657
+  },
+  "Gdynia, Zawiszy Czarnego 1A": {
+   "a": "Zawiszy Czarnego 1A, Gdynia",
+   "y": 54.51597,
+   "x": 18.54722
+  },
+  "Łódź, EC1": {
+   "a": "Targowa 1/3, Łódź",
+   "y": 51.7675,
+   "x": 19.4686
+  },
+  "Łódź, Ogrodowa 15": {
+   "a": "Ogrodowa 15, Łódź",
+   "y": 51.77866,
+   "x": 19.45103
+  },
+  "Bielsko-Biała, Cieszyńska 24": {
+   "a": "Cieszyńska 24, Bielsko-Biała",
+   "y": 49.81922,
+   "x": 19.03991
+  },
+  "Hajnówka, Kolejki Leśne 12": {
+   "a": "Kolejki Leśne 12, Hajnówka",
+   "y": 52.73616,
+   "x": 23.60427
+  },
+  "Krasiczyn, Zamek w Krasiczynie": {
+   "a": "Krasiczyn 179, Krasiczyn",
+   "y": 49.7763,
+   "x": 22.6498
+  },
+  "Nowy Sącz, Jagiellońska 56": {
+   "a": "Jagiellońska 56, Nowy Sącz",
+   "y": 49.6177,
+   "x": 20.69482
+  },
+  "Guciów, Zagroda Guciów": {
+   "a": "Zagroda Guciów, Guciów",
+   "y": 50.5832,
+   "x": 23.0752
+  },
+  "Gliwice, Pszczyńska 315": {
+   "a": "Pszczyńska 315, Gliwice",
+   "y": 50.26622,
+   "x": 18.72126
+  },
+  "Warszawa, Sienna 39": {
+   "a": "Sienna 39, Warszawa",
+   "y": 52.23185,
+   "x": 21.00182
   }
  },
  "reguly": [
+  {
+   "r": "https:\\/\\/wesolandia\\.pl\\/cennik.*\\| Wesolandia – aquapark$",
+   "p": [
+    "Warszawa, Wspólna 4"
+   ]
+  },
+  {
+   "r": "https:\\/\\/liw-zamek\\.pl\\/kontakt\\/.*\\| Zamek w Liwie$",
+   "p": [
+    "Liw, Batorego 2"
+   ]
+  },
+  {
+   "r": "https:\\/\\/zoo\\.plock\\.pl\\/cennik\\/.*\\| Zoo w Płocku$",
+   "p": [
+    "Płock, Norbertańska 2"
+   ]
+  },
+  {
+   "r": "https:\\/\\/muzeuminstrumentow\\.pl\\/cennik-2\\/.*\\| Muzeum Ludowych Instrumentów Muzycznych$",
+   "p": [
+    "Szydłowiec, Sowińskiego 2"
+   ]
+  },
+  {
+   "r": "https:\\/\\/muzeum-radom\\.pl\\/kontakt\\/kontakt\\/957.*\\| Muzeum Wsi Radomskiej$",
+   "p": [
+    "Radom, Szydłowiecka 30"
+   ]
+  },
+  {
+   "r": "https:\\/\\/bilety\\.muzeumromantyzmu\\.pl\\/index\\/cennik\\.html.*\\| Muzeum Romantyzmu$",
+   "p": [
+    "Opinogóra Górna, Krasińskiego 9"
+   ]
+  },
+  {
+   "r": "https:\\/\\/mwmskansen\\.pl\\/cennik\\/.*\\| Skansen w Sierpcu$",
+   "p": [
+    "Sierpc, Skansen w Sierpcu"
+   ]
+  },
+  {
+   "r": "https:\\/\\/muzeumpragi\\.pl\\/wizyta\\/.*\\| Muzeum Warszawskiej Pragi$",
+   "p": [
+    "Warszawa, Muzeum Warszawskiej Pragi"
+   ]
+  },
+  {
+   "r": "https:\\/\\/www\\.flyspot\\.com\\/pl\\/.*\\| Flyspot – latanie w tunelu$",
+   "p": [
+    "Mory, Wspólna Droga 1"
+   ]
+  },
+  {
+   "r": "https:\\/\\/pinballstation\\.pl\\/godziny-otwarcia\\/.*\\| Pinball Station – flipery i automaty$",
+   "p": [
+    "Warszawa, Kolejowa 8A"
+   ]
+  },
+  {
+   "r": "https:\\/\\/www\\.bilety\\.pkin\\.pl.*\\| Taras widokowy w Pałacu Kultury i Nauki$",
+   "p": [
+    "Warszawa, plac Defilad 1"
+   ]
+  },
+  {
+   "r": "https:\\/\\/www\\.termy-mszczonow\\.eu\\/300,cennik.*\\| Termy Mszczonów$",
+   "p": [
+    "Mszczonów, Warszawska 52"
+   ]
+  },
   {
    "r": "jumparena\\.pl.*Park trampolin Jump Arena",
    "p": [
@@ -4273,6 +5050,10 @@
   ],
   "Bydgoszcz|muzeum.bydgoszcz.pl": [
    [
+    "^Exploseum – podziemna fabryka",
+    "Bydgoszcz, Exploseum"
+   ],
+   [
     "",
     "Bydgoszcz, Gdańska 4"
    ]
@@ -4387,11 +5168,19 @@
   ],
   "Kazimierz Dolny|mnkd.pl": [
    [
+    "^Muzeum Nadwiślańskie",
+    "Kazimierz Dolny, Rynek 19"
+   ],
+   [
     "",
     "Kazimierz Dolny, Rynek 19"
    ]
   ],
   "Lublin|skansen.lublin.pl": [
+   [
+    "^Muzeum Wsi Lubelskiej – skansen",
+    "Lublin, aleja Warszawska 96"
+   ],
    [
     "",
     "Lublin, Aleja Warszawska 96"
@@ -4470,6 +5259,10 @@
    ]
   ],
   "Rzeszów|muzeumdobranocek.pl": [
+   [
+    "^Muzeum Dobranocek",
+    "Rzeszów, Mickiewicza 13"
+   ],
    [
     "",
     "Rzeszów, Mickiewicza 13"
@@ -5273,6 +6066,10 @@
   ],
   "Szczecin|muzeumtechniki.eu": [
    [
+    "^Muzeum Techniki i Komunikacji",
+    "Szczecin, Niemierzyńska 18A"
+   ],
+   [
     "",
     "Szczecin, Niemierzyńska 18A"
    ]
@@ -5290,6 +6087,10 @@
    ]
   ],
   "Tarnowo Podgórne|tarnowskie-termy.pl": [
+   [
+    "^Tarnowskie Termy",
+    "Tarnowo Podgórne, Nowa 54"
+   ],
    [
     "",
     "Tarnowo Podgórne, Nowa 54"
@@ -5971,6 +6772,10 @@
   ],
   "Gdańsk|hevelianum.pl": [
    [
+    "^Hevelianum – centrum nauki",
+    "Gdańsk, Gradowa 6"
+   ],
+   [
     "",
     "Gdańsk, Gradowa 6"
    ]
@@ -5982,6 +6787,10 @@
    ]
   ],
   "Gdańsk|muzeumgdansk.pl": [
+   [
+    "^Ratusz Głównego Miasta",
+    "Gdańsk, Ratusz Głównego Miasta"
+   ],
    [
     "Uphagena",
     "Gdańsk, Długa 12"
@@ -6092,6 +6901,10 @@
    ]
   ],
   "Gorlice|osir.gorlice.pl": [
+   [
+    "^Basen OSiR Gorlice",
+    "Gorlice, Sportowa 9"
+   ],
    [
     "",
     "Gorlice, Sportowa 9"
@@ -6218,6 +7031,10 @@
    ]
   ],
   "Kluczbork|muzeum.kluczbork.pl": [
+   [
+    "^Muzeum im\\. Jana Dzierżona",
+    "Kluczbork, Zamkowa 10"
+   ],
    [
     "",
     "Kluczbork, Zamkowa 10"
@@ -6362,6 +7179,10 @@
    ]
   ],
   "Kraków|muzeumkrakowa.pl": [
+   [
+    "^Fabryka Emalia Oskara Schindlera",
+    "Kraków, Lipowa 4"
+   ],
    [
     "Harcerskie",
     "Kraków, Forteczna 28"
@@ -7069,6 +7890,10 @@
   ],
   "Słupsk|muzeum.slupsk.pl": [
    [
+    "^Zamek Książąt Pomorskich",
+    "Słupsk, Dominikańska 5"
+   ],
+   [
     "^Zamek",
     "Słupsk, Dominikańska 5"
    ],
@@ -7114,6 +7939,10 @@
    ]
   ],
   "Tokarnia|mwk.com.pl": [
+   [
+    "^Skansen w Tokarni",
+    "Tokarnia, Krakowska 109"
+   ],
    [
     "",
     "Tokarnia, Krakowska 109"
@@ -7344,6 +8173,10 @@
    ]
   ],
   "Łódź|botaniczny.lodz.pl": [
+   [
+    "^Palmiarnia",
+    "Łódź, aleja Piłsudskiego 61"
+   ],
    [
     "",
     "Łódź, Aleja Piłsudskiego 61"
@@ -7718,6 +8551,10 @@
   ],
   "Kozłówka|muzeumzamoyskich.pl": [
    [
+    "^Pałac Zamoyskich",
+    "Kozłówka, Pałac Zamoyskich"
+   ],
+   [
     "^Kozłówka: Lapidarium i „Rodzinny album” za darmo",
     "Kozłówka 3"
    ]
@@ -7958,8 +8795,400 @@
   ],
   "Gliwice|mzuk.gliwice.pl": [
    [
+    "^Palmiarnia Miejska",
+    "Gliwice, Fredry 6"
+   ],
+   [
     "^Lodowisko w Gliwicach",
     "Gliwice, Plac Krakowski"
+   ]
+  ],
+  "Zator|energylandia.pl": [
+   [
+    "^Energylandia – park rozrywki",
+    "Zator, aleja 3 Maja 2"
+   ]
+  ],
+  "Inwałd|parkswiatmarzen.pl": [
+   [
+    "^Park Miniatur w Inwałdzie",
+    "Inwałd, Wadowicka 169"
+   ]
+  ],
+  "Łódź|aquapark.lodz.pl": [
+   [
+    "^Aquapark Fala",
+    "Łódź, aleja Unii Lubelskiej 4"
+   ]
+  ],
+  "Czeladź|termyrzymskie.pl": [
+   [
+    "^Termy Rzymskie",
+    "Czeladź, Dehnelów 2"
+   ]
+  ],
+  "Kraków|ogrod.uj.edu.pl": [
+   [
+    "^Ogród Botaniczny UJ",
+    "Kraków, Kopernika 27"
+   ]
+  ],
+  "Wrocław|ogrodbotaniczny.wroclaw.pl": [
+   [
+    "^Ogród Botaniczny – pokaz świateł",
+    "Wrocław, Sienkiewicza 23"
+   ]
+  ],
+  "Kletno|kletno.pl": [
+   [
+    "^Kopalnia Uranu w Kletnie",
+    "Kletno, Kopalnia Uranu w Kletnie"
+   ]
+  ],
+  "Kowary|kopalniapodgorze.pl": [
+   [
+    "^Kopalnia Podgórze",
+    "Kowary, Podgórze 54"
+   ]
+  ],
+  "Kowary|park-miniatur.com": [
+   [
+    "^Park Miniatur Zabytków Dolnego Śląska",
+    "Kowary, Zamkowa 9"
+   ]
+  ],
+  "Walim|sztolnie.pl": [
+   [
+    "^Sztolnie Walimskie",
+    "Walim, Sztolnie Walimskie"
+   ]
+  ],
+  "Jugowice|wlodarz.pl": [
+   [
+    "^Podziemny kompleks Włodarz",
+    "Jugowice, Górna 71"
+   ]
+  ],
+  "Kraków|muzeumlotnictwa.pl": [
+   [
+    "^Muzeum Lotnictwa Polskiego",
+    "Kraków, aleja Jana Pawła II 39"
+   ]
+  ],
+  "Kraków|behappymuseum.com": [
+   [
+    "^Be Happy Museum",
+    "Kraków, Karmelicka 3"
+   ]
+  ],
+  "Kraków|kopieckosciuszki.pl": [
+   [
+    "^Kopiec Kościuszki",
+    "Kraków, Kopiec Kościuszki"
+   ]
+  ],
+  "Zakopane|snowlandia.pl": [
+   [
+    "^Snowlandia – śnieżny labirynt",
+    "Zakopane, Piłsudskiego 38"
+   ]
+  ],
+  "Karpacz|karpaczskiarena.pl": [
+   [
+    "^Kolej linowa na Kopę",
+    "Karpacz, Turystyczna 4"
+   ]
+  ],
+  "Karpacz|muzeumzabawek.pl": [
+   [
+    "^Muzeum Zabawek",
+    "Karpacz, Kolejowa 3"
+   ]
+  ],
+  "Karpacz|karkonoskietajemnice.pl": [
+   [
+    "^Karkonoskie Tajemnice",
+    "Karpacz, Mickiewicza 1a"
+   ]
+  ],
+  "Kłodzko|twierdza.klodzko.pl": [
+   [
+    "^Twierdza Kłodzko z podziemnym labiryntem",
+    "Kłodzko, Twierdza Kłodzko z podziemnym labiryntem"
+   ]
+  ],
+  "Srebrna Góra|forty.pl": [
+   [
+    "^Twierdza Srebrna Góra",
+    "Srebrna Góra, Kręta 4"
+   ]
+  ],
+  "Władysławowo|muzeumiluzji.pl": [
+   [
+    "^Muzeum Iluzji",
+    "Władysławowo, gen. Hallera 15"
+   ]
+  ],
+  "Katowice|flyspot.com": [
+   [
+    "^Flyspot – latanie w tunelu",
+    "Katowice, Chorzowska 100"
+   ]
+  ],
+  "Ujazd|krzyztopor.org.pl": [
+   [
+    "^Zamek Krzyżtopór",
+    "Ujazd, Zamek Krzyżtopór"
+   ]
+  ],
+  "Borysew|zooborysew.pl": [
+   [
+    "^Zoo Safari Borysew",
+    "Borysew, Zoo Safari Borysew"
+   ]
+  ],
+  "Mamerki|mamerki.com": [
+   [
+    "^Mamerki – bunkry i wieża widokowa",
+    "Mamerki, Mamerki"
+   ]
+  ],
+  "Gdańsk|bilety.ecs.gda.pl": [
+   [
+    "^Europejskie Centrum Solidarności",
+    "Gdańsk, plac Solidarności 1"
+   ]
+  ],
+  "Gdańsk|ambersky.pl": [
+   [
+    "^AmberSky – koło widokowe",
+    "Gdańsk, Ołowianka 1"
+   ]
+  ],
+  "Hel|helmuzeum.pl": [
+   [
+    "^Muzeum Obrony Wybrzeża",
+    "Hel, Helska 16"
+   ]
+  ],
+  "Szymbark|cepr.pl": [
+   [
+    "^CEPR Szymbark – dom do góry nogami",
+    "Szymbark, Szymbarskich Zakładników 12"
+   ]
+  ],
+  "Bytów|muzeumbytow.pl": [
+   [
+    "^Zamek w Bytowie",
+    "Bytów, Zamkowa 2"
+   ]
+  ],
+  "Świnoujście|fort-gerharda.pl": [
+   [
+    "^Fort Gerharda",
+    "Świnoujście, Ku Morzu 5"
+   ]
+  ],
+  "Szczecin|schron.szczecin.pl": [
+   [
+    "^Podziemne trasy Szczecina – schron",
+    "Szczecin, Kolumba 2"
+   ]
+  ],
+  "Poznań|maltaski.pl": [
+   [
+    "^Malta Ski – stok całoroczny",
+    "Poznań, Wiankowa 2"
+   ]
+  ],
+  "Biskupin|biskupin.pl": [
+   [
+    "^Muzeum Archeologiczne w Biskupinie",
+    "Biskupin, Muzeum Archeologiczne w Biskupinie"
+   ]
+  ],
+  "Bydgoszcz|mlynyrothera.pl": [
+   [
+    "^Młyny Rothera",
+    "Bydgoszcz, Mennica 10"
+   ]
+  ],
+  "Toruń|domlegend.pl": [
+   [
+    "^Dom Legend Toruńskich",
+    "Toruń, Szeroka 35"
+   ]
+  ],
+  "Toruń|fort.torun.pl": [
+   [
+    "^Fort IV – zwiedzanie z przewodnikiem",
+    "Toruń, Chrobrego 86"
+   ]
+  ],
+  "Toruń|etnomuzeum.pl": [
+   [
+    "^Muzeum Etnograficzne",
+    "Toruń, Wały gen. Sikorskiego 19"
+   ]
+  ],
+  "Tomaszów Mazowiecki|grotynagorzyckie.pl": [
+   [
+    "^Groty Nagórzyckie",
+    "Tomaszów Mazowiecki, Groty Nagórzyckie"
+   ]
+  ],
+  "Tomaszów Mazowiecki|skansenpilicy.pl": [
+   [
+    "^Skansen Rzeki Pilicy",
+    "Tomaszów Mazowiecki, Modrzewskiego 9"
+   ]
+  ],
+  "Pszczyna|zamek-pszczyna.pl": [
+   [
+    "^Zamek w Pszczynie",
+    "Pszczyna, Brama Wybrańców 1"
+   ]
+  ],
+  "Pszczyna|zubry.pszczyna.pl": [
+   [
+    "^Pokazowa Zagroda Żubrów",
+    "Pszczyna, Żorska 5"
+   ]
+  ],
+  "Ustroń|lesnypark.pl": [
+   [
+    "^Leśny Park Niespodzianek",
+    "Ustroń, Zdrojowa 16"
+   ]
+  ],
+  "Moszna|mosznazamek.pl": [
+   [
+    "^Zamek w Mosznej – komnaty",
+    "Moszna, Zamkowa 1"
+   ]
+  ],
+  "Wadowice|domjp2.pl": [
+   [
+    "^Dom Rodzinny Jana Pawła II",
+    "Wadowice, Kościelna 7"
+   ]
+  ],
+  "Zubrzyca Górna|orawa.eu": [
+   [
+    "^Orawski Park Etnograficzny",
+    "Zubrzyca Górna, Orawski Park Etnograficzny"
+   ]
+  ],
+  "Kraków|muzeumobwarzanka.com": [
+   [
+    "^Żywe Muzeum Obwarzanka – pokaz",
+    "Kraków, Paderewskiego 4"
+   ]
+  ],
+  "Kraków|krakowarcademuseum.com": [
+   [
+    "^Krakow Arcade Museum – flipery i automaty",
+    "Kraków, Krakow Arcade Museum"
+   ]
+  ],
+  "Poznań|historyland.pl": [
+   [
+    "^Historyland – makiety z klocków",
+    "Poznań, Głogowska 14"
+   ]
+  ],
+  "Rybnik|kopalniaignacy.pl": [
+   [
+    "^Zabytkowa Kopalnia Ignacy",
+    "Rybnik, Mościckiego 3"
+   ]
+  ],
+  "Dąbrowa Górnicza|nemo-swiatrozrywki.pl": [
+   [
+    "^Nemo – Wodny Świat",
+    "Dąbrowa Górnicza, Nemo"
+   ]
+  ],
+  "Toruń|zoo.torun.pl": [
+   [
+    "^Ogród Zoobotaniczny",
+    "Toruń, Bydgoska 7"
+   ]
+  ],
+  "Kórnik|idpan.poznan.pl": [
+   [
+    "^Arboretum Kórnickie",
+    "Kórnik, Parkowa 5"
+   ]
+  ],
+  "Rogów|arboretum.sggw.edu.pl": [
+   [
+    "^Arboretum w Rogowie",
+    "Rogów, Leśna 5b"
+   ]
+  ],
+  "Jelenia Góra|chojnik.pl": [
+   [
+    "^Zamek Chojnik",
+    "Jelenia Góra, Zamek Chojnik"
+   ]
+  ],
+  "Żywiec|muzeum-zywiec.pl": [
+   [
+    "^Stary Zamek – muzeum",
+    "Żywiec, Zamkowa 2"
+   ]
+  ],
+  "Drozdowo|muzeum-drozdowo.pl": [
+   [
+    "^Muzeum Przyrody – dwór Lutosławskich",
+    "Drozdowo, Główna 38"
+   ]
+  ],
+  "Wieliczka|kopalnia.pl": [
+   [
+    "^Kopalnia Soli „Wieliczka”",
+    "Wieliczka, Daniłowicza 10"
+   ]
+  ],
+  "Bochnia|kopalnia-bochnia.pl": [
+   [
+    "^Kopalnia Soli Bochnia",
+    "Bochnia, Campi 15"
+   ]
+  ],
+  "Chorzów|slaskiezoo.pl": [
+   [
+    "^Śląski Ogród Zoologiczny",
+    "Chorzów, Promenada gen. Jerzego Ziętka 7"
+   ]
+  ],
+  "Kraków|zoo-krakow.pl": [
+   [
+    "^Zoo w Krakowie",
+    "Kraków, Kasy Oszczędności Miasta Krakowa 14"
+   ]
+  ],
+  "Zabrze|podziemnaprzygoda.pl": [
+   [
+    "^Sztolnia Królowa Luiza – spływ łodzią",
+    "Zabrze, Wolności 408"
+   ],
+   [
+    "^Kopalnia Guido",
+    "Zabrze, 3 Maja 93"
+   ]
+  ],
+  "Zakopane|pkl.pl": [
+   [
+    "^Kolej na Gubałówkę",
+    "Zakopane, Na Gubałówkę 4"
+   ]
+  ],
+  "Szczecin|fabrykawody.eu": [
+   [
+    "^Fabryka Wody – aquapark",
+    "Szczecin, 1 Maja 35"
    ]
   ]
  }

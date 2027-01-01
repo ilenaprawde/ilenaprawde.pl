@@ -365,7 +365,7 @@ function przegladarka(NAR) {
   /*N*/
   function zwykle(m, pln) { if (ZW) ZW.odswiez({ v: fv, kto: fd, q: fs ? fq : '', dni: wyb().length, M: opc() ? opc().dataset.m.split('|') : null, m: m, lim: lim, ws: licz(function (k) { return wM(k, opc()) && maD(k) && maO(k, fd); }), all: licz(function (k) { return wMi(k, opc()); }), pln: pln, sa: L.length, PL: !!PL }); }
   /*-N*/
-  /*N*/function naMape() { if (PL || !g('mk')) return; var x = {}, o = opc(); L.forEach(function (k) { if (wM(k, o) && maD(k) && maO(k, fd) && maK(k, fv)) x[k.id] = 1; }); if (ZW) ZW.na(x); window.ILE_MAPKA_ID = x; if (window.ILE_MAPKA) window.ILE_MAPKA.ustaw(x); }/*-N*/
+  /*N*/function naMape() { if (PL || !g('mk')) return; var x = {}, o = opc(); L.forEach(function (k) { if (wM(k, o) && maD(k) && maO(k, fd) && maK(k, fv)) x[k.id] = 1; }); if (ZW) ZW.na(x); if (!fv && !fd && !fs && !wyb().length) x['*'] = o ? o.dataset.m.split('|') : 1; window.ILE_MAPKA_ID = x; if (window.ILE_MAPKA) window.ILE_MAPKA.ustaw(x); }/*-N*/
   // --- treść karty: najbliższy dzień z wybranych (tekst, przypomnienie) ---
   function godziny(k) { var e = k.el.dataset, h = (e.h || '').split('|'), W = e.dni.split(' '); return k.D.map(function (d) { return h.length > 1 ? h[W.indexOf(d)] : h[0]; }); }
   function opisz(k) { var e = k.el.querySelector('.we-kd'); if (k.n) { k.kd = kiedyB(k.n[0], k.n[1], k.n[2], dz); if (e) e.textContent = k.kd; return; } if (e) e.textContent = k.kd = kiedyO(k.D, godziny(k), k.el.dataset.tg, dS);

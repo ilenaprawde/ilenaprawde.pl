@@ -5,16 +5,20 @@
 const fs = require('fs'), path = require('path');
 const SW = require('./strony_weekend.js'), SO = require('./strony_okolica.js'), ZW = require('./strony_zwykle.js');
 const M = JSON.parse(fs.readFileSync(path.join(__dirname, 'dane/mapa_miejsca.json'), 'utf8')), REG = M.reguly.map(x => [new RegExp(x.r), x.p]);
-const RODZ = { lod: ['Lodowiska', '#2563EB'], bas: ['Baseny i sauny', '#0891B2'], muz: ['Muzea', '#7C3AED'], kin: ['Kina i teatry', '#DB2777'], dzi: ['Sale zabaw', '#EA8A00'], kre: ['Kręgle i bilard', '#8B5E34'], zoo: ['Zoo i nauka', '#2E9E4F'], nar: ['Narty', '#0F766E'], inn: ['Inne', '#5F6B7A'] };
+const RODZ = { lod: ['Lodowiska', '#2563EB'], bas: ['Baseny i sauny', '#0891B2'], muz: ['Muzea', '#7C3AED'], kin: ['Kina i teatry', '#DB2777'], dzi: ['Sale zabaw', '#EA8A00'], kre: ['Kręgle i bilard', '#8B5E34'], zoo: ['Zoo i nauka', '#2E9E4F'], prz: ['Parki rozrywki', '#E11D48'], pod: ['Podziemia', '#44403C'], wie: ['Widoki i kolejki', '#0369A1'], nar: ['Narty', '#0F766E'], inn: ['Inne', '#5F6B7A'] };
 const GRU = Object.fromEntries(Object.entries(M.grupy).map(([k, v]) => [k, v.map(([w, p]) => [new RegExp(w, 'i'), p])])), dom = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch (e) { return ''; } };
 const punktyK = k => { if (k.woj !== 'mazowieckie') { const ad = /^(?:ul\. )?(.+ \d+\w?(?:\/\d+\w?)?), (.+)$/.exec(k.adres || ''), ka = ad && ad[2] + ', ' + ad[1]; if (ka && M.punkty[ka]) return [ka]; const g = (GRU[k.miasto + '|' + dom(k.url)] || []).find(x => x[0].test(k.t)); return g ? [].concat(g[1]).filter(p => M.punkty[p]) : []; } const s = `${k.url} | ${k.org || ''} | ${k.t}`, r = REG.find(x => x[0].test(s)); return r ? r[1].filter(p => M.punkty[p]) : []; };
+// miejsca tylko na mapie (1.01.2027): sezonowe albo bez ceny w tekście strony; cena starsza niż 60 dni znika
+const MA = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'dane/mapa_atrakcje.json'), 'utf8')).miejsca; } catch (e) { return []; } })();
+const maO = (k, dzis) => { const c = k.kw != null && (new Date(dzis) - new Date(k.zrd)) / 864e5 <= 60; return { c: c ? SW.kwota(k.kw) : 'Cena na stronie', w: c ? k.kw : null, r: 'b', n: /^(Sezon|Zamkni|Otwarcie|Nieczynn|Czynne od|Zimą zamkn)/.test(k.sez) ? 'Sezonowo' : c ? 'Zwykła cena' : 'Sprawdź', t: k.t, kd: k.sez, m2: k.t, g: k.g, u: k.url, i: 'ma-' + k.id, mi: k.miasto }; };
 const RN = { darmo: 'Za darmo', taniej: 'Promocja', niedroga: 'Niedrogo' };
 function daneW(s, D) {
   const L = SW.bazowa(D.karty.filter(k => k.woj === s)), ob = SO.obrazek(L, D.dzis), P = {}, bez = [];
   const skr = n => n.replace(/^Agencja Rozwoju Miasta Siedlce – /, '').replace(/ \((Aktywna Warszawa|ICDS)\)$/, '');
   const of = L.map(k => { const C = SW.cenaK(k); return { k, o: { c: C.kw, w: k.rodzaj === 'darmo' ? 0 : k.za === 'brak' || k.kw == null ? null : k.kw, r: k.rodzaj[0], n: RN[k.rodzaj], t: k.t, kd: ob[k.id].gdzie.split(' · ').slice(1).join(' · '), m2: skr(k.org || k.t), g: ZW.grupa(k), u: `/weekend/${s}/#w-${k.id}`, i: k.id } }; })
-    .concat(ZW.karty(s, D.dzis).map(k => ({ k, o: { c: SW.kwota(k.kw), w: k.kw, r: 'z', n: 'Zwykła cena', t: k.t, kd: 'Godziny sprawdź przed wyjściem', m2: k.t, g: ZW.grupa(k), u: k.url, i: k.id } })));
-  of.forEach(({ k, o }) => { const p = punktyK(k); if (!p.length) return bez.push(Object.assign({ m: k.miasto }, o)); p.forEach(a => (P[a] = P[a] || { a: M.punkty[a].a, y: M.punkty[a].y, x: M.punkty[a].x, o: [] }, P[a].o.push(o))); });
+    .concat(ZW.karty(s, D.dzis).map(k => ({ k, o: { c: SW.kwota(k.kw), w: k.kw, r: 'z', n: 'Zwykła cena', t: k.t, kd: k.g && k.war ? k.war + ' Godziny sprawdź przed wyjściem.' : 'Godziny sprawdź przed wyjściem', m2: k.t, g: ZW.grupa(k), u: k.url, i: k.id } })))
+    .concat(MA.filter(k => k.woj === s).map(k => ({ k, o: maO(k, D.dzis) })));
+  of.forEach(({ k, o }) => { const p = k.p ? [k.p].filter(x => M.punkty[x]) : punktyK(k); if (!p.length) return bez.push(Object.assign({ m: k.miasto }, o)); p.forEach(a => (P[a] = P[a] || { a: M.punkty[a].a, y: M.punkty[a].y, x: M.punkty[a].x, o: [] }, P[a].o.push(o))); });
   return { pk: Object.values(P).map(x => ({ a: x.a, y: x.y, x: x.x, o: x.o })), bez, ile: of.length };
 }
 function dane(D) {
@@ -107,7 +111,7 @@ function przegladarka(DN, RO) {
 function mapka(DN, RO) {
   var g = function (i) { return document.getElementById(i); }, pole = g('mk'), pan = g('mk-p'), ile = g('mk-i'), W = window, M = W.ILE_MAPKA = { ustaw: function (x) { ids = x; rys(); } }, ids = W.ILE_MAPKA_ID || null, mapa = null, gotowa = false, akt = -1, klucz = '';
   function el(t, k, x) { var e = document.createElement(t); if (k) e.className = k; if (x != null) e.textContent = x; return e; }
-  function lista() { var L = []; DN.forEach(function (p, i) { var o = p.o.filter(function (x) { return !ids || ids[x.i]; }); if (o.length) L.push({ i: i, p: p, o: o }); }); return L; }
+  function lista() { var L = []; DN.forEach(function (p, i) { var o = p.o.filter(function (x) { return !ids || ids[x.i] || x.mi && ids['*'] && (ids['*'] === 1 || ids['*'].indexOf(x.mi) >= 0); }); if (o.length) L.push({ i: i, p: p, o: o }); }); return L; }
   function gl(o) { var c = {}, n = '', k; o.forEach(function (x) { c[x.g] = (c[x.g] || 0) + 1; }); for (k in c) if (!n || c[k] > c[n]) n = k; return n; }
   function etyk(o) { var m = null, r = {}; o.forEach(function (x) { if (x.w != null && (m == null || x.w < m)) m = x.w; r[x.w] = 1; }); if (m == null) return ''; var z = (m % 1 ? m.toFixed(2).replace('.', ',') : m) + ' zł'; return Object.keys(r).length > 1 ? 'od ' + z : z; }
   function geo(L) { return { type: 'FeatureCollection', features: L.map(function (x) { return { type: 'Feature', properties: { i: x.i, k: RO[gl(x.o)][1], e: etyk(x.o) }, geometry: { type: 'Point', coordinates: [x.p.x, x.p.y] } }; }) }; }
@@ -141,4 +145,4 @@ function strona(D, h) {
   return { html: gl, js: `<script src="/lib/maplibre/maplibre-gl.js"></script>\n<script>${SO.zwarty(warstwy.toString())}\n(${SO.zwarty(przegladarka.toString())})(${SW.wSkrypt(X)},${SW.wSkrypt(RODZ)})</script>`, ile: X };
 }
 const H1 = 'Co robić w okolicy? Mapa miejsc', SEO = { t: 'Co robić w okolicy? Mapa miejsc i cen | Ile Naprawdę' };
-module.exports = { mapkaHtml, mapkaJs, dane, daneW, strona, SEO, punktyK, M };
+module.exports = { MA, mapkaHtml, mapkaJs, dane, daneW, strona, SEO, punktyK, M };

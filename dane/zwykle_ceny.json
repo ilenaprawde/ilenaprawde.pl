@@ -55,6 +55,167 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "sobieszow-chojnik",
+   "woj": "dolnoslaskie",
+   "miasto": "Jelenia Góra",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Zamek Chojnik",
+   "kw": 15,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny - 15 zł Bilet ulgowy - 8 zł"
+   ],
+   "war": "Dolicz 10 zł za wstęp do parku narodowego. Na zamek wchodzi się szlakiem pod górę.",
+   "opis": "",
+   "url": "https://chojnik.pl/cennik-oraz-godziny-zwiedzania/",
+   "zrd": "2027-01-01",
+   "ulg": "8 zł"
+  },
+  {
+   "id": "jugowice-wlodarz",
+   "woj": "dolnoslaskie",
+   "miasto": "Jugowice",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Podziemny kompleks Włodarz",
+   "kw": 39.99,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet Włodarz: 39,99 zł"
+   ],
+   "war": "Razem ze sztolnią Molke 49,90 zł.",
+   "opis": "",
+   "url": "https://wlodarz.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "karpacz-karkonoskie-tajemnice",
+   "woj": "dolnoslaskie",
+   "miasto": "Karpacz",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Karkonoskie Tajemnice",
+   "kw": 45,
+   "pod": "w kasie",
+   "cyt": [
+    "Normalny w kasie: 45zł Normalny online:36zł"
+   ],
+   "war": "Przez internet 36 zł. Dzieci do 4 lat za darmo.",
+   "opis": "",
+   "url": "https://www.karkonoskietajemnice.pl/cennik",
+   "zrd": "2027-01-01",
+   "ulg": "35 zł"
+  },
+  {
+   "id": "karpacz-kolej-kopa",
+   "woj": "dolnoslaskie",
+   "miasto": "Karpacz",
+   "kat": "rozrywka",
+   "g": "wie",
+   "t": "Kolej linowa na Kopę",
+   "kw": 95,
+   "pod": "w dwie strony",
+   "cyt": [
+    "Wjazd 85 zł 78,50 zł 60 zł 56,50 zł Wjazd i zjazd 95 zł"
+   ],
+   "war": "Sam wjazd 85 zł, dziecko 60 zł. Przy silnym wietrze kolej nie jeździ.",
+   "opis": "",
+   "url": "https://karpaczskiarena.pl/cennik-skiarena-karpacz/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "karpacz-muzeum-zabawek",
+   "woj": "dolnoslaskie",
+   "miasto": "Karpacz",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Zabawek",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 25 zł Bilet ulgowy 15 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://muzeumzabawek.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "15 zł",
+   "rodz": 72
+  },
+  {
+   "id": "kletno-kopalnia-uranu",
+   "woj": "dolnoslaskie",
+   "miasto": "Kletno",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Kopalnia Uranu w Kletnie",
+   "kw": 55,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny – 55 ZŁ Ulgowy – 40 ZŁ"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://www.kletno.pl/",
+   "zrd": "2027-01-01",
+   "ulg": "40 zł"
+  },
+  {
+   "id": "kowary-kopalnia-podgorze",
+   "woj": "dolnoslaskie",
+   "miasto": "Kowary",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Kopalnia Podgórze",
+   "kw": 53,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 53 zł Bilet ulgowy 45 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://kopalniapodgorze.pl/cennik2026.html",
+   "zrd": "2027-01-01",
+   "ulg": "45 zł",
+   "rodz": 167
+  },
+  {
+   "id": "kowary-park-miniatur",
+   "woj": "dolnoslaskie",
+   "miasto": "Kowary",
+   "kat": "rozrywka",
+   "g": "prz",
+   "t": "Park Miniatur Zabytków Dolnego Śląska",
+   "kw": 57,
+   "pod": "za osobę",
+   "cyt": [
+    "Dorośli – 57 zł Seniorzy, Studenci, Niepełnosprawni – 53 zł"
+   ],
+   "war": "Seniorzy i studenci 53 zł.",
+   "opis": "",
+   "url": "https://park-miniatur.com/informacje-i-ceny/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "klodzko-twierdza",
+   "woj": "dolnoslaskie",
+   "miasto": "Kłodzko",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Twierdza Kłodzko z podziemnym labiryntem",
+   "kw": 62,
+   "pod": "za całą twierdzę",
+   "cyt": [
+    "62 zł / 52 zł"
+   ],
+   "war": "Sam labirynt 40 zł.",
+   "opis": "",
+   "url": "https://twierdza.klodzko.pl/zwiedzanie/",
+   "zrd": "2027-01-01",
+   "ulg": "52 zł"
+  },
+  {
    "id": "olesnica-basen-atol",
    "woj": "dolnoslaskie",
    "miasto": "Oleśnica",
@@ -106,6 +267,42 @@
    "url": "https://czarnagora.pl/cennik",
    "zrd": "2027-01-01",
    "ulg": "100 zł"
+  },
+  {
+   "id": "srebrna-gora-twierdza",
+   "woj": "dolnoslaskie",
+   "miasto": "Srebrna Góra",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Twierdza Srebrna Góra",
+   "kw": 58,
+   "pod": "za osobę",
+   "cyt": [
+    "1 listopada – 31 marca normalny: 58 zł"
+   ],
+   "war": "Cena do 31 marca, potem 68 zł.",
+   "opis": "",
+   "url": "https://forty.pl/odwiedz-nas/bilety-godziny/",
+   "zrd": "2027-01-01",
+   "ulg": "48 zł"
+  },
+  {
+   "id": "walim-sztolnie",
+   "woj": "dolnoslaskie",
+   "miasto": "Walim",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Sztolnie Walimskie",
+   "kw": 40,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny – 40 zł Ulgowy* – 30 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://sztolnie.pl/zwiedzanie/",
+   "zrd": "2027-01-01",
+   "ulg": "30 zł"
   },
   {
    "id": "walbrzych-muzeum-porcelany",
@@ -282,6 +479,24 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "wroclaw-ogrod-botaniczny-swiatla",
+   "woj": "dolnoslaskie",
+   "miasto": "Wrocław",
+   "kat": "muzeum",
+   "g": "zoo",
+   "t": "Ogród Botaniczny – pokaz świateł",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "BILET NORMALNY, jednorazowy* 30 zł BILET ULGOWY, jednorazowy* 20 zł"
+   ],
+   "war": "Zimowy pokaz iluminacji. Terminy na stronie ogrodu.",
+   "opis": "",
+   "url": "https://ogrodbotaniczny.wroclaw.pl/cennik.html",
+   "zrd": "2027-01-01",
+   "ulg": "20 zł"
+  },
+  {
    "id": "wroclaw-orbita-basen",
    "woj": "dolnoslaskie",
    "miasto": "Wrocław",
@@ -371,6 +586,44 @@
    "ulg": "48 zł"
   },
   {
+   "id": "biskupin-muzeum",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Biskupin",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Archeologiczne w Biskupinie",
+   "kw": 28,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny 28 zł Ulgowy* 19 zł"
+   ],
+   "war": "Dzieci do 7 lat za darmo.",
+   "opis": "",
+   "url": "https://biskupin.pl/zwiedzanie/",
+   "zrd": "2027-01-01",
+   "ulg": "19 zł",
+   "rodz": 75
+  },
+  {
+   "id": "bydgoszcz-exploseum",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Bydgoszcz",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Exploseum – podziemna fabryka",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Exploseum Normalny 17 zł 25 zł Ulgowy 12 zł 20 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://muzeum.bydgoszcz.pl/dla-zwiedzajacych/zaplanuj-wizyte/godziny-otwarcia-i-ceny-biletow/",
+   "zrd": "2027-01-01",
+   "ulg": "20 zł",
+   "rodz": 80
+  },
+  {
    "id": "bydgoszcz-jumpinplace",
    "woj": "kujawsko-pomorskie",
    "miasto": "Bydgoszcz",
@@ -404,6 +657,25 @@
    "kwDo": 50,
    "url": "http://bilard.bydgoszcz.pl/cennik",
    "zrd": "2026-12-31"
+  },
+  {
+   "id": "bydgoszcz-mlyny-rothera",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Bydgoszcz",
+   "kat": "muzeum",
+   "g": "zoo",
+   "t": "Młyny Rothera",
+   "kw": 22,
+   "pod": "za jedną wystawę",
+   "cyt": [
+    "Normalny 22 zł Ulgowy 18 zł Rodzinny 50 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://mlynyrothera.pl/zaplanuj-wizyte/",
+   "zrd": "2027-01-01",
+   "ulg": "18 zł",
+   "rodz": 50
   },
   {
    "id": "bydgoszcz-muzeum-mydla",
@@ -494,6 +766,41 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "torun-dom-legend",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "kat": "rozrywka",
+   "g": "inn",
+   "t": "Dom Legend Toruńskich",
+   "kw": 34,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilety dla dorosłych: 34 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://domlegend.pl/rezerwacje-2027/",
+   "zrd": "2027-01-01",
+   "ulg": "29 zł"
+  },
+  {
+   "id": "torun-fort-iv",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Fort IV – zwiedzanie z przewodnikiem",
+   "kw": 20,
+   "pod": "za osobę",
+   "cyt": [
+    "z przewodnikiem – około 1 godziny – cena: 20 zł/os."
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://fort.torun.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "torun-jump-arena",
    "woj": "kujawsko-pomorskie",
    "miasto": "Toruń",
@@ -546,6 +853,25 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "torun-muzeum-etnograficzne",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Etnograficzne",
+   "kw": 20,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny 20 zł bilet ulgowy 14 zł bilet rodzinny 40 zł"
+   ],
+   "war": "W środy za darmo.",
+   "opis": "",
+   "url": "https://etnomuzeum.pl/o-muzeum/dla-zwiedzajacych/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "14 zł",
+   "rodz": 40
+  },
+  {
    "id": "torun-planetarium",
    "woj": "kujawsko-pomorskie",
    "miasto": "Toruń",
@@ -560,6 +886,23 @@
    "opis": "",
    "ulg": "21 zł",
    "url": "https://www.planetarium.torun.pl/index/ceny-biletow.html",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "torun-zoo",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "kat": "zoo",
+   "g": "zoo",
+   "t": "Ogród Zoobotaniczny",
+   "kw": 23,
+   "pod": "za osobę",
+   "cyt": [
+    "max. z 3 dzieci/ 23 zł"
+   ],
+   "war": "Cena zimowa do 31 marca, potem 30 zł.",
+   "opis": "",
+   "url": "https://www.zoo.torun.pl/ceny-biletow",
    "zrd": "2027-01-01"
   },
   {
@@ -580,6 +923,24 @@
    "ulg": "42 zł"
   },
   {
+   "id": "borysew-zoo-safari",
+   "woj": "lodzkie",
+   "miasto": "Borysew",
+   "kat": "zoo",
+   "g": "zoo",
+   "t": "Zoo Safari Borysew",
+   "kw": 75,
+   "pod": "za osobę",
+   "cyt": [
+    "BILET NORMALNY 75zł/os Osoby dorosłe BILET ULGOWY 62zł/os"
+   ],
+   "war": "Zimą sprawdź na stronie godziny.",
+   "opis": "",
+   "url": "https://zooborysew.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "62 zł"
+  },
+  {
    "id": "ksawerow-air-jump",
    "woj": "lodzkie",
    "miasto": "Ksawerów",
@@ -596,6 +957,25 @@
    "kwDo": 37,
    "url": "https://airjump.pl/park-trampolin-ksawerow/cennik/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "rogow-arboretum",
+   "woj": "lodzkie",
+   "miasto": "Rogów",
+   "kat": "muzeum",
+   "g": "zoo",
+   "t": "Arboretum w Rogowie",
+   "kw": 19,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny – 19 zł; bilet ulgowy – 12 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://arboretum.sggw.edu.pl/godziny-otwarcia/",
+   "zrd": "2027-01-01",
+   "ulg": "12 zł",
+   "rodz": 55
   },
   {
    "id": "rzgow-mandoria",
@@ -647,6 +1027,44 @@
     "Standardowy 60 min 30,00 zł",
     "Bilet normalny 18 zł"
    ]
+  },
+  {
+   "id": "tomaszow-groty-nagorzyckie",
+   "woj": "lodzkie",
+   "miasto": "Tomaszów Mazowiecki",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Groty Nagórzyckie",
+   "kw": 26,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny – 26 zł bilet ulgowy – 18 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://grotynagorzyckie.pl/bilety/",
+   "zrd": "2027-01-01",
+   "ulg": "18 zł",
+   "rodz": 72
+  },
+  {
+   "id": "tomaszow-skansen-pilicy",
+   "woj": "lodzkie",
+   "miasto": "Tomaszów Mazowiecki",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Skansen Rzeki Pilicy",
+   "kw": 22,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny – 22 zł – bilet ulgowy – 16 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://skansenpilicy.pl/kontakt/",
+   "zrd": "2027-01-01",
+   "ulg": "16 zł",
+   "rodz": 64
   },
   {
    "id": "tum-skansen",
@@ -717,6 +1135,25 @@
    "url": "https://alfalaser.pl/oferta-cennik/",
    "zrd": "2026-12-30",
    "ulg": "27–29 zł"
+  },
+  {
+   "id": "lodz-aquapark-fala",
+   "woj": "lodzkie",
+   "miasto": "Łódź",
+   "kat": "basen",
+   "g": "bas",
+   "t": "Aquapark Fala",
+   "kw": 40,
+   "pod": "za godzinę",
+   "cyt": [
+    "normalny 43 zł 73 zł 99 zł 185 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://aquapark.lodz.pl/bilety",
+   "zrd": "2027-01-01",
+   "kwDo": 43,
+   "ulg": "34–38 zł"
   },
   {
    "id": "lodz-bombonierka-retkinia",
@@ -963,6 +1400,43 @@
    "ulg": "19 zł",
    "url": "https://www.mosirjanow.pl/kryta-plywalnia/cenniki/bilety/",
    "zrd": "2026-12-30"
+  },
+  {
+   "id": "kazimierz-muzeum",
+   "woj": "lubelskie",
+   "miasto": "Kazimierz Dolny",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Nadwiślańskie",
+   "kw": 18,
+   "pod": "za osobę",
+   "cyt": [
+    "18 zł/os. 13 zł/os. Rodzinny 50 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://mnkd.pl/visit/",
+   "zrd": "2027-01-01",
+   "ulg": "13 zł",
+   "rodz": 50
+  },
+  {
+   "id": "kozlowka-palac",
+   "woj": "lubelskie",
+   "miasto": "Kozłówka",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Pałac Zamoyskich",
+   "kw": 60,
+   "pod": "za pałac z przewodnikiem",
+   "cyt": [
+    "normalny 60,00 zł ulgowy 40,00 zł 60+ 50,00 zł"
+   ],
+   "war": "We wtorki pałac za darmo, po wejściówki trzeba przyjść wcześniej.",
+   "opis": "",
+   "url": "https://muzeumzamoyskich.pl/bilety-cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "40 zł"
   },
   {
    "id": "lublin-aqua-lublin",
@@ -1338,6 +1812,25 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "bochnia-kopalnia-soli",
+   "woj": "malopolskie",
+   "miasto": "Bochnia",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Kopalnia Soli Bochnia",
+   "kw": 90,
+   "pod": "w kasie",
+   "cyt": [
+    "Bilety w kasie Bilet normalny 90 zł / 1 os. Bilet ulgowy 78 zł / 1 os."
+   ],
+   "war": "Przez internet od 80 zł.",
+   "opis": "",
+   "url": "https://kopalnia-bochnia.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "78 zł",
+   "rodz": 269
+  },
+  {
    "id": "bukowina-termy-bukovina",
    "woj": "malopolskie",
    "miasto": "Bukowina Tatrzańska",
@@ -1370,6 +1863,43 @@
    "zrd": "2027-01-01",
    "ulg": "85 zł",
    "src": "przegladarka:https://www.chocholowskietermy.pl/cennik/"
+  },
+  {
+   "id": "gorlice-basen",
+   "woj": "malopolskie",
+   "miasto": "Gorlice",
+   "kat": "basen",
+   "g": "bas",
+   "t": "Basen OSiR Gorlice",
+   "kw": 18,
+   "pod": "za 70 minut",
+   "cyt": [
+    "Normalny 70 min 18,00 zł 21,00 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://www.osir.gorlice.pl/cenniki",
+   "zrd": "2027-01-01",
+   "kwDo": 21,
+   "ulg": "od 15 zł"
+  },
+  {
+   "id": "inwald-park-miniatur",
+   "woj": "malopolskie",
+   "miasto": "Inwałd",
+   "kat": "rozrywka",
+   "g": "prz",
+   "t": "Park Miniatur w Inwałdzie",
+   "kw": 33.9,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet ulgowy: 28,90 zł Bilet normalny: 33,90 zł"
+   ],
+   "war": "Zimą spacer po miniaturach, lunapark jest nieczynny. Od wiosny cały park kosztuje więcej.",
+   "opis": "",
+   "url": "https://parkswiatmarzen.pl/",
+   "zrd": "2027-01-01",
+   "ulg": "28,90 zł"
   },
   {
    "id": "kasina-wielka-stok",
@@ -1406,6 +1936,23 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "krakow-arcade-museum",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "rozrywka",
+   "g": "inn",
+   "t": "Krakow Arcade Museum – flipery i automaty",
+   "kw": 80,
+   "pod": "za godzinę",
+   "cyt": [
+    "Bilet 1h Bilet 2h Bilet open normalny 80zł 100zł 110zł studencki 70zł"
+   ],
+   "war": "2 godziny 100 zł, bez limitu 110 zł. Studenci 70 zł za godzinę.",
+   "opis": "",
+   "url": "https://krakowarcademuseum.com/",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "krakow-basen-agh",
    "woj": "malopolskie",
    "miasto": "Kraków",
@@ -1424,6 +1971,24 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "krakow-be-happy",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "rozrywka",
+   "g": "inn",
+   "t": "Be Happy Museum",
+   "kw": 65,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 65 zł / 70 zł"
+   ],
+   "war": "70 zł w droższe dni.",
+   "opis": "",
+   "url": "https://behappymuseum.com/cennik/",
+   "zrd": "2027-01-01",
+   "kwDo": 70
+  },
+  {
    "id": "krakow-bullerbyn",
    "woj": "malopolskie",
    "miasto": "Kraków",
@@ -1440,6 +2005,24 @@
    "kwDo": 39,
    "url": "https://bullerbyn-krakow.pl/cennik",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "krakow-fabryka-schindlera",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Fabryka Emalia Oskara Schindlera",
+   "kw": 34,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny 34 zł Ulgowy 29 zł"
+   ],
+   "war": "Bilety szybko się kończą, kup wcześniej.",
+   "opis": "",
+   "url": "https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow",
+   "zrd": "2027-01-01",
+   "ulg": "29 zł"
   },
   {
    "id": "krakow-ice-park",
@@ -1513,6 +2096,25 @@
    "ulg": "od 21 zł",
    "url": "https://kinosfinks.okn.edu.pl/strona-3388-cennik.html",
    "zrd": "2026-12-29"
+  },
+  {
+   "id": "krakow-kopiec-kosciuszki",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "muzeum",
+   "g": "wie",
+   "t": "Kopiec Kościuszki",
+   "kw": 34,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny 34 zł Normalny z przewodnikiem ** 52 zł Ulgowy 26"
+   ],
+   "war": "Z przewodnikiem 52 zł.",
+   "opis": "",
+   "url": "https://kopieckosciuszki.pl/cennik-2/",
+   "zrd": "2027-01-01",
+   "ulg": "26 zł",
+   "rodz": 68
   },
   {
    "id": "krakow-kregielnia-agh",
@@ -1605,6 +2207,25 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "krakow-muzeum-lotnictwa",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Lotnictwa Polskiego",
+   "kw": 35,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny: 35 zł Bilet ulgowy: 21 zł"
+   ],
+   "war": "We wtorki za darmo.",
+   "opis": "",
+   "url": "https://muzeumlotnictwa.pl/zwiedzanie/",
+   "zrd": "2027-01-01",
+   "ulg": "21 zł",
+   "rodz": 92
+  },
+  {
    "id": "krakow-muzeum-narodowe",
    "woj": "malopolskie",
    "miasto": "Kraków",
@@ -1620,6 +2241,44 @@
    "ulg": "35 zł",
    "url": "https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "krakow-muzeum-obwarzanka",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "muzeum",
+   "g": "inn",
+   "t": "Żywe Muzeum Obwarzanka – pokaz",
+   "kw": 45,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 45 zł Bilet ulgowy 40 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://www.muzeumobwarzanka.com/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "40 zł",
+   "rodz": 150
+  },
+  {
+   "id": "krakow-ogrod-botaniczny",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "muzeum",
+   "g": "zoo",
+   "t": "Ogród Botaniczny UJ",
+   "kw": 22,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny - 22 zł Bilet ulgowy - 12 zł"
+   ],
+   "war": "Zimą sprawdź, czy ogród i szklarnie są otwarte.",
+   "opis": "",
+   "url": "https://ogrod.uj.edu.pl/bilet-online",
+   "zrd": "2027-01-01",
+   "ulg": "12 zł",
+   "rodz": 45
   },
   {
    "id": "krakow-park-wodny",
@@ -1688,6 +2347,24 @@
    "kwDo": 120,
    "url": "https://www.hotelwilgakrakow.pl/rozrywka/kregielnia",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "krakow-zoo",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "zoo",
+   "g": "zoo",
+   "t": "Zoo w Krakowie",
+   "kw": 46,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny – 46 zł Bilet ulgowy – 38 zł"
+   ],
+   "war": "Cena zimowa do 31 marca, potem 48 zł.",
+   "opis": "",
+   "url": "https://zoo-krakow.pl/informacja/cennik-regulaminy/",
+   "zrd": "2027-01-01",
+   "ulg": "38 zł"
   },
   {
    "id": "krynica-slotwiny-stok",
@@ -1812,6 +2489,61 @@
    "ulg": "139 zł"
   },
   {
+   "id": "wadowice-dom-jana-pawla",
+   "woj": "malopolskie",
+   "miasto": "Wadowice",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Dom Rodzinny Jana Pawła II",
+   "kw": 34,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet wstępu 34,00 zł 27,00 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://domjp2.pl/cennik-biletow",
+   "zrd": "2027-01-01",
+   "ulg": "27 zł",
+   "rodz": 85
+  },
+  {
+   "id": "wieliczka-kopalnia-soli",
+   "woj": "malopolskie",
+   "miasto": "Wieliczka",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Kopalnia Soli „Wieliczka”",
+   "kw": 119,
+   "pod": "za trasę turystyczną",
+   "cyt": [
+    "kosztuje 119 zł (normalny) lub 93 zł (ulgowy)"
+   ],
+   "war": "Bilety rodzinne od 294 zł. Ubierz się ciepło, pod ziemią jest ok. 17 stopni.",
+   "opis": "",
+   "url": "https://www.kopalnia.pl/turysta-indywidualny/trasa-turystyczna",
+   "zrd": "2027-01-01",
+   "ulg": "93 zł"
+  },
+  {
+   "id": "zakopane-gubalowka",
+   "woj": "malopolskie",
+   "miasto": "Zakopane",
+   "kat": "rozrywka",
+   "g": "wie",
+   "t": "Kolej na Gubałówkę",
+   "kw": 55,
+   "pod": "w dwie strony, w kasie",
+   "cyt": [
+    "Góra - Dół 55 zł 44 zł w jedną stronę 44 zł 35 zł"
+   ],
+   "war": "Przez internet 49 zł. W jedną stronę 44 zł.",
+   "opis": "",
+   "url": "https://www.pkl.pl/gubalowka/kolej-linowo-terenowa-gubalowka-cennik.html",
+   "zrd": "2027-01-01",
+   "ulg": "44 zł"
+  },
+  {
    "id": "zakopane-muzeum-tatrzanskie",
    "woj": "malopolskie",
    "miasto": "Zakopane",
@@ -1827,6 +2559,24 @@
    "ulg": "13 zł",
    "url": "https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "zakopane-snowlandia",
+   "woj": "malopolskie",
+   "miasto": "Zakopane",
+   "kat": "rozrywka",
+   "g": "prz",
+   "t": "Snowlandia – śnieżny labirynt",
+   "kw": 40,
+   "pod": "za jedną atrakcję",
+   "cyt": [
+    "Labirynt Normalny : 40 zł Ulgowy : 35 zł"
+   ],
+   "war": "Otwarcie zależy od mrozu. Sprawdź na stronie, czy już działa.",
+   "opis": "",
+   "url": "https://www.snowlandia.pl/",
+   "zrd": "2027-01-01",
+   "ulg": "35 zł"
   },
   {
    "id": "zakopane-termy-zakopianskie",
@@ -1846,6 +2596,42 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "zator-energylandia",
+   "woj": "malopolskie",
+   "miasto": "Zator",
+   "kat": "rozrywka",
+   "g": "prz",
+   "t": "Energylandia – park rozrywki",
+   "kw": 149,
+   "pod": "za cały dzień, przez internet",
+   "cyt": [
+    "149zł Bilet normalny od 140 cm"
+   ],
+   "war": "Zimą czynne tylko w wybrane dni, sprawdź kalendarz na stronie parku. Ulgowy: do 140 cm wzrostu i od 65 lat. Dzieci do 3 lat 1 zł.",
+   "opis": "",
+   "url": "https://energylandia.pl/",
+   "zrd": "2027-01-01",
+   "ulg": "129 zł"
+  },
+  {
+   "id": "zubrzyca-skansen",
+   "woj": "malopolskie",
+   "miasto": "Zubrzyca Górna",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Orawski Park Etnograficzny",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny : 25 PLN"
+   ],
+   "war": "W poniedziałki za darmo.",
+   "opis": "",
+   "url": "https://www.orawa.eu/oferta/cennik",
+   "zrd": "2027-01-01",
+   "ulg": "15 zł"
+  },
+  {
    "id": "garwolin-lilandia",
    "woj": "mazowieckie",
    "miasto": "Garwolin",
@@ -1862,6 +2648,151 @@
    "kwDo": 28,
    "url": "https://salazabawlilandia.pl/cennik/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "liw-zamek",
+   "woj": "mazowieckie",
+   "miasto": "Liw",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Zamek w Liwie",
+   "kw": 10,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny – 10 zł , bilet ulgowy – 7,50 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://liw-zamek.pl/kontakt/",
+   "zrd": "2027-01-01",
+   "ulg": "7,50 zł"
+  },
+  {
+   "id": "mory-flyspot",
+   "woj": "mazowieckie",
+   "miasto": "Mory",
+   "kat": "rozrywka",
+   "g": "inn",
+   "t": "Flyspot – latanie w tunelu",
+   "kw": 299,
+   "pod": "za lot na pierwszy raz",
+   "cyt": [
+    "Loty dla osoby dorosłej Cena od 299 zł"
+   ],
+   "war": "Cena „od”. Na miejscu poproś o pełny koszt ze zdjęciami.",
+   "opis": "",
+   "url": "https://www.flyspot.com/pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "mszczonow-termy",
+   "woj": "mazowieckie",
+   "miasto": "Mszczonów",
+   "kat": "basen",
+   "g": "bas",
+   "t": "Termy Mszczonów",
+   "kw": 24,
+   "pod": "za godzinę",
+   "cyt": [
+    "Normalny (1h) 24 zł 26 zł"
+   ],
+   "war": "Godzina: w tygodniu 24 zł, w weekend i święta 26 zł. 2 godziny 46–50 zł.",
+   "opis": "",
+   "url": "https://www.termy-mszczonow.eu/300,cennik",
+   "zrd": "2027-01-01",
+   "kwDo": 26,
+   "ulg": "15–17 zł"
+  },
+  {
+   "id": "opinogora-muzeum-romantyzmu",
+   "woj": "mazowieckie",
+   "miasto": "Opinogóra Górna",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Romantyzmu",
+   "kw": 20,
+   "pod": "za osobę",
+   "cyt": [
+    "normalny Zespół 20 zł/os."
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://bilety.muzeumromantyzmu.pl/index/cennik.html",
+   "zrd": "2027-01-01",
+   "ulg": "15 zł"
+  },
+  {
+   "id": "plock-zoo",
+   "woj": "mazowieckie",
+   "miasto": "Płock",
+   "kat": "zoo",
+   "g": "zoo",
+   "t": "Zoo w Płocku",
+   "kw": 45,
+   "pod": "za osobę",
+   "cyt": [
+    "do ukończenia 3 lat 45 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://zoo.plock.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "35 zł"
+  },
+  {
+   "id": "radom-skansen",
+   "woj": "mazowieckie",
+   "miasto": "Radom",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Wsi Radomskiej",
+   "kw": 20,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 20 zł Bilet ulgowy (zobacz tutaj) 12 zł"
+   ],
+   "war": "Zimowy spacer bez wejścia do chat 10 zł.",
+   "opis": "",
+   "url": "https://muzeum-radom.pl/kontakt/kontakt/957",
+   "zrd": "2027-01-01",
+   "ulg": "12 zł"
+  },
+  {
+   "id": "sierpc-skansen",
+   "woj": "mazowieckie",
+   "miasto": "Sierpc",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Skansen w Sierpcu",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 30 zł"
+   ],
+   "war": "Zimą sam spacer po skansenie 10 zł.",
+   "opis": "",
+   "url": "https://mwmskansen.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "20 zł"
+  },
+  {
+   "id": "szydlowiec-muzeum-instrumentow",
+   "woj": "mazowieckie",
+   "miasto": "Szydłowiec",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Ludowych Instrumentów Muzycznych",
+   "kw": 32,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny – 32 zł/os. bilet ulgowy – 24 zł/os."
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://muzeuminstrumentow.pl/cennik-2/",
+   "zrd": "2027-01-01",
+   "ulg": "24 zł",
+   "rodz": 75
   },
   {
    "id": "warszawa-abrakadabra",
@@ -2107,6 +3038,24 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "warszawa-muzeum-pragi",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Warszawskiej Pragi",
+   "kw": 20,
+   "pod": "za osobę",
+   "cyt": [
+    "normalny 20 zł/ulgowy 15 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://muzeumpragi.pl/wizyta/",
+   "zrd": "2027-01-01",
+   "ulg": "15 zł"
+  },
+  {
    "id": "warszawa-muzeum-techniki",
    "woj": "mazowieckie",
    "miasto": "Warszawa",
@@ -2139,6 +3088,24 @@
    "ulg": "20 zł",
    "url": "https://muzeumwp.pl/muzeum-bitwy-warszawskiej/",
    "zrd": "2026-12-31"
+  },
+  {
+   "id": "warszawa-pinball-station",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "g": "inn",
+   "t": "Pinball Station – flipery i automaty",
+   "kw": 75,
+   "pod": "za wejście",
+   "cyt": [
+    "Normalny – 75zł Uczeń/ student* – 65zł Junior (do 12 lat) –"
+   ],
+   "war": "Dzieci do 12 lat 55 zł.",
+   "opis": "",
+   "url": "https://pinballstation.pl/godziny-otwarcia/",
+   "zrd": "2027-01-01",
+   "ulg": "65 zł"
   },
   {
    "id": "warszawa-sala-zabaw-tecza",
@@ -2193,6 +3160,24 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "warszawa-taras-pkin",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "g": "wie",
+   "t": "Taras widokowy w Pałacu Kultury i Nauki",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 30,00 zł za osobę"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://www.bilety.pkin.pl",
+   "zrd": "2027-01-01",
+   "ulg": "25 zł"
+  },
+  {
    "id": "warszawa-torwar",
    "woj": "mazowieckie",
    "miasto": "Warszawa",
@@ -2227,6 +3212,24 @@
    "opis": "",
    "url": "https://voltboulderownia.pl/scianka-wspinaczkowa-warszawa-cennik/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "warszawa-wesolandia",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "basen",
+   "g": "bas",
+   "t": "Wesolandia – aquapark",
+   "kw": 29,
+   "pod": "za godzinę",
+   "cyt": [
+    "normalny 1. godzina 29 ,00 zł kolejna minuta 0 ,80 zł bez limitu 55 ,"
+   ],
+   "war": "Bez limitu czasu 55 zł.",
+   "opis": "",
+   "url": "https://wesolandia.pl/cennik",
+   "zrd": "2027-01-01",
+   "ulg": "20–26 zł"
   },
   {
    "id": "warszawa-wyjscie-awaryjne",
@@ -2402,6 +3405,24 @@
    "kwDo": 31,
    "url": "https://dzungla.com.pl/cennik-kedzierzyn-kozle/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "moszna-zamek",
+   "woj": "opolskie",
+   "miasto": "Moszna",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Zamek w Mosznej – komnaty",
+   "kw": 52,
+   "pod": "za osobę",
+   "cyt": [
+    "święta ULGOWY 52 PLN Poniedziałek-niedziela oraz święta NORMALNY"
+   ],
+   "war": "Bez przewodnika. Z przewodnikiem 57 zł.",
+   "opis": "",
+   "url": "https://mosznazamek.pl/cennik-zwiedzania/",
+   "zrd": "2027-01-01",
+   "ulg": "32 zł"
   },
   {
    "id": "opole-chata-zagadek",
@@ -2906,6 +3927,23 @@
    ]
   },
   {
+   "id": "bialystok-tropikana",
+   "woj": "podlaskie",
+   "miasto": "Białystok",
+   "kat": "basen",
+   "t": "Park Wodny Tropikana w Hotelu Gołębiewski",
+   "kw": 50,
+   "pod": "za 1,5 godziny",
+   "cyt": [
+    "dorośli - 50 zł/ 1,5 godziny, dzieci do lat 14 - 25 zł/ 1,5 godziny"
+   ],
+   "war": "Dzieci do 14 lat 25 zł, do 4 lat za darmo. Każde następne pół godziny 10 zł. Ręcznik w cenie.",
+   "opis": "",
+   "url": "https://www.golebiewski.pl/bialystok/park-wodny",
+   "zrd": "2027-01-01",
+   "ulg": "25 zł"
+  },
+  {
    "id": "bialystok-unlocked",
    "woj": "podlaskie",
    "miasto": "Białystok",
@@ -2955,6 +3993,25 @@
    "ulg": "15 zł",
    "url": "https://muzeumrolnictwa.pl/zwiedzanie",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "drozdowo-muzeum-przyrody",
+   "woj": "podlaskie",
+   "miasto": "Drozdowo",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Przyrody – dwór Lutosławskich",
+   "kw": 11,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny 11 zł Ulgowy 9 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://muzeum-drozdowo.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "9 zł",
+   "rodz": 25
   },
   {
    "id": "suwalki-aquapark",
@@ -3077,6 +4134,60 @@
    "ulg": "32 zł",
    "url": "https://jump6.pl/cennik/",
    "zrd": "2026-12-30"
+  },
+  {
+   "id": "bytow-zamek",
+   "woj": "pomorskie",
+   "miasto": "Bytów",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Zamek w Bytowie",
+   "kw": 20,
+   "pod": "za osobę",
+   "cyt": [
+    "CENY BILETÓW NORMALNY 20,00 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://muzeumbytow.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gdansk-ambersky",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "rozrywka",
+   "g": "wie",
+   "t": "AmberSky – koło widokowe",
+   "kw": 49,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny – 49 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://ambersky.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "39 zł"
+  },
+  {
+   "id": "gdansk-ecs",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Europejskie Centrum Solidarności",
+   "kw": 40,
+   "pod": "za osobę",
+   "cyt": [
+    "BILET NORMALNY | 40 zł BILET ULGOWY | 35 zł"
+   ],
+   "war": "Audioprzewodnik w cenie.",
+   "opis": "",
+   "url": "https://bilety.ecs.gda.pl/index/cennik.html",
+   "zrd": "2027-01-01",
+   "ulg": "35 zł",
+   "rodz": 115
   },
   {
    "id": "gdansk-jumpcity",
@@ -3268,6 +4379,25 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "gdansk-ratusz",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Ratusz Głównego Miasta",
+   "kw": 37,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 37zł Bilet ulgowy 26zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://muzeumgdansk.pl/wizyta-w-muzeum-gdanska/oddzialy/",
+   "zrd": "2027-01-01",
+   "ulg": "26 zł",
+   "rodz": 99
+  },
+  {
    "id": "gdansk-zoo",
    "woj": "pomorskie",
    "miasto": "Gdańsk",
@@ -3389,6 +4519,24 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "hel-muzeum-obrony",
+   "woj": "pomorskie",
+   "miasto": "Hel",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Obrony Wybrzeża",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "łączony normalny – 25 zł , bilet łączony ulgowy – 20 zł"
+   ],
+   "war": "Zimą sprawdź, czy jest otwarte.",
+   "opis": "",
+   "url": "https://www.helmuzeum.pl/zwiedzanie/ceny-biletow/",
+   "zrd": "2027-01-01",
+   "ulg": "20 zł"
+  },
+  {
    "id": "lebork-kino-fregata",
    "woj": "pomorskie",
    "miasto": "Lębork",
@@ -3475,6 +4623,24 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "szymbark-dom-do-gory-nogami",
+   "woj": "pomorskie",
+   "miasto": "Szymbark",
+   "kat": "rozrywka",
+   "g": "prz",
+   "t": "CEPR Szymbark – dom do góry nogami",
+   "kw": 50,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny (1 os.): 50 PLN"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://cepr.pl/odwiedz-nas/cennik-biletow",
+   "zrd": "2027-01-01",
+   "rodz": 180
+  },
+  {
    "id": "szymbark-stok-koszalkowo",
    "woj": "pomorskie",
    "miasto": "Szymbark",
@@ -3527,6 +4693,24 @@
    "zrd": "2026-12-27"
   },
   {
+   "id": "slupsk-zamek",
+   "woj": "pomorskie",
+   "miasto": "Słupsk",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Zamek Książąt Pomorskich",
+   "kw": 26,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny 26,00 zł bilet ulgowy* 20,00 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://muzeum.slupsk.pl/dla-zwiedzajacych/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "20 zł"
+  },
+  {
    "id": "wejherowo-kino-wck",
    "woj": "pomorskie",
    "miasto": "Wejherowo",
@@ -3542,6 +4726,25 @@
    "ulg": "20 zł",
    "url": "https://wck.org.pl/bilety-i-kasa/",
    "zrd": "2026-12-31"
+  },
+  {
+   "id": "wladyslawowo-muzeum-iluzji",
+   "woj": "pomorskie",
+   "miasto": "Władysławowo",
+   "kat": "muzeum",
+   "g": "inn",
+   "t": "Muzeum Iluzji",
+   "kw": 39,
+   "pod": "za osobę",
+   "cyt": [
+    "Ulgowy 32 PLN Normalny 39 PLN Rodzinny 2+1 99 PLN Rodzinny 2+2 125 PLN"
+   ],
+   "war": "Poza sezonem sprawdź, czy jest otwarte.",
+   "opis": "",
+   "url": "https://www.muzeumiluzji.pl/",
+   "zrd": "2027-01-01",
+   "ulg": "32 zł",
+   "rodz": 125
   },
   {
    "id": "bielsko-gojump",
@@ -3561,6 +4764,24 @@
    "kwDo": 51
   },
   {
+   "id": "czeladz-termy-rzymskie",
+   "woj": "slaskie",
+   "miasto": "Czeladź",
+   "kat": "basen",
+   "g": "bas",
+   "t": "Termy Rzymskie",
+   "kw": 65,
+   "pod": "za godzinę",
+   "cyt": [
+    "1 godz. 50 zł 65 zł 60 zł 70 zł 70 zł 80 zł"
+   ],
+   "war": "Bez karty klubowej. 2 godziny od 85 zł. Z kartą klubową taniej.",
+   "opis": "",
+   "url": "https://termyrzymskie.pl/pl/termy/cennik",
+   "zrd": "2027-01-01",
+   "kwDo": 80
+  },
+  {
    "id": "dabrowa-gornicza-kopalnia-cwiczebna",
    "woj": "slaskie",
    "miasto": "Dąbrowa Górnicza",
@@ -3578,6 +4799,25 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "dabrowa-gornicza-nemo",
+   "woj": "slaskie",
+   "miasto": "Dąbrowa Górnicza",
+   "kat": "basen",
+   "g": "bas",
+   "t": "Nemo – Wodny Świat",
+   "kw": 28,
+   "pod": "za godzinę",
+   "cyt": [
+    "1h 25 zł 28 zł"
+   ],
+   "war": "W weekend i święta drożej. 2 godziny 51–58 zł.",
+   "opis": "",
+   "url": "https://nemo-swiatrozrywki.pl/cennik/",
+   "zrd": "2027-01-01",
+   "kwDo": 36,
+   "ulg": "od 25 zł"
+  },
+  {
    "id": "gliwice-olimpijczyk",
    "woj": "slaskie",
    "miasto": "Gliwice",
@@ -3593,6 +4833,24 @@
    "ulg": "15 zł",
    "url": "https://sport.gliwice.eu/sites/default/files/html_page/attachments/Cennik_Olimpijczyk_0.pdf",
    "zrd": "2026-12-28"
+  },
+  {
+   "id": "gliwice-palmiarnia",
+   "woj": "slaskie",
+   "miasto": "Gliwice",
+   "kat": "muzeum",
+   "g": "zoo",
+   "t": "Palmiarnia Miejska",
+   "kw": 20,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 20,00 zł 14,00 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://mzuk.gliwice.pl/wp-content/uploads/2026/01/palmiarnia_cennik.pdf",
+   "zrd": "2027-01-01",
+   "rodz": 40
   },
   {
    "id": "katowice-brynow-basen",
@@ -3627,6 +4885,23 @@
    "ulg": "12,50 zł",
    "url": "https://burowiec.wodociagi.katowice.pl/cennik",
    "zrd": "2026-12-28"
+  },
+  {
+   "id": "katowice-flyspot",
+   "woj": "slaskie",
+   "miasto": "Katowice",
+   "kat": "rozrywka",
+   "g": "inn",
+   "t": "Flyspot – latanie w tunelu",
+   "kw": 299,
+   "pod": "za lot na pierwszy raz",
+   "cyt": [
+    "Loty dla osoby dorosłej Cena od 299 zł"
+   ],
+   "war": "Cena „od”. Na miejscu poproś o pełny koszt ze zdjęciami.",
+   "opis": "",
+   "url": "https://www.flyspot.com/pl/",
+   "zrd": "2027-01-01"
   },
   {
    "id": "katowice-kraina-alicji",
@@ -3698,6 +4973,44 @@
    "ulg": "21 zł"
   },
   {
+   "id": "pszczyna-zamek",
+   "woj": "slaskie",
+   "miasto": "Pszczyna",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Zamek w Pszczynie",
+   "kw": 50,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 50,00 zł Bilet ulgowy 30,00 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://zamek-pszczyna.pl/strona-glowna/dla-zwiedzajacych/cennik-2/",
+   "zrd": "2027-01-01",
+   "ulg": "30 zł",
+   "rodz": 100
+  },
+  {
+   "id": "pszczyna-zubry",
+   "woj": "slaskie",
+   "miasto": "Pszczyna",
+   "kat": "zoo",
+   "g": "zoo",
+   "t": "Pokazowa Zagroda Żubrów",
+   "kw": 28,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 28 zł Bilet ulgowy 22 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://zubry.pszczyna.pl/cennik",
+   "zrd": "2027-01-01",
+   "ulg": "22 zł",
+   "rodz": 82
+  },
+  {
    "id": "ruda-slaska-aquadrom",
    "woj": "slaskie",
    "miasto": "Ruda Śląska",
@@ -3732,6 +5045,24 @@
    "kwDo": 120,
    "url": "https://pinkbowling.pl/ruda/",
    "zrd": "2026-12-30"
+  },
+  {
+   "id": "rybnik-kopalnia-ignacy",
+   "woj": "slaskie",
+   "miasto": "Rybnik",
+   "kat": "muzeum",
+   "g": "zoo",
+   "t": "Zabytkowa Kopalnia Ignacy",
+   "kw": 50,
+   "pod": "za wszystkie wystawy",
+   "cyt": [
+    "Bilet normalny 50 zł Bilet ulgowy 30 zł Bilet rodzinny 2+2 35 zł"
+   ],
+   "war": "W bilecie rodzinnym 35 zł za osobę.",
+   "opis": "",
+   "url": "https://www.kopalniaignacy.pl/dla-zwiedzajacych/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "30 zł"
   },
   {
    "id": "tarnowskie-gory-kopalnia-srebra",
@@ -3787,6 +5118,78 @@
    "ulg": "22–31 zł"
   },
   {
+   "id": "ustron-lesny-park",
+   "woj": "slaskie",
+   "miasto": "Ustroń",
+   "kat": "zoo",
+   "g": "zoo",
+   "t": "Leśny Park Niespodzianek",
+   "kw": 45,
+   "pod": "za osobę",
+   "cyt": [
+    "Dorośli: 45zł Dzieci i młodzież szkolna (3-18 lat): 35zł"
+   ],
+   "war": "Cena zimowa, do 31 marca.",
+   "opis": "",
+   "url": "https://lesnypark.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "35 zł"
+  },
+  {
+   "id": "wisla-tropikana",
+   "woj": "slaskie",
+   "miasto": "Wisła",
+   "kat": "basen",
+   "t": "Park Wodny Tropikana w Hotelu Gołębiewski",
+   "kw": 80,
+   "pod": "za 1,5 godziny",
+   "cyt": [
+    "dorośli – 80 zł/ 1,5 godziny"
+   ],
+   "war": "Do 16:00 80 zł. Od 16:00: od poniedziałku do czwartku 90 zł, od piątku do niedzieli 100 zł. Dzieci do 4 lat za darmo.",
+   "opis": "",
+   "url": "https://www.golebiewski.pl/wisla/park-wodny",
+   "zrd": "2027-01-01",
+   "kwDo": 100,
+   "ulg": "40–50 zł"
+  },
+  {
+   "id": "zabrze-kopalnia-guido",
+   "woj": "slaskie",
+   "miasto": "Zabrze",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Kopalnia Guido",
+   "kw": 65,
+   "pod": "za osobę",
+   "cyt": [
+    "3 Maja 93, Zabrze 2 h minimalny wiek 6 lat Aktywność: spacer, przygoda, kolejka górnicza Normalny 65 PLN Ulgowy 55 PLN"
+   ],
+   "war": "Zwiedzanie ok. 2 godziny. W bilecie rodzinnym 55 zł za osobę. Od 6 lat.",
+   "opis": "",
+   "url": "https://www.podziemnaprzygoda.pl/",
+   "zrd": "2027-01-01",
+   "ulg": "55 zł"
+  },
+  {
+   "id": "zabrze-sztolnia-luiza",
+   "woj": "slaskie",
+   "miasto": "Zabrze",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Sztolnia Królowa Luiza – spływ łodzią",
+   "kw": 75,
+   "pod": "za osobę",
+   "cyt": [
+    "spływ łodzią Normalny 75 PLN Ulgowy 60 PLN"
+   ],
+   "war": "Trwa 2,5 godziny. Trasa „Podróż w czasie” bez łodzi 50 zł. Od 6 lat.",
+   "opis": "",
+   "url": "https://www.podziemnaprzygoda.pl/",
+   "zrd": "2027-01-01",
+   "ulg": "60 zł"
+  },
+  {
    "id": "zory-twinpigs-arena",
    "woj": "slaskie",
    "miasto": "Żory",
@@ -3804,6 +5207,25 @@
    "lyzwy": 15,
    "url": "https://twinpigsarena.zory.pl/cennik/",
    "zrd": "2026-12-28"
+  },
+  {
+   "id": "zywiec-stary-zamek",
+   "woj": "slaskie",
+   "miasto": "Żywiec",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Stary Zamek – muzeum",
+   "kw": 15,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny 15 zł Ulgowy 10 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://muzeum-zywiec.pl/ceny-biletow",
+   "zrd": "2027-01-01",
+   "ulg": "10 zł",
+   "rodz": 30
   },
   {
    "id": "kielce-bowlin",
@@ -4017,6 +5439,43 @@
    "ulg": "35–42 zł"
   },
   {
+   "id": "checiny-skansen-tokarnia",
+   "woj": "swietokrzyskie",
+   "miasto": "Tokarnia",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Skansen w Tokarni",
+   "kw": 20,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 20,00 zł Bilet ulgowy 15,00 zł Bilet rodzinny (2+2) 50,00 zł"
+   ],
+   "war": "Cena zimowa do 31 marca, potem 30 zł.",
+   "opis": "",
+   "url": "https://mwk.com.pl/zwiedzanie/cennik-i-bilety/",
+   "zrd": "2027-01-01",
+   "ulg": "15 zł",
+   "rodz": 50
+  },
+  {
+   "id": "ujazd-krzyztopor",
+   "woj": "swietokrzyskie",
+   "miasto": "Ujazd",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Zamek Krzyżtopór",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 25,00 zł/os. Bilet ulgowy* 22,00 zł/os."
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://krzyztopor.org.pl/strona-3405-cennik.html",
+   "zrd": "2027-01-01",
+   "ulg": "22 zł"
+  },
+  {
    "id": "elblag-muzeum",
    "woj": "warminsko-mazurskie",
    "miasto": "Elbląg",
@@ -4190,6 +5649,42 @@
    "zrd": "2026-12-30"
   },
   {
+   "id": "mamerki-bunkry",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Mamerki",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Mamerki – bunkry i wieża widokowa",
+   "kw": 35,
+   "pod": "za osobę",
+   "cyt": [
+    "DOROŚLI – 35 PLN DZIECI I MŁODZIEŻ – 30 PLN"
+   ],
+   "war": "Zimą czynne krócej, zwykle 11–15.",
+   "opis": "",
+   "url": "https://mamerki.com/cennik-dojazd-kontakt/",
+   "zrd": "2027-01-01",
+   "ulg": "30 zł"
+  },
+  {
+   "id": "mikolajki-tropikana",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Mikołajki",
+   "kat": "basen",
+   "t": "Park Wodny Tropikana w Hotelu Gołębiewski",
+   "kw": 80,
+   "pod": "za 1,5 godziny",
+   "cyt": [
+    "dorośli - 80 zł/ 1,5 godziny"
+   ],
+   "war": "Od 16:00 do 21:00 80 zł, wcześniej 90 zł. W święta może być inaczej.",
+   "opis": "",
+   "url": "https://www.golebiewski.pl/mikolajki/park-wodny",
+   "zrd": "2027-01-01",
+   "kwDo": 90,
+   "ulg": "40–45 zł"
+  },
+  {
    "id": "olsztyn-7jump-kids",
    "woj": "warminsko-mazurskie",
    "miasto": "Olsztyn",
@@ -4346,6 +5841,25 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "kornik-arboretum",
+   "woj": "wielkopolskie",
+   "miasto": "Kórnik",
+   "kat": "muzeum",
+   "g": "zoo",
+   "t": "Arboretum Kórnickie",
+   "kw": 15,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet Normalny: 15 zł 2. Bilet Ulgowy: 10 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://www.idpan.poznan.pl/pl/edukacja-i-turystyka/cennik",
+   "zrd": "2027-01-01",
+   "ulg": "10 zł",
+   "rodz": 40
+  },
+  {
    "id": "kornik-oaza",
    "woj": "wielkopolskie",
    "miasto": "Kórnik",
@@ -4483,6 +5997,24 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "poznan-historyland",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "muzeum",
+   "g": "inn",
+   "t": "Historyland – makiety z klocków",
+   "kw": 45,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny od 45 zł"
+   ],
+   "war": "Cena „od”.",
+   "opis": "",
+   "url": "https://historyland.pl/",
+   "zrd": "2027-01-01",
+   "ulg": "od 35 zł"
+  },
+  {
    "id": "poznan-jump-arena",
    "woj": "wielkopolskie",
    "miasto": "Poznań",
@@ -4531,6 +6063,24 @@
    "ulg": "19 zł",
    "url": "https://posir.poznan.pl/obiekty/malta/lodowisko/cennik",
    "zrd": "2026-12-30"
+  },
+  {
+   "id": "poznan-malta-ski",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "narty",
+   "g": "nar",
+   "t": "Malta Ski – stok całoroczny",
+   "kw": 60,
+   "pod": "za godzinę jazdy",
+   "cyt": [
+    "1 godzinny 50zł 60zł 2 godzinny 65zł 75zł"
+   ],
+   "war": "2 godziny 75 zł, 3 godziny 95 zł.",
+   "opis": "",
+   "url": "https://maltaski.pl/cennik-zimowy_055.html",
+   "zrd": "2027-01-01",
+   "ulg": "50 zł"
   },
   {
    "id": "poznan-mk-bowling",
@@ -4598,6 +6148,23 @@
    "opis": "",
    "kwDo": 30,
    "url": "https://scsir.swarzedz.pl/index.php?option=com_content&view=article&id=174&Itemid=2450",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "tarnowo-podgorne-termy",
+   "woj": "wielkopolskie",
+   "miasto": "Tarnowo Podgórne",
+   "kat": "basen",
+   "g": "bas",
+   "t": "Tarnowskie Termy",
+   "kw": 42,
+   "pod": "za godzinę",
+   "cyt": [
+    "42 pln 53 pln 93 pln"
+   ],
+   "war": "2 godziny 53 zł, cały dzień 93 zł. Rano przed 9:00 basen sportowy 21 zł.",
+   "opis": "",
+   "url": "https://tarnowskie-termy.pl/pl/aquapark-tarnowskie-termy/cennik",
    "zrd": "2027-01-01"
   },
   {
@@ -4709,6 +6276,24 @@
    "rodz": 72,
    "url": "https://eneaarena.pl/lodowisko/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "szczecin-fabryka-wody",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "basen",
+   "g": "bas",
+   "t": "Fabryka Wody – aquapark",
+   "kw": 69,
+   "pod": "za 2 godziny",
+   "cyt": [
+    "2 godzinyNormalny69 złUlgowy58 zł"
+   ],
+   "war": "Od poniedziałku do piątku 10:00–14:00: 55 zł (nie w święta i ferie). Cały dzień 98 zł.",
+   "opis": "",
+   "url": "https://fabrykawody.eu/pl/cennik",
+   "zrd": "2027-01-01",
+   "ulg": "58 zł"
   },
   {
    "id": "szczecin-fun-jump",
@@ -4837,6 +6422,43 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "szczecin-muzeum-techniki",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Muzeum Techniki i Komunikacji",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny – 25 zł za osobę. Ulgowy – 17 zł za osobę"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://muzeumtechniki.eu/o-muzeum/cennik-biletow/",
+   "zrd": "2027-01-01",
+   "ulg": "17 zł",
+   "rodz": 60
+  },
+  {
+   "id": "szczecin-podziemne-trasy",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "muzeum",
+   "g": "pod",
+   "t": "Podziemne trasy Szczecina – schron",
+   "kw": 55,
+   "pod": "za osobę",
+   "cyt": [
+    "55 zł/os . normalny 45 zł/os. ulgowy"
+   ],
+   "war": "Zimą od piątku do niedzieli.",
+   "opis": "",
+   "url": "https://schron.szczecin.pl/",
+   "zrd": "2027-01-01",
+   "ulg": "45 zł"
+  },
+  {
    "id": "szczecinek-raban-play-park",
    "woj": "zachodniopomorskie",
    "miasto": "Szczecinek",
@@ -4871,6 +6493,24 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "swinoujscie-fort-gerharda",
+   "woj": "zachodniopomorskie",
+   "miasto": "Świnoujście",
+   "kat": "muzeum",
+   "g": "muz",
+   "t": "Fort Gerharda",
+   "kw": 94,
+   "pod": "za cały pakiet",
+   "cyt": [
+    "cały pakiet · normalny 94 zł cały pakiet · ulgowy, dzieci 6–14 lat 64 zł"
+   ],
+   "war": "Zimą statek o 9:30 i 12:45. Podziemne Miasto osobno od 40 zł.",
+   "opis": "",
+   "url": "https://fort-gerharda.pl/",
+   "zrd": "2027-01-01",
+   "ulg": "64 zł"
+  },
+  {
    "id": "swinoujscie-uznam-arena-basen",
    "woj": "zachodniopomorskie",
    "miasto": "Świnoujście",
@@ -4885,59 +6525,6 @@
    "opis": "",
    "url": "https://www.osir.swinoujscie.pl/wp-content/uploads/2026/05/367_2026_WE-Zalacznik-nr-1-Uznam-Arena.pdf",
    "zrd": "2027-01-01"
-  },
-  {
-   "id": "bialystok-tropikana",
-   "woj": "podlaskie",
-   "miasto": "Białystok",
-   "kat": "basen",
-   "t": "Park Wodny Tropikana w Hotelu Gołębiewski",
-   "kw": 50,
-   "pod": "za 1,5 godziny",
-   "cyt": [
-    "dorośli - 50 zł/ 1,5 godziny, dzieci do lat 14 - 25 zł/ 1,5 godziny"
-   ],
-   "war": "Dzieci do 14 lat 25 zł, do 4 lat za darmo. Każde następne pół godziny 10 zł. Ręcznik w cenie.",
-   "opis": "",
-   "url": "https://www.golebiewski.pl/bialystok/park-wodny",
-   "zrd": "2027-01-01",
-   "ulg": "25 zł"
-  },
-  {
-   "id": "mikolajki-tropikana",
-   "woj": "warminsko-mazurskie",
-   "miasto": "Mikołajki",
-   "kat": "basen",
-   "t": "Park Wodny Tropikana w Hotelu Gołębiewski",
-   "kw": 80,
-   "pod": "za 1,5 godziny",
-   "cyt": [
-    "dorośli - 80 zł/ 1,5 godziny"
-   ],
-   "war": "Od 16:00 do 21:00 80 zł, wcześniej 90 zł. W święta może być inaczej.",
-   "opis": "",
-   "url": "https://www.golebiewski.pl/mikolajki/park-wodny",
-   "zrd": "2027-01-01",
-   "kwDo": 90,
-   "ulg": "40–45 zł"
-  },
-  {
-   "id": "wisla-tropikana",
-   "woj": "slaskie",
-   "miasto": "Wisła",
-   "kat": "basen",
-   "t": "Park Wodny Tropikana w Hotelu Gołębiewski",
-   "kw": 80,
-   "pod": "za 1,5 godziny",
-   "cyt": [
-    "dorośli – 80 zł/ 1,5 godziny"
-   ],
-   "war": "Do 16:00 80 zł. Od 16:00: od poniedziałku do czwartku 90 zł, od piątku do niedzieli 100 zł. Dzieci do 4 lat za darmo.",
-   "opis": "",
-   "url": "https://www.golebiewski.pl/wisla/park-wodny",
-   "zrd": "2027-01-01",
-   "kwDo": 100,
-   "ulg": "40–50 zł"
   }
  ],
  "_info_filtr": "filtr: true = „Zwykłe ceny” jako przycisk obok „Niedrogie”, kalendarz zamiast rzędu dat, na komputerze filtry obok mapy (na żywo od 1.01.2027, zgoda właściciela). false = dawny przycisk „Pokaż też zwykłe ceny” + próba /proba/filtry/weekend/."

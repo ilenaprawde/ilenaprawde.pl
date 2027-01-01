@@ -5,7 +5,8 @@ const D = R.wczytajDane(), X = MP.dane(D), h = fs.readFileSync('weekend/mapa/ind
 Object.entries(MP.M.punkty).forEach(([k, p]) => ok(p.y > 49 && p.y < 54.9 && p.x > 14.1 && p.x < 24.2 && /^.{4,}, .{2,}$|\d/.test(p.a), k + ': punkt w Polsce, adres albo nazwa miejsca', p));
 MP.M.reguly.forEach(r => r.p.forEach(p => ok(MP.M.punkty[p], r.r + ': nieznany punkt ' + p)));
 const na = new Set([].concat(...X.pk.map(p => p.o.map(o => o.t + o.u))).concat(X.bez.map(o => o.t + o.u)));
-ok(X.ile === D.karty.length + ZW.karty('', D.dzis).length && na.size >= X.ile - 25, 'każda karta jest na mapie albo na liście „Bez punktu”', [X.ile, na.size]);
+MP.MA.forEach(k => ok(MP.M.punkty[k.p] && k.sez && /^https?:/.test(k.url) && (k.kw == null || k.kw > 0), k.id + ': miejsce tylko na mapie ma punkt, adres strony i dopisek'));
+ok(X.ile === D.karty.length + ZW.karty('', D.dzis).length + MP.MA.length && na.size >= X.ile - 25, 'każda karta jest na mapie albo na liście „Bez punktu”', [X.ile, na.size]);
 Object.entries(MP.M.grupy).forEach(([k, v]) => v.forEach(x => [].concat(x[1]).forEach(z => ok(!z || MP.M.punkty[z], k + ': nieznany punkt ' + z))));
 { const W = require('./strony_weekend.js').WOJ, sr = {}; X.pk.forEach(p => (sr[p.v] = sr[p.v] || []).push(p)); W.forEach(([, s]) => { const L = sr[s] || [], my = L.map(p => p.y).sort((a, b) => a - b)[L.length >> 1], mx = L.map(p => p.x).sort((a, b) => a - b)[L.length >> 1]; ok(L.length >= 10, s + ': punkty', L.length); L.forEach(p => ok(Math.abs(p.y - my) < 1.35 && Math.abs(p.x - mx) < 2.3, s + ': punkt daleko od województwa – sprawdź', p.a)); }); }
 ok(!/noindex/.test(h) && /rel="canonical" href="https:\/\/ilenaprawde\.pl\/weekend\/mapa\/"/.test(h), 'żywa strona: własny adres, w wyszukiwarce');
