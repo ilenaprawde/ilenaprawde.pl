@@ -33,6 +33,7 @@
   { "wzor": "^/osadz/okolica/[a-z-]+/$", "cel": "/weekend/", "po_co": "N410 (decyzja Pawła 25.12.2026): „Co robić w okolicy” – ramka z 5–6 ofertami do wklejenia na portalach lokalnych (16 województw, miasto po ?miasto=); STAŁY adres, wklejony na cudzych stronach; noindex, canonical do /weekend/<woj>/, poza sitemap; wejście z /dla-mediow/#okolica i ze zwiniętego linku na dole /weekend/<woj>/" }
  ],
  "przekierowania": [
+  { "wzor": "^/weekend/mapa/$", "po_co": "osobna mapa miejsc (kilka godzin 1.01.2027) → /weekend/ (jedna mapa, „Blisko mnie” na niej)" },
   { "wzor": "^/\\d+/$", "po_co": "krótki adres odcinka /N (z filmów) → kalkulator z ?z=film" },
   { "wzor": "^/abonament/$", "po_co": "stary krótki adres → /abonamenty/" },
   { "wzor": "^/kategoria/$", "po_co": "→ /kalkulatory/" },

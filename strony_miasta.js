@@ -33,7 +33,7 @@ function strona(m, D, h, hz) {
   return `<section class="card rk-glowa">${h.okruszki}
 <h1>Co robić ${w}?</h1>
 <p class="pyt we-d">${Z.ile} ${odmM(Z.ile)}${Z.darmo ? `, w tym ${Z.darmo} za darmo` : ''}. Ceny, dni i godziny sprawdzone u organizatorów.</p>
-${pk.length ? SM.mapkaHtml(m.woj, h.baza, ikona) : ''}
+${pk.length ? SM.mapkaHtml() : ''}
 <p class="mi-l"><a class="cta" href="${h.baza}${wojAdr(m)}">Wybierz dzień i cenę</a></p></section>
 ${Z.gr.length > 1 ? `<section class="card mi-c" aria-labelledby="hmc"><h2 id="hmc">Ile to kosztuje ${w}?</h2><table><thead><tr><th scope="col">Co</th><th scope="col">Bilet dla 1 osoby</th><th scope="col">Za darmo</th></tr></thead><tbody>${Z.gr.map(x => `<tr><th scope="row"><a href="#${sl(x.n)}">${esc(x.n)}</a> (${x.ile})</th><td>${cena(x) || '–'}</td><td>${x.darmo || '–'}</td></tr>`).join('')}</tbody></table><p class="pyt">Kręgle, trampoliny i inne miejsca z ceną za tor albo godzinę mają „–”. Ich cena jest na karcie.</p></section>` : ''}
 ${Z.gr.map(sekcja).join('\n')}

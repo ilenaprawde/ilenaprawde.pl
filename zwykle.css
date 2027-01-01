@@ -37,3 +37,4 @@
 :is(#we-l,.mi-s .zw-l)>li>details:not([open]) .we-r{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:519px){:is(#we-l,.mi-s .zw-l){--wk:256px}:is(#we-l,.mi-s .zw-l)>li>details:not([open]) h3{-webkit-line-clamp:3}}
 :is(#we-l,.mi-s .zw-l)>li.zc-d>details:not([open]) .zc-g{-webkit-line-clamp:3}
+.kal-m b{text-align:center;padding:0}.kal .kal-n:disabled{visibility:hidden}.kal-u{margin:6px 4px 0;font-size:15px;line-height:1.35;color:var(--mut)}.kal .kal-w{display:block;margin:2px auto 0}

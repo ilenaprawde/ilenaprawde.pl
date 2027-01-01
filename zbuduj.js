@@ -1770,22 +1770,8 @@ ${analityka}
 </body>
 </html>
 `); }); }
-    // mapa miejsc (na żywo od 1.01.2027, zgoda właściciela): /weekend/mapa/ – strony_mapa.js; biblioteka i tło mapy tylko na tej stronie
-    if (!proba && OKOL) { const MM = require('./strony_mapa.js'), sciez = 'weekend/mapa/index.html', kan = ORIGIN + '/weekend/mapa/', okr = [[SO.NAZWA, '/weekend/'], ['Mapa', '/weekend/mapa/']], m = MM.strona(D, { okruszki: okruszki([[SO.NAZWA, '/weekend/#polska'], ['Mapa']], BAZA) });
-      const op = `${m.ile.pk.length} miejsc w całej Polsce: baseny, lodowiska, muzea, kina i sale zabaw z cenami. Wpisz adres i zobacz, co jest najbliżej.`;
-      zapisz(cel('weekend/mapa/punkty.json'), MM.punktyPL(D));   // punkty dla mapy na /weekend/ (Cała Polska)
-      zapisz(cel(sciez), glowa(head({ title: MM.SEO.t, desc: op, canonical: kan, ld: ldOkr(okr, kan, bezSuf(MM.SEO.t), op) })).replace('</head>', css.replace('</head>', `<link rel="stylesheet" href="/lib/maplibre/maplibre-gl.css">\n<link rel="stylesheet" href="/mapa.css?v=${V('mapa.css')}">\n</head>`)) + `
-<body class="dz-abonamenty rkpage okpage wepage olpage mapage" data-baza="${BAZA}">
-${banerPremium({ staly: ['Co robić', 'w okolicy?'], baza: BAZA, menu: 'okol' })}
-<main class="col nad">
-${m.html}
-${stopkaN}
-</main>
-${m.js}
-${analityka}
-</body>
-</html>
-`); }
+    // punkty dla mapy na /weekend/ (Cała Polska); osobnej strony mapy nie ma od 1.01.2027 – adres przekierowuje (lista niżej)
+    if (!proba && OKOL) zapisz(cel('weekend/mapa/punkty.json'), require('./strony_mapa.js').punktyPL(D));
     if (!proba) {
       ['weekend/karty.json', 'w-tygodniu/karty.json', 'w-tygodniu/przypomnij'].forEach(f => fs.rmSync(f, { recursive: true, force: true }));
       fs.readdirSync('weekend').forEach(n => { const m = /^karty-([a-z-]+)\.json$/.exec(n); if ((m && !(P && P.pliki[m[1]])) || (n === 'skrot.json' && !P)) fs.rmSync('weekend/' + n); });
@@ -2022,7 +2008,7 @@ ${proba ? '' : analityka}
      ['proba/promocje-pizza/index.html', '/promocje-pizza/'], ['proba/prywatnosc/index.html', '/prywatnosc/'], ['proba/regulamin/index.html', '/regulamin/'], ['proba/404.html', '/'],
      ...(OKOL ? [['proba/okazje/index.html', '/okazje/'], ['proba/w-okolicy/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/w-okolicy/${w}/index.html`, `/weekend/${w}/`])] : []),   // N399: po włączeniu adres próby prowadzi do żywej strony
      ...(SO.NOWY() ? [['proba/weekend/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/weekend/${w}/index.html`, `/weekend/${w}/`])] : []),   // N413 (próby pizzy i abonamentów: dwa wiersze wyżej, od N167)
-     ...(OKOL ? [['proba/mapa/index.html', '/weekend/mapa/']] : []),
+     ...(OKOL ? [['proba/mapa/index.html', '/weekend/'], ['weekend/mapa/index.html', '/weekend/']] : []),
      ...(require('./strony_zwykle.js').U.filtr === true ? [['proba/filtry/weekend/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/filtry/weekend/${w}/index.html`, `/weekend/${w}/`])] : []),
      ...(require('./strony_zwykle.js').U.na_zywo === true ? [['proba/zwykle/weekend/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/zwykle/weekend/${w}/index.html`, `/weekend/${w}/`])] : []),   // zwykłe ceny – na żywo od 1.01.2027
      ...(require('./zdjecia_kart.js').U.okolica === true ? [['proba/zdjecia/weekend/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/zdjecia/weekend/${w}/index.html`, `/weekend/${w}/`])] : []),   // zdjęcia na kartach – na żywo od 1.01.2027
@@ -2093,8 +2079,8 @@ const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, 
   ...ZMIANY.map(Z => { const u = ORIGIN + Z.adres; return [u, (PLYTKI ? null : plikData(Z.plik)) || staraMapa[u] || dzis]; }),   // N239
   ...(IX_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/indeks/', IX_LISTA.find(Z => !Z.probny).zbudowano], ...IX_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/indeks/${Z.miesiac}/`, Z.zbudowano])] : []),   // N266
   ...(TYG_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/tydzien/', TYG_LISTA.filter(Z => !Z.probny)[0].data]] : []), ...TYG_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/tydzien/${Z.data}/`, Z.data]),
-  ...(OKOL ? (() => { const lm = (OKOLICA_D && OKOLICA_D.wydanie) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], [ORIGIN + '/weekend/mapa/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm]), ...(SO.NOWY() ? require('./strony_miasta.js').LISTA.map(m => [`${ORIGIN}/weekend/${m.v}/`, lm]) : [])]; })() : []),   // N399: /w-tygodniu/… ma canonical do /weekend/…, więc nie jest w sitemap
-  ...(OKOL ? [] : (() => { const lm = (WEEKEND_D && WEEKEND_D.wydanie && WEEKEND_D.wydanie <= dzis ? WEEKEND_D.wydanie : null) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], [ORIGIN + '/weekend/mapa/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm])]; })()),
+  ...(OKOL ? (() => { const lm = (OKOLICA_D && OKOLICA_D.wydanie) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm]), ...(SO.NOWY() ? require('./strony_miasta.js').LISTA.map(m => [`${ORIGIN}/weekend/${m.v}/`, lm]) : [])]; })() : []),   // N399: /w-tygodniu/… ma canonical do /weekend/…, więc nie jest w sitemap
+  ...(OKOL ? [] : (() => { const lm = (WEEKEND_D && WEEKEND_D.wydanie && WEEKEND_D.wydanie <= dzis ? WEEKEND_D.wydanie : null) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm])]; })()),
   ...(OKOL ? [] : (() => { const lm = (TYDZIEN_D && TYDZIEN_D.wydanie && TYDZIEN_D.wydanie <= dzis ? TYDZIEN_D.wydanie : null) || staraMapa[ORIGIN + '/w-tygodniu/'] || dzis; return [[ORIGIN + '/w-tygodniu/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/w-tygodniu/${w}/`, lm])]; })())];   // N339, N375
 // N185: wpisy wideo (video sitemap) – tylko OPUBLIKOWANE odcinki (film + data publikacji minęła), przy stronie kalkulatora odcinka
 const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
