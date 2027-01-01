@@ -69,7 +69,7 @@ mapa.addLayer({ id: 'grn', type: 'symbol', source: 'm', filter: ['has', 'point_c
 mapa.addLayer({ id: 'akt', type: 'circle', source: 'm', filter: ['==', ['get', 'i'], -1], paint: { 'circle-color': '#FFD93B', 'circle-radius': 18, 'circle-stroke-color': '#1C1B19', 'circle-stroke-width': 2 } });
 mapa.addLayer({ id: 'pk', type: 'circle', source: 'm', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['get', 'k'], 'circle-radius': 10, 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
 mapa.addLayer({ id: 'pkn', type: 'symbol', source: 'm', filter: ['!', ['has', 'point_count']], layout: { 'text-field': ['get', 'e'], 'text-font': F, 'text-size': 14, 'text-anchor': 'top', 'text-offset': [0, 0.95], 'text-optional': true }, paint: { 'text-color': '#1C1B19', 'text-halo-color': '#fff', 'text-halo-width': 2.5 } });
-mapa.on('click', 'gr', function (e) { var f = e.features[0]; mapa.getSource('m').getClusterExpansionZoom(f.properties.cluster_id).then(function (z) { mapa.easeTo({ center: f.geometry.coordinates, zoom: z + 0.4 }); }); });
+mapa.on('click', 'gr', function (e) { var f = e.features[0]; mapa.getSource('m').getClusterExpansionZoom(f.properties.cluster_id).then(function (z) { mapa.easeTo({ center: f.geometry.coordinates, zoom: z + 0.4 }, { reczne: 1 }); }); });
 ['pk', 'pkn'].forEach(function (w) { mapa.on('click', w, function (e) { wybierz(e.features[0].properties.i); }); });
 ['gr', 'pk', 'pkn'].forEach(function (w) { mapa.on('mouseenter', w, function () { mapa.getCanvas().style.cursor = 'pointer'; }); mapa.on('mouseleave', w, function () { mapa.getCanvas().style.cursor = ''; }); });
 }
