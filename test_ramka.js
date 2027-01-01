@@ -15,6 +15,10 @@ const plus = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.ge
 const DZIS = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date());
 const daty = h => [...h.matchAll(/class="kd">[A-ZŚ][a-ząćęłńóśźż]+ (\d+)\.(\d\d)/g)].map(m => m[2] + '-' + m[1].padStart(2, '0')), kart = h => (h.match(/class="of"/g) || []).length;
 
+// najwięcej różnych dni, które da się obsadzić różnymi ofertami (ta sama sieć = jedna oferta)
+const ileDni = L => { const G = {}, M = {}; L.forEach(k => k.dni.forEach(y => (G[y.d] = G[y.d] || new Set()).add(k.siec ? 's' + k.siec : k.id)));
+  const idz = (d, b) => [...G[d]].some(k => !b.has(k) && (b.add(k), !M[k] || idz(M[k], b)) && (M[k] = d)); return Object.keys(G).sort().filter(d => idz(d, new Set())).length; };
+
 // ---------- 1. wybór ofert ----------
 let nr = 0;
 const kp = (woj, miasto, dni, o) => Object.assign({ id: 'proba-ramka-' + (++nr), woj, wojN: SW.wojNazwa(woj), miasto, t: 'Próba <b>' + nr + '</b>', org: 'Org ' + nr, url: 'https://przyklad.pl/' + nr, kat: ['muzeum', 'basen', 'kino'][nr % 3], rodzaj: ['darmo', 'taniej', 'niedroga'][nr % 3], kw: nr % 3 ? 15 : 0, ...(nr % 3 === 1 ? { zw: 30, proc: 50 } : {}), pod: nr % 3 ? 'za osobę' : 'wstęp wolny', dni: dni.map(d => ({ d, od: '10:00', do: '18:00' })), opis: 'Opis.', zrd: DZIS, stala: false, sek: 1, dla: 'wszyscy', dzieci: false, war: '', rez: '', co: null, cr: null }, o);
@@ -23,11 +27,11 @@ const probne = (d, zmF) => SO.dane(Object.assign(pusto(d), zmF), { karty: [].con
 for (const d of ['2026-12-27', '2027-01-04', '2027-01-07', '2027-01-18', '2027-02-20']) {
   const zF = { ferie: { terminy: F, zrodlo: null, karty: [].concat(...F.filter(t => t.od <= d && d <= t.do).map(t => [].concat(...t.woj.map(w => [0, 1, 2].map(i => kp(w, SW.miastaWoj(w).m[0], [plus(d, i)], { t: 'Ferie ' + w })))))) } };
   for (const [nazwa, D] of [['prawdziwe', R.wczytajDane(d)], ['próbne', probne(d, zF)]]) for (const w of W) {
-    const P = R.daneR(w, D), x = R.ramka(P, '', d, '', 6), D0 = daty(x.html), L = D.karty.filter(k => k.woj === w), dniL = new Set([].concat(...L.map(k => k.dni.map(y => y.d))));
+    const P = R.daneR(w, D), x = R.ramka(P, '', d, '', 6), D0 = daty(x.html), L = D.karty.filter(k => k.woj === w);
     const o = `${d} ${w} (${nazwa})`, mmdd = y => (y < d.slice(5) && d >= '2026-07' && d < '2027' ? '2027-' : d.slice(0, 5)) + y;
     ok(x.html.length > 60 && !/undefined|NaN|null/.test(x.html) && (kart(x.html) > 0 || !L.length), o + ': nigdy pusta', x.html.slice(0, 200));
     ok(D0.every(y => mmdd(y) >= d) && D0.length <= 6, o + ': bez minionych dni', D0);
-    ok(new Set(D0).size >= Math.min(D0.length, dniL.size) - (nazwa === 'prawdziwe' ? 1 : 0), o + ': różne dni', D0);   // −1: jedyna oferta danego dnia bywa już pokazana w innym dniu
+    ok(new Set(D0).size >= Math.min(D0.length, ileDni(L)) - (nazwa === 'prawdziwe' ? 1 : 0), o + ': różne dni', [D0, ileDni(L)]);   // tyle dni, ile da się pokazać różnymi ofertami (jedna oferta na 14 dni = 1 dzień); −1: jedyna oferta danego dnia bywa już pokazana w innym dniu
     ok(kart(x.html) === Math.min(6, SW.ileOfert(L)) || !L.length, o + ': 6 kart albo tyle, ile jest', kart(x.html));
     if (L.length) ok(x.n === SW.ileOfert(L) && x.etk === `Zobacz wszystkie (${x.n})`, o + ': liczba ofert', [x.n, SW.ileOfert(L)]); else ok(/Na najbliższe dni nie mamy jeszcze ofert w /.test(x.html) && x.cel === O + '/weekend/?z=osadz#polska', o + ': bez ofert – uczciwe zdanie');
     if (new Set(L.map(k => k.rodzaj)).size === 3 && kart(x.html) === 6) ok(['Za darmo', 'Promocja', 'Niedrogo'].filter(r => x.html.includes('>' + r + '<')).length >= (nazwa === 'próbne' ? 3 : 2), o + ': różne rodzaje (za darmo, promocja, niedrogie)');
