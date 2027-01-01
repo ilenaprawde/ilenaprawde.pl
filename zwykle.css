@@ -9,5 +9,5 @@
 .zc-c{display:block;font-size:16px;color:var(--mut);line-height:1.35}.zc-c b{font-size:22px;color:var(--tekst);line-height:1.25}.zc-z{display:inline-block;margin:2px 0;padding:1px 8px;border-radius:8px;background:var(--linia);font-size:14px;font-weight:700}
 .olpage .zc-k h3{margin:2px 0;font-size:17px;line-height:1.3;text-transform:none;letter-spacing:0;color:var(--tekst);font-weight:700}.zc-g b{white-space:nowrap;color:var(--tekst)}.zc-g{display:block;font-size:16px;line-height:1.35;color:var(--mut);font-weight:500}.zc-w{padding:0 14px 12px}.zc-w p{margin:6px 0;font-size:16px}
 @media(min-width:760px){.zc ul{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
-.zc-f{display:flex;flex-wrap:wrap;gap:0 6px;margin:0 0 10px}.zc-f button[hidden]{display:none}.okpage .zc-f button{margin:0;min-height:44px;padding:6px 11px;font-size:14px}.zc-f i{font-style:normal;font-weight:500}
+.zc-f{display:flex;flex-wrap:wrap;gap:0 6px;margin:0 0 10px}.zc-f button[hidden]{display:none}.okpage .zc-f button{margin:0;min-height:44px;padding:6px 9px;font-size:14px}.zc-f i{font-style:normal;font-weight:500}
 .zc-wi{display:block;margin:14px auto 0;min-height:44px;padding:8px 16px;border:1.5px solid var(--akc);border-radius:12px;background:none;color:var(--akc);font:inherit;font-size:16px;font-weight:700;cursor:pointer}.zc-wi[hidden]{display:none}

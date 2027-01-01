@@ -5,12 +5,12 @@ const fs = require('fs'), path = require('path');
 const U = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'dane/zwykle_ceny.json'), 'utf8')); } catch (e) { return { na_zywo: false, karty: [] }; } })();
 const zl = v => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ',')) + '\u00a0zł', zakr = (a, b) => b && b !== a ? zl(a).replace('\u00a0zł', '') + '–' + zl(b) : zl(a);
 const plus = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
-const blad = k => ['id', 'woj', 'miasto', 'kat', 't', 'pod', 'url', 'zrd'].filter(p => !k[p] || typeof k[p] !== 'string').concat(typeof k.kw === 'number' && k.kw > 20 ? [] : ['kw'], /^https?:\/\/[^\s"<>]+$/.test(k.url || '') ? [] : ['url'], /tani[oeia]|okazj/i.test(k.t) ? ['słowo'] : []);
+const blad = k => ['id', 'woj', 'miasto', 'kat', 't', 'pod', 'url', 'zrd'].filter(p => !k[p] || typeof k[p] !== 'string').concat(typeof k.kw === 'number' && k.kw > 20 ? [] : ['kw'], /^https?:\/\/[^\s"<>]+$/.test(k.url || '') ? [] : ['url'], /(^|[^a-ząćęłńóśźż])tani[oeia]|okazj/i.test(k.t) ? ['słowo'] : []);
 // cena odczytana dawniej niż 35 dni temu = karta znika (jak „stałe niedrogie miejsca”)
 const karty = (s, dzis) => U.karty.filter(k => k.stan !== 'brak' && (!s || k.woj === s) && !blad(k).length && k.zrd >= plus(dzis, -35)).sort((a, b) => a.miasto.localeCompare(b.miasto, 'pl') || a.kw - b.kw);
 // rodzaj do przycisków nad listą (kolejność = kolejność przycisków)
-const GR = [['lod', 'Lodowiska'], ['bas', 'Baseny i termy'], ['dzi', 'Trampoliny, sale zabaw'], ['kre', 'Kręgle i bilard'], ['inn', 'Inne']], ILE = 12;
-const grupa = k => k.kat === 'lodowisko' ? 'lod' : k.kat === 'basen' || k.kat === 'spa' ? 'bas' : /kręg|bilard/i.test(k.t) ? 'kre' : /trampolin|sala zabaw|centrum zabaw|park rozrywki/i.test(k.t) ? 'dzi' : 'inn';
+const GR = [['lod', 'Lodowiska'], ['bas', 'Baseny'], ['dzi', 'Sale zabaw'], ['kre', 'Kręgle'], ['muz', 'Muzea'], ['zoo', 'Zoo i nauka'], ['kin', 'Kina'], ['inn', 'Inne']], ILE = 12;
+const grupa = k => k.kat === 'lodowisko' ? 'lod' : k.kat === 'basen' || k.kat === 'spa' ? 'bas' : /kręg|bilard/i.test(k.t) ? 'kre' : /trampolin|sala zabaw|centrum zabaw|park rozrywki/i.test(k.t) ? 'dzi' : k.kat === 'zoo' || /planetarium|obserwatorium|centrum nauki|epi-centrum|experyment/i.test(k.t) ? 'zoo' : k.kat === 'kino' || k.kat === 'teatr' ? 'kin' : k.kat === 'muzeum' ? 'muz' : 'inn';
 const data = d => +d.slice(8) + '.' + d.slice(5, 7);
 function karta(k, h, polska) {
   const e = h.esc, w = [k.ulg && `Ulgowy ${k.ulg}.`, k.rodz && `Rodzina 2+2: ${zl(k.rodz)}.`].filter(Boolean).join(' ');

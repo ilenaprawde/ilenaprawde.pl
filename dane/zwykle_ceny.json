@@ -55,6 +55,58 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "walbrzych-muzeum-porcelany",
+   "woj": "dolnoslaskie",
+   "miasto": "Wałbrzych",
+   "kat": "muzeum",
+   "t": "Muzeum Porcelany",
+   "kw": 35,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny – 35 zł"
+   ],
+   "war": "Rodzina: 27 zł za osobę.",
+   "opis": "",
+   "ulg": "27 zł",
+   "url": "https://muzeum.walbrzych.pl/cennik-biletow/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "walbrzych-stara-kopalnia",
+   "woj": "dolnoslaskie",
+   "miasto": "Wałbrzych",
+   "kat": "muzeum",
+   "t": "Stara Kopalnia",
+   "kw": 49,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny – 49 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "39 zł",
+   "rodz": 140,
+   "url": "https://starakopalnia.pl/bilety/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "walbrzych-zamek-ksiaz",
+   "woj": "dolnoslaskie",
+   "miasto": "Wałbrzych",
+   "kat": "muzeum",
+   "t": "Zamek Książ",
+   "kw": 45,
+   "pod": "za osobę",
+   "cyt": [
+    "Ogrody Zamek bilet normalny – 45 zł"
+   ],
+   "war": "Razem z palmiarnią 65 zł, ulgowy 55 zł. Dzieci do 4 lat za darmo.",
+   "opis": "",
+   "ulg": "39 zł",
+   "url": "https://www.ksiaz.walbrzych.pl/turystyka/ogrody-swiatla",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "wroclaw-jump4u",
    "woj": "dolnoslaskie",
    "miasto": "Wrocław",
@@ -70,6 +122,24 @@
    "ulg": "29 zł",
    "url": "https://jump4u.pl/wroclaw/cennik-parku-trampolin-jump4u/",
    "zrd": "2026-12-31"
+  },
+  {
+   "id": "wroclaw-kino-dcf",
+   "woj": "dolnoslaskie",
+   "miasto": "Wrocław",
+   "kat": "kino",
+   "t": "Dolnośląskie Centrum Filmowe",
+   "kw": 23,
+   "pod": "za seans",
+   "cyt": [
+    "Pon, Wt, Czw, Pt Bilety normalne 23 zł Bilety ulgowe 20 zł"
+   ],
+   "war": "23 zł w dni powszednie, 27 zł w weekend i święta. W środy wszyscy płacą 18 zł.",
+   "opis": "",
+   "kwDo": 27,
+   "ulg": "20–23 zł",
+   "url": "https://dcf.wroclaw.pl/cennik/ceny-biletow/",
+   "zrd": "2027-01-01"
   },
   {
    "id": "wroclaw-kolejkowo",
@@ -160,6 +230,39 @@
    ]
   },
   {
+   "id": "wroclaw-panorama-raclawicka",
+   "woj": "dolnoslaskie",
+   "miasto": "Wrocław",
+   "kat": "muzeum",
+   "t": "Panorama Racławicka",
+   "kw": 50,
+   "pod": "za osobę",
+   "cyt": [
+    "normalny: 50 zł"
+   ],
+   "war": "Rodzina: 35 zł za osobę.",
+   "opis": "",
+   "ulg": "35 zł",
+   "url": "https://mnwr.pl/oddzialy/panorama-raclawicka/bilety-informacje-praktyczne/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "wroclaw-zoo",
+   "woj": "dolnoslaskie",
+   "miasto": "Wrocław",
+   "kat": "zoo",
+   "t": "Zoo Wrocław",
+   "kw": 99,
+   "pod": "w kasie",
+   "cyt": [
+    "bilet normalny online od 69 zł w kasie 99 zł"
+   ],
+   "war": "Przez internet od 69 zł, więc warto kupić wcześniej.",
+   "opis": "",
+   "url": "https://zoo.wroclaw.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "bydgoszcz-jumpinplace",
    "woj": "kujawsko-pomorskie",
    "miasto": "Bydgoszcz",
@@ -214,6 +317,23 @@
    ]
   },
   {
+   "id": "golub-dobrzyn-zamek",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Golub-Dobrzyń",
+   "kat": "muzeum",
+   "t": "Zamek Golubski",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny – 30 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://www.zamekgolub.pl/zwiedzanie-zamku/",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "torun-aqua-torun",
    "woj": "kujawsko-pomorskie",
    "miasto": "Toruń",
@@ -229,6 +349,23 @@
    "opis": "",
    "kwDo": 26,
    "url": "https://www.mosirtorun.pl/images/2026/2025-21-10%20_%20Aqua%20Torun%20_%20cennik%202026_KS.pdf",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "torun-dom-kopernika",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "kat": "muzeum",
+   "t": "Dom Mikołaja Kopernika",
+   "kw": 33,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny 33,00 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "28 zł",
+   "url": "https://muzeum.torun.pl/dom-mikolaja-kopernika/",
    "zrd": "2027-01-01"
   },
   {
@@ -281,6 +418,23 @@
    "opis": "",
    "kwDo": 129,
    "url": "https://www.mkbowling.pl/torun/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "torun-planetarium",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "kat": "muzeum",
+   "t": "Planetarium w Toruniu",
+   "kw": 27,
+   "pod": "za seans",
+   "cyt": [
+    "bilet normalny 25 zł 27 zł"
+   ],
+   "war": "Cena od 1 stycznia 2027.",
+   "opis": "",
+   "ulg": "21 zł",
+   "url": "https://www.planetarium.torun.pl/index/ceny-biletow.html",
    "zrd": "2027-01-01"
   },
   {
@@ -337,6 +491,23 @@
    ]
   },
   {
+   "id": "tum-skansen",
+   "woj": "lodzkie",
+   "miasto": "Tum",
+   "kat": "muzeum",
+   "t": "Skansen w Kwiatkówku i grodzisko w Tumie",
+   "kw": 24,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny - 24 zł"
+   ],
+   "war": "Dzieci do 7 lat za darmo. Zimą sprawdź godziny przed wyjazdem.",
+   "opis": "",
+   "ulg": "18 zł",
+   "url": "https://tum.maie.lodz.pl/cennik-godziny-otwarcia-jak-dojechac/",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "uniejow-termy",
    "woj": "lodzkie",
    "miasto": "Uniejów",
@@ -352,6 +523,24 @@
    "ulg": "62 zł",
    "url": "https://termyuniejow.pl/cennik/cennik-strefa-basenowa/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "lowicz-muzeum",
+   "woj": "lodzkie",
+   "miasto": "Łowicz",
+   "kat": "muzeum",
+   "t": "Muzeum w Łowiczu",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Skansen w Maurzycach bilet normalny 25 zł bilet normalny 15 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "18 zł",
+   "rodz": 75,
+   "url": "http://muzeumlowicz.pl/cennik/",
+   "zrd": "2026-12-31"
   },
   {
    "id": "lodz-alfa-laser-game",
@@ -445,6 +634,40 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "lodz-muzeum-kinematografii",
+   "woj": "lodzkie",
+   "miasto": "Łódź",
+   "kat": "muzeum",
+   "t": "Muzeum Kinematografii",
+   "kw": 28,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny 28 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "18 zł",
+   "url": "https://muzeumkinematografii.pl/wizyta/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "lodz-muzeum-wlokiennictwa",
+   "woj": "lodzkie",
+   "miasto": "Łódź",
+   "kat": "muzeum",
+   "t": "Centralne Muzeum Włókiennictwa",
+   "kw": 55,
+   "pod": "za osobę",
+   "cyt": [
+    "wszystkie wystawy: 55 zł Normalny"
+   ],
+   "war": "Cena za wszystkie wystawy. Jedna wystawa od 22 zł.",
+   "opis": "",
+   "ulg": "39 zł",
+   "url": "https://www.cmwl.pl/public/informacje/bilety",
+   "zrd": "2026-12-31"
+  },
+  {
    "id": "lodz-volt-boulderownia",
    "woj": "lodzkie",
    "miasto": "Łódź",
@@ -480,6 +703,40 @@
    ]
   },
   {
+   "id": "leczyca-zamek",
+   "woj": "lodzkie",
+   "miasto": "Łęczyca",
+   "kat": "muzeum",
+   "t": "Zamek w Łęczycy",
+   "kw": 35,
+   "pod": "za osobę",
+   "cyt": [
+    "35,00 zł – normalne"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "29 zł",
+   "url": "https://www.muzeumleczyca.pl/cennik-i-rezerwacje/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "bilgoraj-kino-bck",
+   "woj": "lubelskie",
+   "miasto": "Biłgoraj",
+   "kat": "kino",
+   "t": "Kino BCK",
+   "kw": 24,
+   "pod": "za seans",
+   "cyt": [
+    "Normalny 24 zł 20 zł Ulgowy * 21 zł"
+   ],
+   "war": "We wtorki 20 zł.",
+   "opis": "",
+   "ulg": "21 zł",
+   "url": "https://www.bck.lbl.pl/kino",
+   "zrd": "2026-12-26"
+  },
+  {
    "id": "chelm-park-wodny",
    "woj": "lubelskie",
    "miasto": "Chełm",
@@ -497,6 +754,40 @@
    "ulg": "od 30 zł",
    "url": "https://parkwodnychelm.pl/cennik",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "janow-lubelski-kregle",
+   "woj": "lubelskie",
+   "miasto": "Janów Lubelski",
+   "kat": "rozrywka",
+   "t": "Kręgielnia w Janowie Lubelskim",
+   "kw": 21,
+   "pod": "za pół godziny gry",
+   "cyt": [
+    "Wtorek – piątek 11 00 – 16 00 21.00 zł Wtorek – piątek 16 00 – 20 30 30.00 zł"
+   ],
+   "war": "Do 16:00 21 zł, później 30 zł.",
+   "opis": "",
+   "kwDo": 30,
+   "url": "https://www.mosirjanow.pl/kryta-plywalnia/cenniki/kregielnia/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "janow-lubelski-plywalnia",
+   "woj": "lubelskie",
+   "miasto": "Janów Lubelski",
+   "kat": "basen",
+   "t": "Pływalnia w Janowie Lubelskim",
+   "kw": 24,
+   "pod": "za godzinę",
+   "cyt": [
+    "Sobota – niedziela 12 00 – 21 00 24,00 19,00"
+   ],
+   "war": "24 zł w tygodniu po 17:30 i w weekend od 12:00. W pozostałych godzinach 19 zł. Bez limitu czasu 41,50 zł.",
+   "opis": "",
+   "ulg": "19 zł",
+   "url": "https://www.mosirjanow.pl/kryta-plywalnia/cenniki/bilety/",
+   "zrd": "2026-12-30"
   },
   {
    "id": "lublin-aqua-lublin",
@@ -537,6 +828,23 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "lublin-kino-bajka",
+   "woj": "lubelskie",
+   "miasto": "Lublin",
+   "kat": "kino",
+   "t": "Kino Bajka",
+   "kw": 26,
+   "pod": "za seans",
+   "cyt": [
+    "Bilet normalny 26 zł"
+   ],
+   "war": "W poniedziałki taniej.",
+   "opis": "",
+   "ulg": "23 zł",
+   "url": "https://kinobajka.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "lublin-labedzia-basen",
    "woj": "lubelskie",
    "miasto": "Lublin",
@@ -568,6 +876,40 @@
    "war": "Przez internet 30 zł. Dwie godziny 60 zł, przez internet 57 zł.",
    "opis": "",
    "url": "https://maniaskakania.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "lublin-teatr-andersena",
+   "woj": "lubelskie",
+   "miasto": "Lublin",
+   "kat": "teatr",
+   "t": "Teatr Andersena – spektakle dla dzieci",
+   "kw": 45,
+   "pod": "za bilet",
+   "cyt": [
+    "bilet indywidualny – od 45 do 55 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "kwDo": 55,
+   "url": "https://teatrandersena.pl/bilety/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "pulawy-muzeum-czartoryskich",
+   "woj": "lubelskie",
+   "miasto": "Puławy",
+   "kat": "muzeum",
+   "t": "Muzeum Czartoryskich",
+   "kw": 35,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny * 35,00 zł"
+   ],
+   "war": "Bilet rodzinny 100 zł.",
+   "opis": "",
+   "ulg": "25 zł",
+   "url": "https://muzeumczartoryskich.pulawy.pl/cennik/",
    "zrd": "2027-01-01"
   },
   {
@@ -604,6 +946,23 @@
    ]
   },
   {
+   "id": "zamosc-zoo",
+   "woj": "lubelskie",
+   "miasto": "Zamość",
+   "kat": "zoo",
+   "t": "Zoo w Zamościu",
+   "kw": 50,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny dla dorosłych - 50 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "40 zł",
+   "url": "https://www.zoo.zamosc.pl/page/134-cennik-i-godziny-otwarcia",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "gorzow-ice-arena",
    "woj": "lubuskie",
    "miasto": "Gorzów Wielkopolski",
@@ -623,6 +982,23 @@
     "60 minut 22,00 zł 24,00 zł",
     "WYPOŻYCZENIE ŁYŻEW 12,00 zł"
    ]
+  },
+  {
+   "id": "gorzow-kregle-slowianka",
+   "woj": "lubuskie",
+   "miasto": "Gorzów Wielkopolski",
+   "kat": "rozrywka",
+   "t": "Kręgle w Słowiance",
+   "kw": 119,
+   "pod": "za tor na godzinę",
+   "cyt": [
+    "do godz. 16:00 119 zł 189 zł 189 zł 179 zł"
+   ],
+   "war": "Od poniedziałku do czwartku 119–129 zł, piątek i sobota 189 zł, niedziela 179 zł. Na torze gra do 8 osób. Buty 5 zł.",
+   "opis": "",
+   "kwDo": 189,
+   "url": "https://www.bowlingslowianka.pl/cennik/",
+   "zrd": "2026-12-30"
   },
   {
    "id": "gorzow-slowianka-basen",
@@ -680,6 +1056,74 @@
    "opis": "",
    "kwDo": 120,
    "url": "https://kreglezg.pl/ceny/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "zielona-gora-muzeum-ziemi-lubuskiej",
+   "woj": "lubuskie",
+   "miasto": "Zielona Góra",
+   "kat": "muzeum",
+   "t": "Muzeum Ziemi Lubuskiej",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 25 zł Bilet ulgowy 20 zł"
+   ],
+   "war": "Audioprzewodnik w cenie.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://mzl.zgora.pl/zwiedzanie/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "zielona-gora-planetarium-wenus",
+   "woj": "lubuskie",
+   "miasto": "Zielona Góra",
+   "kat": "muzeum",
+   "t": "Planetarium Wenus",
+   "kw": 30,
+   "pod": "za seans",
+   "cyt": [
+    "Bilet normalny 30 zł"
+   ],
+   "war": "30 zł za seans 2D, 35 zł za 3D.",
+   "opis": "",
+   "kwDo": 35,
+   "ulg": "od 25 zł",
+   "url": "https://www.centrumnaukikeplera.pl/bilety-cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "zielona-gora-zajawka",
+   "woj": "lubuskie",
+   "miasto": "Zielona Góra",
+   "kat": "rozrywka",
+   "t": "Park trampolin Zajawka",
+   "kw": 36,
+   "pod": "za godzinę",
+   "cyt": [
+    "INDYWIDUALNY 1 H 36 / 39 PLN"
+   ],
+   "war": "Cały park przez godzinę.",
+   "opis": "",
+   "kwDo": 39,
+   "url": "https://www.zajawkazg.pl/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "swiebodzin-kino-kosmos",
+   "woj": "lubuskie",
+   "miasto": "Świebodzin",
+   "kat": "kino",
+   "t": "Kino Kosmos",
+   "kw": 22,
+   "pod": "za seans",
+   "cyt": [
+    "Bilet normalny 22,00 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://kino.swiebodzin.pl/cennik/",
    "zrd": "2027-01-01"
   },
   {
@@ -769,6 +1213,60 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "krakow-kino-kijow",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "kino",
+   "t": "Kino Kijów – duża sala",
+   "kw": 29,
+   "pod": "za seans",
+   "cyt": [
+    "ulgowy 25 zł normalny 29 zł Piątek – niedziela ulgowy 26 zł normalny 30 zł"
+   ],
+   "war": "W poniedziałki 21 zł.",
+   "opis": "",
+   "kwDo": 30,
+   "ulg": "25–26 zł",
+   "url": "https://kijow.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "krakow-kino-pod-baranami",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "kino",
+   "t": "Kino Pod Baranami",
+   "kw": 29,
+   "pod": "za seans",
+   "cyt": [
+    "wtorek – czwartek: 29 zł (normalne), 26 zł"
+   ],
+   "war": "Od wtorku do czwartku 29 zł, od piątku do niedzieli 31 zł.",
+   "opis": "",
+   "kwDo": 31,
+   "ulg": "26 zł",
+   "url": "https://www.kinopodbaranami.pl/kino.php?txt_acro=ceny_biletow",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "krakow-kino-sfinks",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "kino",
+   "t": "Kino Sfinks",
+   "kw": 26,
+   "pod": "za seans",
+   "cyt": [
+    "środa-czwartek 26 zł normalny 21 zł ulgowy"
+   ],
+   "war": "We wtorki 20 zł.",
+   "opis": "",
+   "kwDo": 28,
+   "ulg": "od 21 zł",
+   "url": "https://kinosfinks.okn.edu.pl/strona-3388-cennik.html",
+   "zrd": "2026-12-29"
+  },
+  {
    "id": "krakow-kregielnia-agh",
    "woj": "malopolskie",
    "miasto": "Kraków",
@@ -822,6 +1320,58 @@
    "kwDo": 52,
    "url": "https://laserpark.pl/cennik/",
    "zrd": "2026-12-26"
+  },
+  {
+   "id": "krakow-mocak",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "muzeum",
+   "t": "MOCAK – sztuka współczesna",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "normalny 25 zł"
+   ],
+   "war": "W czwartki taniej: 15 zł, ulgowy 10 zł.",
+   "opis": "",
+   "ulg": "15 zł",
+   "url": "https://www.mocak.pl/bilety",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "krakow-muzeum-inzynierii",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "muzeum",
+   "t": "Muzeum Inżynierii i Techniki",
+   "kw": 35,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny – 35 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "28 zł",
+   "rodz": 95,
+   "url": "https://www.mit.krakow.pl/godziny-otwarcia-ceny-biletow-i-znizki/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "krakow-muzeum-narodowe",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "muzeum",
+   "t": "Muzeum Narodowe – wystawy stałe",
+   "kw": 45,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny: 45 zł / os. Ulgowy: 35 zł / os. Rodzinny: 90 zł"
+   ],
+   "war": "Bilet rodzinny 90 zł. Uczniowie i studenci 1 zł.",
+   "opis": "",
+   "ulg": "35 zł",
+   "url": "https://mnk.pl/informacje-praktyczne/cenniki-i-bilety/",
+   "zrd": "2027-01-01"
   },
   {
    "id": "krakow-park-wodny",
@@ -943,6 +1493,41 @@
    "kwDo": 30,
    "url": "https://basen.nowytarg.pl/pl/cennik",
    "zrd": "2026-12-31"
+  },
+  {
+   "id": "olkusz-kino-zbyszek",
+   "woj": "malopolskie",
+   "miasto": "Olkusz",
+   "kat": "kino",
+   "t": "Kino Zbyszek",
+   "kw": 23,
+   "pod": "za seans",
+   "cyt": [
+    "normalny 23 zł ulgowy 18 zł piątek - niedziela normalny 26 zł"
+   ],
+   "war": "Od poniedziałku do czwartku 23 zł, od piątku do niedzieli 26 zł.",
+   "opis": "",
+   "kwDo": 26,
+   "ulg": "18–20 zł",
+   "url": "https://mok.olkusz.pl/index.php/kino",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "zakopane-muzeum-tatrzanskie",
+   "woj": "malopolskie",
+   "miasto": "Zakopane",
+   "kat": "muzeum",
+   "t": "Muzeum Tatrzańskie",
+   "kw": 26,
+   "pod": "za osobę",
+   "cyt": [
+    "ekspozycja stała bilet normalny 26 zł bilet ulgowy 13 zł"
+   ],
+   "war": "Razem z wystawą czasową 34 zł, ulgowy 17 zł.",
+   "opis": "",
+   "ulg": "13 zł",
+   "url": "https://muzeumtatrzanskie.pl/zwiedzanie/godziny-otwarcia/",
+   "zrd": "2027-01-01"
   },
   {
    "id": "zakopane-termy-zakopianskie",
@@ -1118,6 +1703,42 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "warszawa-kino-muranow",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "kino",
+   "t": "Kino Muranów",
+   "kw": 28,
+   "pod": "za seans",
+   "cyt": [
+    "normalny 20 28 28 30 30"
+   ],
+   "war": "W poniedziałki 20 zł. Od piątku wieczorem do niedzieli 30 zł.",
+   "opis": "",
+   "kwDo": 30,
+   "ulg": "23–28 zł",
+   "url": "https://kinomuranow.pl/bilety",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "warszawa-kopernik",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "muzeum",
+   "t": "Centrum Nauki Kopernik",
+   "kw": 48,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 48 zł / 50 zł"
+   ],
+   "war": "48 zł w dni powszednie, 50 zł w weekendy i święta. Razem z planetarium 68–70 zł.",
+   "opis": "",
+   "kwDo": 50,
+   "ulg": "34–36 zł",
+   "url": "https://www.kopernik.org.pl/wizyta/ceny-biletow",
+   "zrd": "2026-12-30"
+  },
+  {
    "id": "warszawa-kregielnia-tb",
    "woj": "mazowieckie",
    "miasto": "Warszawa",
@@ -1132,6 +1753,74 @@
    "opis": "",
    "kwDo": 155,
    "url": "https://www.kregielnia-tb.pl/cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "warszawa-lazienki-palace",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "muzeum",
+   "t": "Łazienki Królewskie – pałace",
+   "kw": 60,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 60 zł"
+   ],
+   "war": "Jeden bilet na cztery miejsca, zwiedzanie ok. 2,5 godziny. Od 8 do 26 lat 1 zł. Sam park jest za darmo.",
+   "opis": "",
+   "ulg": "30 zł",
+   "url": "https://www.lazienki-krolewskie.pl/pl/muzeum-lowiectwa-i-jezdziectwa/bilety",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "warszawa-muzeum-powstania",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "muzeum",
+   "t": "Muzeum Powstania Warszawskiego",
+   "kw": 35,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny – 35 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "30 zł",
+   "url": "https://bilety.1944.pl/cennik.html",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "warszawa-muzeum-techniki",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "muzeum",
+   "t": "Narodowe Muzeum Techniki",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny 30zł / osoba"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://nmt.waw.pl/dla-zwiedzajacych/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "warszawa-muzeum-wojska",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "muzeum",
+   "t": "Muzeum Wojska Polskiego",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny 25 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://muzeumwp.pl/muzeum-bitwy-warszawskiej/",
    "zrd": "2026-12-31"
   },
   {
@@ -1168,6 +1857,23 @@
    "opis": "",
    "url": "https://spincity.pl/atrakcje/bilard/",
    "zrd": "2026-12-30"
+  },
+  {
+   "id": "warszawa-stacja-muzeum",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "muzeum",
+   "t": "Stacja Muzeum – kolej",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "normalny 25 zł ulgowy 16 zł rodzinny 75 zł"
+   ],
+   "war": "Bilet rodzinny 75 zł: dwoje dorosłych i do trojga dzieci.",
+   "opis": "",
+   "ulg": "16 zł",
+   "url": "https://stacjamuzeum.pl/zwiedzanie/bilety/",
+   "zrd": "2026-12-31"
   },
   {
    "id": "warszawa-torwar",
@@ -1223,6 +1929,40 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "warszawa-zamek-krolewski",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "muzeum",
+   "t": "Zamek Królewski w Warszawie",
+   "kw": 54,
+   "pod": "za osobę",
+   "cyt": [
+    "Trasa Królewska normalny – 54 zł"
+   ],
+   "war": "Cena za jedną trasę. Obie trasy razem 89 zł, ulgowy 69 zł. Uczniowie 1 zł.",
+   "opis": "",
+   "ulg": "39 zł",
+   "url": "https://www.zamek-krolewski.pl/strona/godziny-otwarcia-i-ceny-biletow/2956-ceny-biletow-w-styczniu-2027",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "warszawa-zoo",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "zoo",
+   "t": "Warszawskie Zoo",
+   "kw": 35,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny - 35 złotych"
+   ],
+   "war": "Cena od października do marca. Z Kartą Warszawiaka 30 zł.",
+   "opis": "",
+   "ulg": "30 zł",
+   "url": "https://zoo.waw.pl/wizyta-w-zoo/bilety",
+   "zrd": "2026-12-31"
+  },
+  {
    "id": "zabki-mcs-basen",
    "woj": "mazowieckie",
    "miasto": "Ząbki",
@@ -1258,6 +1998,24 @@
    "zrd": "2026-12-30"
   },
   {
+   "id": "kluczbork-kino-bajka",
+   "woj": "opolskie",
+   "miasto": "Kluczbork",
+   "kat": "kino",
+   "t": "Kino Bajka",
+   "kw": 22,
+   "pod": "za seans",
+   "cyt": [
+    "Normalny 22 zł 24 zł"
+   ],
+   "war": "Od poniedziałku do czwartku 22 zł, od piątku do niedzieli 24 zł.",
+   "opis": "",
+   "kwDo": 24,
+   "ulg": "20–22 zł",
+   "url": "https://cal.kluczbork.pl/cennik-biletow/",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "krapkowice-delfin",
    "woj": "opolskie",
    "miasto": "Krapkowice",
@@ -1274,6 +2032,23 @@
    "ulg": "17–21 zł",
    "url": "http://delfin.krapkowice.pl/804/nowy-cennik-od-1092025r.html",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "krapkowice-kino",
+   "woj": "opolskie",
+   "miasto": "Krapkowice",
+   "kat": "kino",
+   "t": "Kino w Krapkowickim Domu Kultury",
+   "kw": 23,
+   "pod": "za seans",
+   "cyt": [
+    "Bilety w cenie 23 zł normalny, 19 zł ulgowy"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "19 zł",
+   "url": "https://kdk.krapkowice.pl/kino",
+   "zrd": "2026-12-30"
   },
   {
    "id": "katy-opolskie-kregielnia-sznyt",
@@ -1330,6 +2105,23 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "opole-kino-meduza",
+   "woj": "opolskie",
+   "miasto": "Opole",
+   "kat": "kino",
+   "t": "Kino Meduza",
+   "kw": 25,
+   "pod": "za seans",
+   "cyt": [
+    "bilet w kasie: 25 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://kinomeduza.pl/bilety/",
+   "zrd": "2026-12-29"
+  },
+  {
    "id": "opole-odskocznia",
    "woj": "opolskie",
    "miasto": "Opole",
@@ -1365,6 +2157,90 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "opole-zoo",
+   "woj": "opolskie",
+   "miasto": "Opole",
+   "kat": "zoo",
+   "t": "Zoo Opole",
+   "kw": 46,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 46 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "35 zł",
+   "url": "https://zoo.opole.pl/bilety/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "krosno-muzeum-podkarpackie",
+   "woj": "podkarpackie",
+   "miasto": "Krosno",
+   "kat": "muzeum",
+   "t": "Muzeum Podkarpackie",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny - 30 zł"
+   ],
+   "war": "Cena za wszystkie wystawy stałe. Bilet rodzinny 60 zł.",
+   "opis": "",
+   "ulg": "25 zł",
+   "url": "https://muzeum.krosno.pl/zwiedzanie/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "przemysl-muzeum-narodowe",
+   "woj": "podkarpackie",
+   "miasto": "Przemyśl",
+   "kat": "muzeum",
+   "t": "Muzeum Narodowe Ziemi Przemyskiej",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny – 30 zł/os"
+   ],
+   "war": "Cena za jeden budynek.",
+   "opis": "",
+   "ulg": "15 zł",
+   "url": "https://mnzp.pl/nowy-cennik-biletow-wstepu-do-muzeum-od-1-stycznia-2027-roku/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "przemysl-podziemna-trasa",
+   "woj": "podkarpackie",
+   "miasto": "Przemyśl",
+   "kat": "muzeum",
+   "t": "Podziemna Trasa Turystyczna",
+   "kw": 24,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 24,00 zł"
+   ],
+   "war": "Z Przemyską Kartą Mieszkańca 22 zł.",
+   "opis": "",
+   "url": "https://podziemia.przemysl.eu/30/cennik.html",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "przemysl-twierdza",
+   "woj": "podkarpackie",
+   "miasto": "Przemyśl",
+   "kat": "muzeum",
+   "t": "Twierdza Przemyśl",
+   "kw": 22,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 22 zł 20 zł"
+   ],
+   "war": "Z Przemyską Kartą Mieszkańca 20 zł.",
+   "opis": "",
+   "ulg": "11 zł",
+   "url": "https://twierdza.przemysl.eu/pl/cennik",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "rzeszow-galaktyka-kregle",
    "woj": "podkarpackie",
    "miasto": "Rzeszów",
@@ -1397,6 +2273,75 @@
    "opis": "",
    "rodz": 100,
    "url": "https://www.jumpworld.pl/pl/rzeszow/cennik",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "rzeszow-kino-zorza",
+   "woj": "podkarpackie",
+   "miasto": "Rzeszów",
+   "kat": "kino",
+   "t": "Kino Zorza – sala widowiskowa",
+   "kw": 23,
+   "pod": "za seans",
+   "cyt": [
+    "bilet normalny 18,- 23,- 25,-"
+   ],
+   "war": "W poniedziałki i czwartki 18 zł, w weekend 25 zł. W małych salach trochę taniej.",
+   "opis": "",
+   "kwDo": 25,
+   "ulg": "21–23 zł",
+   "url": "https://kinozorza.pl/cennik",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "sanok-muzeum-historyczne",
+   "woj": "podkarpackie",
+   "miasto": "Sanok",
+   "kat": "muzeum",
+   "t": "Muzeum Historyczne – zamek",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "normalny – 30 zł"
+   ],
+   "war": "Rodzina 2+1: 75 zł.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://muzeum.sanok.pl/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "sanok-skansen",
+   "woj": "podkarpackie",
+   "miasto": "Sanok",
+   "kat": "muzeum",
+   "t": "Skansen w Sanoku",
+   "kw": 32,
+   "pod": "za osobę",
+   "cyt": [
+    "dla osoby dorosłej 32 zł"
+   ],
+   "war": "Dzieci do 7 lat za darmo.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://skansen.mblsanok.pl/a/strona.php?id=strona",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "lancut-zamek",
+   "woj": "podkarpackie",
+   "miasto": "Łańcut",
+   "kat": "muzeum",
+   "t": "Zamek w Łańcucie",
+   "kw": 48,
+   "pod": "za osobę",
+   "cyt": [
+    "normalny – 48 zł"
+   ],
+   "war": "Nieczynne do 14 stycznia 2027. Liczba wejść jest ograniczona.",
+   "opis": "",
+   "ulg": "38 zł",
+   "url": "https://www.zamek-lancut.pl/godziny-zwiedzania-zamek-stajnie-i-wozownia",
    "zrd": "2027-01-01"
   },
   {
@@ -1436,6 +2381,23 @@
    "zrd": "2026-12-30"
   },
   {
+   "id": "bialystok-epi-centrum",
+   "woj": "podlaskie",
+   "miasto": "Białystok",
+   "kat": "muzeum",
+   "t": "Epi-Centrum Nauki",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 30 zł 34 zł"
+   ],
+   "war": "30 zł w dni powszednie, 34 zł w weekend i święta. Bilet rodzinny dla najwyżej 4 osób: 78–90 zł.",
+   "opis": "",
+   "kwDo": 34,
+   "url": "https://epi-centrum.bialystok.pl/oferta/",
+   "zrd": "2026-12-30"
+  },
+  {
    "id": "bialystok-kula-hula",
    "woj": "podlaskie",
    "miasto": "Białystok",
@@ -1469,6 +2431,23 @@
    "opis": "",
    "url": "https://logic-games.pl/pokoje-zagadek/",
    "zrd": "2026-12-30"
+  },
+  {
+   "id": "bialystok-muzeum-sybiru",
+   "woj": "podlaskie",
+   "miasto": "Białystok",
+   "kat": "muzeum",
+   "t": "Muzeum Pamięci Sybiru",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "wystawę stałą – 25 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://sybir.bialystok.pl/zaplanuj-wizyte/bilety/",
+   "zrd": "2026-12-29"
   },
   {
    "id": "bialystok-plywalnia-rodzinna",
@@ -1539,6 +2518,23 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "ciechanowiec-muzeum-rolnictwa",
+   "woj": "podlaskie",
+   "miasto": "Ciechanowiec",
+   "kat": "muzeum",
+   "t": "Muzeum Rolnictwa i skansen",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny – 25 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "15 zł",
+   "url": "https://muzeumrolnictwa.pl/zwiedzanie",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "suwalki-aquapark",
    "woj": "podlaskie",
    "miasto": "Suwałki",
@@ -1570,6 +2566,58 @@
    "opis": "",
    "kwDo": 129,
    "url": "https://www.mkbowling.pl/suwalki/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "suwalki-muzeum-okregowe",
+   "woj": "podlaskie",
+   "miasto": "Suwałki",
+   "kat": "muzeum",
+   "t": "Muzeum Okręgowe w Suwałkach",
+   "kw": 24,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny – 24 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "18 zł",
+   "rodz": 60,
+   "url": "https://muzeum.suwalki.pl/zwiedzanie/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "tykocin-synagoga",
+   "woj": "podlaskie",
+   "miasto": "Tykocin",
+   "kat": "muzeum",
+   "t": "Synagoga i Dom Talmudyczny",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny – 25 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "15 zł",
+   "url": "https://muzeumpodlaskie.pl/oddzialy/muzeum-w-tykocinie/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "wysokie-mazowieckie-kino",
+   "woj": "podlaskie",
+   "miasto": "Wysokie Mazowieckie",
+   "kat": "kino",
+   "t": "Kino w Wysokiem Mazowieckiem",
+   "kw": 22,
+   "pod": "za seans",
+   "cyt": [
+    "Bilet normalny - 22,00 zł"
+   ],
+   "war": "Film 3D: 26 zł.",
+   "opis": "",
+   "ulg": "18 zł",
+   "url": "https://kino.wysokiemazowieckie.pl/cennik-biletow",
    "zrd": "2027-01-01"
   },
   {
@@ -1623,6 +2671,57 @@
    "kwDo": 149,
    "url": "https://www.mkbowling.pl/gdansk/cennik/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "gdansk-muzeum-ii-wojny",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "muzeum",
+   "t": "Muzeum II Wojny Światowej",
+   "kw": 34,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny - 34 zł"
+   ],
+   "war": "Bilet rodzinny 75 zł.",
+   "opis": "",
+   "ulg": "24 zł",
+   "url": "https://www.muzeum1939.pl/wizyta/wizyta-miiws/bilety-i-cennik",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gdansk-muzeum-narodowe",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "muzeum",
+   "t": "Muzeum Narodowe w Gdańsku",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "normalny: 25 zł"
+   ],
+   "war": "Cena za jeden oddział. Od 3 osób razem 18 zł za osobę.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://mng.gda.pl/zwiedzanie/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gdansk-narodowe-muzeum-morskie",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "muzeum",
+   "t": "Narodowe Muzeum Morskie",
+   "kw": 23,
+   "pod": "za osobę",
+   "cyt": [
+    "Wystawy stałe i czasowe Normalny – 23 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "17 zł",
+   "url": "https://nmm.pl/ceny-biletow/",
+   "zrd": "2026-12-31"
   },
   {
    "id": "gdansk-plac-zebran-ludowych",
@@ -1728,6 +2827,58 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "gdansk-zoo",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "zoo",
+   "t": "Gdańskie Zoo",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "październik – marzec 30 zł 20 zł 90 zł"
+   ],
+   "war": "Cena od października do marca. Bilet rodzinny 90 zł, liczbę osób sprawdź w cenniku.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://zoo.gdansk.pl/wizyta-w-zoo/cennik-biletow/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "gdynia-akwarium",
+   "woj": "pomorskie",
+   "miasto": "Gdynia",
+   "kat": "zoo",
+   "t": "Akwarium Gdyńskie",
+   "kw": 43,
+   "pod": "za osobę",
+   "cyt": [
+    "normalny 48 zł 43 zł"
+   ],
+   "war": "Cena od września do kwietnia. Dzieci do 5. urodzin za darmo.",
+   "opis": "",
+   "ulg": "30 zł",
+   "rodz": 128,
+   "url": "https://akwarium.gdynia.pl/bilety/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gdynia-centrum-filmowe",
+   "woj": "pomorskie",
+   "miasto": "Gdynia",
+   "kat": "kino",
+   "t": "Gdyńskie Centrum Filmowe",
+   "kw": 25,
+   "pod": "za seans",
+   "cyt": [
+    "NORMALNY 25 zł ULGOWY 20 zł"
+   ],
+   "war": "W poniedziałki 17 zł.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://gcf.org.pl/kino-studyjne/cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
    "id": "gdynia-centrum-sportowe-basen",
    "woj": "pomorskie",
    "miasto": "Gdynia",
@@ -1742,6 +2893,23 @@
    "war": "Rodzina: 25 zł za osobę.",
    "opis": "",
    "url": "https://centrumsportowe.gdynia.pl/wp-content/uploads/2025/06/cennik_-_od_01.07.2025.pdf",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "gdynia-experyment",
+   "woj": "pomorskie",
+   "miasto": "Gdynia",
+   "kat": "muzeum",
+   "t": "Centrum Nauki Experyment",
+   "kw": 35,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny 35 zł bilet ulgowy 25 zł"
+   ],
+   "war": "Rodzina 2+1: 85 zł, każda następna osoba 20 zł.",
+   "opis": "",
+   "ulg": "25 zł",
+   "url": "https://experyment.gdynia.pl/cennik-szczegolowy/",
    "zrd": "2026-12-31"
   },
   {
@@ -1762,6 +2930,58 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "gdynia-muzeum-emigracji",
+   "woj": "pomorskie",
+   "miasto": "Gdynia",
+   "kat": "muzeum",
+   "t": "Muzeum Emigracji",
+   "kw": 28,
+   "pod": "za osobę",
+   "cyt": [
+    "wystawę stałą – 28,00 zł/os"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "20 zł",
+   "rodz": 74,
+   "url": "https://polska1.pl/wizyta/bilety/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "lebork-kino-fregata",
+   "woj": "pomorskie",
+   "miasto": "Lębork",
+   "kat": "kino",
+   "t": "Kino Fregata",
+   "kw": 22,
+   "pod": "za seans",
+   "cyt": [
+    "22 PLN (normalny)"
+   ],
+   "war": "Film 3D: 24 zł.",
+   "opis": "",
+   "ulg": "19 zł",
+   "url": "https://www.lck-fregata.pl/kino-fregata/ceny-biletow/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "malbork-zamek",
+   "woj": "pomorskie",
+   "miasto": "Malbork",
+   "kat": "muzeum",
+   "t": "Zamek w Malborku – cały zamek",
+   "kw": 80,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny – 80,00 zł"
+   ],
+   "war": "Z przewodnikiem albo audioprzewodnikiem w cenie. Rodzina: dorosły 70 zł, dziecko 60 zł.",
+   "opis": "",
+   "ulg": "60 zł",
+   "url": "https://zamek.malbork.pl/wizyta/bilety/",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "sopot-limitless",
    "woj": "pomorskie",
    "miasto": "Sopot",
@@ -1776,6 +2996,23 @@
    "war": "Od 17:00 84–89 zł, w weekend od 89 zł. Trzy godziny od 89 zł.",
    "opis": "",
    "url": "https://sopotlimitless.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "slupsk-bialy-spichlerz",
+   "woj": "pomorskie",
+   "miasto": "Słupsk",
+   "kat": "muzeum",
+   "t": "Biały Spichlerz – obrazy Witkacego",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "witkacego) rodzaj biletu cena bilet normalny 30,00 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "24 zł",
+   "url": "https://muzeum.slupsk.pl/dla-zwiedzajacych/cennik/",
    "zrd": "2027-01-01"
   },
   {
@@ -1796,6 +3033,23 @@
    "zrd": "2026-12-27"
   },
   {
+   "id": "wejherowo-kino-wck",
+   "woj": "pomorskie",
+   "miasto": "Wejherowo",
+   "kat": "kino",
+   "t": "Kino WCK",
+   "kw": 22,
+   "pod": "za seans",
+   "cyt": [
+    "bilet normalny: 22 zł"
+   ],
+   "war": "Z Wejherowską Kartą Mieszkańca 2 zł mniej.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://wck.org.pl/bilety-i-kasa/",
+   "zrd": "2026-12-31"
+  },
+  {
    "id": "bielsko-gojump",
    "woj": "slaskie",
    "miasto": "Bielsko-Biała",
@@ -1811,6 +3065,23 @@
    "url": "https://bielsko.gojump.pl/cennik/",
    "zrd": "2027-01-01",
    "kwDo": 51
+  },
+  {
+   "id": "dabrowa-gornicza-kopalnia-cwiczebna",
+   "woj": "slaskie",
+   "miasto": "Dąbrowa Górnicza",
+   "kat": "muzeum",
+   "t": "Kopalnia Ćwiczebna Sztygarka",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "Kopalnia Normalny 30 zł"
+   ],
+   "war": "Samo muzeum 15 zł.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://muzeum-dabrowa.pl/dla-zwiedzajacych/",
+   "zrd": "2027-01-01"
   },
   {
    "id": "gliwice-olimpijczyk",
@@ -1897,6 +3168,23 @@
    "kwDo": 149,
    "url": "https://www.mkbowling.pl/katowice/cennik/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "katowice-muzeum-slaskie",
+   "woj": "slaskie",
+   "miasto": "Katowice",
+   "kat": "muzeum",
+   "t": "Muzeum Śląskie",
+   "kw": 39,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny indywidualny: 39 zł"
+   ],
+   "war": "Bilet rodzinny 93 zł, tylko w kasie.",
+   "opis": "",
+   "ulg": "26 zł",
+   "url": "https://muzeumslaskie.pl/bilety/",
+   "zrd": "2026-12-31"
   },
   {
    "id": "ruda-slaska-aquadrom",
@@ -2046,6 +3334,40 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "ostrowiec-kino-etiuda",
+   "woj": "swietokrzyskie",
+   "miasto": "Ostrowiec Świętokrzyski",
+   "kat": "kino",
+   "t": "Kino Etiuda",
+   "kw": 22,
+   "pod": "za seans",
+   "cyt": [
+    "Bilet normalny – 22,00 zł"
+   ],
+   "war": "Z Ostrą Kartą 20 zł.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://kino.mck.ostrowiec.pl/ceny-biletow/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "sandomierz-zamek",
+   "woj": "swietokrzyskie",
+   "miasto": "Sandomierz",
+   "kat": "muzeum",
+   "t": "Muzeum Zamkowe w Sandomierzu",
+   "kw": 28,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny – 28 zł"
+   ],
+   "war": "Bilet rodzinny 75 zł.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://zamek-sandomierz.pl/",
+   "zrd": "2026-12-26"
+  },
+  {
    "id": "skarzysko-lodowisko",
    "woj": "swietokrzyskie",
    "miasto": "Skarżysko-Kamienna",
@@ -2061,6 +3383,40 @@
    "ulg": "15 zł",
    "url": "https://mcsir.skarzysko.pl/aktualnosci/sezon-na-lyzwy-w-skarzysku-oficjalnie-rusza",
    "zrd": "2026-12-30"
+  },
+  {
+   "id": "skarzysko-muzeum-orla-bialego",
+   "woj": "swietokrzyskie",
+   "miasto": "Skarżysko-Kamienna",
+   "kat": "muzeum",
+   "t": "Muzeum Orła Białego",
+   "kw": 22,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny 22 zł"
+   ],
+   "war": "Bilet rodzinny 65 zł.",
+   "opis": "",
+   "ulg": "12 zł",
+   "url": "https://muzeum.skarzysko.pl/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "elblag-muzeum",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Elbląg",
+   "kat": "muzeum",
+   "t": "Muzeum Archeologiczno-Historyczne",
+   "kw": 40,
+   "pod": "za osobę",
+   "cyt": [
+    "w danym budynku) 40,00 zł 30,00 zł"
+   ],
+   "war": "Cena za wszystkie wystawy w jednym budynku. Bilet rodzinny dla 4–6 osób: 100 zł.",
+   "opis": "",
+   "ulg": "30 zł",
+   "url": "https://muzeum.elblag.pl/bilety/",
+   "zrd": "2026-12-31"
   },
   {
    "id": "elk-hop",
@@ -2131,6 +3487,93 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "gizycko-kino-nowa-fala",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Giżycko",
+   "kat": "kino",
+   "t": "Kino Nowa Fala",
+   "kw": 22,
+   "pod": "za seans",
+   "cyt": [
+    "Normalny 2D – 22 PLN"
+   ],
+   "war": "Z Giżycką Kartą Mieszkańca 19 zł.",
+   "opis": "",
+   "ulg": "19 zł",
+   "url": "https://kino.gizycko.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "ketrzyn-kino-gwiazda",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Kętrzyn",
+   "kat": "kino",
+   "t": "Kino Gwiazda",
+   "kw": 22,
+   "pod": "za seans",
+   "cyt": [
+    "Bilet normalny: 22 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://kino.ketrzyn.pl/regulamin",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "lidzbark-zamek",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Lidzbark Warmiński",
+   "kat": "muzeum",
+   "t": "Zamek Biskupi",
+   "kw": 38,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 38,00 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "25 zł",
+   "rodz": 105,
+   "url": "https://lidzbark.muzeum.olsztyn.pl/1101,Ceny-biletow-w-Muzeum-Warminskim-w-Lidzbarku-Warminskim.html",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "olsztyn-7jump-kids",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Olsztyn",
+   "kat": "rozrywka",
+   "t": "Sala zabaw 7 Jump Kids",
+   "kw": 35,
+   "pod": "za godzinę",
+   "cyt": [
+    "60 min 35 PLN 120 min 45 PLN",
+    "60 min 39 PLN"
+   ],
+   "war": "Od poniedziałku do czwartku 35 zł, od piątku do niedzieli i w święta 39 zł. Dwie godziny 45–49 zł, cały dzień 49–59 zł.",
+   "opis": "",
+   "url": "https://trampoliny.olsztyn.pl/cennik/",
+   "zrd": "2027-01-01",
+   "kwDo": 39
+  },
+  {
+   "id": "olsztyn-kregle",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Olsztyn",
+   "kat": "rozrywka",
+   "t": "Kręgle w Olsztynie",
+   "kw": 85,
+   "pod": "za tor na godzinę",
+   "cyt": [
+    "12.00- 16.00 85 PLN * 119 PLN"
+   ],
+   "war": "Od poniedziałku do czwartku 85–99 zł, od piątku do niedzieli 119–125 zł. Buty 3 zł.",
+   "opis": "",
+   "kwDo": 125,
+   "url": "http://www.bowling.olsztyn.pl/mobile/cennik",
+   "zrd": "2026-12-30"
+  },
+  {
    "id": "olsztyn-max-fun",
    "woj": "warminsko-mazurskie",
    "miasto": "Olsztyn",
@@ -2149,6 +3592,75 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "olsztyn-obserwatorium",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Olsztyn",
+   "kat": "muzeum",
+   "t": "Obserwatorium astronomiczne",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Zwiedzanie Bilet normalny 25 zł / 19 zł (z aplikacją Nasz Olsztyn)"
+   ],
+   "war": "Z aplikacją Nasz Olsztyn 19 zł.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://planetarium.olsztyn.pl/cennik-obserwatorium",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "olsztyn-plywalnia-uwm",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Olsztyn",
+   "kat": "basen",
+   "t": "Pływalnia Uniwersytecka",
+   "kw": 23,
+   "pod": "za godzinę",
+   "cyt": [
+    "Bilety normalne Od poniedziałku do piątku 19 zł w godzinach 7:00 - 15:30 Od poniedziałku do piątku 23 zł w godzinach 15:30 - 21:00 Sobota, Niedziela i Święta 25 zł"
+   ],
+   "war": "W tygodniu po 15:30 23 zł, w weekend i święta 25 zł. W tygodniu przed 15:30 19 zł.",
+   "opis": "",
+   "kwDo": 25,
+   "ulg": "20–22 zł",
+   "url": "https://plywalnia.uwm.edu.pl/",
+   "zrd": "2026-12-28"
+  },
+  {
+   "id": "ostroda-zamek",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Ostróda",
+   "kat": "muzeum",
+   "t": "Muzeum w zamku w Ostródzie",
+   "kw": 22,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny 22 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "17 zł",
+   "url": "https://muzeumwostrodzie.pl/en/bilety/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "wegorzewo-muzeum-kultury-ludowej",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Węgorzewo",
+   "kat": "muzeum",
+   "t": "Muzeum Kultury Ludowej",
+   "kw": 26,
+   "pod": "za osobę",
+   "cyt": [
+    "normalny – 26 zł"
+   ],
+   "war": "Zwiedzanie z opiekunem wystawy w cenie.",
+   "opis": "",
+   "ulg": "18 zł",
+   "url": "https://www.muzeum-wegorzewo.pl/oferta/cennik",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "gniezno-kryta-plywalnia",
    "woj": "wielkopolskie",
    "miasto": "Gniezno",
@@ -2163,6 +3675,23 @@
    "opis": "",
    "ulg": "20 zł",
    "url": "https://www.gosir.gniezno.pl/strona,cennik.html",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gniezno-muzeum-poczatkow-panstwa",
+   "woj": "wielkopolskie",
+   "miasto": "Gniezno",
+   "kat": "muzeum",
+   "t": "Muzeum Początków Państwa Polskiego",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 25 PLN"
+   ],
+   "war": "Bilet rodzinny 70 zł.",
+   "opis": "",
+   "ulg": "18 zł",
+   "url": "https://www.muzeumgniezno.pl/strona,12,zwiedzanie-i-cennik.html",
    "zrd": "2027-01-01"
   },
   {
@@ -2235,6 +3764,23 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "poznan-brama-poznania",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "muzeum",
+   "t": "Brama Poznania",
+   "kw": 35,
+   "pod": "za osobę",
+   "cyt": [
+    "Normalny 35 zł / od osoby"
+   ],
+   "war": "Bilet rodzinny 75 zł.",
+   "opis": "",
+   "ulg": "29 zł",
+   "url": "https://bramapoznania.pl/cennik",
+   "zrd": "2026-12-31"
+  },
+  {
    "id": "poznan-chwialka-lodowisko",
    "woj": "wielkopolskie",
    "miasto": "Poznań",
@@ -2302,6 +3848,23 @@
    "zrd": "2026-12-30"
   },
   {
+   "id": "poznan-kino-muza",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "kino",
+   "t": "Kino Muza",
+   "kw": 22,
+   "pod": "za seans",
+   "cyt": [
+    "Normalny — 22 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "19 zł",
+   "url": "https://www.kinomuza.pl/bilety/",
+   "zrd": "2026-12-31"
+  },
+  {
    "id": "poznan-malta-lodowisko",
    "woj": "wielkopolskie",
    "miasto": "Poznań",
@@ -2333,6 +3896,23 @@
    "opis": "",
    "kwDo": 179,
    "url": "https://www.mkbowling.pl/poznan/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "poznan-muzeum-archidiecezjalne",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "muzeum",
+   "t": "Muzeum Archidiecezjalne",
+   "kw": 40,
+   "pod": "za osobę",
+   "cyt": [
+    "bilet normalny 40 zł"
+   ],
+   "war": "Bilet rodzinny 80 zł.",
+   "opis": "",
+   "ulg": "30 zł",
+   "url": "http://muzeum.poznan.pl/informacje-o-muzeum/",
    "zrd": "2027-01-01"
   },
   {
@@ -2584,6 +4164,24 @@
    "opis": "",
    "kwDo": 149,
    "url": "https://www.mkbowling.pl/szczecin/galaxy/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "szczecin-morskie-centrum-nauki",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "muzeum",
+   "t": "Morskie Centrum Nauki",
+   "kw": 45,
+   "pod": "za osobę",
+   "cyt": [
+    "NORMALNY 45 zł / os",
+    "NORMALNY 70 zł / os"
+   ],
+   "war": "Razem z planetarium 70 zł, ulgowy 52 zł. Samo planetarium 35 zł.",
+   "opis": "",
+   "ulg": "37 zł",
+   "url": "https://centrumnauki.eu/cennik-mcn/",
    "zrd": "2027-01-01"
   },
   {
