@@ -36,7 +36,7 @@ function dodaj(html, s, h) {
   if (!html.includes('id="zc"') || !html.includes('id="zc-b"')) throw new Error('strony_zwykle: nie ma miejsca na sekcję – ' + (s || 'Polska') + (przed === html ? ' (bez zmian)' : ''));
   return html.replace('</body>', `<script>${JS}</script>\n</body>`);
 }
-// ---------- 1.01.2027 (zgoda właściciela na próbę): „Zwykłe ceny” jako filtr obok „Niedrogie” + dni w małym kalendarzu – /proba/filtry/weekend/… ----------
+// ---------- 1.01.2027 (zgoda właściciela na próbę): „Zwykłe ceny” jako filtr obok „Niedrogie” + dni jako kalendarz – /proba/filtry/weekend/… ----------
 // Ta sama lista i karty co wyżej; główny skrypt (strony_okolica.js) woła ILE_ZW.odswiez po każdej zmianie filtrów. „Wszystkie” = oferty, a na końcu zwykłe ceny.
 // Dni otwarcia tych miejsc nie znamy, więc po wybraniu dnia zostają na końcu z dopiskiem i nie wchodzą do liczby ofert na ten dzień.
 const SLOWA = { lod: 'łyżwy lodowisko ślizgawka', bas: 'basen pływalnia aquapark termy', dzi: 'trampoliny sala zabaw dzieci', kre: 'kręgle bowling bilard kręgielnia', muz: 'muzeum zamek zwiedzanie', zoo: 'zoo zwierzęta nauka planetarium', kin: 'kino film teatr', nar: 'narty stok snowboard', inn: '' };
@@ -60,7 +60,7 @@ const ADR_F = '/proba/filtry/weekend/';
 function filtr(html, s, h, analityka) {   // html = strona „W okolicy” bez sekcji zwykłych cen
   const K = karty(s, h.dzis), ile = (re, x, co) => { if (!re.test(html)) throw new Error('strony_zwykle: próba filtrów – nie ma miejsca na ' + co + ' (' + (s || 'Polska') + ')'); html = html.replace(re, x); };
   if (/window\.ILE_OKOL=\{/.test(html)) html = html.replace('window.ILE_OKOL={"sc":"/weekend/"', `window.ILE_OKOL={"kal":1,"sc":"${ADR_F}"`);
-  html = html.replace(/(<div class="ok-sort we-f we-dni ol-dni)("[^>]*>)([^]*?)<\/div>/, (x, a, b, c) => a + ' ol-dk' + b + c.replace(/<button type="button" data-d="\d[^]*$/, '') + '</div>');
+  html = html.replace(/(<div class="ok-sort we-f we-dni ol-dni)("[^>]*>)([^]*?)<\/div>/, (x, a, b, c) => a.replace('ok-sort we-f we-dni ol-dni', 'kal ol-dk') + b + '</div>');
   if (K.length && /id="we-f"/.test(html)) {
     const GK = GR.filter(([v]) => K.some(k => grupa(k) === v));
     ile(/(id="we-f"[^]*?)<\/div>/, (x, a) => `${a}<button type="button" data-f="zwykla" aria-pressed="false">Zwykłe ceny <i>(${K.length})</i></button></div>`, 'przycisk');
