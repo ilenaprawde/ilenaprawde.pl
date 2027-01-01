@@ -42,6 +42,9 @@
 .ol-w>.we-sel.ol-1{flex:0 1 300px;min-width:200px;margin:0}.ol-w>.ol-pl{align-self:flex-end}@media(max-width:719px){.ol-w>.ol-pl:not(.ol-map){display:none}.ol-w>.we-sel.ol-1{flex:1 1 100%;margin:6px 0 0}}.ol-wo a{display:inline-flex;align-items:center;min-height:44px}
 .mp-uk>.mk-o{min-width:0}.mp-uk>.ol-map{justify-self:start}
 .mk-o{scroll-margin-top:84px}@media(max-width:899px){.mk-o{scroll-margin-top:104px}}
-.na-m{display:flex;align-items:center;gap:6px;box-sizing:border-box;width:calc(100% - 24px);min-height:44px;margin:0 12px;padding:0;border:0;border-top:1px solid var(--linia);background:none;color:var(--akc);font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;text-align:left;cursor:pointer}
+.na-r{display:flex;justify-content:space-between;gap:12px;margin:0 12px;border-top:1px solid var(--linia)}
+.na-m,.na-n{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--akc);font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;text-align:left;cursor:pointer;text-decoration:none;white-space:nowrap}
 .na-m::before{content:"";flex:none;width:12px;height:12px;border:3px solid currentColor;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-sizing:border-box}.na-m:hover{text-decoration:underline}.na-m:focus-visible{outline:3px solid var(--akc);outline-offset:-3px;border-radius:10px}
 .mk-e{margin:8px 4px 0;padding:10px 12px;border-radius:10px;background:#FFF6E0;font-size:16px}.mk-e button{min-height:44px;padding:0 12px;border:1px solid #CFCAC0;border-radius:10px;background:#fff;color:#1C1B19;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.mapage .mp-of .na-n{display:inline-flex;padding:0;border:0;color:#5B21B6}.mapage .na-n{--akc:#5B21B6}
+.na-n::before{content:"";flex:none;width:0;height:0;border:6px solid transparent;border-bottom:14px solid currentColor;border-top:0;transform:rotate(45deg);clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%)}.na-n:hover{text-decoration:underline}.na-n:focus-visible{outline:3px solid var(--akc);outline-offset:-3px;border-radius:10px}

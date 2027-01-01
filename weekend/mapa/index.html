@@ -33,7 +33,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="/proba.css?v=18f7f8fb">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/okolica.css?v=41f7bc65">
+<link rel="stylesheet" href="/okolica.css?v=967511e5">
 <link rel="stylesheet" href="/lib/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="/mapa.css?v=5df61398">
 </head>
@@ -83,13 +83,14 @@ function nazwa(o) { var N = []; if (o.length === 1) return o[0].t.split(' – ')
 function gl(o) { var c = {}, n = '', k; o.forEach(function (x) { c[x.g] = (c[x.g] || 0) + 1; }); for (k in c) if (!n || c[k] > c[n]) n = k; return n; }
 function etyk(o) { var m = null, r = {}; o.forEach(function (x) { if (x.w != null && (m == null || x.w < m)) m = x.w; r[x.w] = 1; }); if (m == null) return ''; var z = (m % 1 ? m.toFixed(2).replace('.', ',') : m) + ' zł'; return Object.keys(r).length > 1 ? 'od ' + z : z; }
 function geo(W) { return { type: 'FeatureCollection', features: W.map(function (x) { return { type: 'Feature', properties: { i: x.i, k: RO[gl(x.o)][1], e: etyk(x.o) }, geometry: { type: 'Point', coordinates: [x.p.x, x.p.y] } }; }) }; }
+function naw(p, k) { var a = el('a', k, 'Nawiguj'); a.href = 'https://www.google.com/maps/dir/?api=1&destination=' + p.y + ',' + p.x; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; a.setAttribute('aria-label', 'Nawiguj: ' + p.a + ' (otwiera Mapy Google)'); return a; }
 function oferta(o) { var l = el('li'), a = el('a'); a.href = o.u; if (/^http/.test(o.u)) { a.target = '_blank'; a.rel = 'noopener nofollow'; } a.appendChild(el('span', 'c', o.c)); a.appendChild(el('span', 'z ' + o.r, o.n)); a.appendChild(el('span', 't', o.t)); a.appendChild(el('small', '', (o.m ? o.m + ' · ' : '') + o.kd)); l.appendChild(a); return l; }
 function rys() { var W = lista(), U = g('mp-li'), n = 0, B = DN.bez.filter(function (o) { return (!woj || o.v === woj) && pas(o); }); W.forEach(function (x) { n += x.o.length; }); U.textContent = '';
 g('mp-ile').textContent = W.length ? 'Miejsca na mapie: ' + W.length + (ja ? ', od najbliższego' : '') : 'Brak takich miejsc na mapie. Zmień wybór.';
 var C = {}; DN.pk.forEach(function (p) { if (woj && p.v !== woj) return; var m = {}; p.o.forEach(function (o) { if (!cena || o.r === cena) m[o.g] = 1; }); for (var k in m) C[k] = (C[k] || 0) + 1; }); [].forEach.call(document.querySelectorAll('#mp-r button'), function (b) { var v = b.getAttribute('data-v'); if (!v) return; b.lastChild.textContent = RO[v][0] + ' (' + (C[v] || 0) + ')'; b.hidden = !C[v] && v !== rodz; });
 if (akt >= 0) W.sort(function (a, b) { return (b.i === akt) - (a.i === akt); });
 W.slice(0, lim).forEach(function (x) { var l = el('li', x.i === akt ? 'akt' : ''), b = el('button', 'mp-m'), t = el('b'), k = el('i', 'ko'), u = el('ul', 'mp-of'), e = etyk(x.o); k.style.background = RO[gl(x.o)][1]; b.type = 'button'; t.appendChild(k); t.appendChild(document.createTextNode(nazwa(x.o))); b.appendChild(t);
-b.appendChild(el('span', '', x.p.a + (ja ? ' · ' + km(x.p).toFixed(1).replace('.', ',') + ' km' : ''))); b.appendChild(el('span', '', (x.o.length > 1 ? 'Oferty: ' + x.o.length + (e ? ' · ' : '') : '') + e)); b.setAttribute('aria-expanded', x.i === akt ? 'true' : 'false'); u.hidden = x.i !== akt; x.o.forEach(function (o) { u.appendChild(oferta(o)); });
+b.appendChild(el('span', '', x.p.a + (ja ? ' · ' + km(x.p).toFixed(1).replace('.', ',') + ' km' : ''))); b.appendChild(el('span', '', (x.o.length > 1 ? 'Oferty: ' + x.o.length + (e ? ' · ' : '') : '') + e)); b.setAttribute('aria-expanded', x.i === akt ? 'true' : 'false'); u.hidden = x.i !== akt; var nl = el('li'); nl.appendChild(naw(x.p, 'na-n')); u.appendChild(nl); x.o.forEach(function (o) { u.appendChild(oferta(o)); });
 b.addEventListener('click', function () { wybierz(x.i === akt ? -1 : x.i, true); }); l.appendChild(b); l.appendChild(u); U.appendChild(l); });
 g('mp-wi').hidden = W.length <= lim; g('mp-wi').textContent = 'Pokaż więcej (' + (W.length - lim) + ')';
 g('mp-bez').hidden = !B.length; g('mp-bn').textContent = 'Bez punktu na mapie (' + B.length + ')'; var bl = g('mp-bl'); bl.textContent = ''; B.slice(0, 60).forEach(function (o) { bl.appendChild(oferta(o)); }); if (B.length > 60) bl.appendChild(el('li', 'mp-uw', 'Wybierz województwo, żeby zobaczyć resztę.'));
