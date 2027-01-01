@@ -346,7 +346,8 @@ function przegladarka(NAR) {
   function dniZ(v) { return v === 'weekend' ? WK : v === 'tydzien' ? TY : v === 'dzis' ? [dz] : v === 'jutro' ? [plusD(dz, 1)] : v.split(','); }
   // --- warunki, liczby ---
   function maD(k) { var i, a = false; for (i in dS) if (dS[i]) { a = true; if (wDniu(k, i)) return true; } return !a; }
-  function maK(k, v) { return !v || k.r === v; }
+  function maK(k, v) { return !v || (',' + v + ',').indexOf(',' + k.r + ',') >= 0; }   // v = jedna albo kilka kategorii po przecinku (1.01.2027: można zaznaczyć kilka naraz)
+  function bezZ(v) { return v.split(',').filter(function (x) { return x !== 'zwykla'; }).join(); }
   function maO(k, v) { return !v || (v === 'dzieci' ? k.z : k.a); }
   function wS(k) { return !fs || !!fs[k.id] || !!k.al && k.al.split(' ').some(function (i) { return fs[i]; }); }
   function wM(k, o) { return wS(k) && wMi(k, o); }
@@ -363,7 +364,7 @@ function przegladarka(NAR) {
     if (dla) [].forEach.call(dla.options, function (x) { if (x.value) x.textContent = x.dataset.n + ' (' + licz(function (k) { return wM(k, o) && maD(k) && maO(k, x.value) && maK(k, fv); }) + ')'; });
     if (msc) [].forEach.call(msc.options, function (x) { if (!x.value) return; x.textContent = x.dataset.n + ' (' + licz(function (k) { return wM(k, x) && maD(k) && maO(k, fd) && maK(k, fv); }) + ')'; if (PL) x.hidden = !!wj && !L.some(function (k) { return wMi(k, x); }); });
     B.forEach(function (b) { var v = b.dataset.d, A = v === 'weekend' ? WK : [v]; b.setAttribute('aria-pressed', (v ? A.every(function (d) { return dS[d]; }) : !wyb().length) ? 'true' : 'false');
-      if (v) b.classList.toggle('we-zero', !L.some(function (k) { return wM(k, o) && maO(k, fd) && maK(k, fv/*N*/ === 'zwykla' ? '' : fv/*-N*/) && A.some(function (d) { return wDniu(k, d); }); })); });
+      if (v) b.classList.toggle('we-zero', !L.some(function (k) { return wM(k, o) && maO(k, fd) && maK(k, bezZ(fv)) && A.some(function (d) { return wDniu(k, d); }); })); });
     if (zi) zi.textContent = zdanieO(n, all0, !!(wyb().length || fv || fd || fs)); if (nied) nied.hidden = fv !== 'niedroga'; mapa(); /*N*/if (KAL) KAL(); /*-N*/}
   /*N*/
   function zwykle(m, pln) { if (ZW) ZW.odswiez({ v: fv, kto: fd, q: fs ? fq : '', W: wj, dni: wyb().length, M: opc() ? opc().dataset.m.split('|') : null, m: m, lim: lim, ws: licz(function (k) { return wM(k, opc()) && maD(k) && maO(k, fd); }), all: licz(function (k) { return wMi(k, opc()); }), pln: pln, sa: L.length, PL: !!PL }); }
@@ -407,15 +408,17 @@ function przegladarka(NAR) {
       fs = {}; fq = q; R.forEach(function (k) { fs[k.i] = 1; }); odN(); if (zapis) adres(); }, function () { szi.textContent = 'Nie udało się wczytać wyszukiwarki. Sprawdź internet i spróbuj jeszcze raz.'; szi.hidden = false; }); }
   function odN() { lim = NAR; pin = ''; if (inf) inf.hidden = true; pokaz(); }
   // --- adres po „#”: miasto, rodzaj, dla, dni (bez zapisu w przeglądarce) ---
-  function hasz(bezM) { var h = [], d = dniAdres(); if (!bezM && wj) h.push('woj=' + wj); if (!bezM && msc && msc.value) h.push('miasto=' + msc.value); if (fq) h.push('szukaj=' + encodeURIComponent(fq)); if (fv) h.push('rodzaj=' + RN[fv]); if (fd) h.push('dla=' + fd); if (d) h.push('dni=' + d); return h.length ? '#' + h.join('&') : ''; }
+  function hasz(bezM) { var h = [], d = dniAdres(); if (!bezM && wj) h.push('woj=' + wj); if (!bezM && msc && msc.value) h.push('miasto=' + msc.value); if (fq) h.push('szukaj=' + encodeURIComponent(fq)); if (fv) h.push('rodzaj=' + fv.split(',').map(function (x) { return RN[x]; }).join()); if (fd) h.push('dla=' + fd); if (d) h.push('dni=' + d); return h.length ? '#' + h.join('&') : ''; }
   function adres() { try { history.replaceState(null, '', location.pathname + location.search + (hasz() || (start().length ? '#dni=wszystkie' : /*N*/cz ? '#wszystkie' : /*-N*/''))); } catch (e) {} }
-  function rodz(v) { fv = v; f.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.f === v ? 'true' : 'false'); }); }
+  function rodz(v) { fv = v; f.forEach(function (x) { var d = x.dataset.f; x.setAttribute('aria-pressed', (d ? (',' + v + ',').indexOf(',' + d + ',') >= 0 : !v) ? 'true' : 'false'); }); }
+  // klik dokłada albo zdejmuje kategorię; wszystkie zaznaczone = „Wszystkie”
+  function rodzKlik(d) { if (!d) return rodz(''); var A = f.map(function (x) { return x.dataset.f; }).filter(function (x) { return x && (x === d) !== ((',' + fv + ',').indexOf(',' + x + ',') >= 0); }); rodz(A.length === f.length - 1 ? '' : A.join()); }
   function kto(v) { fd = v; if (dla) dla.value = v; }
   function start() { return OP.st === 'tydzien' ? TY : OP.we && /[?&]z=(fbweekend|tgkanal|organizator|grupa)(&|$)/.test(location.search) ? WK : []; }   // /w-tygodniu/ = dni pon.–pt.; link z posta „na weekend” = najbliższy weekend
   function idz(id) { var k = byId[id]; if (!k || !zyje(k)) return false; dS = {}; odk[k.id] = 1; rodz(''); kto(''); if (sz) { sz.value = ''; bezS(); } if (msc && !wM(k, opc())) msc.value = ''; lim = NAR; pin = k.id; if (inf) inf.hidden = true; mapa(); pokaz(function () { /*N*/var de = k.el && k.el.querySelector('details'); if (de) de.open = true; /*-N*/if (k.el) k.el.scrollIntoView({ block: 'start' }); }); return true; }
   function zAdresu() { var h = location.hash, P = {}, o, v; if (/^#w-/.test(h)) { if (idz(h.slice(3))) return; h = ''; }
-    h.slice(1).split('&').forEach(function (x) { var i = x.indexOf('='); if (i > 0) try { v = decodeURIComponent(x.slice(i + 1)); P[x.slice(0, i)] = /^(dni|szukaj)$/.test(x.slice(0, i)) ? v : slug(v); } catch (e) { P[x.slice(0, i)] = ''; } });
-    var r = P.rodzaj || '', x; for (x in RN) if (RN[x] === r) r = x; rodz(f.length && RN[r] ? r : ''); kto(dla && (P.dla === 'dzieci' || P.dla === 'znajomi') ? P.dla : '');
+    h.slice(1).split('&').forEach(function (x) { var i = x.indexOf('='); if (i > 0) try { v = decodeURIComponent(x.slice(i + 1)); P[x.slice(0, i)] = /^(dni|szukaj|rodzaj)$/.test(x.slice(0, i)) ? v : slug(v); } catch (e) { P[x.slice(0, i)] = ''; } });
+    var r = (P.rodzaj || '').toLowerCase().split(','), ro = f.map(function (b) { return b.dataset.f; }).filter(function (x) { return x && (r.indexOf(RN[x]) >= 0 || r.indexOf(x) >= 0); }); rodz(ro.length === f.length - 1 ? '' : ro.join()); kto(dla && (P.dla === 'dzieci' || P.dla === 'znajomi') ? P.dla : '');
     /*N*/if (PL) { var nw = P.woj && s && [].some.call(s.options, function (x) { return x.value === P.woj && x.value !== 'polska'; }) ? P.woj : ''; if (nw !== wj || nw) ustawW(nw); if (window.ILE_MAPKA && window.ILE_MAPKA.woj) window.ILE_MAPKA.woj(nw); }/*-N*/
     ustaw('dni' in P ? dniZ(P.dni) : start());
     /*N*/
@@ -435,8 +438,8 @@ function przegladarka(NAR) {
   var pl = g('ol-pl'); if (pl) pl.addEventListener('click', function () { var c = cel('polska'); pl.href = c.indexOf('#') < 0 ? c + '#polska' : c; });
   var mz = document.querySelector('.ol-w .mp-z'); if (mz && OP.sk) mz.addEventListener('toggle', function () { if (mz.open && !SK) fetch(OP.sk).then(function (r) { return r.json(); }).then(function (P) { SK = zSkrotu(P).filter(zyje); mapa(); }).catch(function () {}); });
   if (dn) { if (DD.length < 2) dn.hidden = true; else { dn.innerHTML = ''; dniPas(DD, dz)/*N*/.filter(function () { return !OP.kal; })/*-N*/.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.dataset.d = x[0]; b.textContent = x[1]; dn.appendChild(b); B.push(b);
-    b.addEventListener('click', function () { var v = x[0], A = v === 'weekend' ? WK : [v], wl = v && A.every(function (d) { return dS[d]; }); if (!v) dS = {}; else A.forEach(function (d) { dS[d] = !wl; }); odN(); adres(); }); }); /*N*/if (OP.kal) KAL = kalendarz(dn, DD, dz, { jest: function (d) { return !!dS[d]; }, ile: function (d) { var o = opc(); return licz(function (k) { return wM(k, o) && maO(k, fd) && maK(k, fv === 'zwykla' ? '' : fv) && wDniu(k, d); }); }, klik: function (d) { dS[d] = !dS[d]; odN(); adres(); }, czysc: function () { dS = {}; odN(); adres(); } }); /*-N*/} }
-  f.forEach(function (b) { b.addEventListener('click', function () { rodz(b.dataset.f); odN(); adres(); }); });
+    b.addEventListener('click', function () { var v = x[0], A = v === 'weekend' ? WK : [v], wl = v && A.every(function (d) { return dS[d]; }); if (!v) dS = {}; else A.forEach(function (d) { dS[d] = !wl; }); odN(); adres(); }); }); /*N*/if (OP.kal) KAL = kalendarz(dn, DD, dz, { jest: function (d) { return !!dS[d]; }, ile: function (d) { var o = opc(); return licz(function (k) { return wM(k, o) && maO(k, fd) && maK(k, bezZ(fv)) && wDniu(k, d); }); }, klik: function (d) { dS[d] = !dS[d]; odN(); adres(); }, czysc: function () { dS = {}; odN(); adres(); } }); /*-N*/} }
+  f.forEach(function (b) { b.addEventListener('click', function () { rodzKlik(b.dataset.f); odN(); adres(); }); });
   if (sz) { var czS = 0; sz.addEventListener('focus', function () { indeks().catch(function () {}); }); sz.addEventListener('input', function () { clearTimeout(czS); czS = setTimeout(function () { szuk(1); }, 350); });
     g('ol-sz').addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(czS); szuk(1); sz.blur(); }); }
   if (dla) dla.addEventListener('change', function () { kto(dla.value); odN(); adres(); });

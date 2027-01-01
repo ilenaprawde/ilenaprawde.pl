@@ -25,3 +25,5 @@
 .fk-l,.fk-p{min-width:0}
 @media(min-width:900px){.fk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-items:start;margin-top:12px}.fk .ol-w{margin:0}
 .fk .kal,.fk-p .kal{max-width:none}.fk-p .we-sel.ol-sel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fk-p .ol-sz{max-width:none;margin-top:0}.ol-nowa .mp-uk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ol-wyb .ol-sz{max-width:none}.ol-fil.fk-pusta{padding-bottom:0}}
+.zc-d .zc-g::after{content:"Sprawdź, czy otwarte w wybrany dzień.";display:block}
+@media(min-width:720px){#we-f button[aria-pressed=true]:not([data-f=""])::before{content:"✓ "}}
