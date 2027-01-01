@@ -1,12 +1,12 @@
 {
- "data": "2026-12-31",
+ "data": "2027-01-01",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "internet?",
+  "minuta pokazu?",
   "opłata mocowa?",
   "ZUS i podatek?",
-  "Wigilia?",
+  "internet?",
   "podróż autem?",
   "1°C w domu?",
   "karp?",
@@ -16,12 +16,12 @@
  ],
  "sezon": "Sylwester?",
  "film_wczoraj": {
-  "nr": 50,
-  "id": "ulga-internet",
-  "slowo": "internet?"
+  "nr": 51,
+  "id": "fajerwerki",
+  "slowo": "minuta pokazu?"
  },
  "zrodla": {
-  "ruch": "ruch_2026-12-31.json",
+  "ruch": "ruch_2027-01-01.json",
   "yt": null
  },
  "wyniki": {
@@ -37,11 +37,11 @@
    "razem": 16,
    "slowo": "ZUS i podatek?"
   },
-  "wigilia": {
-   "strona": 16,
+  "fajerwerki": {
+   "strona": 13,
    "yt": 0,
-   "razem": 16,
-   "slowo": "Wigilia?"
+   "razem": 13,
+   "slowo": "minuta pokazu?"
   },
   "ulga-internet": {
    "strona": 13,
@@ -79,35 +79,11 @@
    "razem": 2,
    "slowo": "akcyza?"
   },
-  "cena-jednostkowa": {
-   "strona": 1,
-   "yt": 0,
-   "razem": 1,
-   "slowo": "promocja 2+1?"
-  },
-  "kino-unlimited": {
-   "strona": 1,
-   "yt": 0,
-   "razem": 1,
-   "slowo": "bilet do kina?"
-  },
   "podzial-abonamentu": {
    "strona": 1,
    "yt": 0,
    "razem": 1,
    "slowo": "plan rodzinny?"
-  },
-  "sto-km": {
-   "strona": 1,
-   "yt": 0,
-   "razem": 1,
-   "slowo": "100 km jazdy?"
-  },
-  "streaming": {
-   "strona": 1,
-   "yt": 0,
-   "razem": 1,
-   "slowo": "Netflix?"
   },
   "wspolne-rozliczenie": {
    "strona": 1,
