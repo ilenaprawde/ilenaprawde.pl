@@ -10,9 +10,9 @@ DTEND;TZID=Europe/Warsaw:20270102T170000
 SUMMARY:Muzeum Żydów Częstochowian – 10 zł\, rodzina 25 zł
 LOCATION:Częstochowa
 DESCRIPTION:10 zł za osobę · rodzina 2+2: 25 zł. Oddział Muzeum Czę
- stochowskiego przy ul. Katedralnej 8. Warunki: Nieczynne od 24 do 28 gru
- dnia\, 31 grudnia oraz 1 i 6 stycznia. Sprawdź u organizatora: https://
- muzeumczestochowa.pl/dzial/godziny-otwarcia
+ stochowskiego przy ul. Katedralnej 8. Warunki: Nieczynne 1 i 6 stycznia.
+  Sprawdź u organizatora: https://muzeumczestochowa.pl/dzial/godziny-otw
+ arcia
 URL:https://muzeumczestochowa.pl/dzial/godziny-otwarcia
 BEGIN:VALARM
 TRIGGER:-PT3H

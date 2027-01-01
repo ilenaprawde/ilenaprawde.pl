@@ -10,9 +10,8 @@ DTEND;TZID=Europe/Warsaw:20270107T153000
 SUMMARY:Rezerwat Archeologiczny w Częstochowie – w czwartek za darmo
 LOCATION:Częstochowa
 DESCRIPTION:0 zł wstęp wolny. Oddział Muzeum Częstochowskiego przy ul
- . Łukasińskiego 20. Warunki: Za darmo jest wystawa stała. 24 i 31 gru
- dnia nieczynne. Sprawdź u organizatora: https://muzeumczestochowa.pl/dz
- ial/bilety
+ . Łukasińskiego 20. Warunki: Za darmo jest wystawa stała. Sprawdź u 
+ organizatora: https://muzeumczestochowa.pl/dzial/bilety
 URL:https://muzeumczestochowa.pl/dzial/bilety
 BEGIN:VALARM
 TRIGGER:-PT3H

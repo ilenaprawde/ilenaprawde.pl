@@ -9,7 +9,7 @@
 //   Dane, liczby, filtry i adresy po „#” – te same. Kod przeglądarki tylko dla nowego układu: między /*N*/ i /*-N*/ (dawny układ dostaje skrypt bez tych fragmentów). Wygląd: zwarte.css.
 'use strict';
 const KAF = require('./strony_kafelki.js'), NOWY = () => KAF.WL('uklad_okolica'), PROBA_N = '/proba/weekend/';
-const SW = require('./strony_weekend.js'), MP = require('./mapa_polski.js'), SA = require('./strony_atrakcje.js');   // N400: atrakcje z OKAZJE (dane.js) jako karty tej listy
+const SWI = require('./swieze.js'), SW = require('./strony_weekend.js'), MP = require('./mapa_polski.js'), SA = require('./strony_atrakcje.js');   // N400: atrakcje z OKAZJE (dane.js) jako karty tej listy
 const { WOJ, wojNazwa, wMiejscowniku, kwota, dataKr, odmOf, ileOfert, slug, przeplot, wSkrypt, ILE_NARAZ } = SW;
 const ADRES = '/weekend/', PROBA = '/proba/w-okolicy/';
 const NAZWA = 'W okolicy';
@@ -93,6 +93,8 @@ const taCena = (a, b) => CENA.every(p => pus(a[p]) === pus(b[p])) && ((pus(a.cr)
 const taSama = (a, b) => a.woj === b.woj && a.miasto === b.miasto && (!a.siec || !b.siec || a.siec === b.siec) && taCena(a, b)
   && (bazaId(a.id) === bazaId(b.id) || (norma(a.t) === norma(b.t) && norma(a.org) === norma(b.org)));
 const godz = (k, d) => k.bg ? (k.tyg && k.dop ? k.dop : '') : SW.godziny(d);
+// minione daty znikają z opisu i warunków (swieze.js); opis bez reszty zostaje pusty, dane automatu bez zmian
+const bezMinionych = (k, dzis) => { const o = { opis: SWI.swieze(k.opis, dzis), war: SWI.swieze(k.war, dzis), rez: SWI.swieze(k.rez, dzis) }; return ['opis', 'war', 'rez'].every(p => (k[p] || '') === o[p]) ? k : Object.assign({}, k, o); };
 function polacz(L) {   // L w kolejności ważności (wydanie/ferie → weekend → tydzień): treść karty z pierwszej, dni ze wszystkich, różne warunki = osobno z dniami
   const out = [], G = {}, ids = new Set();
   L.forEach(k => {
@@ -121,7 +123,7 @@ function polacz(L) {   // L w kolejności ważności (wydanie/ferie → weekend 
 function dane(DW, DT, I) {   // N400: I = window.ILE (dane.js) → także atrakcje z OKAZJE; bez I – tylko trzy pliki
   const dzis = DW.dzis, F = DW.ferie || { terminy: [], karty: [] }, trwa = s => (F.terminy || []).some(t => t.woj.includes(s) && t.pub <= dzis && t.do >= dzis);
   const od = L => (L || []).map(k => Object.assign({}, k, { dni: k.dni.filter(d => d.d >= dzis).sort((a, b) => a.d < b.d ? -1 : 1) })).filter(k => k.dni.length);
-  let karty = polacz(od((F.karty || []).filter(k => trwa(k.woj))).concat(od(DW.karty), od(DT.karty)));
+  let karty = polacz(od((F.karty || []).filter(k => trwa(k.woj))).concat(od(DW.karty), od(DT.karty)).map(k => bezMinionych(k, dzis)));
   if (I) karty = SA.dodaj(karty, I, dzis, F);
   const wyd = [DW.wydanie, DT.wydanie].filter(d => d && d <= dzis).sort();
   return { karty, okres: karty.length ? 1 : null, dzis, ferie: F, swieta: !!(DW.weekend && DW.weekend.swieta), staleW: DW.staleW || {}, wydanie: wyd[wyd.length - 1] || null };

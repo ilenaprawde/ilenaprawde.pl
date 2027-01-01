@@ -9,11 +9,10 @@ DTSTART;TZID=Europe/Warsaw:20270106T120000
 DTEND;TZID=Europe/Warsaw:20270106T220000
 SUMMARY:Lodowisko Biały Orlik w Łomży – 17 zł za godzinę
 LOCATION:Łomża
-DESCRIPTION:17 zł za osobę. Miejskie lodowisko otwarte w drugi dzień 
- świąt i w Trzech Króli. Warunki: Łyżwy osobno: bilet z łyżwami 25
-  zł (ulgowy 23 zł). Sprawdź u organizatora: https://mosir.lomza.pl/in
- dex.php/aktualnosci/1582-funkcjonowanie-obiektow-mosir-lomza-w-okresie-s
- wiat-bozego-narodzenia
+DESCRIPTION:17 zł za osobę. Miejskie lodowisko otwarte w Trzech Króli.
+  Warunki: Łyżwy osobno: bilet z łyżwami 25 zł (ulgowy 23 zł). Spra
+ wdź u organizatora: https://mosir.lomza.pl/index.php/aktualnosci/1582-f
+ unkcjonowanie-obiektow-mosir-lomza-w-okresie-swiat-bozego-narodzenia
 URL:https://mosir.lomza.pl/index.php/aktualnosci/1582-funkcjonowanie-obie
  ktow-mosir-lomza-w-okresie-swiat-bozego-narodzenia
 BEGIN:VALARM

@@ -96,6 +96,7 @@ jobs:
       # N398: mapa Polski (16 województw, linki, liczby = lista, pole dotyku 44 px na 375 i 320 px, klawiatura, bez JS, ?z=, wydanie świąteczne)
       - run: node test_mapa.js
       # N399: „W okolicy” – łączenie kart, dni, liczby = lista = mapa, stare adresy, 320/375 px, klawiatura; próba albo żywa strona zależnie od dane/w_okolicy.json
+      - run: node test_swieze.js   # minione daty w opisach kart
       - run: node test_okolica.js
       - run: node test_okolica.js --duzo
       # N413: nowy układ „W okolicy” (niskie karty, 3 najlepsze oferty w Całej Polsce) – te same sprawdzenia; pizza i abonamenty: pierwszy ekran, stałe linki, „Wstecz”, bez JS, komplet kwot i warunków

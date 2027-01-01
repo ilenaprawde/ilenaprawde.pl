@@ -10,8 +10,8 @@ DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Fałatówka w Bielsku-Białej – w sobotę za darmo
 LOCATION:Bielsko-Biała
 DESCRIPTION:0 zł wstęp wolny. Oddział Muzeum Historycznego w Bielsku-B
- iałej. Warunki: Muzeum nieczynne 26 grudnia\, 1 i 6 stycznia. Sprawdź 
- u organizatora: https://muzeum.bielsko.pl/pl/godziny_otwarcia
+ iałej. Warunki: Muzeum nieczynne 1 i 6 stycznia. Sprawdź u organizator
+ a: https://muzeum.bielsko.pl/pl/godziny_otwarcia
 URL:https://muzeum.bielsko.pl/pl/godziny_otwarcia
 BEGIN:VALARM
 TRIGGER:-PT3H

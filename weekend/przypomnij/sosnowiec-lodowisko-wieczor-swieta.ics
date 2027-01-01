@@ -9,11 +9,10 @@ DTSTART;TZID=Europe/Warsaw:20270103T160000
 DTEND;TZID=Europe/Warsaw:20270103T200000
 SUMMARY:Lodowisko w Sosnowcu – wieczorem za 10 zł
 LOCATION:Sosnowiec
-DESCRIPTION:10 zł za osobę. Lodowisko przy ul. 11 Listopada\, otwarte t
- akże w drugi dzień świąt. Warunki: Weź własne łyżwy\, wypożycza
- lni nie ma. Czynne\, jeśli pogoda pozwoli. Sprawdź u organizatora: htt
- ps://www.mosir.sosnowiec.pl/gfx/files/15_Lodowisko_przy_ulicy_11_Listopa
- da.pdf
+DESCRIPTION:10 zł za osobę. Lodowisko przy ul. 11 Listopada. Warunki: W
+ eź własne łyżwy\, wypożyczalni nie ma. Czynne\, jeśli pogoda pozwo
+ li. Sprawdź u organizatora: https://www.mosir.sosnowiec.pl/gfx/files/15
+ _Lodowisko_przy_ulicy_11_Listopada.pdf
 URL:https://www.mosir.sosnowiec.pl/gfx/files/15_Lodowisko_przy_ulicy_11_L
  istopada.pdf
 BEGIN:VALARM

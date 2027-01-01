@@ -242,7 +242,7 @@ function karta(k, h) {
  <p class="we-kw"><b>${esc(C.kw)}</b><span>${pod}</span></p>
  <h3 class="we-t">${esc(k.t)}</h3>
  <p class="we-g">${ikona('map-pin', 'tik m')}${esc(k.miasto)}${h.polska ? ', ' + esc(wojNazwa(k.woj)) : ''} · <span class="we-kd">${esc(h.kiedyTxt ? h.kiedyTxt(k) : k.tyg ? kiedyTyg(k, h.dzis) : kiedy(k, sw))}</span></p>
- <p class="we-o">${esc(k.opis)}</p>${k.bg ? (k.rep ? `\n <p class="we-w we-bg">${SEANSE}: <a href="${esc(k.rep)}" target="_blank" rel="noopener nofollow">repertuar kina</a>.</p>` : `\n <p class="we-w we-bg">${BEZ_GODZIN}: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">strona organizatora</a>.</p>`) : ''}${inne.length ? `\n <p class="we-w we-siec">Ta sama promocja także w: ${inne.slice(0, SIEC_MAX).map(([id, m]) => `<a href="#w-${id}" data-pokaz="${id}">${esc(m)}</a>`).join(', ')}${inne.length > SIEC_MAX ? ` i jeszcze ${inne.length - SIEC_MAX} – wybierz województwo` : ''}.</p>` : ''}
+${k.opis ? ` <p class="we-o">${esc(k.opis)}</p>` : ''}${k.bg ? (k.rep ? `\n <p class="we-w we-bg">${SEANSE}: <a href="${esc(k.rep)}" target="_blank" rel="noopener nofollow">repertuar kina</a>.</p>` : `\n <p class="we-w we-bg">${BEZ_GODZIN}: <a href="${esc(k.url)}" target="_blank" rel="noopener nofollow">strona organizatora</a>.</p>`) : ''}${inne.length ? `\n <p class="we-w we-siec">Ta sama promocja także w: ${inne.slice(0, SIEC_MAX).map(([id, m]) => `<a href="#w-${id}" data-pokaz="${id}">${esc(m)}</a>`).join(', ')}${inne.length > SIEC_MAX ? ` i jeszcze ${inne.length - SIEC_MAX} – wybierz województwo` : ''}.</p>` : ''}
  ${k.osz && k.rodzaj !== 'niedroga' ? `<p class="we-w"><b>Taniej o:</b> ${kwota(k.osz)} ${k.za === 'rodzina' ? 'na rodzinę 2+2' : k.za === 'grupa' ? 'na grupę' : k.za === 'brak' ? 'niż zwykle' : 'na osobę'}.</p>` : ''}
  ${h.warHtml ? h.warHtml(k) : k.war ? `<p class="we-w"><b>Warunki:</b> ${linie(k.war, esc)}</p>` : ''}
  ${k.rez ? `<p class="we-w"><b>Rezerwacja:</b> ${esc(k.rez)}</p>` : ''}
@@ -560,7 +560,7 @@ function ics(k, teraz) {
   const kon = d.do || (d.od ? String((+d.od.split(':')[0] + 2) % 24).padStart(2, '0') + ':' + d.od.split(':')[1] : '12:00');
   const e = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
   const zawin = l => { const out = []; let s = l; while (Buffer.byteLength(s, 'utf8') > 73) { let i = 73; while (Buffer.byteLength(s.slice(0, i), 'utf8') > 73) i--; out.push(s.slice(0, i)); s = ' ' + s.slice(i); } out.push(s); return out.join('\r\n'); };
-  const opis = `${k.kw === 0 ? '0 zł' : kwota(k.kw).replace('\u00a0', ' ')} ${k.pod || ''}. ${k.opis}${k.war ? ' Warunki: ' + k.war : ''}${k.bg ? ' ' + BEZ_GODZIN + '.' : ''} Sprawdź u organizatora: ${k.url}`;
+  const opis = `${k.kw === 0 ? '0 zł' : kwota(k.kw).replace('\u00a0', ' ')} ${k.pod || ''}.${k.opis ? ' ' + k.opis : ''}${k.war ? ' Warunki: ' + k.war : ''}${k.bg ? ' ' + BEZ_GODZIN + '.' : ''} Sprawdź u organizatora: ${k.url}`;
   // N371: karta bez godzin = wydarzenie całodniowe w pierwszym dniu weekendu z karty (zwykle sobota), przypomnienie o 8:00 tego dnia
   const nast = iso => { const x = new Date(iso + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10).replace(/-/g, ''); };
   const czas = k.bg ? [`DTSTART;VALUE=DATE:${d.d.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${nast(d.d)}`] : [`DTSTART;TZID=Europe/Warsaw:${dt(d.d, d.od)}`, `DTEND;TZID=Europe/Warsaw:${dt(d.d, kon)}`];
