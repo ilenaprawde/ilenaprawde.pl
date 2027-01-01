@@ -388,7 +388,7 @@ function przegladarka(NAR) {
     var pln = pelny(); if (!pln) U = trzyO(L, PL.w, dz);
     /*-N*/
     var V = U.slice(0, lim); przelicz(m);
-    function koniec(blad) { V = V.filter(function (k) { return k.el; }); OL.classList.remove('we-lad'); var od = {}; V.forEach(function (k, j) { od[k.id] = 1; opisz(k); /*N*/krotki(k); /*-N*/if (OL.children[j] !== k.el) OL.insertBefore(k.el, OL.children[j] || null); k.el.hidden = false; });
+    function koniec(blad) { /*N*/if (ZW) ZW.wyjmij(); /*-N*/V = V.filter(function (k) { return k.el; }); OL.classList.remove('we-lad'); var od = {}; V.forEach(function (k, j) { od[k.id] = 1; opisz(k); /*N*/krotki(k); /*-N*/if (OL.children[j] !== k.el) OL.insertBefore(k.el, OL.children[j] || null); k.el.hidden = false; });
       [].forEach.call(OL.children, function (e) { if (!od[e.dataset.id]) e.hidden = true; }); if (z0) { z0.hidden = m > 0 || !L.length; pusto(m); }
       if (wc) { wc.hidden = !blad && m <= lim; wc.firstChild.textContent = blad ? 'Spróbuj jeszcze raz' : 'Pokaż więcej (' + (m - lim) + ')'; } if (blad && inf) { inf.textContent = 'Nie udało się wczytać ofert. Sprawdź internet.'; inf.hidden = false; } /*N*/if (cz) { cz.dataset.p = pln ? '' : '3'; if (!pln && wc) wc.hidden = !blad; g('ol-wsz').textContent = 'Pokaż wszystkie (' + m + ')'; } zwykle(m, pln); naMape(); /*-N*/if (po) po(); }
     var br = {}; V.forEach(function (k) { if (!k.el) br[k.w] = 1; }); br = Object.keys(br); if (!br.length) return koniec();
@@ -441,7 +441,7 @@ function przegladarka(NAR) {
     g('ol-sz').addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(czS); szuk(1); sz.blur(); }); }
   if (dla) dla.addEventListener('change', function () { kto(dla.value); odN(); adres(); });
   if (msc) msc.addEventListener('change', function () { odN(); adres(); });
-  if (wc) wc.firstChild.addEventListener('click', function () { var p = {}; all('.we-k:not([hidden])').forEach(function (e) { p[e.id] = 1; }); if (inf) inf.hidden = true; if (all('.we-k:not([hidden])').length >= lim) lim += NAR;
+  if (wc) wc.firstChild.addEventListener('click', function () { var p = {}; all('.we-k:not([hidden])').forEach(function (e) { p[e.id] = 1; }); if (inf) inf.hidden = true; if (all('.we-k:not([hidden])').length + all('#we-l .zc-k').length >= lim) lim += NAR;
     pokaz(function () { var n = all('.we-k:not([hidden])').filter(function (e) { return !p[e.id]; })[0]; if (n) { n.tabIndex = -1; n.focus({ preventScroll: true }); } }); });
   if (g('we-wsz')) g('we-wsz').addEventListener('click', function () { dS = {}; rodz(''); kto(''); if (msc) msc.value = ''; if (sz) { sz.value = ''; bezS(); } odN(); adres(); });
   if (OL) OL.addEventListener('click', function (e) { var a = e.target.closest('[data-pokaz]'), c = e.target.closest('.we-ics'), b = e.target.closest('.we-obr,.we-zap');

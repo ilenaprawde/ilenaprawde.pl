@@ -16,7 +16,7 @@ const IX = JSON.parse(fs.readFileSync(path.join(__dirname, 'okazje/szukaj.json')
   await new Promise(r => S.listen(0, r)); const A = `http://localhost:${S.address().port}`, b = await chromium.launch(), p = await b.newPage({ viewport: { width: 375, height: 667 } }), adresy = [];
   p.on('pageerror', e => ok(false, 'błąd skryptu', e.message)); p.on('request', r => adresy.push(r.url()));
   await p.route(u => !u.href.startsWith(A), r => r.abort());
-  const stan = () => p.evaluate(() => ({ id: [...document.querySelectorAll('#we-l>li:not([hidden])')].map(x => x.dataset.id), n: +document.getElementById('we-ile').textContent.split(' ')[0], puste: !document.getElementById('we-0f').hidden, h: decodeURIComponent(location.hash), l: [...document.querySelectorAll('#we-0s a')].map(a => a.getAttribute('href')) }));
+  const stan = () => p.evaluate(() => ({ id: [...document.querySelectorAll('#we-l>li.we-k:not([hidden])')].map(x => x.dataset.id), n: +document.getElementById('we-ile').textContent.split(' ')[0], puste: !document.getElementById('we-0f').hidden, h: decodeURIComponent(location.hash), l: [...document.querySelectorAll('#we-0s a')].map(a => a.getAttribute('href')) }));
   const wpisz = async t => { await p.fill('#we-q', t); await p.press('#we-q', 'Enter'); await p.waitForTimeout(700); return stan(); };
   const w = ['mazowieckie', 'malopolskie', 'slaskie'].find(x => wW(x).some(k => k.k === 'muzeum') && wW(x).some(k => k.k === 'kino')) || 'mazowieckie';
   await p.goto(`${A}/weekend/${w}/`); await p.waitForTimeout(300); const s0 = await stan();
