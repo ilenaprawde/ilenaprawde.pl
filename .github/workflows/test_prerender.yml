@@ -97,6 +97,7 @@ jobs:
       - run: node test_mapa.js
       # N399: „W okolicy” – łączenie kart, dni, liczby = lista = mapa, stare adresy, 320/375 px, klawiatura; próba albo żywa strona zależnie od dane/w_okolicy.json
       - run: node test_zwykle.js   # „zwykłe ceny” w „W okolicy”
+      - run: node test_legenda.js   # klikana legenda i lista z widocznej części mapy
       - run: node test_swieze.js   # minione daty w opisach kart
       - run: node test_okolica.js
       - run: node test_okolica.js --duzo
