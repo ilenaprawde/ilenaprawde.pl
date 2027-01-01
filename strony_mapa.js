@@ -98,14 +98,14 @@ function przegladarka(DN, RO) {
     (function dalej() { if (i >= W.length) return zap ? wybor(zap, 'Nie ma dokładnie takiego adresu. Wybierz:') : powiedz('Nie znamy takiego adresu. Sprawdź pisownię albo wpisz samą miejscowość.'); var a = W[i++];
       pytaj(a).then(function (R) { if (ten !== nrS) return; var o = ocen(a, R); if (o && o.j) return skad(+o.j.y, +o.j.x, opis(o.j)); if (o && !/, /.test(a)) return wybor(o.w, 'Która miejscowość?'); if (o && !zap) zap = o.w; dalej(); }, function () { if (ten === nrS) powiedz('Rejestr adresów nie odpowiada. Wpisz większe miasto albo spróbuj za chwilę.'); }); })(); });
   rys();
-  function blad() { if (!gotowa) g('mapa').innerHTML = '<p class="mp-bl">Mapa się nie wczytała. Miejsca są na liście.</p>'; }
+  function blad() { if (gotowa) return; if (!mapa) g('mapa').innerHTML = '<p class="mp-bl">Mapa się nie wczytała. Odśwież stronę. Miejsca są na liście.</p>'; else if (!g('mp-e')) { var e = el('p', 'mp-bl', 'Mapa wczytuje się bardzo długo. Odśwież stronę albo skorzystaj z listy.'); e.id = 'mp-e'; g('mapa').parentNode.parentNode.insertBefore(e, g('mapa').parentNode); } }
   if (!window.maplibregl) return blad();
   try { mapa = new maplibregl.Map({ container: 'mapa', style: 'https://tiles.openfreemap.org/styles/bright', center: [19.3, 52], zoom: 5, cooperativeGestures: matchMedia('(pointer:coarse)').matches, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, locale: { 'CooperativeGesturesHandler.WindowsHelpText': 'Przytrzymaj Ctrl i przewiń, żeby przybliżyć mapę', 'CooperativeGesturesHandler.MacHelpText': 'Przytrzymaj ⌘ i przewiń, żeby przybliżyć mapę', 'CooperativeGesturesHandler.MobileHelpText': 'Przesuwaj mapę dwoma palcami', 'NavigationControl.ZoomIn': 'Przybliż', 'NavigationControl.ZoomOut': 'Oddal' } }); } catch (e) { return blad(); }
   window.ILE_MAPA = mapa; mapa.touchZoomRotate.disableRotation(); mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right'); ramy(lista());
-  mapa.on('load', function () { gotowa = true; warstwy(mapa, geo(lista()), wybierz);
+  mapa.on('load', function () { gotowa = true; if (g('mp-e')) g('mp-e').parentNode.removeChild(g('mp-e')); warstwy(mapa, geo(lista()), wybierz);
     mapa.addSource('ja', { type: 'geojson', data: punktJa() }); mapa.addLayer({ id: 'ja', type: 'circle', source: 'ja', paint: { 'circle-color': '#1D4ED8', 'circle-radius': 9, 'circle-stroke-color': '#fff', 'circle-stroke-width': 4 } });
     rys(); if (ja) pokaz(); });
-  setTimeout(blad, 15000);
+  var sek = 0; setInterval(function () { if (!gotowa && !document.hidden && ++sek === 15) blad(); }, 1000);
 }
 // mapa od razu na stronie województwa (uwaga właściciela 1.01.2027): te same punkty, filtry strony działają też na mapie (strony_okolica.js → ILE_MAPKA.ustaw), po kliknięciu punktu oferty pod mapą
 function mapka(DN, RO, S, GR, RZ, PK) {
@@ -130,17 +130,22 @@ function mapka(DN, RO, S, GR, RZ, PK) {
   function ramy(L, m) { if (!L.length) return; var b = new maplibregl.LngLatBounds(); L.forEach(function (x) { b.extend([x.p.x, x.p.y]); }); mapa.fitBounds(b, { padding: { top: 34, bottom: 44, left: 40, right: 48 }, maxZoom: 13, duration: m ? 500 : 0 }); if (S && !zf) { zf = mapa.getZoom(); sf = wojZ(mapa.getCenter()); } }
   function rys() { var L = lista(), m = moje(L), k = L.filter(function (x) { return !x.p.ob; }).map(function (x) { return x.i; }).join(); ile.textContent = m.length ? '' : 'Brak takich miejsc na mapie.'; ile.hidden = !!m.length || !gotDane; if (k !== klucz && !L.some(function (x) { return x.i === akt; })) akt = -1; panel(L);
     if (gotowa) { mapa.getSource('m').setData(geo(L)); mapa.setFilter('akt', ['==', ['get', 'i'], akt]); if (k !== klucz && klucz) ramy(m, true); } klucz = k; }
-  function blad() { if (!gotowa) { pole.textContent = ''; pole.appendChild(el('p', '', 'Mapa się nie wczytała. Miejsca są na liście niżej.')); } }
-  function start() { if (!W.maplibregl) return blad(); pole.textContent = '';
+  // wczytywanie: 3 próby biblioteki i punktów, zegar liczy tylko widoczną kartę, po 12 s mapa rusza raz od nowa, dopiero potem komunikat z przyciskiem; spóźniona mapa i tak się pokaże
+  function info(t) { var e = g('mk-e'); if (!t) { if (e) e.parentNode.removeChild(e); return; } if (e) return; e = el('p', 'mk-e', t + ' '); e.id = 'mk-e'; var q = el('button', '', 'Spróbuj jeszcze raz'); q.type = 'button'; q.addEventListener('click', function () { info(''); raz2 = false; ponow(); }); e.appendChild(q); pole.parentNode.insertBefore(e, pole.nextSibling); }
+  function blad() { if (!gotowa) { if (!mapa) pole.textContent = ''; info('Mapa się nie wczytała. Miejsca są na liście niżej.'); } }
+  function ponow() { if (mapa) { try { mapa.remove(); } catch (e) {} } mapa = null; gotowa = false; klucz = ''; zf = 0; sek = 0; pole.textContent = ''; pole.appendChild(el('p', '', 'Wczytuję mapę…')); if (!gotDane) punkty(0); if (!gotLib) lib(0); ruszaj(); }
+  function start() { pole.textContent = ''; var ta;
     try { mapa = new maplibregl.Map({ container: 'mk', style: 'https://tiles.openfreemap.org/styles/bright', center: [19.3, 52], zoom: 6, cooperativeGestures: matchMedia('(pointer:coarse)').matches, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, locale: { 'CooperativeGesturesHandler.MobileHelpText': 'Przesuwaj mapę dwoma palcami', 'NavigationControl.ZoomIn': 'Przybliż', 'NavigationControl.ZoomOut': 'Oddal' } }); } catch (e) { return blad(); }
     M.mapa = mapa; mapa.touchZoomRotate.disableRotation(); mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     var H = /[#&]mapa=([\d.]{2,8}),([\d.]{2,8}),([\d.]{1,5})(&|$)/.exec(location.hash), q = /^#(?:.*&)?woj=([a-z-]+)/.exec(location.hash); if (!S && q && GR[q[1]]) cur = q[1]; ramy(moje(lista())); if (H && +H[1] > 48 && +H[1] < 56 && +H[2] > 13 && +H[2] < 25 && +H[3] < 19) mapa.jumpTo({ center: [+H[2], +H[1]], zoom: +H[3] });
     mapa.on('movestart', function (e) { if (e.originalEvent || e.reczne) dociagnij(); }); mapa.on('moveend', function (e) { if (!e.originalEvent && !e.reczne) return; clearTimeout(czw); czw = setTimeout(spr, 400); });
-    mapa.on('load', function () { gotowa = true; warstwy(mapa, geo(lista()), function (i) { akt = i; rys(); if (i >= 0) { mapa.easeTo({ center: [DN[i].x, DN[i].y] }, { reczne: 1 }); pan.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }); rys(); if (czeka) M.pokaz(czeka); var a = pole.querySelector('.maplibregl-compact-show'); if (a && pole.clientWidth < 500) setTimeout(function () { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); }, 4000); });
-    setTimeout(blad, 15000); }
-  function ruszaj() { rys(); if (W.maplibregl) start(); }
-  if (typeof DN === 'string') { var adr = DN; DN = []; fetch(adr).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (x) { DN = x; gotDane = true; guziki(); if (gotLib) ruszaj(); else rys(); }).catch(blad); } else { gotDane = true; rys(); guziki(); }
-  var c = document.createElement('link'), j = document.createElement('script'); c.rel = 'stylesheet'; c.href = '/lib/maplibre/maplibre-gl.css'; document.head.appendChild(c); j.src = '/lib/maplibre/maplibre-gl.js'; j.onload = function () { gotLib = true; if (gotDane) ruszaj(); }; j.onerror = blad; document.head.appendChild(j);
+    ta = mapa; mapa.on('load', function () { if (ta !== mapa) return; gotowa = true; info(''); warstwy(mapa, geo(lista()), function (i) { akt = i; rys(); if (i >= 0) { mapa.easeTo({ center: [DN[i].x, DN[i].y] }, { reczne: 1 }); pan.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }); rys(); if (czeka) M.pokaz(czeka); var a = pole.querySelector('.maplibregl-compact-show'); if (a && pole.clientWidth < 500) setTimeout(function () { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); }, 4000); }); }
+  function ruszaj() { if (gotDane && gotLib && !mapa) start(); }
+  function punkty(n) { fetch(adr + (n ? '&p=' + n : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (x) { if (gotDane) return; DN = x; gotDane = true; rys(); guziki(); ruszaj(); }, function () { if (n < 2) setTimeout(punkty, 1500, n + 1); else blad(); }); }
+  function lib(n) { if (W.maplibregl) { gotLib = true; return ruszaj(); } var j = document.createElement('script'); j.src = '/lib/maplibre/maplibre-gl.js' + (n ? '?p=' + n : ''); j.onload = function () { gotLib = true; ruszaj(); }; j.onerror = function () { if (n < 2) setTimeout(lib, 1500, n + 1); else blad(); }; document.head.appendChild(j); }
+  var adr = '', sek = 0, raz2 = false, c = document.createElement('link'); c.rel = 'stylesheet'; c.href = '/lib/maplibre/maplibre-gl.css'; document.head.appendChild(c);
+  if (typeof DN === 'string') { adr = DN; DN = []; punkty(0); } else { gotDane = true; rys(); guziki(); }
+  lib(0); setInterval(function () { if (gotowa || document.hidden) return; if (++sek === 12) { if (raz2) blad(); else { raz2 = true; ponow(); } } }, 1000);
 }
 const mapkaHtml = (s, baza, ikona) => `<div class="mk-o"><div id="mk" role="region" aria-label="Mapa miejsc"><p>Wczytuję mapę…</p></div><p class="mk-i" id="mk-i" role="status" hidden></p><div class="mk-p" id="mk-p" hidden></div></div><a class="ol-pl ol-map" href="${baza}/weekend/mapa/${s ? '#' + s : ''}">${ikona('map-pin', 'tik m')}Duża mapa i „Najbliżej mnie”</a>`;
 // Cała Polska (s = ''): punkty z pliku /weekend/mapa/punkty.json (zapisuje zbuduj.js), żeby strona była lekka
