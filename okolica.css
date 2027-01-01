@@ -27,5 +27,13 @@
 .ol-sz input{box-sizing:border-box;width:100%;max-width:520px;height:48px;padding:0 14px;font:inherit;font-size:17px;border:2px solid #111;border-radius:12px;background:#fff;color:#111}
 .ol-sz .pyt{margin:6px 0 0}#we-0s a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 
-.ol-map{gap:7px;border:2px solid #1C1B19;border-radius:10px;padding:0 14px;background:#fff;color:#1C1B19;text-decoration:none}.ol-map:hover{background:#FFF4B8}
-@media(min-width:900px){.fk .ol-map{margin-top:12px}}
+/* 1.01.2027: mapa miejsc od razu na stronie województwa (strony_mapa.js → mapka) */
+.mk-o{flex:1 1 100%;min-width:0;margin:6px 0 4px}
+#mk{height:280px;border:1px solid #D9D5CC;border-radius:14px;overflow:hidden;background:#F2F3F0;font:inherit}#mk>p{margin:0;padding:16px;font-size:16px;color:var(--mut)}
+#mk .maplibregl-ctrl-attrib{font-size:11px}#mk .maplibregl-ctrl-group button{width:44px;height:44px}
+.mk-i{margin:6px 0 0;font-size:16px;font-weight:600}.mk-p{margin:8px 0 0;border:2px solid var(--akc);border-radius:12px;background:#fff;padding:0 12px 4px}.mk-p[hidden],.mk-i[hidden]{display:none}
+.mk-h{display:flex;align-items:center;gap:8px;min-height:48px}.mk-h b{flex:1;font-size:16px;line-height:1.3}.mk-h button{width:44px;height:44px;margin:0 -10px 0 0;padding:0;border:0;background:none;font-family:inherit;font-size:26px;line-height:1;color:var(--tekst);cursor:pointer}
+.mk-p ul{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}.mk-p li a{display:block;min-height:44px;padding:9px 0;border-top:1px solid #EFECE5;color:var(--tekst);text-decoration:none;font-size:16px;line-height:1.35}.mk-p li a:hover span{text-decoration:underline}
+.mk-p li b{margin-right:8px}.mk-p li i{display:inline-block;padding:1px 7px;border-radius:6px;background:#ECE8E0;font-size:13px;font-style:normal;font-weight:700}.mk-p li i.d{background:#D9F2E0;color:#145A2B}.mk-p li i.t{background:#FFE9C7;color:#6B4200}.mk-p li i.n{background:#DDE6FB;color:#1E3A7B}.mk-p li span{display:block}.mk-p li small{display:block;font-size:14px;color:var(--mut)}
+.ol-w>a.ol-pl.ol-map{gap:6px;font-size:16px;color:var(--akc)}
+@media(min-width:900px){#mk{height:520px}}

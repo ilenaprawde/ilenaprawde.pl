@@ -1,4 +1,4 @@
-// Mapa miejsc „W okolicy”: /weekend/mapa/ (na żywo od 1.01.2027, zgoda właściciela); wejście „Pokaż na mapie” ze stron województw (#<woj>), mapa wczytuje się dopiero na tej stronie.
+// Mapa miejsc „W okolicy”: /weekend/mapa/ (na żywo od 1.01.2027, zgoda właściciela); na stronach województw ta sama mapa od razu (mapka), filtry strony działają też na niej.
 //   Karty te same co na stronie województwa (oferty + zwykłe ceny); punkt tylko z dane/mapa_miejsca.json (adres od organizatora, współrzędne GUGiK) – nigdy zgadywany.
 //   Mapa: MapLibre (lib/maplibre, u nas), tło OpenFreeMap / OpenStreetMap. „Najbliżej mnie” liczy odległość w telefonie, położenia nigdzie nie wysyłamy.
 //   Wpisany adres: po „Szukaj” pyta państwowy rejestr adresów (GUGiK, services.gugik.gov.pl); miejscowości z naszej listy – bez pytania. Nic nie zapisujemy, adres nie trafia do paska adresu ani liczników.
@@ -12,8 +12,8 @@ const RN = { darmo: 'Za darmo', taniej: 'Promocja', niedroga: 'Niedrogo' };
 function daneW(s, D) {
   const L = SW.bazowa(D.karty.filter(k => k.woj === s)), ob = SO.obrazek(L, D.dzis), P = {}, bez = [];
   const skr = n => n.replace(/^Agencja Rozwoju Miasta Siedlce – /, '').replace(/ \((Aktywna Warszawa|ICDS)\)$/, '');
-  const of = L.map(k => { const C = SW.cenaK(k); return { k, o: { c: C.kw, w: k.rodzaj === 'darmo' ? 0 : k.za === 'brak' || k.kw == null ? null : k.kw, r: k.rodzaj[0], n: RN[k.rodzaj], t: k.t, kd: ob[k.id].gdzie.split(' · ').slice(1).join(' · '), m2: skr(k.org || k.t), g: ZW.grupa(k), u: `/weekend/${s}/#w-${k.id}` } }; })
-    .concat(ZW.karty(s, D.dzis).map(k => ({ k, o: { c: SW.kwota(k.kw), w: k.kw, r: 'z', n: 'Zwykła cena', t: k.t, kd: 'Godziny sprawdź przed wyjściem', m2: k.t, g: ZW.grupa(k), u: k.url } })));
+  const of = L.map(k => { const C = SW.cenaK(k); return { k, o: { c: C.kw, w: k.rodzaj === 'darmo' ? 0 : k.za === 'brak' || k.kw == null ? null : k.kw, r: k.rodzaj[0], n: RN[k.rodzaj], t: k.t, kd: ob[k.id].gdzie.split(' · ').slice(1).join(' · '), m2: skr(k.org || k.t), g: ZW.grupa(k), u: `/weekend/${s}/#w-${k.id}`, i: k.id } }; })
+    .concat(ZW.karty(s, D.dzis).map(k => ({ k, o: { c: SW.kwota(k.kw), w: k.kw, r: 'z', n: 'Zwykła cena', t: k.t, kd: 'Godziny sprawdź przed wyjściem', m2: k.t, g: ZW.grupa(k), u: k.url, i: k.id } })));
   of.forEach(({ k, o }) => { const p = punktyK(k); if (!p.length) return bez.push(Object.assign({ m: k.miasto }, o)); p.forEach(a => (P[a] = P[a] || { a: M.punkty[a].a, y: M.punkty[a].y, x: M.punkty[a].x, o: [] }, P[a].o.push(o))); });
   return { pk: Object.values(P).map(x => ({ a: x.a, y: x.y, x: x.x, o: x.o })), bez, ile: of.length };
 }
@@ -21,6 +21,19 @@ function dane(D) {
   const pk = [], bez = [], R = new Map(); let ile = 0;
   SW.WOJ.forEach(([, s]) => { const X = daneW(s, D); ile += X.ile; X.pk.forEach(p => { const k = p.y + '|' + p.x; if (R.has(k)) R.get(k).o.push(...p.o); else { p.v = s; R.set(k, p); pk.push(p); } }); X.bez.forEach(o => bez.push(Object.assign(o, { v: s }))); });
   return { pk, bez, ile };
+}
+// punkty, grupy i ceny – wspólne dla dużej mapy i mapy na stronie województwa
+function warstwy(mapa, dane, wybierz) {
+  mapa.getStyle().layers.forEach(function (l) { var t = l.layout && l.layout['text-field']; if (t && /name/.test(JSON.stringify(t))) mapa.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:pl'], ['get', 'name']]); }); var F = ['Noto Sans Bold'];
+  mapa.addSource('m', { type: 'geojson', data: dane, cluster: true, clusterRadius: 42, clusterMaxZoom: 13 });
+  mapa.addLayer({ id: 'gr', type: 'circle', source: 'm', filter: ['has', 'point_count'], paint: { 'circle-color': '#1C1B19', 'circle-radius': ['step', ['get', 'point_count'], 17, 10, 21, 30, 26], 'circle-stroke-color': '#FFD93B', 'circle-stroke-width': 3 } });
+  mapa.addLayer({ id: 'grn', type: 'symbol', source: 'm', filter: ['has', 'point_count'], layout: { 'text-field': ['to-string', ['get', 'point_count']], 'text-font': F, 'text-size': 15, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
+  mapa.addLayer({ id: 'akt', type: 'circle', source: 'm', filter: ['==', ['get', 'i'], -1], paint: { 'circle-color': '#FFD93B', 'circle-radius': 18, 'circle-stroke-color': '#1C1B19', 'circle-stroke-width': 2 } });
+  mapa.addLayer({ id: 'pk', type: 'circle', source: 'm', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['get', 'k'], 'circle-radius': 10, 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
+  mapa.addLayer({ id: 'pkn', type: 'symbol', source: 'm', filter: ['!', ['has', 'point_count']], layout: { 'text-field': ['get', 'e'], 'text-font': F, 'text-size': 14, 'text-anchor': 'top', 'text-offset': [0, 0.95], 'text-optional': true }, paint: { 'text-color': '#1C1B19', 'text-halo-color': '#fff', 'text-halo-width': 2.5 } });
+  mapa.on('click', 'gr', function (e) { var f = e.features[0]; mapa.getSource('m').getClusterExpansionZoom(f.properties.cluster_id).then(function (z) { mapa.easeTo({ center: f.geometry.coordinates, zoom: z + 0.4 }); }); });
+  ['pk', 'pkn'].forEach(function (w) { mapa.on('click', w, function (e) { wybierz(e.features[0].properties.i); }); });
+  ['gr', 'pk', 'pkn'].forEach(function (w) { mapa.on('mouseenter', w, function () { mapa.getCanvas().style.cursor = 'pointer'; }); mapa.on('mouseleave', w, function () { mapa.getCanvas().style.cursor = ''; }); });
 }
 function przegladarka(DN, RO) {
   var g = function (i) { return document.getElementById(i); }, woj = '', rodz = '', cena = '', ja = null, akt = -1, lim = 20, mapa = null, gotowa = false;
@@ -85,20 +98,35 @@ function przegladarka(DN, RO) {
   if (!window.maplibregl) return blad();
   try { mapa = new maplibregl.Map({ container: 'mapa', style: 'https://tiles.openfreemap.org/styles/bright', center: [19.3, 52], zoom: 5, cooperativeGestures: matchMedia('(pointer:coarse)').matches, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, locale: { 'CooperativeGesturesHandler.WindowsHelpText': 'Przytrzymaj Ctrl i przewiń, żeby przybliżyć mapę', 'CooperativeGesturesHandler.MacHelpText': 'Przytrzymaj ⌘ i przewiń, żeby przybliżyć mapę', 'CooperativeGesturesHandler.MobileHelpText': 'Przesuwaj mapę dwoma palcami', 'NavigationControl.ZoomIn': 'Przybliż', 'NavigationControl.ZoomOut': 'Oddal' } }); } catch (e) { return blad(); }
   window.ILE_MAPA = mapa; mapa.touchZoomRotate.disableRotation(); mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right'); ramy(lista());
-  mapa.on('load', function () { gotowa = true; mapa.getStyle().layers.forEach(function (l) { var t = l.layout && l.layout['text-field']; if (t && /name/.test(JSON.stringify(t))) mapa.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:pl'], ['get', 'name']]); }); var F = ['Noto Sans Bold'];
-    mapa.addSource('m', { type: 'geojson', data: geo(lista()), cluster: true, clusterRadius: 42, clusterMaxZoom: 13 });
-    mapa.addLayer({ id: 'gr', type: 'circle', source: 'm', filter: ['has', 'point_count'], paint: { 'circle-color': '#1C1B19', 'circle-radius': ['step', ['get', 'point_count'], 17, 10, 21, 30, 26], 'circle-stroke-color': '#FFD93B', 'circle-stroke-width': 3 } });
-    mapa.addLayer({ id: 'grn', type: 'symbol', source: 'm', filter: ['has', 'point_count'], layout: { 'text-field': ['to-string', ['get', 'point_count']], 'text-font': F, 'text-size': 15, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
+  mapa.on('load', function () { gotowa = true; warstwy(mapa, geo(lista()), wybierz);
     mapa.addSource('ja', { type: 'geojson', data: punktJa() }); mapa.addLayer({ id: 'ja', type: 'circle', source: 'ja', paint: { 'circle-color': '#1D4ED8', 'circle-radius': 9, 'circle-stroke-color': '#fff', 'circle-stroke-width': 4 } });
-    mapa.addLayer({ id: 'akt', type: 'circle', source: 'm', filter: ['==', ['get', 'i'], -1], paint: { 'circle-color': '#FFD93B', 'circle-radius': 18, 'circle-stroke-color': '#1C1B19', 'circle-stroke-width': 2 } });
-    mapa.addLayer({ id: 'pk', type: 'circle', source: 'm', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['get', 'k'], 'circle-radius': 10, 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
-    mapa.addLayer({ id: 'pkn', type: 'symbol', source: 'm', filter: ['!', ['has', 'point_count']], layout: { 'text-field': ['get', 'e'], 'text-font': F, 'text-size': 14, 'text-anchor': 'top', 'text-offset': [0, 0.95], 'text-optional': true }, paint: { 'text-color': '#1C1B19', 'text-halo-color': '#fff', 'text-halo-width': 2.5 } });
-    mapa.on('click', 'gr', function (e) { var f = e.features[0]; mapa.getSource('m').getClusterExpansionZoom(f.properties.cluster_id).then(function (z) { mapa.easeTo({ center: f.geometry.coordinates, zoom: z + 0.4 }); }); });
-    ['pk', 'pkn'].forEach(function (w) { mapa.on('click', w, function (e) { wybierz(e.features[0].properties.i); }); });
-    ['gr', 'pk', 'pkn'].forEach(function (w) { mapa.on('mouseenter', w, function () { mapa.getCanvas().style.cursor = 'pointer'; }); mapa.on('mouseleave', w, function () { mapa.getCanvas().style.cursor = ''; }); });
     rys(); if (ja) pokaz(); });
   setTimeout(blad, 15000);
 }
+// mapa od razu na stronie województwa (uwaga właściciela 1.01.2027): te same punkty, filtry strony działają też na mapie (strony_okolica.js → ILE_MAPKA.ustaw), po kliknięciu punktu oferty pod mapą
+function mapka(DN, RO) {
+  var g = function (i) { return document.getElementById(i); }, pole = g('mk'), pan = g('mk-p'), ile = g('mk-i'), W = window, M = W.ILE_MAPKA = { ustaw: function (x) { ids = x; rys(); } }, ids = W.ILE_MAPKA_ID || null, mapa = null, gotowa = false, akt = -1, klucz = '';
+  function el(t, k, x) { var e = document.createElement(t); if (k) e.className = k; if (x != null) e.textContent = x; return e; }
+  function lista() { var L = []; DN.forEach(function (p, i) { var o = p.o.filter(function (x) { return !ids || ids[x.i]; }); if (o.length) L.push({ i: i, p: p, o: o }); }); return L; }
+  function gl(o) { var c = {}, n = '', k; o.forEach(function (x) { c[x.g] = (c[x.g] || 0) + 1; }); for (k in c) if (!n || c[k] > c[n]) n = k; return n; }
+  function etyk(o) { var m = null, r = {}; o.forEach(function (x) { if (x.w != null && (m == null || x.w < m)) m = x.w; r[x.w] = 1; }); if (m == null) return ''; var z = (m % 1 ? m.toFixed(2).replace('.', ',') : m) + ' zł'; return Object.keys(r).length > 1 ? 'od ' + z : z; }
+  function geo(L) { return { type: 'FeatureCollection', features: L.map(function (x) { return { type: 'Feature', properties: { i: x.i, k: RO[gl(x.o)][1], e: etyk(x.o) }, geometry: { type: 'Point', coordinates: [x.p.x, x.p.y] } }; }) }; }
+  function panel(L) { var x = L.filter(function (z) { return z.i === akt; })[0]; pan.textContent = ''; pan.hidden = !x; if (!x) return; var h = el('div', 'mk-h'), b = el('button', '', '×'), u = el('ul'); h.appendChild(el('b', '', x.p.a)); b.type = 'button'; b.setAttribute('aria-label', 'Zamknij'); b.addEventListener('click', function () { akt = -1; rys(); }); h.appendChild(b); pan.appendChild(h);
+    x.o.forEach(function (o) { var l = el('li'), a = el('a'); a.href = /^http/.test(o.u) ? o.u : o.u.slice(o.u.indexOf('#')); if (/^http/.test(o.u)) { a.target = '_blank'; a.rel = 'noopener nofollow'; } a.appendChild(el('b', '', o.c)); a.appendChild(el('i', o.r, o.n)); a.appendChild(el('span', '', o.t)); a.appendChild(el('small', '', o.kd)); l.appendChild(a); u.appendChild(l); }); pan.appendChild(u); }
+  function ramy(L, m) { if (!L.length) return; var b = new maplibregl.LngLatBounds(); L.forEach(function (x) { b.extend([x.p.x, x.p.y]); }); mapa.fitBounds(b, { padding: { top: 34, bottom: 44, left: 40, right: 48 }, maxZoom: 13, duration: m ? 500 : 0 }); }
+  function rys() { var L = lista(), k = L.map(function (x) { return x.i; }).join(); ile.textContent = L.length ? '' : 'Brak takich miejsc na mapie.'; ile.hidden = !!L.length; if (k !== klucz && !L.some(function (x) { return x.i === akt; })) akt = -1; panel(L);
+    if (gotowa) { mapa.getSource('m').setData(geo(L)); mapa.setFilter('akt', ['==', ['get', 'i'], akt]); if (k !== klucz) ramy(L, true); } klucz = k; }
+  function blad() { if (!gotowa) { pole.textContent = ''; pole.appendChild(el('p', '', 'Mapa się nie wczytała. Miejsca są na liście niżej.')); } }
+  function start() { if (!W.maplibregl) return blad(); pole.textContent = '';
+    try { mapa = new maplibregl.Map({ container: 'mk', style: 'https://tiles.openfreemap.org/styles/bright', center: [19.3, 52], zoom: 6, cooperativeGestures: matchMedia('(pointer:coarse)').matches, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, scrollZoom: !matchMedia('(pointer:fine)').matches, locale: { 'CooperativeGesturesHandler.MobileHelpText': 'Przesuwaj mapę dwoma palcami', 'NavigationControl.ZoomIn': 'Przybliż', 'NavigationControl.ZoomOut': 'Oddal' } }); } catch (e) { return blad(); }
+    M.mapa = mapa; mapa.touchZoomRotate.disableRotation(); mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right'); ramy(lista());
+    mapa.on('load', function () { gotowa = true; warstwy(mapa, geo(lista()), function (i) { akt = i; rys(); if (i >= 0) { mapa.easeTo({ center: [DN[i].x, DN[i].y] }); pan.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }); rys(); var a = pole.querySelector('.maplibregl-compact-show'); if (a && pole.clientWidth < 500) setTimeout(function () { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); }, 4000); });
+    setTimeout(blad, 15000); }
+  rys();
+  var c = document.createElement('link'), j = document.createElement('script'); c.rel = 'stylesheet'; c.href = '/lib/maplibre/maplibre-gl.css'; document.head.appendChild(c); j.src = '/lib/maplibre/maplibre-gl.js'; j.onload = start; j.onerror = blad; document.head.appendChild(j);
+}
+const mapkaHtml = (s, baza, ikona) => `<div class="mk-o"><div id="mk" role="region" aria-label="Mapa miejsc"><p>Wczytuję mapę…</p></div><p class="mk-i" id="mk-i" role="status" hidden></p><div class="mk-p" id="mk-p" hidden></div></div><a class="ol-pl ol-map" href="${baza}/weekend/mapa/#${s}">${ikona('map-pin', 'tik m')}Duża mapa i „Najbliżej mnie”</a>`;
+const mapkaJs = (s, D) => { const X = daneW(s, D), g = new Set([].concat(...X.pk.map(p => p.o.map(o => o.g)))); return `<script>(function(){${SO.zwarty(warstwy.toString())};(${SO.zwarty(mapka.toString())})(${SW.wSkrypt(X.pk)},${SW.wSkrypt(Object.fromEntries(Object.entries(RODZ).filter(([k]) => g.has(k))))})})()</script>`; };
 // treść żywej strony /weekend/mapa/ (nagłówek, menu i stopkę dokłada zbuduj.js)
 function strona(D, h) {
   const X = dane(D), c = {}; X.pk.forEach(p => [...new Set(p.o.map(o => o.g))].forEach(g => { c[g] = (c[g] || 0) + 1; }));
@@ -110,7 +138,7 @@ function strona(D, h) {
 <div class="mp-dwa"><div id="mapa" role="region" aria-label="Mapa miejsc"></div><div class="mp-lw" id="mp-lw"><p class="mp-ile" id="mp-ile" role="status"></p><ul class="mp-li" id="mp-li"></ul><button type="button" class="mp-wi" id="mp-wi" hidden></button>
 <details class="zgl" id="mp-bez" hidden><summary id="mp-bn"></summary><p class="mp-uw">Nie znamy jeszcze dokładnego adresu, więc nie zgadujemy.</p><ul class="mp-of" id="mp-bl"></ul></details></div></div>
 <p class="mp-uw">Adresy ze stron organizatorów, położenie z państwowego rejestru adresów (GUGiK), przy kilku krótkich ulicach z dokładnością do ulicy. Odległość w linii prostej. Położenie z telefonu zostaje w telefonie, a adresu szukamy w rejestrze GUGiK dopiero po „Szukaj”. Tło mapy: OpenFreeMap, © OpenStreetMap.</p></section>`;
-  return { html: gl, js: `<script src="/lib/maplibre/maplibre-gl.js"></script>\n<script>(${SO.zwarty(przegladarka.toString())})(${SW.wSkrypt(X)},${SW.wSkrypt(RODZ)})</script>`, ile: X };
+  return { html: gl, js: `<script src="/lib/maplibre/maplibre-gl.js"></script>\n<script>${SO.zwarty(warstwy.toString())}\n(${SO.zwarty(przegladarka.toString())})(${SW.wSkrypt(X)},${SW.wSkrypt(RODZ)})</script>`, ile: X };
 }
 const H1 = 'Co robić w okolicy? Mapa miejsc', SEO = { t: 'Co robić w okolicy? Mapa miejsc i cen | Ile Naprawdę' };
-module.exports = { dane, daneW, strona, SEO, punktyK, M };
+module.exports = { mapkaHtml, mapkaJs, dane, daneW, strona, SEO, punktyK, M };

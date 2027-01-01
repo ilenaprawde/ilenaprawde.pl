@@ -133,7 +133,7 @@ global.window = global.window || {}; require('./dane.js'); const ILE = Object.as
     let s = await idz('/weekend/podlaskie/');
     ok(s.dni === '' && s.naz[0] === 'Wszystkie dni' && s.id.length === 6 && s.ile === '6 ofert na najbliższe dni.' && s.m.includes('Łomża') && !s.m.includes('Suwałki'), 'na wejściu wszystkie dni, sieć raz, karta połączona', s); zgodne(s, 'podlaskie');
     ok(s.woj.podlaskie === 6 && s.woj.polska === 6 + 1 + 14 && s.woj.lubuskie === 0, 'liczby województw', s.woj);
-    ok(s.sw <= 375 && s.y < 560, 'filtry niskie, bez przewijania w bok', [s.sw, s.y]); ok(s.id.filter(i => /^zoo/.test(i)).join() === 'zoo-bialystok', 'zoo tylko raz');
+    ok(s.sw <= 375 && s.y < 560 + 320, 'filtry zaraz pod mapą (280 px), bez przewijania w bok', [s.sw, s.y]); ok(s.id.filter(i => /^zoo/.test(i)).join() === 'zoo-bialystok', 'zoo tylko raz');
     ok(/także/.test(s.kd[s.id.indexOf('zoo-bialystok')]), 'karta połączona pokazuje i weekend, i tydzień', s.kd);
     const dat = await p.evaluate(() => [...document.querySelectorAll('.we-k')].filter(e => !e.hidden).map(e => e.dataset.dni.split(' ')[0])); ok(dat.join() === dat.slice().sort().join(), 'kolejność: najbliższa data najpierw', dat);
     for (const d of wk) if (await p.$(`#we-dni [data-d="${d}"]`)) await p.click(`#we-dni [data-d="${d}"]`); s = await st(); ok(s.hash === '#dni=weekend' && s.dni.split(',').length === wk.filter(d => dni.indexOf(d) > 1).length + wk.filter(d => dni.indexOf(d) < 2).length && s.id.length === 4 + (T[1].dni.some(d => wk.includes(d.d)) ? 0 : 0), 'Weekend zaznacza oba dni i filtruje', s); zgodne(s, 'weekend');

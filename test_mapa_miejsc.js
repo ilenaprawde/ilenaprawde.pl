@@ -11,6 +11,6 @@ Object.entries(MP.M.grupy).forEach(([k, v]) => v.forEach(x => [].concat(x[1]).fo
 ok(!/noindex/.test(h) && /rel="canonical" href="https:\/\/ilenaprawde\.pl\/weekend\/mapa\/"/.test(h), 'żywa strona: własny adres, w wyszukiwarce');
 if (X.bez.length > 20) console.log('uwaga: bez punktu na mapie ' + X.bez.length + ' ofert – dopisz adresy w dane/mapa_miejsca.json');
 ok(!h.includes('Próba –') && fs.readFileSync('prywatnosc/index.html', 'utf8').includes('services.gugik.gov.pl'), 'polityka prywatności opisuje mapę i rejestr adresów');
-require('./strony_weekend.js').WOJ.forEach(([, s]) => { const w = fs.readFileSync(`weekend/${s}/index.html`, 'utf8'); ok(w.includes(`/weekend/mapa/#${s}"`) && !/maplibre|openfreemap/i.test(w), s + ': przycisk „Pokaż na mapie”, biblioteka mapy tylko na stronie mapy'); });
+require('./strony_weekend.js').WOJ.forEach(([, s]) => { const w = fs.readFileSync(`weekend/${s}/index.html`, 'utf8'); const q = w.slice(w.lastIndexOf('function mapka')); ok(w.includes(`/weekend/mapa/#${s}"`) && (w.match(/id="mk"/g) || []).length === 1 && q.includes('"o":[') && !/<script src="\/lib\/maplibre/.test(w), s + ': mapa z punktami od razu na stronie, biblioteka po treści'); });
 ok(h.includes('OpenStreetMap') && h.includes('/lib/maplibre/maplibre-gl.js') && !/localStorage/.test(h.slice(h.indexOf('maplibre-gl.js')).split('Cloudflare')[0]), 'źródło mapy podane, biblioteka u nas, bez zapisu');
 console.log(`test_mapa_miejsc: ${n} sprawdzeń, błędów ${zle}`); process.exit(zle ? 1 : 0);

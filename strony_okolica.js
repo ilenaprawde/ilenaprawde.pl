@@ -239,18 +239,19 @@ const znakProby = h => h.proba ? '<p class="uk-znak ol-znak">Próba: nowa zakła
 const pytanie = (s, tydz) => { const w = s ? ' w ' + wMiejscowniku(wojNazwa(s)) : ''; return tydz ? `Co taniej w tygodniu${w}?` : `Co robić${w} w weekend i w tygodniu?`; };
 // N413: strona województwa w nowym układzie – filtry jak dotąd, niskie karty, zasady i lista miast zwinięte; linki do innych województw są na mapie („Zmień województwo”)
 const zasady = t => `<details class="zgl we-mst"><summary>Jak wybieramy oferty?</summary><p class="pyt">${t}</p></details>`;
+const MM = () => require('./strony_mapa.js');   // dopiero przy użyciu (strony_mapa.js korzysta z tego pliku)
 function stronaWojN(s, D, h0) {
   const L = D.karty.filter(k => k.woj === s), h = haczyki(h0, SW.bazowa(L), D.dzis), { esc, ikona } = h, wm = esc(wMiejscowniku(wojNazwa(s))), ST = stale(s, D);
   const st1 = x => `<li><b>${x.kw === 0 ? '0\u00a0zł' : kwota(x.kw)}</b> ${esc(x.pod || '')} – <a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.t)}</a> (${esc(x.miasto)}; cennik sprawdzony ${dataKr(x.zrd)})</li>`;
   return `<section class="card rk-glowa">${h.okruszki}
 <h1>${esc(pytanie(s, h.tydz))}</h1>
-<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}<a class="ol-pl" id="ol-pl" href="${h.baza}${h.sc}#polska">Cała Polska</a>${h.proba ? '' : `<a class="ol-pl ol-map" href="${h.baza}/weekend/mapa/#${s}">${ikona('map-pin', 'tik m')}Pokaż na mapie</a>`}</div>${szukajHtml(L, h)}${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) + swietaHtml(D, h) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
+<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}<a class="ol-pl" id="ol-pl" href="${h.baza}${h.sc}#polska">Cała Polska</a>${h.proba ? '' : MM().mapkaHtml(s, h.baza, ikona)}</div>${szukajHtml(L, h)}${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) + swietaHtml(D, h) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
 ${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista"><ol class="we-l zw-l" id="we-l">\n${uloz(SW.bazowa(L), k => k.miasto, 2, D.dzis).map(k => kartaN(k, h)).join('\n')}\n</ol>${L.length > ILE_NARAZ ? WIEC : ''}</div>
 ${SW.PUSTO}
 ${MINELY}` : ''}
 ${ST.length ? `<section class="card" aria-labelledby="hst"><h2 id="hst">Stałe niedrogie miejsca w ${wm}</h2><p class="pyt">Dzień i godziny sprawdź u organizatora.</p><ul class="we-st">${ST.slice(0, 3).map(st1).join('')}</ul>${ST.length > 3 ? `<details class="zgl we-mst"><summary>Pokaż wszystkie (${ST.length})</summary><ul class="we-st">${ST.slice(3).map(st1).join('')}</ul></details>` : ''}</section>` : ''}
 ${formularz(s, h)}
-<section class="card">${SW.linijkaFerii(s, D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}${zasady(esc(NOTA))}${SW.miastaZwin(s, esc)}${h.proba ? '' : require('./strony_ramka.js').wklejWoj(s, h.baza)}</section>`;
+<section class="card">${SW.linijkaFerii(s, D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}${zasady(esc(NOTA))}${SW.miastaZwin(s, esc)}${h.proba ? '' : require('./strony_ramka.js').wklejWoj(s, h.baza)}</section>${h.proba ? '' : '\n' + MM().mapkaJs(s, D)}`;
 }
 // h: { esc, ikona, udostepnij, baza, zglUrl, okruszki, sc (adres listy: /weekend/ albo próba), ics(k) → adres pliku, proba, tydz (strona /w-tygodniu/) }
 function stronaWoj(s, D, h0) {
@@ -364,6 +365,7 @@ function przegladarka(NAR) {
   /*N*/
   function zwykle(m, pln) { if (ZW) ZW.odswiez({ v: fv, kto: fd, q: fs ? fq : '', dni: wyb().length, M: opc() ? opc().dataset.m.split('|') : null, m: m, lim: lim, ws: licz(function (k) { return wM(k, opc()) && maD(k) && maO(k, fd); }), all: licz(function (k) { return wMi(k, opc()); }), pln: pln, sa: L.length, PL: !!PL }); }
   /*-N*/
+  /*N*/function naMape() { if (PL || !g('mk')) return; var x = {}, o = opc(); L.forEach(function (k) { if (wM(k, o) && maD(k) && maO(k, fd) && maK(k, fv)) x[k.id] = 1; }); if (ZW) ZW.na(x); window.ILE_MAPKA_ID = x; if (window.ILE_MAPKA) window.ILE_MAPKA.ustaw(x); }/*-N*/
   // --- treść karty: najbliższy dzień z wybranych (tekst, przypomnienie) ---
   function godziny(k) { var e = k.el.dataset, h = (e.h || '').split('|'), W = e.dni.split(' '); return k.D.map(function (d) { return h.length > 1 ? h[W.indexOf(d)] : h[0]; }); }
   function opisz(k) { var e = k.el.querySelector('.we-kd'); if (k.n) { k.kd = kiedyB(k.n[0], k.n[1], k.n[2], dz); if (e) e.textContent = k.kd; return; } if (e) e.textContent = k.kd = kiedyO(k.D, godziny(k), k.el.dataset.tg, dS);
@@ -381,7 +383,7 @@ function przegladarka(NAR) {
     var V = U.slice(0, lim); przelicz(m);
     function koniec(blad) { V = V.filter(function (k) { return k.el; }); OL.classList.remove('we-lad'); var od = {}; V.forEach(function (k, j) { od[k.id] = 1; opisz(k); /*N*/krotki(k); /*-N*/if (OL.children[j] !== k.el) OL.insertBefore(k.el, OL.children[j] || null); k.el.hidden = false; });
       [].forEach.call(OL.children, function (e) { if (!od[e.dataset.id]) e.hidden = true; }); if (z0) { z0.hidden = m > 0 || !L.length; pusto(m); }
-      if (wc) { wc.hidden = !blad && m <= lim; wc.firstChild.textContent = blad ? 'Spróbuj jeszcze raz' : 'Pokaż więcej (' + (m - lim) + ')'; } if (blad && inf) { inf.textContent = 'Nie udało się wczytać ofert. Sprawdź internet.'; inf.hidden = false; } /*N*/if (cz) { cz.dataset.p = pln ? '' : '3'; if (!pln && wc) wc.hidden = !blad; g('ol-wsz').textContent = 'Pokaż wszystkie (' + m + ')'; } zwykle(m, pln); /*-N*/if (po) po(); }
+      if (wc) { wc.hidden = !blad && m <= lim; wc.firstChild.textContent = blad ? 'Spróbuj jeszcze raz' : 'Pokaż więcej (' + (m - lim) + ')'; } if (blad && inf) { inf.textContent = 'Nie udało się wczytać ofert. Sprawdź internet.'; inf.hidden = false; } /*N*/if (cz) { cz.dataset.p = pln ? '' : '3'; if (!pln && wc) wc.hidden = !blad; g('ol-wsz').textContent = 'Pokaż wszystkie (' + m + ')'; } zwykle(m, pln); naMape(); /*-N*/if (po) po(); }
     var br = {}; V.forEach(function (k) { if (!k.el) br[k.w] = 1; }); br = Object.keys(br); if (!br.length) return koniec();
     OL.classList.add('we-lad'); if (wc) wc.firstChild.textContent = 'Wczytuję…';
     Promise.all(br.map(pobierz)).then(function (R) { if (t !== tura) return; V.forEach(function (k) { if (k.el) return; var x = R[br.indexOf(k.w)][k.id]; if (!x) return; var d = document.createElement('ol'); d.innerHTML = x[0]; k.el = d.firstElementChild; (window.ILE_WEEKEND = window.ILE_WEEKEND || {})[k.id] = x[1]; }); koniec(); }).catch(function () { if (t === tura) koniec(true); }); }
