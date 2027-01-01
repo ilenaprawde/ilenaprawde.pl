@@ -1,0 +1,414 @@
+"# Indeks Ile Naprawdę – grudzień 2026; okres 2026-11-30–2026-12-31; licencja CC BY 4.0 – nasze wyliczenia (zmiany cen w zł i %, zmiany grup w %, wartości indeksu, metodologia) wolno kopiować, cytować i przetwarzać (także komercyjnie) z podaniem źródła: ilenaprawde.pl. Ceny źródłowe należą do sklepów i serwisów – nie ma ich w plikach i nie obejmuje ich ta licencja."
+id,nazwa,grupa,jednostka,data_poczatek,data_koniec,zmiana_zl,zmiana_proc,indeks_koniec,zrodlo
+prad,"Prąd – Tauron G11, z dystrybucją",Prąd,zł/kWh,2026-11-30,2026-12-28,0.0,0.0,100.0,selectra.pl
+g12-droga,Prąd G12 – droższe godziny (Tauron),Prąd,zł/kWh,2026-11-30,2026-12-28,0.0,0.0,100.0,selectra.pl
+g12-tania,Prąd G12 – tańsze godziny (Tauron),Prąd,zł/kWh,2026-11-30,2026-12-28,0.0,0.0,100.0,selectra.pl
+gaz-abonament-kuchenka,"Gaz – opłata abonamentowa myORLEN, grupa W-1.1 (gaz tylko do kuchenki; taryfa dla domów, z VAT)",Gaz,zł/mies.,2026-12-17,2026-12-28,0.0,0.0,100.0,myorlen.pl
+gaz-abonament-ogrzewanie,"Gaz – opłata abonamentowa myORLEN, grupa W-3.6 (ogrzewanie domu gazem; taryfa dla domów, z VAT)",Gaz,zł/mies.,2026-12-17,2026-12-28,0.0,0.0,100.0,myorlen.pl
+gaz,"Gaz ziemny – myORLEN, taryfa dla domów (paliwo gazowe z VAT, bez opłat za dystrybucję)",Gaz,zł/kWh,2026-12-02,2026-12-15,0.0,0.0,100.0,myorlen.pl
+drewno-gorlice,"Drewno opałowe (sosna, S4) w Nadleśnictwie Gorlice – za 1 m³ z VAT, na składzie w lesie",Opał,zł/m³,2026-12-17,2026-12-28,0.0,0.0,100.0,lasy.gov.pl
+drewno-miechow,"Drewno opałowe (sosna, S4, 0,5–1,5 m) w Nadleśnictwie Miechów – za 1 m³ z VAT, na składzie",Opał,zł/m³,2026-12-17,2026-12-28,0.0,0.0,100.0,lasy.gov.pl
+odpady-warszawa-blok,"Wywóz śmieci w Warszawie – blok (zabudowa wielolokalowa), za gospodarstwo domowe",Wywóz śmieci,zł/mies.,2026-12-17,2026-12-28,0.0,0.0,100.0,warszawa19115.pl
+odpady-warszawa-dom,"Wywóz śmieci w Warszawie – dom jednorodzinny, za gospodarstwo domowe (bez kompostownika)",Wywóz śmieci,zł/mies.,2026-12-17,2026-12-28,0.0,0.0,100.0,warszawa19115.pl
+pb95,Benzyna 95 – średnia w Polsce,Paliwa,zł/l,2026-12-01,2026-12-31,0.36,6.4,106.4,autocentrum.pl
+on,Diesel (ON) – średnia w Polsce,Paliwa,zł/l,2026-12-01,2026-12-31,-0.14,-2.0,98.0,autocentrum.pl
+lpg,LPG (autogaz) – średnia w Polsce,Paliwa,zł/l,2026-12-01,2026-12-31,0.01,0.3,100.3,autocentrum.pl
+lpg-lodzkie,LPG (autogaz) – województwo łódzkie,Paliwa w województwach,zł/l,2026-12-03,2026-12-31,-0.85,-22.1,77.9,autocentrum.pl
+pb95-slaskie,Benzyna 95 – województwo śląskie,Paliwa w województwach,zł/l,2026-12-08,2026-12-27,-1.24,-19.9,80.1,autocentrum.pl
+on-podlaskie,Diesel (ON) – województwo podlaskie,Paliwa w województwach,zł/l,2026-12-06,2026-12-16,1.12,17.3,117.3,autocentrum.pl
+pb95-wielkopolskie,Benzyna 95 – województwo wielkopolskie,Paliwa w województwach,zł/l,2026-12-03,2026-12-28,-0.57,-10.2,89.8,autocentrum.pl
+pb95-lodzkie,Benzyna 95 – województwo łódzkie,Paliwa w województwach,zł/l,2026-12-27,2026-12-31,-0.61,-9.0,91.0,autocentrum.pl
+lpg-mazowieckie,LPG (autogaz) – województwo mazowieckie,Paliwa w województwach,zł/l,2026-12-03,2026-12-31,-0.33,-8.3,91.7,autocentrum.pl
+lpg-dolnoslaskie,LPG (autogaz) – województwo dolnośląskie,Paliwa w województwach,zł/l,2026-12-06,2026-12-31,-0.33,-7.6,92.4,autocentrum.pl
+on-pomorskie,Diesel (ON) – województwo pomorskie,Paliwa w województwach,zł/l,2026-12-15,2026-12-20,-0.41,-5.7,94.3,autocentrum.pl
+lpg-slaskie,LPG (autogaz) – województwo śląskie,Paliwa w województwach,zł/l,2026-12-14,2026-12-27,-0.19,-4.9,95.1,autocentrum.pl
+on-dolnoslaskie,Diesel (ON) – województwo dolnośląskie,Paliwa w województwach,zł/l,2026-12-08,2026-12-30,-0.33,-4.7,95.3,autocentrum.pl
+on-swietokrzyskie,Diesel (ON) – województwo świętokrzyskie,Paliwa w województwach,zł/l,2026-12-03,2026-12-27,-0.34,-4.7,95.3,autocentrum.pl
+pb95-malopolskie,Benzyna 95 – województwo małopolskie,Paliwa w województwach,zł/l,2026-12-09,2026-12-31,-0.23,-3.9,96.1,autocentrum.pl
+lpg-swietokrzyskie,LPG (autogaz) – województwo świętokrzyskie,Paliwa w województwach,zł/l,2026-12-03,2026-12-27,-0.14,-3.6,96.4,autocentrum.pl
+pb95-pomorskie,Benzyna 95 – województwo pomorskie,Paliwa w województwach,zł/l,2026-12-15,2026-12-31,0.17,3.0,103.0,autocentrum.pl
+on-zachodniopomorskie,Diesel (ON) – województwo zachodniopomorskie,Paliwa w województwach,zł/l,2026-12-03,2026-12-17,-0.17,-2.4,97.6,autocentrum.pl
+pb95-dolnoslaskie,Benzyna 95 – województwo dolnośląskie,Paliwa w województwach,zł/l,2026-12-08,2026-12-31,0.12,2.1,102.1,autocentrum.pl
+pb95-lubuskie,Benzyna 95 – województwo lubuskie,Paliwa w województwach,zł/l,2026-12-03,2026-12-23,0.09,1.6,101.6,autocentrum.pl
+on-wielkopolskie,Diesel (ON) – województwo wielkopolskie,Paliwa w województwach,zł/l,2026-12-03,2026-12-19,-0.11,-1.6,98.4,autocentrum.pl
+pb95-swietokrzyskie,Benzyna 95 – województwo świętokrzyskie,Paliwa w województwach,zł/l,2026-12-03,2026-12-27,0.06,1.0,101.0,autocentrum.pl
+lpg-kujawsko-pomorskie,LPG (autogaz) – województwo kujawsko-pomorskie,Paliwa w województwach,zł/l,2026-12-07,2026-12-24,-0.03,-0.8,99.2,autocentrum.pl
+pb95-mazowieckie,Benzyna 95 – województwo mazowieckie,Paliwa w województwach,zł/l,2026-12-03,2026-12-30,0.04,0.7,100.7,autocentrum.pl
+pb95-zachodniopomorskie,Benzyna 95 – województwo zachodniopomorskie,Paliwa w województwach,zł/l,2026-12-03,2026-12-17,-0.04,-0.7,99.3,autocentrum.pl
+on-lubelskie,Diesel (ON) – województwo lubelskie,Paliwa w województwach,zł/l,2026-12-15,2026-12-31,0.02,0.3,100.3,autocentrum.pl
+pb95-lubelskie,Benzyna 95 – województwo lubelskie,Paliwa w województwach,zł/l,2026-12-15,2026-12-31,0.01,0.2,100.2,autocentrum.pl
+pb95-kujawsko-pomorskie,Benzyna 95 – województwo kujawsko-pomorskie,Paliwa w województwach,zł/l,2026-12-07,2026-12-10,0.0,0.0,100.0,autocentrum.pl
+pb95-podkarpackie,Benzyna 95 – województwo podkarpackie,Paliwa w województwach,zł/l,2026-12-03,2026-12-04,0.0,0.0,100.0,autocentrum.pl
+pb95-podlaskie,Benzyna 95 – województwo podlaskie,Paliwa w województwach,zł/l,2026-12-03,2026-12-04,0.0,0.0,100.0,autocentrum.pl
+pb95-warminsko-mazurskie,Benzyna 95 – województwo warmińsko-mazurskie,Paliwa w województwach,zł/l,2026-12-15,2026-12-20,0.0,0.0,100.0,autocentrum.pl
+on-kujawsko-pomorskie,Diesel (ON) – województwo kujawsko-pomorskie,Paliwa w województwach,zł/l,2026-12-07,2026-12-10,0.0,0.0,100.0,autocentrum.pl
+on-mazowieckie,Diesel (ON) – województwo mazowieckie,Paliwa w województwach,zł/l,2026-12-03,2026-12-06,0.0,0.0,100.0,autocentrum.pl
+on-malopolskie,Diesel (ON) – województwo małopolskie,Paliwa w województwach,zł/l,2026-12-29,2026-12-31,0.0,0.0,100.0,autocentrum.pl
+on-podkarpackie,Diesel (ON) – województwo podkarpackie,Paliwa w województwach,zł/l,2026-12-04,2026-12-09,0.0,0.0,100.0,autocentrum.pl
+on-warminsko-mazurskie,Diesel (ON) – województwo warmińsko-mazurskie,Paliwa w województwach,zł/l,2026-12-17,2026-12-22,0.0,0.0,100.0,autocentrum.pl
+on-slaskie,Diesel (ON) – województwo śląskie,Paliwa w województwach,zł/l,2026-12-14,2026-12-18,0.0,0.0,100.0,autocentrum.pl
+lpg-lubelskie,LPG (autogaz) – województwo lubelskie,Paliwa w województwach,zł/l,2026-12-15,2026-12-31,0.0,0.0,100.0,autocentrum.pl
+lpg-malopolskie,LPG (autogaz) – województwo małopolskie,Paliwa w województwach,zł/l,2026-12-29,2026-12-31,0.0,0.0,100.0,autocentrum.pl
+lpg-podkarpackie,LPG (autogaz) – województwo podkarpackie,Paliwa w województwach,zł/l,2026-12-03,2026-12-04,0.0,0.0,100.0,autocentrum.pl
+lpg-pomorskie,LPG (autogaz) – województwo pomorskie,Paliwa w województwach,zł/l,2026-12-15,2026-12-20,0.0,0.0,100.0,autocentrum.pl
+lpg-wielkopolskie,LPG (autogaz) – województwo wielkopolskie,Paliwa w województwach,zł/l,2026-12-15,2026-12-19,0.0,0.0,100.0,autocentrum.pl
+lpg-zachodniopomorskie,LPG (autogaz) – województwo zachodniopomorskie,Paliwa w województwach,zł/l,2026-12-03,2026-12-17,0.0,0.0,100.0,autocentrum.pl
+ztm-20,"Bilet ZTM Warszawa 20-minutowy, normalny",Komunikacja miejska,zł/bilet,2026-12-02,2026-12-28,0.0,0.0,100.0,warszawa19115.pl
+ztm-75,"Bilet ZTM Warszawa 75-minutowy, normalny",Komunikacja miejska,zł/bilet,2026-12-02,2026-12-28,0.0,0.0,100.0,warszawa19115.pl
+bilet-bialystok,"Bilet miesięczny w Białymstoku – 30 dni, strefa 1 (miasto), normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,komunikacja.bialystok.pl
+bilet-bielsko,"Bilet miesięczny w Bielsku-Białej – 30 dni, cała sieć, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,mzk.bielsko.pl
+bilet-bielsko-mieszkaniec,"Bilet miesięczny w Bielsku-Białej dla mieszkańca – BBbilet (mieszkający i rozliczający PIT w Bielsku-Białej), 30 dni, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,mzk.bielsko.pl
+bilet-bydgoszcz,"Bilet miesięczny w Bydgoszczy – miesięczny lub 30-dniowy, strefa I, wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,zdmikp.bydgoszcz.pl
+bilet-czestochowa,"Bilet miesięczny w Częstochowie – 30 dni, wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,mpk.czest.pl
+bilet-elblag,"Bilet miesięczny w Elblągu – 30 dni, strefa miejska, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,zkm.elblag.com.pl
+bilet-gdansk,"Bilet miesięczny w Gdańsku – cały Gdańsk, wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,ztm.gda.pl
+bilet-gdynia,"Bilet miesięczny w Gdyni – cała Gdynia, wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-21,2026-12-28,0.0,0.0,100.0,zkmgdynia.pl
+bilet-gorzow,"Bilet miesięczny w Gorzowie Wlkp. – linie w mieście, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,mzk-gorzow.com.pl
+bilet-grudziadz,"Bilet miesięczny w Grudziądzu – 30 dni, wszystkie dni tygodnia, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,mzk.grudziadz.pl
+bilet-jastrzebie,"Bilet miesięczny w Jastrzębiu-Zdroju – miesięczny, jedno miasto (S1), normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,mzkjastrzebie.com
+bilet-jaworzno,"Bilet miesięczny w Jaworznie – 30 dni, cała sieć PKM, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,pkm.jaworzno.pl
+bilet-katowice,"Bilet miesięczny w Katowicach – 30 dni, jedno miasto GZM, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,metropoliaztm.pl
+bilet-koszalin,"Bilet miesięczny w Koszalinie – 30 dni, wszystkie autobusy, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,mzk.koszalin.pl
+bilet-krakow,"Bilet miesięczny w Krakowie – strefa I, wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,mpk.krakow.pl
+bilet-krakow-mieszkaniec,"Bilet miesięczny w Krakowie dla mieszkańca – z biletem Mieszkańca, strefa I, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,mpk.krakow.pl
+bilet-legnica,"Bilet miesięczny w Legnicy – 30 dni, strefa miejska, wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,mpk.legnica.pl
+bilet-lublin,"Bilet miesięczny w Lublinie – 30 dni, strefa 1 (Lublin), wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,lubika.zdtm.lublin.eu
+bilet-lublin-mieszkaniec,"Bilet miesięczny w Lublinie dla mieszkańca – z Lubelską Kartą Miejską (PIT w Lublinie), 30 dni, strefy 1+2 (bilet bez karty: strefa 1), wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,lubika.zdtm.lublin.eu
+bilet-nowy-sacz,"Bilet miesięczny w Nowym Sączu – miesięczny, strefa miejska, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,mpk.nowysacz.pl
+bilet-opole,"Bilet miesięczny w Opolu – 30 dni, wszystkie linie miejskie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,pop.mzkopole.pl
+bilet-poznan,"Bilet miesięczny w Poznaniu – 30 dni, strefa A (Poznań), wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,ztm.poznan.pl
+bilet-poznan-mieszkaniec,"Bilet miesięczny w Poznaniu dla mieszkańca – Bilet Metropolitalny dla płacących PIT lokalnie, 30 dni, strefa A, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,ztm.poznan.pl
+bilet-plock,"Bilet miesięczny w Płocku – 30 dni, strefa miejska, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,kmplock.eu
+bilet-radom,"Bilet miesięczny w Radomiu – 30 dni, wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,mzdik.pl
+bilet-rybnik,"Bilet miesięczny w Rybniku – 30 dni, strefa 0 (Rybnik), normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,km.rybnik.pl
+bilet-rybnik-mieszkaniec,"Bilet miesięczny w Rybniku dla mieszkańca – z kartą RYBKA (meldunek stały albo PIT w Rybniku), 30 dni, strefa 0 (Rybnik), normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,km.rybnik.pl
+bilet-rzeszow,"Bilet miesięczny w Rzeszowie – 30 dni, strefa A (miasto), cała sieć, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,kartartm.erzeszow.pl
+bilet-siedlce,"Bilet miesięczny w Siedlcach – miesiąc lub 30 dni, strefa I (miasto), normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,mpk.siedlce.pl
+bilet-szczecin,"Bilet miesięczny w Szczecinie – wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,zditm.szczecin.pl
+bilet-slupsk,"Bilet miesięczny w Słupsku – GO30, miesięczny, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,zimslupsk.pl
+bilet-slupsk-mieszkaniec,"Bilet miesięczny w Słupsku dla mieszkańca – GO30 ze Słupską Kartą Mieszkańca, miesięczny, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,zimslupsk.pl
+bilet-tarnow,"Bilet miesięczny w Tarnowie – 1 miesiąc, wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,komunikacja.tarnow.pl
+bilet-tarnow-mieszkaniec,"Bilet miesięczny w Tarnowie dla mieszkańca – z Tarnowską Kartą Miejską PREMIUM (podatek i opłata za śmieci w Tarnowie), 1 miesiąc, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,komunikacja.tarnow.pl
+bilet-warszawa,"Bilet miesięczny w Warszawie – 30 dni, strefa 1 (miasto), wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,warszawa19115.pl
+bilet-warszawa-mieszkaniec,"Bilet miesięczny w Warszawie dla mieszkańca – z Kartą Warszawiaka, 30 dni, strefy 1+2, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,warszawa19115.pl
+bilet-zielona-gora,"Bilet miesięczny w Zielonej Górze – 30 dni, strefa A (miasto), normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-17,2026-12-28,0.0,0.0,100.0,mzk.zgora.pl
+bilet-wroclaw,"Bilet miesięczny we Wrocławiu – 30 dni, wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,wroclaw.pl
+bilet-wroclaw-mieszkaniec,"Bilet miesięczny we Wrocławiu dla mieszkańca – w taryfie Nasz Wrocław (mieszkańcy płacący PIT we Wrocławiu), 30 dni, wszystkie linie, normalny",Bilety miesięczne w miastach,zł/bilet,2026-12-18,2026-12-28,0.0,0.0,100.0,wroclaw.pl
+play-s,Play Oferta S (abonament),Abonamenty na telefon,zł/mies.,2026-12-01,2026-12-31,0.0,0.0,100.0,play.pl
+plus-s,Plus Oferta S 6 GB (abonament),Abonamenty na telefon,zł/mies.,2026-12-01,2026-12-31,0.0,0.0,100.0,plus.pl
+tmobile,T-Mobile Oferta Nielimitowana (abonament),Abonamenty na telefon,zł/mies.,2026-12-01,2026-12-31,0.0,0.0,100.0,t-mobile.pl
+virgin-s,Virgin Mobile S (abonament),Abonamenty na telefon,zł/mies.,2026-12-01,2026-12-31,0.0,0.0,100.0,virginmobile.pl
+nju-mono,nju mobile – abonament mono,Abonamenty na telefon,zł/mies.,2026-12-01,2026-12-31,0.0,0.0,100.0,njumobile.pl
+redbull,Red Bull MOBILE (subskrypcja),Abonamenty na telefon,zł/mies.,2026-12-01,2026-12-31,0.0,0.0,100.0,redbullmobile.pl
+prime,Amazon Prime – plan miesięczny,Serwisy i subskrypcje,zł/mies.,2026-11-30,2026-12-28,0.0,0.0,100.0,amazon.pl
+disney,Disney+ – plan Standard,Serwisy i subskrypcje,zł/mies.,2026-11-30,2026-12-28,0.0,0.0,100.0,disneyplus.com
+hbo,HBO Max – plan Podstawowy,Serwisy i subskrypcje,zł/mies.,2026-11-30,2026-12-28,0.0,0.0,100.0,hbomax.com
+netflix,Netflix – plan Podstawowy,Serwisy i subskrypcje,zł/mies.,2026-11-30,2026-12-28,0.0,0.0,100.0,netflix.com
+spotify-family,Spotify Premium Family (do 6 kont),Serwisy i subskrypcje,zł/mies.,2026-11-30,2026-12-28,0.0,0.0,100.0,spotify.com
+spotify,Spotify Premium Individual,Serwisy i subskrypcje,zł/mies.,2026-11-30,2026-12-28,0.0,0.0,100.0,spotify.com
+smart-mies,Allegro Smart! – na miesiąc,Zakupy,zł/mies.,2026-11-30,2026-12-28,0.0,0.0,100.0,allegro.pl
+smart-rok,Allegro Smart! – na rok,Zakupy,zł/rok,2026-11-30,2026-12-28,0.0,0.0,100.0,allegro.pl
+paczkomat,Allegro: Paczkomat InPost bez Smart!,Zakupy,zł/paczka,2026-11-30,2026-12-28,0.0,0.0,100.0,allegro.pl
+mm-kurier,Media Markt – kurier poniżej progu darmowej dostawy,Zakupy,zł/dostawa,2026-11-30,2026-12-28,0.0,0.0,100.0,mediamarkt.pl
+docieplenie-materialy,"Materiały do ocieplenia ścian na 1 m² – Castorama (styropian Yetico Alfa 15 cm, klej Atlas Grawis U, siatka Kreisel, tynk Q-Cover)",Zakupy,zł/m²,2026-12-15,2026-12-28,0.0,0.0,100.0,castorama.pl
+mm-prog,Media Markt – darmowa dostawa od,Zakupy,zł,2026-11-30,2026-12-28,0.0,0.0,100.0,mediamarkt.pl
+paracetamol-16,"Paracetamol 500 mg, 16 tabletek musujących",Apteka,zł/opak.,2026-12-22,2026-12-28,0.0,0.0,100.0,apteki internetowe
+paracetamol-24,"Paracetamol 500 mg, 24 tabletki powlekane",Apteka,zł/opak.,2026-12-22,2026-12-28,0.0,0.0,100.0,apteki internetowe
+paracetamol-20,"Paracetamol 500 mg, 20 tabletek zwykłych",Apteka,zł/opak.,2026-11-30,2026-12-28,0.0,0.0,100.0,apteki internetowe
+akwarium-gdynskie-dorosly,"Akwarium Gdyńskie (Gdynia) – bilet normalny dorosły, sezon 1.05–31.08",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,akwarium.gdynia.pl
+aqua-park-sopot-dorosly,"Aqua Park Sopot (Sopot) – bilet normalny dorosły, basen 3 h",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,aquaparksopot.pl
+aquapark-wroclaw-dorosly,"Aquapark Wrocław (Wrocław) – bilet normalny dorosły, wszystkie strefy, 2 h",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,aquapark.wroc.pl
+baltycki-park-miniatur-dorosly,Bałtycki Park Miniatur (Międzyzdroje) – bilet normalny dorosły,Atrakcje dla rodzin,zł/bilet,2026-12-15,2026-12-28,0.0,0.0,100.0,baltyckiparkminiatur.pl
+cos-torwar-slizgawki-dorosly,"COS Torwar – ślizgawki (Warszawa) – bilet normalny dorosły, ślizgawka 1,5 h (bez wypożyczenia łyżew)",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,torwar.cos.pl
+centrum-nauki-experyment-dorosly,"Centrum Nauki Experyment (Gdynia) – bilet normalny dorosły, wystawy",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,experyment.gdynia.pl
+centrum-nauki-kopernik-dorosly,"Centrum Nauki Kopernik (Warszawa) – bilet normalny dorosły, wystawy, dzień powszedni",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,kopernik.org.pl
+dinolandia-dorosly,"Dinolandia (Inwałd) – bilet normalny dorosły, bilet jednodniowy",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,dinolandia.pl
+flypark-poznan-dorosly,"FlyPark Poznań (Poznań) – bilet normalny dorosły, 2 h, pon.–czw., na miejscu",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,fly-park.eu
+gojump-bielsko-biala-dorosly,"GOjump Bielsko-Biała (Bielsko-Biała) – bilet normalny dorosły, 2 h, pon.–czw., na miejscu",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,bielsko.gojump.pl
+gojump-megapark-dlugosza-dorosly,"GOjump MEGApark Długosza (Wrocław) – bilet normalny dorosły, bilet łączony 2 h GOjump + GOtrix, pon.–czw., na miejscu",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,wroclaw.dlugosza.gojump.pl
+hydropolis-dorosly,"Hydropolis (Wrocław) – bilet normalny dorosły, bilet indywidualny, dzień powszedni",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-21,0.0,0.0,100.0,bilety.hydropolis.pl
+jumpcity-gdansk-dorosly,"JUMPCITY Gdańsk (Gdańsk) – bilet normalny dorosły, 1 h, pon.–pt., na miejscu",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,gdansk.jumpcity.pl
+jumpworld-rzeszow-dorosly,"JumpWorld Rzeszów (Rzeszów) – bilet normalny dorosły, 60 minut, cena w parku",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,jumpworld.pl
+jumpworld-wroclaw-dorosly,"JumpWorld Wrocław (Wrocław) – bilet normalny dorosły, 60 minut, cena w parku",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,jumpworld.pl
+jurapark-krasiejow-dorosly,"JuraPark Krasiejów (Krasiejów) – bilet normalny dorosły, bilet Kompleksowy, w kasie",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,juraparkkrasiejow.pl
+legendia-slaskie-wesole-miasteczko-dorosly,"Legendia Śląskie Wesołe Miasteczko (Chorzów) – bilet normalny dorosły, bilet jednodniowy Winter Legendia, w kasie",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,legendia.pl
+lodowa-arena-ksos-dorosly,"Lodowa Arena KSOS (Kraków) – bilet normalny dorosły, 60 minut (bez wypożyczenia łyżew)",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,centrum.ksos.pl
+lodowisko-przed-nck-dorosly,"Lodowisko przed NCK (Kraków) – bilet normalny dorosły, ślizgawka 45 min (bez wypożyczenia łyżew)",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-15,0.0,0.0,100.0,nck.krakow.pl
+mandoria-miasto-przygod-dorosly,"Mandoria – Miasto Przygód (Rzgów) – bilet normalny dorosły, całodniowy, zakup w kasie",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,mandoria.com
+miejski-ogrod-zoologiczny-w-warszawie-dorosly,"Miejski Ogród Zoologiczny w Warszawie (Warszawa) – bilet normalny dorosły, sezon wiosenno-letni (kwiecień–wrzesień)",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.waw.pl
+mlyn-wiedzy-dorosly,"Młyn Wiedzy (Toruń) – bilet normalny dorosły, zwiedzanie wystaw (MW1)",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-15,0.0,0.0,100.0,mlynwiedzy.org.pl
+ogrod-zoobotaniczny-w-toruniu-dorosly,"Ogród Zoobotaniczny w Toruniu (Toruń) – bilet normalny dorosły, sezon 1 kwietnia – 31 października",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.torun.pl
+ogrod-zoologiczny-w-opolu-dorosly,"Ogród Zoologiczny w Opolu (Opole) – bilet normalny dorosły, jednorazowy wstęp",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.opole.pl
+park-wodny-tropikana-hotel-golebiewski-dorosly,"Park Wodny Tropikana (Hotel Gołębiewski) (Wisła) – bilet normalny dorosły, 1,5 h (goście spoza hotelu)",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,golebiewski.pl
+park-wodny-w-krakowie-dorosly,"Park Wodny w Krakowie (Kraków) – bilet normalny dorosły, hala basenowa, 2 h",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,parkwodny.pl
+inwald-park-dorosly,"Park Świat Marzeń (Inwałd) – bilet normalny dorosły, bilet całodniowy, sezon 2027",Atrakcje dla rodzin,zł/bilet,2026-12-15,2026-12-28,0.0,0.0,100.0,parkswiatmarzen.pl
+planetarium-slaski-park-nauki-dorosly,"Planetarium – Śląski Park Nauki (Chorzów) – bilet normalny dorosły, seans popularnonaukowy ok. 45 min",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,planetarium.edu.pl
+rabkoland-dorosly,"Rabkoland (Rabka-Zdrój) – bilet powyżej 120 cm (dorosły), bilet jednodniowy, sezon 2027",Atrakcje dla rodzin,zł/bilet,2026-12-15,2026-12-28,0.0,0.0,100.0,rabkoland.pl
+suntago-wodny-swiat-dorosly,"Suntago Wodny Świat (Wręcza k. Mszczonowa) – bilet normalny dorosły, strefa Jungle FUN, 2 h, dzień powszedni, zakup w dniu wizyty",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,suntago.com
+tarnowskie-termy-dorosly,"Tarnowskie Termy (Tarnowo Podgórne) – bilet normalny dorosły, basen 2 h, 9:00–21:10",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,tarnowskie-termy.pl
+terma-bania-dorosly,"Terma Bania (Białka Tatrzańska) – bilet normalny dorosły, Strefa Zabawy, 2,5 h, w kasie, pn–czw",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-15,0.0,0.0,100.0,termabania.pl
+termy-cieplickie-dorosly,"Termy Cieplickie (Jelenia Góra (Cieplice)) – bilet normalny dorosły, baseny 2 h, wejście 9:00–19:00",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,termycieplickie.pl
+termy-maltanskie-dorosly,"Termy Maltańskie (Poznań) – bilet normalny dorosły, Aquapark, 2 h, codziennie",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,termymaltanskie.com.pl
+termy-mszczonow-dorosly,"Termy Mszczonów (Mszczonów) – bilet normalny dorosły, 2 h, dni robocze (cennik 1 września – 31 maja)",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,termy-mszczonow.eu
+termy-rzymskie-dorosly,"Termy Rzymskie (Czeladź) – bilet normalny dorosły (Standard), 3 h, wtorek–piątek",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,termyrzymskie.pl
+termy-uniejow-dorosly,"Termy Uniejów (Uniejów) – bilet normalny dorosły, strefa basenowa, 2 h, poniedziałek–piątek",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,termyuniejow.pl
+zoo-plock-dorosly,"ZOO Płock (Płock) – bilet podstawowy (normalny) dorosły, jednorazowy",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.plock.pl
+zoo-wroclaw-z-afrykarium-dorosly,"ZOO Wrocław (z Afrykarium) (Wrocław) – bilet normalny dorosły, jednorazowe wejście, cena standardowa w kasie",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.wroclaw.pl
+zatorland-dorosly,"Zatorland (Zator) – bilet normalny dorosły, bilet jednodniowy (od 91 cm), w kasie",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,zatorland.pl
+zoo-poznan-dorosly,"Zoo Poznań (Poznań) – bilet normalny dorosły, dzień powszedni, sezon marzec–październik",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.poznan.pl
+zoo-zamosc-dorosly,"Zoo Zamość (Zamość) – bilet normalny dorosły, wstęp do ogrodu",Atrakcje dla rodzin,zł/bilet,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.zamosc.pl
+akwarium-gdynskie-rodzina,"Akwarium Gdyńskie (Gdynia) – bilet rodzinny 2+2, sezon 1.05–31.08",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,akwarium.gdynia.pl
+aqua-park-sopot-rodzina,"Aqua Park Sopot (Sopot) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy/rodzinny (cena za osobę), basen 3 h",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,aquaparksopot.pl
+aquapark-wroclaw-rodzina,"Aquapark Wrocław (Wrocław) – bilet rodzinny 2+2, wszystkie strefy, 2 h",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,aquapark.wroc.pl
+baltycki-park-miniatur-rodzina,Bałtycki Park Miniatur (Międzyzdroje) – bilet rodzinny 2+2,Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-15,2026-12-28,0.0,0.0,100.0,baltyckiparkminiatur.pl
+cos-torwar-slizgawki-rodzina,"COS Torwar – ślizgawki (Warszawa) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dziecko), ślizgawka 1,5 h (bez wypożyczenia łyżew)",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,torwar.cos.pl
+centrum-nauki-experyment-rodzina,"Centrum Nauki Experyment (Gdynia) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dziecko), wystawy",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,experyment.gdynia.pl
+centrum-nauki-kopernik-rodzina,"Centrum Nauki Kopernik (Warszawa) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dziecko w wieku szkolnym), wystawy, dzień powszedni",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,kopernik.org.pl
+dinolandia-rodzina,"Dinolandia (Inwałd) – rodzina 2+2 – liczone: 2 × bilet dla dorosłych + 2 × bilet dla dzieci (od 90 cm do 18 lat), bilet jednodniowy",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,dinolandia.pl
+flypark-poznan-rodzina,"FlyPark Poznań (Poznań) – rodzina 2+2 – liczone: 4 × ten sam bilet (dziecko płaci jak dorosły), 2 h, pon.–czw., na miejscu",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,fly-park.eu
+gojump-bielsko-biala-rodzina,"GOjump Bielsko-Biała (Bielsko-Biała) – rodzina 2+2 – liczone: 4 × ten sam bilet (dziecko płaci jak dorosły), 2 h, pon.–czw., na miejscu",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,bielsko.gojump.pl
+gojump-megapark-dlugosza-rodzina,"GOjump MEGApark Długosza (Wrocław) – rodzina 2+2 – liczone: 4 × ten sam bilet (dziecko płaci jak dorosły), bilet łączony 2 h GOjump + GOtrix, pon.–czw., na miejscu",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,wroclaw.dlugosza.gojump.pl
+hydropolis-rodzina,"Hydropolis (Wrocław) – bilet rodzinny 2+2, bilet indywidualny, dzień powszedni",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-21,0.0,0.0,100.0,bilety.hydropolis.pl
+jumpcity-gdansk-rodzina,"JUMPCITY Gdańsk (Gdańsk) – rodzina 2+2 – liczone: 4 × ten sam bilet (dziecko płaci jak dorosły), 1 h, pon.–pt., na miejscu",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,gdansk.jumpcity.pl
+jumpworld-rzeszow-rodzina,"JumpWorld Rzeszów (Rzeszów) – bilet rodzinny 2+2, 60 minut, cena w parku",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,jumpworld.pl
+jumpworld-wroclaw-rodzina,"JumpWorld Wrocław (Wrocław) – rodzina 2+2 – liczone: 4 × bilet normalny (ulgowy tylko pon.–czw. do 15:00), 60 minut, cena w parku",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,jumpworld.pl
+jurapark-krasiejow-rodzina,"JuraPark Krasiejów (Krasiejów) – bilet rodzinny 2+2, bilet Kompleksowy, w kasie",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,juraparkkrasiejow.pl
+legendia-slaskie-wesole-miasteczko-rodzina,"Legendia Śląskie Wesołe Miasteczko (Chorzów) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dziecko 3–11 lat), bilet jednodniowy Winter Legendia, w kasie",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,legendia.pl
+lodowa-arena-ksos-rodzina,"Lodowa Arena KSOS (Kraków) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dziecko), 60 minut (bez wypożyczenia łyżew)",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,centrum.ksos.pl
+lodowisko-przed-nck-rodzina,"Lodowisko przed NCK (Kraków) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (uczeń), ślizgawka 45 min (bez wypożyczenia łyżew)",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-15,0.0,0.0,100.0,nck.krakow.pl
+mandoria-miasto-przygod-rodzina,"Mandoria – Miasto Przygód (Rzgów) – bilet rodzinny 2+2, całodniowy, zakup online (rodzinny tylko online)",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,mandoria.com
+miejski-ogrod-zoologiczny-w-warszawie-rodzina,"Miejski Ogród Zoologiczny w Warszawie (Warszawa) – rodzina 2+2 – liczone: 4 × bilet rodzinny za osobę (2 dorosłych + 2 dzieci do 16 lat), sezon wiosenno-letni",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.waw.pl
+mlyn-wiedzy-rodzina,"Młyn Wiedzy (Toruń) – bilet rodzinny 2+2, zwiedzanie wystaw (MW1) (bilet rodzinny maks. 4 os.)",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-15,0.0,0.0,100.0,mlynwiedzy.org.pl
+ogrod-zoobotaniczny-w-toruniu-rodzina,"Ogród Zoobotaniczny w Toruniu (Toruń) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dzieci po 3. roku życia, uczniowie), sezon 1 kwietnia – 31 października",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.torun.pl
+ogrod-zoologiczny-w-opolu-rodzina,"Ogród Zoologiczny w Opolu (Opole) – rodzina 2+2 – liczone: 4 × bilet grupowy/rodzinny za osobę (2 dorosłych + 2 dzieci), jednorazowy wstęp",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.opole.pl
+park-wodny-tropikana-hotel-golebiewski-rodzina,"Park Wodny Tropikana (Hotel Gołębiewski) (Wisła) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet dziecięcy (do 14 lat), 1,5 h (goście spoza hotelu)",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,golebiewski.pl
+park-wodny-w-krakowie-rodzina,"Park Wodny w Krakowie (Kraków) – rodzina 2+2 – liczone: bilet rodzinny 3 osoby (max. 2 dorosłe) + dopłata za dziecko (oficjalny cennik), hala basenowa, 2 h",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,parkwodny.pl
+inwald-park-rodzina,"Park Świat Marzeń (Inwałd) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dziecko od 91 cm), bilet całodniowy, sezon 2027",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-15,2026-12-28,0.0,0.0,100.0,parkswiatmarzen.pl
+planetarium-slaski-park-nauki-rodzina,"Planetarium – Śląski Park Nauki (Chorzów) – bilet rodzinny 2+2, seans popularnonaukowy ok. 45 min (bilet rodzinny 4 osoby)",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,planetarium.edu.pl
+rabkoland-rodzina,"Rabkoland (Rabka-Zdrój) – rodzina 2+2 – liczone: 2 × bilet powyżej 120 cm + 2 × bilet od 90 do 120 cm, bilet jednodniowy, sezon 2027",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-15,2026-12-28,0.0,0.0,100.0,rabkoland.pl
+suntago-wodny-swiat-rodzina,"Suntago Wodny Świat (Wręcza k. Mszczonowa) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet dziecięcy (do 16 lat, ponad 120 cm), strefa Jungle FUN, 2 h, dzień powszedni, zakup w dniu wizyty",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,suntago.com
+tarnowskie-termy-rodzina,"Tarnowskie Termy (Tarnowo Podgórne) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (młodzież do 19 lat), basen 2 h, 9:00–21:00",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,tarnowskie-termy.pl
+terma-bania-rodzina,"Terma Bania (Białka Tatrzańska) – bilet rodzinny 2+2 (Rodzinny wypoczynek), Strefa Zabawy, 3,5 h, w kasie, pn–czw",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-15,0.0,0.0,100.0,termabania.pl
+termy-cieplickie-rodzina,"Termy Cieplickie (Jelenia Góra (Cieplice)) – bilet rodzinny 2+2, baseny 2 h, wejście 9:00–19:00",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,termycieplickie.pl
+termy-maltanskie-rodzina,"Termy Maltańskie (Poznań) – rodzina 2+2 – liczone: bilet rodzinny 2+1 + dopłata za kolejne dziecko (oficjalny cennik), Aquapark, 2 h, codziennie",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,termymaltanskie.com.pl
+termy-mszczonow-rodzina,"Termy Mszczonów (Mszczonów) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (dzieci uczące się), 2 h, dni robocze (cennik 1 września – 31 maja)",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,termy-mszczonow.eu
+termy-uniejow-rodzina,"Termy Uniejów (Uniejów) – bilet rodzinny 2+2, strefa basenowa, 2 h, poniedziałek–piątek",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,termyuniejow.pl
+zoo-plock-rodzina,"ZOO Płock (Płock) – rodzina 2+2 – liczone: 2 × bilet podstawowy + 2 × bilet ulgowy (dziecko w wieku szkolnym), jednorazowy",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.plock.pl
+zoo-wroclaw-z-afrykarium-rodzina,"ZOO Wrocław (z Afrykarium) (Wrocław) – bilet rodzinny 2+2, jednorazowe wejście, cena standardowa w kasie",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.wroclaw.pl
+zatorland-rodzina,"Zatorland (Zator) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet dla dziecka 7–12 lat (od 91 cm wzrostu ten sam bilet normalny), bilet jednodniowy, w kasie",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,zatorland.pl
+zoo-zamosc-rodzina,"Zoo Zamość (Zamość) – rodzina 2+2 – liczone: 2 × bilet normalny + 2 × bilet ulgowy (uczniowie), wstęp do ogrodu",Atrakcje dla rodzin,zł za rodzinę 2+2,2026-12-03,2026-12-28,0.0,0.0,100.0,zoo.zamosc.pl
+chleb,Chleb zwykły PUTKA 500 g (Frisco.pl),Pieczywo,zł/szt.,2026-12-02,2026-12-31,0.6,12.8,112.8,frisco.pl
+bulka-wroclawska,Bułka Wrocławska - krojona PUTKA 300 g (Frisco.pl),Pieczywo,zł/szt.,2026-12-03,2026-12-31,0.6,11.3,111.3,frisco.pl
+bagietka,Bagietka Szefa PUTKA 250 g (Frisco.pl),Pieczywo,zł/szt.,2026-12-03,2026-12-31,0.3,5.1,105.1,frisco.pl
+chleb-tostowy,Chleb tostowy pszenny DAN CAKE 500 g (Frisco.pl),Pieczywo,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+chleb-zytni,Chleb żytni PUTKA 400 g (Frisco.pl),Pieczywo,zł/szt.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+kefir,"Kefir tradycyjny (1,5% tł.) ROBICO 400 g (Frisco.pl)",Nabiał i jajka,zł/szt.,2026-12-03,2026-12-31,-0.4,-10.8,89.2,frisco.pl
+ser-gouda,Ser żółty Gouda w plastrach MLEKPOL 400 g (Frisco.pl),Nabiał i jajka,zł/opak.,2026-12-02,2026-12-31,-1.9,-9.6,90.4,frisco.pl
+maslo,Masło extra ŁACIATE 200 g (Frisco.pl),Nabiał i jajka,zł/kostka,2026-12-02,2026-12-31,0.2,3.2,103.2,frisco.pl
+jogurt-duzy,Jogurt naturalny KANKA 400 g (Frisco.pl),Nabiał i jajka,zł/szt.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+jajka,"Jaja z chowu ściółkowego, rozmiar M, 10 szt. WYBIEGANE KURY (Frisco.pl)",Nabiał i jajka,zł/10 szt.,2026-12-02,2026-12-31,0.0,0.0,100.0,frisco.pl
+jogurt,Jogurt naturalny PIĄTNICA 330 g (Frisco.pl),Nabiał i jajka,zł/szt.,2026-12-02,2026-12-31,0.0,0.0,100.0,frisco.pl
+jogurt-pitny,Jogurt pitny truskawkowy MILKO 330 ml (Frisco.pl),Nabiał i jajka,zł/szt.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+jogurt-maly,Jogurt naturalny KANKA 180 g (Frisco.pl),Nabiał i jajka,zł/szt.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+maslanka,Maślanka Mrągowska naturalna MLEKPOL 1 l (Frisco.pl),Nabiał i jajka,zł/l,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+mleko,Mleko UHT 2% ŁACIATE 1 l (Frisco.pl),Nabiał i jajka,zł/l,2026-12-02,2026-12-31,0.0,0.0,100.0,frisco.pl
+mleko-kanka,"MLEKO UHT (3,2% tł.) KANKA 1 l (Frisco.pl)",Nabiał i jajka,zł/l,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+mleko-32,"Mleko UHT 3,2% ŁACIATE 1 l (Frisco.pl)",Nabiał i jajka,zł/l,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+mleko-swieze,"Mleko 3,2% w butelce (świeże) ŁACIATE 1 l (Frisco.pl)",Nabiał i jajka,zł/l,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+parmezan-tarty,Parmezan tarty PARMAREGGIO 60 g (Frisco.pl),Nabiał i jajka,zł/opak.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+parmezan-kawalek,Parmezan w kawałku VIRGILIO 150 g (Frisco.pl),Nabiał i jajka,zł/opak.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+mozzarella,Ser Mozzarella (kostka) MLEKPOL 300 g (Frisco.pl),Nabiał i jajka,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+serek-homogenizowany,Serek homogenizowany o smaku waniliowym ROLMLECZ 200 g (Frisco.pl),Nabiał i jajka,zł/szt.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+serek-wiejski,Serek wiejski naturalny PIĄTNICA 200 g (Frisco.pl),Nabiał i jajka,zł/szt.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+mozzarella-tarta,Ser mozzarella tarty APETINA 200 g (Frisco.pl),Nabiał i jajka,zł/opak.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+twarog,Twaróg półtłusty KANKA 250 g (Frisco.pl),Nabiał i jajka,zł/opak.,2026-12-02,2026-12-31,0.0,0.0,100.0,frisco.pl
+wigilia-sm,Śmietana 18% KANKA 200 g (Frisco.pl),Nabiał i jajka,zł/opak.,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+smietana,Śmietana 18% PIĄTNICA 200 g (Frisco.pl),Nabiał i jajka,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+salami,Salami Sokołów - plastry SOKOŁÓW 100 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,-1.6,-16.7,83.3,frisco.pl
+szynka,Szynka konserwowa w plastrach SOKOŁÓW 120 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-02,2026-12-31,1.1,12.4,112.4,frisco.pl
+boczek,Boczek surowy wędzony - plastry SOKOŁÓW 100 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,-0.5,-6.7,93.3,frisco.pl
+kurczak,"Filet z piersi kurczaka FRISCO FRESH, ok. 500 g (Frisco.pl)",Mięso i wędliny,zł/opak.,2026-12-02,2026-12-31,1.0,6.7,106.7,frisco.pl
+podudzie,Podudzie z kurczaka (440g-660g) FRISCO FRESH (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,0.8,5.7,105.7,frisco.pl
+schab,Schab wieprzowy bez kości FRISCO FRESH ok. 630 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,1.3,5.3,105.3,frisco.pl
+karkowka,Karkówka wieprzowa bez kości FRISCO FRESH ok. 600 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,1.1,4.6,104.6,frisco.pl
+parowki,Parówki z szynki KRAKUS 200 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-02,2026-12-31,0.2,2.7,102.7,frisco.pl
+kabanosy,Kabanosy drobiowo-wieprzowe KRAKUS. 95 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+kielbasa-slaska,Kiełbasa śląska SOKOŁÓW 500 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+mielone-wieprzowe,Mięso mielone z łopatki wieprzowej DOLINA DOBRA 400 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+mielone-wieprzowo-wolowe,Mięso mielone wieprzowo-wołowe ŁUKÓW 400 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+mielone-indyk,Mięso mielone na kotlety z indyka INDYKPOL 500 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+pasztet,Pasztet podlaski z kurcząt DROSED 155 g (Frisco.pl),Mięso i wędliny,zł/szt.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+poledwica,Polędwica sopocka SOKOŁÓW 100 g (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+udo-kurczaka,Udo z kurczaka (500g-700g) KURCZAK SIELSKI (Frisco.pl),Mięso i wędliny,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+losos-wedzony,"Łosoś Atlantycki wędzony na zimno, plastrowany SUEMPOL 100 g (Frisco.pl)",Ryby,zł/opak.,2026-12-03,2026-12-31,-2.9,-20.7,79.3,frisco.pl
+sardynki,Sardynki w oleju roślinnym GRAAL 110 g (Frisco.pl),Ryby,zł/puszka,2026-12-03,2026-12-31,0.7,10.2,110.2,frisco.pl
+makrela-puszka,Filety z makreli w sosie pomidorowym GRAAL 170 g (Frisco.pl),Ryby,zł/puszka,2026-12-03,2026-12-31,0.7,7.5,107.5,frisco.pl
+tunczyk,Tuńczyk w kawałkach w sosie własnym LISNER 170 g (Frisco.pl),Ryby,zł/puszka,2026-12-03,2026-12-31,-0.1,-1.3,98.7,frisco.pl
+wigilia-mi,"Mintaj, filety bez skóry FAMILY FISH 475 g (Frisco.pl)",Ryby,zł/opak.,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+wigilia-sl,Filety śledziowe a'la matjas w oleju SEKO 250 g (Frisco.pl),Ryby,zł/opak.,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+winogrona,Winogrona jasne (480g-720g) FRISCO FRESH (Frisco.pl),Owoce,zł/opak.,2026-12-03,2026-12-31,2.9,20.7,120.7,frisco.pl
+kiwi,Kiwi 3-5 szt. (400g-600g) FRISCO FRESH (Frisco.pl),Owoce,zł/opak.,2026-12-03,2026-12-31,0.5,5.3,105.3,frisco.pl
+jablka,"Jabłka słodkie Jonaprince FRISCO FRESH, ok. 1 kg (Frisco.pl)",Owoce,zł/kg,2026-12-02,2026-12-31,0.1,1.7,101.7,frisco.pl
+gruszki,Gruszka Konferencja 3-5 szt. (800g-1200g) FRISCO FRESH (Frisco.pl),Owoce,zł/kg,2026-12-03,2026-12-31,0.1,1.3,101.3,frisco.pl
+banany,"Banany, kiść ok. 1 kg FRISCO FRESH (Frisco.pl)",Owoce,zł/kg,2026-12-02,2026-12-31,0.0,0.0,100.0,frisco.pl
+jablka-ligol,"Jabłka Ligol FRISCO FRESH, ok. 800 g (Frisco.pl)",Owoce,zł/opak.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+mandarynki,Mandarynki duże 6-9 szt (640g-960g) FRISCO FRESH (Frisco.pl),Owoce,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+kapusta-kiszona,Kapusta kiszona STAN 1 kg (Frisco.pl),Warzywa,zł/opak.,2026-12-03,2026-12-31,0.7,14.0,114.0,frisco.pl
+pomidory,"Pomidory, tacka ok. 600 g FRISCO FRESH (Frisco.pl)",Warzywa,zł/tacka,2026-12-02,2026-12-31,-0.7,-7.0,93.0,frisco.pl
+papryka,Papryka czerwona 2-4 szt.(480g-720g) FRISCO FRESH (Frisco.pl),Warzywa,zł/opak.,2026-12-03,2026-12-31,0.7,6.3,106.3,frisco.pl
+kapusta,Kapusta biała (1920g-2880g) FRISCO FRESH (Frisco.pl),Warzywa,zł/szt.,2026-12-03,2026-12-31,-0.3,-5.0,95.0,frisco.pl
+cebula,"Cebula, siatka 1 kg BIAŁUTY (Frisco.pl)",Warzywa,zł/kg,2026-12-02,2026-12-31,0.0,0.0,100.0,frisco.pl
+czosnek,Czosnek 1 główka FRISCO FRESH (Frisco.pl),Warzywa,zł/szt.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+marchew,"Marchew, ok. 750 g FRISCO FRESH (Frisco.pl)",Warzywa,zł/opak.,2026-12-02,2026-12-31,0.0,0.0,100.0,frisco.pl
+marchew-slupki,"Marchew obrana, słupki FRISCO FRESH 500 g (Frisco.pl)",Warzywa,zł/opak.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+ogorki-kiszone,Ogórki kiszone krajowe FRISCO FRESH 400 g (Frisco.pl),Warzywa,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+pieczarki,Pieczarki białe - opakowanie FRISCO FRESH 500 g (Frisco.pl),Warzywa,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+salata,Sałata lodowa FRISCO FRESH 300 g (Frisco.pl),Warzywa,zł/szt.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+ziemniaki,Ziemniaki BIAŁUTY na placki i frytki 2 kg (Frisco.pl),Warzywa,zł/kg,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+ziemniaki-obrane,Ziemniaki obrane FRISCO FRESH 1 kg (Frisco.pl),Warzywa,zł/kg,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+brokul-swiezy,"FRISCO FRESH Brokuł 0,5 kg (Frisco.pl)",Warzywa,zł/szt.,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+owsianka-tania,Owsianka z truskawkami instant KUPIEC 50 g (Frisco.pl),Produkty sypkie i konserwy,zł/szt.,2026-12-27,2026-12-31,0.64,27.2,127.2,frisco.pl
+wigilia-ps,Pszenica na kutię BIO RAJ 500 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-15,2026-12-28,1.6,20.0,120.0,frisco.pl
+kasza,Kasza gryczana prażona KUPIEC 400 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-02,2026-12-31,1.6,19.1,119.1,frisco.pl
+fasola-czerwona,Fasola czerwona ROLNIK 400 g (Frisco.pl),Produkty sypkie i konserwy,zł/puszka,2026-12-03,2026-12-31,0.5,12.5,112.5,frisco.pl
+kasza-manna,Kasza manna KUPIEC 400 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-03,2026-12-31,0.5,11.7,111.7,frisco.pl
+makaron-swiderki,Makaron świderki (eliche) LUBELLA 400 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-03,2026-12-31,0.6,11.6,111.6,frisco.pl
+platki,Płatki owsiane górskie KUPIEC 400 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-02,2026-12-31,0.44,10.1,110.1,frisco.pl
+fasola-jas,Fasola piękny Jaś karłowy KUPIEC 400 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-03,2026-12-31,0.7,9.0,109.0,frisco.pl
+cukier-puder,Cukier puder DIAMANT 500 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-27,2026-12-31,0.2,8.4,108.4,frisco.pl
+corn-flakes,Płatki kukurydziane CORN FLAKES (bezglutenowe) NESTLÉ 500 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-03,2026-12-31,-1.0,-8.3,91.7,frisco.pl
+ryz,Ryż biały KUPIEC 1 kg (Frisco.pl),Produkty sypkie i konserwy,zł/kg,2026-12-02,2026-12-31,0.6,7.2,107.2,frisco.pl
+kasza-peczak,Kasza jęczmienna pęczak KUPIEC 400 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-03,2026-12-31,0.2,5.3,105.3,frisco.pl
+bulka-tarta,Bułka tarta PUTKA 400 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+cukier,Cukier biały DIAMANT 1 kg (Frisco.pl),Produkty sypkie i konserwy,zł/kg,2026-12-02,2026-12-31,0.0,0.0,100.0,frisco.pl
+cukier-puder-tuba,Cukier puder w tubie DIAMANT 250 g (Frisco.pl),Produkty sypkie i konserwy,zł/szt.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+cukier-kostka,Cukier biały w kostkach DIAMANT 500 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+wigilia-gr,Groch łuskany połówki MELVIT 400 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+makaron,Makaron spaghetti LUBELLA 400 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-02,2026-12-31,0.0,0.0,100.0,frisco.pl
+maka,Mąka pszenna wrocławska typ 500 SARITA 1 kg (Frisco.pl),Produkty sypkie i konserwy,zł/kg,2026-12-02,2026-12-31,0.0,0.0,100.0,frisco.pl
+owsianka-saszetka,Owsianka malinowa instant NESVITA 45 g (Frisco.pl),Produkty sypkie i konserwy,zł/szt.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+platki-gorskie,Płatki owsiane górskie MELVIT 500 g (Frisco.pl),Produkty sypkie i konserwy,zł/opak.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+sol,Sól warzona jodowana O SOLE 1 kg (Frisco.pl),Produkty sypkie i konserwy,zł/kg,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+popcorn-ziarno,"Popcorn, ziarno do prażenia HEBAR 500 g (Frisco.pl)",Produkty sypkie i konserwy,zł/opak.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+margaryna-flora,Margaryna FLORA 400 g (Frisco.pl),Tłuszcze,zł/opak.,2026-12-03,2026-12-31,-1.0,-10.0,90.0,frisco.pl
+margaryna-kasia,Margaryna KASIA 250 g (Frisco.pl),Tłuszcze,zł/kostka,2026-12-03,2026-12-31,0.2,4.6,104.6,frisco.pl
+maslo-klarowane,Masło klarowane MLEKOVITA 500 g (Frisco.pl),Tłuszcze,zł/opak.,2026-12-03,2026-12-31,-1.0,-4.0,96.0,frisco.pl
+olej,Olej rzepakowy KUJAWSKI z pierwszego tłoczenia 1 l (Frisco.pl),Tłuszcze,zł/l,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+oliwa,Oliwa z oliwek extra vergine MONINI 500 ml (Frisco.pl),Tłuszcze,zł/butelka,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+smalec,Smalec GRANLAN 200 g (Frisco.pl),Tłuszcze,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+majonez,Majonez dekoracyjny WINIARY 400 ml (Frisco.pl),Przyprawy i dodatki,zł/słoik,2026-12-03,2026-12-31,3.2,42.7,142.7,frisco.pl
+drozdze-instant,"Drożdże suszone instant (na 0,5 kg mąki) DR. OETKER 7 g (Frisco.pl)",Przyprawy i dodatki,zł/opak.,2026-12-03,2026-12-31,0.2,11.2,111.2,frisco.pl
+ocet,Ocet spirytusowy (10%) KULINARNY 1 l (Frisco.pl),Przyprawy i dodatki,zł/butelka,2026-12-03,2026-12-31,0.5,10.0,110.0,frisco.pl
+ketchup,Ketchup łagodny PUDLISZKI 480 g (Frisco.pl),Przyprawy i dodatki,zł/butelka,2026-12-03,2026-12-31,-0.3,-4.3,95.7,frisco.pl
+wigilia-ko,Koncentrat pomidorowy 30% ROLNIK 190 ml (Frisco.pl),Przyprawy i dodatki,zł/opak.,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+kostki-rosolowe,Rosół drobiowy (6 kostek) WINIARY 60 g (Frisco.pl),Przyprawy i dodatki,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+musztarda,Musztarda delikatesowa (łagodna) KAMIS 185 g (Frisco.pl),Przyprawy i dodatki,zł/słoik,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+pieprz,Pieprz czarny mielony PRYMAT 20 g (Frisco.pl),Przyprawy i dodatki,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+popcorn-mikrofala-tani,Popcorn z solą do mikrofali BESKIDZKIE 90 g (Frisco.pl),Słodycze i bakalie,zł/szt.,2026-12-27,2026-12-31,0.4,20.1,120.1,frisco.pl
+czekolada-milka,Czekolada mleczna Alpine Milk MILKA 90 g (Frisco.pl),Słodycze i bakalie,zł/szt.,2026-12-03,2026-12-31,1.0,14.3,114.3,frisco.pl
+wigilia-mo,Miód wielokwiatowy MIODY POLSKIE 400 g (Frisco.pl),Słodycze i bakalie,zł/opak.,2026-12-15,2026-12-28,2.0,13.3,113.3,frisco.pl
+wigilia-ro,Rodzynki sułtańskie HELIO 200 g (Frisco.pl),Słodycze i bakalie,zł/opak.,2026-12-15,2026-12-28,0.5,11.1,111.1,frisco.pl
+wafle,Wafle o smaku orzechowym JUTRZENKA 180 g (Frisco.pl),Słodycze i bakalie,zł/opak.,2026-12-03,2026-12-31,0.5,9.8,109.8,frisco.pl
+kinder-bueno,Wafel w białej czekoladzie wypełniony mleczno-orzechowym nadzieniem KINDER 39 g (Frisco.pl),Słodycze i bakalie,zł/szt.,2026-12-03,2026-12-31,0.4,8.4,108.4,frisco.pl
+zelki,Żelki owocowe wzbogacone witaminami NIMM2 90 g (Frisco.pl),Słodycze i bakalie,zł/opak.,2026-12-03,2026-12-31,0.4,8.4,108.4,frisco.pl
+pieguski,Ciastka z czekoladą MILKA 135 g (Frisco.pl),Słodycze i bakalie,zł/opak.,2026-12-03,2026-12-31,0.4,7.2,107.2,frisco.pl
+herbatniki,Półsłodkie herbatniki SAN 150 g (Frisco.pl),Słodycze i bakalie,zł/opak.,2026-12-03,2026-12-31,0.4,7.2,107.2,frisco.pl
+baton-zbozowy,Baton zbożowy z orzechami BAKALLAND 40 g (Frisco.pl),Słodycze i bakalie,zł/szt.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+czekolada-wedel,Czekolada klasyczna mleczna WEDEL 90 g (Frisco.pl),Słodycze i bakalie,zł/szt.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+wigilia-or,Orzechy włoskie łuskane KRESTO 100 g (Frisco.pl),Słodycze i bakalie,zł/opak.,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+popcorn-mikrofala,Popcorn solony do mikrofali BAKALLAND 90 g (Frisco.pl),Słodycze i bakalie,zł/szt.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+coca-cola,"Napój gazowany COCA-COLA 1,5 l (Frisco.pl)",Napoje,zł/butelka,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+napoj-owsiany,Napój roślinny Owies (bezglutenowy) TYMBARK 1 l (Frisco.pl),Napoje,zł/l,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+sok-hortex,Sok pomarańczowy 100% HORTEX 1 l (Frisco.pl),Napoje,zł/l,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+sok-tymbark,Sok 100% Pomarańcza TYMBARK 1 l (Frisco.pl),Napoje,zł/l,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+sok-tloczony,Sok pomarańczowy tłoczony ANDROS 1 l (Frisco.pl),Napoje,zł/l,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+woda-cisowianka,Naturalna niegazowana woda mineralna CISOWIANKA 9 l (Frisco.pl),Napoje,zł/zgrzewka,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+woda-butelki,"Woda PRIMAVERA niegazowana 6 × 1,5 l (Frisco.pl)",Napoje,zł/zgrzewka,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+kawa-ziarnista,Kawa ziarnista CAFE CREMA INTENSO JACOBS 1 kg (Frisco.pl),Kawa i herbata,zł/opak.,2026-12-03,2026-12-31,23.5,30.7,130.7,frisco.pl
+herbata-zielona,Herbata zielona (20 tor. w sasz.) TEEKANNE 35 g (Frisco.pl),Kawa i herbata,zł/opak.,2026-12-03,2026-12-31,1.2,20.0,120.0,frisco.pl
+kawa-rozpuszczalna,Kawa rozpuszczalna KRÖNUNG JACOBS 200 g (Frisco.pl),Kawa i herbata,zł/opak.,2026-12-12,2026-12-31,5.5,14.5,114.5,frisco.pl
+herbata,"Herbata czarna LIPTON Yellow Label, 92 torebki (Frisco.pl)",Kawa i herbata,zł/opak.,2026-12-02,2026-12-31,2.0,10.0,110.0,frisco.pl
+kakao,Kakao (extra ciemne) DECOMORRENO 150 g (Frisco.pl),Kawa i herbata,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+kawa-mielona,Kawa mielona JACOBS Krönung 500 g (Frisco.pl),Kawa i herbata,zł/opak.,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+kawa-eduscho,Kawa mielona EDUSCHO 250 g (Frisco.pl),Kawa i herbata,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+kawa-cronat,Kawa rozpuszczalna CRONAT GOLD JACOBS 200 g (Frisco.pl),Kawa i herbata,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+kawa-kapsulki,Kawa MK CAFE Espresso kapsułki 10 szt. (Frisco.pl),Kawa i herbata,zł/opak.,2026-12-17,2026-12-28,0.0,0.0,100.0,frisco.pl
+brokul-mrozony,HORTEX Brokuły różyczki mrożone 450 g (Frisco.pl),Dania gotowe i mrożonki,zł/opak.,2026-12-15,2026-12-28,1.3,12.6,112.6,frisco.pl
+pierogi-mieso,Pierogi domowe z mięsem mrożone JAWO 450 g (Frisco.pl),Dania gotowe i mrożonki,zł/opak.,2026-12-03,2026-12-31,1.4,11.0,111.0,frisco.pl
+paluszki-rybne,Złote paluszki rybne z fileta mrożone FROSTA 300 g (Frisco.pl),Dania gotowe i mrożonki,zł/opak.,2026-12-03,2026-12-31,1.5,10.5,110.5,frisco.pl
+frytki-mrozone,Frytki mrożone AVIKO Original 750 g (Frisco.pl),Dania gotowe i mrożonki,zł/kg,2026-12-15,2026-12-28,1.2,7.9,107.9,frisco.pl
+pizza-skladniki,Składniki na 2 domowe margherity (Frisco.pl),Dania gotowe i mrożonki,zł/koszyk,2026-11-30,2026-12-28,0.69,4.8,104.8,frisco.pl
+pizza-mrozona,Pizza z szynką DR. OETKER 410 g (Frisco.pl),Dania gotowe i mrożonki,zł/szt.,2026-12-03,2026-12-31,-0.5,-3.8,96.2,frisco.pl
+bukiet-warzyw,Bukiet warzyw kwiatowy mrożony HORTEX 450 g (Frisco.pl),Dania gotowe i mrożonki,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+pierogi-ruskie,Pierogi ruskie PROSTE HISTORIE 450 g (Frisco.pl),Dania gotowe i mrożonki,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+warzywa-patelnia,Warzywa na patelnię mrożone HORTEX 450 g (Frisco.pl),Dania gotowe i mrożonki,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+zupa-mrozona,Zupa jarzynowa mrożona HORTEX 450 g (Frisco.pl),Dania gotowe i mrożonki,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+domestos,Płyn do czyszczenia WC Original 1000ml DOMESTOS 1 l (Frisco.pl),Chemia gospodarcza,zł/butelka,2026-12-03,2026-12-31,6.0,46.2,146.2,frisco.pl
+recznik-papierowy,Ręcznik papierowy Extra Long 2szt VELVET (Frisco.pl),Chemia gospodarcza,zł/opak.,2026-12-03,2026-12-31,1.6,16.0,116.0,frisco.pl
+bryza-proszek,"Proszek do prania tkanin kolorowych 70 prań 4550g BRYZA 4,55 kg (Frisco.pl)",Chemia gospodarcza,zł/opak.,2026-12-03,2026-12-31,10.0,14.3,114.3,frisco.pl
+ajax,Płyn do czyszczenia uniwersalny Zielony 1000ml AJAX 1 l (Frisco.pl),Chemia gospodarcza,zł/butelka,2026-12-03,2026-12-31,-1.5,-11.1,88.9,frisco.pl
+somat,Tabletki do zmywarki All in One Extra 75 szt. SOMAT (Frisco.pl),Chemia gospodarcza,zł/opak.,2026-12-03,2026-12-31,5.5,7.4,107.4,frisco.pl
+worki-smieci,Worki na śmieci z taśmą 60l 10 szt. JAN NIEZBĘDNY (Frisco.pl),Chemia gospodarcza,zł/opak.,2026-12-03,2026-12-31,-0.4,-4.6,95.4,frisco.pl
+persil-proszek,PERSIL proszek do prania Deep Clean Color 80 prań (Frisco.pl),Chemia gospodarcza,zł/opak.,2026-12-15,2026-12-28,-4.0,-4.4,95.6,frisco.pl
+plyn-naczynia,Płyn do mycia naczyń LUDWIK Cytryna 900 ml (Frisco.pl),Chemia gospodarcza,zł/butelka,2026-12-02,2026-12-31,0.3,3.3,103.3,frisco.pl
+finish39,Finish Ultimate Lemon 39 szt. (Rossmann),Chemia gospodarcza,zł/opak.,2026-11-30,2026-12-28,0.0,0.0,100.0,rossmann.pl
+finish55,Finish Ultimate Lemon 55 szt. (Rossmann),Chemia gospodarcza,zł/opak.,2026-11-30,2026-12-15,0.0,0.0,100.0,rossmann.pl
+finish-plus35,Finish Ultimate Plus Lemon 35 szt. (Rossmann),Chemia gospodarcza,zł/opak.,2026-11-30,2026-12-15,0.0,0.0,100.0,rossmann.pl
+persil-kapsulki,PERSIL kapsułki do prania Power 60 szt. (Frisco.pl),Chemia gospodarcza,zł/opak.,2026-12-15,2026-12-28,0.0,0.0,100.0,frisco.pl
+ariel-proszek,"Proszek do prania tkanin kolorowych 20 prań Alpine Color 1100g ARIEL 1,1 kg (Frisco.pl)",Chemia gospodarcza,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+silan,"Skoncentrowany Płyn do płukania 50 prań Classic Fresh Sky 1100ml SILAN 1,1 l (Frisco.pl)",Chemia gospodarcza,zł/butelka,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+sidolux,Płyn do czyszczenia uniwersalny Kwiat Wiśni 1000ml SIDOLUX 1 l (Frisco.pl),Chemia gospodarcza,zł/butelka,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+zel-palmolive,Żel pod prysznic z mleczkiem oliwkowym PALMOLIVE 750 ml (Frisco.pl),Higiena,zł/butelka,2026-12-03,2026-12-31,9.0,40.9,140.9,frisco.pl
+mydlo-luksja,Mydło w płynie Mleczko bawełniane i Prowitamina B5 - zapas LUKSJA 900 ml (Frisco.pl),Higiena,zł/opak.,2026-12-03,2026-12-31,-1.0,-14.3,85.7,frisco.pl
+podpaski-bella,Podpaski Normal Maxi 10 szt BELLA (Frisco.pl),Higiena,zł/opak.,2026-12-03,2026-12-31,-0.5,-9.5,90.5,frisco.pl
+szampon-schauma,Szampon do włosów farbowanych i rozjaśnianych SCHWARZKOPF SCHAUMA 400 ml (Frisco.pl),Higiena,zł/butelka,2026-12-03,2026-12-31,1.5,9.5,109.5,frisco.pl
+rexona,Antyperspirant w aerozolu Active Protection+ Fresh REXONA 150 ml (Frisco.pl),Higiena,zł/szt.,2026-12-03,2026-12-31,-1.6,-8.6,91.4,frisco.pl
+papier,"Papier toaletowy VELVET, 8 rolek (Frisco.pl)",Higiena,zł/opak.,2026-12-02,2026-12-31,1.1,7.9,107.9,frisco.pl
+chusteczki-foxy,Chusteczki higieniczne w kartoniku 200 szt. FOXY (Frisco.pl),Higiena,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+pasta-blend-a-med,Pasta do zębów Classic Fresh BLEND-A-MED 75 ml (Frisco.pl),Higiena,zł/tubka,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+pasta-colgate,Pasta do zębów Original Mint COLGATE 75 ml (Frisco.pl),Higiena,zł/tubka,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+pieluchy-huggies,Pieluchy rozmiar 5 (11-25kg) HUGGIES 28 szt. (Frisco.pl),Dla dziecka,zł/opak.,2026-12-03,2026-12-31,-15.0,-25.9,74.1,frisco.pl
+nan-2,2 Mleko następne dla niemowląt po 6 miesiącu NESTLE 650 g (Frisco.pl),Dla dziecka,zł/opak.,2026-12-03,2026-12-31,-10.0,-20.0,80.0,frisco.pl
+kaszka-bobovita,Kaszka mleczno-ryżowa o smaku bananowym bezglutenowa - po 6 miesiącu BOBOVITA 230 g (Frisco.pl),Dla dziecka,zł/opak.,2026-12-03,2026-12-31,-1.4,-10.2,89.8,frisco.pl
+bebilon-2,2 Mleko następne z Pronutra-Advance Biotik po 6 miesiącu BEBILON 800 g (Frisco.pl),Dla dziecka,zł/opak.,2026-12-03,2026-12-31,6.5,8.4,108.4,frisco.pl
+chusteczki-pampers,99% WATER Chusteczki nawilżane dla dzieci 60 szt. PAMPERS (Frisco.pl),Dla dziecka,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+mus-tubka,Mus jabłkowo-bananowy w tubce KUBUŚ 100 g (Frisco.pl),Dla dziecka,zł/szt.,2026-12-27,2026-12-31,0.0,0.0,100.0,frisco.pl
+pieluchy-pampers,Pieluchy Rozmiar 5 Junior (11-18kg) 58 szt. PAMPERS (Frisco.pl),Dla dziecka,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+purina-one,Karma dla psów z łososiem i ryżem PURINA ONE 800 g (Frisco.pl),Dla zwierząt,zł/opak.,2026-12-03,2026-12-31,3.2,12.8,112.8,frisco.pl
+gourmet,Pokarm dla kotów - mus z drobiem (puszka) GOURMET 85 g (Frisco.pl),Dla zwierząt,zł/puszka,2026-12-03,2026-12-31,0.5,10.7,110.7,frisco.pl
+chappi,"Pokarm Suchy Pełnoporcjowy dla Psów z Drobiem CHAPPI 2,7 kg (Frisco.pl)",Dla zwierząt,zł/worek,2026-12-03,2026-12-31,-5.0,-10.4,89.6,frisco.pl
+felix,Karma dla kotów - Wybór smaków w galaretce 4x85g FELIX® 340 g (Frisco.pl),Dla zwierząt,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+zwirek,Żwirek bentonitowy uniwersalny SUPER BENEK 5 l (Frisco.pl),Dla zwierząt,zł/opak.,2026-12-03,2026-12-31,0.0,0.0,100.0,frisco.pl
+
+# Zmiana grup w % (średnia zmian % pozycji w grupie)
+grupa,pozycje,podrozalo,potanialo,bez_zmian,zmiana_proc
+Prąd,3,0,0,3,0.0
+Gaz,3,0,0,3,0.0
+Opał,2,0,0,2,0.0
+Wywóz śmieci,2,0,0,2,0.0
+Paliwa,3,2,1,0,1.6
+Paliwa w województwach,40,8,16,16,-2.1
+Komunikacja miejska,2,0,0,2,0.0
+Bilety miesięczne w miastach,39,0,0,39,0.0
+Abonamenty na telefon,6,0,0,6,0.0
+Serwisy i subskrypcje,6,0,0,6,0.0
+Zakupy,6,0,0,6,0.0
+Apteka,3,0,0,3,0.0
+Atrakcje dla rodzin,82,0,0,82,0.0
+Pieczywo,5,3,0,2,5.8
+Nabiał i jajka,22,1,2,19,-0.8
+Mięso i wędliny,16,6,2,8,0.9
+Ryby,6,2,2,2,-0.7
+Owoce,7,4,0,3,4.1
+Warzywa,14,2,2,10,0.6
+Produkty sypkie i konserwy,23,11,1,11,5.8
+Tłuszcze,6,1,2,3,-1.6
+Przyprawy i dodatki,8,3,1,4,7.5
+Słodycze i bakalie,13,9,0,4,7.7
+Napoje,7,0,0,7,0.0
+Kawa i herbata,9,4,0,5,8.4
+Dania gotowe i mrożonki,10,5,1,4,4.3
+Chemia gospodarcza,15,5,3,7,4.5
+Higiena,9,3,3,3,2.9
+Dla dziecka,7,1,3,3,-6.8
+Dla zwierząt,5,2,1,2,2.6
