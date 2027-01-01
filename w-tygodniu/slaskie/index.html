@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="/okolica.css?v=967511e5">
 <link rel="stylesheet" href="/zwarte.css?v=6ff63e9a">
 <link rel="stylesheet" href="/zdjecia_kart.css?v=f7b62158">
-<link rel="stylesheet" href="/zwykle.css?v=428a0276">
+<link rel="stylesheet" href="/zwykle.css?v=eb568a89">
 </head>
 <body class="dz-abonamenty rkpage okpage wepage olpage zkpage" data-baza="">
 <header class="ban k" id="ban"><div class="bin">
@@ -1320,6 +1320,7 @@ for (i = 0; i < W.length && out.length < 3; i++) { k = naj(W[(n + i) % W.length]
 for (i = 0; i < K.length && out.length < 3; i++) if (out.indexOf(K[i]) < 0 && !(K[i].s && uz[K[i].s])) { out.push(K[i]); if (K[i].s) uz[K[i].s] = 1; }
 return out;
 }
+function pelneDni(a, b) { var A = [], d = a; while (dzT(b) !== 0) b = plusD(b, 1); while (d <= b) { A.push(d); d = plusD(d, 1); } return A; }
 function kalendarz(dn, D, dz, X) {
 var M = 'styczeń luty marzec kwiecień maj czerwiec lipiec sierpień wrzesień październik listopad grudzień'.split(' '), MD = 'stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia'.split(' '), N = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'], T = 35, od = plusD(dz, -((dzT(dz) + 6) % 7)), str = 0, gdzie = '';
 function el(t, kl, tx) { var e = document.createElement(t); if (t === 'button') e.type = 'button'; if (kl) e.className = kl; if (tx) e.textContent = tx; return e; }
@@ -1332,7 +1333,7 @@ w = el('button', 'kal-w', 'Wszystkie dni'); w.setAttribute('aria-pressed', W.len
 ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'].forEach(function (y) { s.appendChild(el('span', '', y)); }); s.setAttribute('aria-hidden', 'true'); dn.appendChild(s);
 for (i = 0; i < n; i++) { d = plusD(a, i); t = N[dzT(d)] + ' ' + +d.slice(8) + ' ' + MD[+d.slice(5, 7) - 1];
 if (D.indexOf(d) < 0) { e = el('span', 'kal-x' + (d < dz ? ' kal-p' : ''), String(+d.slice(8))); e.setAttribute('aria-hidden', 'true'); }
-else { e = el('button', d === dz ? 'kal-dz' : '', String(+d.slice(8))); if (d === dz) e.appendChild(el('small', '', 'dziś')); ile = X.ile(d); e.setAttribute('data-k', d); e.setAttribute('aria-label', (d === dz ? 'dziś, ' : '') + t + ', ' + ile + ' ' + odmO(ile)); e.setAttribute('aria-pressed', X.jest(d) ? 'true' : 'false'); if (!ile && !X.jest(d)) e.className += ' we-zero';
+else { e = el('button', d === dz ? 'kal-dz' : '', String(+d.slice(8))); if (d === dz) e.appendChild(el('small', '', 'dziś')); ile = X.ile(d); e.setAttribute('data-k', d); e.setAttribute('aria-label', (d === dz ? 'dziś, ' : '') + t + ', ' + ile + ' ' + odmO(ile)); e.setAttribute('aria-pressed', X.jest(d) ? 'true' : 'false'); if (!ile && X.zw && X.zw()) { e.className += ' kal-zw'; e.setAttribute('aria-label', (d === dz ? 'dziś, ' : '') + t + ', miejsca w zwykłych cenach'); } else if (!ile && !X.jest(d)) e.className += ' we-zero';
 e.onclick = function () { gdzie = this.getAttribute('data-k'); X.klik(gdzie); }; }
 x.appendChild(e); }
 dn.appendChild(x); if (gdzie) { e = dn.querySelector('[data-k="' + gdzie + '"]'); gdzie = ''; if (e) e.focus({ preventScroll: true }); } }
@@ -1364,10 +1365,11 @@ var EL = all('.we-k'), L = PL ? zSkrotu(PL) : EL.map(function (e) { var d = e.da
 L.forEach(function (k) { [k.id].concat(k.al ? k.al.split(' ') : []).forEach(function (i) { byId[i] = byId[i] || k; }); }); EL.forEach(function (e) { byId[e.dataset.id].el = e; });
 var ile0 = L.length; L = L.filter(function (k) { if (zyje(k)) return true; if (k.el) k.el.hidden = true; return false; });
 if (PL) SK = L; if (ile0 && !L.length && g('we-past')) { g('we-past').hidden = false; if (zi) zi.hidden = true; }
-var DD = Object.keys(L.reduce(function (a, k) { k.D.forEach(function (d) { a[d] = 1; }); return a; }, {})).sort(), WK = weekendD(DD, dz), TY = tydzienD(DD);
-function wyb() { return DD.filter(function (d) { return dS[d]; }); }
+var DD = Object.keys(L.reduce(function (a, k) { k.D.forEach(function (d) { a[d] = 1; }); return a; }, {})).sort(), WK = weekendD(DD, dz), TY = tydzienD(DD), DK = DD;
+if (OP.kal && DD.length) DK = pelneDni(DD[0] < dz ? DD[0] : dz, DD[DD.length - 1]);
+function wyb() { return DK.filter(function (d) { return dS[d]; }); }
 function takie(A) { var W = wyb(); return A.length > 0 && W.join() === A.join(); }
-function ustaw(A) { dS = {}; A.forEach(function (d) { if (DD.indexOf(d) >= 0) dS[d] = true; }); }
+function ustaw(A) { dS = {}; A.forEach(function (d) { if (DK.indexOf(d) >= 0) dS[d] = true; }); }
 function dniAdres() { var W = wyb(); return !W.length ? '' : takie(WK) ? 'weekend' : takie(TY) ? 'tydzien' : takie([dz]) ? 'dzis' : takie([plusD(dz, 1)]) ? 'jutro' : W.join(','); }
 function dniZ(v) { return v === 'weekend' ? WK : v === 'tydzien' ? TY : v === 'dzis' ? [dz] : v === 'jutro' ? [plusD(dz, 1)] : v.split(','); }
 function maD(k) { var i, a = false; for (i in dS) if (dS[i]) { a = true; if (wDniu(k, i)) return true; } return !a; }
@@ -1451,7 +1453,7 @@ if (o0) { var a0 = document.createElement('a'); a0.href = (document.body.dataset
 var pl = g('ol-pl'); if (pl) pl.addEventListener('click', function () { var c = cel('polska'); pl.href = c.indexOf('#') < 0 ? c + '#polska' : c; });
 var mz = document.querySelector('.ol-w .mp-z'); if (mz && OP.sk) mz.addEventListener('toggle', function () { if (mz.open && !SK) fetch(OP.sk).then(function (r) { return r.json(); }).then(function (P) { SK = zSkrotu(P).filter(zyje); mapa(); }).catch(function () {}); });
 if (dn) { if (DD.length < 2) dn.hidden = true; else { dn.innerHTML = ''; dniPas(DD, dz).filter(function () { return !OP.kal; }).forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.dataset.d = x[0]; b.textContent = x[1]; dn.appendChild(b); B.push(b);
-b.addEventListener('click', function () { var v = x[0], A = v === 'weekend' ? WK : [v], wl = v && A.every(function (d) { return dS[d]; }); if (!v) dS = {}; else A.forEach(function (d) { dS[d] = !wl; }); odN(); adres(); }); }); if (OP.kal) KAL = kalendarz(dn, DD, dz, { jest: function (d) { return !!dS[d]; }, ile: function (d) { var o = opc(); return licz(function (k) { return wM(k, o) && maO(k, fd) && maK(k, bezZ(fv)) && wDniu(k, d); }); }, klik: function (d) { dS[d] = !dS[d]; odN(); adres(); }, czysc: function () { dS = {}; odN(); adres(); } }); } }
+b.addEventListener('click', function () { var v = x[0], A = v === 'weekend' ? WK : [v], wl = v && A.every(function (d) { return dS[d]; }); if (!v) dS = {}; else A.forEach(function (d) { dS[d] = !wl; }); odN(); adres(); }); }); if (OP.kal) KAL = kalendarz(dn, DK, dz, { zw: function () { return !!document.querySelector('.zc-k') && (!fv || (',' + fv + ',').indexOf(',zwykla,') >= 0); }, jest: function (d) { return !!dS[d]; }, ile: function (d) { var o = opc(); return licz(function (k) { return wM(k, o) && maO(k, fd) && maK(k, bezZ(fv)) && wDniu(k, d); }); }, klik: function (d) { dS[d] = !dS[d]; odN(); adres(); }, czysc: function () { dS = {}; odN(); adres(); } }); } }
 f.forEach(function (b) { b.addEventListener('click', function () { rodzKlik(b.dataset.f); odN(); adres(); }); });
 if (sz) { var czS = 0; sz.addEventListener('focus', function () { indeks().catch(function () {}); }); sz.addEventListener('input', function () { clearTimeout(czS); czS = setTimeout(function () { szuk(1); }, 350); });
 g('ol-sz').addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(czS); szuk(1); sz.blur(); }); }

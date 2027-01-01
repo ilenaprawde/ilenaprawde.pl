@@ -95,13 +95,15 @@ function kalendarz(dn, D, dz, X) {
     ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'].forEach(function (y) { s.appendChild(el('span', '', y)); }); s.setAttribute('aria-hidden', 'true'); dn.appendChild(s);
     for (i = 0; i < n; i++) { d = plusD(a, i); t = N[dzT(d)] + ' ' + +d.slice(8) + ' ' + MD[+d.slice(5, 7) - 1];
       if (D.indexOf(d) < 0) { e = el('span', 'kal-x' + (d < dz ? ' kal-p' : ''), String(+d.slice(8))); e.setAttribute('aria-hidden', 'true'); }
-      else { e = el('button', d === dz ? 'kal-dz' : '', String(+d.slice(8))); if (d === dz) e.appendChild(el('small', '', 'dziś')); ile = X.ile(d); e.setAttribute('data-k', d); e.setAttribute('aria-label', (d === dz ? 'dziś, ' : '') + t + ', ' + ile + ' ' + odmO(ile)); e.setAttribute('aria-pressed', X.jest(d) ? 'true' : 'false'); if (!ile && !X.jest(d)) e.className += ' we-zero';
+      else { e = el('button', d === dz ? 'kal-dz' : '', String(+d.slice(8))); if (d === dz) e.appendChild(el('small', '', 'dziś')); ile = X.ile(d); e.setAttribute('data-k', d); e.setAttribute('aria-label', (d === dz ? 'dziś, ' : '') + t + ', ' + ile + ' ' + odmO(ile)); e.setAttribute('aria-pressed', X.jest(d) ? 'true' : 'false'); if (!ile && X.zw && X.zw()) { e.className += ' kal-zw'; e.setAttribute('aria-label', (d === dz ? 'dziś, ' : '') + t + ', miejsca w zwykłych cenach'); } else if (!ile && !X.jest(d)) e.className += ' we-zero';
         e.onclick = function () { gdzie = this.getAttribute('data-k'); X.klik(gdzie); }; }
       x.appendChild(e); }
     dn.appendChild(x); if (gdzie) { e = dn.querySelector('[data-k="' + gdzie + '"]'); gdzie = ''; if (e) e.focus({ preventScroll: true }); } }
   var W0 = D.filter(X.jest)[0]; if (W0) str = Math.floor(nr(W0) / T);
   return rys;
 }
+// kalendarz ma każdy dzień do ostatniej niedzieli z ofertą: dni bez potwierdzonej oferty pokazują zwykłe ceny z dopiskiem „Sprawdź, czy otwarte” (1.01.2027)
+function pelneDni(a, b) { var A = [], d = a; while (dzT(b) !== 0) b = plusD(b, 1); while (d <= b) { A.push(d); d = plusD(d, 1); } return A; }
 function odmO(n) { return n === 1 ? 'oferta' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'oferty' : 'ofert'; }
 function zdanieO(n, all, f) { return f ? n + ' z ' + all + ' ofert.' : n + ' ' + odmO(n) + ' na najbliższe dni.'; }
 
@@ -337,11 +339,12 @@ function przegladarka(NAR) {
   L.forEach(function (k) { [k.id].concat(k.al ? k.al.split(' ') : []).forEach(function (i) { byId[i] = byId[i] || k; }); }); EL.forEach(function (e) { byId[e.dataset.id].el = e; });
   var ile0 = L.length; L = L.filter(function (k) { if (zyje(k)) return true; if (k.el) k.el.hidden = true; return false; });
   if (PL) SK = L; if (ile0 && !L.length && g('we-past')) { g('we-past').hidden = false; if (zi) zi.hidden = true; }
-  var DD = Object.keys(L.reduce(function (a, k) { k.D.forEach(function (d) { a[d] = 1; }); return a; }, {})).sort(), WK = weekendD(DD, dz), TY = tydzienD(DD);
+  var DD = Object.keys(L.reduce(function (a, k) { k.D.forEach(function (d) { a[d] = 1; }); return a; }, {})).sort(), WK = weekendD(DD, dz), TY = tydzienD(DD), DK = DD;
+  /*N*/if (OP.kal && DD.length) DK = pelneDni(DD[0] < dz ? DD[0] : dz, DD[DD.length - 1]);/*-N*/
   // --- wybór dni ---
-  function wyb() { return DD.filter(function (d) { return dS[d]; }); }
+  function wyb() { return DK.filter(function (d) { return dS[d]; }); }
   function takie(A) { var W = wyb(); return A.length > 0 && W.join() === A.join(); }
-  function ustaw(A) { dS = {}; A.forEach(function (d) { if (DD.indexOf(d) >= 0) dS[d] = true; }); }
+  function ustaw(A) { dS = {}; A.forEach(function (d) { if (DK.indexOf(d) >= 0) dS[d] = true; }); }
   function dniAdres() { var W = wyb(); return !W.length ? '' : takie(WK) ? 'weekend' : takie(TY) ? 'tydzien' : takie([dz]) ? 'dzis' : takie([plusD(dz, 1)]) ? 'jutro' : W.join(','); }
   function dniZ(v) { return v === 'weekend' ? WK : v === 'tydzien' ? TY : v === 'dzis' ? [dz] : v === 'jutro' ? [plusD(dz, 1)] : v.split(','); }
   // --- warunki, liczby ---
@@ -438,7 +441,7 @@ function przegladarka(NAR) {
   var pl = g('ol-pl'); if (pl) pl.addEventListener('click', function () { var c = cel('polska'); pl.href = c.indexOf('#') < 0 ? c + '#polska' : c; });
   var mz = document.querySelector('.ol-w .mp-z'); if (mz && OP.sk) mz.addEventListener('toggle', function () { if (mz.open && !SK) fetch(OP.sk).then(function (r) { return r.json(); }).then(function (P) { SK = zSkrotu(P).filter(zyje); mapa(); }).catch(function () {}); });
   if (dn) { if (DD.length < 2) dn.hidden = true; else { dn.innerHTML = ''; dniPas(DD, dz)/*N*/.filter(function () { return !OP.kal; })/*-N*/.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.dataset.d = x[0]; b.textContent = x[1]; dn.appendChild(b); B.push(b);
-    b.addEventListener('click', function () { var v = x[0], A = v === 'weekend' ? WK : [v], wl = v && A.every(function (d) { return dS[d]; }); if (!v) dS = {}; else A.forEach(function (d) { dS[d] = !wl; }); odN(); adres(); }); }); /*N*/if (OP.kal) KAL = kalendarz(dn, DD, dz, { jest: function (d) { return !!dS[d]; }, ile: function (d) { var o = opc(); return licz(function (k) { return wM(k, o) && maO(k, fd) && maK(k, bezZ(fv)) && wDniu(k, d); }); }, klik: function (d) { dS[d] = !dS[d]; odN(); adres(); }, czysc: function () { dS = {}; odN(); adres(); } }); /*-N*/} }
+    b.addEventListener('click', function () { var v = x[0], A = v === 'weekend' ? WK : [v], wl = v && A.every(function (d) { return dS[d]; }); if (!v) dS = {}; else A.forEach(function (d) { dS[d] = !wl; }); odN(); adres(); }); }); /*N*/if (OP.kal) KAL = kalendarz(dn, DK, dz, { zw: function () { return !!document.querySelector('.zc-k') && (!fv || (',' + fv + ',').indexOf(',zwykla,') >= 0); }, jest: function (d) { return !!dS[d]; }, ile: function (d) { var o = opc(); return licz(function (k) { return wM(k, o) && maO(k, fd) && maK(k, bezZ(fv)) && wDniu(k, d); }); }, klik: function (d) { dS[d] = !dS[d]; odN(); adres(); }, czysc: function () { dS = {}; odN(); adres(); } }); /*-N*/} }
   f.forEach(function (b) { b.addEventListener('click', function () { rodzKlik(b.dataset.f); odN(); adres(); }); });
   if (sz) { var czS = 0; sz.addEventListener('focus', function () { indeks().catch(function () {}); }); sz.addEventListener('input', function () { clearTimeout(czS); czS = setTimeout(function () { szuk(1); }, 350); });
     g('ol-sz').addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(czS); szuk(1); sz.blur(); }); }
@@ -469,7 +472,7 @@ const BRAK_MIASTA = 'Nie mamy teraz ofert dla tego miasta. Pokazujemy całe woje
 const zwarty = t => t.replace(/\n\s+/g, '\n').replace(/^\s*\/\/ .*$/gm, '').replace(/\n{2,}/g, '\n');
 // N413: dawny układ = skrypt bez fragmentów /*N*/…/*-N*/, nowy = z nimi i z dwiema funkcjami więcej
 const bezN = t => t.replace(/\n[ \t]*\/\*N\*\/\n[^]*?\n[ \t]*\/\*-N\*\/(?=\n)/g, '').replace(/\/\*N\*\/[^]*?\/\*-N\*\//g, ''), zN = t => t.replace(/\/\*-?N\*\//g, '');
-const skrypt = nowy => `(function(){${[przeplot, plusD, dzT, krD, weekendD, tydzienD, zakresyD, dniPas, kiedyO, kiedyB, kolej, zyjeO, razO, odmO, zdanieO, ...(nowy ? [krotkoO, trzyO, kalendarz] : []), FORM, przegladarka].map(f => zwarty((nowy ? zN : bezN)(f.toString()))).join('\n')}\nvar slug=${slug.toString()},BRAK_MIASTA=${JSON.stringify(BRAK_MIASTA)};\nprzegladarka(${ILE_NARAZ});${MP.JS}})()`;
+const skrypt = nowy => `(function(){${[przeplot, plusD, dzT, krD, weekendD, tydzienD, zakresyD, dniPas, kiedyO, kiedyB, kolej, zyjeO, razO, odmO, zdanieO, ...(nowy ? [krotkoO, trzyO, pelneDni, kalendarz] : []), FORM, przegladarka].map(f => zwarty((nowy ? zN : bezN)(f.toString()))).join('\n')}\nvar slug=${slug.toString()},BRAK_MIASTA=${JSON.stringify(BRAK_MIASTA)};\nprzegladarka(${ILE_NARAZ});${MP.JS}})()`;
 const JS = skrypt(false), JS_N = skrypt(true);
 
 // N409 (decyzja Pawła 25.12.2026): kto wybrał kiedyś województwo (zapis tylko po wyborze), od razu widzi jego listę – także z menu. Przed rysowaniem strony, żeby
