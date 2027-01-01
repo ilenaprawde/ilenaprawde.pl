@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:poznan-lodowisko-stary-rynek-swieta@ilenaprawde.pl
-DTSTAMP:20261231T050000Z
+DTSTAMP:20270101T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T110000
 DTEND;TZID=Europe/Warsaw:20270102T220000
 SUMMARY:Lodowisko na Starym Rynku w Poznaniu – 20 zł\, ulgowy 15 zł

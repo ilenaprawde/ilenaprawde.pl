@@ -1,16 +1,16 @@
 {
  "_info": "N214: generowane przez zbuduj.js z RANKING w dane.js (nie edytuj ręcznie). kw = zł na rok wg dzisiejszych cen w kalkulatorach.",
- "data": "2026-12-31",
+ "data": "2027-01-01",
  "pozycje": [
   {
    "id": "papierosy",
    "porada": "Rzuć palenie: paczka dziennie mniej",
-   "zl_rok": 7529.95,
+   "zl_rok": 8957.1,
    "grupa": null,
    "kalkulator": "papierosy",
    "odcinek": 53,
    "zalezy": "Tylko jeśli palisz. Liczy się cena paczki i to, ile palisz.",
-   "przyklad": "Paczka dziennie w średniej cenie 20,63 zł (Ministerstwo Finansów).",
+   "przyklad": "Paczka dziennie w średniej cenie 24,54 zł (Ministerstwo Finansów).",
    "krotko": "Paczka papierosów dziennie."
   },
   {
@@ -59,7 +59,7 @@
   {
    "id": "pizza-dom",
    "porada": "Pizza w domu zamiast z dowozu",
-   "zl_rok": 970.92,
+   "zl_rok": 971.04,
    "grupa": "pizza",
    "kalkulator": "pizza",
    "odcinek": 25,
@@ -103,7 +103,7 @@
   {
    "id": "frytki-domowe",
    "porada": "Frytki z ziemniaków zamiast mrożonych",
-   "zl_rok": 363.85,
+   "zl_rok": 363.74,
    "grupa": null,
    "kalkulator": "frytki",
    "odcinek": 54,
@@ -180,7 +180,7 @@
   {
    "id": "czajnik",
    "porada": "Gotuj tyle wody, ile wypijesz",
-   "zl_rok": 187.42,
+   "zl_rok": 185.44,
    "grupa": null,
    "kalkulator": "czajnik",
    "odcinek": 2,
@@ -200,26 +200,26 @@
    "krotko": "1 kapsułka dziennie, przez cały rok."
   },
   {
-   "id": "g12",
-   "porada": "Tańszy prąd w nocy (taryfa G12)",
-   "zl_rok": 146.96,
-   "grupa": null,
-   "kalkulator": "g12",
-   "odcinek": 21,
-   "zalezy": "Zależy od tego, ile prądu zużywasz w tańszych godzinach – opłaca się już od ok. jednej czwartej.",
-   "przyklad": "2000 kWh rocznie, 40% w tańszych godzinach (Tauron).",
-   "krotko": "2000 kWh rocznie, 40% w tańszych godzinach."
-  },
-  {
    "id": "airfryer",
    "porada": "Airfryer zamiast piekarnika",
-   "zl_rok": 141.83,
+   "zl_rok": 140.33,
    "grupa": null,
    "kalkulator": "airfryer",
    "odcinek": 12,
    "zalezy": "Zależy od tego, jak często pieczesz.",
    "przyklad": "Kurczak 4 razy w tygodniu (test Stiftung Warentest); airfryer trzeba mieć.",
    "krotko": "Kurczak 4 razy w tygodniu."
+  },
+  {
+   "id": "g12",
+   "porada": "Tańszy prąd w nocy (taryfa G12)",
+   "zl_rok": 136.56,
+   "grupa": null,
+   "kalkulator": "g12",
+   "odcinek": 21,
+   "zalezy": "Zależy od tego, ile prądu zużywasz w tańszych godzinach – opłaca się już od ok. jednej czwartej.",
+   "przyklad": "2000 kWh rocznie, 40% w tańszych godzinach (Tauron).",
+   "krotko": "2000 kWh rocznie, 40% w tańszych godzinach."
   },
   {
    "id": "pokoj",
@@ -279,7 +279,7 @@
   {
    "id": "czuwanie",
    "porada": "Stary sprzęt wyłączaj listwą, nie pilotem",
-   "zl_rok": 85.33,
+   "zl_rok": 84.43,
    "grupa": null,
    "kalkulator": "czuwanie",
    "odcinek": 1,
@@ -323,7 +323,7 @@
   {
    "id": "led",
    "porada": "Żarówka LED zamiast zwykłej",
-   "zl_rok": 54.93,
+   "zl_rok": 54.35,
    "grupa": null,
    "kalkulator": "led",
    "odcinek": 30,
@@ -378,7 +378,7 @@
   {
    "id": "lampki",
    "porada": "Lampki choinkowe na wyłącznik czasowy",
-   "zl_rok": 17.97,
+   "zl_rok": 17.78,
    "grupa": null,
    "kalkulator": "lampki",
    "odcinek": 10,

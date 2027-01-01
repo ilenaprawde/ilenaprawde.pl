@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:helios-gniezno-superwtorek-tydzien@ilenaprawde.pl
-DTSTAMP:20261231T050000Z
+DTSTAMP:20270101T050000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Kino Helios: we wtorek film za 18\,90 zł

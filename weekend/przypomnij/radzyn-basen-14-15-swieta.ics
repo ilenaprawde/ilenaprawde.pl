@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:radzyn-basen-14-15-swieta@ilenaprawde.pl
-DTSTAMP:20261231T050000Z
+DTSTAMP:20270101T050000Z
 DTSTART;TZID=Europe/Warsaw:20270102T140000
 DTEND;TZID=Europe/Warsaw:20270102T150000
 SUMMARY:Basen w Radzyniu Podlaskim – o 14:00 za 10 zł\, ulgowy 7 zł

@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gdansk-problem-bouldering-do-15-tydzien@ilenaprawde.pl
-DTSTAMP:20261231T050000Z
-DTSTART;TZID=Europe/Warsaw:20261231T080000
-DTEND;TZID=Europe/Warsaw:20261231T150000
+DTSTAMP:20270101T050000Z
+DTSTART;TZID=Europe/Warsaw:20270104T080000
+DTEND;TZID=Europe/Warsaw:20270104T150000
 SUMMARY:Ścianka Problem Bouldering w Gdańsku – do 15:00 taniej
 LOCATION:Gdańsk
 DESCRIPTION:33 zł za osobę zamiast 42 zł. Wspinaczka na niskich ścian

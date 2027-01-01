@@ -4,7 +4,7 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:krakow-apteka-pod-orlem-sroda-bezplatnie-tydzien@ilenaprawde.pl
-DTSTAMP:20261231T050000Z
+DTSTAMP:20270101T050000Z
 DTSTART;TZID=Europe/Warsaw:20270113T090000
 DTEND;TZID=Europe/Warsaw:20270113T170000
 SUMMARY:Apteka pod Orłem – w środę za darmo

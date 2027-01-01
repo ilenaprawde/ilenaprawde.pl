@@ -4,9 +4,9 @@ PRODID:-//Ile Naprawde//Na weekend//PL
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:piaseczno-lodowisko-swieta@ilenaprawde.pl
-DTSTAMP:20261231T050000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
+DTSTAMP:20270101T050000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
 SUMMARY:Piaseczno: lodowisko w święta i sylwestra – 15 zł
 LOCATION:Piaseczno
 DESCRIPTION:15 zł za osobę · rodzina 2+2: 50 zł. Miejskie lodowisko o
