@@ -1,0 +1,11 @@
+/* „W okolicy” – miejsca w zwykłych cenach pod przyciskiem (strony_zwykle.js) */
+.zc-b{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:10px 0 12px;padding:8px 14px;border:1.5px solid var(--akc);border-radius:12px;background:none;color:var(--akc);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.zc-b i{font-style:normal;font-weight:500}.zc-b[aria-expanded=true]{background:var(--akc-tlo)}.zc-b:disabled{opacity:.55;cursor:default}.zc-b:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+.zc{margin:8px 0 8px;scroll-margin-top:120px}.zc h2{margin:0 0 4px;font-size:22px}.zc .pyt{margin:0 0 10px}.zc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.zc-k{background:var(--karta,#fff);border:1px solid var(--linia);border-radius:16px}.zc-k[hidden]{display:none}
+.zc-k summary{position:relative;display:block;min-height:120px;box-sizing:border-box;padding:10px 24px 10px 114px;cursor:pointer;list-style:none;border-radius:16px}.zc-k summary::-webkit-details-marker{display:none}
+.zc-k summary::after{content:"";position:absolute;right:12px;bottom:18px;width:8px;height:8px;border:solid var(--akc);border-width:0 2px 2px 0;transform:rotate(45deg)}.zc-k details[open]>summary::after{transform:rotate(225deg);bottom:12px}
+.zc-k summary:focus-visible{outline:3px solid var(--akc);outline-offset:-3px}
+.zc-c{display:block;font-size:16px;color:var(--mut);line-height:1.35}.zc-c b{font-size:22px;color:var(--tekst);line-height:1.25}.zc-z{display:inline-block;margin:2px 0;padding:1px 8px;border-radius:8px;background:var(--linia);font-size:14px;font-weight:700}
+.olpage .zc-k h3{margin:2px 0;font-size:17px;line-height:1.3;text-transform:none;letter-spacing:0;color:var(--tekst);font-weight:700}.zc-g b{white-space:nowrap;color:var(--tekst)}.zc-g{display:block;font-size:16px;line-height:1.35;color:var(--mut);font-weight:500}.zc-w{padding:0 14px 12px}.zc-w p{margin:6px 0;font-size:16px}
+@media(min-width:760px){.zc ul{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}

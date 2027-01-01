@@ -1745,6 +1745,12 @@ ${probaW ? '' : analityka}
     if (P) { Object.entries(P.pliki).forEach(([w, x]) => wyjscie(`karty-${w}.json`, JSON.stringify(x))); wyjscie('skrot.json', skr); }
     return P; };
     const P = wersjaW(OKOL && SO.NOWY(), false); if (!SO.NOWY()) wersjaW(true, true); if (OKOL && SZK.U.okolica !== true) wersjaW(true, true, true);
+    // miejsca w zwykłych cenach (zgoda właściciela na próbę 1.01.2027): /proba/zwykle/weekend/… = żywa strona + sekcja ukryta pod przyciskiem; na żywo dopiero przy dane/zwykle_ceny.json → na_zywo: true
+    const ZW = require('./strony_zwykle.js'), CSS_ZC = `<link rel="stylesheet" href="/zwykle.css?v=${V('zwykle.css')}">\n`;
+    if (!proba && OKOL) ['', ...SW.WOJ.map(w => w[1])].forEach(s => {
+      const p = `weekend/${s ? s + '/' : ''}index.html`, t = ZW.dodaj(fs.readFileSync(p, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>');
+      if (ZW.U.na_zywo === true) return [p, p.replace('weekend/', 'w-tygodniu/')].forEach((q, i) => zapisz(cel(q), i ? ZW.dodaj(fs.readFileSync(q, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>') : t));
+      PROBY.push(['proba/zwykle/' + p, ZW.proba(t, analityka)]); });
     if (!proba) {
       ['weekend/karty.json', 'w-tygodniu/karty.json', 'w-tygodniu/przypomnij'].forEach(f => fs.rmSync(f, { recursive: true, force: true }));
       fs.readdirSync('weekend').forEach(n => { const m = /^karty-([a-z-]+)\.json$/.exec(n); if ((m && !(P && P.pliki[m[1]])) || (n === 'skrot.json' && !P)) fs.rmSync('weekend/' + n); });
