@@ -4370,6 +4370,36 @@
    "a": "Sienna 39, Warszawa",
    "y": 52.23185,
    "x": 21.00182
+  },
+  "Stargard, Sportowa 32": {
+   "a": "Sportowa 32, Stargard",
+   "y": 53.35074,
+   "x": 15.03559
+  },
+  "Nowa Sól, plac ReOdra": {
+   "a": "plac ReOdra przy wieży zegarowej, ul. Bawełniana, Nowa Sól",
+   "y": 51.7953,
+   "x": 15.7149
+  },
+  "Świebodzin, Sikorskiego 25": {
+   "a": "Sikorskiego 25, Świebodzin",
+   "y": 52.24527,
+   "x": 15.52677
+  },
+  "Drawsko Pomorskie, Dworcowa": {
+   "a": "ul. Dworcowa, obok hali sportowej, Drawsko Pomorskie",
+   "y": 53.5251,
+   "x": 15.8169
+  },
+  "Jastrzębie-Zdrój, kościół św. Katarzyny": {
+   "a": "kościół św. Katarzyny, Jastrzębie Górne",
+   "y": 49.9585,
+   "x": 18.5966
+  },
+  "Bielsk Podlaski, ratusz": {
+   "a": "plac Jana Pawła II, przed ratuszem, Bielsk Podlaski",
+   "y": 52.7709,
+   "x": 23.1923
   }
  },
  "reguly": [
@@ -8236,6 +8266,10 @@
   ],
   "Świebodzin|osir.swiebodzin.pl": [
    [
+    "odowisko",
+    "Świebodzin, Sikorskiego 25"
+   ],
+   [
     "basen",
     "Świebodzin, Sulechowska 6"
    ]
@@ -8643,6 +8677,10 @@
    [
     "^Kino Centrum w Jastrzębiu",
     "Jastrzębie-Zdrój, Kino Centrum"
+   ],
+   [
+    "oncerty organowe",
+    "Jastrzębie-Zdrój, kościół św. Katarzyny"
    ]
   ],
   "Sosnowiec|helios.pl": [
@@ -9189,6 +9227,30 @@
    [
     "^Fabryka Wody – aquapark",
     "Szczecin, 1 Maja 35"
+   ]
+  ],
+  "Stargard|osir.stargard.pl": [
+   [
+    "odowisko",
+    "Stargard, Sportowa 32"
+   ]
+  ],
+  "Nowa Sól|nowasol.pl": [
+   [
+    "odowisko",
+    "Nowa Sól, plac ReOdra"
+   ]
+  ],
+  "Drawsko Pomorskie|drawsko.pl": [
+   [
+    "odowisko",
+    "Drawsko Pomorskie, Dworcowa"
+   ]
+  ],
+  "Bielsk Podlaski|umbielskpodlaski.pl": [
+   [
+    "odowisko",
+    "Bielsk Podlaski, ratusz"
    ]
   ]
  }
