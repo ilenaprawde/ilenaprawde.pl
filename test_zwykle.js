@@ -3,6 +3,7 @@ const fs = require('fs'), Z = require('./strony_zwykle.js'), W = require('./stro
 const ok = (w, o, x) => { n++; if (!w) { zle++; console.log('BŁĄD', o, x === undefined ? '' : JSON.stringify(x)); } };
 const dzis = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date()), czyt = f => { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return ''; } };
 Z.U.karty.forEach(k => { ok(!Z.blad(k).length, k.id + ': dane', Z.blad(k)); ok(W.some(w => w[1] === k.woj), k.id + ': województwo'); ok(Array.isArray(k.cyt) && k.cyt.length > 0 && k.cyt.every(c => /\d/.test(c)), k.id + ': cytat z ceną dla automatu', k.cyt); ok(!(k.kwDo <= k.kw), k.id + ': zakres cen', [k.kw, k.kwDo]); ok(k.zrd <= dzis, k.id + ': data w przyszłości', k.zrd); ok(!/kiedyś|okazj|promocj/i.test([k.t, k.opis, k.war].join(' ')), k.id + ': słowa promocji'); });
+{ const C = Z.karty('', dzis).filter(k => /^ma-/.test(k.id)); ok(C.length > 20 && C.every(k => k.p && !/sezon|zimą|zamkni|nieczynn/i.test(k.war) && (k.bc ? k.kw === null : k.kw > 0)), 'całoroczne miejsca z mapy: punkt, cena albo „Cena na stronie”, bez sezonowych', C.length); }
 ok(new Set(Z.U.karty.map(k => k.id)).size === Z.U.karty.length, 'powtórzone id');
 const zywe = Z.U.na_zywo === true && Z.U.filtr === true;   // false = próba /proba/filtry/, żywa strona bez zmian
 ['', ...W.map(w => w[1])].forEach(s => { const q = `weekend/${s ? s + '/' : ''}index.html`, t = czyt(zywe ? q : 'proba/filtry/' + q), L = Z.karty(s, dzis), o = s || 'Polska';
