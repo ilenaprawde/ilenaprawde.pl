@@ -99,4 +99,4 @@ html = html.replace(/<select id="we-woj"[^]*?<\/select>/, x => x.replace(/(<opti
 // strona próby: noindex, bez danych strukturalnych, licznika i analityki; linki do województw zostają w próbie
 const proba = (t, analityka) => t.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace(/<meta property="og:url"[^>]*>\n?/, '').replace(/<meta name="robots"[^>]*>\n?/, '').replace('<title>', '<meta name="robots" content="noindex, nofollow">\n<title>Próba – ')
   .replace(/\n<script src="\/licznik\.js[^>]*><\/script>/, '').replace(analityka || '\u0000', '').replace(/href="\/weekend\/((?:[a-z-]+\/)?(?:#[a-z]+)?)"/g, 'href="/proba/zwykle/weekend/$1"');
-module.exports = { CALY, filtr, ADR_F, U, grupa, karty, dodaj, proba, blad };
+module.exports = { CALY, karta, filtr, ADR_F, U, grupa, karty, dodaj, proba, blad };

@@ -54,3 +54,8 @@
 .mk-le i{width:14px;height:14px;border-radius:50%;flex:none}.mk-le .mk-gr{width:22px;height:22px;box-sizing:border-box;border:2px solid #FFD93B;background:#1C1B19;color:#fff;font:700 13px/18px system-ui,sans-serif;text-align:center}
 @media(min-width:900px){.mk-o{display:flex;flex-direction:column}.mk-o .mk-le{order:-1;margin:0 0 8px}.mk-le button,.mk-le span{min-height:34px}}
 #we-wid{margin:2px 0 6px;font-size:16px}#we-wid[hidden]{display:none}#we-wid button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--akc);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* strony miast /weekend/<miasto>/ (strony_miasta.js) */
+.mi-s{margin:22px 0 0;scroll-margin-top:96px}.mi-s>h2{margin:0 0 2px;font-size:22px;text-align:left}.mi-s>.pyt{margin:0 0 8px;text-align:left}.mi-s[hidden]{display:none}.mi-s .zw-l>li:not([hidden]){display:flex;flex-direction:column}
+.mi-w{display:block;margin:12px auto 0;min-height:44px;padding:8px 18px;border:1.5px solid var(--akc);border-radius:12px;background:none;color:var(--akc);font:inherit;font-size:16px;font-weight:700;cursor:pointer}.mi-w[hidden]{display:none}
+.mi-c table{width:100%;max-width:640px;border-collapse:collapse;font-size:16px}.mi-c th,.mi-c td{padding:9px 6px;border-top:1px solid var(--linia);text-align:left;vertical-align:top}.mi-c thead th{border:0;font-size:14px;color:var(--mut);font-weight:500}.mi-c.mi-c tbody th{font-weight:500;font-size:16px}.mi-c td{white-space:nowrap;font-weight:600}.mi-c a{display:inline-block;padding:6px 0;margin:-6px 0}
+.mi-l{margin:12px 0 0}.mi-li a,.mipage .pyt a{display:inline-flex;align-items:center;min-height:44px}

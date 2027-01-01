@@ -12,12 +12,12 @@ const punktyK = k => { if (k.woj !== 'mazowieckie') { const ad = /^(?:ul\. )?(.+
 const MA = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'dane/mapa_atrakcje.json'), 'utf8')).miejsca.filter(k => !ZW.CALY(k)); } catch (e) { return []; } })();   // całoroczne są na liście (strony_zwykle.js → caloroczne)
 const maO = (k, dzis) => { const c = k.kw != null && (new Date(dzis) - new Date(k.zrd)) / 864e5 <= 60; return { c: c ? SW.kwota(k.kw) : 'Cena na stronie', w: c ? k.kw : null, r: 'b', n: 'Sezonowo', z: /[Zz]amkni|^Nieczynn|^Otwarcie|^Czynne od|od wiosny do jesieni/.test(k.sez) ? 'zimą zamknięte' : 'sezonowo', t: k.t, kd: k.sez, m2: k.t, g: k.g, u: k.url, i: 'ma-' + k.id, mi: k.miasto }; };
 const RN = { darmo: 'Za darmo', taniej: 'Promocja', niedroga: 'Niedrogo' };
-function daneW(s, D) {
-  const L = SW.bazowa(D.karty.filter(k => k.woj === s)), ob = SO.obrazek(L, D.dzis), P = {}, bez = [];
+function daneW(s, D, tylko) {   // tylko = te miejscowości (strona miasta, strony_miasta.js)
+  const wM = k => !tylko || tylko.includes(k.miasto), L = SW.bazowa(D.karty.filter(k => k.woj === s)).filter(wM), ob = SO.obrazek(L, D.dzis), P = {}, bez = [];
   const skr = n => n.replace(/^Agencja Rozwoju Miasta Siedlce – /, '').replace(/ \((Aktywna Warszawa|ICDS)\)$/, '');
   const of = L.map(k => { const C = SW.cenaK(k); return { k, o: { c: C.kw, w: k.rodzaj === 'darmo' ? 0 : k.za === 'brak' || k.kw == null ? null : k.kw, r: k.rodzaj[0], n: RN[k.rodzaj], t: k.t, kd: ob[k.id].gdzie.split(' · ').slice(1).join(' · '), m2: skr(k.org || k.t), g: ZW.grupa(k), u: `/weekend/${s}/#w-${k.id}`, i: k.id } }; })
-    .concat(ZW.karty(s, D.dzis).map(k => ({ k, o: { c: k.bc ? 'Cena na stronie' : SW.kwota(k.kw), w: k.kw, r: 'z', n: k.bc ? 'Sprawdź' : 'Zwykła cena', t: k.t, kd: k.g && k.war ? k.war + ' Godziny sprawdź przed wyjściem.' : 'Godziny sprawdź przed wyjściem', m2: k.t, g: ZW.grupa(k), u: k.url, i: k.id } })))
-    .concat(MA.filter(k => k.woj === s).map(k => ({ k, o: maO(k, D.dzis) })));
+    .concat(ZW.karty(s, D.dzis).filter(wM).map(k => ({ k, o: { c: k.bc ? 'Cena na stronie' : SW.kwota(k.kw), w: k.kw, r: 'z', n: k.bc ? 'Sprawdź' : 'Zwykła cena', t: k.t, kd: k.g && k.war ? k.war + ' Godziny sprawdź przed wyjściem.' : 'Godziny sprawdź przed wyjściem', m2: k.t, g: ZW.grupa(k), u: k.url, i: k.id } })))
+    .concat(MA.filter(k => k.woj === s && wM(k)).map(k => ({ k, o: maO(k, D.dzis) })));
   of.forEach(({ k, o }) => { const p = k.p ? [k.p].filter(x => M.punkty[x]) : punktyK(k); if (!p.length) return bez.push(Object.assign({ m: k.miasto }, o)); p.forEach(a => (P[a] = P[a] || { a: M.punkty[a].a, y: M.punkty[a].y, x: M.punkty[a].x, o: [] }, P[a].o.push(o))); });
   return { pk: Object.values(P).map(x => ({ a: x.a, y: x.y, x: x.x, o: x.o })), bez, ile: of.length };
 }
@@ -161,7 +161,7 @@ function mapka(DN, RO, S, GR, RZ, PK) {
 const mapkaHtml = (s, baza, ikona) => `<div class="mk-o"><div id="mk" role="region" aria-label="Mapa miejsc"><p>Wczytuję mapę…</p></div><div class="mk-le" id="mk-le" role="group" aria-label="Rodzaje miejsc: kolory na mapie i filtr"></div><p class="mk-i" id="mk-i" role="status" hidden></p><div class="mk-p" id="mk-p" hidden></div></div><a class="ol-pl ol-map" href="${baza}/weekend/mapa/${s ? '#' + s : ''}">${ikona('map-pin', 'tik m')}Duża mapa i „Najbliżej mnie”</a>`;
 // Cała Polska (s = ''): punkty z pliku /weekend/mapa/punkty.json (zapisuje zbuduj.js), żeby strona była lekka
 const punktyPL = D => JSON.stringify(dane(D).pk), skrot = t => require('crypto').createHash('sha1').update(t).digest('hex').slice(0, 8);
-const mapkaJs = (s, D) => { const X = s ? daneW(s, D) : dane(D), GR = require('./mapa_polski_dane.js'), PK = '/weekend/mapa/punkty.json?v=' + skrot(s ? punktyPL(D) : JSON.stringify(X.pk)); return `<script>(function(){var PK='${PK}';${SO.zwarty(warstwy.toString())};(${SO.zwarty(mapka.toString())})(${s ? SW.wSkrypt(X.pk) : 'PK'},${SW.wSkrypt(RODZ)},'${s}',${SW.wSkrypt(GR.granice)},${SW.wSkrypt(GR.rzut)},PK)})()</script>`; };
+const mapkaJs = (s, D, M) => { const X = s ? daneW(s, D, M) : dane(D), GR = require('./mapa_polski_dane.js'), PK = '/weekend/mapa/punkty.json?v=' + skrot(s ? punktyPL(D) : JSON.stringify(X.pk)); return `<script>(function(){var PK='${PK}';${SO.zwarty(warstwy.toString())};(${SO.zwarty(mapka.toString())})(${s ? SW.wSkrypt(X.pk) : 'PK'},${SW.wSkrypt(RODZ)},'${s}',${SW.wSkrypt(GR.granice)},${SW.wSkrypt(GR.rzut)},PK)})()</script>`; };
 // treść żywej strony /weekend/mapa/ (nagłówek, menu i stopkę dokłada zbuduj.js)
 function strona(D, h) {
   const X = dane(D), c = {}; X.pk.forEach(p => [...new Set(p.o.map(o => o.g))].forEach(g => { c[g] = (c[g] || 0) + 1; }));

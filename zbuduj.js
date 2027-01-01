@@ -964,6 +964,7 @@ const tFilm = (sp, o) => { const rozn = (o.typ || 'koszt') === 'roznica'; return
    ['/oszczednosci/', 'Ile możesz zaoszczędzić w ciągu roku', 'pig-money', 'ranking porad', 'oszczędności oszczędzanie oszczędzać ranking porady jak oszczędzić'],
    ['/okazje/', 'Dobre okazje teraz', 'sparkles', 'sprawdzone oferty', 'okazje okazja oferty za darmo za 0 zł promocje teraz'],
    ...(OKOL ? [['/weekend/', 'W okolicy: co robić tanio albo za darmo?', 'map-pin', 'w okolicy', 'w okolicy blisko weekend sobota niedziela na weekend w tygodniu dziś jutro poniedziałek wtorek środa czwartek piątek tani wtorek co robić gdzie iść wyjść tanio taniej za darmo darmowe wydarzenia z dziećmi basen muzeum lodowisko koncert kino teatr kręgle kręgielnia gokarty bilard promocja happy hours wolny wstęp ferie święta atrakcje dla rodzin aquapark termy park rozrywki park wodny trampoliny'],
+     ...(SO.NOWY() ? require('./strony_miasta.js').LISTA.map(m => [`/weekend/${m.v}/`, `Co robić ${m.w}?`, 'map-pin', 'mapa i ceny', `${m.miasto} co robić ${m.w} atrakcje gdzie iść weekend za darmo z dziećmi lodowisko basen muzeum mapa`]) : []),
      ...SW.WOJ.map(([n, w]) => [`/weekend/${w}/`, `W okolicy: ${n}`, 'map-pin', 'co robić, dowolny dzień', `w okolicy na weekend weekend w tygodniu ${n} ${(x => x.m.concat(x.g).join(' '))(SW.miastaWoj(w))} sobota niedziela poniedziałek wtorek środa czwartek piątek co robić co taniej tanio za darmo z dziećmi basen muzeum lodowisko koncert wydarzenia kręgle gokarty kino promocja na ferie zajęcia w ferie atrakcje aquapark ${SA.aktywne(window.ILE, dataPL(Date.now())).filter(o => o.woj === n).map(o => o.t.split(':')[0]).join(' ')}`])] : [
    ['/weekend/', 'Co taniej w ten weekend?', 'calendar', 'na weekend', 'weekend sobota niedziela co robić gdzie iść tanio za darmo darmowe wydarzenia z dziećmi basen muzeum lodowisko koncert kino teatr wolny wstęp'],   // N339
    ['/w-tygodniu/', 'Co taniej w tygodniu?', 'calendar', 'w tygodniu', 'w tygodniu dni powszednie poniedziałek wtorek środa czwartek piątek tani wtorek tańszy poniedziałek kręgle kręgielnia gokarty kino bilard tanio za darmo promocja happy hours'],   // N375
@@ -1755,6 +1756,20 @@ ${probaW ? '' : analityka}
       const t = ZW.dodaj(fs.readFileSync(p, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>');
       if (ZW.U.na_zywo === true) return [p, p.replace('weekend/', 'w-tygodniu/')].forEach((q, i) => zapisz(cel(q), i ? ZW.dodaj(fs.readFileSync(q, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>') : t));
       PROBY.push(['proba/zwykle/' + p, ZW.proba(t, analityka)]); });
+    // strony miast „Co robić w Białymstoku?” (1.01.2027, zgoda właściciela): /weekend/<miasto>/ – strony_miasta.js, lista i stałe adresy: dane/miasta_okolicy.json
+    if (!proba && OKOL && SO.NOWY()) { const MI = require('./strony_miasta.js'), FZ = SZK.przydziel(ZW.karty('', dzisB)), hz = { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, FZ, (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) };
+      MI.LISTA.forEach(m => { const Z = MI.zbierz(m, D), S = MI.seo(Z), kan = ORIGIN + MI.ADRES(m), wn = SW.wojNazwa(m.woj), okr = [[SO.NAZWA, '/weekend/'], [wn, `/weekend/${m.woj}/`], [m.miasto, MI.ADRES(m)]], h = Object.assign({}, hZ, { sc: '/weekend/', nowy: true, foto: SZK.U.okolica === true ? k => SZK.naKarcie(k, FOTO, hZ.ikona) : null, okruszki: okruszki([[SO.NAZWA, '/weekend/#polska'], [wn, `/weekend/${m.woj}/`], [m.miasto]], BAZA) });
+        zapisz(cel(`weekend/${m.v}/index.html`), glowa(head({ title: S.t, desc: S.d, canonical: kan, ld: ldOkr(okr, kan, bezSuf(S.t), S.d) })).replace('</head>', css.replace('</head>', CSS_ZW + CSS_ZK + CSS_ZC + '</head>')) + `
+<body class="dz-abonamenty rkpage okpage wepage olpage zkpage mipage" data-baza="${BAZA}">
+${banerPremium({ staly: ['Co robić', 'w okolicy?'], baza: BAZA, menu: 'okol' })}
+<main class="col nad">
+${MI.strona(m, D, h, hz)}
+${SZK.U.okolica === true ? SZK.NOTA : ''}${stopkaN}
+</main>
+${analityka}
+</body>
+</html>
+`); }); }
     // mapa miejsc (na żywo od 1.01.2027, zgoda właściciela): /weekend/mapa/ – strony_mapa.js; biblioteka i tło mapy tylko na tej stronie
     if (!proba && OKOL) { const MM = require('./strony_mapa.js'), sciez = 'weekend/mapa/index.html', kan = ORIGIN + '/weekend/mapa/', okr = [[SO.NAZWA, '/weekend/'], ['Mapa', '/weekend/mapa/']], m = MM.strona(D, { okruszki: okruszki([[SO.NAZWA, '/weekend/#polska'], ['Mapa']], BAZA) });
       const op = `${m.ile.pk.length} miejsc w całej Polsce: baseny, lodowiska, muzea, kina i sale zabaw z cenami. Wpisz adres i zobacz, co jest najbliżej.`;
@@ -2078,7 +2093,7 @@ const urls = [[ORIGIN + '/', naj], [ORIGIN + '/kalkulatory/', naj], ...katurls, 
   ...ZMIANY.map(Z => { const u = ORIGIN + Z.adres; return [u, (PLYTKI ? null : plikData(Z.plik)) || staraMapa[u] || dzis]; }),   // N239
   ...(IX_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/indeks/', IX_LISTA.find(Z => !Z.probny).zbudowano], ...IX_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/indeks/${Z.miesiac}/`, Z.zbudowano])] : []),   // N266
   ...(TYG_LISTA.some(Z => !Z.probny) ? [[ORIGIN + '/tydzien/', TYG_LISTA.filter(Z => !Z.probny)[0].data]] : []), ...TYG_LISTA.filter(Z => !Z.probny).map(Z => [`${ORIGIN}/tydzien/${Z.data}/`, Z.data]),
-  ...(OKOL ? (() => { const lm = (OKOLICA_D && OKOLICA_D.wydanie) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], [ORIGIN + '/weekend/mapa/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm])]; })() : []),   // N399: /w-tygodniu/… ma canonical do /weekend/…, więc nie jest w sitemap
+  ...(OKOL ? (() => { const lm = (OKOLICA_D && OKOLICA_D.wydanie) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], [ORIGIN + '/weekend/mapa/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm]), ...(SO.NOWY() ? require('./strony_miasta.js').LISTA.map(m => [`${ORIGIN}/weekend/${m.v}/`, lm]) : [])]; })() : []),   // N399: /w-tygodniu/… ma canonical do /weekend/…, więc nie jest w sitemap
   ...(OKOL ? [] : (() => { const lm = (WEEKEND_D && WEEKEND_D.wydanie && WEEKEND_D.wydanie <= dzis ? WEEKEND_D.wydanie : null) || staraMapa[ORIGIN + '/weekend/'] || dzis; return [[ORIGIN + '/weekend/', lm], [ORIGIN + '/weekend/mapa/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/weekend/${w}/`, lm])]; })()),
   ...(OKOL ? [] : (() => { const lm = (TYDZIEN_D && TYDZIEN_D.wydanie && TYDZIEN_D.wydanie <= dzis ? TYDZIEN_D.wydanie : null) || staraMapa[ORIGIN + '/w-tygodniu/'] || dzis; return [[ORIGIN + '/w-tygodniu/', lm], ...SW.WOJ.map(([, w]) => [`${ORIGIN}/w-tygodniu/${w}/`, lm])]; })())];   // N339, N375
 // N185: wpisy wideo (video sitemap) – tylko OPUBLIKOWANE odcinki (film + data publikacji minęła), przy stronie kalkulatora odcinka

@@ -30,10 +30,10 @@
 /* 1.01.2027: dzień bez potwierdzonej oferty (np. dalszy weekend) da się wybrać – są tam zwykłe ceny z dopiskiem „Sprawdź, czy otwarte” */
 .kal .kal-d .kal-zw{background:none;box-shadow:inset 0 0 0 1px var(--linia);font-weight:500}.kal .kal-d .kal-zw[aria-pressed=true]{background:var(--akc)}.kal .kal-d .kal-zw.kal-dz{box-shadow:inset 0 0 0 2px var(--akc)}
 /* 1.01.2027 (prośba właściciela): zamknięte karty na liście mają tę samą wysokość; pełny tekst po otwarciu */
-#we-l.zw-l>li:not([hidden]){display:flex;flex-direction:column;min-height:var(--wk,232px);box-sizing:border-box}#we-l>li>details{flex:1 1 auto}
-#we-l>li>details:not([open]) h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-#we-l>li>details:not([open]) .we-g,#we-l>li>details:not([open]) .zc-g{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-#we-l>li>details:not([open]) .zw-c{display:block;margin-right:0}#we-l>li>details:not([open]) .we-kw,#we-l>li>details:not([open]) .zc-c{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#we-l>li>details:not([open]) .we-kw b{margin-right:5px}
-#we-l>li>details:not([open]) .we-r{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:519px){#we-l.zw-l{--wk:256px}#we-l>li>details:not([open]) h3{-webkit-line-clamp:3}}
-#we-l>li.zc-d>details:not([open]) .zc-g{-webkit-line-clamp:3}
+:is(#we-l,.mi-s .zw-l)>li:not([hidden]){display:flex;flex-direction:column;min-height:var(--wk,232px);box-sizing:border-box}:is(#we-l,.mi-s .zw-l)>li>details{flex:1 1 auto}
+:is(#we-l,.mi-s .zw-l)>li>details:not([open]) h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+:is(#we-l,.mi-s .zw-l)>li>details:not([open]) .we-g,:is(#we-l,.mi-s .zw-l)>li>details:not([open]) .zc-g{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+:is(#we-l,.mi-s .zw-l)>li>details:not([open]) .zw-c{display:block;margin-right:0}:is(#we-l,.mi-s .zw-l)>li>details:not([open]) .we-kw,:is(#we-l,.mi-s .zw-l)>li>details:not([open]) .zc-c{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}:is(#we-l,.mi-s .zw-l)>li>details:not([open]) .we-kw b{margin-right:5px}
+:is(#we-l,.mi-s .zw-l)>li>details:not([open]) .we-r{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:519px){:is(#we-l,.mi-s .zw-l){--wk:256px}:is(#we-l,.mi-s .zw-l)>li>details:not([open]) h3{-webkit-line-clamp:3}}
+:is(#we-l,.mi-s .zw-l)>li.zc-d>details:not([open]) .zc-g{-webkit-line-clamp:3}

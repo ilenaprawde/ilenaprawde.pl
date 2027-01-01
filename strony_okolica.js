@@ -254,7 +254,7 @@ ${SW.PUSTO}
 ${MINELY}` : ''}
 ${ST.length ? `<section class="card" aria-labelledby="hst"><h2 id="hst">Stałe niedrogie miejsca w ${wm}</h2><p class="pyt">Dzień i godziny sprawdź u organizatora.</p><ul class="we-st">${ST.slice(0, 3).map(st1).join('')}</ul>${ST.length > 3 ? `<details class="zgl we-mst"><summary>Pokaż wszystkie (${ST.length})</summary><ul class="we-st">${ST.slice(3).map(st1).join('')}</ul></details>` : ''}</section>` : ''}
 ${formularz(s, h)}
-<section class="card">${SW.linijkaFerii(s, D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}${zasady(esc(NOTA))}${SW.miastaZwin(s, esc)}${linkiWoj(s, h)}${h.proba ? '' : require('./strony_ramka.js').wklejWoj(s, h.baza)}</section>${h.proba ? '' : '\n' + MM().mapkaJs(s, D)}`;
+<section class="card">${SW.linijkaFerii(s, D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}${h.proba ? '' : require('./strony_miasta.js').linki(s, h.baza, esc)}${zasady(esc(NOTA))}${SW.miastaZwin(s, esc)}${linkiWoj(s, h)}${h.proba ? '' : require('./strony_ramka.js').wklejWoj(s, h.baza)}</section>${h.proba ? '' : '\n' + MM().mapkaJs(s, D)}`;
 }
 // zwykłe linki do wszystkich województw (mapa i lista wyboru działają tylko ze skryptem)
 const linkiWoj = (akt, h) => `<details class="zgl we-mst ol-wo"><summary>Wszystkie województwa</summary><p class="pyt">${WOJ.filter(w => w[1] !== akt).map(([n, w]) => `<a href="${h.baza}${h.sc}${w}/">${h.esc(n)}</a>`).join(' · ')}</p></details>`;
@@ -302,7 +302,7 @@ ${SW.wyroznione('', D, h)}${P ? `<div id="ol-cz" data-p="3"><section class="card
 ${SW.PUSTO}
 ${MINELY}
 ` : ''}${SW.terminyHtml(D, h)}${formularz('', h)}
-<section class="card">${swietaHtml(D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}${zasady(esc(NOTA))}${linkiWoj('', h)}</section>${h.proba ? '' : '\n' + MM().mapkaJs('', D)}`;
+<section class="card">${swietaHtml(D, h)}${L.length ? `<p class="pyt we-cz">${ikona('calendar', 'tik m')}<b>${NOWE}</b></p>` : ''}${h.proba ? '' : require('./strony_miasta.js').linki('', h.baza, esc)}${zasady(esc(NOTA))}${linkiWoj('', h)}</section>${h.proba ? '' : '\n' + MM().mapkaJs('', D)}`;
 }
 function stronaPolska(D, h) {
   if (h.nowy) return stronaPolskaN(D, h);
@@ -502,4 +502,4 @@ function seo(s, D, tydz) {
   return { t, d: utnij(d) };
 }
 
-module.exports = { NOWY, PROBA_N, JS_N, kartaN, krotkoO, trzyO, zyjeO, razO, odmO, plusD, dzT, krD, godzK, zwarty, BRAK_MIASTA, wroc, ADRES, PROBA, NAZWA, dane, polacz, taSama, stale, polska, stronaWoj, stronaPolska, seo, JS, obrazek, pytanie, kiedyO, kiedyB, zakresyD, dniPas, weekendD, tydzienD, kolej, zdanieO, czescDni, wSkrypt };
+module.exports = { haczyki, NOWY, PROBA_N, JS_N, kartaN, krotkoO, trzyO, zyjeO, razO, odmO, plusD, dzT, krD, godzK, zwarty, BRAK_MIASTA, wroc, ADRES, PROBA, NAZWA, dane, polacz, taSama, stale, polska, stronaWoj, stronaPolska, seo, JS, obrazek, pytanie, kiedyO, kiedyB, zakresyD, dniPas, weekendD, tydzienD, kolej, zdanieO, czescDni, wSkrypt };
