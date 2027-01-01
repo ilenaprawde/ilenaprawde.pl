@@ -22,3 +22,6 @@
 .kal-d .kal-x{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:16px;color:var(--mut);opacity:.6}.kal-d .kal-p{opacity:.3}
 .kal .kal-d button{position:relative;font-size:17px;font-weight:700;background:var(--akc-tlo);padding:0;line-height:1.1}.kal .kal-d .kal-dz{box-shadow:inset 0 0 0 2px var(--akc)}.kal-dz small{display:block;font-size:13px;font-weight:500}.kal .kal-d .we-zero{opacity:.55;font-weight:500}
 .kal .kal-d button[aria-pressed=true]{background:var(--akc);color:#fff;opacity:1}
+.fk-l,.fk-p{min-width:0}
+@media(min-width:900px){.fk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-items:start;margin-top:12px}.fk .ol-w{display:block;margin:0}.fk .ol-w .mp-z>summary,.fk .ol-pl{display:none}
+.fk .kal,.fk-p .kal{max-width:none}.fk-p .we-sel.ol-sel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fk-p .ol-sz{max-width:none;margin-top:0}.ol-nowa .mp-uk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ol-wyb .ol-sz{max-width:none}.ol-fil.fk-pusta{padding-bottom:0}}

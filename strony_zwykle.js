@@ -67,6 +67,12 @@ function filtr(html, s, h, analityka) {   // html = strona „W okolicy” bez s
     const S = `<section class="zc" id="zc" aria-labelledby="zc-h" hidden><h2 id="zc-h">W zwykłych cenach</h2><p class="pyt">Bez promocji. Podajemy pełny koszt, żebyś wiedział przed wyjściem.</p><p class="pyt" id="zc-o" hidden><b>Nie wiemy, czy te miejsca są otwarte w wybrany dzień.</b> Sprawdź godziny przed wyjściem.</p>${GK.length > 1 ? `<div class="ok-sort zc-f" id="zc-f" role="group" aria-label="Rodzaj miejsca" hidden>${[['', 'Wszystkie']].concat(GK).map(([v, n], i) => `<button type="button" data-g="${v}" aria-pressed="${i ? 'false' : 'true'}">${n} <i>(${v ? K.filter(k => grupa(k) === v).length : K.length})</i></button>`).join('')}</div>` : ''}<ul>\n${K.map((k, i) => karta(k, h, !s).replace('<li ', `<li${i < ILE ? '' : ' hidden'} data-o="${ktoO(k)}" `)).join('\n')}\n</ul><button type="button" class="zc-wi" id="zc-w" hidden>Pokaż więcej</button></section>\n<script>${JS_F}</script>\n`;
     ile(/<section class="card" id="we-0f"/, x => S + x, 'sekcję');
   }
+  // komputer (≥ 900 px): mapa po lewej, wyszukiwarka, kalendarz i filtry po prawej (prośba właściciela 1.01.2027 – puste miejsce obok mapy); telefon bez zmian
+  const DUZY = "matchMedia('(min-width:900px)').matches";
+  if (s) {
+    ile(/(<div class="ol-w">[^]*?id="ol-pl"[^]*?<\/a><\/div>)([^]*?)(<\/section>)/, (x, a, b, c) => `<div class="fk"><div class="fk-l">${a}<script>if(${DUZY})document.querySelector('.ol-w .mp-z').open=true</script></div><div class="fk-p">${b}</div></div>${c}`, 'dwie kolumny');
+    html = html.replace('</body>', `<script>(function(m){if(m&&m.open)m.dispatchEvent(new Event('toggle'))})(document.querySelector('.ol-w .mp-z'))</script>\n</body>`);   // liczby na mapie liczą się z filtrami od razu
+  } else if (/id="ol-fil"/.test(html)) ile(/(<section class="card ol-fil"[^]*?<\/section>)/, x => x + `<script>if(${DUZY})(function(f,w){var d=document.createElement('div');d.className='fk-p';while(f.children[1])d.appendChild(f.children[1]);w.appendChild(d);f.className+=' fk-pusta'})(document.getElementById('ol-fil'),document.querySelector('.ol-wyb'))</script>`, 'filtry obok mapy');
   return proba(html.replace("'/$1/')+w+'/'", `'${ADR_F}')+w+'/'`), analityka).replace(/href="\/proba\/zwykle\/weekend\//g, `href="${ADR_F}`);
 }
 // strona próby: noindex, bez danych strukturalnych, licznika i analityki; linki do województw zostają w próbie
