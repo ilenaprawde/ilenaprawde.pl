@@ -4885,6 +4885,59 @@
    "opis": "",
    "url": "https://www.osir.swinoujscie.pl/wp-content/uploads/2026/05/367_2026_WE-Zalacznik-nr-1-Uznam-Arena.pdf",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "bialystok-tropikana",
+   "woj": "podlaskie",
+   "miasto": "Białystok",
+   "kat": "basen",
+   "t": "Park Wodny Tropikana w Hotelu Gołębiewski",
+   "kw": 50,
+   "pod": "za 1,5 godziny",
+   "cyt": [
+    "dorośli - 50 zł/ 1,5 godziny, dzieci do lat 14 - 25 zł/ 1,5 godziny"
+   ],
+   "war": "Dzieci do 14 lat 25 zł, do 4 lat za darmo. Każde następne pół godziny 10 zł. Ręcznik w cenie.",
+   "opis": "",
+   "url": "https://www.golebiewski.pl/bialystok/park-wodny",
+   "zrd": "2027-01-01",
+   "ulg": "25 zł"
+  },
+  {
+   "id": "mikolajki-tropikana",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Mikołajki",
+   "kat": "basen",
+   "t": "Park Wodny Tropikana w Hotelu Gołębiewski",
+   "kw": 80,
+   "pod": "za 1,5 godziny",
+   "cyt": [
+    "dorośli - 80 zł/ 1,5 godziny"
+   ],
+   "war": "Od 16:00 do 21:00 80 zł, wcześniej 90 zł. W święta może być inaczej.",
+   "opis": "",
+   "url": "https://www.golebiewski.pl/mikolajki/park-wodny",
+   "zrd": "2027-01-01",
+   "kwDo": 90,
+   "ulg": "40–45 zł"
+  },
+  {
+   "id": "wisla-tropikana",
+   "woj": "slaskie",
+   "miasto": "Wisła",
+   "kat": "basen",
+   "t": "Park Wodny Tropikana w Hotelu Gołębiewski",
+   "kw": 80,
+   "pod": "za 1,5 godziny",
+   "cyt": [
+    "dorośli – 80 zł/ 1,5 godziny"
+   ],
+   "war": "Do 16:00 80 zł. Od 16:00: od poniedziałku do czwartku 90 zł, od piątku do niedzieli 100 zł. Dzieci do 4 lat za darmo.",
+   "opis": "",
+   "url": "https://www.golebiewski.pl/wisla/park-wodny",
+   "zrd": "2027-01-01",
+   "kwDo": 100,
+   "ulg": "40–50 zł"
   }
  ],
  "_info_filtr": "filtr: true = „Zwykłe ceny” jako przycisk obok „Niedrogie”, kalendarz zamiast rzędu dat, na komputerze filtry obok mapy (na żywo od 1.01.2027, zgoda właściciela). false = dawny przycisk „Pokaż też zwykłe ceny” + próba /proba/filtry/weekend/."

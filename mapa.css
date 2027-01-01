@@ -1,13 +1,13 @@
-/* Próba mapy miejsc (1.01.2027): /proba/mapa/ */
+/* Mapa miejsc: /weekend/mapa/ */
 .mapage .wrap,.mapage main{max-width:1240px}
 .mp-gl{position:relative}
 #mapa{height:52vh;min-height:330px;border-radius:14px;overflow:hidden;border:1px solid #D9D5CC;background:#f2f3f0;font:inherit}
 .mp-rz{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0;scrollbar-width:thin}
-.mp-rz button{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid #CFCAC0;border-radius:22px;background:#fff;font:600 14px/1 inherit;font-family:inherit;color:#1C1B19;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.mp-rz button{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid #CFCAC0;border-radius:22px;background:#fff;font-family:inherit;font-weight:600;font-size:14px;line-height:1;color:#1C1B19;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
 .mp-rz button[aria-pressed=true]{background:#1C1B19;border-color:#1C1B19;color:#fff}
 .mp-rz i{width:12px;height:12px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 .mp-pas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
-.mp-pas select,.mp-pas button{min-height:44px;font:600 15px/1.2 inherit;font-family:inherit;border:1px solid #CFCAC0;border-radius:10px;background:#fff;color:#1C1B19;padding:0 12px}
+.mp-pas select,.mp-pas button{min-height:44px;font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;border:1px solid #CFCAC0;border-radius:10px;background:#fff;color:#1C1B19;padding:0 12px}
 .mp-ile{margin:10px 0 6px;font-weight:700}
 .mp-li{list-style:none;margin:0;padding:0}
 .mp-li>li{border:1px solid #E2DED5;border-radius:12px;margin:0 0 8px;background:#fff}
@@ -21,7 +21,7 @@
 .mp-of .c{font-weight:800;margin-right:6px}.mp-of .z{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;background:#ECE8E0}
 .mp-of .z.d{background:#D9F2E0;color:#145A2B}.mp-of .z.t{background:#FFE9C7;color:#6B4200}.mp-of .z.n{background:#DDE6FB;color:#1E3A7B}
 .mp-of .t{display:block}.mp-of small{display:block;font-size:13px;color:#5C5850}
-.mp-wi{width:100%;min-height:44px;border:1px solid #CFCAC0;border-radius:10px;background:#fff;font:700 15px/1 inherit;font-family:inherit}
+.mp-wi{width:100%;min-height:44px;border:1px solid #CFCAC0;border-radius:10px;background:#fff;font-family:inherit;font-weight:700;font-size:15px;line-height:1}
 .mp-bl{padding:16px;background:#FFF6E0;border-radius:10px}
 .mp-uw{font-size:14px;color:#5C5850}
 .maplibregl-ctrl-attrib{font-size:11px}.maplibregl-ctrl-group button{width:40px!important;height:40px!important}
@@ -30,4 +30,14 @@
 .mapage #h1{text-align:left;margin:0 0 4px}
 .mp-pas select{max-width:170px}
 .mp-rz button[hidden]{display:none}
-@media(max-width:480px){.mp-pas select{max-width:none;flex:1 1 40%}.mp-pas button{flex:1 1 100%}}
+@media(max-width:480px){.mp-pas select{max-width:none;flex:1 1 40%;min-width:0;padding:0 8px}.mp-pas button{flex:1 1 100%}}
+
+.mp-fo{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.mapage .mp-fo input{flex:1 1 210px;min-width:0;width:auto;min-height:48px;font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;border:2px solid #1C1B19;border-radius:10px;padding:0 12px;background:#fff;color:#1C1B19;margin:0}
+.mapage .mp-fo button,.mapage .mp-st button{flex:0 0 auto;width:auto;min-height:48px;margin:0;font-family:inherit;font-weight:700;font-size:15px;line-height:1.2;border:1px solid #CFCAC0;border-radius:10px;background:#fff;color:#1C1B19;padding:0 14px;cursor:pointer}
+.mapage .mp-fo button[type=submit]{background:#1C1B19;border-color:#1C1B19;color:#fff}
+.mp-st{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px;font-weight:600;font-size:15px}.mp-st:not(:has(span:not(:empty))){display:none}
+.mapage .mp-st button{min-height:44px}.mapage .mp-st button[hidden]{display:none}#mp-wy{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}#mp-wy:empty{display:none}
+.mapage .ukr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mapage #mp-wy button{flex:0 1 auto;max-width:100%;white-space:normal;text-align:left;padding:8px 12px}
+.mapage .mp-pas select,.mapage .mp-fo input{font-size:16px}.mapage .okr{text-align:left;justify-content:flex-start}

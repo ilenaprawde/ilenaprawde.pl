@@ -244,7 +244,7 @@ function stronaWojN(s, D, h0) {
   const st1 = x => `<li><b>${x.kw === 0 ? '0\u00a0zł' : kwota(x.kw)}</b> ${esc(x.pod || '')} – <a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.t)}</a> (${esc(x.miasto)}; cennik sprawdzony ${dataKr(x.zrd)})</li>`;
   return `<section class="card rk-glowa">${h.okruszki}
 <h1>${esc(pytanie(s, h.tydz))}</h1>
-<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}<a class="ol-pl" id="ol-pl" href="${h.baza}${h.sc}#polska">Cała Polska</a></div>${szukajHtml(L, h)}${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) + swietaHtml(D, h) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
+<div class="ol-w">${SW.mapaWoj(D, h.baza, s, esc, h.sc)}<a class="ol-pl" id="ol-pl" href="${h.baza}${h.sc}#polska">Cała Polska</a>${h.proba ? '' : `<a class="ol-pl ol-map" href="${h.baza}/weekend/mapa/#${s}">${ikona('map-pin', 'tik m')}Pokaż na mapie</a>`}</div>${szukajHtml(L, h)}${L.length ? filtry(L, D, SW.wyborMiasta(L, esc, s)) + ileHtml(L) + swietaHtml(D, h) : `<p class="pyt we-d">Na najbliższe dni nie mamy jeszcze ofert w ${wm}. <b>Nowe oferty codziennie po 10:00.</b></p>`}${SW.INFO}</section>
 ${SW.wyroznione(s, D, h)}${L.length ? `<div id="we-lista"><ol class="we-l zw-l" id="we-l">\n${uloz(SW.bazowa(L), k => k.miasto, 2, D.dzis).map(k => kartaN(k, h)).join('\n')}\n</ol>${L.length > ILE_NARAZ ? WIEC : ''}</div>
 ${SW.PUSTO}
 ${MINELY}` : ''}
