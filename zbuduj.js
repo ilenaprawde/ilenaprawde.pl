@@ -1981,6 +1981,8 @@ ${proba ? '' : analityka}
      ['proba/promocje-pizza/index.html', '/promocje-pizza/'], ['proba/prywatnosc/index.html', '/prywatnosc/'], ['proba/regulamin/index.html', '/regulamin/'], ['proba/404.html', '/'],
      ...(OKOL ? [['proba/okazje/index.html', '/okazje/'], ['proba/w-okolicy/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/w-okolicy/${w}/index.html`, `/weekend/${w}/`])] : []),   // N399: po włączeniu adres próby prowadzi do żywej strony
      ...(SO.NOWY() ? [['proba/weekend/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/weekend/${w}/index.html`, `/weekend/${w}/`])] : []),   // N413 (próby pizzy i abonamentów: dwa wiersze wyżej, od N167)
+     ...(require('./zdjecia_kart.js').U.okolica === true ? [['proba/zdjecia/weekend/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/zdjecia/weekend/${w}/index.html`, `/weekend/${w}/`])] : []),   // zdjęcia na kartach – na żywo od 1.01.2027
+     ...(require('./zdjecia_kart.js').U.okazje === true ? [['proba/zdjecia/okazje/index.html', '/okazje/']] : []),
      ...(SMED.WL() ? [['proba/dla-mediow/index.html', '/dla-mediow/']] : []),   // N411
      ...(SPO.WL.jak() ? [['proba/jak-liczymy/index.html', '/jak-liczymy/']] : []), ...(SPO.WL.odcinki() ? [['proba/odcinki/index.html', '/odcinki/']] : []),   // N412
      ...(SPO.WL.raporty() ? RAPORTY.map(R => [`proba${SRP.adres(R)}index.html`, SRP.adres(R)]) : []),

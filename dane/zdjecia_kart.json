@@ -1,7 +1,7 @@
 {
- "_info": "Zdjęcia na kartach „W okolicy” i „Okazje” (próba; zgoda właściciela na próbę 30.12.2026). okolica/okazje: false = tylko /proba/zdjecia/…, true = na żywo – dopiero po zgodzie właściciela. pliki = temat → zdjęcia przykładowe z Pixabay (autor, adres, licencja).",
- "okolica": false,
- "okazje": false,
+ "_info": "Zdjęcia na kartach „W okolicy” i „Okazje” – na żywo od 1.01.2027 (zgoda właściciela). Cofnięcie: okolica/okazje = false (wtedy tylko /proba/zdjecia/…). pliki: temat → zdjęcia z autorem, adresem i licencją.",
+ "okolica": true,
+ "okazje": true,
  "pliki": {
   "basen": [
    {
