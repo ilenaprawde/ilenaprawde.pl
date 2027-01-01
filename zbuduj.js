@@ -1707,7 +1707,7 @@ ${analityka}
     const dzisB = dataPL(Date.now()), DW = SW.wczytaj(fs, dzisB, OKOL ? console.log : undefined), DT = ST.wczytaj(fs, dzisB, OKOL ? console.log : undefined), D = SO.dane(DW, DT, window.ILE);
     OKOLICA_D = D;
     // N410: ramki „Co robić w okolicy” do wklejenia na portalach lokalnych – /osadz/okolica/<woj>/ (adres stały) + lista miast dla /dla-mediow/ i fabryki
-    { const RO = require('./strony_ramka.js'); SW.WOJ.forEach(([, w]) => zapisz(cel(`osadz/okolica/${w}/index.html`), RO.strona(w, D, analityka))); zapisz(cel('osadz/okolica/miasta.json'), JSON.stringify(RO.listaMiast(D))); }
+    { const RO = require('./strony_ramka.js'), DR = Object.assign({}, D, { zw: RO.zwykle(D.dzis) }); SW.WOJ.forEach(([, w]) => zapisz(cel(`osadz/okolica/${w}/index.html`), RO.strona(w, DR, analityka))); zapisz(cel('osadz/okolica/miasta.json'), JSON.stringify(RO.listaMiast(DR))); }
     const proba = !OKOL, scZ = proba ? SO.PROBA : SO.ADRES, wT = new Set(DT.karty.map(k => k.id)), md = x => crypto.createHash('md5').update(x).digest('hex').slice(0, 8), css = `<link rel="stylesheet" href="/okolica.css?v=${V('okolica.css')}">\n</head>`;
     // próba nie ma własnych plików .ics – korzysta z tych, które są już na stronie; po włączeniu wszystkie są w /weekend/przypomnij/
     // N400: atrakcje (OKAZJE, dane.js) – bilet na sezon z terminem dostaje to samo przypomnienie co na /okazje/ (przed końcem promocji), z linkiem do karty w „W okolicy”; w próbie własne pliki .ics
@@ -1748,8 +1748,10 @@ ${probaW ? '' : analityka}
     // miejsca w zwykłych cenach (zgoda właściciela na próbę 1.01.2027): /proba/zwykle/weekend/… = żywa strona + sekcja ukryta pod przyciskiem; na żywo dopiero przy dane/zwykle_ceny.json → na_zywo: true
     const ZW = require('./strony_zwykle.js'), CSS_ZC = `<link rel="stylesheet" href="/zwykle.css?v=${V('zwykle.css')}">\n`;
     if (!proba && OKOL) ['', ...SW.WOJ.map(w => w[1])].forEach(s => {
-      const p = `weekend/${s ? s + '/' : ''}index.html`;   // próba 1.01.2027: „Zwykłe ceny” jako filtr i mały kalendarz
-      PROBY.push(['proba/filtry/' + p, ZW.filtr(fs.readFileSync(p, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }, analityka).replace('</head>', CSS_ZC + '</head>')]);
+      const p = `weekend/${s ? s + '/' : ''}index.html`, hz = { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) };
+      // 1.01.2027 (zgoda właściciela): „Zwykłe ceny” jako filtr, kalendarz, na komputerze filtry obok mapy; filtr: false = dawny przycisk i próba /proba/filtry/
+      if (ZW.U.na_zywo === true && ZW.U.filtr === true) return [p, p.replace('weekend/', 'w-tygodniu/')].forEach(q => zapisz(cel(q), ZW.filtr(fs.readFileSync(q, 'utf8'), s, hz, analityka, true).replace('</head>', CSS_ZC + '</head>')));
+      PROBY.push(['proba/filtry/' + p, ZW.filtr(fs.readFileSync(p, 'utf8'), s, hz, analityka).replace('</head>', CSS_ZC + '</head>')]);
       const t = ZW.dodaj(fs.readFileSync(p, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>');
       if (ZW.U.na_zywo === true) return [p, p.replace('weekend/', 'w-tygodniu/')].forEach((q, i) => zapisz(cel(q), i ? ZW.dodaj(fs.readFileSync(q, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>') : t));
       PROBY.push(['proba/zwykle/' + p, ZW.proba(t, analityka)]); });
@@ -1989,6 +1991,7 @@ ${proba ? '' : analityka}
      ['proba/promocje-pizza/index.html', '/promocje-pizza/'], ['proba/prywatnosc/index.html', '/prywatnosc/'], ['proba/regulamin/index.html', '/regulamin/'], ['proba/404.html', '/'],
      ...(OKOL ? [['proba/okazje/index.html', '/okazje/'], ['proba/w-okolicy/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/w-okolicy/${w}/index.html`, `/weekend/${w}/`])] : []),   // N399: po włączeniu adres próby prowadzi do żywej strony
      ...(SO.NOWY() ? [['proba/weekend/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/weekend/${w}/index.html`, `/weekend/${w}/`])] : []),   // N413 (próby pizzy i abonamentów: dwa wiersze wyżej, od N167)
+     ...(require('./strony_zwykle.js').U.filtr === true ? [['proba/filtry/weekend/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/filtry/weekend/${w}/index.html`, `/weekend/${w}/`])] : []),
      ...(require('./strony_zwykle.js').U.na_zywo === true ? [['proba/zwykle/weekend/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/zwykle/weekend/${w}/index.html`, `/weekend/${w}/`])] : []),   // zwykłe ceny – na żywo od 1.01.2027
      ...(require('./zdjecia_kart.js').U.okolica === true ? [['proba/zdjecia/weekend/index.html', '/weekend/'], ...SW.WOJ.map(([, w]) => [`proba/zdjecia/weekend/${w}/index.html`, `/weekend/${w}/`])] : []),   // zdjęcia na kartach – na żywo od 1.01.2027
      ...(require('./zdjecia_kart.js').U.okazje === true ? [['proba/zdjecia/okazje/index.html', '/okazje/']] : []),

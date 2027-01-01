@@ -2,6 +2,7 @@
 //   (na_zywo: false = tylko /proba/zwykle/weekend/…). Ukryte pod przyciskiem „Pokaż też zwykłe ceny”; etykieta zawsze „Zwykła cena” – nigdy „taniej” ani „okazja”.
 //   Cena tylko z oficjalnej strony miejsca; łyżwy z wypożyczalni doliczone wprost („z łyżwami 48 zł”). Filtr miasta (#we-msc) działa też tutaj.
 const fs = require('fs'), path = require('path');
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const U = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'dane/zwykle_ceny.json'), 'utf8')); } catch (e) { return { na_zywo: false, karty: [] }; } })();
 const zl = v => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ',')) + '\u00a0zł', zakr = (a, b) => b && b !== a ? zl(a).replace('\u00a0zł', '') + '–' + zl(b) : zl(a);
 const plus = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
@@ -36,7 +37,7 @@ function dodaj(html, s, h) {
   if (!html.includes('id="zc"') || !html.includes('id="zc-b"')) throw new Error('strony_zwykle: nie ma miejsca na sekcję – ' + (s || 'Polska') + (przed === html ? ' (bez zmian)' : ''));
   return html.replace('</body>', `<script>${JS}</script>\n</body>`);
 }
-// ---------- 1.01.2027 (zgoda właściciela na próbę): „Zwykłe ceny” jako filtr obok „Niedrogie” + dni jako kalendarz – /proba/filtry/weekend/… ----------
+// ---------- 1.01.2027 (na żywo, zgoda właściciela; przełącznik „filtr” w dane/zwykle_ceny.json): „Zwykłe ceny” jako filtr obok „Niedrogie” + dni jako kalendarz – wyłączony: /proba/filtry/weekend/… ----------
 // Ta sama lista i karty co wyżej; główny skrypt (strony_okolica.js) woła ILE_ZW.odswiez po każdej zmianie filtrów. „Wszystkie” = oferty, a na końcu zwykłe ceny.
 // Dni otwarcia tych miejsc nie znamy, więc po wybraniu dnia zostają na końcu z dopiskiem i nie wchodzą do liczby ofert na ten dzień.
 const SLOWA = { lod: 'łyżwy lodowisko ślizgawka', bas: 'basen pływalnia aquapark termy', dzi: 'trampoliny sala zabaw dzieci', kre: 'kręgle bowling bilard kręgielnia', muz: 'muzeum zamek zwiedzanie', zoo: 'zoo zwierzęta nauka planetarium', kin: 'kino film teatr', nar: 'narty stok snowboard', inn: '' };
@@ -54,17 +55,23 @@ var f=!!(S.dni||S.v||S.kto||S.q),ile=sam?z:S.m+(wsz?licz:0);if(zi)zi.textContent
 z0=D.getElementById('we-0f');if(z0)z0.hidden=!S.sa||(sam?z>0:S.m>0||widac);if(wc&&wsz&&S.pln&&S.m>S.lim&&licz)wc.firstChild.textContent='Pokaż więcej ('+(S.m-S.lim+licz)+')';var pw=D.getElementById('ol-wsz');if(pw&&!S.pln)pw.textContent='Pokaż wszystkie ('+(S.m+z)+')';
 if(si&&S.q&&(sam||wsz)){var r=sam?z:S.m+licz;si.textContent=r?(S.PL?'Lista jest niżej: '+r+' '+odm(r)+'.':''):'Nic nie znaleźliśmy.';si.hidden=!si.textContent}}
 G.forEach(function(x){x.addEventListener('click',function(){g=x.getAttribute('data-g');lim=${ILE};rys()})});w.addEventListener('click',function(){lim+=${ILE};rys()});
-return{odswiez:function(S){var k=[S.v,S.kto,S.q,S.dni,S.M].join('|');if(k!==kl){lim=${ILE};kl=k}St=S;rys()}}})();`;
+return{woj:function(w,S,akt){if(S.v&&S.v!=='zwykla'||!S.v&&S.dni)return 0;if(S.q){if(!window.ILE_DOPASUJ)return 0;var W=window.ILE_DOPASUJ.slowa(S.q);return K.filter(function(k){return(w==='polska'||k.getAttribute('data-w')===w)&&pas(k,{kto:S.kto},W)}).length}var N=NW,i=S.kto==='dzieci'?1:S.kto==='znajomi'?2:0,n=0,x;for(x in N)if(w==='polska'||x===w)n+=N[x][i];return n},odswiez:function(S){var k=[S.v,S.kto,S.q,S.dni,S.M].join('|');if(k!==kl){lim=${ILE};kl=k}St=S;rys()}}})();`;
 const ktoO = k => { const g = grupa(k), D = !/escape|bilard|saun/i.test(k.t) && k.kat !== 'spa' && g !== 'inn' || /gokart|park rozrywki|miniatur/i.test(k.t), Z = ['lod', 'bas', 'kre', 'kin', 'nar', 'inn'].includes(g); return [D && 'dzieci', Z && 'znajomi'].filter(Boolean).join(' '); };
+const ileWoj = dzis => karty('', dzis).reduce((a, k) => { const o = ktoO(k), x = a[k.woj] = a[k.woj] || [0, 0, 0]; x[0]++; if (/dzieci/.test(o)) x[1]++; if (/znajomi/.test(o)) x[2]++; return a; }, {});   // liczby na mapie: [wszystkie, z dziećmi, ze znajomymi]
 const ADR_F = '/proba/filtry/weekend/';
-function filtr(html, s, h, analityka) {   // html = strona „W okolicy” bez sekcji zwykłych cen
+function filtr(html, s, h, analityka, zywo) {   // html = strona „W okolicy” bez sekcji zwykłych cen
   const K = karty(s, h.dzis), ile = (re, x, co) => { if (!re.test(html)) throw new Error('strony_zwykle: próba filtrów – nie ma miejsca na ' + co + ' (' + (s || 'Polska') + ')'); html = html.replace(re, x); };
-  if (/window\.ILE_OKOL=\{/.test(html)) html = html.replace('window.ILE_OKOL={"sc":"/weekend/"', `window.ILE_OKOL={"kal":1,"sc":"${ADR_F}"`);
+  if (/window\.ILE_OKOL=\{/.test(html)) html = html.replace('window.ILE_OKOL={"sc":"/weekend/"', `window.ILE_OKOL={"kal":1,"sc":"${zywo ? '/weekend/' : ADR_F}"`);
+  // lista miejscowości razem ze zwykłymi cenami (Szaflary, Niepołomice… też da się wybrać); liczby jak w „Wszystkie”
+  html = html.replace(/(<select id="we-msc"><option value="">Wszystkie<\/option>)([^]*?)(<\/select>)/, (x, a, b, c) => {
+    const L = []; b.replace(/data-m="([^"|]+)">[^<]*\((\d+)\)/g, (y, m, n) => { for (let i = +n; i--;) L.push({ miasto: m }); return y; });
+    if (s) return a + require('./strony_weekend.js').miejscowosci(L.concat(K), s).map(o => `<option value="${o.v}" data-n="${esc(o.n)}" data-m="${esc(o.m.join('|'))}">${esc(o.n)} (${o.ile})</option>`).join('') + c;
+    return a + b.replace(/(data-m="([^"|]+)">[^<]*\()(\d+)\)/g, (y, p, m, n) => p + (+n + K.filter(k => k.miasto === m).length) + ')') + c; });
   html = html.replace(/(<div class="ok-sort we-f we-dni ol-dni)("[^>]*>)([^]*?)<\/div>/, (x, a, b, c) => a.replace('ok-sort we-f we-dni ol-dni', 'kal ol-dk') + b + '</div>');
   if (K.length && /id="we-f"/.test(html)) {
     const GK = GR.filter(([v]) => K.some(k => grupa(k) === v));
     ile(/(id="we-f"[^]*?)<\/div>/, (x, a) => `${a}<button type="button" data-f="zwykla" aria-pressed="false">Zwykłe ceny <i>(${K.length})</i></button></div>`, 'przycisk');
-    const S = `<section class="zc" id="zc" aria-labelledby="zc-h" hidden><h2 id="zc-h">W zwykłych cenach</h2><p class="pyt">Bez promocji. Podajemy pełny koszt, żebyś wiedział przed wyjściem.</p><p class="pyt" id="zc-o" hidden><b>Nie wiemy, czy te miejsca są otwarte w wybrany dzień.</b> Sprawdź godziny przed wyjściem.</p>${GK.length > 1 ? `<div class="ok-sort zc-f" id="zc-f" role="group" aria-label="Rodzaj miejsca" hidden>${[['', 'Wszystkie']].concat(GK).map(([v, n], i) => `<button type="button" data-g="${v}" aria-pressed="${i ? 'false' : 'true'}">${n} <i>(${v ? K.filter(k => grupa(k) === v).length : K.length})</i></button>`).join('')}</div>` : ''}<ul>\n${K.map((k, i) => karta(k, h, !s).replace('<li ', `<li${i < ILE ? '' : ' hidden'} data-o="${ktoO(k)}" `)).join('\n')}\n</ul><button type="button" class="zc-wi" id="zc-w" hidden>Pokaż więcej</button></section>\n<script>${JS_F}</script>\n`;
+    const S = `<section class="zc" id="zc" aria-labelledby="zc-h" hidden><h2 id="zc-h">W zwykłych cenach</h2><p class="pyt">Bez promocji. Podajemy pełny koszt, żebyś wiedział przed wyjściem.</p><p class="pyt" id="zc-o" hidden><b>Nie wiemy, czy te miejsca są otwarte w wybrany dzień.</b> Sprawdź godziny przed wyjściem.</p>${GK.length > 1 ? `<div class="ok-sort zc-f" id="zc-f" role="group" aria-label="Rodzaj miejsca" hidden>${[['', 'Wszystkie']].concat(GK).map(([v, n], i) => `<button type="button" data-g="${v}" aria-pressed="${i ? 'false' : 'true'}">${n} <i>(${v ? K.filter(k => grupa(k) === v).length : K.length})</i></button>`).join('')}</div>` : ''}<ul>\n${K.map((k, i) => karta(k, h, !s).replace('<li ', `<li${i < ILE ? '' : ' hidden'} data-o="${ktoO(k)}" data-w="${k.woj}" `)).join('\n')}\n</ul><button type="button" class="zc-wi" id="zc-w" hidden>Pokaż więcej</button></section>\n<script>${JS_F.replace('window.ILE_ZW=(function(){', () => 'window.ILE_ZW=(function(){var NW=' + JSON.stringify(ileWoj(h.dzis)) + ';')}</script>\n`;
     ile(/<section class="card" id="we-0f"/, x => S + x, 'sekcję');
   }
   // komputer (≥ 900 px): mapa po lewej, wyszukiwarka, kalendarz i filtry po prawej (prośba właściciela 1.01.2027 – puste miejsce obok mapy); telefon bez zmian
@@ -73,6 +80,9 @@ function filtr(html, s, h, analityka) {   // html = strona „W okolicy” bez s
     ile(/(<div class="ol-w">[^]*?id="ol-pl"[^]*?<\/a><\/div>)([^]*?)(<\/section>)/, (x, a, b, c) => `<div class="fk"><div class="fk-l">${a}<script>if(${DUZY})document.querySelector('.ol-w .mp-z').open=true</script></div><div class="fk-p">${b}</div></div>${c}`, 'dwie kolumny');
     html = html.replace('</body>', `<script>(function(m){if(m&&m.open)m.dispatchEvent(new Event('toggle'))})(document.querySelector('.ol-w .mp-z'))</script>\n</body>`);   // liczby na mapie liczą się z filtrami od razu
   } else if (/id="ol-fil"/.test(html)) ile(/(<section class="card ol-fil"[^]*?<\/section>)/, x => x + `<script>if(${DUZY})(function(f,w){var d=document.createElement('div');d.className='fk-p';while(f.children[1])d.appendChild(f.children[1]);w.appendChild(d);f.className+=' fk-pusta'})(document.getElementById('ol-fil'),document.querySelector('.ol-wyb'))</script>`, 'filtry obok mapy');
+  const N = K.length, doN = (re) => { html = html.replace(re, (x, a, n, b) => a + (+n + N) + b); };
+  doN(/(data-f="" aria-pressed="true">Wszystkie <i>\()(\d+)(\)<\/i>)/); doN(/(id="ol-wsz" href="#wszystkie">Pokaż wszystkie \()(\d+)(\))/);   // te same liczby przed startem skryptu
+  if (zywo) return html;
   return proba(html.replace("'/$1/')+w+'/'", `'${ADR_F}')+w+'/'`), analityka).replace(/href="\/proba\/zwykle\/weekend\//g, `href="${ADR_F}`);
 }
 // strona próby: noindex, bez danych strukturalnych, licznika i analityki; linki do województw zostają w próbie

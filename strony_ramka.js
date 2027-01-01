@@ -48,7 +48,8 @@ function ramka(P, v, dz, teraz, ile) {
   else { h += '<p class="inf">Na najbliższe dni nie mamy jeszcze ofert w ' + escR(wm) + '. Nowe oferty codziennie po 10:00.' + (st.length ? ' Niżej stałe niedrogie miejsca – dzień i godziny sprawdź u organizatora.' : '') + '</p>';
     h += '<div class="lista">' + (st.length ? '<ul>' + st.map(function (x) { return '<li><a class="of" href="' + escR(x.u) + '" target="_blank" rel="noopener nofollow"><span class="kd">' + escR(x.m) + '</span><b class="kw">' + escR(x.c) + '</b><b class="t">' + escR(x.t) + '</b><span class="g">' + escR(x.p) + '</span></a></li>'; }).join('') + '</ul>' : '') + '</div>'; }
   cel = L.length ? P.a + '?z=osadz' + (zM && !malo && X.h ? '#miasto=' + X.h : '') : P.pl + '?z=osadz#polska';
-  etk = !L.length ? 'Zobacz całą Polskę' : 'Zobacz wszystkie (' + (zM && !malo ? nM : n) + ')';
+  var zw = Object.keys(P.zw || {}).reduce(function (a, m) { return a + (!zM || malo || X.m.indexOf(m) >= 0 ? P.zw[m] : 0); }, 0);   // zwykłe ceny (1.01.2027): w ramce ich nie ma, ale na stronie są – ta sama liczba
+  etk = !L.length ? 'Zobacz całą Polskę' : 'Zobacz wszystkie (' + ((zM && !malo ? nM : n) + zw) + ')';
   return { h1: 'Co robić w okolicy: ' + (zM ? X.n : 'województwo ' + P.n), html: h, cel: cel, etk: etk, n: zM ? nM : n };
 }
 // adres i kod do wklejenia: jeden iframe + widoczny link (portal może wkleić sam HTML, bez skryptów); też w przeglądarce na /dla-mediow/
@@ -62,20 +63,23 @@ const kod = o => kodR(o).replace(/__O__/g, ORIGIN).replace(/__S__/g, SZER).repla
 // ---------- dane jednej ramki ----------
 const WASKA = /tylko dla (?:uczni|student|senior|mieszka|posiadacz|klient|kobiet|dzieci)|senior|\b[5-7]0\+/i;   // oferta dla wąskiej grupy: w ramce (bez pełnych warunków) dopiero na końcu
 // miasta, które rozumie adres ramki: wszystkie z listy fabryki + te z ofertami (adres wklejony dziś działa, także gdy w mieście akurat nic nie ma)
-function miasta(s, L) {   // → { slug: { n: nazwa, m: [miejscowości], h: hasz na stronie województwa ('' = bez), ile } }
-  const X = SW.miastaWoj(s), O = SW.miejscowosci(L, s), ma = v => O.some(o => o.v === v), out = {}, ile = m => SW.ileOfert(L.filter(k => m.includes(k.miasto)));
-  Object.entries(X.a).forEach(([n, m]) => { const v = slug(n) + '-okolice', z = m.filter(x => L.some(k => k.miasto === x)); out[v] = { n: n + ' i okolice', m, h: ma(v) ? v : z.length === 1 && ma(slug(z[0])) ? slug(z[0]) : '', ile: ile(m) }; });
+// zwykłe ceny (1.01.2027): w ramce ich nie ma, ale strona województwa je liczy – stąd liczba w przycisku i hasz miasta; { woj: { miejscowość: ile } }
+const zwykle = dzis => { const Z = require('./strony_zwykle.js'), o = {}; if (Z.U.na_zywo === true && Z.U.filtr === true) Z.karty('', dzis).forEach(k => { const x = o[k.woj] = o[k.woj] || {}; x[k.miasto] = (x[k.miasto] || 0) + 1; }); return o; };
+const zeZw = (L, s, zw) => L.concat(Object.keys(zw && zw[s] || {}).map(miasto => ({ miasto })));
+function miasta(s, L, zw) {   // → { slug: { n: nazwa, m: [miejscowości], h: hasz na stronie województwa ('' = bez), ile } }
+  const X = SW.miastaWoj(s), Lz = zeZw(L, s, zw), O = SW.miejscowosci(Lz, s), ma = v => O.some(o => o.v === v), out = {}, ile = m => SW.ileOfert(L.filter(k => m.includes(k.miasto)));
+  Object.entries(X.a).forEach(([n, m]) => { const v = slug(n) + '-okolice', z = m.filter(x => Lz.some(k => k.miasto === x)); out[v] = { n: n + ' i okolice', m, h: ma(v) ? v : z.length === 1 && ma(slug(z[0])) ? slug(z[0]) : '', ile: ile(m) }; });
   [...new Set(X.m.concat(X.g, L.map(k => k.miasto)))].forEach(n => { const v = slug(n); if (!out[v]) out[v] = { n, m: [n], h: ma(v) ? v : '', ile: ile([n]) }; });
   return out;
 }
 const nb = t => String(t || '').replace(/(\d) zł/g, '$1\u00a0zł');
 function daneR(s, D) {
-  const L = SW.bazowa(D.karty.filter(k => k.woj === s)), nr = {}, V = miasta(s, L);
+  const L = SW.bazowa(D.karty.filter(k => k.woj === s)), nr = {}, V = miasta(s, L, D.zw);
   L.forEach(k => { if (k.siec && !nr[k.siec]) nr[k.siec] = Object.keys(nr).length + 1; });
   const k = L.map(x => { const C = SW.cenaK(x), g = SO.godzK(x); return Object.assign({ id: x.id, t: nb(x.t), m: x.miasto, o: x.org, u: x.bg && x.rep ? x.rep : x.url, r: x.rodzaj, kt: x.kat, c: C.kw, p: C.pod === 'wstęp wolny' ? '' : nb(C.pod), D: x.dni.map(d => d.d), G: g ? g.split('|') : [] },
     x.siec ? { s: nr[x.siec] } : {}, SW.dorosli(x) ? { x: 1 } : {}, x.bg ? { z: x.rep ? SW.SEANSE : SW.BEZ_GODZIN } : {}, x.bezD ? { n: [x.bezD.wyp, x.bezD.rok, x.bezD.do] } : {}, WASKA.test(SW.tekstW(x)) || SW.tylkoSenior(x) ? { w: 1 } : {}); });
   const st = L.length ? [] : SO.stale(s, D).map(x => ({ t: nb(x.t), m: x.miasto, u: x.url, c: SW.kwota(x.kw), p: nb(x.pod), zrd: x.zrd }));
-  return { w: s, n: wojNazwa(s), wm: wMiejscowniku(wojNazwa(s)), a: `${ORIGIN}/weekend/${s}/`, pl: `${ORIGIN}/weekend/`, brak: SO.BRAK_MIASTA, k, st, v: Object.fromEntries(Object.entries(V).map(([v, x]) => [v, { n: x.n, m: x.m, h: x.h }])) };
+  return { zw: D.zw && D.zw[s] || {}, w: s, n: wojNazwa(s), wm: wMiejscowniku(wojNazwa(s)), a: `${ORIGIN}/weekend/${s}/`, pl: `${ORIGIN}/weekend/`, brak: SO.BRAK_MIASTA, k, st, v: Object.fromEntries(Object.entries(V).map(([v, x]) => [v, { n: x.n, m: x.m, h: x.h }])) };
 }
 
 // ---------- strona ramki ----------
@@ -135,7 +139,7 @@ ${analityka}
 }
 // lista miast dla /dla-mediow/ i fabryki – te same nazwy i liczby co pole „Miasto lub gmina” w „W okolicy” (tylko miejscowości, które mają teraz oferty)
 function listaMiast(D) {
-  return Object.fromEntries(WOJ.map(([n, s]) => { const L = D.karty.filter(k => k.woj === s), V = miasta(s, L), O = SW.miejscowosci(L, s).map(o => ({ v: o.v, n: o.n, ile: V[o.v].ile, h: o.v }));
+  return Object.fromEntries(WOJ.map(([n, s]) => { const L = D.karty.filter(k => k.woj === s), V = miasta(s, L, D.zw), O = SW.miejscowosci(zeZw(L, s, D.zw), s).filter(o => V[o.v] && V[o.v].ile).map(o => ({ v: o.v, n: o.n, ile: V[o.v].ile, h: o.v }));
     if (!O.length) Object.entries(V).filter(([, x]) => x.ile).forEach(([v, x]) => O.push({ v, n: x.n, ile: x.ile, h: '' }));   // jedna miejscowość z ofertami: strona województwa nie ma wtedy pola miasta
     return [s, { n, ile: SW.ileOfert(L), miasta: O }]; }));
 }
@@ -169,13 +173,13 @@ const wklejWoj = (s, baza = '') => `<details class="zgl we-mst"><summary>Wklej t
 // nazwa miasta (albo województwa) → { w, wn, v, n, h, ile, adres, kod }; domyślnie „<miasto> i okolice”, gdy jest taka aglomeracja; miasta nie ma na liście = całe województwo (v: '')
 function dlaMiasta(D, miasto, woj, samo) {
   const q = slug(miasto || ''), W = WOJ.filter(w => !woj || w[0] === woj || w[1] === woj), zn = x => ({ ...x, adres: `${ORIGIN}${KAT_A}${x.w}/${x.v ? '?miasto=' + x.v : ''}`, kod: kod(x) });
-  for (const [n, s] of W) { const L = D.karty.filter(k => k.woj === s), V = miasta(s, L), a = !samo && Object.keys(V).find(v => v === q + '-okolice') || !samo && Object.keys(V).find(v => /-okolice$/.test(v) && slug(V[v].m[0]) === q), v = a || (V[q] ? q : ''); if (v) return zn({ w: s, wn: n, v, n: V[v].n, h: V[v].h, ile: V[v].ile, lista: L.filter(k => V[v].m.includes(k.miasto)) }); }
+  for (const [n, s] of W) { const L = D.karty.filter(k => k.woj === s), V = miasta(s, L, D.zw), a = !samo && Object.keys(V).find(v => v === q + '-okolice') || !samo && Object.keys(V).find(v => /-okolice$/.test(v) && slug(V[v].m[0]) === q), v = a || (V[q] ? q : ''); if (v) return zn({ w: s, wn: n, v, n: V[v].n, h: V[v].h, ile: V[v].ile, lista: L.filter(k => V[v].m.includes(k.miasto)) }); }
   const w = W.length === 1 ? W[0] : WOJ.find(x => x[1] === q); if (!w) return null;
   const L = D.karty.filter(k => k.woj === w[1]); return zn({ w: w[1], wn: w[0], v: '', n: '', h: '', ile: SW.ileOfert(L), lista: L });
 }
 function wczytajDane(dzis = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date())) {   // z plików repo strony (katalog bieżący = repo strony)
   const fs = require('fs'), okno = {}; new Function('window', fs.readFileSync('dane.js', 'utf8'))(okno);
-  return SO.dane(SW.wczytaj(fs, dzis), require('./strony_tydzien.js').wczytaj(fs, dzis), okno.ILE);
+  return Object.assign(SO.dane(SW.wczytaj(fs, dzis), require('./strony_tydzien.js').wczytaj(fs, dzis), okno.ILE), { zw: zwykle(dzis) });
 }
 if (require.main === module) {
   process.chdir(__dirname); const [co, m] = process.argv.slice(2), D = wczytajDane();
@@ -183,4 +187,4 @@ if (require.main === module) {
   else if (co === 'kod' && m) { const x = dlaMiasta(D, m, '', process.argv.includes('--samo-miasto')); if (!x) { console.error(`Nie znam miasta „${m}” – podaj województwo albo nazwę z: node strony_ramka.js lista`); process.exit(1); } console.log(`${x.adres}\nOfert dziś: ${x.ile}\n\n${x.kod}`); }
   else { console.log('Użycie: node strony_ramka.js kod "Białystok" [--samo-miasto] | node strony_ramka.js lista'); process.exit(2); }
 }
-module.exports = { KAT_A, WYS, ramka, wybierzR, minelaR, daneR, miasta, strona, listaMiast, sekcjaMedia, wyborJs, wklejWoj, kod, dlaMiasta, wczytajDane };
+module.exports = { KAT_A, WYS, ramka, wybierzR, minelaR, daneR, miasta, strona, listaMiast, zwykle, sekcjaMedia, wyborJs, wklejWoj, kod, dlaMiasta, wczytajDane };

@@ -337,7 +337,7 @@ function przegladarka(NAR) {
   function raz(A, bezO) { return razO(A, bezO ? {} : odk); }   // sieć w kilku miastach liczy się raz: pierwszy lokal, który pasuje do filtrów
   function licz(fn) { return raz(L.filter(fn)).length; }
   function mapa() { if (!SK) return; var c = {}, A = SK.filter(function (k) { return wS(k) && maD(k) && maO(k, fd) && maK(k, fv); }), P = {}, n; A.forEach(function (k) { (P[k.w] = P[k.w] || []).push(k); });
-    function ileW(w) { return w === 'polska' ? raz(A, 1).length : raz(P[w] || [], 1).length; }
+    function ileW(w) { return (w === 'polska' ? raz(A, 1).length : raz(P[w] || [], 1).length)/*N*/ + (ZW ? ZW.woj(w, { v: fv, kto: fd, q: fs ? fq : '', dni: wyb().length }, akt) : 0)/*-N*/; }
     all('.mp').forEach(function (m) { var T = all('.mp-t text', m); all('svg a', m).forEach(function (a, i) { n = ileW(a.dataset.w); c[a.dataset.w] = n; a.setAttribute('aria-label', a.dataset.n + ', ' + (n ? n + ' ' + odmO(n) : 'oferty wkrótce')); var t = T[i].querySelector('.mp-n'); if (t) t.textContent = n || ''; }); });
     if (s) [].forEach.call(s.options, function (o) { o.textContent = o.textContent.replace(/ \(\d+\)$/, '') + ' (' + ileW(o.value) + ')'; }); }
   function przelicz(n) { var o = opc(), all0 = licz(function (k) { return wMi(k, o); });

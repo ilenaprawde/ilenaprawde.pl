@@ -33,7 +33,7 @@ for (const d of ['2026-12-27', '2027-01-04', '2027-01-07', '2027-01-18', '2027-0
     ok(D0.every(y => mmdd(y) >= d) && D0.length <= 6, o + ': bez minionych dni', D0);
     ok(new Set(D0).size >= Math.min(D0.length, ileDni(L)) - (nazwa === 'prawdziwe' ? 1 : 0), o + ': różne dni', [D0, ileDni(L)]);   // tyle dni, ile da się pokazać różnymi ofertami (jedna oferta na 14 dni = 1 dzień); −1: jedyna oferta danego dnia bywa już pokazana w innym dniu
     ok(kart(x.html) === Math.min(6, SW.ileOfert(L)) || !L.length, o + ': 6 kart albo tyle, ile jest', kart(x.html));
-    if (L.length) ok(x.n === SW.ileOfert(L) && x.etk === `Zobacz wszystkie (${x.n})`, o + ': liczba ofert', [x.n, SW.ileOfert(L)]); else ok(/Na najbliższe dni nie mamy jeszcze ofert w /.test(x.html) && x.cel === O + '/weekend/?z=osadz#polska', o + ': bez ofert – uczciwe zdanie');
+    if (L.length) ok(x.n === SW.ileOfert(L) && x.etk === `Zobacz wszystkie (${x.n + Object.values(P.zw).reduce((a, b) => a + b, 0)})`, o + ': liczba ofert', [x.n, SW.ileOfert(L)]); else ok(/Na najbliższe dni nie mamy jeszcze ofert w /.test(x.html) && x.cel === O + '/weekend/?z=osadz#polska', o + ': bez ofert – uczciwe zdanie');
     if (new Set(L.map(k => k.rodzaj)).size === 3 && kart(x.html) === 6) ok(['Za darmo', 'Promocja', 'Niedrogo'].filter(r => x.html.includes('>' + r + '<')).length >= (nazwa === 'próbne' ? 3 : 2), o + ': różne rodzaje (za darmo, promocja, niedrogie)');
     if (nazwa === 'próbne' && F.some(t => t.woj.includes(w) && t.od <= d && d <= t.do)) ok(/Ferie /.test(x.html), o + ': w ferie widać oferty na ferie');
     if (nazwa === 'próbne') ok(!/<b>\d/.test(x.html) && /&lt;b&gt;|Ferie/.test(x.html), o + ': tekst z danych nigdy jako HTML');
