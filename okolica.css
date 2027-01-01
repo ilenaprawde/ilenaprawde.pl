@@ -36,6 +36,8 @@
 .mk-p ul{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}.mk-p li a{display:block;min-height:44px;padding:9px 0;border-top:1px solid #EFECE5;color:var(--tekst);text-decoration:none;font-size:16px;line-height:1.35}.mk-p li a:hover span{text-decoration:underline}
 .mk-p li b{margin-right:8px}.mk-p li i{display:inline-block;padding:1px 7px;border-radius:6px;background:#ECE8E0;font-size:13px;font-style:normal;font-weight:700}.mk-p li i.d{background:#D9F2E0;color:#145A2B}.mk-p li i.t{background:#FFE9C7;color:#6B4200}.mk-p li i.n{background:#DDE6FB;color:#1E3A7B}.mk-p li span{display:block}.mk-p li small{display:block;font-size:14px;color:var(--mut)}
 .olpage .ol-pl.ol-map{gap:6px;font-size:16px;color:var(--akc)}
-@media(min-width:900px){#mk{height:520px}}
+/* 1.01.2027 (właściciel: „Zrób mape dużo większą”): telefon prawie cały ekran i do brzegów karty, komputer szersza strona i mapa na wysokość okna */
+@media(max-width:899px){#mk{height:62vh;height:62svh;min-height:400px}.mk-o{margin-left:calc(-1*var(--cx,16px) + 4px);margin-right:calc(-1*var(--cx,16px) + 4px)}}
+@media(min-width:900px){#mk{height:calc(100vh - 110px);min-height:600px;max-height:940px}.olpage .fk,.olpage.olpage .ol-nowa .mp-uk{grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr);gap:0 28px}.fk-l,.mp-uk>div:first-child{position:sticky;top:12px}.olpage main:has(#mk){max-width:min(1560px,calc(100vw - 40px))}.olpage main:has(#mk) .rk-glowa~*{max-width:1160px;margin-left:auto;margin-right:auto}}
 .ol-w>.we-sel.ol-1{flex:0 1 300px;min-width:200px;margin:0}.ol-w>.ol-pl{align-self:flex-end}@media(max-width:719px){.ol-w>.ol-pl:not(.ol-map){display:none}.ol-w>.we-sel.ol-1{flex:1 1 100%;margin:6px 0 0}}.ol-wo a{display:inline-flex;align-items:center;min-height:44px}
 .mp-uk>.mk-o{min-width:0}.mp-uk>.ol-map{justify-self:start}
