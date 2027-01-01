@@ -1,7 +1,145 @@
 {
- "_info": "Miejsca w zwykłych cenach (powyżej progu „Niedrogo”) – próba /proba/zwykle/weekend/… (zgoda właściciela na próbę 1.01.2027). na_zywo: true dopiero po jego zgodzie. Cena tylko z oficjalnej strony miejsca (zrd = data odczytu); nigdy „taniej” ani „okazja”.",
- "na_zywo": false,
+ "_info": "Miejsca w zwykłych cenach (powyżej progu „Niedrogo”) – na żywo od 1.01.2027 (zgoda właściciela); cofnięcie: na_zywo = false. cyt = cytaty z ceną, pilnuje ich fabryka silnik/zwykle.py. Cena tylko z oficjalnej strony miejsca (zrd = data odczytu); nigdy „taniej” ani „okazja”.",
+ "na_zywo": true,
  "karty": [
+  {
+   "id": "jelenia-gora-termy-cieplickie",
+   "woj": "dolnoslaskie",
+   "miasto": "Jelenia Góra",
+   "kat": "basen",
+   "t": "Termy Cieplickie",
+   "kw": 52,
+   "pod": "za 2 godziny",
+   "cyt": [
+    "09:00-19:00 2 godz. 52,00 zł"
+   ],
+   "war": "Od 8:00 do 9:00 rano 27 zł, wieczorem od 19:00 48 zł.",
+   "opis": "",
+   "url": "https://www.termycieplickie.pl/cennik-indywidualny",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "olesnica-basen-atol",
+   "woj": "dolnoslaskie",
+   "miasto": "Oleśnica",
+   "kat": "basen",
+   "t": "Basen kryty ATOL",
+   "kw": 27,
+   "pod": "za 1,5 godziny",
+   "cyt": [
+    "1,5 godz. Normalny 27,00 zł Ulgowy 20,00 zł"
+   ],
+   "war": "2,5 godziny: 33 zł. Rodzina: 20 zł za osobę.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://atol.olesnica.pl/cenniki/cennik-park-wodny",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "olesnica-lodowisko-atol",
+   "woj": "dolnoslaskie",
+   "miasto": "Oleśnica",
+   "kat": "lodowisko",
+   "t": "Lodowisko ATOL",
+   "kw": 25,
+   "pod": "za 1,5 godziny",
+   "cyt": [
+    "Normalny 25 zł",
+    "Łyżwy 10 zł"
+   ],
+   "war": "2,5 godziny: 29 zł, ulgowy 23 zł.",
+   "opis": "",
+   "ulg": "18 zł",
+   "lyzwy": 10,
+   "url": "https://atol.olesnica.pl/cenniki/cennik-lodowisko",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "wroclaw-jump4u",
+   "woj": "dolnoslaskie",
+   "miasto": "Wrocław",
+   "kat": "rozrywka",
+   "t": "Park trampolin Jump4U",
+   "kw": 38,
+   "pod": "za godzinę",
+   "cyt": [
+    "Bilet Normalny 38 zł"
+   ],
+   "war": "Bez limitu czasu 60 zł.",
+   "opis": "",
+   "ulg": "29 zł",
+   "url": "https://jump4u.pl/wroclaw/cennik-parku-trampolin-jump4u/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "wroclaw-kolejkowo",
+   "woj": "dolnoslaskie",
+   "miasto": "Wrocław",
+   "kat": "rozrywka",
+   "t": "Kolejkowo – makiety kolejowe",
+   "kw": 55,
+   "pod": "w kasie",
+   "cyt": [
+    "Normal from: 39 PLN",
+    "Normal from: 55 PLN"
+   ],
+   "war": "Przez internet od 39 zł, ulgowy od 33 zł.",
+   "opis": "",
+   "url": "https://kolejkowo.pl/wroclaw/en/price-list/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "wroclaw-kwatera-glowna",
+   "woj": "dolnoslaskie",
+   "miasto": "Wrocław",
+   "kat": "rozrywka",
+   "t": "Kwatera Główna – laser tag",
+   "kw": 70,
+   "pod": "za dwie gry",
+   "cyt": [
+    "Normalna 70 zł 35 zł"
+   ],
+   "war": "Każda następna gra 35 zł. Uczniowie i studenci od poniedziałku do piątku do 16:00: 50–60 zł.",
+   "opis": "",
+   "url": "https://kwateraglowna.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "wroclaw-laser-tag-nyska",
+   "woj": "dolnoslaskie",
+   "miasto": "Wrocław",
+   "kat": "rozrywka",
+   "t": "Laser Tag Nyska",
+   "kw": 50,
+   "pod": "za pierwszą grę",
+   "cyt": [
+    "50 zł/normalny",
+    "40 zł/normalny"
+   ],
+   "war": "Gra trwa 15–20 minut. Druga gra 40 zł, ulgowy 30 zł.",
+   "opis": "",
+   "ulg": "40 zł",
+   "url": "https://lasertagnyska.pl/cennik/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "wroclaw-moviegate",
+   "woj": "dolnoslaskie",
+   "miasto": "Wrocław",
+   "kat": "muzeum",
+   "t": "MovieGate – wystawa rekwizytów filmowych",
+   "kw": 40,
+   "pod": "za osobę",
+   "cyt": [
+    "40 PLN jednorazowy",
+    "35 PLN jednorazowy"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "35 zł",
+   "url": "https://moviegate.pl/bilety/",
+   "zrd": "2027-01-01"
+  },
   {
    "id": "wroclaw-orbita-basen",
    "woj": "dolnoslaskie",
@@ -15,7 +153,46 @@
    "opis": "Basen olimpijski z torami i saunarium obok.",
    "war": "31 zł od poniedziałku do piątku do 15:00, potem i w weekend 34 zł. Rodzina: każdy płaci jak za bilet ulgowy.",
    "kwDo": 34,
-   "ulg": "26–27 zł"
+   "ulg": "26–27 zł",
+   "cyt": [
+    "Bilet normalny 31 zł Bilet ulgowy* 26 zł",
+    "Bilet normalny 34 zł"
+   ]
+  },
+  {
+   "id": "bydgoszcz-jumpinplace",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Bydgoszcz",
+   "kat": "rozrywka",
+   "t": "Park trampolin JumpinPlace",
+   "kw": 38,
+   "pod": "za godzinę",
+   "cyt": [
+    "Normalny 38,00 PLN",
+    "49,00 PLN"
+   ],
+   "war": "Dwie godziny 49 zł, bez limitu czasu 69 zł.",
+   "opis": "",
+   "url": "https://jumpinplace.pl/dla-ciebie.php",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "bydgoszcz-maximus-bilard",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Bydgoszcz",
+   "kat": "rozrywka",
+   "t": "Maximus – bilard",
+   "kw": 35,
+   "pod": "za godzinę stołu",
+   "cyt": [
+    "do godziny 18:00 35 PLN",
+    "po godzinie 18:00 50 PLN"
+   ],
+   "war": "Od poniedziałku do czwartku 35–40 zł, w piątek i sobotę 45–50 zł, w niedzielę 45 zł.",
+   "opis": "",
+   "kwDo": 50,
+   "url": "http://bilard.bydgoszcz.pl/cennik",
+   "zrd": "2026-12-31"
   },
   {
    "id": "bydgoszcz-torbyd",
@@ -30,7 +207,45 @@
    "opis": "",
    "war": "Za każde 5 minut ponad godzinę dopłata 2 zł.",
    "ulg": "18 zł",
-   "lyzwy": 19
+   "lyzwy": 19,
+   "cyt": [
+    "normalny 1 godzina 23 zł",
+    "wypożyczenie łyżew 19 zł"
+   ]
+  },
+  {
+   "id": "torun-aqua-torun",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "kat": "basen",
+   "t": "Aqua Toruń",
+   "kw": 25,
+   "pod": "za godzinę",
+   "cyt": [
+    "w godz. 7.00–15.00 — 25,00 zł",
+    "w godz. 15.00–21.30 — 26,00 zł"
+   ],
+   "war": "W tygodniu do 15:00 i w weekend do 10:00 25 zł, później 26 zł.",
+   "opis": "",
+   "kwDo": 26,
+   "url": "https://www.mosirtorun.pl/images/2026/2025-21-10%20_%20Aqua%20Torun%20_%20cennik%202026_KS.pdf",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "torun-jump-arena",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "kat": "rozrywka",
+   "t": "Park trampolin Jump Arena",
+   "kw": 36,
+   "pod": "za godzinę",
+   "cyt": [
+    "60 minut 36 zł"
+   ],
+   "war": "Dwie godziny 54 zł, cały dzień 74 zł.",
+   "opis": "",
+   "url": "https://jumparena.pl/torun/",
+   "zrd": "2026-12-30"
   },
   {
    "id": "torun-mentorsport",
@@ -45,7 +260,331 @@
    "opis": "Ślizgawki według grafiku na stronie lodowiska.",
    "war": "Kask 10 zł, pingwin do nauki jazdy 15 zł.",
    "ulg": "20 zł",
-   "lyzwy": 15
+   "lyzwy": 15,
+   "cyt": [
+    "Bilet normalny 22 zł",
+    "Wypożyczenie łyżew 15 zł"
+   ]
+  },
+  {
+   "id": "torun-mk-bowling",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "kat": "rozrywka",
+   "t": "Kręgle MK Bowling",
+   "kw": 89,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "(89 zł) 89 zł 89 zł"
+   ],
+   "war": "Płaci się za cały tor. Najdrożej w piątek i sobotę wieczorem. Buty 4 zł za parę.",
+   "opis": "",
+   "kwDo": 129,
+   "url": "https://www.mkbowling.pl/torun/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "ksawerow-air-jump",
+   "woj": "lodzkie",
+   "miasto": "Ksawerów",
+   "kat": "rozrywka",
+   "t": "Park trampolin Air Jump",
+   "kw": 29,
+   "pod": "za godzinę",
+   "cyt": [
+    "do godziny 16:00 29 zł / os",
+    "od godziny 16:00 32 zł / os. 37 zł / os"
+   ],
+   "war": "W tygodniu do 16:00 29 zł, później 37 zł w kasie albo 32 zł przez internet.",
+   "opis": "",
+   "kwDo": 37,
+   "url": "https://airjump.pl/park-trampolin-ksawerow/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "sieradz-plywalnia-sp10",
+   "woj": "lodzkie",
+   "miasto": "Sieradz",
+   "kat": "basen",
+   "t": "Pływalnia przy SP 10",
+   "kw": 24,
+   "pod": "za godzinę",
+   "cyt": [
+    "Bilet normalny 1 godz. 24,00 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "12 zł",
+   "url": "https://sp10.sieradz.eu/index.php/plywalnia/cennik",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "tomaszow-arena-lodowa",
+   "woj": "lodzkie",
+   "miasto": "Tomaszów Mazowiecki",
+   "kat": "lodowisko",
+   "t": "Arena Lodowa",
+   "kw": 30,
+   "pod": "za godzinę",
+   "url": "https://www.tcstomaszow.pl/cennik/",
+   "zrd": "2026-12-31",
+   "opis": "",
+   "war": "Z Kartą Tomaszowianina 24 zł. Łyżwy dla dzieci 12 zł.",
+   "lyzwy": 18,
+   "cyt": [
+    "Standardowy 60 min 30,00 zł",
+    "Bilet normalny 18 zł"
+   ]
+  },
+  {
+   "id": "uniejow-termy",
+   "woj": "lodzkie",
+   "miasto": "Uniejów",
+   "kat": "basen",
+   "t": "Termy Uniejów",
+   "kw": 69,
+   "pod": "za 2 godziny w tygodniu",
+   "cyt": [
+    "Normalny 69 zł 99 zł 129 zł"
+   ],
+   "war": "Ceny od poniedziałku do piątku: 4 godziny 99 zł, cały dzień 129 zł. W weekend drożej.",
+   "opis": "",
+   "ulg": "62 zł",
+   "url": "https://termyuniejow.pl/cennik/cennik-strefa-basenowa/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "lodz-alfa-laser-game",
+   "woj": "lodzkie",
+   "miasto": "Łódź",
+   "kat": "rozrywka",
+   "t": "Alfa Laser Game",
+   "kw": 31,
+   "pod": "za 20 minut",
+   "cyt": [
+    "20 min/os 27zł 31zł 29zł 33zł"
+   ],
+   "war": "31 zł od poniedziałku do czwartku, 33 zł od piątku do niedzieli. Dwie gry 55–60 zł.",
+   "opis": "",
+   "kwDo": 33,
+   "url": "https://alfalaser.pl/oferta-cennik/",
+   "zrd": "2026-12-30",
+   "ulg": "27–29 zł"
+  },
+  {
+   "id": "lodz-bombonierka-retkinia",
+   "woj": "lodzkie",
+   "miasto": "Łódź",
+   "kat": "lodowisko",
+   "t": "Lodowiska Bombonierka i Retkinia",
+   "kw": 24,
+   "pod": "za 50 minut",
+   "url": "https://mosir.lodz.pl/sport/lodowisko-bombonierka/",
+   "zrd": "2026-12-31",
+   "opis": "Dwa miejskie lodowiska z tym samym cennikiem.",
+   "war": "",
+   "ulg": "15 zł",
+   "lyzwy": 12,
+   "cyt": [
+    "bilet normalny 24,00 zł za 50 min",
+    "wypożyczenie pary łyżew 12,00 zł"
+   ]
+  },
+  {
+   "id": "lodz-fnir",
+   "woj": "lodzkie",
+   "miasto": "Łódź",
+   "kat": "rozrywka",
+   "t": "Park trampolin FNiR",
+   "kw": 36,
+   "pod": "za godzinę",
+   "cyt": [
+    "Bilet 1h indywidualny 36 zł 39 zł",
+    "Bilet 2h indywidualny 62 zł 68 zł"
+   ],
+   "war": "36 zł od poniedziałku do piątku, 39 zł w weekend i święta. Dwie godziny 62–68 zł.",
+   "opis": "",
+   "kwDo": 39,
+   "url": "https://fnir.pl/cennik",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "lodz-grakula",
+   "woj": "lodzkie",
+   "miasto": "Łódź",
+   "kat": "rozrywka",
+   "t": "Kręgle Grakula",
+   "kw": 89,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "89zł",
+    "189zł"
+   ],
+   "war": "Najtaniej w poniedziałek i przed południem, najdrożej w weekend wieczorem. Płaci się za cały tor.",
+   "opis": "",
+   "kwDo": 189,
+   "url": "https://grakula.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "lodz-krol-kul",
+   "woj": "lodzkie",
+   "miasto": "Łódź",
+   "kat": "rozrywka",
+   "t": "Kręgle Król Kul",
+   "kw": 89,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "10:00-13:00 89 zł",
+    "199 zł"
+   ],
+   "war": "Najtaniej przed południem, najdrożej w weekend wieczorem. Płaci się za cały tor.",
+   "opis": "",
+   "kwDo": 199,
+   "url": "https://krolkul.pl/cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "lodz-volt-boulderownia",
+   "woj": "lodzkie",
+   "miasto": "Łódź",
+   "kat": "rozrywka",
+   "t": "Ścianka wspinaczkowa Volt",
+   "kw": 45,
+   "pod": "za wejście",
+   "cyt": [
+    "Weekend 45 zł"
+   ],
+   "war": "Od poniedziałku do piątku do 15:00 taniej: 35 zł. Dziecko 25 zł.",
+   "opis": "",
+   "url": "https://voltboulderownia.pl/scianka-wspinaczkowa-lodz-cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "lodz-wodny-raj",
+   "woj": "lodzkie",
+   "miasto": "Łódź",
+   "kat": "basen",
+   "t": "Wodny Raj",
+   "kw": 22,
+   "pod": "za godzinę",
+   "url": "https://mosir.lodz.pl/sport/plywalnia-wodny-raj/",
+   "zrd": "2027-01-01",
+   "opis": "Baseny z atrakcjami i brodzikiem dla dzieci.",
+   "war": "W tygodniu do 16:00 22 zł, później 24 zł, w weekend i święta 27 zł.",
+   "kwDo": 27,
+   "ulg": "19–21 zł",
+   "cyt": [
+    "bilet normalny 22,00 zł",
+    "bilet normalny 27,00 zł"
+   ]
+  },
+  {
+   "id": "chelm-park-wodny",
+   "woj": "lubelskie",
+   "miasto": "Chełm",
+   "kat": "basen",
+   "t": "Park Wodny w Chełmie",
+   "kw": 35,
+   "pod": "za 70 minut",
+   "cyt": [
+    "BILET NORMALNY poniedziałek-piątek 35 zł",
+    "weekend i święta 40 zł"
+   ],
+   "war": "35 zł od poniedziałku do piątku, 40 zł w weekend i święta. W cenie zjeżdżalnie i mała sauna.",
+   "opis": "",
+   "kwDo": 40,
+   "ulg": "od 30 zł",
+   "url": "https://parkwodnychelm.pl/cennik",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "lublin-aqua-lublin",
+   "woj": "lubelskie",
+   "miasto": "Lublin",
+   "kat": "basen",
+   "t": "Aqua Lublin",
+   "kw": 39,
+   "pod": "za 75 minut",
+   "cyt": [
+    "Bilet normalny 39 zł / 78 zł Bilet ulgowy 31 zł / 62 zł",
+    "Bilet normalny 42 zł / 88 zł"
+   ],
+   "war": "39 zł od poniedziałku do piątku, 42 zł w weekend i święta. 3 godziny: 78–88 zł.",
+   "opis": "Aquapark i basen olimpijski w jednym bilecie.",
+   "kwDo": 42,
+   "ulg": "31–34 zł",
+   "url": "https://mosir.lublin.pl/obiekty/aqua-lublin/cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "lublin-icemania-weekend",
+   "woj": "lubelskie",
+   "miasto": "Lublin",
+   "kat": "lodowisko",
+   "t": "Lodowisko Icemania",
+   "kw": 25,
+   "pod": "za godzinę w weekend",
+   "cyt": [
+    "Bilet normalny 25 zł",
+    "Łyżwy 12 zł"
+   ],
+   "war": "Cena w weekendy, święta i ferie. W dni powszednie 19 zł.",
+   "opis": "",
+   "ulg": "19 zł",
+   "lyzwy": 12,
+   "url": "https://mosir.lublin.pl/obiekty/lodowisko-icemania/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "lublin-labedzia-basen",
+   "woj": "lubelskie",
+   "miasto": "Lublin",
+   "kat": "basen",
+   "t": "Pływalnia przy ul. Łabędziej",
+   "kw": 26,
+   "pod": "za godzinę",
+   "cyt": [
+    "Bilet normalny 26 zł / 49 zł Bilet ulgowy 19 zł"
+   ],
+   "war": "Dwie godziny 49 zł.",
+   "opis": "",
+   "ulg": "19 zł",
+   "url": "https://mosir.lublin.pl/obiekty/labedzia/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "lublin-mania-skakania",
+   "woj": "lubelskie",
+   "miasto": "Lublin",
+   "kat": "rozrywka",
+   "t": "Park trampolin Mania Skakania",
+   "kw": 33,
+   "pod": "za godzinę w kasie",
+   "cyt": [
+    "1 godzina – 33 zł",
+    "1 godzina – 30 zł"
+   ],
+   "war": "Przez internet 30 zł. Dwie godziny 60 zł, przez internet 57 zł.",
+   "opis": "",
+   "url": "https://maniaskakania.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "zamosc-artis-kregle",
+   "woj": "lubelskie",
+   "miasto": "Zamość",
+   "kat": "rozrywka",
+   "t": "Kręgle w Hotelu Artis",
+   "kw": 80,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "80 zł za godzinę"
+   ],
+   "war": "Płaci się za cały tor, nie za osobę.",
+   "opis": "",
+   "url": "https://www.hotelartis.pl/klub/kregle",
+   "zrd": "2026-12-30"
   },
   {
    "id": "zamosc-kryta-plywalnia",
@@ -59,7 +598,10 @@
    "zrd": "2027-01-01",
    "opis": "",
    "war": "Rano od 6:00 do 8:00 taniej: 17 zł, ulgowy 14 zł. Bez limitu czasu 36 zł.",
-   "ulg": "22 zł"
+   "ulg": "22 zł",
+   "cyt": [
+    "8:00- 22:00 25,93 0,43 32,41 28,00"
+   ]
   },
   {
    "id": "gorzow-ice-arena",
@@ -76,22 +618,173 @@
    "kwDo": 24,
    "ulg": "18–21 zł",
    "lyzwy": 12,
-   "rodz": 64
+   "rodz": 64,
+   "cyt": [
+    "60 minut 22,00 zł 24,00 zł",
+    "WYPOŻYCZENIE ŁYŻEW 12,00 zł"
+   ]
   },
   {
-   "id": "warszawa-torwar",
-   "woj": "mazowieckie",
-   "miasto": "Warszawa",
-   "kat": "lodowisko",
-   "t": "Lodowisko COS Torwar",
-   "kw": 28,
-   "pod": "za ślizgawkę",
-   "url": "https://torwar.cos.pl/2702/slizgawki-w-cos-torwar-lodowisko",
-   "zrd": "2027-01-01",
+   "id": "gorzow-slowianka-basen",
+   "woj": "lubuskie",
+   "miasto": "Gorzów Wielkopolski",
+   "kat": "basen",
+   "t": "Baseny Słowianka",
+   "kw": 22,
+   "pod": "za godzinę",
+   "cyt": [
+    "Bilet 60 minut 22,00 zł",
+    "Bilet 60 minut 23,00 zł"
+   ],
+   "war": "22 zł od poniedziałku do piątku, 23 zł w weekend i święta. Dzieci do 5 lat za darmo.",
    "opis": "",
-   "war": "Opiekun dziecka 3 zł, kask 5 zł.",
-   "ulg": "20 zł",
-   "lyzwy": 20
+   "kwDo": 23,
+   "ulg": "17–19 zł",
+   "url": "https://slowianka.pl/cennik-test/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "slubice-lodowisko",
+   "woj": "lubuskie",
+   "miasto": "Słubice",
+   "kat": "lodowisko",
+   "t": "Lodowisko SOSiR",
+   "kw": 26,
+   "pod": "za wejście",
+   "cyt": [
+    "Bilet normalny 26 zł",
+    "Bilet rodzinny (2+2) 80 zł",
+    "Wypożyczenie łyżew 16 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "22 zł",
+   "lyzwy": 16,
+   "rodz": 80,
+   "url": "https://sosirslubice.pl/wiadomosci/38648/lodowisko--sezon-20262027-cennik-i-godziny-otwarcia",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "zielona-gora-bowling-club",
+   "woj": "lubuskie",
+   "miasto": "Zielona Góra",
+   "kat": "rozrywka",
+   "t": "Kręgle Bowling Club",
+   "kw": 65,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "15:00 - 17:00 65 zł",
+    "17:00 - 01:00 120 zł"
+   ],
+   "war": "Najtaniej w poniedziałek do 17:00 (65 zł), najdrożej w piątek wieczorem (120 zł). Płaci się za cały tor.",
+   "opis": "",
+   "kwDo": 120,
+   "url": "https://kreglezg.pl/ceny/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "bialka-terma-bania",
+   "woj": "malopolskie",
+   "miasto": "Białka Tatrzańska",
+   "kat": "spa",
+   "t": "Terma Bania",
+   "kw": 119,
+   "pod": "za 2,5 godziny w kasie",
+   "cyt": [
+    "normalny od 95 zł 119 zł",
+    "dziecięcy do 13 lat od 75 zł 99 zł"
+   ],
+   "war": "Przez internet od 95 zł. Dziecko do 13 lat 99 zł, przez internet od 75 zł.",
+   "opis": "",
+   "url": "https://www.termabania.pl/cennik",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "bukowina-termy-bukovina",
+   "woj": "malopolskie",
+   "miasto": "Bukowina Tatrzańska",
+   "kat": "spa",
+   "t": "Termy Bukovina – rodzina 2+2",
+   "kw": 319,
+   "pod": "od, za 4 godziny dla rodziny",
+   "cyt": [
+    "2+2 - 4 h od 319 zł"
+   ],
+   "war": "Rodzina 2+1: od 279 zł.",
+   "opis": "",
+   "url": "https://www.termybukovina.pl/bilety-rodzinne",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "krakow-akukuu-bratyslawska",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "rozrywka",
+   "t": "Centrum zabaw Akukuu, ul. Bratysławska",
+   "kw": 35,
+   "pod": "za godzinę po 15:00 i w weekend, za dziecko",
+   "cyt": [
+    "1h 20 zł / dziecko 35 zł / dziecko 40 zł / dziecko"
+   ],
+   "war": "W tygodniu do 15:00 taniej: 20 zł. Później 35 zł, w weekend i święta 40 zł. Dorosły wchodzi za darmo.",
+   "opis": "",
+   "kwDo": 40,
+   "url": "https://akukuu.pl/bratyslawska/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "krakow-basen-agh",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "basen",
+   "t": "Basen AGH",
+   "kw": 35,
+   "pod": "za godzinę",
+   "cyt": [
+    "60 min. 35 zł 28 zł"
+   ],
+   "war": "Półtorej godziny 48 zł.",
+   "opis": "",
+   "ulg": "28 zł",
+   "rodz": 116,
+   "url": "https://basen.agh.edu.pl/plywalnia/cennik",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "krakow-bullerbyn",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Bullerbyn",
+   "kw": 29,
+   "pod": "za 40 minut, za dziecko",
+   "cyt": [
+    "wtorek – piątek 29 zł",
+    "sobota – niedziela 39 zł"
+   ],
+   "war": "29 zł od wtorku do piątku, 39 zł w weekend. 70 minut 39–49 zł, cały dzień w tygodniu 79 zł.",
+   "opis": "",
+   "kwDo": 39,
+   "url": "https://bullerbyn-krakow.pl/cennik",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "krakow-kregielnia-agh",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "rozrywka",
+   "t": "Kręgielnia przy Basenie AGH",
+   "kw": 80,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "14:00-22:30 80zł",
+    "14:00-22:30 100zł"
+   ],
+   "war": "80 zł od poniedziałku do czwartku, 100 zł od piątku do niedzieli i w święta.",
+   "opis": "",
+   "kwDo": 100,
+   "url": "https://basen.agh.edu.pl/kregielnia",
+   "zrd": "2027-01-01"
   },
   {
    "id": "krakow-kurdwanow-basen",
@@ -106,7 +799,62 @@
    "opis": "",
    "war": "Do 8:00 rano 24 zł.",
    "ulg": "24 zł",
-   "rodz": 68
+   "rodz": 68,
+   "cyt": [
+    "Bilet normalny 60 min 29 zł",
+    "Bilet Rodzinny (2+2) 60 min 68 zł"
+   ]
+  },
+  {
+   "id": "krakow-laserpark",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "rozrywka",
+   "t": "LaserPark – laser tag",
+   "kw": 44,
+   "pod": "za 30 minut",
+   "cyt": [
+    "30 minut 44 zł 52 zł",
+    "60 minut 67 zł 79 zł"
+   ],
+   "war": "44 zł od poniedziałku do czwartku, 52 zł od piątku do niedzieli. Godzina 67–79 zł.",
+   "opis": "",
+   "kwDo": 52,
+   "url": "https://laserpark.pl/cennik/",
+   "zrd": "2026-12-26"
+  },
+  {
+   "id": "krakow-park-wodny",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "basen",
+   "t": "Park Wodny w Krakowie",
+   "kw": 60,
+   "pod": "za godzinę",
+   "cyt": [
+    "1h 55 zł 60 zł"
+   ],
+   "war": "Kupisz bilet między 8:00 a 9:00? Zapłacisz 48 zł, ulgowy 44 zł. 10 minut gratis.",
+   "opis": "",
+   "ulg": "55 zł",
+   "url": "https://www.parkwodny.pl/cennik/klienci-indywidualni/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "krakow-termy-krakowskie",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "spa",
+   "t": "Termy Krakowskie – sauny",
+   "kw": 80,
+   "pod": "za 2 godziny",
+   "cyt": [
+    "WSTĘP 1h 60 zł WSTĘP 2h 80 zł"
+   ],
+   "war": "Godzina 60 zł, bez limitu 110 zł. Studenci 2 godziny za 40 zł.",
+   "opis": "",
+   "url": "https://www.termykrakowskie.pl/cennik-sodowa/",
+   "zrd": "2027-01-01"
   },
   {
    "id": "krakow-uken-basen",
@@ -118,9 +866,609 @@
    "pod": "za 45 minut",
    "url": "https://kp.uken.krakow.pl/kryta-plywalnia/cennik-basen/",
    "zrd": "2026-12-28",
-   "opis": "",
+   "opis": "Cena taka sama przez cały tydzień.",
    "war": "Z karnetem na 10 wejść wychodzi 27 zł za wejście.",
-   "ulg": "24,50 zł"
+   "ulg": "24,50 zł",
+   "cyt": [
+    "28,50 zł./45 min"
+   ]
+  },
+  {
+   "id": "krakow-wilga-kregle",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "rozrywka",
+   "t": "Kręgielnia w Hotelu Wilga",
+   "kw": 70,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "Poniedziałek - środa 70 PLN 80 PLN",
+    "Piątek - sobota 110 PLN 120 PLN"
+   ],
+   "war": "Najtaniej od poniedziałku do środy przed 16:00 (70 zł), najdrożej w piątek i sobotę wieczorem (120 zł).",
+   "opis": "",
+   "kwDo": 120,
+   "url": "https://www.hotelwilgakrakow.pl/rozrywka/kregielnia",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "mszana-dolna-lodowisko",
+   "woj": "malopolskie",
+   "miasto": "Mszana Dolna",
+   "kat": "lodowisko",
+   "t": "Kryte lodowisko w Mszanie Dolnej",
+   "kw": 23,
+   "pod": "za wejście",
+   "cyt": [
+    "Bilet normalny – 23 zł/os",
+    "Łyżwy – 17 zł"
+   ],
+   "war": "Rodzina (co najmniej 3 osoby): 18 zł za osobę.",
+   "opis": "",
+   "ulg": "18 zł",
+   "lyzwy": 17,
+   "url": "https://mszana-dolna.pl/aktualnosci/post/kryte-lodowisko-w-mszanie-dolnej-rozpoczyna-sezon-2026-2027",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "niepolomice-plywalnia",
+   "woj": "malopolskie",
+   "miasto": "Niepołomice",
+   "kat": "basen",
+   "t": "Kryta pływalnia w Niepołomicach",
+   "kw": 22,
+   "pod": "za godzinę po 15:00",
+   "cyt": [
+    "15:00 do 21:45 Zwykły normalny 22 złotych"
+   ],
+   "war": "Od poniedziałku do piątku do 15:00 taniej: 20 zł.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://plywalnia.eu/cennik-plywalni/",
+   "zrd": "2026-12-26"
+  },
+  {
+   "id": "nowy-targ-plywalnia",
+   "woj": "malopolskie",
+   "miasto": "Nowy Targ",
+   "kat": "basen",
+   "t": "Pływalnia Miejska w Nowym Targu",
+   "kw": 27,
+   "pod": "za 70 minut",
+   "cyt": [
+    "Basen normalny 27,00 zł 30,00 zł"
+   ],
+   "war": "27 zł od poniedziałku do piątku, 30 zł w weekend i święta.",
+   "opis": "",
+   "kwDo": 30,
+   "url": "https://basen.nowytarg.pl/pl/cennik",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "zakopane-termy-zakopianskie",
+   "woj": "malopolskie",
+   "miasto": "Zakopane",
+   "kat": "spa",
+   "t": "Termy Zakopiańskie",
+   "kw": 89,
+   "pod": "za 2,5 godziny",
+   "cyt": [
+    "2,5h 89 zł 79 zł"
+   ],
+   "war": "Godzina 59 zł, cały dzień 129 zł.",
+   "opis": "",
+   "ulg": "79 zł",
+   "url": "https://www.termy-zakopianskie.pl/images/cennik/price-list.pdf",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "garwolin-lilandia",
+   "woj": "mazowieckie",
+   "miasto": "Garwolin",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Lilandia",
+   "kw": 25,
+   "pod": "za godzinę, za dziecko",
+   "cyt": [
+    "1 godzina zabawy 25 zł",
+    "1 godzina zabawy 28 zł"
+   ],
+   "war": "25 zł od poniedziałku do czwartku, 28 zł od piątku do niedzieli. Bez limitu czasu w tygodniu 45 zł.",
+   "opis": "",
+   "kwDo": 28,
+   "url": "https://salazabawlilandia.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "warszawa-abrakadabra",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Abrakadabra",
+   "kw": 30,
+   "kwDo": 35,
+   "pod": "za 2 godziny, za dziecko",
+   "cyt": [
+    "30 zł poniedziałek - piątek 40 zł 35 zł sobota - niedziela 45 zł"
+   ],
+   "war": "30 zł od poniedziałku do piątku, 35 zł w weekend. Bez limitu czasu 40–45 zł.",
+   "url": "https://abrakadabra.waw.pl/Cennik_wejsc_indywidualnych_2",
+   "zrd": "2026-12-31",
+   "opis": ""
+  },
+  {
+   "id": "warszawa-airo",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "AIRO – park trampolin",
+   "kw": 44,
+   "pod": "za godzinę w kasie",
+   "cyt": [
+    "1 hour £44",
+    "1 hour 49 zł"
+   ],
+   "war": "44 zł od poniedziałku do czwartku, 49 zł od piątku do niedzieli. Przez internet 5 zł taniej.",
+   "opis": "",
+   "url": "https://airo.fun/en/trampoline-park/offer/price-list",
+   "zrd": "2027-01-01",
+   "kwDo": 49
+  },
+  {
+   "id": "warszawa-bowl-pub",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Kręgle Bowl Pub",
+   "kw": 90,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "Tor 90–140 zł/h"
+   ],
+   "war": "Cena zależy od dnia. Bilard 60 zł za godzinę stołu.",
+   "opis": "",
+   "kwDo": 140,
+   "url": "https://kregle.com.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "warszawa-fikajkowo",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Fikajkowo",
+   "kw": 32,
+   "pod": "za godzinę, za dziecko",
+   "cyt": [
+    "1 godzina 32 zł 42 zł"
+   ],
+   "war": "32 zł w dni powszednie, 42 zł w weekend. Bez limitu 45–65 zł.",
+   "opis": "",
+   "kwDo": 42,
+   "url": "https://www.fikajkowo.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "warszawa-hulakula-kregle",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Kręgle Hulakula",
+   "kw": 89,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "już od 89 zł / godz",
+    "od 17:00 119 zł / godz"
+   ],
+   "war": "Cena od – wieczorem i w weekend drożej. Płaci się za cały tor.",
+   "opis": "",
+   "url": "https://www.hulakula.com.pl/oferta/kregle/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "warszawa-inca-play",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Inca Play",
+   "kw": 35,
+   "pod": "za godzinę, za dziecko",
+   "cyt": [
+    "1 godzina KUP BILET 35 zł",
+    "1 godzina KUP BILET 45 zł"
+   ],
+   "war": "35 zł od poniedziałku do czwartku, 45 zł od piątku do niedzieli i w święta. Dwie godziny 45–60 zł, bez limitu od 80 zł.",
+   "opis": "",
+   "kwDo": 45,
+   "url": "https://incaplay.pl/sala-zabaw/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "warszawa-jump-arena",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Park trampolin Jump Arena",
+   "kw": 41,
+   "pod": "za godzinę",
+   "cyt": [
+    "60 minut 41 zł"
+   ],
+   "war": "Dwie godziny 59 zł, cały dzień 79 zł.",
+   "opis": "",
+   "url": "https://jumparena.pl/warszawa/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "warszawa-karuzela-zabaw",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Karuzela Zabaw",
+   "kw": 30,
+   "pod": "za cały dzień, za dziecko",
+   "cyt": [
+    "30 zł/dz",
+    "35 zł/dz"
+   ],
+   "war": "30 zł od poniedziałku do piątku, 35 zł w weekend i święta.",
+   "opis": "",
+   "kwDo": 35,
+   "url": "https://karuzelazabaw.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "warszawa-kregielnia-tb",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Kręgielnia TB",
+   "kw": 80,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "Tor od 80 zł do 155 zł za godzinę"
+   ],
+   "war": "Płaci się za cały tor. Cena zależy od dnia i pory.",
+   "opis": "",
+   "kwDo": 155,
+   "url": "https://www.kregielnia-tb.pl/cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "warszawa-sala-zabaw-tecza",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Tęcza",
+   "kw": 45,
+   "kwDo": 55,
+   "pod": "za dziecko",
+   "cyt": [
+    "czwartek 45zł cena za dziecko",
+    "święta 55zł cena za dziecko"
+   ],
+   "war": "45 zł od poniedziałku do czwartku, 50 zł w piątek, 55 zł w weekend i święta.",
+   "url": "https://salazabawtecza.pl/cennik-biletow-sala-zabaw",
+   "zrd": "2026-12-31",
+   "opis": ""
+  },
+  {
+   "id": "warszawa-spin-city-bilard",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Spin City – bilard",
+   "kw": 45,
+   "pod": "za godzinę stołu",
+   "cyt": [
+    "1 godz.: 45,00 zł",
+    "1-sza godz.: 25,00 zł"
+   ],
+   "war": "We wtorki taniej: 25 zł za godzinę.",
+   "opis": "",
+   "url": "https://spincity.pl/atrakcje/bilard/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "warszawa-torwar",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "lodowisko",
+   "t": "Lodowisko COS Torwar",
+   "kw": 28,
+   "pod": "za ślizgawkę",
+   "url": "https://torwar.cos.pl/2702/slizgawki-w-cos-torwar-lodowisko",
+   "zrd": "2027-01-01",
+   "opis": "",
+   "war": "Opiekun dziecka 3 zł, kask 5 zł.",
+   "ulg": "20 zł",
+   "lyzwy": 20,
+   "cyt": [
+    "Normalny 28 zł",
+    "Wypożyczenie łyżew 20 zł"
+   ]
+  },
+  {
+   "id": "warszawa-volt-boulderownia",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Ścianka wspinaczkowa VOLT",
+   "kw": 45,
+   "pod": "za wejście",
+   "cyt": [
+    "Offpeak 35 zł",
+    "Weekend 45 zł"
+   ],
+   "war": "Od poniedziałku do piątku do 15:00 taniej: 35 zł.",
+   "opis": "",
+   "url": "https://voltboulderownia.pl/scianka-wspinaczkowa-warszawa-cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "warszawa-wyjscie-awaryjne",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Escape room Wyjście Awaryjne",
+   "kw": 390,
+   "pod": "za 2 osoby",
+   "cyt": [
+    "2 osoby: 390 zł",
+    "4 osoby: 470 zł"
+   ],
+   "war": "Cena dla pokoju „W cieniu piramid”. 4 osoby 470 zł, 6 osób 550 zł. Inne pokoje mają inne ceny.",
+   "opis": "",
+   "url": "https://wyjscieawaryjne.pl/warszawa/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "zabki-mcs-basen",
+   "woj": "mazowieckie",
+   "miasto": "Ząbki",
+   "kat": "basen",
+   "t": "Pływalnia MCS w Ząbkach",
+   "kw": 26,
+   "pod": "za godzinę",
+   "cyt": [
+    "Bilet normalny 26 zł 32 zł"
+   ],
+   "war": "26 zł do 16:00, później 32 zł. Mieszkańcy Ząbek, Zielonki i Kobyłki mają osobny, niższy cennik.",
+   "opis": "",
+   "kwDo": 32,
+   "ulg": "19–24 zł",
+   "url": "https://mcszabki.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "zyrardow-aqua-lodowisko",
+   "woj": "mazowieckie",
+   "miasto": "Żyrardów",
+   "kat": "lodowisko",
+   "t": "Lodowisko AQUA Żyrardów",
+   "kw": 30,
+   "pod": "bez limitu czasu",
+   "cyt": [
+    "Bilet normalny bez limitu czasu 30,00 zł"
+   ],
+   "war": "Od 19:00 do 21:00 taniej: 20 zł.",
+   "opis": "Lodowisko pod zadaszeniem.",
+   "ulg": "15 zł",
+   "url": "http://www.aqua.zyrardow.pl/kompleks/lodowisko/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "krapkowice-delfin",
+   "woj": "opolskie",
+   "miasto": "Krapkowice",
+   "kat": "basen",
+   "t": "Pływalnia Delfin",
+   "kw": 22,
+   "pod": "za wejście",
+   "cyt": [
+    "Bilet normalny 22,00 zł 24,00 zł"
+   ],
+   "war": "22 zł do 14:00, później 24 zł.",
+   "opis": "",
+   "kwDo": 24,
+   "ulg": "17–21 zł",
+   "url": "http://delfin.krapkowice.pl/804/nowy-cennik-od-1092025r.html",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "katy-opolskie-kregielnia-sznyt",
+   "woj": "opolskie",
+   "miasto": "Kąty Opolskie",
+   "kat": "rozrywka",
+   "t": "Kręgielnia O!polski Sznyt",
+   "kw": 60,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "Od wtorku do czwartku – 60 zł",
+    "Od piątku do niedzieli – 70 zł"
+   ],
+   "war": "60 zł od wtorku do czwartku, 70 zł od piątku do niedzieli. Płaci się za cały tor.",
+   "opis": "",
+   "kwDo": 70,
+   "url": "https://opolski-sznyt.pl/kregielnia/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "kedzierzyn-kozle-dzungla",
+   "woj": "opolskie",
+   "miasto": "Kędzierzyn-Koźle",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Dżungla",
+   "kw": 26,
+   "pod": "za godzinę, za dziecko",
+   "cyt": [
+    "1 godzina: 26 zł",
+    "1 godzina: 31 zł"
+   ],
+   "war": "26 zł od poniedziałku do czwartku, 31 zł od piątku do niedzieli i w święta. Dwie godziny 34–39 zł.",
+   "opis": "",
+   "kwDo": 31,
+   "url": "https://dzungla.com.pl/cennik-kedzierzyn-kozle/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "opole-dzungla",
+   "woj": "opolskie",
+   "miasto": "Opole",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Dżungla",
+   "kw": 24,
+   "pod": "za godzinę, za dziecko",
+   "cyt": [
+    "1 godzina: 24 zł",
+    "1 godzina: 29 zł"
+   ],
+   "war": "24 zł od poniedziałku do czwartku, 29 zł od piątku do niedzieli i w święta. Cały dzień w tygodniu 46 zł.",
+   "opis": "",
+   "kwDo": 29,
+   "url": "https://dzungla.com.pl/cennik-opole/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "opole-odskocznia",
+   "woj": "opolskie",
+   "miasto": "Opole",
+   "kat": "rozrywka",
+   "t": "Park trampolin Odskocznia",
+   "kw": 45,
+   "pod": "za godzinę",
+   "cyt": [
+    "1 godzina 45 zł",
+    "1 godzina 47 zł"
+   ],
+   "war": "45 zł od poniedziałku do czwartku, 47 zł od piątku do niedzieli i w święta. Dwie godziny 65–72 zł, cały dzień 85–90 zł.",
+   "opis": "",
+   "kwDo": 47,
+   "url": "https://odskocznia.opole.pl/cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "opole-wodna-nuta",
+   "woj": "opolskie",
+   "miasto": "Opole",
+   "kat": "basen",
+   "t": "Wodna Nuta",
+   "kw": 22,
+   "pod": "w weekend",
+   "cyt": [
+    "Bilet normalny 18,00 zł 22,00 zł"
+   ],
+   "war": "Od poniedziałku do piątku 18 zł, ulgowy 15 zł.",
+   "opis": "",
+   "ulg": "18 zł",
+   "url": "https://mosir.opole.pl/wp-content/uploads/2026/06/cennik-kp-wodna-nuta-2026.pdf",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "rzeszow-galaktyka-kregle",
+   "woj": "podkarpackie",
+   "miasto": "Rzeszów",
+   "kat": "rozrywka",
+   "t": "Kręgle Galaktyka",
+   "kw": 80,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "Kręgle 80 zł",
+    "160 zł"
+   ],
+   "war": "Najtaniej w tygodniu do 18:00 (80 zł), najdrożej wieczorem w weekend (160 zł). Płaci się za cały tor.",
+   "opis": "",
+   "kwDo": 160,
+   "url": "https://galaktyka.rzeszow.pl/cennik",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "rzeszow-jumpworld",
+   "woj": "podkarpackie",
+   "miasto": "Rzeszów",
+   "kat": "rozrywka",
+   "t": "Park trampolin JumpWorld",
+   "kw": 32,
+   "pod": "za godzinę",
+   "cyt": [
+    "Bilet normalny 60 minut 32 zł"
+   ],
+   "war": "Przez internet 28 zł, rodzina 90 zł.",
+   "opis": "",
+   "rodz": 100,
+   "url": "https://www.jumpworld.pl/pl/rzeszow/cennik",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "augustow-garaz-kregle",
+   "woj": "podlaskie",
+   "miasto": "Augustów",
+   "kat": "rozrywka",
+   "t": "Kręgielnia Garaż",
+   "kw": 69,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "69–93 zł / godzina toru",
+    "32 zł / godzina stołu"
+   ],
+   "war": "69 zł od poniedziałku do czwartku, 93 zł od piątku do niedzieli i w święta. Bilard 32 zł za godzinę stołu.",
+   "opis": "",
+   "kwDo": 93,
+   "url": "https://kregielniagaraz.pl/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "bialystok-cosmic-bowling",
+   "woj": "podlaskie",
+   "miasto": "Białystok",
+   "kat": "rozrywka",
+   "t": "Kręgle Cosmic Bowling",
+   "kw": 65,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "do godz. 18 65zł/1h",
+    "po godz. 16 99zł/1h"
+   ],
+   "war": "W tygodniu do 18:00 65 zł, później 80 zł. W sobotę po 16:00 99 zł. Płaci się za cały tor.",
+   "opis": "",
+   "kwDo": 99,
+   "url": "https://cosmicbowling.pl/kregle/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "bialystok-kula-hula",
+   "woj": "podlaskie",
+   "miasto": "Białystok",
+   "kat": "rozrywka",
+   "t": "Kręgle Kula Hula",
+   "kw": 65,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "normalny 65zł",
+    "Po 14 80zł"
+   ],
+   "war": "W tygodniu do 17:00 65 zł (z legitymacją 55 zł), później 70 zł. W weekend 70–80 zł.",
+   "opis": "",
+   "kwDo": 80,
+   "url": "https://www.kula-hula.pl/cenniki/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "bialystok-logic-games",
+   "woj": "podlaskie",
+   "miasto": "Białystok",
+   "kat": "rozrywka",
+   "t": "Escape room Logic Games",
+   "kw": 140,
+   "pod": "za 2 osoby",
+   "cyt": [
+    "2 osoby - 140 zł / pokój",
+    "4 osoby - 220 zł / pokój"
+   ],
+   "war": "Cena za pokój: 3 osoby 180 zł, 4 osoby 220 zł, 5 osób 250 zł. Nowsze pokoje trochę drożej.",
+   "opis": "",
+   "url": "https://logic-games.pl/pokoje-zagadek/",
+   "zrd": "2026-12-30"
   },
   {
    "id": "bialystok-plywalnia-rodzinna",
@@ -134,7 +1482,10 @@
    "zrd": "2026-12-28",
    "opis": "Miejska pływalnia BOSiR.",
    "war": "Od poniedziałku do piątku do 16:15 taniej: 15 zł, ulgowy 11 zł.",
-   "ulg": "18 zł"
+   "ulg": "18 zł",
+   "cyt": [
+    "15,00 zł/60 min. 22,00 zł/60 min"
+   ]
   },
   {
    "id": "bialystok-plywalnia-sportowa",
@@ -148,36 +1499,927 @@
    "zrd": "2026-12-28",
    "opis": "Miejska pływalnia BOSiR.",
    "war": "Od poniedziałku do piątku do 16:15 taniej: 15 zł, ulgowy 11 zł.",
-   "ulg": "17 zł"
+   "ulg": "17 zł",
+   "cyt": [
+    "15,00 zł/60 min. 21,00 zł/60 min"
+   ]
   },
   {
-   "id": "szczecin-gubalowka",
-   "woj": "zachodniopomorskie",
-   "miasto": "Szczecin",
-   "kat": "lodowisko",
-   "t": "Lodowisko Gubałówka",
-   "kw": 22,
+   "id": "bialystok-unlocked",
+   "woj": "podlaskie",
+   "miasto": "Białystok",
+   "kat": "rozrywka",
+   "t": "Escape room Unlocked",
+   "kw": 150,
+   "pod": "za 2 osoby",
+   "cyt": [
+    "2 osoby – 150 zł",
+    "4 osoby – 220 zł"
+   ],
+   "war": "Cena za pokój: 3 osoby 180 zł, 4 osoby 220 zł. Niektóre pokoje drożej.",
+   "opis": "",
+   "url": "https://unlocked.com.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "bialystok-xtreme-kids",
+   "woj": "podlaskie",
+   "miasto": "Białystok",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Xtreme Kids",
+   "kw": 38,
+   "pod": "za godzinę, za dziecko",
+   "cyt": [
+    "1 godzina 38 zł 42 zł"
+   ],
+   "war": "38 zł od poniedziałku do czwartku, 42 zł od piątku do niedzieli. Dwie godziny 58–66 zł.",
+   "opis": "",
+   "kwDo": 42,
+   "url": "https://www.xtremekids.pl/sale/bialystok/cennik",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "suwalki-aquapark",
+   "woj": "podlaskie",
+   "miasto": "Suwałki",
+   "kat": "basen",
+   "t": "Aquapark Suwałki",
+   "kw": 31,
    "pod": "za godzinę",
-   "url": "https://gubalowka.com.pl/lodowisko-0",
-   "zrd": "2027-01-01",
-   "opis": "Zadaszone, oświetlone lodowisko przy stoku.",
-   "war": "22 zł od poniedziałku do piątku, 25 zł w weekend i święta. Łyżwy 15 zł za godzinę.",
-   "kwDo": 25,
-   "lyzwy": 15
+   "cyt": [
+    "Bilet normalny * 31 zł 37 zł 41 zł 50 zł 32 zł 38 zł 43 zł 52 zł 34 zł"
+   ],
+   "war": "Od poniedziałku do czwartku: 31 zł rano, 32 zł od 9:00, 34 zł od 15:00. W weekend może być drożej – sprawdź cennik.",
+   "opis": "",
+   "kwDo": 34,
+   "url": "https://aquapark.suwalki.pl/przydatne-informacje/cennik-bilet-usluga/",
+   "zrd": "2027-01-01"
   },
   {
-   "id": "szczecin-hit2fit",
-   "woj": "zachodniopomorskie",
-   "miasto": "Szczecin",
+   "id": "suwalki-mk-bowling",
+   "woj": "podlaskie",
+   "miasto": "Suwałki",
+   "kat": "rozrywka",
+   "t": "Kręgle MK Bowling",
+   "kw": 89,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "(89 zł) 89 zł 89 zł"
+   ],
+   "war": "Płaci się za cały tor. Najdrożej wieczorem w weekend. Buty 4 zł za parę.",
+   "opis": "",
+   "kwDo": 129,
+   "url": "https://www.mkbowling.pl/suwalki/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "lomza-jump6",
+   "woj": "podlaskie",
+   "miasto": "Łomża",
+   "kat": "rozrywka",
+   "t": "Park trampolin Jump6",
+   "kw": 36,
+   "pod": "za godzinę w kasie",
+   "cyt": [
+    "1h 36 zł 32 zł"
+   ],
+   "war": "Przez internet 35 zł. Półtorej godziny 50 zł, cały dzień 65 zł.",
+   "opis": "",
+   "ulg": "32 zł",
+   "url": "https://jump6.pl/cennik/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "gdansk-jumpcity",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "rozrywka",
+   "t": "Park trampolin JUMPCITY",
+   "kw": 43,
+   "pod": "za godzinę przez internet",
+   "cyt": [
+    "43 PLN / godzina 49 PLN / godzina"
+   ],
+   "war": "43 zł od poniedziałku do piątku, 49 zł w weekend. W kasie drożej: 49–54 zł.",
+   "opis": "",
+   "kwDo": 49,
+   "url": "https://gdansk.jumpcity.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gdansk-mk-bowling",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "rozrywka",
+   "t": "Kręgle MK Bowling",
+   "kw": 89,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "(89 zł)",
+    "149 zł"
+   ],
+   "war": "Płaci się za cały tor. Najdrożej wieczorem w weekend. Buty 4 zł za parę.",
+   "opis": "",
+   "kwDo": 149,
+   "url": "https://www.mkbowling.pl/gdansk/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gdansk-plac-zebran-ludowych",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
    "kat": "lodowisko",
-   "t": "Lodowisko Hit2Fit",
-   "kw": 26,
-   "pod": "za godzinę w weekend",
-   "url": "https://hit2fit.pl/lodowisko-kryte-szczecin",
+   "t": "Lodowisko na Placu Zebrań Ludowych",
+   "kw": 25,
+   "pod": "za wejście",
+   "cyt": [
+    "Bilet jednorazowy – 25 zł",
+    "Wypożyczenie lub ostrzenie łyżew – 20 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "lyzwy": 20,
+   "rodz": 75,
+   "url": "https://sportgdansk.pl/gak-lodowisko-na-placu-zebran-ludowych-rozpoczyna-sezon-cennik-i-godziny-otwarcia/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gdansk-plywalnia-chelm",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "basen",
+   "t": "Pływalnia Chełm",
+   "kw": 24,
+   "pod": "za wejście",
+   "cyt": [
+    "Normalny 24 zł"
+   ],
+   "war": "W weekendy bilet aquaparkowy: 20 zł za godzinę i 33 gr za każdą następną minutę.",
+   "opis": "",
+   "url": "https://plywalniegdansk.pl/plywalnia-chelm/cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "gdansk-plywalnia-orunia",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "basen",
+   "t": "Pływalnia Orunia",
+   "kw": 24,
+   "pod": "za wejście",
+   "cyt": [
+    "Normalny 24 zł"
+   ],
+   "war": "Rodzina: 17 zł za osobę.",
+   "opis": "",
+   "ulg": "17 zł",
+   "url": "https://plywalniegdansk.pl/plywalnia-orunia/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gdansk-plywalnia-osowa",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "basen",
+   "t": "Pływalnia Osowa",
+   "kw": 24,
+   "pod": "za wejście",
+   "cyt": [
+    "Normalny 24 zł"
+   ],
+   "war": "Rodzina: 17 zł za osobę.",
+   "opis": "",
+   "ulg": "17 zł",
+   "url": "https://plywalniegdansk.pl/plywalnia-osowa/cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "gdansk-plywalnia-stogi",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "basen",
+   "t": "Pływalnia Stogi",
+   "kw": 24,
+   "pod": "za wejście",
+   "cyt": [
+    "Normalny 24 zł"
+   ],
+   "war": "Rodzina: 17 zł za osobę.",
+   "opis": "",
+   "ulg": "17 zł",
+   "url": "https://plywalniegdansk.pl/plywalnia-stogi/cennik/",
+   "zrd": "2026-12-28"
+  },
+  {
+   "id": "gdansk-problem-bouldering",
+   "woj": "pomorskie",
+   "miasto": "Gdańsk",
+   "kat": "rozrywka",
+   "t": "Ścianka wspinaczkowa Problem Bouldering",
+   "kw": 42,
+   "pod": "za wejście",
+   "cyt": [
+    "Wejście jednorazowe 42,-",
+    "off peak* 33,-"
+   ],
+   "war": "Poza szczytem 33 zł. Buty 12 zł.",
+   "opis": "",
+   "url": "https://www.problembouldering.pl/prices",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gdynia-centrum-sportowe-basen",
+   "woj": "pomorskie",
+   "miasto": "Gdynia",
+   "kat": "basen",
+   "t": "Basen w Centrum Sportowym",
+   "kw": 30,
+   "pod": "za 45 minut",
+   "cyt": [
+    "WSTĘP NA BASEN 30 zł 45 min",
+    "WSTĘP RODZINNY 25 zł"
+   ],
+   "war": "Rodzina: 25 zł za osobę.",
+   "opis": "",
+   "url": "https://centrumsportowe.gdynia.pl/wp-content/uploads/2025/06/cennik_-_od_01.07.2025.pdf",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "gdynia-jumpcity",
+   "woj": "pomorskie",
+   "miasto": "Gdynia",
+   "kat": "rozrywka",
+   "t": "Park trampolin JUMPCITY",
+   "kw": 43,
+   "pod": "za godzinę przez internet",
+   "cyt": [
+    "43 PLN / godzina 49 PLN / godzina"
+   ],
+   "war": "43 zł od poniedziałku do piątku, 49 zł w weekend. W kasie drożej: 49–54 zł.",
+   "opis": "",
+   "kwDo": 49,
+   "url": "https://gdynia.jumpcity.pl/cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "sopot-limitless",
+   "woj": "pomorskie",
+   "miasto": "Sopot",
+   "kat": "spa",
+   "t": "Limitless by Autopay",
+   "kw": 69,
+   "pod": "za 1,5 godziny w tygodniu do 15:30",
+   "cyt": [
+    "1,5 h: 69 zł",
+    "1,5 h: 84 zł"
+   ],
+   "war": "Od 17:00 84–89 zł, w weekend od 89 zł. Trzy godziny od 89 zł.",
+   "opis": "",
+   "url": "https://sopotlimitless.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "slupsk-trzy-fale",
+   "woj": "pomorskie",
+   "miasto": "Słupsk",
+   "kat": "basen",
+   "t": "Park Wodny Trzy Fale",
+   "kw": 43,
+   "pod": "za godzinę",
+   "cyt": [
+    "Normalny 43 zł Kup teraz 62 zł"
+   ],
+   "war": "Dwie godziny 62 zł, bez limitu 99 zł. Zjeżdżalnie i brodziki są teraz nieczynne z powodu przebudowy.",
+   "opis": "",
+   "ulg": "37 zł",
+   "url": "https://www.trzyfale.slupsk.pl/baseny/cennik/",
+   "zrd": "2026-12-27"
+  },
+  {
+   "id": "bielsko-gojump",
+   "woj": "slaskie",
+   "miasto": "Bielsko-Biała",
+   "kat": "rozrywka",
+   "t": "Park trampolin GOjump",
+   "kw": 48,
+   "pod": "za godzinę",
+   "cyt": [
+    "1 godzina zabawy gojump 48 pln 45 pln 51 pln 48 pln"
+   ],
+   "war": "48 zł od poniedziałku do czwartku, 51 zł od piątku do niedzieli. Przez internet 3 zł taniej.",
+   "opis": "",
+   "url": "https://bielsko.gojump.pl/cennik/",
    "zrd": "2027-01-01",
-   "opis": "Kryte lodowisko z dużą i małą taflą.",
-   "war": "Rodzina (co najmniej 3 osoby): 22 zł za osobę.",
-   "ulg": "23 zł"
+   "kwDo": 51
+  },
+  {
+   "id": "gliwice-olimpijczyk",
+   "woj": "slaskie",
+   "miasto": "Gliwice",
+   "kat": "basen",
+   "t": "Pływalnia Olimpijczyk",
+   "kw": 21,
+   "pod": "za pierwszą godzinę",
+   "cyt": [
+    "Bilet normalny 21 zł"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "15 zł",
+   "url": "https://sport.gliwice.eu/sites/default/files/html_page/attachments/Cennik_Olimpijczyk_0.pdf",
+   "zrd": "2026-12-28"
+  },
+  {
+   "id": "katowice-brynow-basen",
+   "woj": "slaskie",
+   "miasto": "Katowice",
+   "kat": "basen",
+   "t": "Basen Brynów",
+   "kw": 25,
+   "pod": "za godzinę",
+   "url": "https://brynow.wodociagi.katowice.pl/cennik",
+   "zrd": "2026-12-28",
+   "opis": "",
+   "war": "Dwie godziny 46 zł.",
+   "ulg": "12,50 zł",
+   "cyt": [
+    "Normalny 25 zł 46 zł"
+   ]
+  },
+  {
+   "id": "katowice-burowiec-basen",
+   "woj": "slaskie",
+   "miasto": "Katowice",
+   "kat": "basen",
+   "t": "Basen Burowiec",
+   "kw": 25,
+   "pod": "za godzinę",
+   "cyt": [
+    "Normalny 25 zł 46 zł"
+   ],
+   "war": "Dwie godziny 46 zł.",
+   "opis": "",
+   "ulg": "12,50 zł",
+   "url": "https://burowiec.wodociagi.katowice.pl/cennik",
+   "zrd": "2026-12-28"
+  },
+  {
+   "id": "katowice-kraina-alicji",
+   "woj": "slaskie",
+   "miasto": "Katowice",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Kraina Alicji",
+   "kw": 30,
+   "pod": "za godzinę, za dziecko",
+   "cyt": [
+    "Cały dzień – 65 zł",
+    "Cały dzień – 75 zł"
+   ],
+   "war": "30 zł od poniedziałku do czwartku, 36 zł od piątku do niedzieli. Cały dzień 65–75 zł.",
+   "opis": "",
+   "kwDo": 36,
+   "url": "https://www.kraina-alicji.pl/cennik/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "katowice-mk-bowling",
+   "woj": "slaskie",
+   "miasto": "Katowice",
+   "kat": "rozrywka",
+   "t": "Kręgle MK Bowling",
+   "kw": 89,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "(89 zł) 89 zł 89 zł"
+   ],
+   "war": "Płaci się za cały tor. Najdrożej wieczorem w weekend. Buty 4 zł za parę.",
+   "opis": "",
+   "kwDo": 149,
+   "url": "https://www.mkbowling.pl/katowice/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "ruda-slaska-aquadrom",
+   "woj": "slaskie",
+   "miasto": "Ruda Śląska",
+   "kat": "basen",
+   "t": "Aquadrom",
+   "kw": 48,
+   "pod": "za 2 godziny",
+   "cyt": [
+    "1h 27,00 zł 21,00 zł 28,00 zł",
+    "2h 48,00 zł 40,00 zł 51,00 zł"
+   ],
+   "war": "W tygodniu do 15:00 48 zł, później 51 zł, w weekend i święta 58 zł. Godzina 27–38 zł.",
+   "opis": "",
+   "kwDo": 58,
+   "url": "https://aquadrom.pl/cennik-ogolny",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "ruda-slaska-pink-bowling",
+   "woj": "slaskie",
+   "miasto": "Ruda Śląska",
+   "kat": "rozrywka",
+   "t": "Kręgle Pink Bowling",
+   "kw": 85,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "do 16:00 85 zł",
+    "120 zł"
+   ],
+   "war": "Do 16:00 od 85 zł, wieczorem do 120 zł. Płaci się za cały tor.",
+   "opis": "",
+   "kwDo": 120,
+   "url": "https://pinkbowling.pl/ruda/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "zory-twinpigs-arena",
+   "woj": "slaskie",
+   "miasto": "Żory",
+   "kat": "lodowisko",
+   "t": "Lodowisko Twinpigs Arena",
+   "kw": 25,
+   "pod": "za ślizgawkę",
+   "cyt": [
+    "Bilet normalny 25 zł",
+    "Łyżwy (para, na ślizgawkę) 15 zł"
+   ],
+   "war": "Trzy osoby razem (najwyżej 2 dorosłych): 55 zł, każda następna 20 zł.",
+   "opis": "",
+   "ulg": "20 zł",
+   "lyzwy": 15,
+   "url": "https://twinpigsarena.zory.pl/cennik/",
+   "zrd": "2026-12-28"
+  },
+  {
+   "id": "kielce-bowlin",
+   "woj": "swietokrzyskie",
+   "miasto": "Kielce",
+   "kat": "rozrywka",
+   "t": "Kręgielnia BowlIN",
+   "kw": 79,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "Poniedziałek - czwartek: 79 zł",
+    "Sobota i święta: 134 zł"
+   ],
+   "war": "Najtaniej od poniedziałku do czwartku do 16:00 (79 zł), najdrożej w sobotę wieczorem (134 zł).",
+   "opis": "",
+   "kwDo": 134,
+   "url": "https://bowlin.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "kielce-happy-jumper",
+   "woj": "swietokrzyskie",
+   "miasto": "Kielce",
+   "kat": "rozrywka",
+   "t": "Park trampolin Happy Jumper",
+   "kw": 44,
+   "pod": "za 70 minut",
+   "cyt": [
+    "30min 29zł",
+    "70min 44zł"
+   ],
+   "war": "30 minut 29 zł, 130 minut 69 zł, bez limitu 94 zł.",
+   "opis": "",
+   "url": "https://kielce.happyjumper.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "kielce-mk-bowling",
+   "woj": "swietokrzyskie",
+   "miasto": "Kielce",
+   "kat": "rozrywka",
+   "t": "Kręgle MK Bowling",
+   "kw": 89,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "(89 zł) 89 zł 89 zł"
+   ],
+   "war": "Płaci się za cały tor. Najdrożej w weekend. Buty 4 zł za parę.",
+   "opis": "",
+   "kwDo": 139,
+   "url": "https://www.mkbowling.pl/kielce/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "kielce-stadion-lodowisko",
+   "woj": "swietokrzyskie",
+   "miasto": "Kielce",
+   "kat": "lodowisko",
+   "t": "Lodowisko przy stadionie",
+   "kw": 25,
+   "pod": "za wejście",
+   "cyt": [
+    "Bilet wstępu PON-PT 25 zł",
+    "FERIE 30 zł",
+    "wypożyczenie łyżew 15 zł"
+   ],
+   "war": "25 zł od poniedziałku do piątku, 30 zł w weekendy, święta i ferie. Rodzina 2+1: 5 zł taniej na osobie.",
+   "opis": "",
+   "kwDo": 30,
+   "lyzwy": 15,
+   "url": "https://stadion.kielce.pl/lodowisko/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "kielce-telegraf-lodowisko",
+   "woj": "swietokrzyskie",
+   "miasto": "Kielce",
+   "kat": "lodowisko",
+   "t": "Lodowisko Telegraf",
+   "kw": 25,
+   "pod": "za godzinę",
+   "cyt": [
+    "Bilet 1h 25 zł",
+    "Bilet 1h 30 zł",
+    "Łyżwy 15 zł"
+   ],
+   "war": "25 zł od poniedziałku do piątku, 30 zł w weekend. Rodzina: 20–25 zł za osobę.",
+   "opis": "",
+   "kwDo": 30,
+   "lyzwy": 15,
+   "url": "https://telegrafkielce.pl/cennik-zima/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "skarzysko-lodowisko",
+   "woj": "swietokrzyskie",
+   "miasto": "Skarżysko-Kamienna",
+   "kat": "lodowisko",
+   "t": "Lodowisko MCSiR",
+   "kw": 25,
+   "pod": "za godzinę",
+   "cyt": [
+    "25 zł - bilet normalny 1h"
+   ],
+   "war": "",
+   "opis": "",
+   "ulg": "15 zł",
+   "url": "https://mcsir.skarzysko.pl/aktualnosci/sezon-na-lyzwy-w-skarzysku-oficjalnie-rusza",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "elk-hop",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Ełk",
+   "kat": "rozrywka",
+   "t": "Park rozrywki Hop",
+   "kw": 35,
+   "pod": "za godzinę",
+   "cyt": [
+    "1h 35 zł 49 zł"
+   ],
+   "war": "35 zł za jedną strefę, 49 zł za dwie, 59 zł za trzy. Dwie godziny 50–75 zł, bez limitu 65–89 zł.",
+   "opis": "",
+   "kwDo": 59,
+   "url": "https://hop.elk.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "elk-kids-park",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Ełk",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Kids Park",
+   "kw": 40,
+   "pod": "za godzinę, za dziecko",
+   "cyt": [
+    "Wejście na 1 godzinę: 40 zł",
+    "Wejście na 1 godzinę: 45 zł"
+   ],
+   "war": "40 zł od poniedziałku do piątku, 45 zł w weekend i święta. Cały dzień 75–85 zł.",
+   "opis": "",
+   "kwDo": 45,
+   "url": "https://www.kidspark.pl/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "elk-sala-zabaw-tecza",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Ełk",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Tęcza",
+   "kw": 37,
+   "pod": "bez limitu czasu, za dziecko",
+   "cyt": [
+    "bez limitu – 37 zł"
+   ],
+   "war": "Cena od poniedziałku do czwartku. Dzieci do 2 lat 25 zł.",
+   "opis": "",
+   "url": "https://tecza.elk.pl/indywidualnie/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gizycko-bowlingpub",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Giżycko",
+   "kat": "rozrywka",
+   "t": "Kręgle BowlingPub",
+   "kw": 75,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "Kręgle: 75 zł/h",
+    "Bilard: 40 zł/h"
+   ],
+   "war": "Płaci się za cały tor. Bilard 40 zł za godzinę stołu.",
+   "opis": "",
+   "url": "https://www.kregielniagizycko.pl/dla-dzieci",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "olsztyn-max-fun",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Olsztyn",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Max Fun",
+   "kw": 45,
+   "pod": "za cały dzień, za dziecko",
+   "cyt": [
+    "Poniedziałek - Czwartek 45 zł",
+    "Niedziela/Święta 55 zł"
+   ],
+   "war": "45 zł od poniedziałku do czwartku, 55 zł od piątku do niedzieli i w święta.",
+   "opis": "",
+   "kwDo": 55,
+   "url": "https://maxfun.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "gniezno-kryta-plywalnia",
+   "woj": "wielkopolskie",
+   "miasto": "Gniezno",
+   "kat": "basen",
+   "t": "Kryta pływalnia GOSiR",
+   "kw": 23,
+   "pod": "za godzinę",
+   "cyt": [
+    "Bilet normalny 60 min. 23 zł/os"
+   ],
+   "war": "Z Kartą Mieszkańca 20 zł.",
+   "opis": "",
+   "ulg": "20 zł",
+   "url": "https://www.gosir.gniezno.pl/strona,cennik.html",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "kornik-oaza",
+   "woj": "wielkopolskie",
+   "miasto": "Kórnik",
+   "kat": "basen",
+   "t": "Pływalnia OAZA",
+   "kw": 25,
+   "pod": "za godzinę",
+   "cyt": [
+    "9:00 - 21:00 25 zł 35 zł",
+    "święta 26 zł 37 zł"
+   ],
+   "war": "25 zł od poniedziałku do piątku, 26 zł w weekend i święta.",
+   "opis": "",
+   "kwDo": 26,
+   "url": "https://oaza.kornik.pl/cennik/cennik-plywalnia",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "leszno-lodowisko",
+   "woj": "wielkopolskie",
+   "miasto": "Leszno",
+   "kat": "lodowisko",
+   "t": "Sztuczne lodowisko w Lesznie",
+   "kw": 25,
+   "pod": "za 50 minut",
+   "cyt": [
+    "Bilet normalny – 25,00 zł"
+   ],
+   "war": "Z Leszczyńską Kartą Mieszkańca 20 zł.",
+   "opis": "",
+   "url": "https://mosirleszno.pl/obiekty/sztuczne-lodowisko/",
+   "zrd": "2026-12-28"
+  },
+  {
+   "id": "pila-mk-bowling",
+   "woj": "wielkopolskie",
+   "miasto": "Piła",
+   "kat": "rozrywka",
+   "t": "Kręgle MK Bowling",
+   "kw": 89,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "(89 zł) 89 zł 89 zł"
+   ],
+   "war": "Płaci się za cały tor. Najdrożej wieczorem w weekend. Buty 4 zł za parę.",
+   "opis": "",
+   "kwDo": 129,
+   "url": "https://www.mkbowling.pl/pila/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "poznan-blok-line",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "rozrywka",
+   "t": "Ścianka wspinaczkowa Blok Line",
+   "kw": 44,
+   "pod": "za wejście na linę",
+   "cyt": [
+    "Normalne 44 zł Ulgowe 39 zł",
+    "Normalne 38 zł Ulgowe 35 zł"
+   ],
+   "war": "Wspinanie bez liny 38 zł. W dni powszednie do 15:00 taniej: 30 zł.",
+   "opis": "",
+   "ulg": "39 zł",
+   "url": "https://blokline.pl/cennik/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "poznan-chwialka-lodowisko",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "lodowisko",
+   "t": "Lodowisko Chwiałka",
+   "kw": 24,
+   "pod": "za 45 minut po 16:00 i w weekend",
+   "cyt": [
+    "Normalny 24 zł"
+   ],
+   "war": "Od poniedziałku do piątku do 15:30 taniej: 16 zł, ulgowy 11 zł. Rodzina 3 osoby w weekend: 54 zł.",
+   "opis": "",
+   "ulg": "19 zł",
+   "url": "https://posir.poznan.pl/obiekty/chwialka/lodowisko/cennik",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "poznan-escape-arena",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "rozrywka",
+   "t": "Escape ARENA",
+   "kw": 270,
+   "pod": "od, za cały pokój",
+   "cyt": [
+    "270–380 zł za cały pokój",
+    "390–520 zł za cały pokój"
+   ],
+   "war": "Cena za pokój, nie za osobę. Zależy od pokoju, dnia i liczby osób.",
+   "opis": "",
+   "kwDo": 520,
+   "url": "https://escapearena.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "poznan-funroom",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "rozrywka",
+   "t": "Escape room Funroom",
+   "kw": 210,
+   "pod": "od, za grupę do 6 osób",
+   "cyt": [
+    "od 210 zł za grupę"
+   ],
+   "war": "Im więcej osób, tym taniej na osobę. Dłuższe pokoje od 260 zł.",
+   "opis": "",
+   "url": "https://funroom.pl/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "poznan-jump-arena",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "rozrywka",
+   "t": "Park trampolin Jump Arena, Grunwald",
+   "kw": 41,
+   "pod": "za godzinę",
+   "cyt": [
+    "60 minut 41 zł"
+   ],
+   "war": "Dwie godziny 59 zł, cały dzień 79 zł.",
+   "opis": "",
+   "url": "https://jumparena.pl/poznan-grunwald/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "poznan-malta-lodowisko",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "lodowisko",
+   "t": "Lodowisko Malta",
+   "kw": 24,
+   "pod": "za godzinę po 16:00 i w weekend",
+   "cyt": [
+    "16:00 – 22:00: 24 zł"
+   ],
+   "war": "Od poniedziałku do piątku do 15:30 taniej: 16 zł, ulgowy 11 zł. Rodzina 3 osoby w weekend: 54 zł.",
+   "opis": "",
+   "ulg": "19 zł",
+   "url": "https://posir.poznan.pl/obiekty/malta/lodowisko/cennik",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "poznan-mk-bowling",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "rozrywka",
+   "t": "Kręgle MK Bowling",
+   "kw": 99,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "(99 zł) 99 zł 99 zł"
+   ],
+   "war": "Płaci się za cały tor. Najdrożej wieczorem w weekend. Buty 5 zł za parę.",
+   "opis": "",
+   "kwDo": 179,
+   "url": "https://www.mkbowling.pl/poznan/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "poznan-termy-maltanskie",
+   "woj": "wielkopolskie",
+   "miasto": "Poznań",
+   "kat": "basen",
+   "t": "Termy Maltańskie",
+   "kw": 46,
+   "pod": "za godzinę",
+   "cyt": [
+    "Normalny 46 zł 61 zł 75 zł 109 zł"
+   ],
+   "war": "Dwie godziny 61 zł, trzy 75 zł, cały dzień 109 zł.",
+   "opis": "",
+   "url": "https://termymaltanskie.com.pl/cenniki/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "swarzedz-wodny-raj",
+   "woj": "wielkopolskie",
+   "miasto": "Swarzędz",
+   "kat": "basen",
+   "t": "Wodny Raj w Swarzędzu",
+   "kw": 25,
+   "pod": "za godzinę",
+   "cyt": [
+    "25 zł/os./1godz",
+    "30 zł/os./1godz"
+   ],
+   "war": "25 zł od poniedziałku do piątku, 30 zł w weekend i święta.",
+   "opis": "",
+   "kwDo": 30,
+   "url": "https://scsir.swarzedz.pl/index.php?option=com_content&view=article&id=174&Itemid=2450",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "srem-plywalnia",
+   "woj": "wielkopolskie",
+   "miasto": "Śrem",
+   "kat": "basen",
+   "t": "Pływalnia w Śremie",
+   "kw": 25,
+   "pod": "za godzinę po 15:00 i w weekend",
+   "cyt": [
+    "normalny 25 zł 36 zł"
+   ],
+   "war": "W tygodniu przed 15:00 taniej: 21 zł, ulgowy 19 zł.",
+   "opis": "",
+   "ulg": "21 zł",
+   "url": "https://sremskisport.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "koszalin-mk-bowling",
+   "woj": "zachodniopomorskie",
+   "miasto": "Koszalin",
+   "kat": "rozrywka",
+   "t": "Kręgle MK Bowling",
+   "kw": 89,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "(89 zł) 89 zł 89 zł"
+   ],
+   "war": "Płaci się za cały tor. Najdrożej wieczorem w weekend. Buty 4 zł za parę.",
+   "opis": "",
+   "kwDo": 119,
+   "url": "https://www.mkbowling.pl/koszalin/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "koszalin-play-park",
+   "woj": "zachodniopomorskie",
+   "miasto": "Koszalin",
+   "kat": "rozrywka",
+   "t": "Park trampolin Play Park",
+   "kw": 33,
+   "pod": "za godzinę",
+   "cyt": [
+    "33 zł 55 zł 70 zł",
+    "36 zł 60 zł 75 zł"
+   ],
+   "war": "33 zł od poniedziałku do czwartku, 36 zł od piątku do niedzieli. Dwie godziny 55–60 zł, bez limitu 70–75 zł.",
+   "opis": "",
+   "kwDo": 36,
+   "url": "https://playpark.pl/",
+   "zrd": "2026-12-31"
   },
   {
    "id": "stargard-lodowisko",
@@ -193,65 +2435,206 @@
    "war": "24 zł od poniedziałku do piątku, 27 zł w weekend. Z kartą mieszkańca 5 zł taniej.",
    "kwDo": 27,
    "ulg": "21–24 zł",
-   "lyzwy": 15
+   "lyzwy": 15,
+   "cyt": [
+    "PON - PT 24 zł 19 zł",
+    "WEEKEND 27 zł 22 zł",
+    "Wypożyczenie łyżew – 1 para 15 zł"
+   ]
   },
   {
-   "id": "tomaszow-arena-lodowa",
-   "woj": "lodzkie",
-   "miasto": "Tomaszów Mazowiecki",
-   "kat": "lodowisko",
-   "t": "Arena Lodowa",
-   "kw": 30,
-   "pod": "za godzinę",
-   "url": "https://www.tcstomaszow.pl/cennik/",
-   "zrd": "2026-12-31",
-   "opis": "",
-   "war": "Z Kartą Tomaszowianina 24 zł. Łyżwy dla dzieci 12 zł.",
-   "lyzwy": 18
-  },
-  {
-   "id": "lodz-bombonierka-retkinia",
-   "woj": "lodzkie",
-   "miasto": "Łódź",
-   "kat": "lodowisko",
-   "t": "Lodowiska Bombonierka i Retkinia",
-   "kw": 24,
-   "pod": "za 50 minut",
-   "url": "https://mosir.lodz.pl/sport/lodowisko-bombonierka/",
-   "zrd": "2026-12-31",
-   "opis": "Dwa miejskie lodowiska z tym samym cennikiem.",
+   "id": "szczecin-baldport",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "rozrywka",
+   "t": "Ścianka wspinaczkowa Baldport",
+   "kw": 35,
+   "pod": "za wejście",
+   "cyt": [
+    "Normalny 35 zł Ulgowy 30 zł"
+   ],
    "war": "",
-   "ulg": "15 zł",
-   "lyzwy": 12
+   "opis": "",
+   "ulg": "30 zł",
+   "url": "https://baldport.pl/cennik/",
+   "zrd": "2026-12-26"
   },
   {
-   "id": "lodz-wodny-raj",
-   "woj": "lodzkie",
-   "miasto": "Łódź",
-   "kat": "basen",
-   "t": "Wodny Raj",
+   "id": "szczecin-enea-arena-lodowisko",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "lodowisko",
+   "t": "Lodowisko przy Enea Arenie",
    "kw": 22,
    "pod": "za godzinę",
-   "url": "https://mosir.lodz.pl/sport/plywalnia-wodny-raj/",
-   "zrd": "2027-01-01",
-   "opis": "Baseny z atrakcjami i brodzikiem dla dzieci.",
-   "war": "W tygodniu do 16:00 22 zł, później 24 zł, w weekend i święta 27 zł.",
-   "kwDo": 27,
-   "ulg": "19–21 zł"
+   "cyt": [
+    "FERIE: bilet normalny 60 min 23 zł",
+    "PIĄTEK bilet normalny 60 min 22 zł"
+   ],
+   "war": "22 zł od poniedziałku do piątku, 23 zł w weekendy, święta i ferie. Rodzina 2+2 w tygodniu 70 zł.",
+   "opis": "",
+   "kwDo": 23,
+   "ulg": "17–18 zł",
+   "rodz": 72,
+   "url": "https://eneaarena.pl/lodowisko/",
+   "zrd": "2027-01-01"
   },
   {
-   "id": "katowice-brynow-basen",
-   "woj": "slaskie",
-   "miasto": "Katowice",
-   "kat": "basen",
-   "t": "Basen Brynów",
-   "kw": 25,
+   "id": "szczecin-fun-jump",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "rozrywka",
+   "t": "Park trampolin Fun Jump",
+   "kw": 37,
    "pod": "za godzinę",
-   "url": "https://brynow.wodociagi.katowice.pl/cennik",
-   "zrd": "2026-12-28",
+   "cyt": [
+    "37zł / osoba",
+    "41zł / osoba"
+   ],
+   "war": "37 zł od poniedziałku do piątku, 41 zł w weekend i święta. 30 minut 24–28 zł.",
    "opis": "",
-   "war": "Dwie godziny 46 zł.",
-   "ulg": "12,50 zł"
+   "url": "https://fun-jump.szczecin.pl/cennik/",
+   "zrd": "2026-12-31",
+   "kwDo": 41
+  },
+  {
+   "id": "szczecin-gubalowka",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "lodowisko",
+   "t": "Lodowisko Gubałówka",
+   "kw": 22,
+   "pod": "za godzinę",
+   "url": "https://gubalowka.com.pl/lodowisko-0",
+   "zrd": "2027-01-01",
+   "opis": "Zadaszone, oświetlone lodowisko przy stoku.",
+   "war": "22 zł od poniedziałku do piątku, 25 zł w weekend i święta. Łyżwy 15 zł za godzinę.",
+   "kwDo": 25,
+   "lyzwy": 15,
+   "cyt": [
+    "22,00 zł/godzina",
+    "25,00zł/godzina",
+    "Wypożyczenie łyżew - 15,00zł"
+   ]
+  },
+  {
+   "id": "szczecin-hit2fit",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "lodowisko",
+   "t": "Lodowisko Hit2Fit",
+   "kw": 26,
+   "pod": "za godzinę w weekend",
+   "url": "https://hit2fit.pl/lodowisko-kryte-szczecin",
+   "zrd": "2027-01-01",
+   "opis": "Kryte lodowisko z dużą i małą taflą.",
+   "war": "Rodzina (co najmniej 3 osoby): 22 zł za osobę.",
+   "ulg": "23 zł",
+   "cyt": [
+    "Normalny 26zł"
+   ]
+  },
+  {
+   "id": "szczecin-kids-arena-zwykle",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "rozrywka",
+   "t": "Park rozrywki Kids Arena",
+   "kw": 70,
+   "pod": "w weekend, bez limitu czasu",
+   "cyt": [
+    "Sobota – Niedziela 70 zł",
+    "Piątek 39 zł"
+   ],
+   "war": "Od poniedziałku do piątku taniej: 39 zł.",
+   "opis": "",
+   "url": "https://kidsarena.pl/cennik/",
+   "zrd": "2026-12-30"
+  },
+  {
+   "id": "szczecin-krolestwo-zabawy",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "rozrywka",
+   "t": "Sala zabaw Królestwo Zabawy",
+   "kw": 30,
+   "pod": "za godzinę, za dziecko",
+   "cyt": [
+    "30 zł za 1h",
+    "35 zł za 1h"
+   ],
+   "war": "30 zł w czwartek, 35 zł od piątku do niedzieli. Dwie godziny 40–45 zł, dorosły 5 zł.",
+   "opis": "",
+   "kwDo": 35,
+   "url": "https://krolestwozabawy.com.pl/",
+   "zrd": "2026-12-31"
+  },
+  {
+   "id": "szczecin-mk-bowling-galaxy",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecin",
+   "kat": "rozrywka",
+   "t": "Kręgle MK Bowling Galaxy",
+   "kw": 99,
+   "pod": "za godzinę toru",
+   "cyt": [
+    "(99 zł) 99 zł 99 zł"
+   ],
+   "war": "Płaci się za cały tor. Najdrożej wieczorem w weekend. Buty 4 zł za parę.",
+   "opis": "",
+   "kwDo": 149,
+   "url": "https://www.mkbowling.pl/szczecin/galaxy/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "szczecinek-raban-play-park",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecinek",
+   "kat": "rozrywka",
+   "t": "Park rozrywki Raban Play Park",
+   "kw": 27,
+   "pod": "za godzinę",
+   "cyt": [
+    "1 godzina 27 zł",
+    "1 godzina 33 zł"
+   ],
+   "war": "27 zł od poniedziałku do czwartku, 33 zł od piątku do niedzieli. Dwie godziny 47–55 zł, bez limitu 67–77 zł.",
+   "opis": "",
+   "kwDo": 33,
+   "url": "https://rabanszczecinek.pl/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "szczecinek-tramp-klub",
+   "woj": "zachodniopomorskie",
+   "miasto": "Szczecinek",
+   "kat": "rozrywka",
+   "t": "Park trampolin Tramp Klub",
+   "kw": 35,
+   "pod": "za godzinę w kasie",
+   "cyt": [
+    "Bilet wstępu (60 minut) 32,00 PLN 35,00 PLN"
+   ],
+   "war": "Przez internet 32 zł.",
+   "opis": "",
+   "url": "https://trampklub.pl/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "swinoujscie-uznam-arena-basen",
+   "woj": "zachodniopomorskie",
+   "miasto": "Świnoujście",
+   "kat": "basen",
+   "t": "Basen Uznam Arena",
+   "kw": 24,
+   "pod": "za wejście",
+   "cyt": [
+    "Bilet normalny 24,00 zł"
+   ],
+   "war": "Z Kartą Wyspiarza 21,60 zł.",
+   "opis": "",
+   "url": "https://www.osir.swinoujscie.pl/wp-content/uploads/2026/05/367_2026_WE-Zalacznik-nr-1-Uznam-Arena.pdf",
+   "zrd": "2027-01-01"
   }
  ]
 }
