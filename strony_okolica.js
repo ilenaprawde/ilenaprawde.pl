@@ -171,7 +171,7 @@ function kartaN(k, h) {
   const m = /^(<li [^>]*>)\n (<p class="we-r">.*?<\/p>)\n (<p class="we-kw">.*?<\/p>)\n (<h3 class="we-t">.*?<\/h3>)\n <p class="we-g">(.*?) · <span class="we-kd">(.*?)<\/span><\/p>\n([^]*)<\/li>$/.exec(SW.karta(k, h));
   if (!m) throw new Error(`W okolicy: karta ${k.id} – zmienił się układ SW.karta, popraw kartaN (strony_okolica.js, N413)`);
   const dl = / · /.test(m[6]);
-  return `${m[1]}<details><summary><span class="zw-c">${span(m[3])}${span(m[2])}</span>${m[4]}<span class="we-g">${m[5]} · <span class="we-k1">${krotkoO(m[6])}</span></span></summary>
+  return `${m[1]}<details><summary>${h.foto ? h.foto(k) : ''}<span class="zw-c">${span(m[3])}${span(m[2])}</span>${m[4]}<span class="we-g">${m[5]} · <span class="we-k1">${krotkoO(m[6])}</span></span></summary>
  <p class="we-w we-ki"${dl ? '' : ' hidden'}><b>Kiedy:</b> <span class="we-kd">${m[6]}</span></p>
 ${m[7]}</details></li>`;
 }

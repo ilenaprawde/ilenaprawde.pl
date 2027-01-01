@@ -1,0 +1,1189 @@
+{
+ "_info": "Zdjęcia na kartach „W okolicy” i „Okazje” (próba; zgoda właściciela na próbę 30.12.2026). okolica/okazje: false = tylko /proba/zdjecia/…, true = na żywo – dopiero po zgodzie właściciela. pliki = temat → zdjęcia przykładowe z Pixabay (autor, adres, licencja).",
+ "okolica": false,
+ "okazje": false,
+ "pliki": {
+  "basen": [
+   {
+    "plik": "basen-1.webp",
+    "autor": "janeb13",
+    "adres": "https://pixabay.com/photos/olympic-swimming-pool-water-sport-1185774/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "basen-2.webp",
+    "autor": "kathrina5",
+    "adres": "https://pixabay.com/photos/pool-cottage-interior-1318072/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "basen-3.webp",
+    "autor": "heleiqiang",
+    "adres": "https://pixabay.com/photos/swimming-pool-swim-summer-2704420/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "basen-4.webp",
+    "autor": "chaensel",
+    "adres": "https://pixabay.com/photos/swimming-pool-indoor-swimming-pool-310448/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "basen-5.webp",
+    "autor": "sahinsezerdincer",
+    "adres": "https://pixabay.com/photos/pool-life-aqua-blue-4942724/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "basen-6.webp",
+    "autor": "526663",
+    "adres": "https://pixabay.com/photos/swimming-pool-water-blue-pool-504780/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "basen-7.webp",
+    "autor": "moerschy",
+    "adres": "https://pixabay.com/photos/swimming-pool-blue-water-pool-659911/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "basen-8.webp",
+    "autor": "422737",
+    "adres": "https://pixabay.com/photos/indoor-swimming-pool-swimming-pool-735309/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "basen-9.webp",
+    "autor": "Hans",
+    "adres": "https://pixabay.com/photos/pool-swimming-pool-swimming-system-375464/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "basen-10.webp",
+    "autor": "422737",
+    "adres": "https://pixabay.com/photos/swimming-goggles-earplugs-bath-towel-622591/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "bilard": [
+   {
+    "plik": "bilard-1.webp",
+    "autor": "PIRO4D",
+    "adres": "https://pixabay.com/photos/billiards-balls-table-cloth-game-2795499/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "bilard-2.webp",
+    "autor": "analogicus",
+    "adres": "https://pixabay.com/photos/billiards-to-play-skill-technology-4464686/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "bilard-3.webp",
+    "autor": "JetraTull",
+    "adres": "https://pixabay.com/photos/ball-pool-table-sports-play-games-4613725/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "bilard-4.webp",
+    "autor": "hapis",
+    "adres": "https://pixabay.com/photos/billiard-billiards-billiards-ball-4752301/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "bilard-5.webp",
+    "autor": "DerWeg",
+    "adres": "https://pixabay.com/photos/game-sports-billiards-5394589/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "bilard-6.webp",
+    "autor": "juno1412",
+    "adres": "https://pixabay.com/photos/billiards-pocket-ball-table-sports-5489526/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "choinka": [
+   {
+    "plik": "choinka-1.webp",
+    "autor": "JillWellington",
+    "adres": "https://pixabay.com/photos/snowflake-ornaments-christmas-tree-1823942/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "choinka-2.webp",
+    "autor": "garten-gg",
+    "adres": "https://pixabay.com/photos/crib-christmas-christ-child-522517/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "choinka-3.webp",
+    "autor": "neelam279",
+    "adres": "https://pixabay.com/photos/christmas-tree-decoration-ornament-6870754/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "choinka-4.webp",
+    "autor": "661512",
+    "adres": "https://pixabay.com/photos/christmas-tree-holiday-season-6895765/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "galeria": [
+   {
+    "plik": "galeria-1.webp",
+    "autor": "12019",
+    "adres": "https://pixabay.com/photos/istanbul-turkey-art-gallery-168774/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "galeria-2.webp",
+    "autor": "StockSnap",
+    "adres": "https://pixabay.com/photos/wall-picture-frame-display-interior-2558279/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "galeria-3.webp",
+    "autor": "Atlantios",
+    "adres": "https://pixabay.com/photos/poseidon-god-god-of-the-sea-3132730/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "galeria-4.webp",
+    "autor": "Engin_Akyurt",
+    "adres": "https://pixabay.com/photos/sculpture-art-rome-renaissance-5524973/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "galeria-5.webp",
+    "autor": "12019",
+    "adres": "https://pixabay.com/photos/salzburg-austria-art-photographs-89594/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "galeria-6.webp",
+    "autor": "StockSnap",
+    "adres": "https://pixabay.com/photos/portrait-frames-picture-gold-decor-926861/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "gokarty": [
+   {
+    "plik": "gokarty-1.webp",
+    "autor": "jarmoluk",
+    "adres": "https://pixabay.com/photos/go-kart-action-motor-speed-sport-1080492/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "gokarty-2.webp",
+    "autor": "elinox",
+    "adres": "https://pixabay.com/photos/kart-go-kart-race-track-kart-racing-1754533/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "gokarty-3.webp",
+    "autor": "atanaspaskalev",
+    "adres": "https://pixabay.com/photos/kart-karting-race-sport-4312122/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "gokarty-4.webp",
+    "autor": "Ralphs_Fotos",
+    "adres": "https://pixabay.com/photos/go-kart-vehicle-race-track-go-kart-5962700/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "gory": [
+   {
+    "plik": "gory-1.webp",
+    "autor": "Sonyuser",
+    "adres": "https://pixabay.com/photos/snow-winter-forest-nature-cold-4668099/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "gory-2.webp",
+    "autor": "john_Ioannidis",
+    "adres": "https://pixabay.com/photos/road-trees-snow-cold-ice-frost-4730553/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "gory-3.webp",
+    "autor": "NickyPe",
+    "adres": "https://pixabay.com/photos/snow-landscape-trees-7646952/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "gory-4.webp",
+    "autor": "TomaszProszek",
+    "adres": "https://pixabay.com/photos/sleigh-ride-horses-winter-snow-549727/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "jarmark": [
+   {
+    "plik": "jarmark-1.webp",
+    "autor": "HiddenWorldTV",
+    "adres": "https://pixabay.com/photos/gingerbread-christmas-cookies-baking-10622323/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "jarmark-2.webp",
+    "autor": "Sabrina_Ripke_Fotografie",
+    "adres": "https://pixabay.com/photos/hot-chocolate-cocoa-cookie-1782623/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "jarmark-3.webp",
+    "autor": "JillWellington",
+    "adres": "https://pixabay.com/photos/cookies-gingerbread-christmas-3918049/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "jarmark-4.webp",
+    "autor": "ivabalk",
+    "adres": "https://pixabay.com/photos/decorating-icing-christmas-5809248/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "kino": [
+   {
+    "plik": "kino-1.webp",
+    "autor": "mermyhh",
+    "adres": "https://pixabay.com/photos/movie-theater-canvas-steamed-2093264/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kino-2.webp",
+    "autor": "dbreen",
+    "adres": "https://pixabay.com/photos/new-years-eve-popcorn-food-carton-1085072/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kino-3.webp",
+    "autor": "Derks24",
+    "adres": "https://pixabay.com/photos/movie-theater-room-movie-2502213/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kino-4.webp",
+    "autor": "anncapictures",
+    "adres": "https://pixabay.com/photos/popcorn-movie-theater-ticket-movie-1433326/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kino-5.webp",
+    "autor": "4262159",
+    "adres": "https://pixabay.com/photos/chair-series-chairs-padded-4485429/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kino-6.webp",
+    "autor": "Bru-nO",
+    "adres": "https://pixabay.com/photos/movie-theater-theatre-movie-canvas-4213751/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kino-7.webp",
+    "autor": "MolnarSzabolcsErdely",
+    "adres": "https://pixabay.com/photos/popcorn-cinema-eat-food-snack-4885565/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kino-8.webp",
+    "autor": "wernerredlich",
+    "adres": "https://pixabay.com/photos/theater-noordwijk-cinema-8569119/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kino-9.webp",
+    "autor": "u_ekuyba4tzf",
+    "adres": "https://pixabay.com/photos/filmmaking-entertainment-movie-7698254/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kino-10.webp",
+    "autor": "ArminEP",
+    "adres": "https://pixabay.com/photos/lost-places-rows-of-seats-4662339/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "koncert": [
+   {
+    "plik": "koncert-1.webp",
+    "autor": "Pexels",
+    "adres": "https://pixabay.com/photos/audio-microphone-bokeh-lights-1851517/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "koncert-2.webp",
+    "autor": "Pexels",
+    "adres": "https://pixabay.com/photos/bowed-instrument-violin-1853324/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "koncert-3.webp",
+    "autor": "Tama66",
+    "adres": "https://pixabay.com/photos/church-pipe-organ-architecture-3599447/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "koncert-4.webp",
+    "autor": "Vladvictoria",
+    "adres": "https://pixabay.com/photos/piano-instrument-key-piano-keys-3957653/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "koncert-5.webp",
+    "autor": "383961",
+    "adres": "https://pixabay.com/photos/theater-stage-light-430552/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "koncert-6.webp",
+    "autor": "Radafy",
+    "adres": "https://pixabay.com/photos/piano-music-keyboard-instrument-7360086/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "koncert-7.webp",
+    "autor": "Ri_Ya",
+    "adres": "https://pixabay.com/photos/violin-orchestra-music-7775182/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "koncert-8.webp",
+    "autor": "Sweetaholic",
+    "adres": "https://pixabay.com/photos/headlights-fog-stage-technology-802633/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "kregle": [
+   {
+    "plik": "kregle-1.webp",
+    "autor": "laterjay",
+    "adres": "https://pixabay.com/photos/bowling-family-recreation-lifestyle-1951472/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kregle-2.webp",
+    "autor": "sharonang",
+    "adres": "https://pixabay.com/photos/bowling-colorful-bowling-balls-237905/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kregle-3.webp",
+    "autor": "gkgegk",
+    "adres": "https://pixabay.com/photos/bowling-bocce-entertainment-2440984/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kregle-4.webp",
+    "autor": "StockSnap",
+    "adres": "https://pixabay.com/photos/bowling-ball-sport-game-2585600/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kregle-5.webp",
+    "autor": "ArturLuczka",
+    "adres": "https://pixabay.com/photos/bowling-game-balls-old-destroyed-3478793/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kregle-6.webp",
+    "autor": "ClickerHappy",
+    "adres": "https://pixabay.com/photos/bowling-alley-balls-colors-playing-669358/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kregle-7.webp",
+    "autor": "Nick_the_Photographer",
+    "adres": "https://pixabay.com/photos/bowling-pins-bowling-sport-ten-pin-6937184/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "ksiazki": [
+   {
+    "plik": "ksiazki-1.webp",
+    "autor": "ElasticComputeFarm",
+    "adres": "https://pixabay.com/photos/library-books-bookshelves-bookcases-1147815/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ksiazki-2.webp",
+    "autor": "LubosHouska",
+    "adres": "https://pixabay.com/photos/christmas-background-books-bookstore-1204029/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ksiazki-3.webp",
+    "autor": "garten-gg",
+    "adres": "https://pixabay.com/photos/christmas-background-book-read-old-1659717/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ksiazki-4.webp",
+    "autor": "StockSnap",
+    "adres": "https://pixabay.com/photos/books-library-room-school-study-2596809/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ksiazki-5.webp",
+    "autor": "Veronika_Andrews",
+    "adres": "https://pixabay.com/photos/books-heart-pages-literature-5615562/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ksiazki-6.webp",
+    "autor": "analogicus",
+    "adres": "https://pixabay.com/photos/books-bookshelf-old-antique-8594725/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "laser": [
+   {
+    "plik": "laser-1.webp",
+    "autor": "kpr2",
+    "adres": "https://pixabay.com/photos/lightshow-laser-music-festival-2223124/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "laser-2.webp",
+    "autor": "StockSnap",
+    "adres": "https://pixabay.com/photos/tunnel-dark-night-road-light-2588054/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "laser-3.webp",
+    "autor": "445693",
+    "adres": "https://pixabay.com/photos/laser-show-light-laser-light-show-589727/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "laser-4.webp",
+    "autor": "Gam-Ol",
+    "adres": "https://pixabay.com/photos/abstract-arch-background-blue-7102657/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "lodowisko": [
+   {
+    "plik": "lodowisko-1.webp",
+    "autor": "anncapictures",
+    "adres": "https://pixabay.com/photos/skates-figure-skating-ride-sports-2001797/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "lodowisko-2.webp",
+    "autor": "manfredrichter",
+    "adres": "https://pixabay.com/photos/skates-figure-skating-artificial-ice-4199003/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "lodowisko-3.webp",
+    "autor": "hfromnc",
+    "adres": "https://pixabay.com/photos/indoors-empty-hockey-rink-arena-3133818/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "lodowisko-4.webp",
+    "autor": "manfredrichter",
+    "adres": "https://pixabay.com/photos/skates-figure-skating-artificial-ice-2176562/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "lodowisko-5.webp",
+    "autor": "995645",
+    "adres": "https://pixabay.com/photos/skating-skates-winter-sports-3817358/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "lodowisko-7.webp",
+    "autor": "Mariakray",
+    "adres": "https://pixabay.com/photos/skating-boots-ice-skates-ice-rink-6657328/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "lodowisko-9.webp",
+    "autor": "soerli",
+    "adres": "https://pixabay.com/photos/ice-hockey-ice-sport-puck-skating-4285440/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "miniGolf": [
+   {
+    "plik": "miniGolf-1.webp",
+    "autor": "Hans",
+    "adres": "https://pixabay.com/photos/pound-ball-mini-golf-ball-hole-1271973/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "miniGolf-2.webp",
+    "autor": "StockSnap",
+    "adres": "https://pixabay.com/photos/golf-ball-green-sports-fun-blue-923276/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "miniGolf-3.webp",
+    "autor": "Pexels",
+    "adres": "https://pixabay.com/photos/golf-golf-ball-hole-golf-course-1284012/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "muzeum": [
+   {
+    "plik": "muzeum-1.webp",
+    "autor": "ha11ok",
+    "adres": "https://pixabay.com/photos/typewriter-vintage-old-1248088/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-2.webp",
+    "autor": "pcdazero",
+    "adres": "https://pixabay.com/photos/vase-amphora-pompeii-italy-1538329/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-3.webp",
+    "autor": "StockSnap",
+    "adres": "https://pixabay.com/photos/pocket-watch-locket-watch-timepiece-2569573/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-4.webp",
+    "autor": "Sunriseforever",
+    "adres": "https://pixabay.com/photos/jug-ceramics-clay-craft-workshop-4275328/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-5.webp",
+    "autor": "Engin_Akyurt",
+    "adres": "https://pixabay.com/photos/bust-head-sculpture-art-hellenic-5524961/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-6.webp",
+    "autor": "Tama66",
+    "adres": "https://pixabay.com/photos/typewriter-antique-vintage-old-5626841/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-7.webp",
+    "autor": "makabera",
+    "adres": "https://pixabay.com/photos/clocks-alarm-clocks-time-6664622/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-8.webp",
+    "autor": "Momentmal",
+    "adres": "https://pixabay.com/photos/vase-tonvase-vessel-shards-old-2933624/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-9.webp",
+    "autor": "Tama66",
+    "adres": "https://pixabay.com/photos/typewriter-write-old-vintage-8622984/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-10.webp",
+    "autor": "steinchen",
+    "adres": "https://pixabay.com/photos/jugs-vases-balls-ceramic-antique-670887/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-11.webp",
+    "autor": "Ralphs_Fotos",
+    "adres": "https://pixabay.com/photos/amphora-clay-pot-2728957/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-12.webp",
+    "autor": "giselavankreij",
+    "adres": "https://pixabay.com/photos/time-clock-watch-pocket-watch-9839453/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-13.webp",
+    "autor": "Monoar_CGI_Artist",
+    "adres": "https://pixabay.com/photos/clock-alarm-clock-watch-time-old-1274699/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "muzeum-14.webp",
+    "autor": "valerioerrani",
+    "adres": "https://pixabay.com/photos/typewriter-alphabet-letter-writer-5065594/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "nauka": [
+   {
+    "plik": "nauka-1.webp",
+    "autor": "WikiImages",
+    "adres": "https://pixabay.com/photos/v838-monocerotis-galaxy-v838-mon-11138/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "nauka-2.webp",
+    "autor": "Bugeyes73",
+    "adres": "https://pixabay.com/photos/electrons-plasma-ball-electricity-6634889/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "nauka-3.webp",
+    "autor": "WikiImages",
+    "adres": "https://pixabay.com/photos/galaxy-starry-sky-stars-ngc-4414-11139/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "nauka-4.webp",
+    "autor": "WikiImages",
+    "adres": "https://pixabay.com/photos/ngc-2207-spiral-galaxy-light-year-11169/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "nauka-5.webp",
+    "autor": "tookapic",
+    "adres": "https://pixabay.com/photos/plasma-electricity-red-blue-power-933577/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "ogrod": [
+   {
+    "plik": "ogrod-1.webp",
+    "autor": "RitaE",
+    "adres": "https://pixabay.com/photos/cactus-cactaceae-cacti-1142368/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ogrod-2.webp",
+    "autor": "Michelle-Maria",
+    "adres": "https://pixabay.com/photos/gaylord-palms-hotel-orlando-florida-1934535/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ogrod-3.webp",
+    "autor": "bk_advtravlr",
+    "adres": "https://pixabay.com/photos/conservatory-plants-greenhouse-4161955/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ogrod-4.webp",
+    "autor": "ClickerHappy",
+    "adres": "https://pixabay.com/photos/lotus-greenhouse-waterlily-garden-917616/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ogrod-5.webp",
+    "autor": "ErikaWittlieb",
+    "adres": "https://pixabay.com/photos/cactus-cacti-garden-desert-botany-1844143/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ogrod-6.webp",
+    "autor": "LuckyMh",
+    "adres": "https://pixabay.com/photos/nature-cafe-natural-plants-shop-5111414/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "ok_paliwo": [
+   {
+    "plik": "ok_paliwo-1.webp",
+    "autor": "Engin_Akyurt",
+    "adres": "https://pixabay.com/photos/fuel-gas-station-refueling-gas-6999637/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "ok_sluchawki": [
+   {
+    "plik": "ok_sluchawki-1.webp",
+    "autor": "Pexels",
+    "adres": "https://pixabay.com/photos/headphones-listening-music-sound-1868612/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ok_sluchawki-2.webp",
+    "autor": "HOerwin56",
+    "adres": "https://pixabay.com/photos/headphones-music-audio-3683983/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ok_sluchawki-3.webp",
+    "autor": "IqbalStock",
+    "adres": "https://pixabay.com/photos/earbuds-earphones-audio-technology-7520738/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "ok_telefon": [
+   {
+    "plik": "ok_telefon-1.webp",
+    "autor": "tomekwalecki",
+    "adres": "https://pixabay.com/photos/sim-card-card-telephone-technology-4475676/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ok_telefon-2.webp",
+    "autor": "tomekwalecki",
+    "adres": "https://pixabay.com/photos/sim-card-card-telephone-technology-4475678/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "ok_tv": [
+   {
+    "plik": "ok_tv-1.webp",
+    "autor": "PublicDomainPictures",
+    "adres": "https://pixabay.com/photos/black-button-communication-control-21166/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "ok_tv-2.webp",
+    "autor": "newhouse",
+    "adres": "https://pixabay.com/photos/furniture-living-room-modern-998265/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "sauna": [
+   {
+    "plik": "sauna-1.webp",
+    "autor": "Anniepan",
+    "adres": "https://pixabay.com/photos/sauna-water-bucket-wooden-bucket-1093235/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "sauna-2.webp",
+    "autor": "TheUjulala",
+    "adres": "https://pixabay.com/photos/sauna-wooden-bench-wooden-sauna-1405973/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "sauna-3.webp",
+    "autor": "Mariakray",
+    "adres": "https://pixabay.com/photos/bench-leaves-herbs-towels-bath-6761310/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "sauna-4.webp",
+    "autor": "Mariakray",
+    "adres": "https://pixabay.com/photos/bench-leaves-herbs-towels-bath-6761320/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "scianka": [
+   {
+    "plik": "scianka-1.webp",
+    "autor": "Efraimstochter",
+    "adres": "https://pixabay.com/photos/bouldering-climbing-hall-1138492/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "scianka-2.webp",
+    "autor": "Nemo_Jo",
+    "adres": "https://pixabay.com/photos/pattern-rock-artificial-climbing-3357542/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "scianka-3.webp",
+    "autor": "jhusemannde",
+    "adres": "https://pixabay.com/photos/climbing-hold-climb-climbing-wall-421029/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "scianka-4.webp",
+    "autor": "AlfLucio",
+    "adres": "https://pixabay.com/photos/rope-tied-knot-intertwined-cord-6605896/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "skansen": [
+   {
+    "plik": "skansen-1.webp",
+    "autor": "Frankowisko",
+    "adres": "https://pixabay.com/photos/cottage-the-roof-of-the-village-4599606/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "skansen-2.webp",
+    "autor": "marcelkessler",
+    "adres": "https://pixabay.com/photos/windmill-sweden-heaven-landscape-4605664/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "skansen-3.webp",
+    "autor": "Pezibear",
+    "adres": "https://pixabay.com/photos/window-old-old-window-shutters-1644844/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "skansen-4.webp",
+    "autor": "hunt-er",
+    "adres": "https://pixabay.com/photos/new-zealand-hobbit-hobbiton-tourism-4661427/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "skansen-5.webp",
+    "autor": "krystianwin",
+    "adres": "https://pixabay.com/photos/old-windmill-hill-rural-windmill-5713337/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "skansen-6.webp",
+    "autor": "olliwittmann",
+    "adres": "https://pixabay.com/photos/europe-photography-landscape-9753774/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "sol": [
+   {
+    "plik": "sol-1.webp",
+    "autor": "Brett_Hondow",
+    "adres": "https://pixabay.com/photos/salt-crystals-salt-crystal-lamp-1111125/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "sol-2.webp",
+    "autor": "PgmJanssen",
+    "adres": "https://pixabay.com/photos/brand-flame-stone-stones-glowing-185125/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "sol-3.webp",
+    "autor": "11082974",
+    "adres": "https://pixabay.com/photos/macroperspective-himalayan-salt-6502770/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "sol-4.webp",
+    "autor": "pictavio",
+    "adres": "https://pixabay.com/photos/himalayan-salt-salt-seasoning-6624128/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "sport": [
+   {
+    "plik": "sport-1.webp",
+    "autor": "Tabble",
+    "adres": "https://pixabay.com/photos/badminton-bat-activity-leisure-time-1019110/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "sport-2.webp",
+    "autor": "Irish83",
+    "adres": "https://pixabay.com/photos/badminton-shuttlecock-sport-game-10323739/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "sport-3.webp",
+    "autor": "PDPics",
+    "adres": "https://pixabay.com/photos/basketball-court-ball-game-sport-390008/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "sport-4.webp",
+    "autor": "picselweb",
+    "adres": "https://pixabay.com/photos/basketball-sports-ball-game-gym-6999300/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "sylwester": [
+   {
+    "plik": "sylwester-1.webp",
+    "autor": "christels",
+    "adres": "https://pixabay.com/photos/fireworks-pyrotechnics-explode-1880045/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "sylwester-2.webp",
+    "autor": "PublicDomainPictures",
+    "adres": "https://pixabay.com/photos/firecracker-sparkler-new-year-84715/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "teatr": [
+   {
+    "plik": "teatr-1.webp",
+    "autor": "geralt",
+    "adres": "https://pixabay.com/photos/theatre-movie-theater-curtain-strip-2757802/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "teatr-2.webp",
+    "autor": "Payne_Backgrounds",
+    "adres": "https://pixabay.com/photos/curtain-material-red-curtain-7702986/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "teatr-3.webp",
+    "autor": "MustangJoe",
+    "adres": "https://pixabay.com/photos/stage-curtain-theatre-theater-1248769/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "technika": [
+   {
+    "plik": "technika-1.webp",
+    "autor": "12019",
+    "adres": "https://pixabay.com/photos/bugatti-1932-car-automobile-116491/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "technika-2.webp",
+    "autor": "12019",
+    "adres": "https://pixabay.com/photos/train-locomotive-travel-1728537/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "technika-3.webp",
+    "autor": "Emslichter",
+    "adres": "https://pixabay.com/photos/mercedes-benz-170v-170-170d-w-136-3403552/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "technika-4.webp",
+    "autor": "anncapictures",
+    "adres": "https://pixabay.com/photos/train-transportation-winter-season-3758523/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "technika-5.webp",
+    "autor": "Nudio",
+    "adres": "https://pixabay.com/photos/lisbon-portugal-streetlife-4697955/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "technika-6.webp",
+    "autor": "Blackout_Photography",
+    "adres": "https://pixabay.com/photos/fichtelbergbahn-train-railroad-8049565/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "termy": [
+   {
+    "plik": "termy-1.webp",
+    "autor": "mrkt",
+    "adres": "https://pixabay.com/photos/waterslide-waterpark-aquapark-pool-398249/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "termy-2.webp",
+    "autor": "derMolf",
+    "adres": "https://pixabay.com/photos/waterslide-blue-swimming-pool-slide-4256112/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "termy-3.webp",
+    "autor": "Engin_Akyurt",
+    "adres": "https://pixabay.com/photos/water-park-holiday-slides-cream-4520229/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "termy-4.webp",
+    "autor": "jarmoluk",
+    "adres": "https://pixabay.com/photos/water-park-slide-the-sun-weather-497929/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "warsztaty": [
+   {
+    "plik": "warsztaty-1.webp",
+    "autor": "stevepb",
+    "adres": "https://pixabay.com/photos/knitting-handwork-hobby-handmade-1614283/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "warsztaty-2.webp",
+    "autor": "Schäferle",
+    "adres": "https://pixabay.com/photos/pencils-smoke-multicoloured-yellow-1743305/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "warsztaty-3.webp",
+    "autor": "jan_photo",
+    "adres": "https://pixabay.com/photos/brushes-paint-color-painting-4226688/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "warsztaty-4.webp",
+    "autor": "mariya_m",
+    "adres": "https://pixabay.com/photos/wool-knitting-yarn-woolen-5546009/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "warsztaty-5.webp",
+    "autor": "sweetlouise",
+    "adres": "https://pixabay.com/photos/fiber-yarn-skein-red-yarn-6193207/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "warsztaty-6.webp",
+    "autor": "wal_172619",
+    "adres": "https://pixabay.com/photos/pottery-clay-craft-hobby-potters-8026823/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "zabawa": [
+   {
+    "plik": "zabawa-1.webp",
+    "autor": "SongChangHun",
+    "adres": "https://pixabay.com/photos/ball-ball-pool-playground-107909/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zabawa-2.webp",
+    "autor": "dimitrisvetsikas1969",
+    "adres": "https://pixabay.com/photos/playground-modern-design-2560993/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zabawa-3.webp",
+    "autor": "palichka",
+    "adres": "https://pixabay.com/photos/balls-childrens-playground-3288122/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zabawa-4.webp",
+    "autor": "Schanin",
+    "adres": "https://pixabay.com/photos/feather-trammpolin-clamping-macro-2635262/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zabawa-5.webp",
+    "autor": "palichka",
+    "adres": "https://pixabay.com/photos/balls-childrens-playground-3288124/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zabawa-6.webp",
+    "autor": "PublicDomainPictures",
+    "adres": "https://pixabay.com/photos/background-ball-play-balls-colorful-71699/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zabawa-7.webp",
+    "autor": "Schanin",
+    "adres": "https://pixabay.com/photos/trammpolin-feather-web-2635260/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zabawa-8.webp",
+    "autor": "bogitw",
+    "adres": "https://pixabay.com/photos/balls-toy-to-play-round-plastic-798372/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "zamek": [
+   {
+    "plik": "zamek-1.webp",
+    "autor": "Pexels",
+    "adres": "https://pixabay.com/photos/architecture-building-castle-palace-1868473/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zamek-2.webp",
+    "autor": "1329146",
+    "adres": "https://pixabay.com/photos/castle-the-ruins-of-the-poland-2459315/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zamek-3.webp",
+    "autor": "KdesignZV",
+    "adres": "https://pixabay.com/photos/resort-travel-tourism-1695717/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zamek-4.webp",
+    "autor": "Pexels",
+    "adres": "https://pixabay.com/photos/water-architecture-arches-arcade-1283963/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zamek-5.webp",
+    "autor": "LVER",
+    "adres": "https://pixabay.com/photos/palace-justice-brussels-court-4781577/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zamek-6.webp",
+    "autor": "ColdSmiling",
+    "adres": "https://pixabay.com/photos/noble-castle-hofburg-imperial-palace-789501/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "malbork": [
+   {
+    "plik": "malbork-1.webp",
+    "autor": "marekcygan",
+    "adres": "https://pixabay.com/photos/castle-river-malbork-castle-clouds-6109587/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "malbork-2.webp",
+    "autor": "JanNijman",
+    "adres": "https://pixabay.com/photos/poland-castle-malbork-1104042/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "malbork-3.webp",
+    "autor": "nowakowskimarcin1",
+    "adres": "https://pixabay.com/photos/malbork-landscape-castle-429479/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "warszawazamek": [
+   {
+    "plik": "warszawazamek-1.webp",
+    "autor": "andrzej_b",
+    "adres": "https://pixabay.com/photos/warsaw-the-old-town-poland-787880/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "zoo": [
+   {
+    "plik": "zoo-1.webp",
+    "autor": "Pexels",
+    "adres": "https://pixabay.com/photos/animals-red-pandas-cuddle-pair-1852823/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zoo-2.webp",
+    "autor": "Bergadder",
+    "adres": "https://pixabay.com/photos/discus-fish-fish-aquarium-fauna-1943755/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zoo-3.webp",
+    "autor": "PollyDot",
+    "adres": "https://pixabay.com/photos/king-penguins-birds-animals-384252/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zoo-4.webp",
+    "autor": "christels",
+    "adres": "https://pixabay.com/photos/giraffe-head-ossicone-giraffe-head-5739828/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zoo-5.webp",
+    "autor": "makabera",
+    "adres": "https://pixabay.com/photos/animal-mammal-wildlife-nature-7388186/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zoo-6.webp",
+    "autor": "masaushi",
+    "adres": "https://pixabay.com/photos/penguins-bird-swim-swim-aquarium-9028827/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zoo-7.webp",
+    "autor": "DavidClode",
+    "adres": "https://pixabay.com/photos/clownfish-nemo-anemone-fish-fish-9683275/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "zoo-8.webp",
+    "autor": "ramalholore",
+    "adres": "https://pixabay.com/photos/giraffes-animals-mammals-1330814/",
+    "licencja": "Pixabay Content License"
+   }
+  ]
+ }
+}

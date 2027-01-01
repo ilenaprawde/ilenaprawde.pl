@@ -1,0 +1,7 @@
+/* Zdjęcia na kartach „W okolicy” i „Okazje” (próba – zdjecia_kart.js) */
+.zkpage .we-l .we-k>details>summary{position:relative;padding:10px 24px 10px 114px;min-height:120px;box-sizing:border-box}.zkpage .zw-c{margin-right:-12px}.zkpage .we-k>details>summary::after{right:12px}
+.zk{position:absolute;left:12px;top:12px;width:90px;height:96px;border-radius:12px;object-fit:cover;background:#eee9df}
+.zk-i{display:flex;align-items:center;justify-content:center;color:var(--akc)}.zk-i svg{width:34px;height:34px}
+.zkpage .rk-x{grid-template-columns:auto 1fr auto 10px;gap:10px;min-height:76px;padding-left:8px}
+.zk-o{display:block;width:56px;height:60px;border-radius:10px;object-fit:cover;background:#eee9df}
+.zkpage .rk-x .rk-t{font-size:17px}.zk-n{text-align:center;margin:12px 0}

@@ -769,6 +769,7 @@ fetch('${ZGL_URL}',{method:'POST',headers:{'content-type':'application/json'},bo
     .replace('<title>', '<title>Próba – ').replace('</title>', '</title>\n<meta name="robots" content="noindex, nofollow">').replace('</head>', `${UKLAD_CSS}\n</head>`);
   const STOPKA_BEZ_L = stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '');   // próby bez licznika
   const CSS_KAF = ['dla_mediow.css', 'kafelki.css'].map(f => `<link rel="stylesheet" href="/${f}?v=${V(f)}">\n`).join('');   // N412
+  const SZK = require('./zdjecia_kart.js'), CSS_ZK = `<link rel="stylesheet" href="/zdjecia_kart.css?v=${V('zdjecia_kart.css')}">\n`;   // próba ze zdjęciami na kartach
   const CSS_ZW = `<link rel="stylesheet" href="/zwarte.css?v=${V('zwarte.css')}">\n`;   // N413
   const Z_I = [];
   // N409: wejście z filmu o innym urządzeniu (?film=N) – tytuł z filmu od razu, zanim wczytają się skrypty; pola i wynik pokazuje app.js (bez mignięcia cudzego przykładu)
@@ -1529,7 +1530,11 @@ ${analityka}
     const sortK = OK.length > 1 ? `<div class="ok-sort" id="ok-sort" role="group" aria-label="Kolejność okazji"><span>Pokaż:</span><button type="button" data-s="naj" aria-pressed="true">${N214.ikona('sparkles', 'tik m')}Najlepsze</button><button type="button" data-s="now" aria-pressed="false">${N214.ikona('clock', 'tik m')}Najnowsze</button></div>` : '';
     const wOk = OKOL ? '/weekend/' : SO.PROBA, wOkol = bezAtr ? `<p class="pyt ok-wyj"><a href="${BAZA}${wOk}">${N214.ikona('map-pin', 'tik m')}${OKOL ? 'Szukasz wyjść i atrakcji? Zobacz „W okolicy”' : 'Wyjścia i atrakcje znajdziesz w zakładce W okolicy'}</a></p>\n` : '';
     const wOkolJS = bezAtr ? `<script>(function(){var A=${SW.wSkrypt(Object.fromEntries(OKW.filter(N214.jestAtrakcja).map(o => [o.id, SW.WOJ.find(w => w[0] === o.woj)[1]])))};function f(){var h=location.hash,m=/^#o-([a-z0-9-]+)$/.exec(h),w=/^#woj=([a-z-]+)$/.exec(h),u=m&&A[m[1]]?A[m[1]]+'/'+location.search+'#w-'+m[1]:w?(w[1]==='polska'?'':w[1]+'/')+location.search:null;if(u!==null)location.replace(${JSON.stringify(BAZA + wOk)}+u)}f();addEventListener('hashchange',f)${OKOL ? ";try{localStorage.removeItem('ile_okazje_woj_v1')}catch(e){}" : ''}})()</script>\n` : '';
-    const zapO = t => prOk ? PROBY.push(['proba/okazje/index.html', t]) : zapisz(cel('okazje/index.html'), t), cssO = g => (bezAtr ? g.replace('</head>', `<link rel="stylesheet" href="/okolica.css?v=${V('okolica.css')}">\n</head>`) : g).replace('</head>', prOk ? '</head>' : `<link rel="stylesheet" href="/czekam.css?v=${V('czekam.css')}">\n</head>`);
+    const zapO = t => { if (prOk) return PROBY.push(['proba/okazje/index.html', t]);
+      const zF = SZK.naOkazjach(t, OK).replace('</head>', CSS_ZK + '</head>');   // próba ze zdjęciami: /proba/zdjecia/okazje/ (noindex, bez licznika); na żywo dopiero przy dane/zdjecia_kart.json → okazje: true
+      if (SZK.U.okazje === true) return zapisz(cel('okazje/index.html'), zF);
+      PROBY.push(['proba/zdjecia/okazje/index.html', zF.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace(/<meta property="og:url"[^>]*>\n?/, '').replace(/<meta name="robots"[^>]*>\n?/, '').replace('<title>', '<meta name="robots" content="noindex, nofollow">\n<title>Próba – ').replace(/\n<script src="\/licznik\.js[^>]*><\/script>/, '').replace(analityka, '')]);
+      zapisz(cel('okazje/index.html'), t); }, cssO = g => (bezAtr ? g.replace('</head>', `<link rel="stylesheet" href="/okolica.css?v=${V('okolica.css')}">\n</head>`) : g).replace('</head>', prOk ? '</head>' : `<link rel="stylesheet" href="/czekam.css?v=${V('czekam.css')}">\n</head>`);
     // N435: „Na co czekasz?” – indeks ofert (okazje + „W okolicy”) pobierany dopiero po dotknięciu pola; przyciski „Powiadom mnie” tylko dla włączonych kanałów (dane/powiadom.json)
     const PW_U = SPW.ustawienia(), PW_H = { ikona: (n, k) => N214.ikona(n, k), baza: BAZA };
     let PW_V = '';
@@ -1711,21 +1716,22 @@ ${analityka}
     const PW2 = SPW.ustawienia(), ixS = cel('okazje/szukaj.json'), hZ = { szuk: PW2.szukaj && fs.existsSync(ixS) ? { i: `${BAZA}/okazje/szukaj.json?v=${md(fs.readFileSync(ixS, 'utf8'))}`, j: `/czekam_dopasuj.js?v=${V('czekam_dopasuj.js')}` } : null, czekam: PW2.email || PW2.telegram, esc, ikona: (n, k) => N214.ikona(n, k), udostepnij, baza: BAZA, zglUrl: ZGL_URL, proba, film, ics: k => `${proba && k.atr ? '/proba/w-okolicy' : proba && wT.has(k.id) ? '/w-tygodniu' : '/weekend'}/przypomnij/${k.id}.ics` };
     if (proba) D.karty.filter(k => k.atr && plikIcs(k, '')).forEach(k => PROBY.push([`proba/w-okolicy/przypomnij/${k.id}.ics`, plikIcs(k, dzisB.replace(/-/g, '') + 'T050000Z')]));
     // N413: nowy układ (niskie karty, 3 najlepsze oferty w Całej Polsce) – przełącznik dane/uklad_okolica.json; wyłączony = widok jak dotąd + próba /proba/weekend/…
-    const wersjaW = (nowy, probaN) => {
-    const probaW = proba || probaN, kat = probaN ? SO.PROBA_N.slice(1) : 'proba/w-okolicy/', sc = probaN ? SO.PROBA_N : scZ, h = Object.assign({}, hZ, { sc, nowy });
+    // próba ze zdjęciami (zgoda właściciela na próbę 30.12.2026): /proba/zdjecia/weekend/… – zdjecia_kart.js; na żywo dopiero przy dane/zdjecia_kart.json → okolica: true
+    const FOTO = SZK.przydziel(D.karty), wersjaW = (nowy, probaN, foto = SZK.U.okolica === true) => {
+    const probaW = proba || probaN, PN = foto ? '/proba/zdjecia/weekend/' : SO.PROBA_N, kat = probaN ? PN.slice(1) : 'proba/w-okolicy/', sc = probaN ? PN : scZ, h = Object.assign({}, hZ, { sc, nowy, foto: foto ? k => SZK.naKarcie(k, FOTO, hZ.ikona) : null });
     const wyjscie = (p, t) => probaW ? PROBY.push([kat + p, t]) : zapisz(cel('weekend/' + p), t);
     const P = SO.polska(D, h), wersja = P ? md(JSON.stringify(P.pliki)) : '', skr = P ? JSON.stringify(P.skrot) : '', op = (st, we) => ({ sc, u: BAZA + sc, v: wersja, st, we, ...(skr ? { sk: `${BAZA}${sc}skrot.json?v=${md(skr)}` } : {}) });
     const strona = (s, tydz) => {
       const S = SO.seo(s, D, tydz), kan = ORIGIN + SO.ADRES + (s ? s + '/' : ''), okr = [...(proba ? [['Okazje', '/okazje/']] : []), [SO.NAZWA, sc], ...(s ? [[SW.wojNazwa(s), sc + s + '/']] : [])];
       const hs = Object.assign({}, h, { tydz, pl: P, okruszki: okruszki(okr.map((x, i) => i < okr.length - 1 ? [x[0], x[1] === sc && s ? sc + '#polska' : x[1]] : [x[0]]), BAZA) }), L = s ? D.karty.filter(k => k.woj === s) : [];
-      const g = (probaW ? glowaProby : glowa)(head({ title: S.t, desc: S.d, canonical: kan, ld: ldOkr(okr.map(x => [x[0], x[1].replace(SO.PROBA, SO.ADRES)]), kan, bezSuf(S.t), S.d) })).replace('</head>', nowy ? css.replace('</head>', CSS_ZW + '</head>') : css);
+      const g = (probaW ? glowaProby : glowa)(head({ title: S.t, desc: S.d, canonical: kan, ld: ldOkr(okr.map(x => [x[0], x[1].replace(SO.PROBA, SO.ADRES)]), kan, bezSuf(S.t), S.d) })).replace('</head>', nowy ? css.replace('</head>', CSS_ZW + (foto ? CSS_ZK : '') + '</head>') : css);
       const we = !D.swieta && !(D.ferie.terminy || []).some(t => t.pub <= dzisB && t.do >= dzisB && (!s || t.woj.includes(s))) ? 1 : 0;   // posty „na święta” i „na ferie” dotyczą całego okresu, nie jednego weekendu
       return g + `
-<body class="dz-abonamenty rkpage okpage wepage olpage" data-baza="${BAZA}">
+<body class="dz-abonamenty rkpage okpage wepage olpage${foto ? ' zkpage' : ''}" data-baza="${BAZA}">
 ${banerPremium({ staly: ['Co robić', 'w okolicy?'], baza: BAZA, menu: proba ? 'oka' : 'okol' })}${s || probaW ? '' : SO.wroc(BAZA, nowy)}
 <main class="col nad">
 ${s ? SO.stronaWoj(s, D, hs) : SO.stronaPolska(D, hs)}
-${probaW ? stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '') : stopkaN}
+${foto ? SZK.NOTA : ''}${probaW ? stopkaN.replace(/\n<script src="\/licznik\.js[^]*$/, '') : stopkaN}
 </main>
 <script>window.ILE_OKOL=${SW.wSkrypt(op(tydz ? 'tydzien' : '', we))};window.ILE_WEEKEND=${s ? SW.wSkrypt(SO.obrazek(L, dzisB)) : P ? SW.wSkrypt(P.ob) + ';window.ILE_KARTY=' + SW.wSkrypt(P.pelny) : '{}'};${nowy ? SO.JS_N : SO.JS}</script>
 <script src="/obrazek.js?v=${VN.obr}"></script>
@@ -1738,7 +1744,7 @@ ${probaW ? '' : analityka}
     ['', ...SW.WOJ.map(w => w[1])].forEach(s => { const p = s ? s + '/index.html' : 'index.html'; wyjscie(p, strona(s, false)); if (!probaW) zapisz(cel('w-tygodniu/' + p), strona(s, true)); });
     if (P) { Object.entries(P.pliki).forEach(([w, x]) => wyjscie(`karty-${w}.json`, JSON.stringify(x))); wyjscie('skrot.json', skr); }
     return P; };
-    const P = wersjaW(OKOL && SO.NOWY(), false); if (!SO.NOWY()) wersjaW(true, true);
+    const P = wersjaW(OKOL && SO.NOWY(), false); if (!SO.NOWY()) wersjaW(true, true); if (OKOL && SZK.U.okolica !== true) wersjaW(true, true, true);
     if (!proba) {
       ['weekend/karty.json', 'w-tygodniu/karty.json', 'w-tygodniu/przypomnij'].forEach(f => fs.rmSync(f, { recursive: true, force: true }));
       fs.readdirSync('weekend').forEach(n => { const m = /^karty-([a-z-]+)\.json$/.exec(n); if ((m && !(P && P.pliki[m[1]])) || (n === 'skrot.json' && !P)) fs.rmSync('weekend/' + n); });
