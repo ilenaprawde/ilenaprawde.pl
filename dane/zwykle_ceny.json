@@ -20,6 +20,24 @@
    "ulg": "100 zł"
   },
   {
+   "id": "gluszyca-osowka",
+   "woj": "dolnoslaskie",
+   "miasto": "Głuszyca",
+   "kat": "muzeum",
+   "t": "Podziemne miasto Osówka",
+   "kw": 45,
+   "pod": "za osobę",
+   "cyt": [
+    "Cena biletu: normalny 45 PLN, ulgowy 39 PLN"
+   ],
+   "war": "Trasa historyczna, około godziny, bez rezerwacji. Dzieci od 5 lat.",
+   "opis": "",
+   "url": "https://www.osowka.pl/",
+   "zrd": "2027-01-01",
+   "ulg": "39 zł",
+   "src": "przegladarka:https://www.osowka.pl/"
+  },
+  {
    "id": "jelenia-gora-termy-cieplickie",
    "woj": "dolnoslaskie",
    "miasto": "Jelenia Góra",
@@ -297,6 +315,26 @@
    "ulg": "35 zł",
    "url": "https://mnwr.pl/oddzialy/panorama-raclawicka/bilety-informacje-praktyczne/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "wroclaw-tarczynski-lodowisko",
+   "woj": "dolnoslaskie",
+   "miasto": "Wrocław",
+   "kat": "lodowisko",
+   "t": "Lodowisko Tarczyński Arena",
+   "kw": 26,
+   "pod": "za godzinę",
+   "cyt": [
+    "normalny wt.-pt. 26, weekend 32, łyżwy 15 (obraz)"
+   ],
+   "war": "Od wtorku do piątku 26 zł, w weekend i święta 32 zł, w poniedziałek 19 zł. Pierwsze 10 minut za darmo. Dzieci do 4 lat wchodzą za darmo.",
+   "opis": "",
+   "url": "https://tarczynskiarenawroclaw.pl/dla-gosci/lodowisko-tarczynski-arena/",
+   "zrd": "2027-01-01",
+   "kwDo": 32,
+   "ulg": "21–26 zł",
+   "lyzwy": 15,
+   "src": "przegladarka:https://tarczynskiarenawroclaw.pl/dla-gosci/lodowisko-tarczynski-arena/"
   },
   {
    "id": "wroclaw-zoo",
@@ -785,6 +823,23 @@
    "ulg": "39 zł",
    "url": "https://www.cmwl.pl/public/informacje/bilety",
    "zrd": "2026-12-31"
+  },
+  {
+   "id": "lodz-orientarium",
+   "woj": "lodzkie",
+   "miasto": "Łódź",
+   "kat": "zoo",
+   "t": "Orientarium Zoo Łódź",
+   "kw": 69,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny sezonowy Dla osób powyżej 16. roku życia. Bilet ważny do 15.04.2027 69,00 zł"
+   ],
+   "war": "Bilet sezonowy, ważny do 15 kwietnia. Dziecko od 3 lat płaci tyle samo, młodsze wchodzi za darmo. Z Kartą Łodzianina 50 zł, raz na 30 dni.",
+   "opis": "",
+   "url": "https://orientarium.lodz.pl/bilety/",
+   "zrd": "2027-01-01",
+   "src": "przegladarka:https://orientarium.lodz.pl/bilety/"
   },
   {
    "id": "lodz-volt-boulderownia",
@@ -1298,6 +1353,24 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "chocholow-termy",
+   "woj": "malopolskie",
+   "miasto": "Chochołów",
+   "kat": "basen",
+   "t": "Chochołowskie Termy",
+   "kw": 115,
+   "pod": "za 3 godziny",
+   "cyt": [
+    "normalny 3 h 115, bez limitu 155, wieczorne 95 (obraz)"
+   ],
+   "war": "Bez limitu czasu 155 zł, wejście po 19:00 95 zł. Rodzina 2+2 na 4 godziny: 285 zł. Dzieci do 4 lat za darmo. Ceny do 28 lutego 2027.",
+   "opis": "",
+   "url": "https://www.chocholowskietermy.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "85 zł",
+   "src": "przegladarka:https://www.chocholowskietermy.pl/cennik/"
+  },
+  {
    "id": "kasina-wielka-stok",
    "woj": "malopolskie",
    "miasto": "Kasina Wielka",
@@ -1366,6 +1439,25 @@
    "kwDo": 39,
    "url": "https://bullerbyn-krakow.pl/cennik",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "krakow-ice-park",
+   "woj": "malopolskie",
+   "miasto": "Kraków",
+   "kat": "lodowisko",
+   "t": "Ice Park w Parku Jordana",
+   "kw": 35,
+   "pod": "za 90 minut",
+   "cyt": [
+    "Normalny 35,00 zł",
+    "Normalny + Łyżwy 55,00 zł"
+   ],
+   "war": "Rodzina od 4 do 6 osób: 25 zł za osobę. Dziecko poniżej 6 lat 10 zł.",
+   "opis": "",
+   "url": "https://ice-park.pl/ogolny_cennik_lodowisko/",
+   "zrd": "2027-01-01",
+   "ulg": "29 zł",
+   "lyzwy": 20
   },
   {
    "id": "krakow-kino-kijow",
@@ -4670,7 +4762,8 @@
    "ulg": "23 zł",
    "cyt": [
     "Normalny 26zł"
-   ]
+   ],
+   "src": "przegladarka:https://hit2fit.pl/lodowisko-kryte-szczecin"
   },
   {
    "id": "szczecin-kids-arena-zwykle",
