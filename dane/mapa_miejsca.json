@@ -1,5 +1,5 @@
 {
- "_info": "Próba mapy miejsc (1.01.2027, mazowieckie, /proba/mapa/). Adresy ze stron organizatorów, współrzędne z państwowej usługi adresowej GUGiK (UUG). „reguly”: wzorzec w „adres strony | organizator | tytuł” → punkty; brak punktu = karta pod mapą, nigdy punkt zgadywany.",
+ "_info": "Próba mapy miejsc (1.01.2027, cała Polska, /proba/mapa/). Adresy ze stron organizatorów, współrzędne z państwowej usługi adresowej GUGiK (UUG). „reguly” (mazowieckie): wzorzec w „adres strony | organizator | tytuł” → punkty; „grupy” (reszta Polski): „miejscowość|strona” → [wzorzec w tytule, punkt]; brak punktu = karta pod mapą, nigdy punkt zgadywany.",
  "punkty": {
   "Warszawa, Powstańców Śląskich 126A": {
    "a": "Powstańców Śląskich 126A, Warszawa",
@@ -380,6 +380,2491 @@
    "a": "Juliusza Słowackiego 23, Ząbki",
    "y": 52.29048,
    "x": 21.12167
+  },
+  "Wrocław, Rynek 6": {
+   "a": "Rynek 6, Wrocław",
+   "y": 51.1104,
+   "x": 17.0304
+  },
+  "Wrocław, Bernardyńska 7": {
+   "a": "Bernardyńska 7, Wrocław",
+   "y": 51.1093,
+   "x": 17.0425
+  },
+  "Wrocław, Nyska 61A": {
+   "a": "Nyska 61A, Wrocław",
+   "y": 51.0857,
+   "x": 17.0518
+  },
+  "Wałbrzych, 1 Maja 64": {
+   "a": "1 Maja 64, Wałbrzych",
+   "y": 50.766,
+   "x": 16.2662
+  },
+  "Wrocław, Sukiennice 14/15": {
+   "a": "Sukiennice 14/15, Wrocław",
+   "y": 51.1096,
+   "x": 17.0325
+  },
+  "Kłodzko, Ignacego Łukasiewicza 4": {
+   "a": "Ignacego Łukasiewicza 4, Kłodzko",
+   "y": 50.4381,
+   "x": 16.6514
+  },
+  "Głogów, Brama Brzostowska 1": {
+   "a": "Brama Brzostowska 1, Głogów",
+   "y": 51.6672,
+   "x": 16.0909
+  },
+  "Świdnica, Śląska 33": {
+   "a": "Śląska 33, Świdnica",
+   "y": 50.834,
+   "x": 16.489
+  },
+  "Jelenia Góra, Jana Matejki 28": {
+   "a": "Jana Matejki 28, Jelenia Góra",
+   "y": 50.8974,
+   "x": 15.7385
+  },
+  "Kłodzko, Grunwaldzka 29": {
+   "a": "Grunwaldzka 29, Kłodzko",
+   "y": 50.4386,
+   "x": 16.6644
+  },
+  "Toruń, Broniewskiego 90": {
+   "a": "Broniewskiego 90, Toruń",
+   "y": 53.0144,
+   "x": 18.5612
+  },
+  "Rypin, Warszawska 20": {
+   "a": "Warszawska 20, Rypin",
+   "y": 53.0641,
+   "x": 19.4099
+  },
+  "Bydgoszcz, Gdańska 4": {
+   "a": "Gdańska 4, Bydgoszcz",
+   "y": 53.1246,
+   "x": 18.0031
+  },
+  "Włocławek, Wysoka 12": {
+   "a": "Wysoka 12, Włocławek",
+   "y": 52.6589,
+   "x": 19.046
+  },
+  "Łódź, Drewnowska 58a": {
+   "a": "Drewnowska 58a, Łódź",
+   "y": 51.7806,
+   "x": 19.4491
+  },
+  "Łódź, Aleja Politechniki 1": {
+   "a": "Aleja Politechniki 1, Łódź",
+   "y": 51.75,
+   "x": 19.4493
+  },
+  "Radomsko, Narutowicza 1": {
+   "a": "Narutowicza 1, Radomsko",
+   "y": 51.0682,
+   "x": 19.4447
+  },
+  "Zgierz, Dąbrowskiego 21": {
+   "a": "Dąbrowskiego 21, Zgierz",
+   "y": 51.8578,
+   "x": 19.4141
+  },
+  "Zduńska Wola, Złotnickiego 7": {
+   "a": "Złotnickiego 7, Zduńska Wola",
+   "y": 51.5999,
+   "x": 18.934
+  },
+  "Łódź, Pabianicka 245": {
+   "a": "Pabianicka 245, Łódź",
+   "y": 51.703,
+   "x": 19.4172
+  },
+  "Łowicz, Stary Rynek 5/7": {
+   "a": "Stary Rynek 5/7, Łowicz",
+   "y": 52.1079,
+   "x": 19.9461
+  },
+  "Łódź, Gdańska 13": {
+   "a": "Gdańska 13, Łódź",
+   "y": 51.7757,
+   "x": 19.4476
+  },
+  "Piotrków Trybunalski, Żwirki 8a": {
+   "a": "Żwirki 8a, Piotrków Trybunalski",
+   "y": 51.3933,
+   "x": 19.6907
+  },
+  "Skierniewice, B. Prusa 6a": {
+   "a": "B. Prusa 6a, Skierniewice",
+   "y": 51.9761,
+   "x": 20.1518
+  },
+  "Pabianice, Stary Rynek 1/2": {
+   "a": "Stary Rynek 1/2, Pabianice",
+   "y": 51.6641,
+   "x": 19.3604
+  },
+  "Lublin, Aleja Unii Lubelskiej 2": {
+   "a": "Aleja Unii Lubelskiej 2, Lublin",
+   "y": 51.2499,
+   "x": 22.5752
+  },
+  "Lublin, Plac Teatralny 1": {
+   "a": "Plac Teatralny 1, Lublin",
+   "y": 51.2472,
+   "x": 22.5486
+  },
+  "Biała Podlaska, Warszawska 12": {
+   "a": "Warszawska 12, Biała Podlaska",
+   "y": 52.0324,
+   "x": 23.1155
+  },
+  "Kazimierz Dolny, Rynek 19": {
+   "a": "Rynek 19, Kazimierz Dolny",
+   "y": 51.3219,
+   "x": 21.9464
+  },
+  "Lublin, Aleja Warszawska 96": {
+   "a": "Aleja Warszawska 96, Lublin",
+   "y": 51.262,
+   "x": 22.5065
+  },
+  "Zielona Góra, Aleja Niepodległości 15": {
+   "a": "Aleja Niepodległości 15, Zielona Góra",
+   "y": 51.9417,
+   "x": 15.5087
+  },
+  "Żagań, Kochanowskiego 6": {
+   "a": "Kochanowskiego 6, Żagań",
+   "y": 51.6161,
+   "x": 15.3028
+  },
+  "Kraków, Dobrego Pasterza 126": {
+   "a": "Dobrego Pasterza 126, Kraków",
+   "y": 50.09,
+   "x": 19.9826
+  },
+  "Zakopane, Kasprusie 19": {
+   "a": "Kasprusie 19, Zakopane",
+   "y": 49.2924,
+   "x": 19.9484
+  },
+  "Bochnia, Rynek 20": {
+   "a": "Rynek 20, Bochnia",
+   "y": 49.9693,
+   "x": 20.4312
+  },
+  "Bochnia, Św. Leonarda 34": {
+   "a": "Św. Leonarda 34, Bochnia",
+   "y": 49.9764,
+   "x": 20.434
+  },
+  "Olesno, Wachowska 10A": {
+   "a": "Wachowska 10A, Olesno",
+   "y": 50.8714,
+   "x": 18.4149
+  },
+  "Góra Świętej Anny, Leśnicka 30": {
+   "a": "Leśnicka 30, Góra Świętej Anny",
+   "y": 50.4497,
+   "x": 18.1737
+  },
+  "Nysa, Marcinkowskiego 2-4": {
+   "a": "Marcinkowskiego 2-4, Nysa",
+   "y": 50.477,
+   "x": 17.3369
+  },
+  "Krapkowice, Wrzosów 2": {
+   "a": "Wrzosów 2, Krapkowice",
+   "y": 50.4629,
+   "x": 17.9538
+  },
+  "Brzeg, Plac Zamkowy 1": {
+   "a": "Plac Zamkowy 1, Brzeg",
+   "y": 50.8635,
+   "x": 17.4666
+  },
+  "Krosno, Józefa Piłsudskiego 16": {
+   "a": "Józefa Piłsudskiego 16, Krosno",
+   "y": 49.6955,
+   "x": 21.7635
+  },
+  "Rzeszów, Mickiewicza 13": {
+   "a": "Mickiewicza 13, Rzeszów",
+   "y": 50.0376,
+   "x": 22.0066
+  },
+  "Jasło, Kadyiego 11": {
+   "a": "Kadyiego 11, Jasło",
+   "y": 49.7457,
+   "x": 21.4744
+  },
+  "Rzeszów, 3 Maja 19": {
+   "a": "3 Maja 19, Rzeszów",
+   "y": 50.0353,
+   "x": 22.0012
+  },
+  "Stalowa Wola, Hutnicza 10A": {
+   "a": "Hutnicza 10A, Stalowa Wola",
+   "y": 50.5618,
+   "x": 22.0518
+  },
+  "Stalowa Wola, Hutnicza 15": {
+   "a": "Hutnicza 15, Stalowa Wola",
+   "y": 50.5608,
+   "x": 22.0545
+  },
+  "Ciechanowiec, Pałacowa 5": {
+   "a": "Pałacowa 5, Ciechanowiec",
+   "y": 52.6827,
+   "x": 22.4849
+  },
+  "Suwałki, T. Kościuszki 81": {
+   "a": "T. Kościuszki 81, Suwałki",
+   "y": 54.1043,
+   "x": 22.9277
+  },
+  "Zambrów, Wyszyńskiego 6B": {
+   "a": "Wyszyńskiego 6B, Zambrów",
+   "y": 52.9844,
+   "x": 22.2478
+  },
+  "Supraśl, Klasztorna 1": {
+   "a": "Klasztorna 1, Supraśl",
+   "y": 53.2105,
+   "x": 23.337
+  },
+  "Tykocin, Kozia 2": {
+   "a": "Kozia 2, Tykocin",
+   "y": 53.2067,
+   "x": 22.7671
+  },
+  "Gdańsk, Aleja Grunwaldzka 82": {
+   "a": "Aleja Grunwaldzka 82, Gdańsk",
+   "y": 54.3775,
+   "x": 18.6078
+  },
+  "Gdańsk, Plac Solidarności 1": {
+   "a": "Plac Solidarności 1, Gdańsk",
+   "y": 54.361,
+   "x": 18.6494
+  },
+  "Gdańsk, Karwieńska 3": {
+   "a": "Karwieńska 3, Gdańsk",
+   "y": 54.4134,
+   "x": 18.534
+  },
+  "Lębork, Młynarska 14-15": {
+   "a": "Młynarska 14-15, Lębork",
+   "y": 54.5439,
+   "x": 17.7522
+  },
+  "Sopot, Księcia Józefa Poniatowskiego 8": {
+   "a": "Księcia Józefa Poniatowskiego 8, Sopot",
+   "y": 54.4401,
+   "x": 18.576
+  },
+  "Gdańsk, Gradowa 6": {
+   "a": "Gradowa 6, Gdańsk",
+   "y": 54.3571,
+   "x": 18.6408
+  },
+  "Sopot, Plac Zdrojowy 2": {
+   "a": "Plac Zdrojowy 2, Sopot",
+   "y": 54.4453,
+   "x": 18.5695
+  },
+  "Starogard Gdański, Boczna 2": {
+   "a": "Boczna 2, Starogard Gdański",
+   "y": 53.9685,
+   "x": 18.531
+  },
+  "Ruda Śląska, 1 Maja 310": {
+   "a": "1 Maja 310, Ruda Śląska",
+   "y": 50.2759,
+   "x": 18.8652
+  },
+  "Katowice, Tadeusza Kościuszki 229": {
+   "a": "Tadeusza Kościuszki 229, Katowice",
+   "y": 50.2238,
+   "x": 18.9886
+  },
+  "Lubliniec, Marii Skłodowskiej-Curie 18": {
+   "a": "Marii Skłodowskiej-Curie 18, Lubliniec",
+   "y": 50.6667,
+   "x": 18.6684
+  },
+  "Bytom, Strzelców Bytomskich 96": {
+   "a": "Strzelców Bytomskich 96, Bytom",
+   "y": 50.3799,
+   "x": 18.891
+  },
+  "Żory, Francuska 11": {
+   "a": "Francuska 11, Żory",
+   "y": 50.0399,
+   "x": 18.704
+  },
+  "Bytom, Plac Jana III Sobieskiego 2": {
+   "a": "Plac Jana III Sobieskiego 2, Bytom",
+   "y": 50.3495,
+   "x": 18.9256
+  },
+  "Bielsko-Biała, Wzgórze 16": {
+   "a": "Wzgórze 16, Bielsko-Biała",
+   "y": 49.8218,
+   "x": 19.0443
+  },
+  "Mysłowice, Stadionowa 7a": {
+   "a": "Stadionowa 7a, Mysłowice",
+   "y": 50.2273,
+   "x": 19.1455
+  },
+  "Chorzów, Aleja Planetarium 4": {
+   "a": "Aleja Planetarium 4, Chorzów",
+   "y": 50.2905,
+   "x": 18.9919
+  },
+  "Dąbrowa Górnicza, Legionów Polskich 69": {
+   "a": "Legionów Polskich 69, Dąbrowa Górnicza",
+   "y": 50.3184,
+   "x": 19.1837
+  },
+  "Katowice, Kościuszki 104": {
+   "a": "Kościuszki 104, Katowice",
+   "y": 50.2428,
+   "x": 19.0077
+  },
+  "Katowice, Konna 2": {
+   "a": "Konna 2, Katowice",
+   "y": 50.2699,
+   "x": 19.0761
+  },
+  "Kielce, Świętokrzyska 20": {
+   "a": "Świętokrzyska 20, Kielce",
+   "y": 50.8808,
+   "x": 20.6469
+  },
+  "Kielce, Aleja Na Stadion 365": {
+   "a": "Aleja Na Stadion 365, Kielce",
+   "y": 50.8419,
+   "x": 20.6051
+  },
+  "Kielce, Narciarska 6": {
+   "a": "Narciarska 6, Kielce",
+   "y": 50.8421,
+   "x": 20.6421
+  },
+  "Wiślica, Plac Solny 35": {
+   "a": "Plac Solny 35, Wiślica",
+   "y": 50.3487,
+   "x": 20.6744
+  },
+  "Staszów, Oględowska 6": {
+   "a": "Oględowska 6, Staszów",
+   "y": 50.5591,
+   "x": 21.1586
+  },
+  "Szczytno, Sienkiewicza 1": {
+   "a": "Sienkiewicza 1, Szczytno",
+   "y": 53.5663,
+   "x": 20.9907
+  },
+  "Frombork, Katedralna 8": {
+   "a": "Katedralna 8, Frombork",
+   "y": 54.3565,
+   "x": 19.6821
+  },
+  "Ełk, Piłsudskiego 29": {
+   "a": "Piłsudskiego 29, Ełk",
+   "y": 53.8299,
+   "x": 22.3462
+  },
+  "Działdowo, Zamkowa 12": {
+   "a": "Zamkowa 12, Działdowo",
+   "y": 53.2343,
+   "x": 20.1819
+  },
+  "Mrągowo, Ratuszowa 5": {
+   "a": "Ratuszowa 5, Mrągowo",
+   "y": 53.8704,
+   "x": 21.3042
+  },
+  "Elbląg, Świętego Ducha 3-7": {
+   "a": "Świętego Ducha 3-7, Elbląg",
+   "y": 54.1574,
+   "x": 19.3936
+  },
+  "Poznań, Święty Marcin 24": {
+   "a": "Święty Marcin 24, Poznań",
+   "y": 52.4062,
+   "x": 16.9278
+  },
+  "Piła, Aleja Piastów 15": {
+   "a": "Aleja Piastów 15, Piła",
+   "y": 53.1505,
+   "x": 16.7387
+  },
+  "Kalisz, 3 Maja 1": {
+   "a": "3 Maja 1, Kalisz",
+   "y": 51.7663,
+   "x": 18.0874
+  },
+  "Piła, Aleja Powstańców Wielkopolskich 99": {
+   "a": "Aleja Powstańców Wielkopolskich 99, Piła",
+   "y": 53.1595,
+   "x": 16.7539
+  },
+  "Gniezno, Kostrzewskiego 1": {
+   "a": "Kostrzewskiego 1, Gniezno",
+   "y": 52.5339,
+   "x": 17.5831
+  },
+  "Piła, Browarna 18": {
+   "a": "Browarna 18, Piła",
+   "y": 53.1512,
+   "x": 16.7449
+  },
+  "Poznań, Termalna 1": {
+   "a": "Termalna 1, Poznań",
+   "y": 52.4054,
+   "x": 16.9747
+  },
+  "Poznań, Wodna 27": {
+   "a": "Wodna 27, Poznań",
+   "y": 52.4074,
+   "x": 16.9347
+  },
+  "Września, Koszarowa 8": {
+   "a": "Koszarowa 8, Września",
+   "y": 52.3201,
+   "x": 17.579
+  },
+  "Szczecin, Aleja Wyzwolenia 18-20": {
+   "a": "Aleja Wyzwolenia 18-20, Szczecin",
+   "y": 53.4336,
+   "x": 14.5549
+  },
+  "Koszalin, Okrzei 3": {
+   "a": "Okrzei 3, Koszalin",
+   "y": 54.19,
+   "x": 16.1729
+  },
+  "Świnoujście, Wojska Polskiego 1/1": {
+   "a": "Wojska Polskiego 1/1, Świnoujście",
+   "y": 53.9126,
+   "x": 14.2403
+  },
+  "Szczecin, Korsarzy 34": {
+   "a": "Korsarzy 34, Szczecin",
+   "y": 53.4267,
+   "x": 14.5596
+  },
+  "Szczecin, Tadeusza Wendy 8": {
+   "a": "Tadeusza Wendy 8, Szczecin",
+   "y": 53.4257,
+   "x": 14.5691
+  },
+  "Szczecinek, Szkolna 1": {
+   "a": "Szkolna 1, Szczecinek",
+   "y": 53.7113,
+   "x": 16.6923
+  },
+  "Szczecin, Nad Duńczycą 1": {
+   "a": "Nad Duńczycą 1, Szczecin",
+   "y": 53.4258,
+   "x": 14.568
+  },
+  "Wrocław, Wejherowska 34": {
+   "a": "Wejherowska 34, Wrocław",
+   "y": 51.1321,
+   "x": 16.9879
+  },
+  "Wrocław, Plac Wolności 1": {
+   "a": "Plac Wolności 1, Wrocław",
+   "y": 51.1068,
+   "x": 17.0271
+  },
+  "Wrocław, Kazimierza Wielkiego 19A": {
+   "a": "Kazimierza Wielkiego 19A, Wrocław",
+   "y": 51.1095,
+   "x": 17.0263
+  },
+  "Wrocław, Fabryczna 10": {
+   "a": "Fabryczna 10, Wrocław",
+   "y": 51.112,
+   "x": 16.9898
+  },
+  "Wrocław, Słubicka 18": {
+   "a": "Słubicka 18, Wrocław",
+   "y": 51.1177,
+   "x": 17.0009
+  },
+  "Wrocław, Piłsudskiego 64a": {
+   "a": "Piłsudskiego 64a, Wrocław",
+   "y": 51.1016,
+   "x": 17.0304
+  },
+  "Wrocław, Sienkiewicza 8a": {
+   "a": "Sienkiewicza 8a, Wrocław",
+   "y": 51.1182,
+   "x": 17.0444
+  },
+  "Wrocław, Długosza 59-75": {
+   "a": "Długosza 59-75, Wrocław",
+   "y": 51.1355,
+   "x": 17.0667
+  },
+  "Oleśnica, Brzozowa 7": {
+   "a": "Brzozowa 7, Oleśnica",
+   "y": 51.2169,
+   "x": 17.3901
+  },
+  "Legnica, Rynek 36": {
+   "a": "Rynek 36, Legnica",
+   "y": 51.2078,
+   "x": 16.1601
+  },
+  "Wałbrzych, 1 Maja 9": {
+   "a": "1 Maja 9, Wałbrzych",
+   "y": 50.7653,
+   "x": 16.2799
+  },
+  "Toruń, Słowackiego 8": {
+   "a": "Słowackiego 8, Toruń",
+   "y": 53.013,
+   "x": 18.5955
+  },
+  "Grudziądz, Za Basenem 2": {
+   "a": "Za Basenem 2, Grudziądz",
+   "y": 53.4974,
+   "x": 18.7749
+  },
+  "Świecie, Wojska Polskiego 139": {
+   "a": "Wojska Polskiego 139, Świecie",
+   "y": 53.4095,
+   "x": 18.4467
+  },
+  "Łódź, Plac Zwycięstwa 1": {
+   "a": "Plac Zwycięstwa 1, Łódź",
+   "y": 51.7596,
+   "x": 19.4746
+  },
+  "Łódź, Siedlecka 3a": {
+   "a": "Siedlecka 3a, Łódź",
+   "y": 51.7412,
+   "x": 19.4809
+  },
+  "Łęczyca, Zamkowa 1": {
+   "a": "Zamkowa 1, Łęczyca",
+   "y": 52.059,
+   "x": 19.2035
+  },
+  "Łódź, Piotrkowska 203/205": {
+   "a": "Piotrkowska 203/205, Łódź",
+   "y": 51.755,
+   "x": 19.4591
+  },
+  "Lublin, Grodzka 5a": {
+   "a": "Grodzka 5a, Lublin",
+   "y": 51.2485,
+   "x": 22.5684
+  },
+  "Lublin, Peowiaków 12": {
+   "a": "Peowiaków 12, Lublin",
+   "y": 51.2466,
+   "x": 22.5579
+  },
+  "Zamość, Odrodzenia 9": {
+   "a": "Odrodzenia 9, Zamość",
+   "y": 50.714,
+   "x": 23.269
+  },
+  "Włodawa, Czerwonego Krzyża 7": {
+   "a": "Czerwonego Krzyża 7, Włodawa",
+   "y": 51.545,
+   "x": 23.5529
+  },
+  "Chełm, Lubelska 55": {
+   "a": "Lubelska 55, Chełm",
+   "y": 51.1329,
+   "x": 23.4716
+  },
+  "Zielona Góra, Aleja Wojska Polskiego 9": {
+   "a": "Aleja Wojska Polskiego 9, Zielona Góra",
+   "y": 51.94,
+   "x": 15.5004
+  },
+  "Słubice, 1 Maja 1": {
+   "a": "1 Maja 1, Słubice",
+   "y": 52.3477,
+   "x": 14.5608
+  },
+  "Świebodzin, Plac Jana Pawła II 1": {
+   "a": "Plac Jana Pawła II 1, Świebodzin",
+   "y": 52.25,
+   "x": 15.533
+  },
+  "Gorzów Wielkopolski, Słowiańska 14": {
+   "a": "Słowiańska 14, Gorzów Wielkopolski",
+   "y": 52.7441,
+   "x": 15.2178
+  },
+  "Kraków, Centralna 41a": {
+   "a": "Centralna 41a, Kraków",
+   "y": 50.0678,
+   "x": 20.014
+  },
+  "Kraków, Lipowa 4": {
+   "a": "Lipowa 4, Kraków",
+   "y": 50.0474,
+   "x": 19.9614
+  },
+  "Kraków, Rynek Główny 27": {
+   "a": "Rynek Główny 27, Kraków",
+   "y": 50.0615,
+   "x": 19.9356
+  },
+  "Kraków, Jana Buszka 4": {
+   "a": "Jana Buszka 4, Kraków",
+   "y": 50.0682,
+   "x": 19.9009
+  },
+  "Kraków, Rzemieślnicza 20G": {
+   "a": "Rzemieślnicza 20G, Kraków",
+   "y": 50.0332,
+   "x": 19.9322
+  },
+  "Kraków, Sikorki 23": {
+   "a": "Sikorki 23, Kraków",
+   "y": 50.0605,
+   "x": 20.0161
+  },
+  "Nowy Sącz, Długosza 3": {
+   "a": "Długosza 3, Nowy Sącz",
+   "y": 49.6222,
+   "x": 20.6946
+  },
+  "Opole, Poświatowskiej 3-5": {
+   "a": "Poświatowskiej 3-5, Opole",
+   "y": 50.6725,
+   "x": 17.9175
+  },
+  "Kędzierzyn-Koźle, Harcerska 19": {
+   "a": "Harcerska 19, Kędzierzyn-Koźle",
+   "y": 50.346,
+   "x": 18.2228
+  },
+  "Rzeszów, 3 Maja 28": {
+   "a": "3 Maja 28, Rzeszów",
+   "y": 50.0349,
+   "x": 22.0009
+  },
+  "Przemyśl, Konarskiego 9": {
+   "a": "Konarskiego 9, Przemyśl",
+   "y": 49.7811,
+   "x": 22.7809
+  },
+  "Augustów, Sucharskiego 2A": {
+   "a": "Sucharskiego 2A, Augustów",
+   "y": 53.8369,
+   "x": 22.9882
+  },
+  "Białystok, Jaśminowa 73": {
+   "a": "Jaśminowa 73, Białystok",
+   "y": 53.1571,
+   "x": 23.1308
+  },
+  "Wasilków, Leśna 7": {
+   "a": "Leśna 7, Wasilków",
+   "y": 53.1756,
+   "x": 23.149
+  },
+  "Białystok, Jana Kilińskiego 7": {
+   "a": "Jana Kilińskiego 7, Białystok",
+   "y": 53.1322,
+   "x": 23.1665
+  },
+  "Turośń Kościelna, Lipowa 4": {
+   "a": "Lipowa 4, Turośń Kościelna",
+   "y": 53.0175,
+   "x": 23.0583
+  },
+  "Bielsk Podlaski, Mickiewicza 45": {
+   "a": "Mickiewicza 45, Bielsk Podlaski",
+   "y": 52.7709,
+   "x": 23.1923
+  },
+  "Białystok, Węglowa 1": {
+   "a": "Węglowa 1, Białystok",
+   "y": 53.1435,
+   "x": 23.1756
+  },
+  "Białystok, Słoneczna 1": {
+   "a": "Słoneczna 1, Białystok",
+   "y": 53.1071,
+   "x": 23.1489
+  },
+  "Białystok, Warszawska 19": {
+   "a": "Warszawska 19, Białystok",
+   "y": 53.1336,
+   "x": 23.1697
+  },
+  "Gdynia, Aleja Zwycięstwa 96/98": {
+   "a": "Aleja Zwycięstwa 96/98, Gdynia",
+   "y": 54.501,
+   "x": 18.5359
+  },
+  "Gdańsk, Aleja Rzeczypospolitej 8": {
+   "a": "Aleja Rzeczypospolitej 8, Gdańsk",
+   "y": 54.4003,
+   "x": 18.5921
+  },
+  "Gdynia, Polska 1": {
+   "a": "Polska 1, Gdynia",
+   "y": 54.533,
+   "x": 18.548
+  },
+  "Katowice, Św. Jana 24": {
+   "a": "Św. Jana 24, Katowice",
+   "y": 50.2565,
+   "x": 19.021
+  },
+  "Tychy, Sikorskiego 20": {
+   "a": "Sikorskiego 20, Tychy",
+   "y": 50.1032,
+   "x": 18.9782
+  },
+  "Bielsko-Biała, Legionów 26/28": {
+   "a": "Legionów 26/28, Bielsko-Biała",
+   "y": 49.8266,
+   "x": 19.0548
+  },
+  "Katowice, T. Dobrowolskiego 1": {
+   "a": "T. Dobrowolskiego 1, Katowice",
+   "y": 50.2636,
+   "x": 19.0356
+  },
+  "Pińczów, Piłsudskiego 2a": {
+   "a": "Piłsudskiego 2a, Pińczów",
+   "y": 50.5206,
+   "x": 20.5277
+  },
+  "Olsztyn, Juliana Tuwima 25": {
+   "a": "Juliana Tuwima 25, Olsztyn",
+   "y": 53.7564,
+   "x": 20.484
+  },
+  "Węgorzewo, Portowa 1": {
+   "a": "Portowa 1, Węgorzewo",
+   "y": 54.211,
+   "x": 21.7375
+  },
+  "Ostróda, Mickiewicza 22": {
+   "a": "Mickiewicza 22, Ostróda",
+   "y": 53.7035,
+   "x": 19.9608
+  },
+  "Lidzbark Warmiński, Plac Zamkowy 1": {
+   "a": "Plac Zamkowy 1, Lidzbark Warmiński",
+   "y": 54.1247,
+   "x": 20.5831
+  },
+  "Morąg, Dąbrowskiego 54": {
+   "a": "Dąbrowskiego 54, Morąg",
+   "y": 53.9121,
+   "x": 19.9259
+  },
+  "Elbląg, Bulwar Zygmunta Augusta 11": {
+   "a": "Bulwar Zygmunta Augusta 11, Elbląg",
+   "y": 54.1566,
+   "x": 19.3934
+  },
+  "Braniewo, Łąkowa 1": {
+   "a": "Łąkowa 1, Braniewo",
+   "y": 54.3798,
+   "x": 19.8278
+  },
+  "Poznań, Św. Marcin 30": {
+   "a": "Św. Marcin 30, Poznań",
+   "y": 52.4063,
+   "x": 16.9266
+  },
+  "Kalisz, Kościuszki 12": {
+   "a": "Kościuszki 12, Kalisz",
+   "y": 51.7608,
+   "x": 18.0823
+  },
+  "Śrem, Staszica 1a": {
+   "a": "Staszica 1a, Śrem",
+   "y": 52.0773,
+   "x": 17.0249
+  },
+  "Szczecinek, Armii Krajowej 78": {
+   "a": "Armii Krajowej 78, Szczecinek",
+   "y": 53.7004,
+   "x": 16.7109
+  },
+  "Szczecin, Niemierzyńska 18A": {
+   "a": "Niemierzyńska 18A, Szczecin",
+   "y": 53.4475,
+   "x": 14.5402
+  },
+  "Kołobrzeg, Armii Krajowej 13": {
+   "a": "Armii Krajowej 13, Kołobrzeg",
+   "y": 54.177,
+   "x": 15.5741
+  },
+  "Chorzów, Plac Atrakcji 1": {
+   "a": "Plac Atrakcji 1, Chorzów",
+   "y": 50.2727,
+   "x": 18.9919
+  },
+  "Tarnowo Podgórne, Nowa 54": {
+   "a": "Nowa 54, Tarnowo Podgórne",
+   "y": 52.4643,
+   "x": 16.642
+  },
+  "Toruń, Władysława Łokietka 5": {
+   "a": "Władysława Łokietka 5, Toruń",
+   "y": 53.0262,
+   "x": 18.6278
+  },
+  "Lubin, Odrodzenia 28 B": {
+   "a": "Odrodzenia 28 B, Lubin",
+   "y": 51.3934,
+   "x": 16.1971
+  },
+  "Gdynia, Leopolda Staffa 10": {
+   "a": "Leopolda Staffa 10, Gdynia",
+   "y": 54.4727,
+   "x": 18.4971
+  },
+  "Białka Tatrzańska, Środkowa 181": {
+   "a": "Środkowa 181, Białka Tatrzańska",
+   "y": 49.3892,
+   "x": 20.1004
+  },
+  "Białystok, Gen. Władysława Andersa 32": {
+   "a": "Gen. Władysława Andersa 32, Białystok",
+   "y": 53.1508,
+   "x": 23.1716
+  },
+  "Białystok, Jurowiecka 31": {
+   "a": "Jurowiecka 31, Białystok",
+   "y": 53.1405,
+   "x": 23.1583
+  },
+  "Białystok, Mickiewicza 92": {
+   "a": "Mickiewicza 92, Białystok",
+   "y": 53.1154,
+   "x": 23.1773
+  },
+  "Bukowina Tatrzańska, Sportowa 22": {
+   "a": "Sportowa 22, Bukowina Tatrzańska",
+   "y": 49.3254,
+   "x": 20.0945
+  },
+  "Bydgoszcz, Warszawska 25": {
+   "a": "Warszawska 25, Bydgoszcz",
+   "y": 53.1346,
+   "x": 17.9942
+  },
+  "Bydgoszcz, Długa 13-17": {
+   "a": "Długa 13-17, Bydgoszcz",
+   "y": 53.1215,
+   "x": 17.9976
+  },
+  "Chełm, Lubelska 133A": {
+   "a": "Lubelska 133A, Chełm",
+   "y": 51.14,
+   "x": 23.4544
+  },
+  "Chochołów 400": {
+   "a": "Chochołów 400",
+   "y": 49.3519,
+   "x": 19.8228
+  },
+  "Ełk, Kilińskiego 11": {
+   "a": "Kilińskiego 11, Ełk",
+   "y": 53.8131,
+   "x": 22.3594
+  },
+  "Gdańsk, Plac Władysława Bartoszewskiego 1": {
+   "a": "Plac Władysława Bartoszewskiego 1, Gdańsk",
+   "y": 54.3559,
+   "x": 18.661
+  },
+  "Gdynia, Tatrzańska 35": {
+   "a": "Tatrzańska 35, Gdynia",
+   "y": 54.5154,
+   "x": 18.5254
+  },
+  "Gdynia, Aleja Jana Pawła II 1": {
+   "a": "Aleja Jana Pawła II 1, Gdynia",
+   "y": 54.5184,
+   "x": 18.5572
+  },
+  "Kąty Opolskie, Kościelna 13": {
+   "a": "Kościelna 13, Kąty Opolskie",
+   "y": 50.5598,
+   "x": 17.974
+  },
+  "Kętrzyn, Gen. Sikorskiego 24 A": {
+   "a": "Gen. Sikorskiego 24 A, Kętrzyn",
+   "y": 54.0782,
+   "x": 21.3747
+  },
+  "Kielce, Ściegiennego 513": {
+   "a": "Ściegiennego 513, Kielce",
+   "y": 50.8076,
+   "x": 20.6295
+  },
+  "Kluczbork, Pułaskiego 3": {
+   "a": "Pułaskiego 3, Kluczbork",
+   "y": 50.9728,
+   "x": 18.21
+  },
+  "Kraków, Ingardena 4": {
+   "a": "Ingardena 4, Kraków",
+   "y": 50.0619,
+   "x": 19.921
+  },
+  "Kraków, Zagrody 19": {
+   "a": "Zagrody 19, Kraków",
+   "y": 50.0492,
+   "x": 19.9239
+  },
+  "Kraków, Marii i Bolesława Wysłouchów 34a": {
+   "a": "Marii i Bolesława Wysłouchów 34a, Kraków",
+   "y": 50.006,
+   "x": 19.96
+  },
+  "Kraków, Przedwiośnie 16": {
+   "a": "Przedwiośnie 16, Kraków",
+   "y": 50.0414,
+   "x": 19.9371
+  },
+  "Krapkowice, Prudnicka 7": {
+   "a": "Prudnicka 7, Krapkowice",
+   "y": 50.4735,
+   "x": 17.9643
+  },
+  "Krosno, Blich 2": {
+   "a": "Blich 2, Krosno",
+   "y": 49.6945,
+   "x": 21.7658
+  },
+  "Kurzętnik, Kurza 1": {
+   "a": "Kurza 1, Kurzętnik",
+   "y": 53.3967,
+   "x": 19.5882
+  },
+  "Lębork, Gdańska 12-13": {
+   "a": "Gdańska 12-13, Lębork",
+   "y": 54.5452,
+   "x": 17.7544
+  },
+  "Lublin, Krochmalna 13i": {
+   "a": "Krochmalna 13i, Lublin",
+   "y": 51.2273,
+   "x": 22.5553
+  },
+  "Łańcut, Zamkowa 1": {
+   "a": "Zamkowa 1, Łańcut",
+   "y": 50.0685,
+   "x": 22.2316
+  },
+  "Łódź, Łomżyńska 11": {
+   "a": "Łomżyńska 11, Łódź",
+   "y": 51.7412,
+   "x": 19.4714
+  },
+  "Łódź, Konstantynowska 8/10": {
+   "a": "Konstantynowska 8/10, Łódź",
+   "y": 51.7627,
+   "x": 19.409
+  },
+  "Niedzica, Zamkowa 2": {
+   "a": "Zamkowa 2, Niedzica",
+   "y": 49.422,
+   "x": 20.3178
+  },
+  "Olkusz, Francesco Nullo 29": {
+   "a": "Francesco Nullo 29, Olkusz",
+   "y": 50.2777,
+   "x": 19.5712
+  },
+  "Olsztyn, Leonharda 7": {
+   "a": "Leonharda 7, Olsztyn",
+   "y": 53.7727,
+   "x": 20.5115
+  },
+  "Opole, Oleska 45": {
+   "a": "Oleska 45, Opole",
+   "y": 50.6741,
+   "x": 17.9316
+  },
+  "Opole, Jerzego i Ryszarda Kowalczyków 60": {
+   "a": "Jerzego i Ryszarda Kowalczyków 60, Opole",
+   "y": 50.6536,
+   "x": 17.9628
+  },
+  "Opole, Spacerowa 10": {
+   "a": "Spacerowa 10, Opole",
+   "y": 50.6555,
+   "x": 17.9282
+  },
+  "Poznań, Gdańska 2": {
+   "a": "Gdańska 2, Poznań",
+   "y": 52.4123,
+   "x": 16.9515
+  },
+  "Poznań, Smoluchowskiego 11a": {
+   "a": "Smoluchowskiego 11a, Poznań",
+   "y": 52.3918,
+   "x": 16.851
+  },
+  "Poznań, Lechicka 59": {
+   "a": "Lechicka 59, Poznań",
+   "y": 52.4434,
+   "x": 16.9162
+  },
+  "Poznań, Krauthofera 55": {
+   "a": "Krauthofera 55, Poznań",
+   "y": 52.3851,
+   "x": 16.9006
+  },
+  "Przemyśl, Ludwika Pasteura 1": {
+   "a": "Ludwika Pasteura 1, Przemyśl",
+   "y": 49.7727,
+   "x": 22.7655
+  },
+  "Puławy, Czartoryskich 8": {
+   "a": "Czartoryskich 8, Puławy",
+   "y": 51.4123,
+   "x": 21.9592
+  },
+  "Rzeszów, Mikołaja Reja 12": {
+   "a": "Mikołaja Reja 12, Rzeszów",
+   "y": 50.0477,
+   "x": 21.9924
+  },
+  "Rzgów, Miasto Mody 2": {
+   "a": "Miasto Mody 2, Rzgów",
+   "y": 51.6486,
+   "x": 19.4851
+  },
+  "Sandomierz, Zamkowa 12": {
+   "a": "Zamkowa 12, Sandomierz",
+   "y": 50.6759,
+   "x": 21.7473
+  },
+  "Sanok, Zamkowa 2": {
+   "a": "Zamkowa 2, Sanok",
+   "y": 49.5615,
+   "x": 22.2081
+  },
+  "Sieradz, Aleja Grunwaldzka 10": {
+   "a": "Aleja Grunwaldzka 10, Sieradz",
+   "y": 51.5907,
+   "x": 18.7164
+  },
+  "Skarżysko-Kamienna, Słoneczna 90": {
+   "a": "Słoneczna 90, Skarżysko-Kamienna",
+   "y": 51.0878,
+   "x": 20.8503
+  },
+  "Słupsk, Grunwaldzka 8A": {
+   "a": "Grunwaldzka 8A, Słupsk",
+   "y": 54.4809,
+   "x": 17.0116
+  },
+  "Sopot, Hestii 5": {
+   "a": "Hestii 5, Sopot",
+   "y": 54.4316,
+   "x": 18.5874
+  },
+  "Szaflary, Osiedle Nowe 20": {
+   "a": "Osiedle Nowe 20, Szaflary",
+   "y": 49.3979,
+   "x": 20.0208
+  },
+  "Szczecin, Lisiej Góry 5": {
+   "a": "Lisiej Góry 5, Szczecin",
+   "y": 53.4864,
+   "x": 14.5257
+  },
+  "Szczecin, Milczańska 31F": {
+   "a": "Milczańska 31F, Szczecin",
+   "y": 53.4071,
+   "x": 14.5178
+  },
+  "Szczecin, Potok 8": {
+   "a": "Potok 8, Szczecin",
+   "y": 53.3866,
+   "x": 14.6808
+  },
+  "Szczecin, Andrzeja Struga 31A": {
+   "a": "Andrzeja Struga 31A, Szczecin",
+   "y": 53.3837,
+   "x": 14.6677
+  },
+  "Szczecinek, Bohaterów Warszawy 28": {
+   "a": "Bohaterów Warszawy 28, Szczecinek",
+   "y": 53.7097,
+   "x": 16.689
+  },
+  "Świebodzin, Piłsudskiego 39/41": {
+   "a": "Piłsudskiego 39/41, Świebodzin",
+   "y": 52.2479,
+   "x": 15.5365
+  },
+  "Toruń, Szosa Chełmińska 177-181": {
+   "a": "Szosa Chełmińska 177-181, Toruń",
+   "y": 53.0324,
+   "x": 18.5875
+  },
+  "Toruń, Franciszkańska 15": {
+   "a": "Franciszkańska 15, Toruń",
+   "y": 53.0115,
+   "x": 18.6026
+  },
+  "Toruń, Rabiańska 9": {
+   "a": "Rabiańska 9, Toruń",
+   "y": 53.0087,
+   "x": 18.6048
+  },
+  "Wejherowo, Jana III Sobieskiego 255": {
+   "a": "Jana III Sobieskiego 255, Wejherowo",
+   "y": 54.6028,
+   "x": 18.2278
+  },
+  "Wrocław, Aleja Śląska 1": {
+   "a": "Aleja Śląska 1, Wrocław",
+   "y": 51.1415,
+   "x": 16.9424
+  },
+  "Wrocław, Plac Solny 10A": {
+   "a": "Plac Solny 10A, Wrocław",
+   "y": 51.1094,
+   "x": 17.0291
+  },
+  "Wrocław, Z. Wróblewskiego 1-5": {
+   "a": "Z. Wróblewskiego 1-5, Wrocław",
+   "y": 51.106,
+   "x": 17.075
+  },
+  "Wysokie Mazowieckie, Ludowa 19": {
+   "a": "Ludowa 19, Wysokie Mazowieckie",
+   "y": 52.9148,
+   "x": 22.5118
+  },
+  "Zakopane, Jagiellońska 31": {
+   "a": "Jagiellońska 31, Zakopane",
+   "y": 49.295,
+   "x": 19.9651
+  },
+  "Zamość, Szczebrzeska 12": {
+   "a": "Szczebrzeska 12, Zamość",
+   "y": 50.7149,
+   "x": 23.2391
+  },
+  "Sitaniec 1": {
+   "a": "Sitaniec 1",
+   "y": 50.7407,
+   "x": 23.2479
+  },
+  "Zielona Góra, Chemiczna 2": {
+   "a": "Chemiczna 2, Zielona Góra",
+   "y": 51.9515,
+   "x": 15.4807
+  },
+  "Augustów, Henryka Sucharskiego 15": {
+   "a": "Henryka Sucharskiego 15, Augustów",
+   "y": 53.837,
+   "x": 22.9925
+  },
+  "Augustów, Młyńska 35": {
+   "a": "Młyńska 35, Augustów",
+   "y": 53.8427,
+   "x": 22.9867
+  },
+  "Białystok, Częstochowska 14": {
+   "a": "Częstochowska 14, Białystok",
+   "y": 53.137,
+   "x": 23.1559
+  },
+  "Białystok, 11 Listopada 28": {
+   "a": "11 Listopada 28, Białystok",
+   "y": 53.1212,
+   "x": 23.1611
+  },
+  "Białystok, Warszawska 37": {
+   "a": "Warszawska 37, Białystok",
+   "y": 53.132,
+   "x": 23.172
+  },
+  "Białystok, Rynek Kościuszki 10": {
+   "a": "Rynek Kościuszki 10, Białystok",
+   "y": 53.1324,
+   "x": 23.1587
+  },
+  "Białystok, Świętojańska 17": {
+   "a": "Świętojańska 17, Białystok",
+   "y": 53.1249,
+   "x": 23.1669
+  },
+  "Białystok, Piłsudskiego 11/3": {
+   "a": "Piłsudskiego 11/3, Białystok",
+   "y": 53.1364,
+   "x": 23.1532
+  },
+  "Biłgoraj, Tadeusza Kościuszki 16": {
+   "a": "Tadeusza Kościuszki 16, Biłgoraj",
+   "y": 50.5398,
+   "x": 22.7211
+  },
+  "Biłgoraj, Tadeusza Kościuszki 87": {
+   "a": "Tadeusza Kościuszki 87, Biłgoraj",
+   "y": 50.5318,
+   "x": 22.7179
+  },
+  "Bogdaniec, Leśna 37": {
+   "a": "Leśna 37, Bogdaniec",
+   "y": 52.6971,
+   "x": 15.0653
+  },
+  "Bolesławiec, Zgorzelecka 28/29": {
+   "a": "Zgorzelecka 28/29, Bolesławiec",
+   "y": 51.2649,
+   "x": 15.5551
+  },
+  "Busko-Zdrój, Waryńskiego 5": {
+   "a": "Waryńskiego 5, Busko-Zdrój",
+   "y": 50.4595,
+   "x": 20.7169
+  },
+  "Bydgoszcz, Zygmunta Augusta 2": {
+   "a": "Zygmunta Augusta 2, Bydgoszcz",
+   "y": 53.1334,
+   "x": 17.9902
+  },
+  "Bydgoszcz, Toruńska 59": {
+   "a": "Toruńska 59, Bydgoszcz",
+   "y": 53.1196,
+   "x": 18.0261
+  },
+  "Bytom, Parkowa 1": {
+   "a": "Parkowa 1, Bytom",
+   "y": 50.3494,
+   "x": 18.9137
+  },
+  "Bóbrka, Kopalniana 35": {
+   "a": "Kopalniana 35, Bóbrka",
+   "y": 49.6163,
+   "x": 21.7107
+  },
+  "Chojnice, Podmurna 15": {
+   "a": "Podmurna 15, Chojnice",
+   "y": 53.6959,
+   "x": 17.5594
+  },
+  "Choroszcz, Pałacowa 2": {
+   "a": "Pałacowa 2, Choroszcz",
+   "y": 53.1524,
+   "x": 22.9795
+  },
+  "Chorzów, Parkowa 25": {
+   "a": "Parkowa 25, Chorzów",
+   "y": 50.2919,
+   "x": 18.9698
+  },
+  "Chrzanów, Kardynała Stefana Wyszyńskiego 19": {
+   "a": "Kardynała Stefana Wyszyńskiego 19, Chrzanów",
+   "y": 50.1422,
+   "x": 19.4171
+  },
+  "Częstochowa, Armii Krajowej 13/15": {
+   "a": "Armii Krajowej 13/15, Częstochowa",
+   "y": 50.8195,
+   "x": 19.1178
+  },
+  "Częstochowa, Boya-Żeleńskiego 6/8": {
+   "a": "Boya-Żeleńskiego 6/8, Częstochowa",
+   "y": 50.8044,
+   "x": 19.1158
+  },
+  "Działdowo, Robotnicza 10": {
+   "a": "Robotnicza 10, Działdowo",
+   "y": 53.2401,
+   "x": 20.1931
+  },
+  "Elbląg, Robotnicza 68": {
+   "a": "Robotnicza 68, Elbląg",
+   "y": 54.1673,
+   "x": 19.401
+  },
+  "Ełk, Podmiejska 1": {
+   "a": "Podmiejska 1, Ełk",
+   "y": 53.8316,
+   "x": 22.3929
+  },
+  "Ełk, Kilińskiego 40": {
+   "a": "Kilińskiego 40, Ełk",
+   "y": 53.8113,
+   "x": 22.3609
+  },
+  "Gdańsk, Chmielna 53": {
+   "a": "Chmielna 53, Gdańsk",
+   "y": 54.3448,
+   "x": 18.6552
+  },
+  "Gdańsk, Spacerowa 48": {
+   "a": "Spacerowa 48, Gdańsk",
+   "y": 54.4269,
+   "x": 18.4914
+  },
+  "Gdańsk, Pilotów 3": {
+   "a": "Pilotów 3, Gdańsk",
+   "y": 54.3923,
+   "x": 18.5963
+  },
+  "Gdańsk, Toruńska 1": {
+   "a": "Toruńska 1, Gdańsk",
+   "y": 54.3453,
+   "x": 18.647
+  },
+  "Gdańsk, Długa 12": {
+   "a": "Długa 12, Gdańsk",
+   "y": 54.3493,
+   "x": 18.6493
+  },
+  "Gdańsk, Długi Targ 43/44": {
+   "a": "Długi Targ 43/44, Gdańsk",
+   "y": 54.3486,
+   "x": 18.6535
+  },
+  "Gdańsk, Wielkie Młyny 16": {
+   "a": "Wielkie Młyny 16, Gdańsk",
+   "y": 54.3541,
+   "x": 18.6502
+  },
+  "Gdańsk, Długa 46/47": {
+   "a": "Długa 46/47, Gdańsk",
+   "y": 54.3487,
+   "x": 18.6528
+  },
+  "Gdańsk, Obrońców Poczty Polskiej 1/2": {
+   "a": "Obrońców Poczty Polskiej 1/2, Gdańsk",
+   "y": 54.3552,
+   "x": 18.6568
+  },
+  "Gdańsk, Smoleńska 6/8": {
+   "a": "Smoleńska 6/8, Gdańsk",
+   "y": 54.32,
+   "x": 18.636
+  },
+  "Gdańsk, Siedleckiego 14": {
+   "a": "Siedleckiego 14, Gdańsk",
+   "y": 54.4307,
+   "x": 18.4683
+  },
+  "Gdańsk, Chałubińskiego 13": {
+   "a": "Chałubińskiego 13, Gdańsk",
+   "y": 54.3404,
+   "x": 18.6224
+  },
+  "Gdańsk, Stryjewskiego 28": {
+   "a": "Stryjewskiego 28, Gdańsk",
+   "y": 54.3614,
+   "x": 18.7123
+  },
+  "Gdynia, Plac Grunwaldzki 2": {
+   "a": "Plac Grunwaldzki 2, Gdynia",
+   "y": 54.517,
+   "x": 18.5433
+  },
+  "Giżycko, Konarskiego 8": {
+   "a": "Konarskiego 8, Giżycko",
+   "y": 54.0381,
+   "x": 21.7674
+  },
+  "Giżycko, Pasaż Portowy 2": {
+   "a": "Pasaż Portowy 2, Giżycko",
+   "y": 54.0343,
+   "x": 21.7716
+  },
+  "Gliwice, Dolnych Wałów 8a": {
+   "a": "Dolnych Wałów 8a, Gliwice",
+   "y": 50.2954,
+   "x": 18.6672
+  },
+  "Gliwice, Księcia Józefa Poniatowskiego 14": {
+   "a": "Księcia Józefa Poniatowskiego 14, Gliwice",
+   "y": 50.3032,
+   "x": 18.6934
+  },
+  "Gliwice, Akademicka 2A": {
+   "a": "Akademicka 2A, Gliwice",
+   "y": 50.2916,
+   "x": 18.6744
+  },
+  "Gniew, Zamkowa 2": {
+   "a": "Zamkowa 2, Gniew",
+   "y": 53.8347,
+   "x": 18.827
+  },
+  "Gniezno, Jolenty 5": {
+   "a": "Jolenty 5, Gniezno",
+   "y": 52.5407,
+   "x": 17.6023
+  },
+  "Gniezno, Łubieńskiego 11": {
+   "a": "Łubieńskiego 11, Gniezno",
+   "y": 52.5343,
+   "x": 17.5994
+  },
+  "Golub-Dobrzyń, PTTK 13": {
+   "a": "PTTK 13, Golub-Dobrzyń",
+   "y": 53.1152,
+   "x": 19.0464
+  },
+  "Gorlice, Piekarska 2": {
+   "a": "Piekarska 2, Gorlice",
+   "y": 49.6575,
+   "x": 21.1559
+  },
+  "Gorlice, Sportowa 9": {
+   "a": "Sportowa 9, Gorlice",
+   "y": 49.6556,
+   "x": 21.1624
+  },
+  "Gorzów Wielkopolski, Słowiańska 12": {
+   "a": "Słowiańska 12, Gorzów Wielkopolski",
+   "y": 52.7435,
+   "x": 15.2201
+  },
+  "Gorzów Wielkopolski, Fabryczna 1-3": {
+   "a": "Fabryczna 1-3, Gorzów Wielkopolski",
+   "y": 52.728,
+   "x": 15.2403
+  },
+  "Gorzów Wielkopolski, Warszawska 35": {
+   "a": "Warszawska 35, Gorzów Wielkopolski",
+   "y": 52.7342,
+   "x": 15.2497
+  },
+  "Inowrocław, Solankowa 33": {
+   "a": "Solankowa 33, Inowrocław",
+   "y": 52.795,
+   "x": 18.2516
+  },
+  "Janów Lubelski, Księdza Skorupki 9": {
+   "a": "Księdza Skorupki 9, Janów Lubelski",
+   "y": 50.7083,
+   "x": 22.4202
+  },
+  "Jarosław, Sikorskiego 5": {
+   "a": "Sikorskiego 5, Jarosław",
+   "y": 50.0146,
+   "x": 22.6848
+  },
+  "Jastrzębie-Zdrój, Witczaka 3": {
+   "a": "Witczaka 3, Jastrzębie-Zdrój",
+   "y": 49.9495,
+   "x": 18.569
+  },
+  "Jelenia Góra, Podwale 25": {
+   "a": "Podwale 25, Jelenia Góra",
+   "y": 50.9053,
+   "x": 15.7334
+  },
+  "Jelenia Góra, Park Zdrojowy 5": {
+   "a": "Park Zdrojowy 5, Jelenia Góra",
+   "y": 50.8596,
+   "x": 15.6828
+  },
+  "Katowice, Zawiszy Czarnego 7A": {
+   "a": "Zawiszy Czarnego 7A, Katowice",
+   "y": 50.2785,
+   "x": 18.9779
+  },
+  "Katowice, Rymarska 4": {
+   "a": "Rymarska 4, Katowice",
+   "y": 50.2443,
+   "x": 19.0821
+  },
+  "Katowice, Szafranka 9": {
+   "a": "Szafranka 9, Katowice",
+   "y": 50.2553,
+   "x": 19.0285
+  },
+  "Kielce, Rynek 3": {
+   "a": "Rynek 3, Kielce",
+   "y": 50.872,
+   "x": 20.6314
+  },
+  "Kielce, Jana Pawła II 5": {
+   "a": "Jana Pawła II 5, Kielce",
+   "y": 50.8678,
+   "x": 20.6296
+  },
+  "Kielce, Plac Zamkowy 1": {
+   "a": "Plac Zamkowy 1, Kielce",
+   "y": 50.8692,
+   "x": 20.6277
+  },
+  "Kielce, Barwinek 31": {
+   "a": "Barwinek 31, Kielce",
+   "y": 50.8465,
+   "x": 20.6299
+  },
+  "Kielce, Jurajska 7": {
+   "a": "Jurajska 7, Kielce",
+   "y": 50.888,
+   "x": 20.5795
+  },
+  "Kielce, Marszałkowska 96": {
+   "a": "Marszałkowska 96, Kielce",
+   "y": 50.8923,
+   "x": 20.6441
+  },
+  "Kielce, Kujawska 18": {
+   "a": "Kujawska 18, Kielce",
+   "y": 50.8673,
+   "x": 20.6488
+  },
+  "Kluczbork, Zamkowa 10": {
+   "a": "Zamkowa 10, Kluczbork",
+   "y": 50.973,
+   "x": 18.2177
+  },
+  "Kluczbork, Kołłątaja 6": {
+   "a": "Kołłątaja 6, Kluczbork",
+   "y": 50.9797,
+   "x": 18.2019
+  },
+  "Bielany Wrocławskie, Francuska 6": {
+   "a": "Francuska 6, Bielany Wrocławskie",
+   "y": 51.0542,
+   "x": 16.9741
+  },
+  "Kostrzyn nad Odrą, Fabryczna 7": {
+   "a": "Fabryczna 7, Kostrzyn nad Odrą",
+   "y": 52.5906,
+   "x": 14.6404
+  },
+  "Koszalin, Młyńska 37-39": {
+   "a": "Młyńska 37-39, Koszalin",
+   "y": 54.193,
+   "x": 16.1819
+  },
+  "Koszalin, Bohaterów Warszawy 24-26": {
+   "a": "Bohaterów Warszawy 24-26, Koszalin",
+   "y": 54.1882,
+   "x": 16.1558
+  },
+  "Kołobrzeg, Łopuskiego 38": {
+   "a": "Łopuskiego 38, Kołobrzeg",
+   "y": 54.1745,
+   "x": 15.5651
+  },
+  "Kraków, Koło Strzelnicy 5": {
+   "a": "Koło Strzelnicy 5, Kraków",
+   "y": 50.063,
+   "x": 19.8816
+  },
+  "Kraków, Facimiech 32": {
+   "a": "Facimiech 32, Kraków",
+   "y": 50.0159,
+   "x": 19.9797
+  },
+  "Kraków, Kurczaba 29": {
+   "a": "Kurczaba 29, Kraków",
+   "y": 50.0126,
+   "x": 20.0087
+  },
+  "Kraków, Wrocławska 28": {
+   "a": "Wrocławska 28, Kraków",
+   "y": 50.0761,
+   "x": 19.9282
+  },
+  "Kraków, Świętego Wawrzyńca 15": {
+   "a": "Świętego Wawrzyńca 15, Kraków",
+   "y": 50.0498,
+   "x": 19.9469
+  },
+  "Kraków, Floriańska 41": {
+   "a": "Floriańska 41, Kraków",
+   "y": 50.0639,
+   "x": 19.9408
+  },
+  "Kraków, Krupnicza 26": {
+   "a": "Krupnicza 26, Kraków",
+   "y": 50.0634,
+   "x": 19.9284
+  },
+  "Kraków, Plac Szczepański 9": {
+   "a": "Plac Szczepański 9, Kraków",
+   "y": 50.0634,
+   "x": 19.9359
+  },
+  "Kraków, Plac Sikorskiego 6": {
+   "a": "Plac Sikorskiego 6, Kraków",
+   "y": 50.0615,
+   "x": 19.9291
+  },
+  "Kraków, Kanonicza 17": {
+   "a": "Kanonicza 17, Kraków",
+   "y": 50.0563,
+   "x": 19.9373
+  },
+  "Kraków, Piłsudskiego 12": {
+   "a": "Piłsudskiego 12, Kraków",
+   "y": 50.06,
+   "x": 19.9301
+  },
+  "Kraków, 3 Maja 1": {
+   "a": "3 Maja 1, Kraków",
+   "y": 50.0601,
+   "x": 19.9238
+  },
+  "Kraków, Forteczna 28": {
+   "a": "Forteczna 28, Kraków",
+   "y": 49.9981,
+   "x": 19.9168
+  },
+  "Kraków, Bohaterów Getta 18": {
+   "a": "Bohaterów Getta 18, Kraków",
+   "y": 50.0463,
+   "x": 19.9543
+  },
+  "Kraków, Limanowskiego 51": {
+   "a": "Limanowskiego 51, Kraków",
+   "y": 50.0427,
+   "x": 19.9607
+  },
+  "Kraków, Osiedle Szkolne 37": {
+   "a": "Osiedle Szkolne 37, Kraków",
+   "y": 50.0765,
+   "x": 20.0509
+  },
+  "Kraków, Osiedle Szkolne 22": {
+   "a": "Osiedle Szkolne 22, Kraków",
+   "y": 50.078,
+   "x": 20.0468
+  },
+  "Kraków, Pomorska 2": {
+   "a": "Pomorska 2, Kraków",
+   "y": 50.0707,
+   "x": 19.9249
+  },
+  "Kraków, Szeroka 24": {
+   "a": "Szeroka 24, Kraków",
+   "y": 50.0515,
+   "x": 19.9485
+  },
+  "Kraków, Rynek Główny 35": {
+   "a": "Rynek Główny 35, Kraków",
+   "y": 50.0627,
+   "x": 19.9367
+  },
+  "Kraków, Tetmajera 28": {
+   "a": "Tetmajera 28, Kraków",
+   "y": 50.0877,
+   "x": 19.878
+  },
+  "Kraków, Rynek Główny 1": {
+   "a": "Rynek Główny 1, Kraków",
+   "y": 50.0614,
+   "x": 19.9365
+  },
+  "Kraków, Jana Pawła II 232": {
+   "a": "Jana Pawła II 232, Kraków",
+   "y": 50.0702,
+   "x": 20.0347
+  },
+  "Kraków, Sodowa 7": {
+   "a": "Sodowa 7, Kraków",
+   "y": 50.0337,
+   "x": 19.9004
+  },
+  "Krotoszyn, Mahle 4": {
+   "a": "Mahle 4, Krotoszyn",
+   "y": 51.7067,
+   "x": 17.455
+  },
+  "Ksawerów, Łódzka 32": {
+   "a": "Łódzka 32, Ksawerów",
+   "y": 51.6902,
+   "x": 19.4063
+  },
+  "Kutno, Kościuszki 26": {
+   "a": "Kościuszki 26, Kutno",
+   "y": 52.2352,
+   "x": 19.367
+  },
+  "Kórnik, Ignacego Krasickiego 1": {
+   "a": "Ignacego Krasickiego 1, Kórnik",
+   "y": 52.2535,
+   "x": 17.0913
+  },
+  "Kędzierzyn-Koźle, Aleja Jana Pawła II 27": {
+   "a": "Aleja Jana Pawła II 27, Kędzierzyn-Koźle",
+   "y": 50.3473,
+   "x": 18.2155
+  },
+  "Kętrzyn, Kajki 2": {
+   "a": "Kajki 2, Kętrzyn",
+   "y": 54.0796,
+   "x": 21.3738
+  },
+  "Kętrzyn, Plac Zamkowy 1": {
+   "a": "Plac Zamkowy 1, Kętrzyn",
+   "y": 54.0741,
+   "x": 21.3769
+  },
+  "Leszno, 17 Stycznia 68": {
+   "a": "17 Stycznia 68, Leszno",
+   "y": 51.8343,
+   "x": 16.5864
+  },
+  "Leszno, Plac Metziga 16": {
+   "a": "Plac Metziga 16, Leszno",
+   "y": 51.8415,
+   "x": 16.5715
+  },
+  "Lublin, Aleje Zygmuntowskie 4": {
+   "a": "Aleje Zygmuntowskie 4, Lublin",
+   "y": 51.2376,
+   "x": 22.5684
+  },
+  "Lublin, Łabędzia 4": {
+   "a": "Łabędzia 4, Lublin",
+   "y": 51.2315,
+   "x": 22.5952
+  },
+  "Ludźmierz, Jana Pawła II 116": {
+   "a": "Jana Pawła II 116, Ludźmierz",
+   "y": 49.464,
+   "x": 19.9814
+  },
+  "Mszana Dolna, Starowiejska 4": {
+   "a": "Starowiejska 4, Mszana Dolna",
+   "y": 49.6762,
+   "x": 20.0745
+  },
+  "Myszków, Leśna 1": {
+   "a": "Leśna 1, Myszków",
+   "y": 50.5739,
+   "x": 19.3066
+  },
+  "Nakło nad Notecią, Pocztowa 14": {
+   "a": "Pocztowa 14, Nakło nad Notecią",
+   "y": 53.1396,
+   "x": 17.6027
+  },
+  "Niepołomice, Korczaka 5": {
+   "a": "Korczaka 5, Niepołomice",
+   "y": 50.0296,
+   "x": 20.2201
+  },
+  "Nieszawa, Mickiewicza 6": {
+   "a": "Mickiewicza 6, Nieszawa",
+   "y": 52.8357,
+   "x": 18.902
+  },
+  "Nowa Sól, Muzealna 20": {
+   "a": "Muzealna 20, Nowa Sól",
+   "y": 51.8001,
+   "x": 15.7158
+  },
+  "Nowy Targ, Plac Evry 4": {
+   "a": "Plac Evry 4, Nowy Targ",
+   "y": 49.4725,
+   "x": 20.0325
+  },
+  "Nysa, Biskupa Jarosława 11": {
+   "a": "Biskupa Jarosława 11, Nysa",
+   "y": 50.4738,
+   "x": 17.3373
+  },
+  "Olsztyn, Kromera 3": {
+   "a": "Kromera 3, Olsztyn",
+   "y": 53.7773,
+   "x": 20.4715
+  },
+  "Olsztyn, Jeziołowicza 4": {
+   "a": "Jeziołowicza 4, Olsztyn",
+   "y": 53.7438,
+   "x": 20.5122
+  },
+  "Olsztyn, Kapitańska 23": {
+   "a": "Kapitańska 23, Olsztyn",
+   "y": 53.778,
+   "x": 20.4502
+  },
+  "Olsztyn, Tuwima 9": {
+   "a": "Tuwima 9, Olsztyn",
+   "y": 53.7576,
+   "x": 20.4662
+  },
+  "Olsztyn, Metalowa 8": {
+   "a": "Metalowa 8, Olsztyn",
+   "y": 53.7611,
+   "x": 20.4943
+  },
+  "Opole Lubelskie, Fabryczna 28A": {
+   "a": "Fabryczna 28A, Opole Lubelskie",
+   "y": 51.1465,
+   "x": 21.9748
+  },
+  "Opole, Prószkowska 96": {
+   "a": "Prószkowska 96, Opole",
+   "y": 50.6515,
+   "x": 17.9047
+  },
+  "Opole, Ozimska 10": {
+   "a": "Ozimska 10, Opole",
+   "y": 50.6673,
+   "x": 17.9262
+  },
+  "Opole, Świętego Wojciecha 9": {
+   "a": "Świętego Wojciecha 9, Opole",
+   "y": 50.6687,
+   "x": 17.9241
+  },
+  "Opole, Mały Rynek 7": {
+   "a": "Mały Rynek 7, Opole",
+   "y": 50.6689,
+   "x": 17.9248
+  },
+  "Opole, Piastowska 14A": {
+   "a": "Piastowska 14A, Opole",
+   "y": 50.6672,
+   "x": 17.9184
+  },
+  "Ostrowiec Świętokrzyski, Siennieńska 54": {
+   "a": "Siennieńska 54, Ostrowiec Świętokrzyski",
+   "y": 50.944,
+   "x": 21.3902
+  },
+  "Ostrowiec Świętokrzyski, Świętokrzyska 11": {
+   "a": "Świętokrzyska 11, Ostrowiec Świętokrzyski",
+   "y": 50.9248,
+   "x": 21.3775
+  },
+  "Ostrowiec Świętokrzyski, Mickiewicza 32": {
+   "a": "Mickiewicza 32, Ostrowiec Świętokrzyski",
+   "y": 50.9396,
+   "x": 21.3767
+  },
+  "Ostróda, Jana Pawła II 9A": {
+   "a": "Jana Pawła II 9A, Ostróda",
+   "y": 53.6985,
+   "x": 19.9587
+  },
+  "Ostróda, 3 Maja 19A": {
+   "a": "3 Maja 19A, Ostróda",
+   "y": 53.7086,
+   "x": 19.9486
+  },
+  "Ostrów Wielkopolski, Rynek 1": {
+   "a": "Rynek 1, Ostrów Wielkopolski",
+   "y": 51.6494,
+   "x": 17.8167
+  },
+  "Oświęcim, Chemików 4": {
+   "a": "Chemików 4, Oświęcim",
+   "y": 50.0339,
+   "x": 19.2525
+  },
+  "Pabianice, Grota-Roweckiego 3": {
+   "a": "Grota-Roweckiego 3, Pabianice",
+   "y": 51.6571,
+   "x": 19.3576
+  },
+  "Parczew, Polna 34": {
+   "a": "Polna 34, Parczew",
+   "y": 51.6355,
+   "x": 22.8885
+  },
+  "Pisz, Plac Daszyńskiego 7": {
+   "a": "Plac Daszyńskiego 7, Pisz",
+   "y": 53.628,
+   "x": 21.8079
+  },
+  "Podzamcze, Zamkowa 28": {
+   "a": "Zamkowa 28, Podzamcze",
+   "y": 50.4537,
+   "x": 19.5525
+  },
+  "Poznań, Górecka 30": {
+   "a": "Górecka 30, Poznań",
+   "y": 52.3804,
+   "x": 16.8964
+  },
+  "Poznań, Aleje Marcinkowskiego 9": {
+   "a": "Aleje Marcinkowskiego 9, Poznań",
+   "y": 52.4082,
+   "x": 16.9295
+  },
+  "Poznań, Lubrańskiego 1": {
+   "a": "Lubrańskiego 1, Poznań",
+   "y": 52.4125,
+   "x": 16.9469
+  },
+  "Poznań, Żelazka 1": {
+   "a": "Żelazka 1, Poznań",
+   "y": 52.3921,
+   "x": 16.9288
+  },
+  "Poznań, Spychalskiego 34": {
+   "a": "Spychalskiego 34, Poznań",
+   "y": 52.3944,
+   "x": 16.9278
+  },
+  "Poznań, Stary Rynek 3": {
+   "a": "Stary Rynek 3, Poznań",
+   "y": 52.4083,
+   "x": 16.9331
+  },
+  "Prudnik, Chrobrego 5": {
+   "a": "Chrobrego 5, Prudnik",
+   "y": 50.3217,
+   "x": 17.5831
+  },
+  "Przemyśl, Rynek 9": {
+   "a": "Rynek 9, Przemyśl",
+   "y": 49.7823,
+   "x": 22.7702
+  },
+  "Przemyśl, Plac Berka Joselewicza 1": {
+   "a": "Plac Berka Joselewicza 1, Przemyśl",
+   "y": 49.7829,
+   "x": 22.772
+  },
+  "Przemyśl, Rynek 1": {
+   "a": "Rynek 1, Przemyśl",
+   "y": 49.7826,
+   "x": 22.769
+  },
+  "Przemyśl, Sanocka 12": {
+   "a": "Sanocka 12, Przemyśl",
+   "y": 49.7782,
+   "x": 22.7576
+  },
+  "Racibórz, Kozielska 19": {
+   "a": "Kozielska 19, Racibórz",
+   "y": 50.0993,
+   "x": 18.2112
+  },
+  "Radomsko, Świętej Jadwigi Królowej 22": {
+   "a": "Świętej Jadwigi Królowej 22, Radomsko",
+   "y": 51.0534,
+   "x": 19.4526
+  },
+  "Radzyń Podlaski, Sikorskiego 15A": {
+   "a": "Sikorskiego 15A, Radzyń Podlaski",
+   "y": 51.7765,
+   "x": 22.6176
+  },
+  "Reda, Morska 5": {
+   "a": "Morska 5, Reda",
+   "y": 54.5945,
+   "x": 18.3654
+  },
+  "Redzikowo, Szkolna 2": {
+   "a": "Szkolna 2, Redzikowo",
+   "y": 54.4719,
+   "x": 17.1189
+  },
+  "Ruda Śląska, Kłodnicka 95A": {
+   "a": "Kłodnicka 95A, Ruda Śląska",
+   "y": 50.2418,
+   "x": 18.8439
+  },
+  "Rybnik, Gliwicka 72": {
+   "a": "Gliwicka 72, Rybnik",
+   "y": 50.1094,
+   "x": 18.5471
+  },
+  "Rzeszów, Kozienia 3": {
+   "a": "Kozienia 3, Rzeszów",
+   "y": 50.0208,
+   "x": 22.0123
+  },
+  "Rzeszów, Torowa 2": {
+   "a": "Torowa 2, Rzeszów",
+   "y": 50.0548,
+   "x": 21.991
+  },
+  "Rzeszów, Rynek 12": {
+   "a": "Rynek 12, Rzeszów",
+   "y": 50.0372,
+   "x": 22.0054
+  },
+  "Rzeszów, Rynek 6": {
+   "a": "Rynek 6, Rzeszów",
+   "y": 50.0372,
+   "x": 22.0046
+  },
+  "Rzeszów, Jałowego 23A": {
+   "a": "Jałowego 23A, Rzeszów",
+   "y": 50.0399,
+   "x": 21.9937
+  },
+  "Sanok, Królowej Bony 4": {
+   "a": "Królowej Bony 4, Sanok",
+   "y": 49.5606,
+   "x": 22.214
+  },
+  "Sanok, Rybickiego 3": {
+   "a": "Rybickiego 3, Sanok",
+   "y": 49.5743,
+   "x": 22.208
+  },
+  "Santok, Wodna 2A": {
+   "a": "Wodna 2A, Santok",
+   "y": 52.7344,
+   "x": 15.3971
+  },
+  "Siemiatycze, Świętojańska 25A": {
+   "a": "Świętojańska 25A, Siemiatycze",
+   "y": 52.4246,
+   "x": 22.8687
+  },
+  "Skarżysko-Kamienna, Konarskiego 34": {
+   "a": "Konarskiego 34, Skarżysko-Kamienna",
+   "y": 51.119,
+   "x": 20.8594
+  },
+  "Sokółka, Mariańska 31": {
+   "a": "Mariańska 31, Sokółka",
+   "y": 53.408,
+   "x": 23.5088
+  },
+  "Solec-Zdrój, Partyzantów 18": {
+   "a": "Partyzantów 18, Solec-Zdrój",
+   "y": 50.36,
+   "x": 20.8846
+  },
+  "Sopot, Zamkowa Góra 5": {
+   "a": "Zamkowa Góra 5, Sopot",
+   "y": 54.4599,
+   "x": 18.5572
+  },
+  "Sosnowiec, Bohaterów Monte Cassino 46A": {
+   "a": "Bohaterów Monte Cassino 46A, Sosnowiec",
+   "y": 50.2915,
+   "x": 19.1775
+  },
+  "Sosnowiec, Kościelna 11": {
+   "a": "Kościelna 11, Sosnowiec",
+   "y": 50.2722,
+   "x": 19.1293
+  },
+  "Stalowa Wola, Sandomierska 1": {
+   "a": "Sandomierska 1, Stalowa Wola",
+   "y": 50.5938,
+   "x": 22.0418
+  },
+  "Stargard, Park Piastowski 1": {
+   "a": "Park Piastowski 1, Stargard",
+   "y": 53.3352,
+   "x": 15.0421
+  },
+  "Stargard, Rynek Staromiejski 2": {
+   "a": "Rynek Staromiejski 2, Stargard",
+   "y": 53.3369,
+   "x": 15.0461
+  },
+  "Strzelce Opolskie, Opolska 46": {
+   "a": "Opolska 46, Strzelce Opolskie",
+   "y": 50.5182,
+   "x": 18.2883
+  },
+  "Suwałki, Papieża Jana Pawła II 7": {
+   "a": "Papieża Jana Pawła II 7, Suwałki",
+   "y": 54.1128,
+   "x": 22.9371
+  },
+  "Suwałki, Dwernickiego 15": {
+   "a": "Dwernickiego 15, Suwałki",
+   "y": 54.1072,
+   "x": 22.9336
+  },
+  "Suwałki, Szpitalna 66": {
+   "a": "Szpitalna 66, Suwałki",
+   "y": 54.1234,
+   "x": 22.9223
+  },
+  "Swarzędz, Kosynierów 1": {
+   "a": "Kosynierów 1, Swarzędz",
+   "y": 52.4124,
+   "x": 17.0696
+  },
+  "Szczecin, Maciejowicka 61": {
+   "a": "Maciejowicka 61, Szczecin",
+   "y": 53.3758,
+   "x": 14.6688
+  },
+  "Szczecin, Księcia Mściwoja II 8": {
+   "a": "Księcia Mściwoja II 8, Szczecin",
+   "y": 53.4245,
+   "x": 14.5602
+  },
+  "Szczecin, Plac Solidarności 1": {
+   "a": "Plac Solidarności 1, Szczecin",
+   "y": 53.4286,
+   "x": 14.5585
+  },
+  "Szczecin, Staromłyńska 27": {
+   "a": "Staromłyńska 27, Szczecin",
+   "y": 53.4279,
+   "x": 14.5549
+  },
+  "Szczecin, Wały Chrobrego 3": {
+   "a": "Wały Chrobrego 3, Szczecin",
+   "y": 53.43,
+   "x": 14.565
+  },
+  "Szczecin, Aleja Wojska Polskiego 2": {
+   "a": "Aleja Wojska Polskiego 2, Szczecin",
+   "y": 53.4264,
+   "x": 14.5456
+  },
+  "Sztum, Galla Anonima 16": {
+   "a": "Galla Anonima 16, Sztum",
+   "y": 53.915,
+   "x": 19.0406
+  },
+  "Słubice, Sportowa 1": {
+   "a": "Sportowa 1, Słubice",
+   "y": 52.3454,
+   "x": 14.5915
+  },
+  "Słupsk, Dominikańska 5": {
+   "a": "Dominikańska 5, Słupsk",
+   "y": 54.4641,
+   "x": 17.0344
+  },
+  "Słupsk, Szarych Szeregów 12": {
+   "a": "Szarych Szeregów 12, Słupsk",
+   "y": 54.4656,
+   "x": 17.0359
+  },
+  "Tarnowskie Góry, Szczęść Boże 81": {
+   "a": "Szczęść Boże 81, Tarnowskie Góry",
+   "y": 50.4253,
+   "x": 18.8495
+  },
+  "Tarnowskie Góry, Częstochowska 1C": {
+   "a": "Częstochowska 1C, Tarnowskie Góry",
+   "y": 50.4467,
+   "x": 18.8642
+  },
+  "Tarnowskie Góry, Rynek 1": {
+   "a": "Rynek 1, Tarnowskie Góry",
+   "y": 50.4443,
+   "x": 18.8549
+  },
+  "Tarnów, Krakowska 10": {
+   "a": "Krakowska 10, Tarnów",
+   "y": 50.0109,
+   "x": 20.9833
+  },
+  "Tarnów, Traugutta 5A": {
+   "a": "Traugutta 5A, Tarnów",
+   "y": 50.0102,
+   "x": 20.9326
+  },
+  "Tarnów, Wojska Polskiego 14": {
+   "a": "Wojska Polskiego 14, Tarnów",
+   "y": 50.022,
+   "x": 21.0014
+  },
+  "Tokarnia, Krakowska 109": {
+   "a": "Krakowska 109, Tokarnia",
+   "y": 50.7625,
+   "x": 20.4375
+  },
+  "Tomaszów Mazowiecki, Strzelecka 24/26": {
+   "a": "Strzelecka 24/26, Tomaszów Mazowiecki",
+   "y": 51.5197,
+   "x": 20.0277
+  },
+  "Toruń, Rynek Staromiejski 6": {
+   "a": "Rynek Staromiejski 6, Toruń",
+   "y": 53.01,
+   "x": 18.6044
+  },
+  "Toruń, Polna 121": {
+   "a": "Polna 121, Toruń",
+   "y": 53.0391,
+   "x": 18.6462
+  },
+  "Toruń, Bażyńskich 9/17": {
+   "a": "Bażyńskich 9/17, Toruń",
+   "y": 53.0223,
+   "x": 18.6163
+  },
+  "Toruń, Kopernika 15/17": {
+   "a": "Kopernika 15/17, Toruń",
+   "y": 53.0093,
+   "x": 18.6039
+  },
+  "Toruń, Rynek Staromiejski 1": {
+   "a": "Rynek Staromiejski 1, Toruń",
+   "y": 53.0103,
+   "x": 18.6045
+  },
+  "Turek, Sportowa 9A": {
+   "a": "Sportowa 9A, Turek",
+   "y": 52.0181,
+   "x": 18.4901
+  },
+  "Uniejów, Zamkowa 3/5": {
+   "a": "Zamkowa 3/5, Uniejów",
+   "y": 51.9713,
+   "x": 18.7897
+  },
+  "Wałbrzych, Ratuszowa 6B": {
+   "a": "Ratuszowa 6B, Wałbrzych",
+   "y": 50.7847,
+   "x": 16.251
+  },
+  "Wałbrzych, Piotra Wysockiego 29": {
+   "a": "Piotra Wysockiego 29, Wałbrzych",
+   "y": 50.7726,
+   "x": 16.2624
+  },
+  "Wrocław, Borowska 99": {
+   "a": "Borowska 99, Wrocław",
+   "y": 51.0907,
+   "x": 17.033
+  },
+  "Wrocław, Powstańców Śląskich 95": {
+   "a": "Powstańców Śląskich 95, Wrocław",
+   "y": 51.0946,
+   "x": 17.0207
+  },
+  "Wrocław, Purkyniego 11": {
+   "a": "Purkyniego 11, Wrocław",
+   "y": 51.1103,
+   "x": 17.0451
+  },
+  "Włocławek, Szpichlerna 19": {
+   "a": "Szpichlerna 19, Włocławek",
+   "y": 52.6602,
+   "x": 19.0729
+  },
+  "Włocławek, Słowackiego 1A": {
+   "a": "Słowackiego 1A, Włocławek",
+   "y": 52.6572,
+   "x": 19.0648
+  },
+  "Włodawa, Szkolna 4": {
+   "a": "Szkolna 4, Włodawa",
+   "y": 51.5477,
+   "x": 23.5579
+  },
+  "Zakopane, Krupówki 10": {
+   "a": "Krupówki 10, Zakopane",
+   "y": 49.2951,
+   "x": 19.9501
+  },
+  "Zamość, Królowej Jadwigi 8": {
+   "a": "Królowej Jadwigi 8, Zamość",
+   "y": 50.721,
+   "x": 23.2455
+  },
+  "Zamość, Zamkowa 2": {
+   "a": "Zamkowa 2, Zamość",
+   "y": 50.7167,
+   "x": 23.2482
+  },
+  "Zielona Góra, Zacisze 16": {
+   "a": "Zacisze 16, Zielona Góra",
+   "y": 51.941,
+   "x": 15.4788
+  },
+  "Zielona Góra, Sulechowska 41": {
+   "a": "Sulechowska 41, Zielona Góra",
+   "y": 51.9564,
+   "x": 15.5246
+  },
+  "Zielona Góra, Ochla-Muzealna 5": {
+   "a": "Ochla-Muzealna 5, Zielona Góra",
+   "y": 51.8919,
+   "x": 15.4706
+  },
+  "Złoty Stok, Złota 7": {
+   "a": "Złota 7, Złoty Stok",
+   "y": 50.44,
+   "x": 16.8748
+  },
+  "Łomża, Studencka 6": {
+   "a": "Studencka 6, Łomża",
+   "y": 53.1738,
+   "x": 22.0383
+  },
+  "Łomża, Kardynała Stefana Wyszyńskiego 15": {
+   "a": "Kardynała Stefana Wyszyńskiego 15, Łomża",
+   "y": 53.1669,
+   "x": 22.0708
+  },
+  "Łomża, Dworna 22C": {
+   "a": "Dworna 22C, Łomża",
+   "y": 53.1776,
+   "x": 22.0813
+  },
+  "Łowicz, Jana Pawła II 3": {
+   "a": "Jana Pawła II 3, Łowicz",
+   "y": 52.0995,
+   "x": 19.9312
+  },
+  "Łuków, Piłsudskiego 19": {
+   "a": "Piłsudskiego 19, Łuków",
+   "y": 51.9303,
+   "x": 22.3783
+  },
+  "Łódź, Aleja Piłsudskiego 61": {
+   "a": "Aleja Piłsudskiego 61, Łódź",
+   "y": 51.7605,
+   "x": 19.4799
+  },
+  "Łódź, 6 Sierpnia 69": {
+   "a": "6 Sierpnia 69, Łódź",
+   "y": 51.7666,
+   "x": 19.4345
+  },
+  "Łódź, Piotrkowska 282": {
+   "a": "Piotrkowska 282, Łódź",
+   "y": 51.7455,
+   "x": 19.4619
+  },
+  "Łódź, Starorudzka 12E": {
+   "a": "Starorudzka 12E, Łódź",
+   "y": 51.7142,
+   "x": 19.4398
+  },
+  "Łódź, Wiernej Rzeki 2": {
+   "a": "Wiernej Rzeki 2, Łódź",
+   "y": 51.7934,
+   "x": 19.3795
+  },
+  "Łódź, Stefanowskiego 28": {
+   "a": "Stefanowskiego 28, Łódź",
+   "y": 51.7505,
+   "x": 19.4537
+  },
+  "Łódź, Przędzalniana 72": {
+   "a": "Przędzalniana 72, Łódź",
+   "y": 51.7542,
+   "x": 19.4845
+  },
+  "Łódź, Aleja Politechniki 10": {
+   "a": "Aleja Politechniki 10, Łódź",
+   "y": 51.7458,
+   "x": 19.4515
+  },
+  "Świdnica, Rynek 37": {
+   "a": "Rynek 37, Świdnica",
+   "y": 50.8429,
+   "x": 16.4866
+  },
+  "Świebodzin, Sulechowska 6": {
+   "a": "Sulechowska 6, Świebodzin",
+   "y": 52.2365,
+   "x": 15.5405
+  },
+  "Świnoujście, Grodzka 5": {
+   "a": "Grodzka 5, Świnoujście",
+   "y": 53.9039,
+   "x": 14.2346
+  },
+  "Żnin, Plac Wolności 1": {
+   "a": "Plac Wolności 1, Żnin",
+   "y": 52.8464,
+   "x": 17.723
+  },
+  "Żory, Muzealna 1/2": {
+   "a": "Muzealna 1/2, Żory",
+   "y": 50.0463,
+   "x": 18.6909
+  },
+  "Żory, Katowicka 24": {
+   "a": "Katowicka 24, Żory",
+   "y": 50.0502,
+   "x": 18.7133
+  },
+  "Grajewo, Strażacka 2": {
+   "a": "Strażacka 2, Grajewo",
+   "y": 53.6514,
+   "x": 22.4521
+  },
+  "Legnica, Piastowska 22": {
+   "a": "Piastowska 22, Legnica",
+   "y": 51.2098,
+   "x": 16.1565
+  },
+  "Legnica, Drohobycka 1": {
+   "a": "Drohobycka 1, Legnica",
+   "y": 51.2114,
+   "x": 16.1384
+  },
+  "Legnica, Pomorska 56": {
+   "a": "Pomorska 56, Legnica",
+   "y": 51.2013,
+   "x": 16.2101
+  },
+  "Legnica, Gojawiczyńskiej 4": {
+   "a": "Gojawiczyńskiej 4, Legnica",
+   "y": 51.2031,
+   "x": 16.2162
+  },
+  "Legnica, Mickiewicza 26": {
+   "a": "Mickiewicza 26, Legnica",
+   "y": 51.2023,
+   "x": 16.165
+  },
+  "Legnica, Łukasińskiego 30": {
+   "a": "Łukasińskiego 30, Legnica",
+   "y": 51.2042,
+   "x": 16.1651
+  },
+  "Kraków, Pijarska 8": {
+   "a": "Pijarska 8, Kraków",
+   "y": 50.065,
+   "x": 19.9394
+  },
+  "Gdańsk, Ołowianka 9-13": {
+   "a": "Ołowianka 9-13, Gdańsk",
+   "y": 54.3524,
+   "x": 18.6606
+  },
+  "Malbork, Starościńska 1": {
+   "a": "Starościńska 1, Malbork",
+   "y": 54.0408,
+   "x": 19.0298
+  },
+  "Starachowice, Wielkopiecowa 1": {
+   "a": "Wielkopiecowa 1, Starachowice",
+   "y": 51.0485,
+   "x": 21.0644
+  },
+  "Olsztyn, Targ Rybny 1": {
+   "a": "Targ Rybny 1, Olsztyn",
+   "y": 53.7776,
+   "x": 20.4767
+  },
+  "Konin, Muzealna 6": {
+   "a": "Muzealna 6, Konin",
+   "y": 52.2892,
+   "x": 18.2573
   }
  },
  "reguly": [
@@ -836,5 +3321,3049 @@
     "Żyrardów, Rotmistrza Witolda Pileckiego 25/27"
    ]
   }
- ]
+ ],
+ "grupy": {
+  "Wrocław|muzeumpanatadeusza.ossolineum.pl": [
+   [
+    "",
+    "Wrocław, Rynek 6"
+   ]
+  ],
+  "Wrocław|pawilonczterechkopul.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Wrocław|ma.wroc.pl": [
+   [
+    "",
+    "Wrocław, Bernardyńska 7"
+   ]
+  ],
+  "Wrocław|lasertagnyska.pl": [
+   [
+    "",
+    "Wrocław, Nyska 61A"
+   ]
+  ],
+  "Wałbrzych|crazycarts.pl": [
+   [
+    "",
+    "Wałbrzych, 1 Maja 64"
+   ]
+  ],
+  "Wrocław|muzeum.miejskie.wroclaw.pl": [
+   [
+    "Ratusz",
+    "Wrocław, Sukiennice 14/15"
+   ]
+  ],
+  "Kłodzko|muzeum.klodzko.pl": [
+   [
+    "",
+    "Kłodzko, Ignacego Łukasiewicza 4"
+   ]
+  ],
+  "Głogów|muzeum.glogow.pl": [
+   [
+    "",
+    "Głogów, Brama Brzostowska 1"
+   ]
+  ],
+  "Świdnica|osir.swidnica.pl": [
+   [
+    "",
+    "Świdnica, Śląska 33"
+   ]
+  ],
+  "Jelenia Góra|muzeumkarkonoskie.pl": [
+   [
+    "",
+    "Jelenia Góra, Jana Matejki 28"
+   ]
+  ],
+  "Kłodzko|podziemia.klodzko.pl": [
+   [
+    "",
+    "Kłodzko, Grunwaldzka 29"
+   ]
+  ],
+  "Toruń|mkbowling.pl": [
+   [
+    "",
+    "Toruń, Broniewskiego 90"
+   ]
+  ],
+  "Rypin|muzeum.rypin.eu": [
+   [
+    "",
+    "Rypin, Warszawska 20"
+   ]
+  ],
+  "Grudziądz|muzeum.grudziadz.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Bydgoszcz|muzeum.bydgoszcz.pl": [
+   [
+    "",
+    "Bydgoszcz, Gdańska 4"
+   ]
+  ],
+  "Włocławek|osirwloclawek.pl": [
+   [
+    "",
+    "Włocławek, Wysoka 12"
+   ]
+  ],
+  "Łódź|grakula.pl": [
+   [
+    "",
+    "Łódź, Drewnowska 58a"
+   ]
+  ],
+  "Łódź|lcw.lodz.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Łódź|crazycarts.pl": [
+   [
+    "",
+    "Łódź, Aleja Politechniki 1"
+   ]
+  ],
+  "Radomsko|muzeum.radomsko.pl": [
+   [
+    "",
+    "Radomsko, Narutowicza 1"
+   ]
+  ],
+  "Zgierz|muzeum.zgierz.pl": [
+   [
+    "",
+    "Zgierz, Dąbrowskiego 21"
+   ]
+  ],
+  "Oporów|zamekoporow.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Tomaszów Mazowiecki|muzeumtomaszow.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Zduńska Wola|muzeumzdunskawola.pl": [
+   [
+    "",
+    "Zduńska Wola, Złotnickiego 7"
+   ]
+  ],
+  "Łódź|portlodz.pl": [
+   [
+    "",
+    "Łódź, Pabianicka 245"
+   ]
+  ],
+  "Łowicz|muzeumlowicz.pl": [
+   [
+    "",
+    "Łowicz, Stary Rynek 5/7"
+   ]
+  ],
+  "Łódź|muzeumtradycji.pl": [
+   [
+    "",
+    "Łódź, Gdańska 13"
+   ]
+  ],
+  "Piotrków Trybunalski|piotrkow.pl": [
+   [
+    "",
+    "Piotrków Trybunalski, Żwirki 8a"
+   ]
+  ],
+  "Skierniewice|nawa-skierniewice.pl": [
+   [
+    "",
+    "Skierniewice, B. Prusa 6a"
+   ]
+  ],
+  "Pabianice|muzeum.pabianice.pl": [
+   [
+    "",
+    "Pabianice, Stary Rynek 1/2"
+   ]
+  ],
+  "Lublin|crazycarts.pl": [
+   [
+    "",
+    "Lublin, Aleja Unii Lubelskiej 2"
+   ]
+  ],
+  "Lublin|csklublin.pl": [
+   [
+    "",
+    "Lublin, Plac Teatralny 1"
+   ]
+  ],
+  "Biała Podlaska|muzeumbiala.pl": [
+   [
+    "",
+    "Biała Podlaska, Warszawska 12"
+   ]
+  ],
+  "Kazimierz Dolny|mnkd.pl": [
+   [
+    "",
+    "Kazimierz Dolny, Rynek 19"
+   ]
+  ],
+  "Lublin|skansen.lublin.pl": [
+   [
+    "",
+    "Lublin, Aleja Warszawska 96"
+   ]
+  ],
+  "Zielona Góra|mzl.zgora.pl": [
+   [
+    "",
+    "Zielona Góra, Aleja Niepodległości 15"
+   ]
+  ],
+  "Żagań|arena.zagan.pl": [
+   [
+    "",
+    "Żagań, Kochanowskiego 6"
+   ]
+  ],
+  "Kraków|parkwodny.pl": [
+   [
+    "",
+    "Kraków, Dobrego Pasterza 126"
+   ]
+  ],
+  "Zakopane|mnk.pl": [
+   [
+    "",
+    "Zakopane, Kasprusie 19"
+   ]
+  ],
+  "Bochnia|muzeumbochnia.pl": [
+   [
+    "",
+    "Bochnia, Rynek 20"
+   ]
+  ],
+  "Bochnia|basenbochnia.pl": [
+   [
+    "",
+    "Bochnia, Św. Leonarda 34"
+   ]
+  ],
+  "Olesno|oleskalaguna.pl": [
+   [
+    "",
+    "Olesno, Wachowska 10A"
+   ]
+  ],
+  "Góra Świętej Anny|muzeum.opole.pl": [
+   [
+    "",
+    "Góra Świętej Anny, Leśnicka 30"
+   ]
+  ],
+  "Nysa|arn.nysa.pl": [
+   [
+    "",
+    "Nysa, Marcinkowskiego 2-4"
+   ]
+  ],
+  "Krapkowice|delfin.krapkowice.pl": [
+   [
+    "",
+    "Krapkowice, Wrzosów 2"
+   ]
+  ],
+  "Brzeg|zamek.brzeg.pl": [
+   [
+    "",
+    "Brzeg, Plac Zamkowy 1"
+   ]
+  ],
+  "Krosno|muzeum.krosno.pl": [
+   [
+    "",
+    "Krosno, Józefa Piłsudskiego 16"
+   ]
+  ],
+  "Rzeszów|muzeumdobranocek.pl": [
+   [
+    "",
+    "Rzeszów, Mickiewicza 13"
+   ]
+  ],
+  "Jasło|muzeumjaslo.pl": [
+   [
+    "",
+    "Jasło, Kadyiego 11"
+   ]
+  ],
+  "Rzeszów|muzeum.rzeszow.pl": [
+   [
+    "",
+    "Rzeszów, 3 Maja 19"
+   ]
+  ],
+  "Stalowa Wola|sir.stalowa-wola.pl": [
+   [
+    "lodow",
+    "Stalowa Wola, Hutnicza 10A"
+   ],
+   [
+    ".",
+    "Stalowa Wola, Hutnicza 15"
+   ]
+  ],
+  "Ciechanowiec|muzeumrolnictwa.pl": [
+   [
+    "",
+    "Ciechanowiec, Pałacowa 5"
+   ]
+  ],
+  "Suwałki|muzeum.suwalki.pl": [
+   [
+    "",
+    "Suwałki, T. Kościuszki 81"
+   ]
+  ],
+  "Zambrów|basendelfin.com.pl": [
+   [
+    "",
+    "Zambrów, Wyszyńskiego 6B"
+   ]
+  ],
+  "Supraśl|muzeumpodlaskie.pl": [
+   [
+    "",
+    "Supraśl, Klasztorna 1"
+   ]
+  ],
+  "Tykocin|muzeumpodlaskie.pl": [
+   [
+    "",
+    "Tykocin, Kozia 2"
+   ]
+  ],
+  "Gdańsk|mkbowling.pl": [
+   [
+    "",
+    "Gdańsk, Aleja Grunwaldzka 82"
+   ]
+  ],
+  "Gdańsk|ecs.gda.pl": [
+   [
+    "",
+    "Gdańsk, Plac Solidarności 1"
+   ]
+  ],
+  "Gdańsk|zoo.gdansk.pl": [
+   [
+    "",
+    "Gdańsk, Karwieńska 3"
+   ]
+  ],
+  "Lębork|muzeum.lebork.pl": [
+   [
+    "",
+    "Lębork, Młynarska 14-15"
+   ]
+  ],
+  "Sopot|muzeumsopotu.pl": [
+   [
+    "",
+    "Sopot, Księcia Józefa Poniatowskiego 8"
+   ]
+  ],
+  "Gdańsk|100czniaslizgawka.treevent.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Gdańsk|bilety.hevelianum.pl": [
+   [
+    "",
+    "Gdańsk, Gradowa 6"
+   ]
+  ],
+  "Sopot|pgs.pl": [
+   [
+    "",
+    "Sopot, Plac Zdrojowy 2"
+   ]
+  ],
+  "Starogard Gdański|muzeumstarogard.pl": [
+   [
+    "",
+    "Starogard Gdański, Boczna 2"
+   ]
+  ],
+  "Ruda Śląska|pinkbowling.pl": [
+   [
+    "",
+    "Ruda Śląska, 1 Maja 310"
+   ]
+  ],
+  "Katowice|mkbowling.pl": [
+   [
+    "",
+    "Katowice, Tadeusza Kościuszki 229"
+   ]
+  ],
+  "Lubliniec|lubisfera.pl": [
+   [
+    "",
+    "Lubliniec, Marii Skłodowskiej-Curie 18"
+   ]
+  ],
+  "Bytom|crazycarts.pl": [
+   [
+    "",
+    "Bytom, Strzelców Bytomskich 96"
+   ]
+  ],
+  "Żory|crazycarts.pl": [
+   [
+    "",
+    "Żory, Francuska 11"
+   ]
+  ],
+  "Bytom|muzeum.bytom.pl": [
+   [
+    "",
+    "Bytom, Plac Jana III Sobieskiego 2"
+   ]
+  ],
+  "Bielsko-Biała|muzeum.bielsko.pl": [
+   [
+    "Zamek",
+    "Bielsko-Biała, Wzgórze 16"
+   ]
+  ],
+  "Mysłowice|nowastrona.muzeummyslowic.pl": [
+   [
+    "",
+    "Mysłowice, Stadionowa 7a"
+   ]
+  ],
+  "Chorzów|planetarium.edu.pl": [
+   [
+    "",
+    "Chorzów, Aleja Planetarium 4"
+   ]
+  ],
+  "Dąbrowa Górnicza|muzeum-dabrowa.pl": [
+   [
+    "",
+    "Dąbrowa Górnicza, Legionów Polskich 69"
+   ]
+  ],
+  "Katowice|brynow.wodociagi.katowice.pl": [
+   [
+    "",
+    "Katowice, Kościuszki 104"
+   ]
+  ],
+  "Katowice|burowiec.wodociagi.katowice.pl": [
+   [
+    "",
+    "Katowice, Konna 2"
+   ]
+  ],
+  "Kielce|mkbowling.pl": [
+   [
+    "",
+    "Kielce, Świętokrzyska 20"
+   ]
+  ],
+  "Kielce|stadion.kielce.pl": [
+   [
+    "",
+    "Kielce, Aleja Na Stadion 365"
+   ]
+  ],
+  "Kielce|telegrafkielce.pl": [
+   [
+    "",
+    "Kielce, Narciarska 6"
+   ]
+  ],
+  "Wiślica|mnki.pl": [
+   [
+    "",
+    "Wiślica, Plac Solny 35"
+   ]
+  ],
+  "Staszów|pcs-staszow.pl": [
+   [
+    "",
+    "Staszów, Oględowska 6"
+   ]
+  ],
+  "Szczytno|szczytno.muzeum.olsztyn.pl": [
+   [
+    "",
+    "Szczytno, Sienkiewicza 1"
+   ]
+  ],
+  "Elbląg|galeria-el.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Frombork|muzeumkopernika.pl": [
+   [
+    "",
+    "Frombork, Katedralna 8"
+   ]
+  ],
+  "Ełk|mosir.elk.pl": [
+   [
+    "",
+    "Ełk, Piłsudskiego 29"
+   ]
+  ],
+  "Działdowo|muzeum.dzialdowo.pl": [
+   [
+    "",
+    "Działdowo, Zamkowa 12"
+   ]
+  ],
+  "Mrągowo|mragowo.muzeum.olsztyn.pl": [
+   [
+    "",
+    "Mrągowo, Ratuszowa 5"
+   ]
+  ],
+  "Elbląg|bibliotekaelblaska.pl": [
+   [
+    "",
+    "Elbląg, Świętego Ducha 3-7"
+   ]
+  ],
+  "Poznań|mkbowling.pl": [
+   [
+    "",
+    "Poznań, Święty Marcin 24"
+   ]
+  ],
+  "Piła|mkbowling.pl": [
+   [
+    "",
+    "Piła, Aleja Piastów 15"
+   ]
+  ],
+  "Poznań|blokline.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Kalisz|crazycarts.pl": [
+   [
+    "",
+    "Kalisz, 3 Maja 1"
+   ]
+  ],
+  "Piła|crazycarts.pl": [
+   [
+    "",
+    "Piła, Aleja Powstańców Wielkopolskich 99"
+   ]
+  ],
+  "Gniezno|muzeumgniezno.pl": [
+   [
+    "",
+    "Gniezno, Kostrzewskiego 1"
+   ]
+  ],
+  "Piła|muzeumstaszica.pl": [
+   [
+    "",
+    "Piła, Browarna 18"
+   ]
+  ],
+  "Poznań|termymaltanskie.com.pl": [
+   [
+    "",
+    "Poznań, Termalna 1"
+   ]
+  ],
+  "Poznań|nowa.muzarp.poznan.pl": [
+   [
+    "",
+    "Poznań, Wodna 27"
+   ]
+  ],
+  "Września|plywalnia.wrzesnia.pl": [
+   [
+    "",
+    "Września, Koszarowa 8"
+   ]
+  ],
+  "Szczecin|mkbowling.pl": [
+   [
+    "Hit2Fit",
+    "Szczecin, Milczańska 31F"
+   ],
+   [
+    "",
+    "Szczecin, Aleja Wyzwolenia 18-20"
+   ]
+  ],
+  "Koszalin|mkbowling.pl": [
+   [
+    "",
+    "Koszalin, Okrzei 3"
+   ]
+  ],
+  "Świnoujście|mdk.swinoujscie.pl": [
+   [
+    "",
+    "Świnoujście, Wojska Polskiego 1/1"
+   ]
+  ],
+  "Szczecin|zamek.szczecin.pl": [
+   [
+    "",
+    "Szczecin, Korsarzy 34"
+   ]
+  ],
+  "Szczecin|eneaarena.pl": [
+   [
+    "",
+    "Szczecin, Tadeusza Wendy 8"
+   ]
+  ],
+  "Szczecinek|muzeum.szczecinek.pl": [
+   [
+    "",
+    "Szczecinek, Szkolna 1"
+   ]
+  ],
+  "Szczecin|centrumnauki.eu": [
+   [
+    "",
+    "Szczecin, Nad Duńczycą 1"
+   ]
+  ],
+  "Wrocław|spartan.wroc.pl": [
+   [
+    "",
+    "Wrocław, Wejherowska 34"
+   ]
+  ],
+  "Wrocław|nfm.wroclaw.pl": [
+   [
+    "",
+    "Wrocław, Plac Wolności 1"
+   ]
+  ],
+  "Wrocław|kinonh.pl": [
+   [
+    "",
+    "Wrocław, Kazimierza Wielkiego 19A"
+   ]
+  ],
+  "Wrocław|eiger.pl": [
+   [
+    "",
+    "Wrocław, Fabryczna 10"
+   ]
+  ],
+  "Wrocław|jump4u.pl": [
+   [
+    "",
+    "Wrocław, Słubicka 18"
+   ]
+  ],
+  "Wrocław|dcf.wroclaw.pl": [
+   [
+    "",
+    "Wrocław, Piłsudskiego 64a"
+   ]
+  ],
+  "Wrocław|kwateraglowna.pl": [
+   [
+    "",
+    "Wrocław, Sienkiewicza 8a"
+   ]
+  ],
+  "Wrocław|wroclaw.gojump.pl": [
+   [
+    "",
+    "Wrocław, Długosza 59-75"
+   ]
+  ],
+  "Oleśnica|atol.olesnica.pl": [
+   [
+    "",
+    "Oleśnica, Brzozowa 7"
+   ]
+  ],
+  "Legnica|lck.art.pl": [
+   [
+    "",
+    "Legnica, Rynek 36"
+   ]
+  ],
+  "Wałbrzych|muzeum.walbrzych.pl": [
+   [
+    "",
+    "Wałbrzych, 1 Maja 9"
+   ]
+  ],
+  "Toruń|ksiaznica.torun.pl": [
+   [
+    "",
+    "Toruń, Słowackiego 8"
+   ]
+  ],
+  "Grudziądz|moriw.pl": [
+   [
+    "",
+    "Grudziądz, Za Basenem 2"
+   ]
+  ],
+  "Świecie|ckswiecie.eu": [
+   [
+    "",
+    "Świecie, Wojska Polskiego 139"
+   ]
+  ],
+  "Łódź|muzeumkinematografii.pl": [
+   [
+    "",
+    "Łódź, Plac Zwycięstwa 1"
+   ]
+  ],
+  "Łódź|voltboulderownia.pl": [
+   [
+    "",
+    "Łódź, Siedlecka 3a"
+   ]
+  ],
+  "Łęczyca|muzeumleczyca.pl": [
+   [
+    "",
+    "Łęczyca, Zamkowa 1"
+   ]
+  ],
+  "Łódź|charlie.pl": [
+   [
+    "",
+    "Łódź, Piotrkowska 203/205"
+   ]
+  ],
+  "Lublin|warsztatykultury.pl": [
+   [
+    "",
+    "Lublin, Grodzka 5a"
+   ]
+  ],
+  "Lublin|mbp.lublin.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Lublin|kinobajka.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Zamość|stylowy.net": [
+   [
+    "",
+    "Zamość, Odrodzenia 9"
+   ]
+  ],
+  "Włodawa|muzeumwlodawa.eu": [
+   [
+    "",
+    "Włodawa, Czerwonego Krzyża 7"
+   ]
+  ],
+  "Chełm|mzch.pl": [
+   [
+    "",
+    "Chełm, Lubelska 55"
+   ]
+  ],
+  "Zielona Góra|biblioteka.zgora.pl": [
+   [
+    "",
+    "Zielona Góra, Aleja Wojska Polskiego 9"
+   ]
+  ],
+  "Słubice|smok.slubice.pl": [
+   [
+    "",
+    "Słubice, 1 Maja 1"
+   ]
+  ],
+  "Świebodzin|muzeumswiebodzin.pl": [
+   [
+    "",
+    "Świebodzin, Plac Jana Pawła II 1"
+   ]
+  ],
+  "Gorzów Wielkopolski|slowianka.pl": [
+   [
+    "",
+    "Gorzów Wielkopolski, Słowiańska 14"
+   ]
+  ],
+  "Kraków|halacentralna.pl": [
+   [
+    "",
+    "Kraków, Centralna 41a"
+   ]
+  ],
+  "Kraków|mocak.pl": [
+   [
+    "",
+    "Kraków, Lipowa 4"
+   ]
+  ],
+  "Kraków|kinopodbaranami.pl": [
+   [
+    "",
+    "Kraków, Rynek Główny 27"
+   ]
+  ],
+  "Kraków|basen.agh.edu.pl": [
+   [
+    "",
+    "Kraków, Jana Buszka 4"
+   ]
+  ],
+  "Kraków|krakow.mateczny.gojump.pl": [
+   [
+    "",
+    "Kraków, Rzemieślnicza 20G"
+   ]
+  ],
+  "Kraków|krakow.gojump.pl": [
+   [
+    "",
+    "Kraków, Sikorki 23"
+   ]
+  ],
+  "Nowy Sącz|kino-sokol.pl": [
+   [
+    "",
+    "Nowy Sącz, Długosza 3"
+   ]
+  ],
+  "Opole|dzungla.com.pl": [
+   [
+    "",
+    "Opole, Poświatowskiej 3-5"
+   ]
+  ],
+  "Kędzierzyn-Koźle|dzungla.com.pl": [
+   [
+    "",
+    "Kędzierzyn-Koźle, Harcerska 19"
+   ]
+  ],
+  "Rzeszów|kinozorza.pl": [
+   [
+    "",
+    "Rzeszów, 3 Maja 28"
+   ]
+  ],
+  "Przemyśl|ck.przemysl.pl": [
+   [
+    "",
+    "Przemyśl, Konarskiego 9"
+   ]
+  ],
+  "Augustów|kregielniagaraz.pl": [
+   [
+    "",
+    "Augustów, Sucharskiego 2A"
+   ]
+  ],
+  "Białystok|smoczaarena.pl": [
+   [
+    "",
+    "Białystok, Jaśminowa 73"
+   ]
+  ],
+  "Wasilków|pmkl.pl": [
+   [
+    "",
+    "Wasilków, Leśna 7"
+   ]
+  ],
+  "Białystok|mwb.com.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Turośń Kościelna|muzeumpodlaskie.pl": [
+   [
+    "",
+    "Turośń Kościelna, Lipowa 4"
+   ]
+  ],
+  "Bielsk Podlaski|muzeumpodlaskie.pl": [
+   [
+    "",
+    "Bielsk Podlaski, Mickiewicza 45"
+   ]
+  ],
+  "Białystok|sybir.bialystok.pl": [
+   [
+    "",
+    "Białystok, Węglowa 1"
+   ]
+  ],
+  "Białystok|epi-centrum.bialystok.pl": [
+   [
+    "",
+    "Białystok, Słoneczna 1"
+   ]
+  ],
+  "Białystok|centrumzamenhofa.pl": [
+   [
+    "",
+    "Białystok, Warszawska 19"
+   ]
+  ],
+  "Gdynia|experyment.gdynia.pl": [
+   [
+    "",
+    "Gdynia, Aleja Zwycięstwa 96/98"
+   ]
+  ],
+  "Gdańsk|problembouldering.pl": [
+   [
+    "",
+    "Gdańsk, Aleja Rzeczypospolitej 8"
+   ]
+  ],
+  "Gdynia|polska1.pl": [
+   [
+    "",
+    "Gdynia, Polska 1"
+   ]
+  ],
+  "Katowice|rialto.katowice.pl": [
+   [
+    "",
+    "Katowice, Św. Jana 24"
+   ]
+  ],
+  "Tychy|wodnypark.tychy.pl": [
+   [
+    "",
+    "Tychy, Sikorskiego 20"
+   ]
+  ],
+  "Bielsko-Biała|bielsko.gojump.pl": [
+   [
+    "",
+    "Bielsko-Biała, Legionów 26/28"
+   ]
+  ],
+  "Katowice|muzeumslaskie.pl": [
+   [
+    "",
+    "Katowice, T. Dobrowolskiego 1"
+   ]
+  ],
+  "Pińczów|muzeumpinczow.pl": [
+   [
+    "",
+    "Pińczów, Piłsudskiego 2a"
+   ]
+  ],
+  "Olsztyn|maxfun.pl": [
+   [
+    "",
+    "Olsztyn, Juliana Tuwima 25"
+   ]
+  ],
+  "Węgorzewo|muzeum-wegorzewo.pl": [
+   [
+    "",
+    "Węgorzewo, Portowa 1"
+   ]
+  ],
+  "Ostróda|muzeumwostrodzie.pl": [
+   [
+    "",
+    "Ostróda, Mickiewicza 22"
+   ]
+  ],
+  "Lidzbark Warmiński|muzeum.olsztyn.pl": [
+   [
+    "",
+    "Lidzbark Warmiński, Plac Zamkowy 1"
+   ]
+  ],
+  "Morąg|morag.muzeum.olsztyn.pl": [
+   [
+    "",
+    "Morąg, Dąbrowskiego 54"
+   ]
+  ],
+  "Elbląg|muzeum.elblag.pl": [
+   [
+    "",
+    "Elbląg, Bulwar Zygmunta Augusta 11"
+   ]
+  ],
+  "Braniewo|mos.braniewo.pl": [
+   [
+    "",
+    "Braniewo, Łąkowa 1"
+   ]
+  ],
+  "Poznań|kinomuza.pl": [
+   [
+    "",
+    "Poznań, Św. Marcin 30"
+   ]
+  ],
+  "Kalisz|muzeumwkaliszu.pl": [
+   [
+    "^Muzeum",
+    "Kalisz, Kościuszki 12"
+   ]
+  ],
+  "Śrem|sremskisport.pl": [
+   [
+    "",
+    "Śrem, Staszica 1a"
+   ]
+  ],
+  "Szczecin|kidsarena.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Szczecinek|rabanszczecinek.pl": [
+   [
+    "",
+    "Szczecinek, Armii Krajowej 78"
+   ]
+  ],
+  "Szczecin|muzeumtechniki.eu": [
+   [
+    "",
+    "Szczecin, Niemierzyńska 18A"
+   ]
+  ],
+  "Kołobrzeg|muzeum.kolobrzeg.pl": [
+   [
+    "",
+    "Kołobrzeg, Armii Krajowej 13"
+   ]
+  ],
+  "Chorzów|legendia.pl": [
+   [
+    "",
+    "Chorzów, Plac Atrakcji 1"
+   ]
+  ],
+  "Tarnowo Podgórne|tarnowskie-termy.pl": [
+   [
+    "",
+    "Tarnowo Podgórne, Nowa 54"
+   ]
+  ],
+  "Toruń|mlynwiedzy.org.pl": [
+   [
+    "",
+    "Toruń, Władysława Łokietka 5"
+   ]
+  ],
+  "Lubin|rcslubin.pl": [
+   [
+    "",
+    "Lubin, Odrodzenia 28 B"
+   ]
+  ],
+  "Gdynia|basenkarwiny.zsp2.gdynia.pl": [
+   [
+    "",
+    "Gdynia, Leopolda Staffa 10"
+   ]
+  ],
+  "Białka Tatrzańska|termabania.pl": [
+   [
+    "",
+    "Białka Tatrzańska, Środkowa 181"
+   ]
+  ],
+  "Białystok|xtremekids.pl": [
+   [
+    "",
+    "Białystok, Gen. Władysława Andersa 32"
+   ]
+  ],
+  "Białystok|kula-hula.pl": [
+   [
+    "",
+    "Białystok, Jurowiecka 31"
+   ]
+  ],
+  "Białystok|logic-games.pl": [
+   [
+    "",
+    "Białystok, Mickiewicza 92"
+   ]
+  ],
+  "Bukowina Tatrzańska|termybukovina.pl": [
+   [
+    "",
+    "Bukowina Tatrzańska, Sportowa 22"
+   ]
+  ],
+  "Bydgoszcz|bilard.bydgoszcz.pl": [
+   [
+    "",
+    "Bydgoszcz, Warszawska 25"
+   ]
+  ],
+  "Bydgoszcz|muzeummydla.pl": [
+   [
+    "",
+    "Bydgoszcz, Długa 13-17"
+   ]
+  ],
+  "Chełm|parkwodnychelm.pl": [
+   [
+    "",
+    "Chełm, Lubelska 133A"
+   ]
+  ],
+  "Chochołów|chocholowskietermy.pl": [
+   [
+    "",
+    "Chochołów 400"
+   ]
+  ],
+  "Ełk|kidspark.pl": [
+   [
+    "",
+    "Ełk, Kilińskiego 11"
+   ]
+  ],
+  "Gdańsk|nmm.pl": [
+   [
+    "",
+    "Gdańsk, Ołowianka 9-13"
+   ]
+  ],
+  "Gdańsk|muzeum1939.pl": [
+   [
+    "",
+    "Gdańsk, Plac Władysława Bartoszewskiego 1"
+   ]
+  ],
+  "Gdynia|centrumsportowe.gdynia.pl": [
+   [
+    "",
+    "Gdynia, Tatrzańska 35"
+   ]
+  ],
+  "Gdynia|akwarium.gdynia.pl": [
+   [
+    "",
+    "Gdynia, Aleja Jana Pawła II 1"
+   ]
+  ],
+  "Kąty Opolskie|opolski-sznyt.pl": [
+   [
+    "",
+    "Kąty Opolskie, Kościelna 13"
+   ]
+  ],
+  "Kętrzyn|kino.ketrzyn.pl": [
+   [
+    "",
+    "Kętrzyn, Gen. Sikorskiego 24 A"
+   ]
+  ],
+  "Kielce|bowlin.pl": [
+   [
+    "",
+    "Kielce, Ściegiennego 513"
+   ]
+  ],
+  "Kluczbork|cal.kluczbork.pl": [
+   [
+    "",
+    "Kluczbork, Pułaskiego 3"
+   ]
+  ],
+  "Kraków|kp.uken.krakow.pl": [
+   [
+    "",
+    "Kraków, Ingardena 4"
+   ]
+  ],
+  "Kraków|bullerbyn-krakow.pl": [
+   [
+    "",
+    "Kraków, Zagrody 19"
+   ]
+  ],
+  "Kraków|kurdwanow.ksos.pl": [
+   [
+    "",
+    "Kraków, Marii i Bolesława Wysłouchów 34a"
+   ]
+  ],
+  "Kraków|hotelwilgakrakow.pl": [
+   [
+    "",
+    "Kraków, Przedwiośnie 16"
+   ]
+  ],
+  "Krapkowice|kdk.krapkowice.pl": [
+   [
+    "",
+    "Krapkowice, Prudnicka 7"
+   ]
+  ],
+  "Krosno|miastoszkla.pl": [
+   [
+    "",
+    "Krosno, Blich 2"
+   ]
+  ],
+  "Kurzętnik|kurzagora.pl": [
+   [
+    "",
+    "Kurzętnik, Kurza 1"
+   ]
+  ],
+  "Lębork|lck-fregata.pl": [
+   [
+    "",
+    "Lębork, Gdańska 12-13"
+   ]
+  ],
+  "Lidzbark Warmiński|lidzbark.muzeum.olsztyn.pl": [
+   [
+    "",
+    "Lidzbark Warmiński, Plac Zamkowy 1"
+   ]
+  ],
+  "Lublin|maniaskakania.pl": [
+   [
+    "",
+    "Lublin, Krochmalna 13i"
+   ]
+  ],
+  "Lublin|teatrandersena.pl": [
+   [
+    "",
+    "Lublin, Plac Teatralny 1"
+   ]
+  ],
+  "Łańcut|zamek-lancut.pl": [
+   [
+    "",
+    "Łańcut, Zamkowa 1"
+   ]
+  ],
+  "Łódź|alfalaser.pl": [
+   [
+    "",
+    "Łódź, Łomżyńska 11"
+   ]
+  ],
+  "Łódź|orientarium.lodz.pl": [
+   [
+    "",
+    "Łódź, Konstantynowska 8/10"
+   ]
+  ],
+  "Malbork|zamek.malbork.pl": [
+   [
+    "",
+    "Malbork, Starościńska 1"
+   ]
+  ],
+  "Niedzica|zamekniedzica.pl": [
+   [
+    "",
+    "Niedzica, Zamkowa 2"
+   ]
+  ],
+  "Olkusz|mok.olkusz.pl": [
+   [
+    "",
+    "Olkusz, Francesco Nullo 29"
+   ]
+  ],
+  "Olsztyn|trampoliny.olsztyn.pl": [
+   [
+    "",
+    "Olsztyn, Leonharda 7"
+   ]
+  ],
+  "Opole|kinomeduza.pl": [
+   [
+    "",
+    "Opole, Oleska 45"
+   ]
+  ],
+  "Opole|odskocznia.opole.pl": [
+   [
+    "",
+    "Opole, Jerzego i Ryszarda Kowalczyków 60"
+   ]
+  ],
+  "Opole|zoo.opole.pl": [
+   [
+    "",
+    "Opole, Spacerowa 10"
+   ]
+  ],
+  "Opole|chatazagadek.pl": [
+   [
+    "",
+    "Opole, Jerzego i Ryszarda Kowalczyków 60"
+   ]
+  ],
+  "Poznań|bramapoznania.pl": [
+   [
+    "",
+    "Poznań, Gdańska 2"
+   ]
+  ],
+  "Poznań|jumparena.pl": [
+   [
+    "",
+    "Poznań, Smoluchowskiego 11a"
+   ]
+  ],
+  "Poznań|funroom.pl": [
+   [
+    "",
+    "Poznań, Lechicka 59"
+   ]
+  ],
+  "Poznań|escapearena.pl": [
+   [
+    "",
+    "Poznań, Krauthofera 55"
+   ]
+  ],
+  "Przemyśl|twierdza.przemysl.eu": [
+   [
+    "",
+    "Przemyśl, Ludwika Pasteura 1"
+   ]
+  ],
+  "Puławy|muzeumczartoryskich.pulawy.pl": [
+   [
+    "",
+    "Puławy, Czartoryskich 8"
+   ]
+  ],
+  "Rzeszów|icfkarting.pl": [
+   [
+    "",
+    "Rzeszów, Mikołaja Reja 12"
+   ]
+  ],
+  "Rzgów|mandoria.com": [
+   [
+    "",
+    "Rzgów, Miasto Mody 2"
+   ]
+  ],
+  "Sandomierz|zamek-sandomierz.pl": [
+   [
+    "",
+    "Sandomierz, Zamkowa 12"
+   ]
+  ],
+  "Sanok|muzeum.sanok.pl": [
+   [
+    "",
+    "Sanok, Zamkowa 2"
+   ]
+  ],
+  "Sieradz|sp10.sieradz.eu": [
+   [
+    "",
+    "Sieradz, Aleja Grunwaldzka 10"
+   ]
+  ],
+  "Skarżysko-Kamienna|muzeum.skarzysko.pl": [
+   [
+    "",
+    "Skarżysko-Kamienna, Słoneczna 90"
+   ]
+  ],
+  "Słupsk|trzyfale.slupsk.pl": [
+   [
+    "",
+    "Słupsk, Grunwaldzka 8A"
+   ]
+  ],
+  "Sopot|sopotlimitless.pl": [
+   [
+    "",
+    "Sopot, Hestii 5"
+   ]
+  ],
+  "Szaflary|termyszaflary.com": [
+   [
+    "",
+    "Szaflary, Osiedle Nowe 20"
+   ]
+  ],
+  "Szczecin|gubalowka.com.pl": [
+   [
+    "",
+    "Szczecin, Lisiej Góry 5"
+   ]
+  ],
+  "Szczecin|hit2fit.pl": [
+   [
+    "",
+    "Szczecin, Milczańska 31F"
+   ]
+  ],
+  "Szczecin|krolestwozabawy.com.pl": [
+   [
+    "",
+    "Szczecin, Potok 8"
+   ]
+  ],
+  "Szczecin|fun-jump.szczecin.pl": [
+   [
+    "",
+    "Szczecin, Andrzeja Struga 31A"
+   ]
+  ],
+  "Szczecinek|trampklub.pl": [
+   [
+    "",
+    "Szczecinek, Bohaterów Warszawy 28"
+   ]
+  ],
+  "Świebodzin|kino.swiebodzin.pl": [
+   [
+    "",
+    "Świebodzin, Piłsudskiego 39/41"
+   ]
+  ],
+  "Toruń|mentorsport.pl": [
+   [
+    "",
+    "Toruń, Szosa Chełmińska 177-181"
+   ]
+  ],
+  "Toruń|planetarium.torun.pl": [
+   [
+    "",
+    "Toruń, Franciszkańska 15"
+   ]
+  ],
+  "Toruń|muzeumpiernika.pl": [
+   [
+    "",
+    "Toruń, Rabiańska 9"
+   ]
+  ],
+  "Wejherowo|wck.org.pl": [
+   [
+    "",
+    "Wejherowo, Jana III Sobieskiego 255"
+   ]
+  ],
+  "Wrocław|tarczynskiarenawroclaw.pl": [
+   [
+    "",
+    "Wrocław, Aleja Śląska 1"
+   ]
+  ],
+  "Wrocław|moviegate.pl": [
+   [
+    "",
+    "Wrocław, Plac Solny 10A"
+   ]
+  ],
+  "Wrocław|zoo.wroclaw.pl": [
+   [
+    "",
+    "Wrocław, Z. Wróblewskiego 1-5"
+   ]
+  ],
+  "Wysokie Mazowieckie|kino.wysokiemazowieckie.pl": [
+   [
+    "",
+    "Wysokie Mazowieckie, Ludowa 19"
+   ]
+  ],
+  "Zakopane|termy-zakopianskie.pl": [
+   [
+    "",
+    "Zakopane, Jagiellońska 31"
+   ]
+  ],
+  "Zamość|zoo.zamosc.pl": [
+   [
+    "",
+    "Zamość, Szczebrzeska 12"
+   ]
+  ],
+  "Zamość|hotelartis.pl": [
+   [
+    "",
+    "Sitaniec 1"
+   ]
+  ],
+  "Zielona Góra|zajawkazg.pl": [
+   [
+    "",
+    "Zielona Góra, Chemiczna 2"
+   ]
+  ],
+  "Augustów|basenaugustow.pl": [
+   [
+    "lodow",
+    "Augustów, Henryka Sucharskiego 15"
+   ],
+   [
+    "wł|ływal",
+    "Augustów, Młyńska 35"
+   ]
+  ],
+  "Białystok|cosmicbowling.pl": [
+   [
+    "",
+    "Białystok, Częstochowska 14"
+   ]
+  ],
+  "Białystok|miejskoaktywni.pl": [
+   [
+    "BOSiR",
+    "Białystok, 11 Listopada 28"
+   ]
+  ],
+  "Białystok|muzeumpodlaskie.pl": [
+   [
+    "Historyczne",
+    "Białystok, Warszawska 37"
+   ],
+   [
+    "Ratusz",
+    "Białystok, Rynek Kościuszki 10"
+   ],
+   [
+    "Karnego",
+    "Białystok, Świętojańska 17"
+   ]
+  ],
+  "Białystok|unlocked.com.pl": [
+   [
+    "",
+    "Białystok, Piłsudskiego 11/3"
+   ]
+  ],
+  "Biłgoraj|bck.lbl.pl": [
+   [
+    "",
+    "Biłgoraj, Tadeusza Kościuszki 16"
+   ]
+  ],
+  "Biłgoraj|muzeumbilgoraj.pl": [
+   [
+    "",
+    "Biłgoraj, Tadeusza Kościuszki 87"
+   ]
+  ],
+  "Bogdaniec|muzeumlubuskie.pl": [
+   [
+    "",
+    "Bogdaniec, Leśna 37"
+   ]
+  ],
+  "Bolesławiec|muzeum.boleslawiec.pl": [
+   [
+    "",
+    "Bolesławiec, Zgorzelecka 28/29"
+   ]
+  ],
+  "Busko-Zdrój|bosir.busko.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Busko-Zdrój|busko.pl": [
+   [
+    "",
+    "Busko-Zdrój, Waryńskiego 5"
+   ]
+  ],
+  "Bydgoszcz|jumpinplace.pl": [
+   [
+    "",
+    "Bydgoszcz, Zygmunta Augusta 2"
+   ]
+  ],
+  "Bydgoszcz|torbydbydgoszcz.pl": [
+   [
+    "",
+    "Bydgoszcz, Toruńska 59"
+   ]
+  ],
+  "Bytom|osir.bytom.pl": [
+   [
+    "ływal",
+    "Bytom, Parkowa 1"
+   ]
+  ],
+  "Bóbrka|bobrka.pl": [
+   [
+    "",
+    "Bóbrka, Kopalniana 35"
+   ]
+  ],
+  "Chojnice|chojnicemuzeum.pl": [
+   [
+    "",
+    "Chojnice, Podmurna 15"
+   ]
+  ],
+  "Choroszcz|muzeumpodlaskie.pl": [
+   [
+    "",
+    "Choroszcz, Pałacowa 2"
+   ]
+  ],
+  "Chorzów|muzeumgpe-chorzow.pl": [
+   [
+    "",
+    "Chorzów, Parkowa 25"
+   ]
+  ],
+  "Chrzanów|zop-chrzanow.org": [
+   [
+    "",
+    "Chrzanów, Kardynała Stefana Wyszyńskiego 19"
+   ]
+  ],
+  "Częstochowa|kinosferyczne.ujd.edu.pl": [
+   [
+    "",
+    "Częstochowa, Armii Krajowej 13/15"
+   ]
+  ],
+  "Częstochowa|mosir.pl": [
+   [
+    "lodow",
+    "Częstochowa, Boya-Żeleńskiego 6/8"
+   ]
+  ],
+  "Działdowo|mosirdzialdowo.pl": [
+   [
+    "",
+    "Działdowo, Robotnicza 10"
+   ]
+  ],
+  "Elbląg|mosir.elblag.eu": [
+   [
+    "ływaln",
+    "Elbląg, Robotnicza 68"
+   ]
+  ],
+  "Ełk|hop.elk.pl": [
+   [
+    "",
+    "Ełk, Podmiejska 1"
+   ]
+  ],
+  "Ełk|tecza.elk.pl": [
+   [
+    "",
+    "Ełk, Kilińskiego 40"
+   ]
+  ],
+  "Gdańsk|archeologia.pl": [
+   [
+    "Spichlerz",
+    "Gdańsk, Chmielna 53"
+   ]
+  ],
+  "Gdańsk|crazycarts.pl": [
+   [
+    "",
+    "Gdańsk, Spacerowa 48"
+   ]
+  ],
+  "Gdańsk|gdansk.jumpcity.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Gdańsk|gdansk.pl": [
+   [
+    "Taniec",
+    "Gdańsk, Pilotów 3"
+   ]
+  ],
+  "Gdańsk|hevelianum.pl": [
+   [
+    "",
+    "Gdańsk, Gradowa 6"
+   ]
+  ],
+  "Gdańsk|mng.gda.pl": [
+   [
+    "",
+    "Gdańsk, Toruńska 1"
+   ]
+  ],
+  "Gdańsk|muzeumgdansk.pl": [
+   [
+    "Uphagena",
+    "Gdańsk, Długa 12"
+   ],
+   [
+    "Artusa",
+    "Gdańsk, Długi Targ 43/44"
+   ],
+   [
+    "Bursztynu",
+    "Gdańsk, Wielkie Młyny 16"
+   ],
+   [
+    "Ratusz",
+    "Gdańsk, Długa 46/47"
+   ],
+   [
+    "Poczty",
+    "Gdańsk, Obrońców Poczty Polskiej 1/2"
+   ]
+  ],
+  "Gdańsk|plywalniegdansk.pl": [
+   [
+    "Orunia",
+    "Gdańsk, Smoleńska 6/8"
+   ],
+   [
+    "Osowa",
+    "Gdańsk, Siedleckiego 14"
+   ],
+   [
+    "Chełm",
+    "Gdańsk, Chałubińskiego 13"
+   ],
+   [
+    "Stogi",
+    "Gdańsk, Stryjewskiego 28"
+   ]
+  ],
+  "Gdynia|gcf.org.pl": [
+   [
+    "",
+    "Gdynia, Plac Grunwaldzki 2"
+   ]
+  ],
+  "Gdynia|gdynia.jumpcity.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Giżycko|kino.gizycko.pl": [
+   [
+    "",
+    "Giżycko, Konarskiego 8"
+   ]
+  ],
+  "Giżycko|kregielniagizycko.pl": [
+   [
+    "",
+    "Giżycko, Pasaż Portowy 2"
+   ]
+  ],
+  "Gliwice|muzeum.gliwice.pl": [
+   [
+    "Czytelnia",
+    "Gliwice, Dolnych Wałów 8a"
+   ],
+   [
+    "Dom Pam",
+    "Gliwice, Księcia Józefa Poniatowskiego 14"
+   ]
+  ],
+  "Gliwice|polsl.pl": [
+   [
+    "",
+    "Gliwice, Akademicka 2A"
+   ]
+  ],
+  "Gniew|archeologia.pl": [
+   [
+    "",
+    "Gniew, Zamkowa 2"
+   ]
+  ],
+  "Gniezno|basengniezno.pl": [
+   [
+    "",
+    "Gniezno, Jolenty 5"
+   ]
+  ],
+  "Gniezno|mok.gniezno.pl": [
+   [
+    "",
+    "Gniezno, Łubieńskiego 11"
+   ]
+  ],
+  "Golub-Dobrzyń|zamekgolub.pl": [
+   [
+    "",
+    "Golub-Dobrzyń, PTTK 13"
+   ]
+  ],
+  "Gorlice|muzeum.gorlice.pl": [
+   [
+    "",
+    "Gorlice, Piekarska 2"
+   ]
+  ],
+  "Gorlice|osir.gorlice.pl": [
+   [
+    "",
+    "Gorlice, Sportowa 9"
+   ]
+  ],
+  "Gorzów Wielkopolski|bowlingslowianka.pl": [
+   [
+    "",
+    "Gorzów Wielkopolski, Słowiańska 12"
+   ]
+  ],
+  "Gorzów Wielkopolski|muzeumlubuskie.pl": [
+   [
+    "Spichlerz",
+    "Gorzów Wielkopolski, Fabryczna 1-3"
+   ],
+   [
+    ".",
+    "Gorzów Wielkopolski, Warszawska 35"
+   ]
+  ],
+  "Głuszyca|osowka.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Inowrocław|muzeum-inowroclaw.pl": [
+   [
+    "",
+    "Inowrocław, Solankowa 33"
+   ]
+  ],
+  "Janów Lubelski|mosirjanow.pl": [
+   [
+    "",
+    "Janów Lubelski, Księdza Skorupki 9"
+   ]
+  ],
+  "Jarosław|mosir.jaroslaw.pl": [
+   [
+    "",
+    "Jarosław, Sikorskiego 5"
+   ]
+  ],
+  "Jastrzębie-Zdrój|muzeum.jastrzebie.pl": [
+   [
+    "",
+    "Jastrzębie-Zdrój, Witczaka 3"
+   ]
+  ],
+  "Jelenia Góra|crazycarts.pl": [
+   [
+    "",
+    "Jelenia Góra, Podwale 25"
+   ]
+  ],
+  "Jelenia Góra|termycieplickie.pl": [
+   [
+    "^Termy",
+    "Jelenia Góra, Park Zdrojowy 5"
+   ]
+  ],
+  "Katowice|kraina-alicji.pl": [
+   [
+    "",
+    "Katowice, Zawiszy Czarnego 7A"
+   ]
+  ],
+  "Katowice|mhk.katowice.pl": [
+   [
+    "Nikiszowcu",
+    "Katowice, Rymarska 4"
+   ],
+   [
+    ".",
+    "Katowice, Szafranka 9"
+   ]
+  ],
+  "Kielce|kielce.happyjumper.pl": [
+   [
+    "",
+    "Kielce, Świętokrzyska 20"
+   ]
+  ],
+  "Kielce|mnki.pl": [
+   [
+    "Dialogu",
+    "Kielce, Rynek 3"
+   ],
+   [
+    "Żeromskiego",
+    "Kielce, Jana Pawła II 5"
+   ],
+   [
+    "Biskupów",
+    "Kielce, Plac Zamkowy 1"
+   ]
+  ],
+  "Kielce|mosir.kielce.eu": [
+   [
+    "Foka",
+    "Kielce, Barwinek 31"
+   ],
+   [
+    "Jurajska",
+    "Kielce, Jurajska 7"
+   ],
+   [
+    "Mors",
+    "Kielce, Marszałkowska 96"
+   ],
+   [
+    "Orka",
+    "Kielce, Kujawska 18"
+   ]
+  ],
+  "Kluczbork|muzeum.kluczbork.pl": [
+   [
+    "",
+    "Kluczbork, Zamkowa 10"
+   ]
+  ],
+  "Kluczbork|osir.kluczbork.pl": [
+   [
+    "",
+    "Kluczbork, Kołłątaja 6"
+   ]
+  ],
+  "Kobierzyce|crazycarts.pl": [
+   [
+    "",
+    "Bielany Wrocławskie, Francuska 6"
+   ]
+  ],
+  "Konin|ckis.konin.pl": [
+   [
+    "Wieży",
+    ""
+   ]
+  ],
+  "Konin|muzeum.com.pl": [
+   [
+    "",
+    "Konin, Muzealna 6"
+   ]
+  ],
+  "Konin|turystyka.konin.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Kostrzyn nad Odrą|basenkostrzyn.pl": [
+   [
+    "",
+    "Kostrzyn nad Odrą, Fabryczna 7"
+   ]
+  ],
+  "Koszalin|muzeumwkoszalinie.pl": [
+   [
+    "",
+    "Koszalin, Młyńska 37-39"
+   ]
+  ],
+  "Koszalin|playpark.pl": [
+   [
+    "",
+    "Koszalin, Bohaterów Warszawy 24-26"
+   ]
+  ],
+  "Kołobrzeg|sport.kolobrzeg.pl": [
+   [
+    "",
+    "Kołobrzeg, Łopuskiego 38"
+   ]
+  ],
+  "Kraków|akukuu.pl": [
+   [
+    "Strzelnicy",
+    "Kraków, Koło Strzelnicy 5"
+   ]
+  ],
+  "Kraków|comcomzone.pl": [
+   [
+    "Kozłówek",
+    "Kraków, Facimiech 32"
+   ],
+   [
+    "Prokocim",
+    "Kraków, Kurczaba 29"
+   ]
+  ],
+  "Kraków|kijow.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Kraków|laserpark.pl": [
+   [
+    "",
+    "Kraków, Wrocławska 28"
+   ]
+  ],
+  "Kraków|mit.krakow.pl": [
+   [
+    "",
+    "Kraków, Świętego Wawrzyńca 15"
+   ]
+  ],
+  "Kraków|mnk.pl": [
+   [
+    "Arsenał",
+    "Kraków, Pijarska 8"
+   ],
+   [
+    "Matejki",
+    "Kraków, Floriańska 41"
+   ],
+   [
+    "Mehoffera",
+    "Kraków, Krupnicza 26"
+   ],
+   [
+    "Szołayskich",
+    "Kraków, Plac Szczepański 9"
+   ],
+   [
+    "Wyspiańskiego",
+    "Kraków, Plac Sikorskiego 6"
+   ],
+   [
+    "Ciołka",
+    "Kraków, Kanonicza 17"
+   ],
+   [
+    "Czapskich",
+    "Kraków, Piłsudskiego 12"
+   ],
+   [
+    ".",
+    "Kraków, 3 Maja 1"
+   ]
+  ],
+  "Kraków|muzeumkrakowa.pl": [
+   [
+    "Harcerskie",
+    "Kraków, Forteczna 28"
+   ],
+   [
+    "Apteka",
+    "Kraków, Bohaterów Getta 18"
+   ],
+   [
+    "Podgórza",
+    "Kraków, Limanowskiego 51"
+   ],
+   [
+    "Szkolne 37|Stan zagr",
+    "Kraków, Osiedle Szkolne 37"
+   ],
+   [
+    "Nowej Hucie",
+    "Kraków, Osiedle Szkolne 22"
+   ],
+   [
+    "Pomorska",
+    "Kraków, Pomorska 2"
+   ],
+   [
+    "Schindlera",
+    "Kraków, Lipowa 4"
+   ],
+   [
+    "Synagoga",
+    "Kraków, Szeroka 24"
+   ],
+   [
+    "Krzysztofory",
+    "Kraków, Rynek Główny 35"
+   ],
+   [
+    "Rydlówka",
+    "Kraków, Tetmajera 28"
+   ],
+   [
+    "Podziemny",
+    "Kraków, Rynek Główny 1"
+   ]
+  ],
+  "Kraków|nck.krakow.pl": [
+   [
+    "",
+    "Kraków, Jana Pawła II 232"
+   ]
+  ],
+  "Kraków|termykrakowskie.pl": [
+   [
+    "Sodowa",
+    "Kraków, Sodowa 7"
+   ]
+  ],
+  "Krosno|mosirkrosno.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Krotoszyn|csir.krotoszyn.pl": [
+   [
+    "",
+    "Krotoszyn, Mahle 4"
+   ]
+  ],
+  "Ksawerów|airjump.pl": [
+   [
+    "",
+    "Ksawerów, Łódzka 32"
+   ]
+  ],
+  "Kutno|mosir.kutno.pl": [
+   [
+    "",
+    "Kutno, Kościuszki 26"
+   ]
+  ],
+  "Kórnik|oaza.kornik.pl": [
+   [
+    "",
+    "Kórnik, Ignacego Krasickiego 1"
+   ]
+  ],
+  "Kędzierzyn-Koźle|kino.mok.com.pl": [
+   [
+    "",
+    "Kędzierzyn-Koźle, Aleja Jana Pawła II 27"
+   ]
+  ],
+  "Kętrzyn|mosir-ketrzyn.pl": [
+   [
+    "",
+    "Kętrzyn, Kajki 2"
+   ]
+  ],
+  "Kętrzyn|muzeum.ketrzyn.pl": [
+   [
+    "",
+    "Kętrzyn, Plac Zamkowy 1"
+   ]
+  ],
+  "Leszno|mosirleszno.pl": [
+   [
+    "",
+    "Leszno, 17 Stycznia 68"
+   ]
+  ],
+  "Leszno|muzeum.leszno.pl": [
+   [
+    "",
+    "Leszno, Plac Metziga 16"
+   ]
+  ],
+  "Lublin|mosir.lublin.pl": [
+   [
+    "Aqua|Icemania",
+    "Lublin, Aleje Zygmuntowskie 4"
+   ],
+   [
+    "Łabędzi",
+    "Lublin, Łabędzia 4"
+   ]
+  ],
+  "Ludźmierz|mcksokol.pl": [
+   [
+    "",
+    "Ludźmierz, Jana Pawła II 116"
+   ]
+  ],
+  "Malbork|bilety.zamek.malbork.pl": [
+   [
+    "",
+    "Malbork, Starościńska 1"
+   ]
+  ],
+  "Mszana Dolna|mszana-dolna.pl": [
+   [
+    "",
+    "Mszana Dolna, Starowiejska 4"
+   ]
+  ],
+  "Myszków|mosirmyszkow.pl": [
+   [
+    "",
+    "Myszków, Leśna 1"
+   ]
+  ],
+  "Nakło nad Notecią|muzeum.naklo.pl": [
+   [
+    "",
+    "Nakło nad Notecią, Pocztowa 14"
+   ]
+  ],
+  "Niepołomice|plywalnia.eu": [
+   [
+    "",
+    "Niepołomice, Korczaka 5"
+   ]
+  ],
+  "Nieszawa|muzeum.wloclawek.pl": [
+   [
+    "",
+    "Nieszawa, Mickiewicza 6"
+   ]
+  ],
+  "Nowa Sól|muzeum-nowasol.pl": [
+   [
+    "",
+    "Nowa Sól, Muzealna 20"
+   ]
+  ],
+  "Nowy Targ|basen.nowytarg.pl": [
+   [
+    "",
+    "Nowy Targ, Plac Evry 4"
+   ]
+  ],
+  "Nysa|muzeum.nysa.pl": [
+   [
+    "",
+    "Nysa, Biskupa Jarosława 11"
+   ]
+  ],
+  "Olsztyn|bowling.olsztyn.pl": [
+   [
+    "",
+    "Olsztyn, Kromera 3"
+   ]
+  ],
+  "Olsztyn|gazeta.muzeum.olsztyn.pl": [
+   [
+    "",
+    "Olsztyn, Targ Rybny 1"
+   ]
+  ],
+  "Olsztyn|osir.olsztyn.pl": [
+   [
+    "Pieczew",
+    "Olsztyn, Jeziołowicza 4"
+   ],
+   [
+    "Ukiel",
+    "Olsztyn, Kapitańska 23"
+   ]
+  ],
+  "Olsztyn|plywalnia.uwm.edu.pl": [
+   [
+    "",
+    "Olsztyn, Tuwima 9"
+   ]
+  ],
+  "Olsztyn|przyroda.muzeum.olsztyn.pl": [
+   [
+    "",
+    "Olsztyn, Metalowa 8"
+   ]
+  ],
+  "Opole Lubelskie|opolelubelskie.pl": [
+   [
+    "",
+    "Opole Lubelskie, Fabryczna 28A"
+   ]
+  ],
+  "Opole|mosir.opole.pl": [
+   [
+    "Nuta",
+    "Opole, Prószkowska 96"
+   ]
+  ],
+  "Opole|muzeum.opole.pl": [
+   [
+    "Ozimskiej",
+    "Opole, Ozimska 10"
+   ],
+   [
+    "Kamienic",
+    "Opole, Świętego Wojciecha 9"
+   ],
+   [
+    ".",
+    "Opole, Mały Rynek 7"
+   ]
+  ],
+  "Opole|muzeumpiosenki.pl": [
+   [
+    "",
+    "Opole, Piastowska 14A"
+   ]
+  ],
+  "Ostrowiec Świętokrzyski|kino.mck.ostrowiec.pl": [
+   [
+    "",
+    "Ostrowiec Świętokrzyski, Siennieńska 54"
+   ]
+  ],
+  "Ostrowiec Świętokrzyski|mosir.ostrowiec.pl": [
+   [
+    "KSZO",
+    "Ostrowiec Świętokrzyski, Świętokrzyska 11"
+   ],
+   [
+    "ływaln",
+    "Ostrowiec Świętokrzyski, Mickiewicza 32"
+   ]
+  ],
+  "Ostróda|aquaostroda.pl": [
+   [
+    "",
+    "Ostróda, Jana Pawła II 9A"
+   ]
+  ],
+  "Ostróda|ocsir.pl": [
+   [
+    "",
+    "Ostróda, 3 Maja 19A"
+   ]
+  ],
+  "Ostrów Wielkopolski|mmow.pl": [
+   [
+    "",
+    "Ostrów Wielkopolski, Rynek 1"
+   ]
+  ],
+  "Oświęcim|mosir.oswiecim.pl": [
+   [
+    "",
+    "Oświęcim, Chemików 4"
+   ]
+  ],
+  "Pabianice|mosir.pabianice.pl": [
+   [
+    "",
+    "Pabianice, Grota-Roweckiego 3"
+   ]
+  ],
+  "Parczew|parczew.com": [
+   [
+    "",
+    "Parczew, Polna 34"
+   ]
+  ],
+  "Pisz|muzeumziemipiskiej.pl": [
+   [
+    "",
+    "Pisz, Plac Daszyńskiego 7"
+   ]
+  ],
+  "Podzamcze|zamek-ogrodzieniec.pl": [
+   [
+    "",
+    "Podzamcze, Zamkowa 28"
+   ]
+  ],
+  "Poznań|crazycarts.pl": [
+   [
+    "",
+    "Poznań, Górecka 30"
+   ]
+  ],
+  "Poznań|mnp.art.pl": [
+   [
+    "",
+    "Poznań, Aleje Marcinkowskiego 9"
+   ]
+  ],
+  "Poznań|muzeum.poznan.pl": [
+   [
+    "",
+    "Poznań, Lubrańskiego 1"
+   ]
+  ],
+  "Poznań|posir.poznan.pl": [
+   [
+    "Wilda",
+    "Poznań, Żelazka 1"
+   ],
+   [
+    "Chwiałka",
+    "Poznań, Spychalskiego 34"
+   ]
+  ],
+  "Poznań|wmn.poznan.pl": [
+   [
+    "Wielkopolskiego",
+    "Poznań, Stary Rynek 3"
+   ]
+  ],
+  "Poznań|zoo.poznan.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Prudnik|muzeumprudnik.pl": [
+   [
+    "",
+    "Prudnik, Chrobrego 5"
+   ]
+  ],
+  "Przemyśl|mnzp.pl": [
+   [
+    "Historii",
+    "Przemyśl, Rynek 9"
+   ],
+   [
+    "Dzwon",
+    ""
+   ],
+   [
+    ".",
+    "Przemyśl, Plac Berka Joselewicza 1"
+   ]
+  ],
+  "Przemyśl|podziemia.przemysl.eu": [
+   [
+    "",
+    "Przemyśl, Rynek 1"
+   ]
+  ],
+  "Przemyśl|wodnyswiat.posir.pl": [
+   [
+    "",
+    "Przemyśl, Sanocka 12"
+   ]
+  ],
+  "Racibórz|smsraciborz.pl": [
+   [
+    "",
+    "Racibórz, Kozielska 19"
+   ]
+  ],
+  "Radomsko|mosir-radomsko.pl": [
+   [
+    "",
+    "Radomsko, Świętej Jadwigi Królowej 22"
+   ]
+  ],
+  "Radzyń Podlaski|mosir-radzyn.pl": [
+   [
+    "",
+    "Radzyń Podlaski, Sikorskiego 15A"
+   ]
+  ],
+  "Reda|aquaparkreda.pl": [
+   [
+    "",
+    "Reda, Morska 5"
+   ]
+  ],
+  "Redzikowo|360redzikowo.pl": [
+   [
+    "",
+    "Redzikowo, Szkolna 2"
+   ]
+  ],
+  "Ruda Śląska|aquadrom.pl": [
+   [
+    "",
+    "Ruda Śląska, Kłodnicka 95A"
+   ]
+  ],
+  "Rybnik|mosir.rybnik.pl": [
+   [
+    "^Pływalnia w",
+    "Rybnik, Gliwicka 72"
+   ]
+  ],
+  "Rzeszów|galaktyka.rzeszow.pl": [
+   [
+    "",
+    "Rzeszów, Kozienia 3"
+   ]
+  ],
+  "Rzeszów|jumpworld.pl": [
+   [
+    "",
+    "Rzeszów, Torowa 2"
+   ]
+  ],
+  "Rzeszów|mhmr.muzeum.rzeszow.pl": [
+   [
+    "",
+    "Rzeszów, Rynek 12"
+   ]
+  ],
+  "Rzeszów|muzeumetnograficzne.rzeszow.pl": [
+   [
+    "",
+    "Rzeszów, Rynek 6"
+   ]
+  ],
+  "Rzeszów|rdk.rzeszow.pl": [
+   [
+    "Konopnickiej",
+    ""
+   ]
+  ],
+  "Rzeszów|rosir.pl": [
+   [
+    "ROSiR",
+    "Rzeszów, Jałowego 23A"
+   ]
+  ],
+  "Sanok|mosir-sanok.pl": [
+   [
+    "",
+    "Sanok, Królowej Bony 4"
+   ]
+  ],
+  "Sanok|skansen.mblsanok.pl": [
+   [
+    "",
+    "Sanok, Rybickiego 3"
+   ]
+  ],
+  "Santok|muzeumlubuskie.pl": [
+   [
+    "",
+    "Santok, Wodna 2A"
+   ]
+  ],
+  "Siemianowice Śląskie|mosir.siemianowice.pl": [
+   [
+    "",
+    ""
+   ]
+  ],
+  "Siemiatycze|wodnetarasy.pl": [
+   [
+    "",
+    "Siemiatycze, Świętojańska 25A"
+   ]
+  ],
+  "Skarżysko-Kamienna|mcsir.skarzysko.pl": [
+   [
+    "",
+    "Skarżysko-Kamienna, Konarskiego 34"
+   ]
+  ],
+  "Sokółka|osir.sokolka.pl": [
+   [
+    "",
+    "Sokółka, Mariańska 31"
+   ]
+  ],
+  "Solec-Zdrój|basenymineralne.pl": [
+   [
+    "",
+    "Solec-Zdrój, Partyzantów 18"
+   ]
+  ],
+  "Sopot|aquaparksopot.pl": [
+   [
+    "",
+    "Sopot, Zamkowa Góra 5"
+   ]
+  ],
+  "Sosnowiec|mosir.sosnowiec.pl": [
+   [
+    "Cassino",
+    "Sosnowiec, Bohaterów Monte Cassino 46A"
+   ]
+  ],
+  "Sosnowiec|sosnowiec.pl": [
+   [
+    "",
+    "Sosnowiec, Kościelna 11"
+   ]
+  ],
+  "Stalowa Wola|muzeum.stalowawola.pl": [
+   [
+    "Zamek",
+    "Stalowa Wola, Sandomierska 1"
+   ]
+  ],
+  "Starachowice|ekomuzeum.pl": [
+   [
+    "",
+    "Starachowice, Wielkopiecowa 1"
+   ]
+  ],
+  "Stargard|muzeum-stargard.pl": [
+   [
+    "Basteja",
+    "Stargard, Park Piastowski 1"
+   ],
+   [
+    ".",
+    "Stargard, Rynek Staromiejski 2"
+   ]
+  ],
+  "Strzelce Opolskie|mosir-strzelceopolskie.pl": [
+   [
+    "",
+    "Strzelce Opolskie, Opolska 46"
+   ]
+  ],
+  "Suwałki|aquapark.suwalki.pl": [
+   [
+    "",
+    "Suwałki, Papieża Jana Pawła II 7"
+   ]
+  ],
+  "Suwałki|cinema-lumiere.pl": [
+   [
+    "",
+    "Suwałki, Dwernickiego 15"
+   ]
+  ],
+  "Suwałki|osir.suwalki.pl": [
+   [
+    "",
+    "Suwałki, Szpitalna 66"
+   ]
+  ],
+  "Swarzędz|scsir.swarzedz.pl": [
+   [
+    "",
+    "Swarzędz, Kosynierów 1"
+   ]
+  ],
+  "Szczecin|baldport.pl": [
+   [
+    "",
+    "Szczecin, Milczańska 31F"
+   ]
+  ],
+  "Szczecin|lodowisko.szczecin.pl": [
+   [
+    "",
+    "Szczecin, Maciejowicka 61"
+   ]
+  ],
+  "Szczecin|muzeum.szczecin.pl": [
+   [
+    "Historii",
+    "Szczecin, Księcia Mściwoja II 8"
+   ],
+   [
+    "Przełomy",
+    "Szczecin, Plac Solidarności 1"
+   ],
+   [
+    "Tradycji",
+    "Szczecin, Staromłyńska 27"
+   ],
+   [
+    "Wałach",
+    "Szczecin, Wały Chrobrego 3"
+   ]
+  ],
+  "Szczecin|pionier1907.pl": [
+   [
+    "",
+    "Szczecin, Aleja Wojska Polskiego 2"
+   ]
+  ],
+  "Sztum|bilety.zamek.malbork.pl": [
+   [
+    "",
+    "Sztum, Galla Anonima 16"
+   ]
+  ],
+  "Słubice|sosirslubice.pl": [
+   [
+    "",
+    "Słubice, Sportowa 1"
+   ]
+  ],
+  "Słupsk|muzeum.slupsk.pl": [
+   [
+    "^Zamek",
+    "Słupsk, Dominikańska 5"
+   ],
+   [
+    "^Biały",
+    "Słupsk, Szarych Szeregów 12"
+   ]
+  ],
+  "Tarnowskie Góry|bilety.kopalniasrebra.pl": [
+   [
+    "Kopalnia",
+    "Tarnowskie Góry, Szczęść Boże 81"
+   ]
+  ],
+  "Tarnowskie Góry|muzeumtg.pl": [
+   [
+    "Dworzec",
+    "Tarnowskie Góry, Częstochowska 1C"
+   ],
+   [
+    ".",
+    "Tarnowskie Góry, Rynek 1"
+   ]
+  ],
+  "Tarnów|muzeum.tarnow.pl": [
+   [
+    "",
+    "Tarnów, Krakowska 10"
+   ]
+  ],
+  "Tarnów|tosir.com.pl": [
+   [
+    "Mościcach",
+    "Tarnów, Traugutta 5A"
+   ],
+   [
+    "lodow",
+    "Tarnów, Wojska Polskiego 14"
+   ]
+  ],
+  "Tokarnia|mwk.com.pl": [
+   [
+    "",
+    "Tokarnia, Krakowska 109"
+   ]
+  ],
+  "Tomaszów Mazowiecki|tcstomaszow.pl": [
+   [
+    "",
+    "Tomaszów Mazowiecki, Strzelecka 24/26"
+   ]
+  ],
+  "Toruń|artus.torun.pl": [
+   [
+    "",
+    "Toruń, Rynek Staromiejski 6"
+   ]
+  ],
+  "Toruń|jumparena.pl": [
+   [
+    "",
+    "Toruń, Polna 121"
+   ]
+  ],
+  "Toruń|mosirtorun.pl": [
+   [
+    "Aqua",
+    "Toruń, Bażyńskich 9/17"
+   ],
+   [
+    "^Lodowisko w",
+    ""
+   ]
+  ],
+  "Toruń|muzeum.torun.pl": [
+   [
+    "Kopernika",
+    "Toruń, Kopernika 15/17"
+   ],
+   [
+    "Ratusz",
+    "Toruń, Rynek Staromiejski 1"
+   ]
+  ],
+  "Turek|osir.turek.pl": [
+   [
+    "",
+    "Turek, Sportowa 9A"
+   ]
+  ],
+  "Uniejów|termyuniejow.pl": [
+   [
+    "",
+    "Uniejów, Zamkowa 3/5"
+   ]
+  ],
+  "Wałbrzych|aqua-zdroj.pl": [
+   [
+    "",
+    "Wałbrzych, Ratuszowa 6B"
+   ]
+  ],
+  "Wałbrzych|starakopalnia.pl": [
+   [
+    "",
+    "Wałbrzych, Piotra Wysockiego 29"
+   ]
+  ],
+  "Wrocław|aquapark.wroc.pl": [
+   [
+    "",
+    "Wrocław, Borowska 99"
+   ]
+  ],
+  "Wrocław|kolejkowo.pl": [
+   [
+    "",
+    "Wrocław, Powstańców Śląskich 95"
+   ]
+  ],
+  "Wrocław|mnwr.pl": [
+   [
+    "Panorama",
+    "Wrocław, Purkyniego 11"
+   ],
+   [
+    "szopek",
+    ""
+   ]
+  ],
+  "Włocławek|muzeum.wloclawek.pl": [
+   [
+    "Historii",
+    "Włocławek, Szpichlerna 19"
+   ],
+   [
+    "Etnograficzne",
+    ""
+   ],
+   [
+    ".",
+    "Włocławek, Słowackiego 1A"
+   ]
+  ],
+  "Włodawa|mosir.wlodawa.eu": [
+   [
+    "",
+    "Włodawa, Szkolna 4"
+   ]
+  ],
+  "Zakopane|muzeumtatrzanskie.pl": [
+   [
+    "Krupówkach|^Muzeum Tatrza",
+    "Zakopane, Krupówki 10"
+   ]
+  ],
+  "Zamość|osir.zamosc.pl": [
+   [
+    "",
+    "Zamość, Królowej Jadwigi 8"
+   ]
+  ],
+  "Zamość|zci.zamosc.pl": [
+   [
+    "",
+    "Zamość, Zamkowa 2"
+   ]
+  ],
+  "Zielona Góra|kreglezg.pl": [
+   [
+    "",
+    "Zielona Góra, Zacisze 16"
+   ]
+  ],
+  "Zielona Góra|mosir.zgora.pl": [
+   [
+    "CRS",
+    "Zielona Góra, Sulechowska 41"
+   ]
+  ],
+  "Zielona Góra|muzeumochla.pl": [
+   [
+    "",
+    "Zielona Góra, Ochla-Muzealna 5"
+   ]
+  ],
+  "Złoty Stok|kopalniazlota.pl": [
+   [
+    "",
+    "Złoty Stok, Złota 7"
+   ]
+  ],
+  "Łomża|jump6.pl": [
+   [
+    "",
+    "Łomża, Studencka 6"
+   ]
+  ],
+  "Łomża|mosir.lomza.pl": [
+   [
+    "lodow",
+    ""
+   ],
+   [
+    ".",
+    "Łomża, Kardynała Stefana Wyszyńskiego 15"
+   ]
+  ],
+  "Łomża|muzeum.lomza.pl": [
+   [
+    "",
+    "Łomża, Dworna 22C"
+   ]
+  ],
+  "Łowicz|osir.lowicz.pl": [
+   [
+    "",
+    "Łowicz, Jana Pawła II 3"
+   ]
+  ],
+  "Łuków|muzeum.lukow.pl": [
+   [
+    "",
+    "Łuków, Piłsudskiego 19"
+   ]
+  ],
+  "Łódź|botaniczny.lodz.pl": [
+   [
+    "",
+    "Łódź, Aleja Piłsudskiego 61"
+   ]
+  ],
+  "Łódź|centrumsportu.umed.pl": [
+   [
+    "",
+    "Łódź, 6 Sierpnia 69"
+   ]
+  ],
+  "Łódź|cmwl.pl": [
+   [
+    "",
+    "Łódź, Piotrkowska 282"
+   ]
+  ],
+  "Łódź|fnir.pl": [
+   [
+    "",
+    "Łódź, Starorudzka 12E"
+   ]
+  ],
+  "Łódź|krolkul.pl": [
+   [
+    "",
+    "Łódź, Aleja Politechniki 1"
+   ]
+  ],
+  "Łódź|mosir.lodz.pl": [
+   [
+    "Wodny",
+    "Łódź, Wiernej Rzeki 2"
+   ],
+   [
+    "Bombonierka",
+    "Łódź, Stefanowskiego 28"
+   ]
+  ],
+  "Łódź|msl.org.pl": [
+   [
+    "",
+    "Łódź, Przędzalniana 72"
+   ]
+  ],
+  "Łódź|muzeum-lodz.pl": [
+   [
+    "",
+    "Łódź, Aleja Politechniki 10"
+   ]
+  ],
+  "Świdnica|muzeum-kupiectwa.pl": [
+   [
+    "",
+    "Świdnica, Rynek 37"
+   ]
+  ],
+  "Świebodzin|osir.swiebodzin.pl": [
+   [
+    "basen",
+    "Świebodzin, Sulechowska 6"
+   ]
+  ],
+  "Świnoujście|osir.swinoujscie.pl": [
+   [
+    "",
+    "Świnoujście, Grodzka 5"
+   ]
+  ],
+  "Żnin|mzp.gminaznin.pl": [
+   [
+    "",
+    "Żnin, Plac Wolności 1"
+   ]
+  ],
+  "Żory|muzeum.zory.pl": [
+   [
+    "",
+    "Żory, Muzealna 1/2"
+   ]
+  ],
+  "Żory|twinpigsarena.zory.pl": [
+   [
+    "",
+    "Żory, Katowicka 24"
+   ]
+  ],
+  "Grajewo|mosirgrajewo.pl": [
+   [
+    "ływal",
+    "Grajewo, Strażacka 2"
+   ]
+  ]
+ }
 }

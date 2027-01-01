@@ -29,3 +29,5 @@
 
 .mapage #h1{text-align:left;margin:0 0 4px}
 .mp-pas select{max-width:170px}
+.mp-rz button[hidden]{display:none}
+@media(max-width:480px){.mp-pas select{max-width:none;flex:1 1 40%}.mp-pas button{flex:1 1 100%}}
