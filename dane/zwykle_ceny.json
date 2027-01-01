@@ -3,6 +3,23 @@
  "na_zywo": true,
  "karty": [
   {
+   "id": "zieleniec-stok-narciarski",
+   "woj": "dolnoslaskie",
+   "miasto": "Duszniki-Zdrój",
+   "kat": "narty",
+   "t": "Stok narciarski Zieleniec",
+   "kw": 110,
+   "pod": "za 2 godziny jazdy",
+   "cyt": [
+    "2 godziny 110 100 4 godziny 140 125"
+   ],
+   "war": "4 godziny 140 zł, 7 godzin 165 zł. Ceny do 28 lutego. Kaucja 10 zł gotówką.",
+   "opis": "",
+   "url": "https://zieleniec.pl/zima/cennik",
+   "zrd": "2027-01-01",
+   "ulg": "100 zł"
+  },
+  {
    "id": "jelenia-gora-termy-cieplickie",
    "woj": "dolnoslaskie",
    "miasto": "Jelenia Góra",
@@ -55,6 +72,23 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "sienna-czarna-gora-stok",
+   "woj": "dolnoslaskie",
+   "miasto": "Sienna",
+   "kat": "narty",
+   "t": "Stok narciarski Czarna Góra",
+   "kw": 110,
+   "pod": "za 2 godziny jazdy",
+   "cyt": [
+    "2 godziny 110 100 4 godziny 140 130"
+   ],
+   "war": "4 godziny 140 zł, 7 godzin 160 zł. Ceny do 1 marca 2027.",
+   "opis": "",
+   "url": "https://czarnagora.pl/cennik",
+   "zrd": "2027-01-01",
+   "ulg": "100 zł"
+  },
+  {
    "id": "walbrzych-muzeum-porcelany",
    "woj": "dolnoslaskie",
    "miasto": "Wałbrzych",
@@ -105,6 +139,24 @@
    "ulg": "39 zł",
    "url": "https://www.ksiaz.walbrzych.pl/turystyka/ogrody-swiatla",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "wroclaw-aquapark",
+   "woj": "dolnoslaskie",
+   "miasto": "Wrocław",
+   "kat": "basen",
+   "t": "Aquapark Wrocław",
+   "kw": 100,
+   "pod": "za 2 godziny",
+   "cyt": [
+    "Bilet normalny na 2 godziny Baseny rekreacyjne + Saunarium + Fitness i Siłownia 100 zł"
+   ],
+   "war": "Cały dzień 115 zł. Z saunami i siłownią w cenie.",
+   "opis": "",
+   "url": "https://aquapark.wroc.pl/pl/cennik-biletow-do-aquaparku",
+   "zrd": "2027-01-01",
+   "ulg": "90 zł",
+   "src": "https://aquapark.wroc.pl/pl/cennik-saunarium"
   },
   {
    "id": "wroclaw-jump4u",
@@ -261,6 +313,23 @@
    "opis": "",
    "url": "https://zoo.wroclaw.pl/cennik/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "zloty-stok-kopalnia-zlota",
+   "woj": "dolnoslaskie",
+   "miasto": "Złoty Stok",
+   "kat": "muzeum",
+   "t": "Kopalnia Złota",
+   "kw": 58,
+   "pod": "za osobę",
+   "cyt": [
+    "Kopalnia Złota Bilet normalny 58 PLN/os."
+   ],
+   "war": "Sama kopalnia, z przewodnikiem. Dzieci do 4 lat za darmo.",
+   "opis": "",
+   "url": "https://kopalniazlota.pl/bilety-i-oferta/cennik-biletow/",
+   "zrd": "2027-01-01",
+   "ulg": "48 zł"
   },
   {
    "id": "bydgoszcz-jumpinplace",
@@ -453,6 +522,22 @@
    "opis": "",
    "kwDo": 37,
    "url": "https://airjump.pl/park-trampolin-ksawerow/cennik/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "rzgow-mandoria",
+   "woj": "lodzkie",
+   "miasto": "Rzgów",
+   "kat": "rozrywka",
+   "t": "Mandoria – park rozrywki pod dachem",
+   "kw": 174,
+   "pod": "za cały dzień",
+   "cyt": [
+    "cena w parku: 174 zł online: 164 zł"
+   ],
+   "war": "Cena w parku. Przez internet 164 zł, dla 3 albo 4 osób po 159 zł. Dziecko do 85 cm wzrostu 1 zł.",
+   "opis": "",
+   "url": "https://mandoria.com/bilety/",
    "zrd": "2027-01-01"
   },
   {
@@ -1020,6 +1105,25 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "pniewo-bunkry-mru",
+   "woj": "lubuskie",
+   "miasto": "Pniewo",
+   "kat": "muzeum",
+   "t": "Podziemne bunkry – Międzyrzecki Rejon Umocniony",
+   "kw": 39,
+   "pod": "za osobę",
+   "cyt": [
+    "CENA BILETU 39 ZŁ",
+    "CENA BILETU 45 ZŁ"
+   ],
+   "war": "Trasa krótka 39 zł, długa 45 zł. Trzeba zarezerwować przez telefon. Dzieci do 6 lat za darmo.",
+   "opis": "",
+   "url": "https://bunkry.pl/cennik/",
+   "zrd": "2027-01-01",
+   "kwDo": 45,
+   "ulg": "35–40 zł"
+  },
+  {
    "id": "slubice-lodowisko",
    "woj": "lubuskie",
    "miasto": "Słubice",
@@ -1158,6 +1262,23 @@
    "opis": "",
    "url": "https://www.termybukovina.pl/bilety-rodzinne",
    "zrd": "2026-12-31"
+  },
+  {
+   "id": "kasina-wielka-stok",
+   "woj": "malopolskie",
+   "miasto": "Kasina Wielka",
+   "kat": "narty",
+   "t": "Stok narciarski Kasina",
+   "kw": 140,
+   "pod": "za 3 godziny jazdy",
+   "cyt": [
+    "3H 1 zł 84 zł 126 zł 140 zł"
+   ],
+   "war": "Dzieci (rocznik 2011–2021) 84 zł, uczniowie i studenci 126 zł. Do 15:00: 180 zł.",
+   "opis": "",
+   "url": "https://kasinaski.pl/cenniki/cennik-karnetow-narciarskich/",
+   "zrd": "2027-01-01",
+   "ulg": "84–126 zł"
   },
   {
    "id": "krakow-akukuu-bratyslawska",
@@ -1442,6 +1563,23 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "krynica-slotwiny-stok",
+   "woj": "malopolskie",
+   "miasto": "Krynica-Zdrój",
+   "kat": "narty",
+   "t": "Stok narciarski Słotwiny Arena",
+   "kw": 140,
+   "pod": "za 3 godziny jazdy",
+   "cyt": [
+    "3H 1 zł 84 zł 126 zł 140 zł"
+   ],
+   "war": "Dzieci (rocznik 2011–2021) 84 zł, uczniowie i studenci 126 zł. Do 15:00: 180 zł.",
+   "opis": "",
+   "url": "https://slotwinyarena.pl/cennik/cennik-karnetow-narciarskich/",
+   "zrd": "2027-01-01",
+   "ulg": "84–126 zł"
+  },
+  {
    "id": "mszana-dolna-lodowisko",
    "woj": "malopolskie",
    "miasto": "Mszana Dolna",
@@ -1459,6 +1597,23 @@
    "lyzwy": 17,
    "url": "https://mszana-dolna.pl/aktualnosci/post/kryte-lodowisko-w-mszanie-dolnej-rozpoczyna-sezon-2026-2027",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "niedzica-zamek",
+   "woj": "malopolskie",
+   "miasto": "Niedzica",
+   "kat": "muzeum",
+   "t": "Zamek w Niedzicy",
+   "kw": 40,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny - 40 zł"
+   ],
+   "war": "Dzieci do 5 lat za darmo.",
+   "opis": "",
+   "url": "https://zamekniedzica.pl/godziny-otwarcia-i-ceny-biletow.html",
+   "zrd": "2027-01-01",
+   "ulg": "30 zł"
   },
   {
    "id": "niepolomice-plywalnia",
@@ -1511,6 +1666,23 @@
    "ulg": "18–20 zł",
    "url": "https://mok.olkusz.pl/index.php/kino",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "szaflary-termy",
+   "woj": "malopolskie",
+   "miasto": "Szaflary",
+   "kat": "basen",
+   "t": "Termy Szaflary",
+   "kw": 149,
+   "pod": "za 2,5 godziny",
+   "cyt": [
+    "Bilet normalny od 89 zł 149 zł"
+   ],
+   "war": "Cena w kasie za 2,5 godziny. Przez internet od 89 zł, więc warto kupić wcześniej.",
+   "opis": "",
+   "url": "https://www.termyszaflary.com/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "139 zł"
   },
   {
    "id": "zakopane-muzeum-tatrzanskie",
@@ -2087,6 +2259,25 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "opole-chata-zagadek",
+   "woj": "opolskie",
+   "miasto": "Opole",
+   "kat": "rozrywka",
+   "t": "Escape room Chata Zagadek",
+   "kw": 120,
+   "pod": "za całą grupę",
+   "cyt": [
+    "Grupa 2 osobowa – 120 zł",
+    "Grupa 4 osobowa – 180 zł",
+    "Grupa 6 osobowa – 220 zł"
+   ],
+   "war": "2 osoby 120 zł, 3 osoby 160 zł, 4 osoby 180 zł, 5 osób 200 zł, 6 osób 220 zł.",
+   "opis": "",
+   "url": "https://chatazagadek.pl/cennik/",
+   "zrd": "2027-01-01",
+   "kwDo": 220
+  },
+  {
    "id": "opole-dzungla",
    "woj": "opolskie",
    "miasto": "Opole",
@@ -2120,6 +2311,24 @@
    "ulg": "20 zł",
    "url": "https://kinomeduza.pl/bilety/",
    "zrd": "2026-12-29"
+  },
+  {
+   "id": "opole-muzeum-piosenki",
+   "woj": "opolskie",
+   "miasto": "Opole",
+   "kat": "muzeum",
+   "t": "Muzeum Polskiej Piosenki",
+   "kw": 33,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 33 PLN"
+   ],
+   "war": "We wtorki wystawa stała za darmo.",
+   "opis": "",
+   "url": "https://muzeumpiosenki.pl/zaplanuj-wizyte/",
+   "zrd": "2027-01-01",
+   "ulg": "25 zł",
+   "rodz": 70
   },
   {
    "id": "opole-odskocznia",
@@ -2172,6 +2381,58 @@
    "ulg": "35 zł",
    "url": "https://zoo.opole.pl/bilety/",
    "zrd": "2026-12-31"
+  },
+  {
+   "id": "arlamow-stok-narciarski",
+   "woj": "podkarpackie",
+   "miasto": "Arłamów",
+   "kat": "narty",
+   "t": "Stok narciarski Arłamów",
+   "kw": 120,
+   "pod": "za 2 godziny jazdy",
+   "cyt": [
+    "kosztuje 160 zł, karnet 2-godzinny 120 zł"
+   ],
+   "war": "Cały dzień 160 zł.",
+   "opis": "",
+   "url": "https://www.arlamow.pl/sport-cennik",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "bobrka-muzeum-nafty",
+   "woj": "podkarpackie",
+   "miasto": "Bóbrka",
+   "kat": "muzeum",
+   "t": "Muzeum Przemysłu Naftowego w Bóbrce",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "normalny 25,00 zł, ulgowy 15,00 zł"
+   ],
+   "war": "W poniedziałki nieczynne. Zimą do 15:00.",
+   "opis": "",
+   "url": "https://bobrka.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "15 zł",
+   "rodz": 64
+  },
+  {
+   "id": "krosno-centrum-szkla",
+   "woj": "podkarpackie",
+   "miasto": "Krosno",
+   "kat": "muzeum",
+   "t": "Centrum Dziedzictwa Szkła",
+   "kw": 42,
+   "pod": "za osobę",
+   "cyt": [
+    "(budynek główny + piwnice) - 42 PLN",
+    "(budynek główny) - 33 PLN"
+   ],
+   "war": "Bez piwnic 33 zł.",
+   "opis": "",
+   "url": "https://miastoszkla.pl/informacje-cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "35 zł"
   },
   {
    "id": "krosno-muzeum-podkarpackie",
@@ -2257,6 +2518,22 @@
    "kwDo": 160,
    "url": "https://galaktyka.rzeszow.pl/cennik",
    "zrd": "2026-12-31"
+  },
+  {
+   "id": "rzeszow-gokarty-icf",
+   "woj": "podkarpackie",
+   "miasto": "Rzeszów",
+   "kat": "rozrywka",
+   "t": "Gokarty ICF Karting",
+   "kw": 60,
+   "pod": "za 8 minut jazdy",
+   "cyt": [
+    "duży gokart 60 zł, gokart dziecięcy 50 zł"
+   ],
+   "war": "Dla dzieci (125–140 cm wzrostu) 50 zł. Za pierwszym razem dolicz 10 zł za kartę i 10 zł za kominiarkę.",
+   "opis": "",
+   "url": "https://icfkarting.pl/cennik/",
+   "zrd": "2027-01-01"
   },
   {
    "id": "rzeszow-jumpworld",
@@ -2585,6 +2862,25 @@
    "rodz": 60,
    "url": "https://muzeum.suwalki.pl/zwiedzanie/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "szelment-stok",
+   "woj": "podlaskie",
+   "miasto": "Szelment",
+   "kat": "narty",
+   "t": "Stok narciarski WOSiR Szelment",
+   "kw": 50,
+   "pod": "za godzinę jazdy",
+   "cyt": [
+    "Normalny 1 godzina 50 zł",
+    "Normalny 1 godzina 60 zł"
+   ],
+   "war": "Godzina: w tygodniu 50 zł, w weekend i święta 60 zł. Cały dzień 160–170 zł. Kaucja 20 zł.",
+   "opis": "",
+   "url": "https://wosir-szelment.pl/atrakcje/zasniezony-szelment-zima/cennik-zimowy/",
+   "zrd": "2027-01-01",
+   "kwDo": 60,
+   "ulg": "40–50 zł"
   },
   {
    "id": "tykocin-synagoga",
@@ -2982,6 +3278,41 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "reda-aquapark",
+   "woj": "pomorskie",
+   "miasto": "Reda",
+   "kat": "basen",
+   "t": "Aquapark Reda",
+   "kw": 95,
+   "pod": "za 2 godziny",
+   "cyt": [
+    "2 godziny | 95 zł / 75 zł | 130 zł / 115 zł"
+   ],
+   "war": "W droższe dni (oznaczone „Weekend Plus”) 130 zł. Cały dzień 145–175 zł.",
+   "opis": "",
+   "url": "https://aquaparkreda.pl/cennik.md",
+   "zrd": "2027-01-01",
+   "kwDo": 130,
+   "ulg": "75–115 zł"
+  },
+  {
+   "id": "sopot-aquapark",
+   "woj": "pomorskie",
+   "miasto": "Sopot",
+   "kat": "basen",
+   "t": "Aquapark Sopot",
+   "kw": 75,
+   "pod": "za godzinę",
+   "cyt": [
+    "Normalny 75 zł 135 zł 175 zł"
+   ],
+   "war": "3 godziny 135 zł, cały dzień 175 zł. Ceny do 31 stycznia 2027.",
+   "opis": "",
+   "url": "https://aquaparksopot.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "65 zł"
+  },
+  {
    "id": "sopot-limitless",
    "woj": "pomorskie",
    "miasto": "Sopot",
@@ -2997,6 +3328,24 @@
    "opis": "",
    "url": "https://sopotlimitless.pl/cennik/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "szymbark-stok-koszalkowo",
+   "woj": "pomorskie",
+   "miasto": "Szymbark",
+   "kat": "narty",
+   "t": "Stok narciarski Koszałkowo-Wieżyca",
+   "kw": 70,
+   "pod": "za godzinę jazdy",
+   "cyt": [
+    "1 - godzinna 70 zł/podstawowa 60 zł/ulgowa",
+    "2 - godzinna 120 zł/podstawowa"
+   ],
+   "war": "2 godziny 120 zł, 4 godziny 140 zł. Kaucja 20 zł gotówką.",
+   "opis": "",
+   "url": "https://www.wiezyca.pl/cennik/",
+   "zrd": "2027-01-01",
+   "ulg": "60 zł"
   },
   {
    "id": "slupsk-bialy-spichlerz",
@@ -3187,6 +3536,23 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "podzamcze-zamek-ogrodzieniec",
+   "woj": "slaskie",
+   "miasto": "Podzamcze",
+   "kat": "muzeum",
+   "t": "Zamek Ogrodzieniec",
+   "kw": 30,
+   "pod": "za osobę",
+   "cyt": [
+    "30zł/os NORMALNY 21zł/os ULGOWY"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://www.zamek-ogrodzieniec.pl/kategorie/ceny-biletow",
+   "zrd": "2027-01-01",
+   "ulg": "21 zł"
+  },
+  {
    "id": "ruda-slaska-aquadrom",
    "woj": "slaskie",
    "miasto": "Ruda Śląska",
@@ -3221,6 +3587,59 @@
    "kwDo": 120,
    "url": "https://pinkbowling.pl/ruda/",
    "zrd": "2026-12-30"
+  },
+  {
+   "id": "tarnowskie-gory-kopalnia-srebra",
+   "woj": "slaskie",
+   "miasto": "Tarnowskie Góry",
+   "kat": "muzeum",
+   "t": "Zabytkowa Kopalnia Srebra",
+   "kw": 89,
+   "pod": "za osobę",
+   "cyt": [
+    "89,00 PLN - bilet normalny 78,00 PLN - bilet ulgowy"
+   ],
+   "war": "Cena przez internet, od 1 stycznia 2027. Rodzina 2+2: 312 zł.",
+   "opis": "",
+   "url": "https://www.bilety.kopalniasrebra.pl/index/cennik.html",
+   "zrd": "2027-01-01",
+   "ulg": "78 zł"
+  },
+  {
+   "id": "tarnowskie-gory-sztolnia-pstraga",
+   "woj": "slaskie",
+   "miasto": "Tarnowskie Góry",
+   "kat": "muzeum",
+   "t": "Sztolnia Czarnego Pstrąga – spływ łodzią",
+   "kw": 78,
+   "pod": "za osobę",
+   "cyt": [
+    "78,00 PLN - bilet normalny 67,00 PLN - bilet ulgowy"
+   ],
+   "war": "Cena przez internet, od 1 stycznia 2027. Rodzina 2+2: 268 zł.",
+   "opis": "",
+   "url": "https://www.bilety.kopalniasrebra.pl/index/cennik.html",
+   "zrd": "2027-01-01",
+   "ulg": "67 zł"
+  },
+  {
+   "id": "tychy-wodny-park",
+   "woj": "slaskie",
+   "miasto": "Tychy",
+   "kat": "basen",
+   "t": "Wodny Park Tychy",
+   "kw": 28,
+   "pod": "za godzinę",
+   "cyt": [
+    "1 godz. 28 zł 22 zł 21 zł",
+    "1 godz. 39 zł 31 zł 28 zł"
+   ],
+   "war": "Godzina: w tygodniu do 15:00 28 zł, po 15:00 29 zł, w weekend i święta 39 zł.",
+   "opis": "",
+   "url": "https://wodnypark.tychy.pl/cennik",
+   "zrd": "2027-01-01",
+   "kwDo": 39,
+   "ulg": "22–31 zł"
   },
   {
    "id": "zory-twinpigs-arena",
@@ -3334,6 +3753,39 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "krajno-aleja-miniatur",
+   "woj": "swietokrzyskie",
+   "miasto": "Krajno-Zagórze",
+   "kat": "rozrywka",
+   "t": "Aleja Miniatur – park miniatur",
+   "kw": 42,
+   "pod": "za osobę",
+   "cyt": [
+    "od 1.12.2026 do 1.03.2027 42 zł"
+   ],
+   "war": "Cena zimowa, do 1 marca 2027. Kino 6D osobno 15 zł.",
+   "opis": "",
+   "url": "https://sabatkrajno.pl/cennik/cennik-cennik-zimowy/",
+   "zrd": "2027-01-01"
+  },
+  {
+   "id": "krajno-stok-narciarski",
+   "woj": "swietokrzyskie",
+   "miasto": "Krajno-Zagórze",
+   "kat": "narty",
+   "t": "Stok narciarski Sabat Krajno",
+   "kw": 95,
+   "pod": "za 2 godziny jazdy",
+   "cyt": [
+    "2 godz. 95,00 zł od 66,50 zł",
+    "Całodzienny 160,00 zł od 112,00 zł"
+   ],
+   "war": "Cały dzień 160 zł. Przez internet z wyprzedzeniem od 66,50 zł za 2 godziny.",
+   "opis": "",
+   "url": "https://sabatkrajno.pl/cennik/cennik-cennik-zimowy/",
+   "zrd": "2027-01-01"
+  },
+  {
    "id": "ostrowiec-kino-etiuda",
    "woj": "swietokrzyskie",
    "miasto": "Ostrowiec Świętokrzyski",
@@ -3400,6 +3852,24 @@
    "ulg": "12 zł",
    "url": "https://muzeum.skarzysko.pl/",
    "zrd": "2026-12-30"
+  },
+  {
+   "id": "solec-zdroj-baseny-mineralne",
+   "woj": "swietokrzyskie",
+   "miasto": "Solec-Zdrój",
+   "kat": "basen",
+   "t": "Baseny Mineralne",
+   "kw": 39,
+   "pod": "za godzinę z kwadransem",
+   "cyt": [
+    "39,00 zł / 1 godz. + 15 min. 48,00 zł / 1 godz.+15 min."
+   ],
+   "war": "Godzina i 15 minut: w tygodniu 39 zł, w weekend i święta 48 zł. Dwie godziny 71–86 zł.",
+   "opis": "",
+   "url": "https://www.basenymineralne.pl/cennik-biletow",
+   "zrd": "2027-01-01",
+   "kwDo": 48,
+   "ulg": "35–42 zł"
   },
   {
    "id": "elblag-muzeum",
@@ -3470,6 +3940,23 @@
    "zrd": "2027-01-01"
   },
   {
+   "id": "gierloz-wilczy-szaniec",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Gierłoż",
+   "kat": "muzeum",
+   "t": "Wilczy Szaniec – kwatera Hitlera",
+   "kw": 25,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 25 zł 30 zł"
+   ],
+   "war": "Cena do końca marca. Parking osobno 15 zł. Dzieci do 6 lat za darmo.",
+   "opis": "",
+   "url": "https://wilczy-szaniec.pl/zwiedzanie/",
+   "zrd": "2027-01-01",
+   "ulg": "20 zł"
+  },
+  {
    "id": "gizycko-bowlingpub",
    "woj": "warminsko-mazurskie",
    "miasto": "Giżycko",
@@ -3502,6 +3989,25 @@
    "ulg": "19 zł",
    "url": "https://kino.gizycko.pl/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "kurzetnik-lodowisko",
+   "woj": "warminsko-mazurskie",
+   "miasto": "Kurzętnik",
+   "kat": "lodowisko",
+   "t": "Lodowisko Kurza Góra",
+   "kw": 22,
+   "pod": "za wejście",
+   "cyt": [
+    "Bilet normalny 22 zł",
+    "wypożyczenie łyżew 15 zł"
+   ],
+   "war": "Dzieci do 4 lat 1 zł.",
+   "opis": "",
+   "url": "https://kurzagora.pl/cennik-lodowisko/",
+   "zrd": "2027-01-01",
+   "ulg": "17 zł",
+   "lyzwy": 15
   },
   {
    "id": "ketrzyn-kino-gwiazda",

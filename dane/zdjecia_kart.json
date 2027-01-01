@@ -1184,6 +1184,76 @@
     "adres": "https://pixabay.com/photos/giraffes-animals-mammals-1330814/",
     "licencja": "Pixabay Content License"
    }
+  ],
+  "narty": [
+   {
+    "plik": "narty-1.webp",
+    "autor": "12019",
+    "adres": "https://pixabay.com/photos/skis-ski-slope-sports-winter-snow-1785285/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "narty-2.webp",
+    "autor": "Simon",
+    "adres": "https://pixabay.com/photos/chairlift-alpine-skiing-to-ski-2080001/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "narty-3.webp",
+    "autor": "nervosa22",
+    "adres": "https://pixabay.com/photos/snow-winter-mountain-cold-sports-3162950/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "narty-4.webp",
+    "autor": "Scros",
+    "adres": "https://pixabay.com/photos/snowboarding-winter-snow-snowboard-554048/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "narty-5.webp",
+    "autor": "distelAPPArath",
+    "adres": "https://pixabay.com/photos/chairlift-ski-lift-lift-ski-area-6902181/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "narty-6.webp",
+    "autor": "AS_Photography",
+    "adres": "https://pixabay.com/photos/gondola-lift-ski-station-trolley-1949683/",
+    "licencja": "Pixabay Content License"
+   }
+  ],
+  "kopalnia": [
+   {
+    "plik": "kopalnia-1.webp",
+    "autor": "hangela",
+    "adres": "https://pixabay.com/photos/coal-black-mineral-underground-1626368/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kopalnia-2.webp",
+    "autor": "24ox24",
+    "adres": "https://pixabay.com/photos/mine-underground-machine-dark-462318/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kopalnia-3.webp",
+    "autor": "kobitriki",
+    "adres": "https://pixabay.com/photos/cave-tunnel-underground-entrance-94193/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kopalnia-4.webp",
+    "autor": "DariuszSankowski",
+    "adres": "https://pixabay.com/photos/tunnel-corridor-brick-the-darkness-957963/",
+    "licencja": "Pixabay Content License"
+   },
+   {
+    "plik": "kopalnia-5.webp",
+    "autor": "Camera-man",
+    "adres": "https://pixabay.com/photos/mine-carts-rusty-rust-train-5087418/",
+    "licencja": "Pixabay Content License"
+   }
   ]
  }
 }

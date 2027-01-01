@@ -9,8 +9,8 @@ const blad = k => ['id', 'woj', 'miasto', 'kat', 't', 'pod', 'url', 'zrd'].filte
 // cena odczytana dawniej niż 35 dni temu = karta znika (jak „stałe niedrogie miejsca”)
 const karty = (s, dzis) => U.karty.filter(k => k.stan !== 'brak' && (!s || k.woj === s) && !blad(k).length && k.zrd >= plus(dzis, -35)).sort((a, b) => a.miasto.localeCompare(b.miasto, 'pl') || a.kw - b.kw);
 // rodzaj do przycisków nad listą (kolejność = kolejność przycisków)
-const GR = [['lod', 'Lodowiska'], ['bas', 'Baseny'], ['dzi', 'Sale zabaw'], ['kre', 'Kręgle'], ['muz', 'Muzea'], ['zoo', 'Zoo i nauka'], ['kin', 'Kina'], ['inn', 'Inne']], ILE = 12;
-const grupa = k => k.kat === 'lodowisko' ? 'lod' : k.kat === 'basen' || k.kat === 'spa' ? 'bas' : /kręg|bilard/i.test(k.t) ? 'kre' : /trampolin|sala zabaw|centrum zabaw|park rozrywki/i.test(k.t) ? 'dzi' : k.kat === 'zoo' || /planetarium|obserwatorium|centrum nauki|epi-centrum|experyment/i.test(k.t) ? 'zoo' : k.kat === 'kino' || k.kat === 'teatr' ? 'kin' : k.kat === 'muzeum' ? 'muz' : 'inn';
+const GR = [['lod', 'Lodowiska'], ['bas', 'Baseny'], ['dzi', 'Sale zabaw'], ['kre', 'Kręgle'], ['muz', 'Muzea'], ['zoo', 'Zoo i nauka'], ['kin', 'Kina'], ['nar', 'Narty'], ['inn', 'Inne']], ILE = 12;
+const grupa = k => k.kat === 'lodowisko' ? 'lod' : k.kat === 'basen' || k.kat === 'spa' ? 'bas' : /kręg|bilard/i.test(k.t) ? 'kre' : /trampolin|sala zabaw|centrum zabaw|park rozrywki/i.test(k.t) ? 'dzi' : k.kat === 'zoo' || /planetarium|obserwatorium|centrum nauki|epi-centrum|experyment/i.test(k.t) ? 'zoo' : k.kat === 'kino' || k.kat === 'teatr' ? 'kin' : k.kat === 'narty' ? 'nar' : k.kat === 'muzeum' ? 'muz' : 'inn';
 const data = d => +d.slice(8) + '.' + d.slice(5, 7);
 function karta(k, h, polska) {
   const e = h.esc, w = [k.ulg && `Ulgowy ${k.ulg}.`, k.rodz && `Rodzina 2+2: ${zl(k.rodz)}.`].filter(Boolean).join(' ');

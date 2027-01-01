@@ -6,7 +6,7 @@ const U = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 
 // temat z tytułu (kolejność ma znaczenie – pierwsze trafienie), potem z rodzaju miejsca
 const SLOWA = [
   ['malbork', /malbork/i], ['warszawazamek', /zamek królewski w warszawie/i],
-  ['lodowisko', /lodowisk|ślizgawk|łyżw/i], ['koncert', /karaoke/i], ['sport', /ping-?pong|rzutki|bieganie/i], ['zamek', /podziemn/i],
+  ['lodowisko', /lodowisk|ślizgawk|łyżw/i], ['koncert', /karaoke/i], ['sport', /ping-?pong|rzutki|bieganie/i], ['kopalnia', /kopalni|sztolni/i], ['narty', /narciar|wyciąg/i], ['zamek', /podziemn|szaniec/i],
   ['termy', /\bterm[yaieó]|termal|aquapark|park wodny|suntago|tropikana/i], ['sauna', /saun|spa\b|jacuzzi|bani[aeę]\b/i], 
   ['sol', /tężni|grot[aąęy] soln|solank/i], ['basen', /basen|pływal|pływani/i], ['kregle', /(^|[^o])kręg(le|iel|li|la)|bowling/i], ['bilard', /bilard|snooker/i], ['gokarty', /gokart|kart(ing|s)\b|crazy carts/i],
   ['scianka', /ściank|wspinacz|boulder/i], ['laser', /laser|escape|paintball|strzeln|vr\b/i], ['miniGolf', /mini ?golf|golf/i],
