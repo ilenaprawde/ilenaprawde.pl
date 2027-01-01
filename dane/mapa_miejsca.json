@@ -1,0 +1,840 @@
+{
+ "_info": "Próba mapy miejsc (1.01.2027, mazowieckie, /proba/mapa/). Adresy ze stron organizatorów, współrzędne z państwowej usługi adresowej GUGiK (UUG). „reguly”: wzorzec w „adres strony | organizator | tytuł” → punkty; brak punktu = karta pod mapą, nigdy punkt zgadywany.",
+ "punkty": {
+  "Warszawa, Powstańców Śląskich 126A": {
+   "a": "Powstańców Śląskich 126A, Warszawa",
+   "y": 52.26591,
+   "x": 20.93234
+  },
+  "Warszawa, Ptasia 2": {
+   "a": "Ptasia 2, Warszawa",
+   "y": 52.24012,
+   "x": 21.00173
+  },
+  "Warszawa, Zgrupowania AK Kampinos 15": {
+   "a": "Zgrupowania AK Kampinos 15, Warszawa",
+   "y": 52.29535,
+   "x": 20.93013
+  },
+  "Warszawa, Plac Defilad 1": {
+   "a": "Plac Defilad 1, Warszawa",
+   "y": 52.23192,
+   "x": 21.00678
+  },
+  "Warszawa, Aleje Jerozolimskie 148": {
+   "a": "Aleje Jerozolimskie 148, Warszawa",
+   "y": 52.21243,
+   "x": 20.95173
+  },
+  "Łomianki, Staszica 2": {
+   "a": "Staszica 2, Łomianki",
+   "y": 52.34364,
+   "x": 20.87424
+  },
+  "Warszawa, Generała Kazimierza Ziemskiego 22": {
+   "a": "Ziemskiego 22, Warszawa",
+   "y": 52.25914,
+   "x": 21.17739
+  },
+  "Warszawa, Keniga 20": {
+   "a": "Keniga 20, Warszawa",
+   "y": 52.19637,
+   "x": 20.86748
+  },
+  "Warszawa, Armii Krajowej 72": {
+   "a": "Armii Krajowej 72, Warszawa",
+   "y": 52.2499,
+   "x": 21.23186
+  },
+  "Ostrołęka, Warszawska 2A": {
+   "a": "Warszawska 2A, Ostrołęka",
+   "y": 53.08747,
+   "x": 21.55633
+  },
+  "Ostrołęka, Generała Józefa Bema 8": {
+   "a": "Generała Józefa Bema 8, Ostrołęka",
+   "y": 53.08456,
+   "x": 21.56661
+  },
+  "Warszawa, Puławska 113A": {
+   "a": "Puławska 113A, Warszawa",
+   "y": 52.18903,
+   "x": 21.02825
+  },
+  "Warszawa, Agrykola 1": {
+   "a": "Agrykola 1, Warszawa",
+   "y": 52.21516,
+   "x": 21.03581
+  },
+  "Warszawa, Rynek Starego Miasta 28": {
+   "a": "Rynek Starego Miasta 28, Warszawa",
+   "y": 52.25028,
+   "x": 21.01199
+  },
+  "Warszawa, Aleja Stanów Zjednoczonych 24": {
+   "a": "Aleja Stanów Zjednoczonych 24, Warszawa",
+   "y": 52.22905,
+   "x": 21.06643
+  },
+  "Warszawa, Gałczyńskiego 3": {
+   "a": "Gałczyńskiego 3, Warszawa",
+   "y": 52.23424,
+   "x": 21.01981
+  },
+  "Radom, Rynek 11": {
+   "a": "Rynek 11, Radom",
+   "y": 51.40265,
+   "x": 21.14218
+  },
+  "Pruszków, Jana Pawła II 2": {
+   "a": "Jana Pawła II 2, Pruszków",
+   "y": 52.16475,
+   "x": 20.80869
+  },
+  "Warszawa, Potocka 1": {
+   "a": "Potocka 1, Warszawa",
+   "y": 52.27763,
+   "x": 20.98565
+  },
+  "Radom, Bulwarowa 19": {
+   "a": "Bulwarowa 19, Radom",
+   "y": 51.39072,
+   "x": 21.11147
+  },
+  "Warszawa, Plac Zamkowy 4": {
+   "a": "Plac Zamkowy 4, Warszawa",
+   "y": 52.24774,
+   "x": 21.01413
+  },
+  "Mińsk Mazowiecki, Stefana Okrzei 16": {
+   "a": "Stefana Okrzei 16, Mińsk Mazowiecki",
+   "y": 52.18071,
+   "x": 21.55558
+  },
+  "Płock, Kwiatka 7": {
+   "a": "Kwiatka 7, Płock",
+   "y": 52.54453,
+   "x": 19.68918
+  },
+  "Wyszogród, Rynek 1": {
+   "a": "Rynek 1, Wyszogród",
+   "y": 52.38562,
+   "x": 20.19197
+  },
+  "Ząbki, Juliusza Słowackiego 21": {
+   "a": "Juliusza Słowackiego 21, Ząbki",
+   "y": 52.29219,
+   "x": 21.12214
+  },
+  "Płock, Kazimierza Wielkiego 11B": {
+   "a": "Kazimierza Wielkiego 11B, Płock",
+   "y": 52.54565,
+   "x": 19.68181
+  },
+  "Siedlce, Jana Pawła II 8": {
+   "a": "Jana Pawła II 8, Siedlce",
+   "y": 52.17861,
+   "x": 22.29675
+  },
+  "Płock, Tumska 8": {
+   "a": "Tumska 8, Płock",
+   "y": 52.5435,
+   "x": 19.69027
+  },
+  "Sochaczew, Plac Kościuszki 12": {
+   "a": "Plac Kościuszki 12, Sochaczew",
+   "y": 52.23001,
+   "x": 20.23708
+  },
+  "Warszawa, Kozia 11": {
+   "a": "Kozia 11, Warszawa",
+   "y": 52.24498,
+   "x": 21.01323
+  },
+  "Warszawa, Stanisława Kostki Potockiego 10/16": {
+   "a": "Stanisława Kostki Potockiego 10/16, Warszawa",
+   "y": 52.16497,
+   "x": 21.08667
+  },
+  "Wiączemin Polski 25": {
+   "a": "Wiączemin Polski 25",
+   "y": 52.44556,
+   "x": 19.87373
+  },
+  "Warszawa, Kredytowa 1": {
+   "a": "Kredytowa 1, Warszawa",
+   "y": 52.2382,
+   "x": 21.01227
+  },
+  "Płock, Kolegialna 6": {
+   "a": "Kolegialna 6, Płock",
+   "y": 52.54372,
+   "x": 19.69152
+  },
+  "Warszawa, Jazdów 2": {
+   "a": "Jazdów 2, Warszawa",
+   "y": 52.21952,
+   "x": 21.03038
+  },
+  "Garwolin, Mazowiecka 22": {
+   "a": "Mazowiecka 22, Garwolin",
+   "y": 51.8998,
+   "x": 21.60655
+  },
+  "Warszawa, Malownicza 31": {
+   "a": "Malownicza 31, Warszawa",
+   "y": 52.17742,
+   "x": 20.9398
+  },
+  "Warszawa, Rokosowska 10": {
+   "a": "Rokosowska 10, Warszawa",
+   "y": 52.2149,
+   "x": 20.9728
+  },
+  "Warszawa, V Poprzeczna 22": {
+   "a": "V Poprzeczna 22, Warszawa",
+   "y": 52.21948,
+   "x": 21.16246
+  },
+  "Płock, Stary Rynek 1": {
+   "a": "Stary Rynek 1, Płock",
+   "y": 52.54524,
+   "x": 19.68459
+  },
+  "Warszawa, Strumykowa 21": {
+   "a": "Strumykowa 21, Warszawa",
+   "y": 52.33052,
+   "x": 20.94482
+  },
+  "Warszawa, Gubinowska 28": {
+   "a": "Gubinowska 28/30, Warszawa",
+   "y": 52.17379,
+   "x": 21.06871
+  },
+  "Warszawa, Plac Konesera 4": {
+   "a": "Plac Konesera 4, Warszawa",
+   "y": 52.25559,
+   "x": 21.04528
+  },
+  "Warszawa, Łabiszyńska 20": {
+   "a": "Łabiszyńska 20, Warszawa",
+   "y": 52.29887,
+   "x": 21.03338
+  },
+  "Warszawa, Górczewska 69/73": {
+   "a": "Górczewska 69/73, Warszawa",
+   "y": 52.23743,
+   "x": 20.9537
+  },
+  "Warszawa, Nowoursynowska 166": {
+   "a": "Nowoursynowska 166, Warszawa",
+   "y": 52.16312,
+   "x": 21.04772
+  },
+  "Warszawa, Gładka 18": {
+   "a": "Gładka 18, Warszawa",
+   "y": 52.18791,
+   "x": 20.96021
+  },
+  "Warszawa, Rotmistrza Witolda Pileckiego 122": {
+   "a": "Rotmistrza Witolda Pileckiego 122, Warszawa",
+   "y": 52.14312,
+   "x": 21.03899
+  },
+  "Warszawa, Księdza Trojdena 2C": {
+   "a": "Księdza Trojdena 2C, Warszawa",
+   "y": 52.20564,
+   "x": 20.98249
+  },
+  "Warszawa, Generała Tadeusza Bora-Komorowskiego 40": {
+   "a": "Generała Tadeusza Bora-Komorowskiego 40, Warszawa",
+   "y": 52.2266,
+   "x": 21.08693
+  },
+  "Żyrardów, Rotmistrza Witolda Pileckiego 25/27": {
+   "a": "Rotmistrza Witolda Pileckiego 25/27, Żyrardów",
+   "y": 52.06766,
+   "x": 20.44648
+  },
+  "Warszawa, Michała Kajki 69": {
+   "a": "Michała Kajki 69, Warszawa",
+   "y": 52.21959,
+   "x": 21.16336
+  },
+  "Siedlce, Jana Pawła II 6": {
+   "a": "Jana Pawła II 6, Siedlce",
+   "y": 52.17839,
+   "x": 22.29746
+  },
+  "Warszawa, Generała Władysława Andersa 5": {
+   "a": "Generała Władysława Andersa 5, Warszawa",
+   "y": 52.24496,
+   "x": 20.99972
+  },
+  "Płock, Czwartaków 6": {
+   "a": "Czwartaków 6, Płock",
+   "y": 52.5345,
+   "x": 19.75193
+  },
+  "Warszawa, Jagiellońska 82B": {
+   "a": "Jagiellońska 82B, Warszawa",
+   "y": 52.27287,
+   "x": 21.01679
+  },
+  "Warszawa, Aleje Jerozolimskie 179": {
+   "a": "Aleje Jerozolimskie 179, Warszawa",
+   "y": 52.21306,
+   "x": 20.95511
+  },
+  "Warszawa, Zawodzie 16": {
+   "a": "Zawodzie 16, Warszawa",
+   "y": 52.18255,
+   "x": 21.08712
+  },
+  "Warszawa, Aleja Rzeczypospolitej 6": {
+   "a": "Aleja Rzeczypospolitej 6, Warszawa",
+   "y": 52.15837,
+   "x": 21.07537
+  },
+  "Warszawa, Towarowa 3": {
+   "a": "Towarowa 3, Warszawa",
+   "y": 52.22623,
+   "x": 20.98736
+  },
+  "Ciechanów, Zamkowa 1": {
+   "a": "Zamkowa 1, Ciechanów",
+   "y": 52.88393,
+   "x": 20.618
+  },
+  "Warszawa, Solec 24": {
+   "a": "Solec 24, Warszawa",
+   "y": 52.23344,
+   "x": 21.03667
+  },
+  "Warszawa, Grzybowska 79": {
+   "a": "Grzybowska 79, Warszawa",
+   "y": 52.23285,
+   "x": 20.98092
+  },
+  "Warszawa, Gwardii 4": {
+   "a": "Gwardii 4, Warszawa",
+   "y": 52.26395,
+   "x": 21.00054
+  },
+  "Warszawa, Gwardii 1": {
+   "a": "Gwardii 1, Warszawa",
+   "y": 52.26492,
+   "x": 21.00061
+  },
+  "Warszawa, Plac Wilsona 2": {
+   "a": "Plac Wilsona 2, Warszawa",
+   "y": 52.26956,
+   "x": 20.98672
+  },
+  "Wręcza, Nowy Świat 1": {
+   "a": "Nowy Świat 1, Wręcza",
+   "y": 51.98797,
+   "x": 20.46014
+  },
+  "Warszawa, Łazienkowska 6A": {
+   "a": "Łazienkowska 6A, Warszawa",
+   "y": 52.22185,
+   "x": 21.04215
+  },
+  "Warszawa, Ratuszowa 1/3": {
+   "a": "Ratuszowa 1/3, Warszawa",
+   "y": 52.25408,
+   "x": 21.0231
+  },
+  "Warszawa, Łopuszańska 22": {
+   "a": "Łopuszańska 22, Warszawa",
+   "y": 52.19204,
+   "x": 20.95148
+  },
+  "Warszawa, Wał Miedzeszyński 646": {
+   "a": "Wał Miedzeszyński 646, Warszawa",
+   "y": 52.2211,
+   "x": 21.08896
+  },
+  "Opacz-Kolonia, Aleje Jerozolimskie 254": {
+   "a": "Aleje Jerozolimskie 254, Opacz-Kolonia",
+   "y": 52.18176,
+   "x": 20.88991
+  },
+  "Warszawa, Wybrzeże Kościuszkowskie 20": {
+   "a": "Wybrzeże Kościuszkowskie 20, Warszawa",
+   "y": 52.24189,
+   "x": 21.02807
+  },
+  "Warszawa, Merliniego 4": {
+   "a": "Merliniego 4, Warszawa",
+   "y": 52.19503,
+   "x": 21.02596
+  },
+  "Warszawa, Jagiellońska 88": {
+   "a": "Jagiellońska 88, Warszawa",
+   "y": 52.2886,
+   "x": 21.00643
+  },
+  "Ząbki, Juliusza Słowackiego 23": {
+   "a": "Juliusza Słowackiego 23, Ząbki",
+   "y": 52.29048,
+   "x": 21.12167
+  }
+ },
+ "reguly": [
+  {
+   "r": "Muzeum Bitwy Warszawskiej",
+   "p": []
+  },
+  {
+   "r": "Wyszogrodz",
+   "p": [
+    "Wyszogród, Rynek 1"
+   ]
+  },
+  {
+   "r": "muzeumciechanow",
+   "p": [
+    "Ciechanów, Zamkowa 1"
+   ]
+  },
+  {
+   "r": "lilandia",
+   "p": [
+    "Garwolin, Mazowiecka 22"
+   ]
+  },
+  {
+   "r": "icds",
+   "p": [
+    "Łomianki, Staszica 2"
+   ]
+  },
+  {
+   "r": "mzm-minsk",
+   "p": [
+    "Mińsk Mazowiecki, Stefana Okrzei 16"
+   ]
+  },
+  {
+   "r": "Mauzoleum",
+   "p": [
+    "Ostrołęka, Warszawska 2A"
+   ]
+  },
+  {
+   "r": "muzeum\\.ostroleka",
+   "p": [
+    "Ostrołęka, Generała Józefa Bema 8"
+   ]
+  },
+  {
+   "r": "piaseczno\\.eu",
+   "p": []
+  },
+  {
+   "r": "podolanka",
+   "p": [
+    "Płock, Czwartaków 6"
+   ]
+  },
+  {
+   "r": "nowy\\.plock",
+   "p": [
+    "Płock, Stary Rynek 1"
+   ]
+  },
+  {
+   "r": "Art déco",
+   "p": [
+    "Płock, Kolegialna 6"
+   ]
+  },
+  {
+   "r": "Spichlerz",
+   "p": [
+    "Płock, Kazimierza Wielkiego 11B"
+   ]
+  },
+  {
+   "r": "Żydów Mazow",
+   "p": [
+    "Płock, Kwiatka 7"
+   ]
+  },
+  {
+   "r": "Skansen Osad",
+   "p": [
+    "Wiączemin Polski 25"
+   ]
+  },
+  {
+   "r": "muzeumplock",
+   "p": [
+    "Płock, Tumska 8"
+   ]
+  },
+  {
+   "r": "mshm",
+   "p": [
+    "Pruszków, Jana Pawła II 2"
+   ]
+  },
+  {
+   "r": "mosir\\.radom",
+   "p": [
+    "Radom, Bulwarowa 19"
+   ]
+  },
+  {
+   "r": "muzeum\\.edu\\.pl",
+   "p": [
+    "Radom, Rynek 11"
+   ]
+  },
+  {
+   "r": "Tężnia|Kręgle w Siedlcach",
+   "p": [
+    "Siedlce, Jana Pawła II 8"
+   ]
+  },
+  {
+   "r": "arm\\.siedlce",
+   "p": [
+    "Siedlce, Jana Pawła II 6"
+   ]
+  },
+  {
+   "r": "sochaczew",
+   "p": [
+    "Sochaczew, Plac Kościuszki 12"
+   ]
+  },
+  {
+   "r": "Muzeum Wojska",
+   "p": [
+    "Warszawa, Gwardii 4"
+   ]
+  },
+  {
+   "r": "stacjamuzeum",
+   "p": [
+    "Warszawa, Towarowa 3"
+   ]
+  },
+  {
+   "r": "kinomuranow",
+   "p": [
+    "Warszawa, Generała Władysława Andersa 5"
+   ]
+  },
+  {
+   "r": "torwar",
+   "p": [
+    "Warszawa, Łazienkowska 6A"
+   ]
+  },
+  {
+   "r": "abrakadabra",
+   "p": []
+  },
+  {
+   "r": "karuzelazabaw",
+   "p": [
+    "Warszawa, Aleja Rzeczypospolitej 6"
+   ]
+  },
+  {
+   "r": "nmt\\.waw|kinoteka|jarmark-warszawski|palac-kultury",
+   "p": [
+    "Warszawa, Plac Defilad 1"
+   ]
+  },
+  {
+   "r": "fikajkowo",
+   "p": [
+    "Warszawa, Michała Kajki 69"
+   ]
+  },
+  {
+   "r": "incaplay",
+   "p": [
+    "Warszawa, Aleje Jerozolimskie 179"
+   ]
+  },
+  {
+   "r": "1944\\.pl",
+   "p": [
+    "Warszawa, Grzybowska 79"
+   ]
+  },
+  {
+   "r": "zoo\\.waw",
+   "p": [
+    "Warszawa, Ratuszowa 1/3"
+   ]
+  },
+  {
+   "r": "airo\\.fun",
+   "p": [
+    "Warszawa, Łopuszańska 22"
+   ]
+  },
+  {
+   "r": "hangar646",
+   "p": [
+    "Warszawa, Wał Miedzeszyński 646"
+   ]
+  },
+  {
+   "r": "salazabawtecza",
+   "p": [
+    "Opacz-Kolonia, Aleje Jerozolimskie 254"
+   ]
+  },
+  {
+   "r": "spincity",
+   "p": [
+    "Warszawa, Powstańców Śląskich 126A"
+   ]
+  },
+  {
+   "r": "voltb",
+   "p": [
+    "Warszawa, Zawodzie 16"
+   ]
+  },
+  {
+   "r": "kopernik",
+   "p": [
+    "Warszawa, Wybrzeże Kościuszkowskie 20"
+   ]
+  },
+  {
+   "r": "zamek-krolewski",
+   "p": [
+    "Warszawa, Plac Zamkowy 4"
+   ]
+  },
+  {
+   "r": "lazienki",
+   "p": [
+    "Warszawa, Agrykola 1"
+   ]
+  },
+  {
+   "r": "kregielnia-tb",
+   "p": [
+    "Warszawa, Gładka 18",
+    "Warszawa, Rotmistrza Witolda Pileckiego 122",
+    "Warszawa, Księdza Trojdena 2C",
+    "Warszawa, Generała Tadeusza Bora-Komorowskiego 40"
+   ]
+  },
+  {
+   "r": "hulakula",
+   "p": [
+    "Warszawa, Jagiellońska 82B"
+   ]
+  },
+  {
+   "r": "kregle\\.com",
+   "p": [
+    "Warszawa, Merliniego 4"
+   ]
+  },
+  {
+   "r": "wyjscieawaryjne",
+   "p": [
+    "Warszawa, Jagiellońska 88"
+   ]
+  },
+  {
+   "r": "rynek-starego|muzeumwarszawy",
+   "p": [
+    "Warszawa, Rynek Starego Miasta 28"
+   ]
+  },
+  {
+   "r": "Białołęc",
+   "p": [
+    "Warszawa, Strumykowa 21"
+   ]
+  },
+  {
+   "r": "Koneser",
+   "p": [
+    "Warszawa, Plac Konesera 4"
+   ]
+  },
+  {
+   "r": "Centrum Sportu Wilan",
+   "p": [
+    "Warszawa, Gubinowska 28"
+   ]
+  },
+  {
+   "r": "crazycarts",
+   "p": [
+    "Warszawa, Aleje Jerozolimskie 148"
+   ]
+  },
+  {
+   "r": "saunagalla",
+   "p": [
+    "Warszawa, Ptasia 2"
+   ]
+  },
+  {
+   "r": "mkbowling",
+   "p": [
+    "Warszawa, Zgrupowania AK Kampinos 15"
+   ]
+  },
+  {
+   "r": "muzeumazji",
+   "p": [
+    "Warszawa, Solec 24"
+   ]
+  },
+  {
+   "r": "muzhp",
+   "p": [
+    "Warszawa, Gwardii 1"
+   ]
+  },
+  {
+   "r": "karykatury",
+   "p": [
+    "Warszawa, Kozia 11"
+   ]
+  },
+  {
+   "r": "wilanow-palac",
+   "p": [
+    "Warszawa, Stanisława Kostki Potockiego 10/16"
+   ]
+  },
+  {
+   "r": "muzeumrzezby",
+   "p": [
+    "Warszawa, Puławska 113A"
+   ]
+  },
+  {
+   "r": "novekino",
+   "p": [
+    "Warszawa, Plac Wilsona 2"
+   ]
+  },
+  {
+   "r": "sggw",
+   "p": [
+    "Warszawa, Nowoursynowska 166"
+   ]
+  },
+  {
+   "r": "OSiR Ochota",
+   "p": [
+    "Warszawa, Rokosowska 10"
+   ]
+  },
+  {
+   "r": "OSiR Targówek",
+   "p": [
+    "Warszawa, Łabiszyńska 20"
+   ]
+  },
+  {
+   "r": "OSiR Wawer",
+   "p": [
+    "Warszawa, V Poprzeczna 22"
+   ]
+  },
+  {
+   "r": "oliborz",
+   "p": [
+    "Warszawa, Potocka 1"
+   ]
+  },
+  {
+   "r": "Moczydło",
+   "p": [
+    "Warszawa, Górczewska 69/73"
+   ]
+  },
+  {
+   "r": "ethnomuseum",
+   "p": [
+    "Warszawa, Kredytowa 1"
+   ]
+  },
+  {
+   "r": "sp376",
+   "p": [
+    "Warszawa, Generała Kazimierza Ziemskiego 22"
+   ]
+  },
+  {
+   "r": "ursus\\.um",
+   "p": [
+    "Warszawa, Keniga 20"
+   ]
+  },
+  {
+   "r": "wesola",
+   "p": [
+    "Warszawa, Armii Krajowej 72"
+   ]
+  },
+  {
+   "r": "Włochy",
+   "p": [
+    "Warszawa, Malownicza 31"
+   ]
+  },
+  {
+   "r": "zacheta",
+   "p": [
+    "Warszawa, Gałczyńskiego 3"
+   ]
+  },
+  {
+   "r": "u-jazdowski",
+   "p": [
+    "Warszawa, Jazdów 2"
+   ]
+  },
+  {
+   "r": "zsl\\.waw",
+   "p": [
+    "Warszawa, Aleja Stanów Zjednoczonych 24"
+   ]
+  },
+  {
+   "r": "suntago",
+   "p": [
+    "Wręcza, Nowy Świat 1"
+   ]
+  },
+  {
+   "r": "mcszabki",
+   "p": [
+    "Ząbki, Juliusza Słowackiego 23"
+   ]
+  },
+  {
+   "r": "mosirzabki",
+   "p": [
+    "Ząbki, Juliusza Słowackiego 21"
+   ]
+  },
+  {
+   "r": "aqua\\.zyrardow",
+   "p": [
+    "Żyrardów, Rotmistrza Witolda Pileckiego 25/27"
+   ]
+  }
+ ]
+}

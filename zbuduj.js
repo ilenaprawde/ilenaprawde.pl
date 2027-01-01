@@ -1755,6 +1755,8 @@ ${probaW ? '' : analityka}
       const t = ZW.dodaj(fs.readFileSync(p, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>');
       if (ZW.U.na_zywo === true) return [p, p.replace('weekend/', 'w-tygodniu/')].forEach((q, i) => zapisz(cel(q), i ? ZW.dodaj(fs.readFileSync(q, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>') : t));
       PROBY.push(['proba/zwykle/' + p, ZW.proba(t, analityka)]); });
+    // próba mapy miejsc (1.01.2027): /proba/mapa/ – mazowieckie
+    if (!proba && OKOL) PROBY.push(['proba/mapa/index.html', require('./strony_mapa.js').proba(fs.readFileSync('weekend/mazowieckie/index.html', 'utf8'), 'mazowieckie', D, { proba: ZW.proba, V })]);
     if (!proba) {
       ['weekend/karty.json', 'w-tygodniu/karty.json', 'w-tygodniu/przypomnij'].forEach(f => fs.rmSync(f, { recursive: true, force: true }));
       fs.readdirSync('weekend').forEach(n => { const m = /^karty-([a-z-]+)\.json$/.exec(n); if ((m && !(P && P.pliki[m[1]])) || (n === 'skrot.json' && !P)) fs.rmSync('weekend/' + n); });
