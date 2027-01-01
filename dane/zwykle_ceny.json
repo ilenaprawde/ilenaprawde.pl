@@ -367,6 +367,23 @@
    "zrd": "2026-12-31"
   },
   {
+   "id": "bydgoszcz-muzeum-mydla",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Bydgoszcz",
+   "kat": "muzeum",
+   "t": "Muzeum Mydła i Historii Brudu",
+   "kw": 39,
+   "pod": "za osobę",
+   "cyt": [
+    "Bilet normalny 39 zł/os"
+   ],
+   "war": "",
+   "opis": "",
+   "url": "https://muzeummydla.pl/cennik",
+   "zrd": "2027-01-01",
+   "ulg": "35 zł"
+  },
+  {
    "id": "bydgoszcz-torbyd",
    "woj": "kujawsko-pomorskie",
    "miasto": "Bydgoszcz",
@@ -505,6 +522,23 @@
    "ulg": "21 zł",
    "url": "https://www.planetarium.torun.pl/index/ceny-biletow.html",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "torun-zywe-muzeum-piernika",
+   "woj": "kujawsko-pomorskie",
+   "miasto": "Toruń",
+   "kat": "muzeum",
+   "t": "Żywe Muzeum Piernika – pokaz",
+   "kw": 46,
+   "pod": "za osobę",
+   "cyt": [
+    "dorośli - 46 zł"
+   ],
+   "war": "Pokaz trwa około 75 minut i zaczyna się o każdej pełnej godzinie, od 10:00 do 17:00. Dzieci poniżej 3 lat za darmo.",
+   "opis": "",
+   "url": "https://muzeumpiernika.pl/zaplanuj-wizyte/",
+   "zrd": "2027-01-01",
+   "ulg": "42 zł"
   },
   {
    "id": "ksawerow-air-jump",
@@ -1804,6 +1838,24 @@
    "kwDo": 42,
    "url": "https://www.fikajkowo.pl/",
    "zrd": "2027-01-01"
+  },
+  {
+   "id": "warszawa-hangar-646",
+   "woj": "mazowieckie",
+   "miasto": "Warszawa",
+   "kat": "rozrywka",
+   "t": "Park trampolin Hangar 646",
+   "kw": 45,
+   "pod": "za pierwszą godzinę",
+   "cyt": [
+    "Bilet wstępu pon-pt do 17 pierwsza godzina 39 PLN 45 PLN",
+    "pierwsza godzina 44 PLN 50 PLN"
+   ],
+   "war": "Cena na miejscu: w dni powszednie do 17:00 45 zł, później, w weekendy i ferie 50 zł. Przez internet 6 zł taniej. Każda następna godzina 25 zł, skarpetki 10 zł.",
+   "opis": "",
+   "url": "https://www.hangar646.pl/oferta/wejscia-indywidualne/",
+   "zrd": "2027-01-01",
+   "kwDo": 50
   },
   {
    "id": "warszawa-hulakula-kregle",
