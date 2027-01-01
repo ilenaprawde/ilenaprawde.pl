@@ -11,3 +11,15 @@
 @media(min-width:760px){.zc ul{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 .zc-f{display:flex;flex-wrap:wrap;gap:0 6px;margin:0 0 10px}.zc-f button[hidden]{display:none}.okpage .zc-f button{margin:0;min-height:44px;padding:6px 9px;font-size:14px}.zc-f i{font-style:normal;font-weight:500}
 .zc-wi{display:block;margin:14px auto 0;min-height:44px;padding:8px 16px;border:1.5px solid var(--akc);border-radius:12px;background:none;color:var(--akc);font:inherit;font-size:16px;font-weight:700;cursor:pointer}.zc-wi[hidden]{display:none}
+/* próba 1.01.2027: „Zwykłe ceny” jako filtr, dni w małym kalendarzu (kalendarz() w strony_okolica.js) */
+.zc:not(.zc-sam){margin-top:26px}.zc-f[hidden]{display:none}
+.okpage .ol-dk{overflow:visible;margin:8px 0 0;padding:0;-webkit-mask-image:none;mask-image:none}.ol-dk .kal-b svg{flex:none}.ol-dk button.kal-b::before{content:none!important}
+.okpage .ol-dk .kal-w{color:var(--akc)!important;--bt:var(--akc-tlo);--bk:var(--akc)}
+@media(max-width:719px){.okpage .ol-dk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}.okpage .ol-dk button{justify-content:center;padding-left:4px;padding-right:4px}.okpage.olpage .ol-dk~.we-rz{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kal{max-width:340px;margin:8px 0 4px;padding:10px;border:1px solid var(--linia);border-radius:16px;background:var(--karta,#fff)}.kal[hidden]{display:none}
+.kal button{font:inherit;cursor:pointer;color:var(--tekst);background:none;border:0;min-height:44px;border-radius:12px}.kal button:focus-visible{outline:3px solid var(--akc);outline-offset:-2px}
+.kal-m{display:flex;align-items:center;justify-content:space-between}.kal-m b{font-size:17px}.kal-m button{width:44px;font-size:24px;color:var(--akc)}.kal-m button:disabled{visibility:hidden}
+.kal-s,.kal-d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.kal-s span{font-size:14px;color:var(--mut);padding:2px 0}
+.kal .kal-d button{font-size:16px;font-weight:700;background:var(--akc-tlo);padding:0}.kal .kal-d button:disabled{background:none;color:var(--mut);font-weight:400;opacity:.55;cursor:default}.kal .kal-d .kal-dz{box-shadow:inset 0 0 0 2px var(--akc)}.kal .kal-d .we-zero{opacity:.6;font-weight:500}
+.kal .kal-d button[aria-pressed=true]{background:var(--akc);color:#fff;opacity:1}
+.kal-k{display:flex;justify-content:space-between;gap:8px;margin-top:8px}.kal .kal-k button{padding:6px 14px;font-weight:700;color:var(--akc)}.kal .kal-k button:disabled{opacity:.45;cursor:default}.kal .kal-k .kal-ok{background:var(--akc);color:#fff}

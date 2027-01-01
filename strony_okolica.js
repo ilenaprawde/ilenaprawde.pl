@@ -80,6 +80,30 @@ function trzyO(K, W, dz) {
   for (i = 0; i < K.length && out.length < 3; i++) if (out.indexOf(K[i]) < 0 && !(K[i].s && uz[K[i].s])) { out.push(K[i]); if (K[i].s) uz[K[i].s] = 1; }
   return out;
 }
+// 1.01.2027 (prośba właściciela): dni w małym kalendarzu – „Wybierz dzień” obok „Dziś” i „Jutro”; klikalne tylko dni z ofertami, kilka naraz. X = { jest(d), ile(d), klik(d), czysc() }; zwraca funkcję odświeżania
+function kalendarz(dn, D, dz, X) {
+  var M = 'styczeń luty marzec kwiecień maj czerwiec lipiec sierpień wrzesień październik listopad grudzień'.split(' '), MD = 'stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia'.split(' '), N = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'], K = ['nd.', 'pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.'];
+  function el(t, kl, tx) { var e = document.createElement(t); if (t === 'button') e.type = 'button'; if (kl) e.className = kl; if (tx) e.textContent = tx; return e; }
+  var b = el('button', 'kal-b'), p = el('div', 'kal'), mc = [], mi = 0, ost = '';
+  D.forEach(function (d) { if (mc.indexOf(d.slice(0, 7)) < 0) mc.push(d.slice(0, 7)); });
+  b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'ol-kal'); p.id = 'ol-kal'; p.hidden = true; p.setAttribute('role', 'group'); p.setAttribute('aria-label', 'Kalendarz – wybierz dzień albo kilka dni');
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16"/></svg><span></span>';
+  dn.appendChild(b); dn.parentNode.insertBefore(p, dn.nextSibling);
+  function rys() { var m = mc[mi], g = el('div', 'kal-m'), l = el('button', '', '‹'), r = el('button', '', '›'), s = el('div', 'kal-s'), x = el('div', 'kal-d'), st, i, d, e, n, kon;
+    p.textContent = ''; l.setAttribute('aria-label', 'Poprzedni miesiąc'); r.setAttribute('aria-label', 'Następny miesiąc'); l.disabled = !mi; r.disabled = mi === mc.length - 1;
+    l.onclick = function () { mi--; rys(); }; r.onclick = function () { mi++; rys(); }; g.appendChild(l); g.appendChild(el('b', '', M[+m.slice(5) - 1] + ' ' + m.slice(0, 4))); g.appendChild(r); p.appendChild(g);
+    ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'].forEach(function (t) { s.appendChild(el('span', '', t)); }); s.setAttribute('aria-hidden', 'true'); p.appendChild(s);
+    st = m + '-01'; for (i = (dzT(st) + 6) % 7; i > 0; i--) x.appendChild(el('span'));
+    for (d = st; d.slice(0, 7) === m; d = plusD(d, 1)) { e = el('button', d === dz ? 'kal-dz' : '', String(+d.slice(8))); e.setAttribute('data-k', d); n = N[dzT(d)] + ' ' + +d.slice(8) + ' ' + MD[+d.slice(5, 7) - 1];
+      if (D.indexOf(d) < 0) { e.disabled = true; e.setAttribute('aria-label', n + ', brak ofert'); } else { i = X.ile(d); e.setAttribute('aria-label', n + ', ' + i + ' ' + odmO(i)); e.setAttribute('aria-pressed', X.jest(d) ? 'true' : 'false'); if (!i && !X.jest(d)) e.className += ' we-zero'; e.onclick = function () { var v = this.getAttribute('data-k'); X.klik(v); v = p.querySelector('[data-k="' + v + '"]'); if (v) v.focus({ preventScroll: true }); }; }
+      x.appendChild(e); }
+    p.appendChild(x); kon = el('div', 'kal-k'); e = el('button', '', 'Wyczyść'); e.onclick = function () { X.czysc(); }; e.disabled = !D.some(X.jest); kon.appendChild(e); e = el('button', 'kal-ok', 'Gotowe'); e.onclick = function () { otw(false); b.focus({ preventScroll: true }); }; kon.appendChild(e); p.appendChild(kon); }
+  function otw(t) { if (t) { var w = D.filter(X.jest)[0]; if (w) mi = mc.indexOf(w.slice(0, 7)); } p.hidden = !t; b.setAttribute('aria-expanded', t ? 'true' : 'false'); if (t) rys(); }
+  b.onclick = function () { otw(p.hidden); };
+  p.addEventListener('keydown', function (e) { if (e.key === 'Escape') { otw(false); b.focus({ preventScroll: true }); } });
+  return function () { var W = D.filter(X.jest), j = plusD(dz, 1), I = W.filter(function (d) { return d !== dz && d !== j; });
+    b.querySelector('span').textContent = !I.length ? 'Wybierz dzień' : W.length > 2 ? W.length + ' dni' : W.length > 1 ? W.map(krD).join(' i ') : W.map(function (d) { return K[dzT(d)] + ' ' + krD(d); }).join('').replace(/^./, function (c) { return c.toUpperCase(); }); b.classList.toggle('kal-w', I.length > 0); if (!p.hidden) rys(); };
+}
 function odmO(n) { return n === 1 ? 'oferta' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'oferty' : 'ofert'; }
 function zdanieO(n, all, f) { return f ? n + ' z ' + all + ' ofert.' : n + ' ' + odmO(n) + ' na najbliższe dni.'; }
 
@@ -281,10 +305,10 @@ ${SW.terminyHtml(D, h)}${formularz('', h)}
 // OP = window.ILE_OKOL: { sc: adres listy, u: przedrostek plików karty-<woj>.json, v: wersja, sk: adres skrótu Polski (strona województwa – liczby na mapie po filtrach), st: 'tydzien' | '', we: 1 = link z posta „na weekend” zaznacza weekend }
 function przegladarka(NAR) {
   var KL = 'ile_weekend_woj_v1', OP = window.ILE_OKOL, PL = window.ILE_KARTY, g = function (i) { return document.getElementById(i); }, all = function (q, e) { return [].slice.call((e || document).querySelectorAll(q)); };
-  var dz = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date()), ZN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', RR = { d: 'darmo', t: 'taniej', n: 'niedroga' }, RN = { darmo: 'darmo', taniej: 'promocje', niedroga: 'niedrogie' };
+  var dz = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date()), ZN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', RR = { d: 'darmo', t: 'taniej', n: 'niedroga' }, RN = { darmo: 'darmo', taniej: 'promocje', niedroga: 'niedrogie' }; /*N*/var ZW = window.ILE_ZW; if (ZW) RN.zwykla = 'zwykle'; /*-N*/
   var s = g('we-woj'), msc = g('we-msc'), dla = g('we-dla'), dn = g('we-dni'), inf = g('we-inf'), nied = g('we-nied'), wc = g('we-wiec'), z0 = g('we-0f'), OL = g('we-l'), zi = g('we-ile'), f = all('#we-f button');
   var fv = '', fd = '', dS = {}, pin = '', lim = NAR, odk = {}, pliki = {}, tura = 0, SK = null, B = [], byId = {}, akt = s && s.value;
-  var sz = g('we-q'), szi = g('we-szi'), fs = null, fq = '', IX = null;   // fs = id kart pasujących do hasła (null = bez szukania)
+  var sz = g('we-q'), szi = g('we-szi'), fs = null, fq = '', IX = null/*N*/, KAL = null/*-N*/;   // fs = id kart pasujących do hasła (null = bez szukania)
   function od(D) { return D.filter(function (x) { return x >= dz; }); }
   /*N*/
   var cz = g('ol-cz'), wsz = false;   // Cała Polska: wsz = cała lista z filtrami, inaczej 3 najlepsze; na stronie województwa zawsze cała lista
@@ -324,8 +348,11 @@ function przegladarka(NAR) {
     if (dla) [].forEach.call(dla.options, function (x) { if (x.value) x.textContent = x.dataset.n + ' (' + licz(function (k) { return wM(k, o) && maD(k) && maO(k, x.value) && maK(k, fv); }) + ')'; });
     if (msc) [].forEach.call(msc.options, function (x) { if (x.value) x.textContent = x.dataset.n + ' (' + licz(function (k) { return wM(k, x) && maD(k) && maO(k, fd) && maK(k, fv); }) + ')'; });
     B.forEach(function (b) { var v = b.dataset.d, A = v === 'weekend' ? WK : [v]; b.setAttribute('aria-pressed', (v ? A.every(function (d) { return dS[d]; }) : !wyb().length) ? 'true' : 'false');
-      if (v) b.classList.toggle('we-zero', !L.some(function (k) { return wM(k, o) && maO(k, fd) && maK(k, fv) && A.some(function (d) { return wDniu(k, d); }); })); });
-    if (zi) zi.textContent = zdanieO(n, all0, !!(wyb().length || fv || fd || fs)); if (nied) nied.hidden = fv !== 'niedroga'; mapa(); }
+      if (v) b.classList.toggle('we-zero', !L.some(function (k) { return wM(k, o) && maO(k, fd) && maK(k, fv/*N*/ === 'zwykla' ? '' : fv/*-N*/) && A.some(function (d) { return wDniu(k, d); }); })); });
+    if (zi) zi.textContent = zdanieO(n, all0, !!(wyb().length || fv || fd || fs)); if (nied) nied.hidden = fv !== 'niedroga'; mapa(); /*N*/if (KAL) KAL(); /*-N*/}
+  /*N*/
+  function zwykle(m, pln) { if (ZW) ZW.odswiez({ v: fv, kto: fd, q: fs ? fq : '', dni: wyb().length, M: opc() ? opc().dataset.m.split('|') : null, m: m, lim: lim, ws: licz(function (k) { return wM(k, opc()) && maD(k) && maO(k, fd); }), all: licz(function (k) { return wMi(k, opc()); }), pln: pln, sa: L.length, PL: !!PL }); }
+  /*-N*/
   // --- treść karty: najbliższy dzień z wybranych (tekst, przypomnienie) ---
   function godziny(k) { var e = k.el.dataset, h = (e.h || '').split('|'), W = e.dni.split(' '); return k.D.map(function (d) { return h.length > 1 ? h[W.indexOf(d)] : h[0]; }); }
   function opisz(k) { var e = k.el.querySelector('.we-kd'); if (k.n) { k.kd = kiedyB(k.n[0], k.n[1], k.n[2], dz); if (e) e.textContent = k.kd; return; } if (e) e.textContent = k.kd = kiedyO(k.D, godziny(k), k.el.dataset.tg, dS);
@@ -343,7 +370,7 @@ function przegladarka(NAR) {
     var V = U.slice(0, lim); przelicz(m);
     function koniec(blad) { V = V.filter(function (k) { return k.el; }); OL.classList.remove('we-lad'); var od = {}; V.forEach(function (k, j) { od[k.id] = 1; opisz(k); /*N*/krotki(k); /*-N*/if (OL.children[j] !== k.el) OL.insertBefore(k.el, OL.children[j] || null); k.el.hidden = false; });
       [].forEach.call(OL.children, function (e) { if (!od[e.dataset.id]) e.hidden = true; }); if (z0) { z0.hidden = m > 0 || !L.length; pusto(m); }
-      if (wc) { wc.hidden = !blad && m <= lim; wc.firstChild.textContent = blad ? 'Spróbuj jeszcze raz' : 'Pokaż więcej (' + (m - lim) + ')'; } if (blad && inf) { inf.textContent = 'Nie udało się wczytać ofert. Sprawdź internet.'; inf.hidden = false; } /*N*/if (cz) { cz.dataset.p = pln ? '' : '3'; if (!pln && wc) wc.hidden = !blad; g('ol-wsz').textContent = 'Pokaż wszystkie (' + m + ')'; } /*-N*/if (po) po(); }
+      if (wc) { wc.hidden = !blad && m <= lim; wc.firstChild.textContent = blad ? 'Spróbuj jeszcze raz' : 'Pokaż więcej (' + (m - lim) + ')'; } if (blad && inf) { inf.textContent = 'Nie udało się wczytać ofert. Sprawdź internet.'; inf.hidden = false; } /*N*/if (cz) { cz.dataset.p = pln ? '' : '3'; if (!pln && wc) wc.hidden = !blad; g('ol-wsz').textContent = 'Pokaż wszystkie (' + m + ')'; } zwykle(m, pln); /*-N*/if (po) po(); }
     var br = {}; V.forEach(function (k) { if (!k.el) br[k.w] = 1; }); br = Object.keys(br); if (!br.length) return koniec();
     OL.classList.add('we-lad'); if (wc) wc.firstChild.textContent = 'Wczytuję…';
     Promise.all(br.map(pobierz)).then(function (R) { if (t !== tura) return; V.forEach(function (k) { if (k.el) return; var x = R[br.indexOf(k.w)][k.id]; if (!x) return; var d = document.createElement('ol'); d.innerHTML = x[0]; k.el = d.firstElementChild; (window.ILE_WEEKEND = window.ILE_WEEKEND || {})[k.id] = x[1]; }); koniec(); }).catch(function () { if (t === tura) koniec(true); }); }
@@ -386,8 +413,8 @@ function przegladarka(NAR) {
   // N409: „Cała Polska” na stronie województwa = wybór człowieka (przy następnym wejściu znów cała Polska); filtry przechodzą
   var pl = g('ol-pl'); if (pl) pl.addEventListener('click', function () { var c = cel('polska'); pl.href = c.indexOf('#') < 0 ? c + '#polska' : c; });
   var mz = document.querySelector('.ol-w .mp-z'); if (mz && OP.sk) mz.addEventListener('toggle', function () { if (mz.open && !SK) fetch(OP.sk).then(function (r) { return r.json(); }).then(function (P) { SK = zSkrotu(P).filter(zyje); mapa(); }).catch(function () {}); });
-  if (dn) { if (DD.length < 2) dn.hidden = true; else { dn.innerHTML = ''; dniPas(DD, dz).forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.dataset.d = x[0]; b.textContent = x[1]; dn.appendChild(b); B.push(b);
-    b.addEventListener('click', function () { var v = x[0], A = v === 'weekend' ? WK : [v], wl = v && A.every(function (d) { return dS[d]; }); if (!v) dS = {}; else A.forEach(function (d) { dS[d] = !wl; }); odN(); adres(); }); }); } }
+  if (dn) { if (DD.length < 2) dn.hidden = true; else { dn.innerHTML = ''; dniPas(DD, dz)/*N*/.filter(function (x) { return !OP.kal || !x[0] || /^(Dziś|Jutro)/.test(x[1]); })/*-N*/.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.dataset.d = x[0]; b.textContent = x[1]; dn.appendChild(b); B.push(b);
+    b.addEventListener('click', function () { var v = x[0], A = v === 'weekend' ? WK : [v], wl = v && A.every(function (d) { return dS[d]; }); if (!v) dS = {}; else A.forEach(function (d) { dS[d] = !wl; }); odN(); adres(); }); }); /*N*/if (OP.kal) KAL = kalendarz(dn, DD, dz, { jest: function (d) { return !!dS[d]; }, ile: function (d) { var o = opc(); return licz(function (k) { return wM(k, o) && maO(k, fd) && maK(k, fv === 'zwykla' ? '' : fv) && wDniu(k, d); }); }, klik: function (d) { dS[d] = !dS[d]; odN(); adres(); }, czysc: function () { dS = {}; odN(); adres(); } }); /*-N*/} }
   f.forEach(function (b) { b.addEventListener('click', function () { rodz(b.dataset.f); odN(); adres(); }); });
   if (sz) { var czS = 0; sz.addEventListener('focus', function () { indeks().catch(function () {}); }); sz.addEventListener('input', function () { clearTimeout(czS); czS = setTimeout(function () { szuk(1); }, 350); });
     g('ol-sz').addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(czS); szuk(1); sz.blur(); }); }
@@ -418,7 +445,7 @@ const BRAK_MIASTA = 'Nie mamy teraz ofert dla tego miasta. Pokazujemy całe woje
 const zwarty = t => t.replace(/\n\s+/g, '\n').replace(/^\s*\/\/ .*$/gm, '').replace(/\n{2,}/g, '\n');
 // N413: dawny układ = skrypt bez fragmentów /*N*/…/*-N*/, nowy = z nimi i z dwiema funkcjami więcej
 const bezN = t => t.replace(/\n[ \t]*\/\*N\*\/\n[^]*?\n[ \t]*\/\*-N\*\/(?=\n)/g, '').replace(/\/\*N\*\/[^]*?\/\*-N\*\//g, ''), zN = t => t.replace(/\/\*-?N\*\//g, '');
-const skrypt = nowy => `(function(){${[przeplot, plusD, dzT, krD, weekendD, tydzienD, zakresyD, dniPas, kiedyO, kiedyB, kolej, zyjeO, razO, odmO, zdanieO, ...(nowy ? [krotkoO, trzyO] : []), FORM, przegladarka].map(f => zwarty((nowy ? zN : bezN)(f.toString()))).join('\n')}\nvar slug=${slug.toString()},BRAK_MIASTA=${JSON.stringify(BRAK_MIASTA)};\nprzegladarka(${ILE_NARAZ});${MP.JS}})()`;
+const skrypt = nowy => `(function(){${[przeplot, plusD, dzT, krD, weekendD, tydzienD, zakresyD, dniPas, kiedyO, kiedyB, kolej, zyjeO, razO, odmO, zdanieO, ...(nowy ? [krotkoO, trzyO, kalendarz] : []), FORM, przegladarka].map(f => zwarty((nowy ? zN : bezN)(f.toString()))).join('\n')}\nvar slug=${slug.toString()},BRAK_MIASTA=${JSON.stringify(BRAK_MIASTA)};\nprzegladarka(${ILE_NARAZ});${MP.JS}})()`;
 const JS = skrypt(false), JS_N = skrypt(true);
 
 // N409 (decyzja Pawła 25.12.2026): kto wybrał kiedyś województwo (zapis tylko po wyborze), od razu widzi jego listę – także z menu. Przed rysowaniem strony, żeby

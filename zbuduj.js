@@ -1748,7 +1748,9 @@ ${probaW ? '' : analityka}
     // miejsca w zwykłych cenach (zgoda właściciela na próbę 1.01.2027): /proba/zwykle/weekend/… = żywa strona + sekcja ukryta pod przyciskiem; na żywo dopiero przy dane/zwykle_ceny.json → na_zywo: true
     const ZW = require('./strony_zwykle.js'), CSS_ZC = `<link rel="stylesheet" href="/zwykle.css?v=${V('zwykle.css')}">\n`;
     if (!proba && OKOL) ['', ...SW.WOJ.map(w => w[1])].forEach(s => {
-      const p = `weekend/${s ? s + '/' : ''}index.html`, t = ZW.dodaj(fs.readFileSync(p, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>');
+      const p = `weekend/${s ? s + '/' : ''}index.html`;   // próba 1.01.2027: „Zwykłe ceny” jako filtr i mały kalendarz
+      PROBY.push(['proba/filtry/' + p, ZW.filtr(fs.readFileSync(p, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }, analityka).replace('</head>', CSS_ZC + '</head>')]);
+      const t = ZW.dodaj(fs.readFileSync(p, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>');
       if (ZW.U.na_zywo === true) return [p, p.replace('weekend/', 'w-tygodniu/')].forEach((q, i) => zapisz(cel(q), i ? ZW.dodaj(fs.readFileSync(q, 'utf8'), s, { esc, baza: BAZA, dzis: dzisB, foto: k => SZK.naKarcie(k, SZK.przydziel(ZW.karty('', dzisB)), (n, c) => N214.ikona(n, c)), woj: w => SW.wojNazwa(w) }).replace('</head>', CSS_ZC + '</head>') : t));
       PROBY.push(['proba/zwykle/' + p, ZW.proba(t, analityka)]); });
     if (!proba) {

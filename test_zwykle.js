@@ -10,4 +10,9 @@ const zywe = Z.U.na_zywo === true;
   if (L.length && !s) ok(t.indexOf('id="zc-b"') > t.indexOf('id="ol-wsz"'), 'Polska: przycisk poza zwiniętymi filtrami');
   if (L.length) ok(/<section class="zc" id="zc"[^>]* hidden>/.test(t), o + ': domyślnie ukryte');
   if (!zywe) { ok(!czyt(p).includes('zc-k'), o + ': żywa strona bez zmian'); ok((t.match(/name="robots"/g) || []).length === 1 && t.includes('noindex, nofollow') && !/licznik\.js|cloudflareinsights|application\/ld\+json/.test(t), o + ': próba – noindex, bez licznika'); } });
+// próba 1.01.2027: „Zwykłe ceny” jako filtr + mały kalendarz; żywa strona bez nich
+['', ...W.map(w => w[1])].forEach(s => { const q = `weekend/${s ? s + '/' : ''}index.html`, t = czyt('proba/filtry/' + q), L = Z.karty(s, dzis), o = 'próba filtrów ' + (s || 'Polska');
+  ok((t.match(/name="robots"/g) || []).length === 1 && t.includes('noindex, nofollow') && !/licznik\.js|cloudflareinsights|application\/ld\+json/.test(t), o + ': noindex, bez licznika');
+  if (L.length && t.includes('id="we-f"')) { ok(t.includes('data-f="zwykla"') && !t.includes('id="zc-b"') && (t.match(/class="zc-k"/g) || []).length === L.length, o + ': filtr i karty'); ok(t.includes('"kal":1') && t.indexOf('ILE_ZW=') < t.indexOf('przegladarka('), o + ': kalendarz i kolejność skryptów'); }
+  ok(!czyt(q).includes('data-f="zwykla"') && !czyt(q).includes('"kal":1'), o + ': żywa strona bez zmian'); });
 console.log(`test_zwykle: ${n} sprawdzeń, błędów ${zle}`); process.exit(zle ? 1 : 0);

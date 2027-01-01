@@ -36,7 +36,40 @@ function dodaj(html, s, h) {
   if (!html.includes('id="zc"') || !html.includes('id="zc-b"')) throw new Error('strony_zwykle: nie ma miejsca na sekcję – ' + (s || 'Polska') + (przed === html ? ' (bez zmian)' : ''));
   return html.replace('</body>', `<script>${JS}</script>\n</body>`);
 }
+// ---------- 1.01.2027 (zgoda właściciela na próbę): „Zwykłe ceny” jako filtr obok „Niedrogie” + dni w małym kalendarzu – /proba/filtry/weekend/… ----------
+// Ta sama lista i karty co wyżej; główny skrypt (strony_okolica.js) woła ILE_ZW.odswiez po każdej zmianie filtrów. „Wszystkie” = oferty, a na końcu zwykłe ceny.
+// Dni otwarcia tych miejsc nie znamy, więc po wybraniu dnia zostają na końcu z dopiskiem i nie wchodzą do liczby ofert na ten dzień.
+const SLOWA = { lod: 'łyżwy lodowisko ślizgawka', bas: 'basen pływalnia aquapark termy', dzi: 'trampoliny sala zabaw dzieci', kre: 'kręgle bowling bilard kręgielnia', muz: 'muzeum zamek zwiedzanie', zoo: 'zoo zwierzęta nauka planetarium', kin: 'kino film teatr', nar: 'narty stok snowboard', inn: '' };
+const JS_F = `window.ILE_ZW=(function(){var D=document,s=D.getElementById('zc'),A=function(q){return [].slice.call(D.querySelectorAll(q))},K=A('.zc-k'),G=A('#zc-f button'),gf=D.getElementById('zc-f'),w=D.getElementById('zc-w'),o=D.getElementById('zc-o'),ch=D.querySelector('#we-f [data-f=zwykla]'),ws=D.querySelector('#we-f [data-f=""]'),zi=D.getElementById('we-ile'),z0,wc=D.getElementById('we-wiec'),si=D.getElementById('we-szi'),g='',lim=${ILE},St=null,kl='',SL=${JSON.stringify(SLOWA)};
+function odm(n){return n===1?'oferta':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'oferty':'ofert'}
+function pas(k,S,W){var x=k.getAttribute('data-g');if(S.M&&S.M.indexOf(k.getAttribute('data-miasto'))<0)return false;if(S.kto&&(' '+k.getAttribute('data-o')+' ').indexOf(' '+S.kto+' ')<0)return false;
+if(W){var X=window.ILE_DOPASUJ,T=k._s=k._s||X.slowa(k.querySelector('h3').textContent+' '+k.getAttribute('data-miasto')+' '+SL[x]);return W.length>0&&W.every(function(a){return T.some(function(t){return X.toSamo(a,t)||a.length>3&&t.indexOf(a)===0})})}return true}
+function rys(){var S=St,W=S.q&&window.ILE_DOPASUJ?window.ILE_DOPASUJ.slowa(S.q):null,c={},z=0,za=0,n=0,sam=S.v==='zwykla',wsz=!S.v;K.forEach(function(k){if(!S.M||S.M.indexOf(k.getAttribute('data-miasto'))>=0)za++;k._a=pas(k,S,W);if(k._a){z++;var x=k.getAttribute('data-g');c[x]=(c[x]||0)+1}});
+if(!sam||g&&!c[g])g='';var licz=S.dni?0:z,widac=z>0&&(sam||wsz&&S.pln&&S.m<=S.lim);
+K.forEach(function(k){var t=k._a&&(!g||k.getAttribute('data-g')===g);if(t)n++;k.hidden=!t||n>lim});
+G.forEach(function(x){var v=x.getAttribute('data-g'),y=v?c[v]||0:z;x.querySelector('i').textContent='('+y+')';x.hidden=!y;x.setAttribute('aria-pressed',v===g?'true':'false')});
+if(gf)gf.hidden=!sam;s.hidden=!widac;s.classList.toggle('zc-sam',sam);o.hidden=!S.dni;w.hidden=n<=lim;w.textContent='Pokaż więcej ('+(n-lim)+')';
+if(ch){ch.querySelector('i').textContent='('+z+')';ch.classList.toggle('we-zero',!z)}if(ws){var i=ws.querySelector('i'),b=i._n=S.ws;i.textContent='('+(b+licz)+')';ws.classList.toggle('we-zero',!(b+licz))}
+var f=!!(S.dni||S.v||S.kto||S.q),ile=sam?z:S.m+(wsz?licz:0);if(zi)zi.textContent=f?ile+' z '+(S.all+za)+' ofert.':ile+' '+odm(ile)+' w okolicy.';
+z0=D.getElementById('we-0f');if(z0)z0.hidden=!S.sa||(sam?z>0:S.m>0||widac);if(wc&&wsz&&S.pln&&S.m>S.lim&&licz)wc.firstChild.textContent='Pokaż więcej ('+(S.m-S.lim+licz)+')';var pw=D.getElementById('ol-wsz');if(pw&&!S.pln)pw.textContent='Pokaż wszystkie ('+(S.m+z)+')';
+if(si&&S.q&&(sam||wsz)){var r=sam?z:S.m+licz;si.textContent=r?(S.PL?'Lista jest niżej: '+r+' '+odm(r)+'.':''):'Nic nie znaleźliśmy.';si.hidden=!si.textContent}}
+G.forEach(function(x){x.addEventListener('click',function(){g=x.getAttribute('data-g');lim=${ILE};rys()})});w.addEventListener('click',function(){lim+=${ILE};rys()});
+return{odswiez:function(S){var k=[S.v,S.kto,S.q,S.dni,S.M].join('|');if(k!==kl){lim=${ILE};kl=k}St=S;rys()}}})();`;
+const ktoO = k => { const g = grupa(k), D = !/escape|bilard|saun/i.test(k.t) && k.kat !== 'spa' && g !== 'inn' || /gokart|park rozrywki|miniatur/i.test(k.t), Z = ['lod', 'bas', 'kre', 'kin', 'nar', 'inn'].includes(g); return [D && 'dzieci', Z && 'znajomi'].filter(Boolean).join(' '); };
+const ADR_F = '/proba/filtry/weekend/';
+function filtr(html, s, h, analityka) {   // html = strona „W okolicy” bez sekcji zwykłych cen
+  const K = karty(s, h.dzis), ile = (re, x, co) => { if (!re.test(html)) throw new Error('strony_zwykle: próba filtrów – nie ma miejsca na ' + co + ' (' + (s || 'Polska') + ')'); html = html.replace(re, x); };
+  if (/window\.ILE_OKOL=\{/.test(html)) html = html.replace('window.ILE_OKOL={"sc":"/weekend/"', `window.ILE_OKOL={"kal":1,"sc":"${ADR_F}"`);
+  html = html.replace(/(<div class="ok-sort we-f we-dni ol-dni)("[^>]*>)([^]*?)<\/div>/, (x, a, b, c) => a + ' ol-dk' + b + c.replace(/<button type="button" data-d="\d[^]*$/, '') + '</div>');
+  if (K.length && /id="we-f"/.test(html)) {
+    const GK = GR.filter(([v]) => K.some(k => grupa(k) === v));
+    ile(/(id="we-f"[^]*?)<\/div>/, (x, a) => `${a}<button type="button" data-f="zwykla" aria-pressed="false">Zwykłe ceny <i>(${K.length})</i></button></div>`, 'przycisk');
+    const S = `<section class="zc" id="zc" aria-labelledby="zc-h" hidden><h2 id="zc-h">W zwykłych cenach</h2><p class="pyt">Bez promocji. Podajemy pełny koszt, żebyś wiedział przed wyjściem.</p><p class="pyt" id="zc-o" hidden><b>Nie wiemy, czy te miejsca są otwarte w wybrany dzień.</b> Sprawdź godziny przed wyjściem.</p>${GK.length > 1 ? `<div class="ok-sort zc-f" id="zc-f" role="group" aria-label="Rodzaj miejsca" hidden>${[['', 'Wszystkie']].concat(GK).map(([v, n], i) => `<button type="button" data-g="${v}" aria-pressed="${i ? 'false' : 'true'}">${n} <i>(${v ? K.filter(k => grupa(k) === v).length : K.length})</i></button>`).join('')}</div>` : ''}<ul>\n${K.map((k, i) => karta(k, h, !s).replace('<li ', `<li${i < ILE ? '' : ' hidden'} data-o="${ktoO(k)}" `)).join('\n')}\n</ul><button type="button" class="zc-wi" id="zc-w" hidden>Pokaż więcej</button></section>\n<script>${JS_F}</script>\n`;
+    ile(/<section class="card" id="we-0f"/, x => S + x, 'sekcję');
+  }
+  return proba(html.replace("'/$1/')+w+'/'", `'${ADR_F}')+w+'/'`), analityka).replace(/href="\/proba\/zwykle\/weekend\//g, `href="${ADR_F}`);
+}
 // strona próby: noindex, bez danych strukturalnych, licznika i analityki; linki do województw zostają w próbie
 const proba = (t, analityka) => t.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace(/<meta property="og:url"[^>]*>\n?/, '').replace(/<meta name="robots"[^>]*>\n?/, '').replace('<title>', '<meta name="robots" content="noindex, nofollow">\n<title>Próba – ')
   .replace(/\n<script src="\/licznik\.js[^>]*><\/script>/, '').replace(analityka || '\u0000', '').replace(/href="\/weekend\/((?:[a-z-]+\/)?(?:#[a-z]+)?)"/g, 'href="/proba/zwykle/weekend/$1"');
-module.exports = { U, grupa, karty, dodaj, proba, blad };
+module.exports = { filtr, ADR_F, U, grupa, karty, dodaj, proba, blad };
