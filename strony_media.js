@@ -1,6 +1,6 @@
 // Ile Naprawdę – N411 (decyzja właściciela 25.12.2026, „wszędzie chcę mieć taki porządek”): /dla-mediow/ z czterema kafelkami „po co przyszedłeś”.
 // Przełącznik: dane/dla_mediow.json (false = żywa strona jak dotąd + próba /proba/dla-mediow/; true = nowy układ pod /dla-mediow/, próba przekierowuje).
-// Części i ich STAŁE adresy (są w mailach do redakcji – nie zmieniać): #tematy, #portal (także #portal=<województwo>), #kalkulator, #pytanie.
+// Części i ich STAŁE adresy (są w mailach do redakcji – nie zmieniać): #tematy, #portal (także #portal=<województwo> i #portal=<województwo>/<miasto>), #kalkulator, #pytanie.
 // Dawne kotwice (KOTWICE) otwierają właściwą część – adresu raz podanego nie usuwamy. Bez JavaScriptu wszystkie części są widoczne jedna pod drugą.
 // Wszystko z danych: tematy, kalendarz i wykresy – strony_raporty.js (mediaSekcje z czesci: true), ramka – strony_ramka.js, kod kalkulatora – strony_info.js.
 // Wybór części nie jest nigdzie zapisywany (tylko „#” w adresie). Test: node test_media.js.

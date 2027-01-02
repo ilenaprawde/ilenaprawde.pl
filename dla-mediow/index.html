@@ -89,13 +89,13 @@
   var u = 'https://ilenaprawde.pl/osadz/okolica/' + o.w + '/' + (o.v ? '?miasto=' + o.v : ''), nz = o.v ? o.n : 'województwo ' + o.wn;
   return '<iframe src="' + u + '" title="Co robić w okolicy: ' + nz + ' – ilenaprawde.pl" style="width:100%;max-width:720px;height:760px;border:0" loading="lazy"></iframe>\n<p style="font-size:14px">Co robić w okolicy: <a href="https://ilenaprawde.pl/weekend/' + o.w + '/?z=osadz' + (o.v && o.h ? '#miasto=' + o.h : '') + '" target="_blank" rel="noopener">' + nz + ' – ilenaprawde.pl</a></p>';
 }
-var w=document.getElementById('ro-w'),m=document.getElementById('ro-m'),D=null;
+var w=document.getElementById('ro-w'),m=document.getElementById('ro-m'),D=null,C='';
 function kod(){var o=m.options[m.selectedIndex],x={w:w.value,wn:w.options[w.selectedIndex].text,v:m.value,n:o.getAttribute('data-n')||'',h:o.getAttribute('data-h')||''};
 document.getElementById('kod-okolica').value=kodR(x);var p=document.getElementById('ro-p'),u='/osadz/okolica/'+x.w+'/'+(x.v?'?miasto='+x.v:'');if(p.getAttribute('src')!==u)p.setAttribute('src',u)}
-function miasta(){while(m.options.length>1)m.remove(1);m.value='';((D||{})[w.value]||{miasta:[]}).miasta.forEach(function(x){var o=document.createElement('option');o.value=x.v;o.textContent=x.n+' ('+x.ile+')';o.setAttribute('data-n',x.n);o.setAttribute('data-h',x.h);m.appendChild(o)})}
-function adres(){var h=/^#(?:okolica|portal)=([a-z-]+)$/.exec(location.hash);if(!h||![].some.call(w.options,function(o){return o.value===h[1]}))return;w.value=h[1];miasta();kod()}
-w.addEventListener('change',function(){miasta();kod()});m.addEventListener('change',kod);adres();addEventListener('hashchange',adres);
-fetch('/osadz/okolica/miasta.json').then(function(r){return r.json()}).then(function(d){D=d;var v=m.value;miasta();m.value=v;if(m.selectedIndex<0)m.value='';kod()}).catch(function(){})})()</script>
+function miasta(){while(m.options.length>1)m.remove(1);m.value='';((D||{})[w.value]||{miasta:[]}).miasta.forEach(function(x){var o=document.createElement('option');o.value=x.v;o.textContent=x.n+' ('+x.ile+')';o.setAttribute('data-n',x.n);o.setAttribute('data-h',x.h);m.appendChild(o)});if(C&&D){var z=C.replace(/-okolice$/,'');m.value=C;if(m.selectedIndex<0)m.value=z;if(m.selectedIndex<0)m.value=z+'-okolice';if(m.selectedIndex<0)m.value=''}}
+function adres(){var h=/^#(?:okolica|portal)=([a-z-]+)(?:\/([a-z-]+))?$/.exec(location.hash);if(!h||![].some.call(w.options,function(o){return o.value===h[1]}))return;w.value=h[1];C=h[2]||'';miasta();kod()}
+w.addEventListener('change',function(){C='';miasta();kod()});m.addEventListener('change',function(){C='';kod()});adres();addEventListener('hashchange',adres);
+fetch('/osadz/okolica/miasta.json').then(function(r){return r.json()}).then(function(d){D=d;miasta();kod()}).catch(function(){})})()</script>
 </section>
 <section class="dmn-cz" id="kalkulator"><a class="dmn-wr" href="#wybor">← Wróć do wyboru</a>
 <h2 id="wklej">Kalkulator na Twoją stronę</h2>
