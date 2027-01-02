@@ -35,6 +35,7 @@ const okno = {}; new Function('window', fs.readFileSync('dane.js', 'utf8'))(okno
   await p.idz(A + '#portal=podlaskie'); ok((await wid()).cz === 'portal' && await p.inputValue('#ro-w') === 'podlaskie', '#portal=podlaskie wybiera województwo');
   for (const [h, w, m] of [['podlaskie/bialystok-okolice', 'podlaskie', /^bialystok(-okolice)?$/], ['podlaskie/lomza', 'podlaskie', /^lomza(-okolice)?$/], ['slaskie/atlantyda', 'slaskie', /^$/]]) { await p.idz(A + '#portal=' + h); await p.waitForFunction(() => document.querySelectorAll('#ro-m option').length > 1); await p.waitForTimeout(200);
     const r = [await p.inputValue('#ro-w'), await p.inputValue('#ro-m'), await p.inputValue('#kod-okolica')]; ok((await wid()).cz === 'portal' && r[0] === w && m.test(r[1]) && r[2].includes('/osadz/okolica/' + w + '/' + (r[1] ? '?miasto=' + r[1] : '"')), '#portal=' + h + ' otwiera kod dla miasta', r); }
+  for (let i = 0; i < 6; i++) { await p.goto('about:blank'); await p.idz(A + '#portal=podlaskie/bialystok-okolice'); await p.waitForTimeout(1200); const f = p.frames().find(x => /osadz\/okolica/.test(x.url())), h = f ? await f.textContent('h1') : ''; ok(/Białystok/.test(h), 'podgląd ramki pokazuje miasto z linku', h); }
   await p.idz(A + '#okolica=slaskie'); ok((await wid()).cz === 'portal' && await p.inputValue('#ro-w') === 'slaskie', 'link ze strony województwa (#okolica=slaskie)');
   await p.idz(A + '#cos-innego'); ok((await wid()).kaf, 'nieznana kotwica → kafelki');
   // klik i Wstecz

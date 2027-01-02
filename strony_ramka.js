@@ -150,11 +150,11 @@ function listaMiast(D) {
 const wyborJs = (baza, nowa = false) => `<script>(function(){${KOD_JS}
 var w=document.getElementById('ro-w'),m=document.getElementById('ro-m'),D=null,C='';
 function kod(){var o=m.options[m.selectedIndex],x={w:w.value,wn:w.options[w.selectedIndex].text,v:m.value,n:o.getAttribute('data-n')||'',h:o.getAttribute('data-h')||''};
-document.getElementById('kod-okolica').value=kodR(x);var p=document.getElementById('ro-p'),u='${baza}${KAT_A}'+x.w+'/'+(x.v?'?miasto='+x.v:'');if(p.getAttribute('src')!==u)p.setAttribute('src',u)}
+document.getElementById('kod-okolica').value=kodR(x);var p=document.getElementById('ro-p'),u='${baza}${KAT_A}'+x.w+'/'+(x.v?'?miasto='+x.v:'');if(p.getAttribute('src')!==u){var q=p.cloneNode(false);q.setAttribute('src',u);p.parentNode.replaceChild(q,p)}}
 function miasta(){while(m.options.length>1)m.remove(1);m.value='';((D||{})[w.value]||{miasta:[]}).miasta.forEach(function(x){var o=document.createElement('option');o.value=x.v;o.textContent=x.n+' ('+x.ile+')';o.setAttribute('data-n',x.n);o.setAttribute('data-h',x.h);m.appendChild(o)});if(C&&D){var z=C.replace(/-okolice$/,'');m.value=C;if(m.selectedIndex<0)m.value=z;if(m.selectedIndex<0)m.value=z+'-okolice';if(m.selectedIndex<0)m.value=''}}
-function adres(){var h=${nowa ? '/^#(?:okolica|portal)=([a-z-]+)(?:\\/([a-z-]+))?$/' : '/^#okolica=([a-z-]+)$/'}.exec(location.hash);if(!h||![].some.call(w.options,function(o){return o.value===h[1]}))return;w.value=h[1];C=h[2]||'';miasta();kod()${nowa ? '' : ";document.getElementById('okolica').scrollIntoView()"}}
+function adres(){var h=${nowa ? '/^#(?:okolica|portal)=([a-z-]+)(?:\\/([a-z-]+))?$/' : '/^#okolica=([a-z-]+)$/'}.exec(location.hash);if(!h||![].some.call(w.options,function(o){return o.value===h[1]}))return;w.value=h[1];C=h[2]||'';miasta();if(D||!C)kod()${nowa ? '' : ";document.getElementById('okolica').scrollIntoView()"}}
 w.addEventListener('change',function(){C='';miasta();kod()});m.addEventListener('change',function(){C='';kod()});adres();addEventListener('hashchange',adres);
-fetch('${baza}${KAT_A}miasta.json').then(function(r){return r.json()}).then(function(d){D=d;miasta();kod()}).catch(function(){})})()</script>`;
+fetch('${baza}${KAT_A}miasta.json').then(function(r){return r.json()}).then(function(d){D=d;miasta();kod()}).catch(function(){kod()})})()</script>`;
 const sekcjaMedia = (baza = '') => { const [n0, s0] = WOJ[0], o = { w: s0, wn: n0, v: '', n: '', h: '' };
   return `<h2 id="okolica">Co robić w okolicy – ramka na Twoją stronę</h2>
 <p>Dla portali lokalnych: 5–6 najbliższych darmowych i tanich wyjść w Twoim mieście albo województwie. Za darmo, bez reklam i ciasteczek. Oferty zmieniają się same.</p>
