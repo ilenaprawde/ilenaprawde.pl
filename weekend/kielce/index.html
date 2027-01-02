@@ -346,7 +346,7 @@
 <p class="pyt" id="mi-0" hidden>Tego rodzaju miejsc nie ma teraz na liście. Zobacz punkty na mapie.</p>
 
 <section class="card"><p class="pyt"><a href="/weekend/swietokrzyskie/">Całe województwo świętokrzyskie</a> · <a href="/weekend/ostrowiec-swietokrzyski/">Ostrowiec Świętokrzyski</a></p></section>
-<script>(function(){var PK='/weekend/mapa/punkty.json?v=0f6bfb3a';function warstwy(mapa, dane, wybierz) {
+<script>(function(){var PK='/weekend/mapa/punkty.json?v=6886eb01';function warstwy(mapa, dane, wybierz) {
 mapa.getStyle().layers.forEach(function (l) { var t = l.layout && l.layout['text-field']; if (t && /name/.test(JSON.stringify(t))) mapa.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:pl'], ['get', 'name']]); }); var F = ['Noto Sans Bold'];
 mapa.addSource('m', { type: 'geojson', data: dane, cluster: true, clusterRadius: 42, clusterMaxZoom: 13 });
 mapa.addLayer({ id: 'gr', type: 'circle', source: 'm', filter: ['has', 'point_count'], paint: { 'circle-color': '#1C1B19', 'circle-radius': ['step', ['get', 'point_count'], 17, 10, 21, 30, 26], 'circle-stroke-color': '#FFD93B', 'circle-stroke-width': 3 } });

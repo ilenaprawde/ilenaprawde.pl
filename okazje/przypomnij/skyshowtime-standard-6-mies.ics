@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ile Naprawde//Dobre okazje//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:okazja-skyshowtime-standard-6-mies-20270102@ilenaprawde.pl
+DTSTAMP:20270102T050000Z
+DTSTART:20270630T160000Z
+DTEND:20270630T161500Z
+SUMMARY:Za 3 dni koniec 6 miesięcy subskrypcji – SkyShowtime Standard: 6
+  miesięcy po 27\,99 zł
+DESCRIPTION:Później 34\,99 zł miesięcznie\, odnawia się samo.\nJeśli 
+ nie chcesz płacić dalej – zrezygnuj przed tą datą.\nSzczegóły: ile
+ naprawde.pl/okazje/#o-skyshowtime-standard-6-mies
+URL:https://ilenaprawde.pl/okazje/#o-skyshowtime-standard-6-mies
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SkyShowtime Standard: 6 miesięcy po 27\,99 zł
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
