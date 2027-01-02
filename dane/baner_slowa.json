@@ -1,24 +1,24 @@
 {
- "data": "2027-01-01",
+ "data": "2027-01-02",
  "tryb": "ranking",
  "slowa": [
   "codzienne życie?",
-  "minuta pokazu?",
+  "abonament RTV?",
   "opłata mocowa?",
   "ZUS i podatek?",
+  "minuta pokazu?",
   "internet?",
   "podróż autem?",
   "1°C w domu?",
   "karp?",
   "prąd w święta?",
-  "akcyza?",
   "Sylwester?"
  ],
  "sezon": "Sylwester?",
  "film_wczoraj": {
-  "nr": 51,
-  "id": "fajerwerki",
-  "slowo": "minuta pokazu?"
+  "nr": 52,
+  "id": "abonament-rtv",
+  "slowo": "abonament RTV?"
  },
  "zrodla": {
   "ruch": "ruch_2027-01-01.json",
