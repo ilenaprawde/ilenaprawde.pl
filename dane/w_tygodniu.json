@@ -10,7 +10,7 @@
   "nazwa": "Na święta i Nowy Rok",
   "pub": "2026-12-24"
  },
- "wydanie": "2026-12-31",
+ "wydanie": "2027-01-02",
  "karty": [
   {
    "dla": "wszyscy",
@@ -21565,6 +21565,57 @@
    "tyg": [
     5
    ]
+  },
+  {
+   "dla": "wszyscy",
+   "sek": 0,
+   "zw": 25,
+   "proc": 40,
+   "id": "gdansk-kino-kameralne-seniora-tydzien",
+   "woj": "pomorskie",
+   "wojN": "pomorskie",
+   "miasto": "Gdańsk",
+   "t": "Kino Kameralne w Gdańsku – seanse dla seniorów za 15 zł",
+   "org": "Kino Kameralne Cafe",
+   "url": "https://www.kinokameralnecafe.pl/bilety-do-kina/",
+   "kat": "kino",
+   "rodzaj": "taniej",
+   "dni": [
+    {
+     "d": "2027-01-08",
+     "od": "12:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-13",
+     "od": "12:00",
+     "do": ""
+    },
+    {
+     "d": "2027-01-15",
+     "od": "12:00",
+     "do": ""
+    }
+   ],
+   "kw": 15,
+   "pod": "za osobę zamiast 25 zł",
+   "osz": 10,
+   "za": "osoba",
+   "co": 15,
+   "cr": null,
+   "podstawa": "cennik kina: Kino Seniora w środę i piątek o 12:00 15 zł, zwykły bilet od poniedziałku do czwartku 25 zł, od piątku do niedzieli 28 zł",
+   "war": "Tylko seans o 12:00 w środę i w piątek. Film sprawdź na stronie kina.",
+   "rez": "",
+   "dzieci": false,
+   "opis": "Małe kino studyjne z kawiarnią, ul. Lektykarska 4. Zwykły bilet kosztuje co najmniej 25 zł.",
+   "zrd": "2027-01-02",
+   "stala": true,
+   "adres": "",
+   "tyg": [
+    3,
+    5
+   ],
+   "rep": "https://www.kinokameralnecafe.pl/repertuar/"
   },
   {
    "dla": "znajomi",
